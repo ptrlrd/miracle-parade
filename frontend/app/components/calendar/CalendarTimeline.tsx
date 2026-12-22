@@ -121,7 +121,7 @@ function Bar({ event, range }: { event: GameEvent; range: TimelineRange }) {
   return (
     <>
       <span
-        className={`absolute inset-y-1 rounded-full border-2 border-line-strong ${
+        className={`absolute inset-y-1 rounded-ctl border-2 border-line-strong ${
           openEnd ? `bg-linear-to-r ${OPEN_TONE[event.kind]} to-transparent` : TONE[event.kind]
         } ${event.start === null || event.start < range.from ? "rounded-l-none border-l-0" : ""}`}
         style={{ left: `${start}%`, width: `${Math.max(end - start, 0.8)}%` }}
@@ -133,7 +133,7 @@ function Bar({ event, range }: { event: GameEvent; range: TimelineRange }) {
           <span
             key={stage.name}
             title={stage.name}
-            className={`absolute inset-y-2 rounded-full border-2 border-dashed border-line-strong opacity-80 ${TONE[event.kind]}`}
+            className={`absolute inset-y-2 rounded-ctl border-2 border-line-strong opacity-80 ${TONE[event.kind]}`}
             style={{ left: `${from}%`, width: `${Math.max(to - from, 0.8)}%` }}
           />
         );
@@ -247,7 +247,7 @@ export function CalendarTimeline({
   return (
     <>
       {heading}
-      <div ref={scroller} className="overflow-x-auto rounded-2xl border-2 border-line bg-raise">
+      <div ref={scroller} className="overflow-x-auto rounded-ctl border border-line-strong bg-raise">
         <div className="relative min-w-[56rem] overflow-x-clip px-3 pt-2 pb-3">
           <div className="flex h-6">
             <span
@@ -283,7 +283,7 @@ export function CalendarTimeline({
               {ticks.map((tick) => (
                 <span
                   key={tick}
-                  className="absolute inset-y-0 border-l border-dotted border-line"
+                  className="absolute inset-y-0 border-l border-line"
                   style={{ left: `${percent(tick, range)}%` }}
                 />
               ))}
@@ -292,7 +292,7 @@ export function CalendarTimeline({
                 className="absolute inset-y-0 z-10 border-l-2 border-action-press"
                 style={{ left: `${todayAt}%` }}
               >
-                <span className="absolute -top-6 -translate-x-1/2 rounded-full bg-action px-2 text-fine font-extrabold text-action-ink">
+                <span className="absolute -top-6 -translate-x-1/2 rounded-ctl bg-action px-2 text-fine font-extrabold text-action-ink">
                   {t("today")}
                 </span>
               </span>
@@ -306,7 +306,7 @@ export function CalendarTimeline({
                     <span
                       key={season.key}
                       title={`${season.title}: ${gameRange(season.start, season.end)}`}
-                      className={`absolute inset-y-1 flex items-center rounded-full border-2 border-line-strong px-2 text-fine font-extrabold text-ink ${TONE.season} ${
+                      className={`absolute inset-y-1 flex items-center rounded-ctl border-2 border-line-strong px-2 text-fine font-extrabold text-ink ${TONE.season} ${
                         season.start < range.from ? "rounded-l-none border-l-0" : ""
                       } ${season.end > range.to ? "rounded-r-none border-r-0" : ""}`}
                       style={{ left: `${from}%`, width: `${Math.max(to - from, 0.8)}%` }}
@@ -336,7 +336,7 @@ export function CalendarTimeline({
                     <span
                       key={window.key}
                       title={`${gameRange(window.start, window.end)}${window.detail ? `: ${window.detail}` : ""}`}
-                      className={`absolute inset-y-1.5 rounded-full border-2 border-line-strong ${TONE.market}`}
+                      className={`absolute inset-y-1.5 rounded-ctl border-2 border-line-strong ${TONE.market}`}
                       style={{ left: `calc(${from}% + 1px)`, width: `calc(${Math.max(to - from, 0.8)}% - 2px)` }}
                     />
                   );
@@ -345,7 +345,7 @@ export function CalendarTimeline({
             )}
             {marks.length > 0 && (
               <Lane label={tc("birthdays")} className="my-1">
-                <span className="block" style={{ height: `${usedRows * 1.375}rem` }} />
+                <span className="block [--row:1.75rem] max-sm:[--row:2.75rem]" style={{ height: `calc(var(--row) * ${usedRows})` }} />
                 {marks.map((mark, index) => {
                   const row = labelRows[index];
                   const title = `${mark.name}: ${birthdayDay.format(new Date(mark.at))}`;
@@ -355,12 +355,12 @@ export function CalendarTimeline({
                       href={entityHref({ kind: "neighbor", slug: mark.slug })}
                       title={title}
                       aria-label={title}
-                      className="group absolute flex h-5 -translate-x-1.5 items-center gap-1 rounded-full text-fine leading-none font-bold whitespace-nowrap text-ink hover:underline"
-                      style={{ left: `${percent(mark.at, range)}%`, top: `${Math.max(row, 0) * 1.375}rem` }}
+                      className="group absolute flex min-h-7 -translate-x-1.5 [--row:1.75rem] max-sm:min-h-11 max-sm:[--row:2.75rem] items-center gap-1 rounded-ctl text-fine leading-none font-bold whitespace-nowrap text-ink hover:underline"
+                      style={{ left: `${percent(mark.at, range)}%`, top: `calc(var(--row) * ${Math.max(row, 0)})` }}
                     >
                       <span
                         aria-hidden
-                        className={`size-3 flex-none rounded-full border-2 border-line-strong ${TONE.birthday}`}
+                        className={`size-3 flex-none rounded-ctl border-2 border-line-strong ${TONE.birthday}`}
                       />
                       {row >= 0 && <span aria-hidden>{mark.name}</span>}
                     </Link>
@@ -374,7 +374,7 @@ export function CalendarTimeline({
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-fine text-muted">
         {LEGEND.map((kind) => (
           <li key={kind} className="inline-flex items-center gap-1.5">
-            <span aria-hidden className={`inline-block size-3 rounded-full border-2 border-line-strong ${TONE[kind]}`} />
+            <span aria-hidden className={`inline-block size-3 rounded-ctl border-2 border-line-strong ${TONE[kind]}`} />
             {t(`kind.${kind}`)}
           </li>
         ))}

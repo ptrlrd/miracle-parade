@@ -81,7 +81,7 @@ miracle-parade/
 | Starsea | `/starsea`, `/starsea/[slug]` | The planets, and "this is my planet" |
 | Event Center | `/calendar` | Birthdays by month, season dates, seasonal creatures, crop market |
 | News | `/news`, `/news/[id]` | Every official announcement, one page each |
-| Life Guide | `/guides`, `/guides/[slug]` | Community-written guides, by category |
+| Guides | `/guides`, `/guides/[slug]` | Community-written guides, by category |
 | Changelog | `/changelog` | What changed on the wiki |
 | Developers | `/developers` | API quick start and terms |
 | Privacy | `/privacy` | What the site keeps |

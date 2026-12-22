@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import type { GameServer } from "@/lib/daily-reset";
 import { localize } from "@/lib/localize";
-import { MARKET_PATH, MARKET_SHARE_HREF, cropArt, marketItemHref, type MarketView } from "@/lib/market-board";
+import { MARKET_PATH, MARKET_SHARE_HREF, cropArt, marketItemHref, type MarketItemView } from "@/lib/market-board";
 import type { EntityKind, Localized } from "@/types/game-data";
 import type { MarketToday as MarketState } from "./market-data";
 
@@ -29,7 +29,7 @@ function Column({
   rows,
 }: {
   title: string;
-  view: MarketView;
+  view: MarketItemView;
   server: GameServer;
   rows: Row[];
 }) {

@@ -1,0 +1,733 @@
+{
+  "format": 1,
+  "pools": {
+    "pool-10001": {
+      "ratesSource": "In-game Curio List and Rules screens, checked 2026-12-21",
+      "rules": {
+        "callCurrency": "Curio Sea Whistle",
+        "guarantee": {
+          "window": 10,
+          "unit": "call",
+          "tiers": [
+            "set"
+          ]
+        },
+        "tiers": [
+          {
+            "key": "set",
+            "qualities": [
+              "Miracle",
+              "Stellar"
+            ],
+            "baseRate": 7.0,
+            "overallRate": 13.5654
+          },
+          {
+            "key": "single",
+            "qualities": [
+              "Rare",
+              "Uncommon"
+            ],
+            "baseRate": 93.0
+          }
+        ],
+        "duplicateCurrency": {
+          "name": "Curio Cloth",
+          "expires": false
+        },
+        "status": "confirmed"
+      },
+      "rows": [
+        {
+          "name": "Galactic Dreamseeker's Dress",
+          "ref": "clothing.60598",
+          "quality": "Miracle",
+          "dropRate": 0.035,
+          "duplicateValue": 20,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Dreamseeker's Star Cluster Tresses",
+          "ref": "clothing.60594",
+          "quality": "Miracle",
+          "dropRate": 0.035,
+          "duplicateValue": 20,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Dreamseeker's Staff",
+          "ref": "clothing.60595",
+          "quality": "Stellar",
+          "dropRate": 0.6825,
+          "duplicateValue": 15,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Galactic Dreamseeker's Cape",
+          "ref": "clothing.60596",
+          "quality": "Stellar",
+          "dropRate": 0.6825,
+          "duplicateValue": 15,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Dreamspark Eyes",
+          "ref": "clothing.60593",
+          "quality": "Stellar",
+          "dropRate": 0.6825,
+          "duplicateValue": 15,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Galactic Dreamseeker's Frilled Beret",
+          "ref": "clothing.60597",
+          "quality": "Stellar",
+          "dropRate": 0.6825,
+          "duplicateValue": 15,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Galactic Dreamseeker's Boots",
+          "ref": "clothing.60599",
+          "quality": "Stellar",
+          "dropRate": 1.05,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Galactic Dreamseeker's Socks",
+          "ref": "clothing.60600",
+          "quality": "Stellar",
+          "dropRate": 1.05,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Galactic Dreamseeker's Gloves",
+          "ref": "clothing.60601",
+          "quality": "Stellar",
+          "dropRate": 1.05,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Galactic Dreamseeker's Earring",
+          "ref": "clothing.60602",
+          "quality": "Stellar",
+          "dropRate": 1.05,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Starry Twin Bows",
+          "ref": "clothing.61435",
+          "quality": "Rare",
+          "dropRate": 8.1375,
+          "duplicateValue": 4,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Stardust Glasses",
+          "ref": "clothing.61430",
+          "quality": "Rare",
+          "dropRate": 8.1375,
+          "duplicateValue": 4,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Stardust Loafers",
+          "ref": "clothing.61433",
+          "quality": "Rare",
+          "dropRate": 8.1375,
+          "duplicateValue": 4,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Starry Night Insect Net",
+          "ref": null,
+          "quality": "Rare",
+          "dropRate": 8.1375,
+          "duplicateValue": 4,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Star Paint",
+          "ref": "clothing.61431",
+          "quality": "Uncommon",
+          "dropRate": 15.1125,
+          "duplicateValue": 1,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Aqua Star Earrings",
+          "ref": "clothing.61428",
+          "quality": "Uncommon",
+          "dropRate": 15.1125,
+          "duplicateValue": 1,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Stardust Long Socks",
+          "ref": "clothing.61434",
+          "quality": "Uncommon",
+          "dropRate": 15.1125,
+          "duplicateValue": 1,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Aqua Star Face Paint",
+          "ref": "clothing.61429",
+          "quality": "Uncommon",
+          "dropRate": 15.1125,
+          "duplicateValue": 1,
+          "rateStatus": "confirmed"
+        }
+      ]
+    },
+    "pool-10002": {
+      "ratesSource": "In-game Curio List and Rules screens, checked 2026-12-21",
+      "rules": {
+        "callCurrency": "Curio Sea Whistle",
+        "guarantee": {
+          "window": 10,
+          "unit": "call",
+          "tiers": [
+            "set"
+          ]
+        },
+        "tiers": [
+          {
+            "key": "set",
+            "qualities": [
+              "Miracle",
+              "Stellar"
+            ],
+            "baseRate": 7.0,
+            "overallRate": 13.5654
+          },
+          {
+            "key": "single",
+            "qualities": [
+              "Rare",
+              "Uncommon"
+            ],
+            "baseRate": 93.0
+          }
+        ],
+        "duplicateCurrency": {
+          "name": "Curio Cloth",
+          "expires": false
+        },
+        "status": "derived",
+        "basis": "same-as-galactic-dreamseeker",
+        "specificPiece": {
+          "quality": "Miracle",
+          "overallRate": 0.407,
+          "individualGuarantee": false,
+          "status": "confirmed"
+        }
+      },
+      "rows": [
+        {
+          "name": "Astral Dreamseeker's Top",
+          "ref": "clothing.60682",
+          "quality": "Miracle",
+          "dropRate": 0.035,
+          "duplicateValue": 20,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Dreamseeker's Pleiades Short Hair",
+          "ref": "clothing.60678",
+          "quality": "Miracle",
+          "dropRate": 0.035,
+          "duplicateValue": 20,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Dreamseeker's Lantern",
+          "ref": "clothing.60684",
+          "quality": "Stellar",
+          "dropRate": 0.6825,
+          "duplicateValue": 15,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Astral Dreamseeker's Cape",
+          "ref": "clothing.60681",
+          "quality": "Stellar",
+          "dropRate": 0.6825,
+          "duplicateValue": 15,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Stellardream Eyes",
+          "ref": "clothing.60677",
+          "quality": "Stellar",
+          "dropRate": 0.6825,
+          "duplicateValue": 15,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Astral Dreamseeker's Shorts",
+          "ref": "clothing.60683",
+          "quality": "Stellar",
+          "dropRate": 0.6825,
+          "duplicateValue": 15,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Astral Dreamseeker's Hat",
+          "ref": "clothing.60676",
+          "quality": "Stellar",
+          "dropRate": 1.05,
+          "duplicateValue": 10,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Astral Dreamseeker's Boots",
+          "ref": "clothing.60685",
+          "quality": "Stellar",
+          "dropRate": 1.05,
+          "duplicateValue": 10,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Astral Dreamseeker's Gloves",
+          "ref": "clothing.60680",
+          "quality": "Stellar",
+          "dropRate": 1.05,
+          "duplicateValue": 10,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Astral Dreamseeker's Earring",
+          "ref": "clothing.60679",
+          "quality": "Stellar",
+          "dropRate": 1.05,
+          "duplicateValue": 10,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Starcrest Beret",
+          "ref": "clothing.61420",
+          "quality": "Rare",
+          "dropRate": 8.1375,
+          "duplicateValue": 4,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Starlit Monocle",
+          "ref": "clothing.61425",
+          "quality": "Rare",
+          "dropRate": 8.1375,
+          "duplicateValue": 4,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Starlit Loafers",
+          "ref": "clothing.61422",
+          "quality": "Rare",
+          "dropRate": 8.1375,
+          "duplicateValue": 4,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Starry Night Shovel",
+          "ref": null,
+          "quality": "Rare",
+          "dropRate": 8.1375,
+          "duplicateValue": 4,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Starlit Socks",
+          "ref": "clothing.61421",
+          "quality": "Uncommon",
+          "dropRate": 15.1125,
+          "duplicateValue": 1,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Starcrest Gloves",
+          "ref": "clothing.61424",
+          "quality": "Uncommon",
+          "dropRate": 15.1125,
+          "duplicateValue": 1,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Golden Star Face Paint",
+          "ref": "clothing.61426",
+          "quality": "Uncommon",
+          "dropRate": 15.1125,
+          "duplicateValue": 1,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        },
+        {
+          "name": "Golden Star Earrings",
+          "ref": "clothing.61427",
+          "quality": "Uncommon",
+          "dropRate": 15.1125,
+          "duplicateValue": 1,
+          "rateStatus": "derived",
+          "rateBasis": "same-as-galactic-dreamseeker"
+        }
+      ]
+    },
+    "pool-10003": {
+      "ratesSource": "In-game Curio List and Rules screens, checked 2026-12-21",
+      "rules": {
+        "status": "confirmed",
+        "callCurrency": "Curio Sea Whistle",
+        "guarantee": {
+          "window": 10,
+          "unit": "call",
+          "tiers": [
+            "miracle",
+            "stellar"
+          ]
+        },
+        "tiers": [
+          {
+            "key": "miracle",
+            "qualities": [
+              "Miracle"
+            ],
+            "baseRate": 1.4,
+            "overallRate": 2.7131
+          },
+          {
+            "key": "stellar",
+            "qualities": [
+              "Stellar"
+            ],
+            "baseRate": 5.6,
+            "overallRate": 10.8523
+          },
+          {
+            "key": "other",
+            "qualities": [
+              "Rare"
+            ],
+            "baseRate": 93.0,
+            "status": "derived",
+            "basis": "remainder-of-total"
+          }
+        ],
+        "duplicateCurrency": {
+          "name": "Curio Block",
+          "expires": false
+        }
+      },
+      "rows": [
+        {
+          "name": "Floradise Stage",
+          "ref": "furniture.2052",
+          "quality": "Miracle",
+          "dropRate": 0.35,
+          "duplicateValue": 20,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Petal Bridge",
+          "ref": "furniture.2053",
+          "quality": "Miracle",
+          "dropRate": 0.35,
+          "duplicateValue": 20,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Wishing Fountain",
+          "ref": "furniture.2055",
+          "quality": "Miracle",
+          "dropRate": 0.35,
+          "duplicateValue": 20,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Blossom Path",
+          "ref": "furniture.140039",
+          "quality": "Miracle",
+          "dropRate": 0.35,
+          "duplicateValue": 20,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Arch",
+          "ref": "furniture.2040",
+          "quality": "Stellar",
+          "dropRate": 0.7,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Rocking Chair",
+          "ref": "furniture.2046",
+          "quality": "Stellar",
+          "dropRate": 0.7,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Tent",
+          "ref": "furniture.2048",
+          "quality": "Stellar",
+          "dropRate": 0.7,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Gramophone",
+          "ref": "furniture.2050",
+          "quality": "Stellar",
+          "dropRate": 0.7,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Blossom Shade",
+          "ref": "furniture.2045",
+          "quality": "Stellar",
+          "dropRate": 0.7,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Seesaw",
+          "ref": "furniture.2047",
+          "quality": "Stellar",
+          "dropRate": 0.7,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Bathtub",
+          "ref": "furniture.2049",
+          "quality": "Stellar",
+          "dropRate": 0.7,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Hanging Chair",
+          "ref": "furniture.2051",
+          "quality": "Stellar",
+          "dropRate": 0.7,
+          "duplicateValue": 10,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Topiary",
+          "ref": "furniture.2041",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Streetlamp",
+          "ref": "furniture.2042",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Blossom Chair",
+          "ref": "furniture.2043",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Blossom Table",
+          "ref": "furniture.2044",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "confirmed"
+        },
+        {
+          "name": "Floradise Fence",
+          "ref": "furniture.2054",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "derived",
+          "rateBasis": "tier-total"
+        },
+        {
+          "name": "Floradise Potted Plant",
+          "ref": "furniture.2056",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "derived",
+          "rateBasis": "tier-total"
+        },
+        {
+          "name": "Floradise Dessert Stand",
+          "ref": "furniture.2491",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "derived",
+          "rateBasis": "tier-total"
+        },
+        {
+          "name": "Floradise Letter Box",
+          "ref": "furniture.2492",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "derived",
+          "rateBasis": "tier-total"
+        },
+        {
+          "name": "Floradise Flower Basket",
+          "ref": "furniture.2493",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "derived",
+          "rateBasis": "tier-total"
+        },
+        {
+          "name": "Floradise Echo Stone",
+          "ref": "furniture.2494",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "derived",
+          "rateBasis": "tier-total"
+        },
+        {
+          "name": "Floradise Jumbo Balloon",
+          "ref": "furniture.2495",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "derived",
+          "rateBasis": "tier-total"
+        },
+        {
+          "name": "Floradise Signpost",
+          "ref": "furniture.2496",
+          "quality": "Rare",
+          "dropRate": 7.75,
+          "duplicateValue": 2,
+          "rateStatus": "derived",
+          "rateBasis": "tier-total"
+        }
+      ]
+    },
+    "pool-10004": {
+      "ratesSource": "In-game Curio List and Rules screens, checked 2026-12-21",
+      "rules": {
+        "status": "confirmed",
+        "guarantee": {
+          "window": 10,
+          "unit": "production",
+          "tiers": [
+            "yarn20to24"
+          ]
+        },
+        "tiers": [
+          {
+            "key": "yarn100",
+            "amounts": [
+              100
+            ],
+            "baseRate": 2.0,
+            "overallRate": 1.8664
+          },
+          {
+            "key": "yarn20to24",
+            "amounts": [
+              20,
+              22,
+              24
+            ],
+            "baseRate": 8.0,
+            "overallRate": 14.144
+          },
+          {
+            "key": "yarn5to8",
+            "amounts": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "baseRate": 90.0
+          }
+        ],
+        "payoutCurrency": {
+          "name": "Yarn",
+          "expires": false
+        }
+      },
+      "outcomes": [
+        {
+          "amount": 100,
+          "dropRate": 2.0,
+          "rateStatus": "confirmed"
+        },
+        {
+          "amount": 24,
+          "dropRate": 2.6667,
+          "rateStatus": "confirmed"
+        },
+        {
+          "amount": 22,
+          "dropRate": 2.6667,
+          "rateStatus": "confirmed"
+        },
+        {
+          "amount": 20,
+          "dropRate": 2.6667,
+          "rateStatus": "confirmed"
+        },
+        {
+          "amount": 8,
+          "dropRate": 22.5,
+          "rateStatus": "confirmed"
+        },
+        {
+          "amount": 7,
+          "dropRate": 22.5,
+          "rateStatus": "confirmed"
+        },
+        {
+          "amount": 6,
+          "dropRate": 22.5,
+          "rateStatus": "confirmed"
+        },
+        {
+          "amount": 5,
+          "dropRate": 22.5,
+          "rateStatus": "confirmed"
+        }
+      ]
+    }
+  }
+}

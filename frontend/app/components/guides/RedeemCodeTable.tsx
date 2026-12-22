@@ -46,7 +46,7 @@ function StatusPill({ status, label }: { status: CodeStatus; label: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-px text-fine font-extrabold whitespace-nowrap",
+        "inline-flex items-center rounded-ctl px-2.5 py-px text-fine font-extrabold whitespace-nowrap",
         STATUS_TONE[status],
       )}
     >
@@ -107,7 +107,7 @@ export async function RedeemCodeTable({
       <LeafHeading id="codes-table" title={t("title")} tone={tone} variant="article" className="mb-1" />
       {checked && <p className="text-small text-muted">{t("checked", { date: date(checked) })}</p>}
 
-      <ul className="mt-3 flex flex-col gap-2.5 sm:hidden">
+      <ul className="mt-3 flex flex-col gap-2.5 lg:hidden">
         {codes.map((code) => {
           const status = codeStatus(code, now);
           return (
@@ -117,7 +117,7 @@ export async function RedeemCodeTable({
                   href={redeemUrl(code.code, locale)}
                   target="_blank"
                   rel="noopener nofollow"
-                  className="leaf inline-flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 border-2 border-line bg-paper px-3.5 font-mono text-base font-bold tracking-wide text-ink hover:border-line-strong"
+                  className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 rounded-ctl border-2 border-line bg-paper px-3.5 font-mono text-base font-bold tracking-wide text-ink hover:border-line-strong"
                 >
                   <span className="min-w-0 [overflow-wrap:anywhere]">{code.code}</span>
                   <ExternalLink aria-hidden className="size-4 flex-none text-muted" strokeWidth={2.4} />
@@ -142,14 +142,14 @@ export async function RedeemCodeTable({
         })}
       </ul>
 
-      <div className="mt-3 hidden overflow-x-auto sm:block">
-        <table className="w-full min-w-[46rem] border-collapse text-small">
+      <div className="mt-3 hidden overflow-x-auto lg:block">
+        <table className="w-full border-collapse text-small">
           <thead>
             <tr>
               <th scope="col" className="w-px border-b-2 border-line px-1.5 py-2 text-center font-extrabold whitespace-nowrap">
                 {t("have")}
               </th>
-              {[t("code"), t("reward"), t("status"), t("until"), t("firstSeen"), t("reportHead")].map((head) => (
+              {[t("code"), t("reward"), t("status"), t("until"), t("reportHead")].map((head) => (
                 <th key={head} scope="col" className={HEAD}>
                   {head}
                 </th>
@@ -170,7 +170,7 @@ export async function RedeemCodeTable({
                         href={redeemUrl(code.code, locale)}
                         target="_blank"
                         rel="noopener nofollow"
-                        className="link inline-flex min-h-8 items-center font-mono font-bold tracking-wide"
+                        className="link inline-flex min-h-11 items-center font-mono sm:min-h-8 font-bold tracking-wide"
                       >
                         {code.code}
                       </a>
@@ -181,8 +181,14 @@ export async function RedeemCodeTable({
                   <td className={cn(CELL, DONE)}>
                     <StatusPill status={status} label={t(`statuses.${status}`)} />
                   </td>
-                  <td className={cn(CELL, DONE, "whitespace-nowrap tabular-nums")}>{endDay(code.until)}</td>
-                  <td className={cn(CELL, DONE, "whitespace-nowrap tabular-nums")}>{day(code.firstSeen)}</td>
+                  <td className={cn(CELL, DONE, "tabular-nums")}>
+                    <span className="whitespace-nowrap">{endDay(code.until)}</span>
+                    {code.firstSeen && (
+                      <span className="block text-fine whitespace-nowrap text-muted">
+                        {t("firstSeen")}: {day(code.firstSeen)}
+                      </span>
+                    )}
+                  </td>
                   <td className={cn(CELL, DONE)}>
                     {REPORTABLE.includes(status) && <CodeReportButton code={code.code} />}
                   </td>

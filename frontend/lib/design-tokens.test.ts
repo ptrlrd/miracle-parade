@@ -12,7 +12,7 @@ const BLACK_WHITE =
 const HEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
 
 const HEX_ALLOWED: Record<string, string[]> = {
-  "lib/site.ts": ["#414d60"],
+  "lib/site.ts": ["#171238"],
 };
 
 const TOKEN_MIRRORS = new Set(["lib/share-card/palette.ts", "lib/share-card/passport-palette.ts"]);
@@ -84,9 +84,19 @@ describe("design tokens in components", () => {
 function parseBlock(css: string, selector: string): Record<string, string> {
   const start = css.indexOf(`${selector} {`);
   if (start < 0) throw new Error(`No ${selector} block in globals.css`);
-  const body = css.slice(start, css.indexOf("}", start));
+  const body = css.slice(start, css.indexOf("\n}", start));
   const out: Record<string, string> = {};
-  for (const m of body.matchAll(/(--[\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) out[m[1]] = m[2];
+  for (const m of body.matchAll(/(--[\w-]+):\s*(#[0-9a-fA-F]{6}|var\(--[\w-]+\))\s*;/g)) out[m[1]] = m[2];
+  return out;
+}
+
+function resolve(theme: Record<string, string>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const name of Object.keys(theme)) {
+    let value = theme[name];
+    for (let hops = 0; hops < 8 && value.startsWith("var("); hops++) value = theme[value.slice(4, -1)] ?? "";
+    if (value.startsWith("#")) out[name] = value;
+  }
   return out;
 }
 
@@ -109,81 +119,49 @@ function contrast(a: number[], b: number[]): number {
 
 describe("token contrast (WCAG AA)", () => {
   const css = readFileSync(join(ROOT, "app", "globals.css"), "utf8");
-  const dark = parseBlock(css, ":root");
-  const light = { ...dark, ...parseBlock(css, ':root[data-theme="light"]') };
+  const light = resolve(parseBlock(css, ":root"));
+  const dark = resolve({ ...parseBlock(css, ":root"), ...parseBlock(css, ':root[data-theme="dark"]') });
 
-  const SKY = ["--ground", "--ground-mid", "--ground-low", "--ground-glow"];
-  const PAPER = ["--sheet", "--paper", "--chip", "--panel"];
+  const SURFACES = ["--ground", "--ground-deep", "--surface", "--panel-edge", "--lantern-wash", "--peach"];
+  const DEEP_HUES = [
+    "--neighbors-deep",
+    "--gallery-deep",
+    "--furniture-deep",
+    "--clothing-deep",
+    "--recipes-deep",
+    "--starsea-deep",
+    "--currencies-deep",
+    "--shops-deep",
+    "--items-deep",
+  ];
+  const TEXT_HUES = DEEP_HUES.map((name) => name.replace("-deep", "-text"));
+  const BRIGHT_HUES = DEEP_HUES.map((name) => name.replace("-deep", "-bright"));
+  const NIGHT = ["--night", "--night-2", "--night-3"];
+
   const TEXT_PAIRS: [fg: string[], bg: string[]][] = [
-    [["--ground-ink", "--ground-muted", "--ground-link", "--ground-accent"], SKY],
-    [["--bar-ink", "--bar-muted"], ["--bar", "--bar-raise"]],
-    [["--night-sea-ink", "--night-sea-muted"], ["--night-sea", "--night-sea-mid"]],
-    [["--sheet-ink", "--sheet-muted", "--sheet-link"], [...PAPER, "--panel-edge", "--note"]],
-    [["--action-bright-ink"], ["--action-bright", "--action-bright-press"]],
-    [["--action-deep-ink"], ["--action-deep", "--action-deep-press"]],
-    [["--highlight-ink"], ["--highlight", "--highlight-press"]],
-    [
-      ["--snow"],
-      [
-        "--neighbors-deep",
-        "--gallery-deep",
-        "--furniture-deep",
-        "--clothing-deep",
-        "--recipes-deep",
-        "--starsea-deep",
-        "--currencies-deep",
-        "--shops-deep",
-        "--items-deep",
-      ],
-    ],
-    [
-      [
-        "--neighbors-text",
-        "--gallery-text",
-        "--furniture-text",
-        "--clothing-text",
-        "--recipes-text",
-        "--starsea-text",
-        "--currencies-text",
-        "--shops-text",
-        "--items-text",
-      ],
-      ["--paper", "--panel"],
-    ],
-    [
-      ["--sheet-ink"],
-      [
-        "--neighbors-bright",
-        "--gallery-bright",
-        "--furniture-bright",
-        "--clothing-bright",
-        "--recipes-bright",
-        "--starsea-bright",
-        "--currencies-bright",
-        "--shops-bright",
-        "--items-bright",
-      ],
-    ],
-    [["--rarity-common-ink"], ["--rarity-common"]],
-    [["--sheet-muted", "--sheet-link"], ["--tile", "--sheet-border"]],
-    [["--rarity-rare-ink"], ["--rarity-rare"]],
-    [["--rarity-stellar-ink"], ["--rarity-stellar"]],
+    [["--ink", "--ink-soft", "--lantern-text"], SURFACES],
+    [["--night-ink", "--night-soft"], NIGHT],
+    [["--lantern-ink"], ["--lantern", "--lantern-glow", "--lantern-press"]],
+    [["--pick-ink"], ["--pick"]],
+    [TEXT_HUES, ["--surface", "--ground-deep", "--ground"]],
     [["--tag-positive-ink"], ["--tag-positive"]],
     [["--tag-notice-ink"], ["--tag-notice"]],
     [["--tag-warning-ink"], ["--tag-warning"]],
-    [["--danger"], PAPER],
-    [
-      ["--sheet-ink"],
-      ["--tile", "--tile-pink", "--tile-blue", "--tile-green", "--tile-plum", "--tile-yellow", "--tile-coral"],
-    ],
+    [["--rarity-common-ink"], ["--rarity-common"]],
+    [["--rarity-rare-ink"], ["--rarity-rare"]],
+    [["--rarity-stellar-ink"], ["--rarity-stellar"]],
+    [["--danger"], ["--ground", "--surface", "--ground-deep"]],
+  ];
+  const LIGHT_ONLY_TEXT: [fg: string[], bg: string[]][] = [
+    [["--snow"], DEEP_HUES],
+    [["--ink"], BRIGHT_HUES],
+    [["--ink"], ["--tile", "--tile-pink", "--tile-blue", "--tile-green", "--tile-plum", "--tile-yellow", "--tile-coral"]],
   ];
 
   const UI_PAIRS: [fg: string[], bg: string[]][] = [
-    [["--ground-focus", "--ground-rule-strong"], SKY],
-    [["--sheet-ink", "--line-strong"], ["--sheet", "--paper", "--panel"]],
-    [["--action-bright", "--highlight"], ["--bar"]],
-    [["--action-deep-press"], ["--sheet", "--paper", "--panel"]],
-    [["--hour-on"], ["--sheet", "--panel-edge"]],
+    [["--ground-focus", "--line-strong"], ["--ground", "--ground-deep", "--surface", "--peach"]],
+    [["--lantern", "--lantern-glow"], NIGHT],
+    [["--hour-on"], ["--surface", "--panel-edge"]],
     [
       ["--art-line"],
       [
@@ -199,14 +177,24 @@ describe("token contrast (WCAG AA)", () => {
     ],
   ];
 
-  it("the browser bar color matches --bar", () => {
-    expect(BAR_COLOR).toBe(dark["--bar"]);
-    expect(BAR_COLOR).toBe(light["--bar"]);
+  it("the browser bar color is the night band", () => {
+    expect(BAR_COLOR).toBe(light["--night"]);
+    expect(BAR_COLOR).toBe(dark["--night"]);
+  });
+
+  it("keeps the owner's five colors", () => {
+    expect([light["--night"], light["--lantern"], light["--ground"], light["--ground-deep"], light["--lantern-wash"]]).toEqual([
+      "#171238",
+      "#f5b841",
+      "#f6f1f5",
+      "#ece5ee",
+      "#fdf3dc",
+    ]);
   });
 
   for (const [name, theme] of [
-    ["dark", dark],
     ["light", light],
+    ["dark", dark],
   ] as const) {
     const check = (pairs: [string[], string[]][], min: number) => {
       const fails: string[] = [];
@@ -226,7 +214,7 @@ describe("token contrast (WCAG AA)", () => {
     };
 
     it(`${name}: text on its surface is at least 4.5:1`, () => {
-      expect(check(TEXT_PAIRS, 4.5)).toEqual([]);
+      expect(check(name === "light" ? [...TEXT_PAIRS, ...LIGHT_ONLY_TEXT] : TEXT_PAIRS, 4.5)).toEqual([]);
     });
 
     it(`${name}: focus rings and control edges are at least 3:1`, () => {
@@ -236,11 +224,23 @@ describe("token contrast (WCAG AA)", () => {
 });
 
 describe("share card palette", () => {
-  const css = readFileSync(join(ROOT, "app", "globals.css"), "utf8");
-  const dark = parseBlock(css, ":root");
+  const HEX6 = /^#[0-9a-f]{6}$/;
 
-  it("mirrors the default look's tokens exactly", () => {
-    const drift = Object.entries(CARD_TOKENS).filter(([name, hex]) => dark[`--${name}`]?.toLowerCase() !== hex);
-    expect(drift, "Copy the value from app/globals.css into lib/share-card/palette.ts.").toEqual([]);
+  it("holds its own valid colors", () => {
+    const bad = Object.entries(CARD_TOKENS).filter(([, hex]) => !HEX6.test(hex));
+    expect(bad).toEqual([]);
+  });
+
+  it("keeps card text readable on the card surfaces", () => {
+    const pairs: [string, string][] = [
+      ["ground-ink", "ground"],
+      ["ground-muted", "ground"],
+      ["sheet-ink", "sheet"],
+      ["sheet-muted", "paper"],
+    ];
+    const fails = pairs.filter(
+      ([fg, bg]) => contrast(rgb(CARD_TOKENS[fg as keyof typeof CARD_TOKENS]), rgb(CARD_TOKENS[bg as keyof typeof CARD_TOKENS])) < 4.5,
+    );
+    expect(fails).toEqual([]);
   });
 });

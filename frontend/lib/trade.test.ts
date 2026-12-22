@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { prepareIndex, type IndexEntry } from "./search-index";
-import { checkTrade, pickItems, type TradeDraft } from "./trade";
+import { TRADE_PATH, checkTrade, knownTradeCode, ownCount, pickItems, type TradeDraft } from "./trade";
 
 const DRAFT: TradeDraft = {
   item: "furniture.moon-lamp",
@@ -78,5 +78,25 @@ describe("picking an item", () => {
     expect(pickItems(index, "  ")).toEqual([]);
     expect(pickItems(index, "moon", undefined, 2)).toHaveLength(2);
     expect(pickItems(index, "moon", ["crop"]).map((each) => each.id)).toEqual(["b"]);
+  });
+});
+
+describe("the Trading tab", () => {
+  it("returns people to the tab after signing in", () => {
+    expect(TRADE_PATH).toBe("/market?view=trading");
+  });
+
+  it("knows a Star Code only when it belongs to the server on the tab", () => {
+    expect(knownTradeCode("usa-1234567908", "america")).toBe("USA-1234567908");
+    expect(knownTradeCode("USA-1234567908", "europe")).toBe("");
+    expect(knownTradeCode("", "america")).toBe("");
+    expect(knownTradeCode("not a code", "america")).toBe("");
+  });
+
+  it("counts a person's trades per kind", () => {
+    const listings = [{ kind: "sell" as const }, { kind: "sell" as const }, { kind: "wanted" as const }];
+    expect(ownCount(listings, "sell")).toBe(2);
+    expect(ownCount(listings, "wanted")).toBe(1);
+    expect(ownCount([], "sell")).toBe(0);
   });
 });

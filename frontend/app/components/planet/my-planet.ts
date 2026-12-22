@@ -78,5 +78,5 @@ export function hidePlanetNote(): void {
 }
 
 export function usePlanetNoteHidden(): boolean {
-  return useSyncExternalStore(subscribe, readNoteHidden, () => true);
+  return useSyncExternalStore(subscribe, readNoteHidden, () => false);
 }

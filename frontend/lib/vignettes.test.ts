@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import type { DataTable } from "@/lib/data-tables";
 import {
   fieldLabels,
+  compositeIcons,
   filterTiles,
+  pieceCount,
+  vignetteSize,
   openTileId,
   orderTiles,
   shapeVignettes,
@@ -219,5 +222,63 @@ describe("closing a tile", () => {
     const { closeStep } = await import("./vignettes");
     expect(closeStep("pushed")).toBe("back");
     expect(closeStep("direct")).toBe("replace");
+  });
+});
+
+describe("picture, terrain and release state", () => {
+  const withInfo: DataTable = {
+    title: text("Vignettes"),
+    sections: [
+      {
+        id: "more",
+        title: text("More"),
+        columns: [],
+        rows: [
+          {
+            name: text("Picnic Meadow"),
+            image: "https://cdn.miracleparade.com/icons/vignettes/vignette-5001.webp",
+            terrain: text("Grass"),
+            unlock: text("Lv. 2"),
+            status: "live",
+          },
+          { name: text("Plain") },
+          { name: text("Transit Stop"), image: "https://cdn.miracleparade.com/icons/vignettes/vignette-5017.webp", status: "testMarked" },
+        ],
+      },
+    ],
+  };
+  const tiles = shapeVignettes(withInfo, "eng", () => undefined)[0].tiles;
+
+  it("passes the picture, terrain and unlock level through to the tile", () => {
+    const meadow = tiles.find((tile) => tile.name === "Picnic Meadow");
+    expect(meadow).toMatchObject({
+      image: "https://cdn.miracleparade.com/icons/vignettes/vignette-5001.webp",
+      terrain: "Grass",
+      unlock: "Lv. 2",
+      status: "live",
+    });
+    expect(tiles.find((tile) => tile.name === "Plain")).toMatchObject({ status: "live", terrain: "" });
+    expect(tiles.find((tile) => tile.name === "Plain")?.image).toBeNull();
+  });
+
+  it("leaves out a test-marked Vignette", () => {
+    expect(tiles.map((tile) => tile.name)).toEqual(["Picnic Meadow", "Plain"]);
+  });
+});
+
+describe("vignette cards", () => {
+  it("renders the size from one helper", () => {
+    expect(vignetteSize({ size: "6 x 6" })).toBe("6 x 6");
+  });
+
+  it("counts pieces by quantity", () => {
+    expect(pieceCount({ items: [{ name: "a", qty: 2 }, { name: "b" }] })).toBe(3);
+    expect(pieceCount({ items: [] })).toBe(0);
+  });
+
+  it("builds a composite from up to four distinct piece icons", () => {
+    const items = ["a", "b", "a", "c", "d", "e"].map((icon) => ({ name: icon, icon }));
+    expect(compositeIcons({ items })).toEqual(["a", "b", "c", "d"]);
+    expect(compositeIcons({ items: [{ name: "x" }] })).toEqual([]);
   });
 });

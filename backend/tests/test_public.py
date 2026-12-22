@@ -1,5 +1,6 @@
 import json
 from datetime import timedelta
+from pathlib import Path
 
 import pytest
 from sqlalchemy import select, update
@@ -7,6 +8,7 @@ from sqlalchemy import select, update
 from app.config import Settings
 from app.kinds import ENTITY_KINDS
 from app.models import Entity
+from app.services import datatables
 from app.services import public as public_service
 from app.services.importer import ImportError_, import_data
 from tests.data import HIDDEN_MARKERS, UNNAMED_KEY
@@ -848,6 +850,56 @@ def test_data_tables_are_listed_and_served(db, anon):
     assert anon.get("/api/datasets/achievements").json() == table
 
 
+def test_starsea_call_pools_serve_the_odds_fields(db, anon):
+    seed = json.loads(
+        (Path(__file__).parent.parent / "seed" / "starsea-call-odds.json").read_text("utf8")
+    )
+    galactic = seed["pools"]["pool-10001"]
+    rows = [
+        {
+            "item": [{"ref": row["ref"], "name": {"eng": row["name"]}}],
+            "quality": {"eng": row["quality"]},
+            "duplicate": row["duplicateValue"],
+            "dropRate": row["dropRate"],
+            "duplicateValue": row["duplicateValue"],
+            "rateStatus": row["rateStatus"],
+        }
+        for row in galactic["rows"]
+    ]
+    table = {
+        "title": {"eng": "Starsea Call pools"},
+        "sections": [
+            {
+                "id": "pool-10001",
+                "title": {"eng": "Galactic Dreamseeker"},
+                "columns": [],
+                "ratesSource": galactic["ratesSource"],
+                "rules": galactic["rules"],
+                "rows": rows,
+            }
+        ],
+    }
+    import_data(db, {"format": 1, "entities": [], "datasets": {"starsea-call-pools": table}})
+    db.commit()
+
+    served = anon.get("/v1/datasets/starsea-call-pools").json()
+    pool = served["sections"][0]
+    assert pool["ratesSource"] == "In-game Curio List and Rules screens, checked 2026-12-21"
+    assert pool["rules"]["guarantee"] == {"window": 10, "unit": "call", "tiers": ["set"]}
+    assert [tier["baseRate"] for tier in pool["rules"]["tiers"]] == [7.0, 93.0]
+    assert pool["rules"]["duplicateCurrency"] == {"name": "Curio Cloth", "expires": False}
+    staff = next(
+        row for row in pool["rows"] if row["item"][0]["name"]["eng"] == "Dreamseeker's Staff"
+    )
+    assert (staff["dropRate"], staff["duplicateValue"], staff["rateStatus"]) == (
+        0.6825,
+        15,
+        "confirmed",
+    )
+    assert abs(sum(row["dropRate"] for row in pool["rows"]) - 100) < 0.01
+    assert anon.get("/api/datasets/starsea-call-pools").json() == served
+
+
 def test_clothing_imports_lists_and_has_a_page(db, anon):
     row = {
         "key": "clothing.60372",
@@ -876,7 +928,7 @@ def test_clothing_imports_lists_and_has_a_page(db, anon):
 
 def test_data_tables_are_searchable_and_linked_from_entries(db, anon, seeded):
     table = {
-        "title": {"eng": "Shops"},
+        "title": {"eng": "Market stalls"},
         "sections": [
             {
                 "id": "general",
@@ -892,23 +944,46 @@ def test_data_tables_are_searchable_and_linked_from_entries(db, anon, seeded):
             }
         ],
     }
-    import_data(db, {"format": 1, "entities": [], "datasets": {"shops": table}})
+    import_data(db, {"format": 1, "entities": [], "datasets": {"market-stalls": table}})
     db.commit()
     found = anon.get("/api/datasets/mentions/critter.starlit-koi").json()
     assert [(g["key"], g["section"]["id"], len(g["rows"])) for g in found] == [
-        ("shops", "general", 1)
+        ("market-stalls", "general", 1)
     ]
     assert anon.get("/api/datasets/mentions/critter.nope").json() == []
     hits = anon.get("/api/search", params={"q": "glow"}).json()["data"]
     assert hits == [
         {
-            "key": "shops",
-            "href": "/data/shops#general",
+            "key": "market-stalls",
+            "href": "/systems",
             "name": "Glow Lamp",
-            "description": "Shops · General store",
+            "description": "Market stalls · General store",
         }
     ]
-    assert anon.get("/api/search", params={"q": "shop"}).json()["data"][0]["href"] == "/data/shops"
+    assert anon.get("/api/search", params={"q": "stalls"}).json()["data"][0]["href"] == "/systems"
+
+
+def test_retired_tables_point_search_hits_at_their_new_home():
+    assert datatables.table_path("outfit-sets", "sets") == "/outfit-sets"
+    assert datatables.table_path("greenmarket-crops") == "/greennote#gn-selling"
+    assert datatables.table_path("vignettes", "story") == "/vignettes"
+    assert datatables.table_path("daily-tasks", "mingle") == "/dailies#footprints"
+    assert datatables.table_path("titles") == "/achievements#titles"
+    ranks = "ranks-and-collectibles"
+    assert datatables.table_path(ranks, "tool-skins") == "/items"
+    assert datatables.table_path(ranks, "minicorner-level") == "/minicorner#ranks"
+    assert datatables.table_path("shops", "glenn-offers") == "/shops/glenns-goods#glenn-offers"
+    assert (
+        datatables.table_path("shops", "prize-kiosk-84")
+        == "/shops/galactic-bazaar-prize-kiosk#prize-kiosk-84"
+    )
+    assert datatables.table_path("shops") == "/shops"
+    assert datatables.table_path("currencies") == "/currencies"
+    assert datatables.table_path("item-sources", "labels") == "/items"
+    assert datatables.table_path("rhythm-game", "ranks") == "/beat-boogie#ranks"
+    assert datatables.table_path("neighbor-services", "giftarium") == "/neighbors#services"
+    assert datatables.table_path("traffic-quiz") == "/neighbors/harpeno#data-traffic-quiz"
+    assert datatables.table_path("quests", "planet-memos") == "/memos"
 
 
 GAME_LOCALES = [

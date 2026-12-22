@@ -79,14 +79,21 @@ describe("sitemaps", () => {
     const paths = [
       "/clothing",
       "/news",
-      ...detailPaths({ clothing: ["starry-curls"], news: ["167638"], items: ["shovel"], recipes: ["mount-veggie-mash"] }).filter(isIndexedPath),
+      ...detailPaths({ clothing: ["starry-curls"], items: ["shovel"], recipes: ["mount-veggie-mash"] }).filter(isIndexedPath),
     ];
     const xml = sitemapXml(plain(paths), "jpn", 1)!;
     expect(xml).toContain("https://miracleparade.com/jpn/recipes/mount-veggie-mash");
     expect(xml).toContain("https://miracleparade.com/jpn/clothing</loc>");
     expect(xml).not.toContain("starry-curls");
-    expect(xml).not.toContain("/news/");
     expect(xml).not.toContain("/items/");
+  });
+
+  it("lists every news page by its readable address", () => {
+    const paths = detailPaths({ news: ["season-of-snowfall-is-now-live"], items: ["shovel"] }).filter(isIndexedPath);
+    expect(paths).toEqual(["/news/season-of-snowfall-is-now-live"]);
+    expect(sitemapXml(plain(paths), "eng", 1)).toContain(
+      "<loc>https://miracleparade.com/news/season-of-snowfall-is-now-live</loc>",
+    );
   });
 
   it("does not point crawlers at the all-languages index from robots.txt", () => {
@@ -97,14 +104,14 @@ describe("sitemaps", () => {
   it("gives a page its own modification time and leaves it off pages without one", () => {
     const modified = new Map([
       ["/guides/making-money", "2026-12-01T08:30:00+00:00"],
-      ["/data/crops", "2026-11-20"],
+      ["/gallery/trivia", "2026-11-20"],
     ]);
-    const entries = withLastmod(["/guides/making-money", "/data/crops", "/about", "/tools"], modified);
+    const entries = withLastmod(["/guides/making-money", "/gallery/trivia", "/about", "/tools"], modified);
     const xml = sitemapXml(entries, "eng", 1)!;
     expect(xml).toContain(
       "<loc>https://miracleparade.com/guides/making-money</loc><lastmod>2026-12-01T08:30:00+00:00</lastmod>",
     );
-    expect(xml).toContain("<loc>https://miracleparade.com/data/crops</loc><lastmod>2026-11-20</lastmod>");
+    expect(xml).toContain("<loc>https://miracleparade.com/gallery/trivia</loc><lastmod>2026-11-20</lastmod>");
     expect(xml).toContain("<url><loc>https://miracleparade.com/about</loc></url>");
     expect(xml.match(/<lastmod>/g)).toHaveLength(2);
   });

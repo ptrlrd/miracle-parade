@@ -21,6 +21,8 @@ import { localize } from "@/lib/localize";
 import { currentPath } from "@/lib/moved-routes";
 import { getDataTable } from "@/lib/data-tables";
 import { isletKey, isletPictures, withoutEncounterPrefix } from "@/lib/islets";
+import { isBlueprintId, isHandle } from "@/lib/blueprints";
+import { completeSetPieces } from "@/lib/sets";
 import { VOYAGE_ART_URL } from "@/lib/site";
 import { artSource, type ArtSource } from "@/lib/placeholder-art";
 import {
@@ -79,8 +81,21 @@ export interface CalendarData {
   }[];
 }
 
+export interface NewsKeyDate {
+  label: Localized;
+  start: string;
+  end?: string;
+}
+
+export interface NewsReward {
+  entityId?: string;
+  text?: Localized;
+  amount?: number | string;
+}
+
 export interface NewsItem {
   id: string;
+  slug: string;
   date: string;
   category: "news" | "event" | "notice" | "guide";
   title: Localized;
@@ -89,12 +104,53 @@ export interface NewsItem {
   sourceUrl: string;
   tags: string[];
   publishedAt?: string;
+  publishedUtc?: string;
+  updatedAt?: string;
   curated?: boolean;
+  image: string | null;
+  hasBody: boolean;
+  bodyLocales: Locale[];
+  take: Localized | null;
+  keyDates: NewsKeyDate[];
+  rewards: NewsReward[];
+  related: string[];
+}
+
+export interface NewsDetail extends NewsItem {
+  body: { locale: Locale; html: string } | null;
+}
+
+export function normalizeNewsItem(raw: Partial<NewsItem> & { id: string; date: string }): NewsItem {
+  const published =
+    raw.publishedUtc ??
+    (raw.publishedAt && Number.isFinite(Date.parse(`${raw.publishedAt}Z`))
+      ? new Date(`${raw.publishedAt}Z`).toISOString().replace(".000", "")
+      : `${raw.date}T00:00:00Z`);
+  return {
+    category: "news",
+    title: {},
+    summary: {},
+    officialTitle: "",
+    sourceUrl: "",
+    tags: [],
+    ...raw,
+    slug: raw.slug || raw.id,
+    image: raw.image ?? null,
+    hasBody: raw.hasBody ?? false,
+    bodyLocales: raw.bodyLocales ?? [],
+    take: raw.take && Object.keys(raw.take).length > 0 ? raw.take : null,
+    keyDates: raw.keyDates ?? [],
+    rewards: raw.rewards ?? [],
+    related: raw.related ?? [],
+    publishedUtc: published,
+    updatedAt: raw.updatedAt ?? published,
+  };
 }
 
 export async function getNews(): Promise<NewsItem[]> {
   if (!remote()) return [];
-  const items = (await backendGet<NewsItem[]>("/api/datasets/news")) ?? [];
+  const raw = (await backendGet<(Partial<NewsItem> & { id: string; date: string })[]>("/api/news")) ?? [];
+  const items = raw.map(normalizeNewsItem);
   const stamp = (item: NewsItem) => item.publishedAt ?? item.date;
   return [...items].sort((a, b) => stamp(b).localeCompare(stamp(a)));
 }
@@ -109,8 +165,34 @@ export function distinctNews(items: NewsItem[]): NewsItem[] {
   });
 }
 
-export async function getNewsItem(id: string): Promise<NewsItem | null> {
-  return (await getNews()).find((item) => item.id === id) ?? null;
+export function newsHref(slug: string): string {
+  return `/news/${slug}`;
+}
+
+export async function getNewsItem(ref: string): Promise<NewsItem | null> {
+  const all = await getNews();
+  return (
+    all.find((item) => item.slug === ref) ?? all.find((item) => item.id === ref) ?? null
+  );
+}
+
+export async function getNewsDetail(ref: string, locale: Locale): Promise<NewsDetail | null> {
+  if (!remote()) return null;
+  const detail = await backendGet<NewsDetail>(`/api/news/${encodeURIComponent(ref)}?lang=${locale}`);
+  if (detail) return { ...normalizeNewsItem(detail), body: detail.body ?? null };
+  const listed = await getNewsItem(ref);
+  return listed ? { ...listed, body: null } : null;
+}
+
+export async function getEntitiesByIds(ids: readonly string[]): Promise<Entity[]> {
+  const wanted = [...new Set(ids)];
+  if (wanted.length === 0) return [];
+  if (!remote()) return wanted.flatMap((id) => BY_ID.get(id) ?? []);
+  const found = await withDerivedFields(
+    (await backendGet<Entity[]>(`/api/entities?ids=${wanted.map(encodeURIComponent).join(",")}`)) ?? [],
+  );
+  const byId = new Map(found.map((entity) => [entity.id, entity]));
+  return wanted.flatMap((id) => byId.get(id) ?? []);
 }
 
 export interface OfficialPost {
@@ -138,7 +220,21 @@ export async function listEntitiesFor<K extends EntityKind>(
 ): Promise<EntityByKind[K][]> {
   if (!remote()) return listEntities(kind);
   const path = `/api/${kind}${buildQuery({ langs: locale })}`;
-  return withIsletPictures((await backendGetShared<EntityByKind[K][]>(path)) ?? []);
+  return withDerivedFields((await backendGetShared<EntityByKind[K][]>(path)) ?? []);
+}
+
+export async function backendReachable(): Promise<boolean> {
+  if (!remote()) return true;
+  try {
+    const response = await fetch(`${backendUrl()}/api/health`, {
+      cache: "no-store",
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(1500),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
 }
 
 export async function listEntities<K extends EntityKind>(
@@ -155,7 +251,7 @@ export async function listEntities<K extends EntityKind>(
       limit: opts.limit,
       offset: opts.offset || undefined,
     })}`;
-    return withIsletPictures((await backendGet<EntityByKind[K][]>(path)) ?? []);
+    return withDerivedFields((await backendGet<EntityByKind[K][]>(path)) ?? []);
   }
   let rows: Entity[] = PUBLIC[kind];
   if (opts.category) {
@@ -187,7 +283,7 @@ export async function getEntity<K extends EntityKind>(
 ): Promise<EntityByKind[K] | null> {
   if (remote()) {
     const found = await backendGet<EntityByKind[K]>(`/api/${kind}/${encodeURIComponent(slug)}`);
-    return found ? (await withIsletPictures([found]))[0] : null;
+    return found ? (await withDerivedFields([found]))[0] : null;
   }
   const found = (PUBLIC[kind] as Entity[]).find((e) => e.slug === slug);
   return (found as EntityByKind[K] | undefined) ?? null;
@@ -217,6 +313,34 @@ export async function hasEntityPage(segment: DetailSegment, slug: string): Promi
   return SEGMENT_KINDS[segment].some((kind) =>
     (PUBLIC[kind] as Entity[]).some((e) => e.slug === slug),
   );
+}
+
+const PAGE_CHECK_MS = 30_000;
+const PAGE_CHECK_MAX = 500;
+const pageChecks = new Map<string, { at: number; found: boolean }>();
+
+async function pageExists(path: string): Promise<boolean> {
+  const held = pageChecks.get(path);
+  if (held && Date.now() - held.at < PAGE_CHECK_MS) return held.found;
+  const found = (await backendGetFresh(path)) !== null;
+  if (pageChecks.size >= PAGE_CHECK_MAX) pageChecks.clear();
+  pageChecks.set(path, { at: Date.now(), found });
+  return found;
+}
+
+export async function hasBlueprintPage(id: string): Promise<boolean> {
+  if (!remote() || !isBlueprintId(id)) return false;
+  return pageExists(`/api/editor/blueprints/${id.toLowerCase()}`);
+}
+
+export async function hasCollectionPage(id: string): Promise<boolean> {
+  if (!remote() || !isBlueprintId(id)) return false;
+  return pageExists(`/api/editor/blueprints/collections/${id.toLowerCase()}`);
+}
+
+export async function hasCreatorPage(handle: string): Promise<boolean> {
+  if (!remote() || !isHandle(handle.toLowerCase())) return false;
+  return pageExists(`/api/editor/blueprints/creators/${handle.toLowerCase()}`);
 }
 
 export type SectionCounts = Partial<Record<RouteSegment, number>>;
@@ -254,7 +378,18 @@ const MISSING_NAMES: Readonly<Record<string, Localized>> = {
   "planetoid.starsea": { jpn: "星の海のスターランド" },
 };
 
-async function withIsletPictures<T extends Entity>(list: T[]): Promise<T[]> {
+async function withCompleteSets<T extends Entity>(list: T[]): Promise<T[]> {
+  if (!list.some((entity) => entity.kind === "furniture-set")) return list;
+  const table = await getDataTable("furniture-sets");
+  return list.map((entity) =>
+    entity.kind === "furniture-set"
+      ? { ...entity, pieces: completeSetPieces(entity.pieces, table, entity.name.eng) }
+      : entity,
+  );
+}
+
+async function withDerivedFields<T extends Entity>(source: T[]): Promise<T[]> {
+  const list = await withCompleteSets(source);
   if (!list.some((entity) => entity.kind === "islet" || entity.id in MISSING_NAMES)) return list;
   const pictures = list.some((entity) => entity.kind === "islet")
     ? isletPictures(await getDataTable("islets"), VOYAGE_ART_URL)
@@ -287,7 +422,7 @@ export async function resolveRefs<K extends EntityKind>(
   if (remote()) {
     if (refs.length === 0) return [];
     const ids = refs.map((ref) => encodeURIComponent(ref.id)).join(",");
-    const found = await withIsletPictures((await backendGet<Entity[]>(`/api/entities?ids=${ids}`)) ?? []);
+    const found = await withDerivedFields((await backendGet<Entity[]>(`/api/entities?ids=${ids}`)) ?? []);
     const byId = new Map(found.map((entity) => [entity.id, entity]));
     return refs.flatMap((ref) => {
       const entity = byId.get(ref.id);
@@ -343,7 +478,7 @@ export async function getBacklinks(ref: EntityRef): Promise<BacklinkGroup[]> {
     const path = `/api/${ref.kind}/${encodeURIComponent(ref.id)}/backlinks`;
     const groups = (await backendGet<BacklinkGroup[]>(path)) ?? [];
     return Promise.all(
-      groups.map(async (group) => ({ ...group, entities: await withIsletPictures(group.entities) })),
+      groups.map(async (group) => ({ ...group, entities: await withDerivedFields(group.entities) })),
     );
   }
   const has = (refs: readonly EntityRef[]) => refs.some((r) => sameRef(r, ref));

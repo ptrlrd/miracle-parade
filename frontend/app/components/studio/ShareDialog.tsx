@@ -145,7 +145,7 @@ export function ShareDialog({
     <StudioDialog title={t("share.title")} onClose={onClose} wide>
       <div className="grid gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-5">
         <div className="min-w-0">
-          <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-tile border-[3px] border-paper bg-panel">
+          <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-tile border border-line bg-panel">
             {card ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={card.src} alt={t("share.cardAlt", { name: title })} className="size-full object-contain" />
@@ -189,7 +189,7 @@ export function ShareDialog({
               value={post}
               rows={5}
               onChange={(event) => setPost(event.target.value)}
-              className="block w-full resize-y rounded-ctl border-2 border-line bg-paper px-3.5 py-2.5 text-small text-ink transition-colors duration-150 hover:border-line-strong"
+              className="block w-full resize-y rounded-ctl border border-line-strong bg-paper px-3.5 py-2.5 text-small text-ink transition-colors duration-150 hover:border-line-strong"
             />
           </div>
           <div>

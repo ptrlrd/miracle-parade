@@ -5,6 +5,9 @@ import { isPageRoute } from "@/lib/route-table";
 import { currentPath, MOVED_ROUTES, movedRules } from "@/lib/moved-routes";
 import { readCardPath } from "@/lib/share-card/url";
 
+const REDEEM_GUIDE_ADDRESS = "/guides/redeem-codes";
+const RETIRED_GUIDE_ADDRESSES = [REDEEM_GUIDE_ADDRESS, "/guides/neighbor-gift-strategy", "/guides/things-the-game-doesnt-tell-you-2"];
+
 function redirectFor(url: string): string | null {
   const [path, query] = url.split("?");
   for (const rule of movedRules()) {
@@ -22,6 +25,12 @@ describe("moved addresses", () => {
     expect(redirectFor("/tools/market-board")).toBe("/market");
     expect(redirectFor("/blueprints")).toBe("/minicorner");
     expect(redirectFor("/blueprints/abc")).toBe("/minicorner/abc");
+  });
+
+  it("sends the short catch records address to the tool", () => {
+    expect(redirectFor("/catch-records")).toBe("/tools/catch-records");
+    expect(redirectFor("/fra/catch-records")).toBe("/fra/tools/catch-records");
+    expect(redirectFor("/eng/catch-records")).toBe("/tools/catch-records");
   });
 
   it("keeps the language prefix", () => {
@@ -59,6 +68,42 @@ describe("moved addresses", () => {
 
   it("only ever redirects to a page that exists", () => {
     for (const [, to] of MOVED_ROUTES) expect(isPageRoute(to), to).toBe(true);
-    for (const [from] of MOVED_ROUTES) expect(isPageRoute(from), from).toBe(false);
+    for (const [from] of MOVED_ROUTES.filter(([from]) => !RETIRED_GUIDE_ADDRESSES.includes(from))) {
+      expect(isPageRoute(from), from).toBe(false);
+    }
+  });
+
+  it("sends the redeem codes guide to its own address in one hop for every spelling", () => {
+    expect(redirectFor("/guides/redeem-codes")).toBe("/redeemable-codes");
+    expect(redirectFor("/guides/redeem-codes?x=1")).toBe("/redeemable-codes?x=1");
+    expect(redirectFor("/fra/guides/redeem-codes")).toBe("/fra/redeemable-codes");
+    expect(redirectFor("/jpn/guides/redeem-codes?x=1")).toBe("/jpn/redeemable-codes?x=1");
+    expect(redirectFor("/eng/guides/redeem-codes")).toBe("/redeemable-codes");
+    expect(redirectFor("/guides/redeem-codes-extra")).toBeNull();
+    expect(redirectFor("/guides/farming")).toBeNull();
+    expect(isPageRoute("/redeemable-codes")).toBe(true);
+  });
+
+  it("rewrites links written with the old address", () => {
+    expect(currentPath("/guides/redeem-codes")).toBe("/redeemable-codes");
+    expect(currentPath("/guides/farming")).toBe("/guides/farming");
+  });
+
+  it("sends each merged guide to the guide that took it over, in every spelling", () => {
+    const merges = [
+      ["neighbor-gift-strategy", "neighbor-gift-guide"],
+      ["things-the-game-doesnt-tell-you-2", "things-the-game-doesnt-tell-you"],
+    ];
+    for (const [old, merged] of merges) {
+      expect(redirectFor(`/guides/${old}`)).toBe(`/guides/${merged}`);
+      expect(redirectFor(`/eng/guides/${old}`)).toBe(`/guides/${merged}`);
+      expect(redirectFor(`/jpn/guides/${old}`)).toBe(`/jpn/guides/${merged}`);
+      expect(redirectFor(`/deu/guides/${old}?x=1`)).toBe(`/deu/guides/${merged}?x=1`);
+      expect(currentPath(`/guides/${old}`)).toBe(`/guides/${merged}`);
+      expect(isPageRoute(`/guides/${merged}`)).toBe(true);
+      expect(redirectFor(`/guides/${merged}`)).toBeNull();
+    }
+    expect(redirectFor("/guides/things-the-game-doesnt-tell-you")).toBeNull();
+    expect(redirectFor("/guides/neighbor-gift-guide")).toBeNull();
   });
 });

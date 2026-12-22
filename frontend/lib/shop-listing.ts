@@ -15,6 +15,8 @@ export interface ShopListing {
   currency: string;
   currencyKey: string;
   temporary: boolean;
+  level?: number;
+  limit?: number;
 }
 
 function isLocalized(cell: DataCell): cell is Localized {
@@ -52,6 +54,8 @@ function listingFor(
     currency,
     currencyKey: row.currency.eng ?? currency,
     temporary: TEMPORARY_SECTION.test(sectionId),
+    ...(typeof row.level === "number" ? { level: row.level } : {}),
+    ...(typeof row.limit === "number" ? { limit: row.limit } : {}),
   };
 }
 
@@ -120,4 +124,11 @@ export function doughPrices(table: DataTable | null | undefined, locale: Locale)
     if (price !== null) prices.set(ref, price);
   }
   return prices;
+}
+
+export function purchaseTerms(listing: Pick<ShopListing, "level" | "limit">): { level?: number; limit?: number } {
+  return {
+    ...(listing.level !== undefined && listing.level > 1 ? { level: listing.level } : {}),
+    ...(listing.limit !== undefined && listing.limit > 1 ? { limit: listing.limit } : {}),
+  };
 }

@@ -5,10 +5,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { Download } from "lucide-react";
 import { TextInput, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { iconTile, type IconEntry, type IconTile } from "@/lib/image-gallery";
+import { iconTile, shownInGroup, type IconEntry, type IconKind, type IconTile } from "@/lib/image-gallery";
 import { normalizeQuery } from "@/lib/search-index";
 import { PUBLIC_API_URL } from "@/lib/site";
-import type { EntityKind } from "@/types/game-data";
 
 type Load =
   | { status: "idle" | "loading" | "failed" }
@@ -68,11 +67,13 @@ export function IconGroup({
   title,
   count,
   initial,
+  open,
 }: {
-  kind: EntityKind;
+  kind: IconKind;
   title: string;
   count: number;
   initial?: IconTile[];
+  open?: boolean;
 }) {
   const t = useTranslations("images");
   const locale = useLocale();
@@ -93,7 +94,7 @@ export function IconGroup({
       .then((entries: IconEntry[]) =>
         setLoad({
           status: "ready",
-          tiles: entries.filter((entry) => entry.page).map(iconTile),
+          tiles: entries.filter(shownInGroup).map(iconTile),
         }),
       )
       .catch(() => setLoad({ status: "failed" }));
@@ -110,7 +111,7 @@ export function IconGroup({
   return (
     <details
       name={DRAWER_GROUP}
-      open={Boolean(initial)}
+      open={open ?? Boolean(initial)}
       onToggle={(event) => {
         const drawer = event.currentTarget;
         if (!drawer.open) return;

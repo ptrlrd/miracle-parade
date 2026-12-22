@@ -180,7 +180,7 @@ export function MarketShareCard({
       )}
       <div
         className={cn(
-          "relative w-full overflow-hidden rounded-tile border-[3px] border-paper bg-panel",
+          "relative w-full overflow-hidden rounded-tile border border-line bg-panel",
           format === "wide" ? "aspect-[1200/630] max-w-[34rem]" : "aspect-[1080/1350] max-w-[22rem]",
         )}
       >

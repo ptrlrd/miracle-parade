@@ -29,6 +29,7 @@ import {
 } from "@/lib/editor-api";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { PACIFIC_ZONE } from "@/lib/pacific";
 import { CRITTER_CATEGORIES, type CritterCategory } from "@/types/game-data";
 
 type Filter = "all" | CritterCategory;
@@ -44,14 +45,14 @@ function useSize(): (size: number) => string {
   return (size) => format.number(size, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 }
 
-function useDay(): (date: string) => string {
+function useDay(): (instant: string) => string {
   const format = useSiteFormatter();
-  return (date) =>
-    format.dateTime(new Date(`${date}T00:00:00Z`), {
+  return (instant) =>
+    format.dateTime(new Date(instant), {
       month: "short",
       day: "numeric",
       year: "numeric",
-      timeZone: "UTC",
+      timeZone: PACIFIC_ZONE,
     });
 }
 
@@ -143,7 +144,7 @@ function SubmitForm({
           {chosen ? (
             <div className={labelClasses}>
               <span id={`${uid}-creature`}>{t("creature")}</span>
-              <span className="flex min-w-0 items-center gap-2 rounded-ctl border-2 border-line bg-paper p-1.5">
+              <span className="flex min-w-0 items-center gap-2 rounded-ctl border border-line-strong bg-paper p-1.5">
                 <IconTile entity={chosen.art} size="sm" className="flex-none" />
                 <span className="min-w-0 flex-1 text-small font-extrabold break-words">{chosen.name}</span>
                 <Button
@@ -183,7 +184,7 @@ function SubmitForm({
                         setChosen(creature);
                         setNotice(null);
                       }}
-                      className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-ctl border-2 border-line bg-chip p-1.5 text-left transition-colors duration-150 hover:border-line-strong"
+                      className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-ctl border border-line-strong bg-chip p-1.5 text-left transition-colors duration-150 hover:border-line-strong"
                     >
                       <IconTile entity={creature.art} size="xs" className="flex-none" />
                       <span className="min-w-0 text-small font-bold break-words">{creature.name}</span>
@@ -286,7 +287,7 @@ function TopTen({
           <span className="w-6 flex-none text-fine font-extrabold text-muted tabular-nums">{at + 1}</span>
           <span className="font-extrabold tabular-nums">{t("cm", { size: size(record.sizeCm) })}</span>
           <span className="min-w-0 break-words">{record.name ?? t("anonymousName")}</span>
-          <span className="text-fine text-muted">{day(record.caughtOn)}</span>
+          <span className="text-fine text-muted">{day(record.caughtAt)}</span>
           {admin && (
             <span className="ml-auto">
               <ConfirmButton
@@ -378,7 +379,6 @@ export function CatchRecords({ creatures }: { creatures: RecordCreature[] }) {
         <LeafHeading
           id={`${uid}-board`}
           title={t("board")}
-          tone="gallery"
           variant="article"
           className="mb-0"
           action={
@@ -412,7 +412,7 @@ export function CatchRecords({ creatures }: { creatures: RecordCreature[] }) {
             <p role="alert" className="text-small">
               {fb("unreachable")}
             </p>
-            <Button variant="secondary" size="sm" className="min-h-11" onClick={reload}>
+            <Button variant="secondary" size="compact" onClick={reload}>
               {fb("retry")}
             </Button>
           </div>
@@ -449,7 +449,7 @@ export function CatchRecords({ creatures }: { creatures: RecordCreature[] }) {
                         </Link>
                       </h3>
                       <p className="text-fine text-muted">
-                        {record.name ?? t("anonymousName")} · {day(record.caughtOn)}
+                        {record.name ?? t("anonymousName")} · {day(record.caughtAt)}
                       </p>
                     </div>
                     <span className="flex-none font-display text-lead font-extrabold tabular-nums">
@@ -459,8 +459,7 @@ export function CatchRecords({ creatures }: { creatures: RecordCreature[] }) {
                   <div>
                     <Button
                       variant="quiet"
-                      size="sm"
-                      className="min-h-11"
+                      size="compact"
                       aria-expanded={shown}
                       onClick={() => setOpen(shown ? null : record.creature.id)}
                     >
@@ -483,7 +482,7 @@ export function CatchRecords({ creatures }: { creatures: RecordCreature[] }) {
       </section>
 
       <section aria-labelledby={`${uid}-yours`} className="panel flex flex-col gap-3">
-        <LeafHeading id={`${uid}-yours`} title={t("yours")} tone="gallery" className="mb-0" />
+        <LeafHeading id={`${uid}-yours`} title={t("yours")} className="mb-0" />
         <details className="group rounded-ctl bg-note">
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3.5 font-display font-extrabold [&::-webkit-details-marker]:hidden">
             <ChevronDown

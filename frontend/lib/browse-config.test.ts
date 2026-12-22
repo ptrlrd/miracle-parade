@@ -288,6 +288,77 @@ describe("item list", () => {
   });
 });
 
+describe("tool skins in the item list", () => {
+  const named = (slug: string, name: string, category: ItemCategory = "tool"): Item => ({
+    ...item(slug, category, null, null),
+    name: { eng: name },
+  });
+  const catalog = [
+    named("shovel", "Shovel"),
+    named("net", "Insect Net"),
+    named("mattock", "Mattock"),
+    named("foligree-shovel", "Foligree Shovel"),
+    named("starry-shovel", "Starry Night Shovel"),
+    named("starry-net", "Starry Night Insect Net"),
+    named("seeds", "Seeds", "farming"),
+  ];
+  const byId = new Map(catalog.map((entry) => [entry.id, entry]));
+  const ctx: BrowseContext = {
+    locale: "eng",
+    t: (key, values) => (values ? `${key}:${JSON.stringify(values)}` : key),
+    get: (ref) => byId.get(ref.id),
+    all: catalog,
+    toolSkins: {
+      baseOf: new Map([
+        ["item.foligree-shovel", "item.shovel"],
+        ["item.starry-shovel", "item.shovel"],
+        ["item.starry-net", "item.net"],
+      ]),
+      skinsOf: new Map([
+        ["item.shovel", ["item.foligree-shovel", "item.starry-shovel"]],
+        ["item.net", ["item.starry-net"]],
+      ]),
+    },
+  };
+  const { config, items } = buildBrowseData(DIRECTORIES.items, catalog, ctx);
+  const inCategory = (category: string) =>
+    applyState(items, { ...defaultState(config), facets: { category: [category] } }, config).items.map(
+      (entry) => entry.slug,
+    );
+
+  it("lists base tools only under the Tool category and counts just those", () => {
+    expect(inCategory("tool")).toEqual(["shovel", "net", "mattock"]);
+    const counts = applyState(items, defaultState(config), config).counts;
+    expect(counts.category.tool).toBe(3);
+  });
+
+  it("never lists a skin as its own entry, however the list is sorted, and counts base items only", () => {
+    for (const sort of config.sorts.map((entry) => entry.key)) {
+      const listed = applyState(items, { ...defaultState(config), sort }, config).items.map((entry) => entry.slug);
+      expect(listed.sort()).toEqual(["mattock", "net", "seeds", "shovel"]);
+    }
+    expect(applyState(items, defaultState(config), config).items).toHaveLength(4);
+    expect(inCategory("farming")).toEqual(["seeds"]);
+  });
+
+  it("still finds a skin by name, labeled with its tool", () => {
+    const found = applyState(items, { ...defaultState(config), q: "foligree" }, config).items;
+    expect(found.map((entry) => entry.slug)).toEqual(["foligree-shovel"]);
+    expect(found[0].fields.skinOf).toEqual({ type: "text", text: 'browse.skinOf:{"name":"Shovel"}' });
+    const inTools = applyState(items, { ...defaultState(config), q: "shovel", facets: { category: ["tool"] } }, config);
+    expect(inTools.items.map((entry) => entry.slug).sort()).toEqual(["foligree-shovel", "shovel", "starry-shovel"]);
+  });
+
+  it("notes the skin count on a tool and the tool on a skin", () => {
+    const field = (slug: string, key: string) => items.find((entry) => entry.slug === slug)?.fields[key];
+    expect(field("shovel", "skins")).toEqual({ type: "text", text: 'browse.skinCount:{"count":2}' });
+    expect(field("net", "skins")).toEqual({ type: "text", text: 'browse.skinCount:{"count":1}' });
+    expect(field("mattock", "skins")).toEqual({ type: "none" });
+    expect(field("foligree-shovel", "skinOf")).toEqual({ type: "text", text: 'browse.skinOf:{"name":"Shovel"}' });
+    expect(field("shovel", "skinOf")).toEqual({ type: "none" });
+  });
+});
+
 describe("furniture types", () => {
   const typed = (category: string, subCategory?: string, deu?: string) =>
     ({
@@ -446,5 +517,87 @@ describe("Omnidex list", () => {
   it("recognizes cooking recipes only", () => {
     expect(listedIn("gallery", { kind: "recipe", id: "recipe.furniture-card" })).toBe(false);
     expect(listedIn("recipes", { kind: "recipe", id: "recipe.furniture-card" })).toBe(true);
+  });
+});
+
+describe("tag filters on clothing and furniture lists", () => {
+  const piece = (id: string, colors: string[], styles: string[]) =>
+    ({
+      id: `clothing.${id}`,
+      kind: "clothing",
+      slug: id,
+      catalogNo: Number(id),
+      name: { eng: `Piece ${id}` },
+      description: {},
+      visibility: "public",
+      category: "top",
+      sellPrice: { value: null },
+      slot: { value: "clothing:top" },
+      subType: { value: id === "1" ? "clothing:outerwear" : "clothing:shirt" },
+      colors: { value: colors },
+      styles: { value: styles },
+    }) as unknown as import("@/types/game-data").Clothing;
+  const ctx: BrowseContext = {
+    locale: "eng",
+    t: (key) => key,
+    get: () => undefined,
+    all: [],
+    tags: new Map([
+      ["color:gray", { id: "color:gray", family: "color", name: { eng: "Gray" } }],
+      ["color:white", { id: "color:white", family: "color", name: { eng: "White" } }],
+      ["style:cool", { id: "style:cool", family: "style", name: { eng: "Cool" } }],
+      ["style:romantic", { id: "style:romantic", family: "style", name: { eng: "Romantic" } }],
+    ]),
+  };
+  const data = buildBrowseData(DIRECTORIES.clothing as DirectoryDef<Entity>, [
+    piece("1", ["color:gray"], ["style:cool"]),
+    piece("2", ["color:white", "color:gray"], ["style:romantic"]),
+  ], ctx);
+
+  it("offers each color, style and type the pieces carry, named from the dictionary", () => {
+    const option = (key: string) => data.config.facets.find((f) => f.key === key)?.options;
+    expect(option("color")).toEqual([
+      { value: "gray", label: "Gray" },
+      { value: "white", label: "White" },
+    ]);
+    expect(option("style")).toEqual([
+      { value: "cool", label: "Cool" },
+      { value: "romantic", label: "Romantic" },
+    ]);
+    expect(option("type")?.map((o) => o.value)).toEqual(["outerwear", "shirt", "top"]);
+  });
+
+  it("filters the list by a color from the address", () => {
+    const state = parseState("color=white", data.config);
+    const { items } = applyState(data.items, state, data.config, "eng");
+    expect(items.map((item) => item.id)).toEqual(["clothing.2"]);
+    const both = parseState("color=gray&style=cool", data.config);
+    expect(applyState(data.items, both, data.config, "eng").items.map((item) => item.id)).toEqual(["clothing.1"]);
+  });
+});
+
+describe("the house request filter on furniture", () => {
+  const stool = (id: string) =>
+    ({ id: `furniture.${id}`, slug: id, kind: "furniture", catalogNo: Number(id), name: { eng: id }, description: { eng: "" }, visibility: "public", category: "basic", setTheme: { value: null }, size: { value: null }, sellPrice: { value: 1 } }) as unknown as Furniture;
+  const neighbor = (id: string, kind: "potted" | "table", pieces: string[]) =>
+    ({ id: `neighbor.${id}`, kind: "neighbor", houseRequest: { value: { category: { kind, qualifying: pieces.map((piece) => ({ kind: "furniture", id: `furniture.${piece}` })) } } } }) as unknown as Entity;
+  const build = (all: Entity[]) =>
+    buildBrowseData(
+      DIRECTORIES.furniture,
+      [stool("1"), stool("2"), stool("3")],
+      { locale: "eng", t: (key) => key, get: () => undefined, all },
+    );
+
+  it("offers only the request kinds some Neighbor asks for and tags the qualifying pieces", () => {
+    const { config, items } = build([neighbor("1", "potted", ["1", "2"]), neighbor("2", "table", ["2"])] as Entity[]);
+    const facet = config.facets.find((each) => each.key === "request");
+    expect(facet?.options.map((option) => option.value)).toEqual(["potted", "table"]);
+    const kinds = Object.fromEntries(items.map((item) => [item.id, item.facets.request ?? []]));
+    expect(kinds).toEqual({ "furniture.1": ["potted"], "furniture.2": ["potted", "table"], "furniture.3": [] });
+  });
+
+  it("offers nothing when no Neighbor has a request yet", () => {
+    const { config } = build([]);
+    expect(config.facets.find((each) => each.key === "request")?.options ?? []).toEqual([]);
   });
 });

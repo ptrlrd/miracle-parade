@@ -52,6 +52,12 @@ describe("language alternates", () => {
     expect(alternatesFor("/gallery/starlit-koi", "eng")).toEqual({ canonical: "/gallery/starlit-koi" });
   });
 
+  it("gives the redeemable codes page its own canonical in every language", () => {
+    expect(alternatesFor("/redeemable-codes", "eng")?.canonical).toBe("/redeemable-codes");
+    expect(alternatesFor("/redeemable-codes", "fra")).toEqual({ canonical: "/fra/redeemable-codes" });
+    expect(localePath("/redeemable-codes", "jpn")).toBe("/jpn/redeemable-codes");
+  });
+
   it("keeps English unprefixed and prefixes the rest", () => {
     expect(localePath("/", "eng")).toBe("/");
     expect(LOCALES.filter((locale) => locale !== "eng").map((locale) => localePath("/", locale))).toEqual(

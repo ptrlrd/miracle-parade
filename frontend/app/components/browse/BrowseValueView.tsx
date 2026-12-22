@@ -71,7 +71,7 @@ function NeedPills({ needs, className }: { needs: BrowseNeed[]; className?: stri
       {needs.map((need, at) => (
         <li
           key={at}
-          className="inline-flex min-h-7 items-center gap-1 rounded-full border-2 border-line bg-chip px-2 text-fine leading-tight font-bold"
+          className="inline-flex min-h-7 items-center gap-1 rounded-ctl border-2 border-line bg-chip px-2 text-fine leading-tight font-bold"
         >
           {needSequence(need.parts).map((token, index) =>
             token.type === "either" ? (
@@ -123,8 +123,13 @@ function NeedsView({
     return (
       <span className="flex w-full min-w-0 flex-col">
         {shown.map((need, at) => (
-          <span key={at} aria-hidden className="flex items-baseline justify-between gap-1.5">
-            <span className="truncate">{need.parts.map((part) => part.label).join(t("either"))}</span>
+          <span key={at} aria-hidden className="flex items-center justify-between gap-1.5">
+            <span className="flex min-w-0 items-center gap-1">
+              {need.parts[0]?.art && (
+                <SpecimenArt source={need.parts[0].art} className="size-[1.125rem] shrink-0" />
+              )}
+              <span className="truncate">{need.parts.map((part) => part.label).join(t("either"))}</span>
+            </span>
             {need.qty > 1 && <span className="shrink-0 font-extrabold text-ink tabular-nums">×{need.qty}</span>}
           </span>
         ))}
@@ -143,7 +148,7 @@ function NeedsView({
       {pictured.length > 0 && (
         <span aria-hidden className="flex shrink-0 -space-x-1">
           {pictured.map((art, at) => (
-            <SpecimenArt key={at} source={art} className="size-[1.125rem] rounded-full" />
+            <SpecimenArt key={at} source={art} className="size-[1.125rem] rounded-ctl" />
           ))}
         </span>
       )}

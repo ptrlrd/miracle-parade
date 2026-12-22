@@ -1,5 +1,6 @@
 "use client";
 
+import { trapTab } from "@/lib/focus-trap";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -42,6 +43,7 @@ export function StudioDialog({
     <dialog
       ref={ref}
       aria-labelledby={`${id}title`}
+      onKeyDown={(event) => trapTab(event, ref.current)}
       onCancel={(event) => {
         event.preventDefault();
         closing.current();
@@ -63,7 +65,7 @@ export function StudioDialog({
           type="button"
           aria-label={t("close")}
           onClick={() => closing.current()}
-          className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-raise"
+          className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-ctl text-ink transition-colors duration-150 hover:bg-raise"
         >
           <X aria-hidden className="size-5" strokeWidth={2.5} />
         </button>

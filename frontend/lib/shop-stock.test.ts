@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DataTable } from "@/lib/data-tables";
-import { shelfTitle, shopShelves } from "./shop-stock";
+import { shelfTitle, shopShelves, stockSummary } from "./shop-stock";
 
 const section = (id: string) => ({ id, title: { eng: id }, columns: [], rows: [] });
 const table: DataTable = {
@@ -37,5 +37,26 @@ describe("shelfTitle", () => {
       "Bazaar style (instrument and entertainment)",
     );
     expect(shelfTitle("Kiosque : Mobilier & décoration", "fra")).toBe("Mobilier & décoration");
+  });
+});
+
+describe("stockSummary", () => {
+  const priced = (price: number, currency: string) => ({ item: [], price, currency: { eng: currency } });
+
+  it("counts the rows and gives the cheapest and dearest price per currency", () => {
+    const sections = [
+      { ...section("a"), rows: [priced(20, "Dough"), priced(2700, "Dough"), priced(50, "Footprint")] },
+      { ...section("b"), rows: [priced(5, "Dough")] },
+    ];
+    const summary = stockSummary(sections, "eng");
+    expect(summary.count).toBe(4);
+    expect(summary.ranges).toEqual([
+      { currency: "Dough", currencyKey: "Dough", min: 5, max: 2700 },
+      { currency: "Footprint", currencyKey: "Footprint", min: 50, max: 50 },
+    ]);
+  });
+
+  it("has no ranges for an empty shop", () => {
+    expect(stockSummary([], "eng")).toEqual({ count: 0, ranges: [] });
   });
 });

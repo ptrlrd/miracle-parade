@@ -9,6 +9,8 @@ export interface TabGroup {
 
 type Tabbed = BrowseCard & { facets?: Record<string, string[]> };
 
+const tabOf = (item: Tabbed, tabFacet: string) => item.tab ?? item.facets?.[tabFacet]?.[0];
+
 export function groupByTab(
   items: readonly BrowseCard[],
   config: BrowseConfig,
@@ -24,7 +26,7 @@ export function groupByTab(
   );
   const groups: TabGroup[] = [];
   for (const item of items as readonly Tabbed[]) {
-    const tab = item.facets?.[bar.tabFacet]?.[0];
+    const tab = tabOf(item, bar.tabFacet);
     if (tab === undefined) return null;
     const last = groups.at(-1);
     if (last && last.tab === tab) {

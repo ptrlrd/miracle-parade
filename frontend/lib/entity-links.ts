@@ -1,9 +1,11 @@
 import { COMMUNITY_ROOT, communityPageHref } from "@/lib/community";
 import { inspoCardPath } from "@/lib/inspo";
+import { REDEEM_GUIDE_SLUG } from "@/lib/redeem-codes";
 import type { EntityKind } from "@/types/game-data";
 
 export const CHEF_LEVELS_PATH = "/recipes/by-chef-level";
-export const SECTION_PAGES: ReadonlySet<string> = new Set([CHEF_LEVELS_PATH]);
+export const TRIVIA_HREF = "/gallery/trivia";
+export const SECTION_PAGES: ReadonlySet<string> = new Set([CHEF_LEVELS_PATH, TRIVIA_HREF]);
 
 export const ROUTE_SEGMENTS = [
   "neighbors",
@@ -155,7 +157,7 @@ export function kindHref(kind: EntityKind): string {
 }
 
 export function entityPath(entity: PageLink): string {
-  if (entity.kind === "guide") return `/guides/${entity.slug}`;
+  if (entity.kind === "guide") return entity.slug === REDEEM_GUIDE_SLUG ? "/redeemable-codes" : `/guides/${entity.slug}`;
   if (entity.kind === "page") {
     return entity.sectionSlug ? communityPageHref(entity.sectionSlug, entity.slug) : COMMUNITY_ROOT;
   }
@@ -194,9 +196,11 @@ export function catalogCode(entity: { kind: EntityKind; catalogNo: number }): st
 export const NAV_SECTIONS = [
   { key: "neighbors", href: "/neighbors" },
   { key: "npcs", href: "/npcs" },
+  { key: "memos", href: "/memos" },
   { key: "gallery", href: "/gallery" },
   { key: "furniture", href: "/furniture" },
   { key: "furniture-sets", href: "/furniture-sets" },
+  { key: "vignettes", href: "/vignettes" },
   { key: "clothing", href: "/clothing" },
   { key: "outfit-sets", href: "/outfit-sets" },
   { key: "recipes", href: "/recipes" },
@@ -207,10 +211,10 @@ export const NAV_SECTIONS = [
   { key: "shops", href: "/shops" },
   { key: "market", href: "/market" },
   { key: "currencies", href: "/currencies" },
+  { key: "beat-boogie", href: "/beat-boogie" },
   { key: "calendar", href: "/calendar" },
   { key: "news", href: "/news" },
   { key: "systems", href: "/systems" },
-  { key: "data", href: "/data" },
   { key: "images", href: "/images" },
   { key: "guides", href: "/guides" },
   { key: "tools", href: "/tools" },

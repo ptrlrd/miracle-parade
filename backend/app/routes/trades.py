@@ -7,9 +7,18 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_session
-from app.deps import read_limiter, require_actor, require_writer_request, write_limiter
-from app.services import notify, trades
-from app.services.editing import Actor
+from app.deps import (
+    Principal,
+    check_csrf,
+    client_address,
+    get_principal,
+    read_limiter,
+    require_actor,
+    require_writer_request,
+    write_limiter,
+)
+from app.services import market, notify, trades
+from app.services.editing import Actor, Forbidden
 
 router = APIRouter(prefix="/api/editor/trades", tags=["trades"])
 
@@ -27,6 +36,13 @@ class ListingIn(BaseModel):
     price: StrictInt | None = None
     server: Server
     star_code: str = Field(alias="starCode", max_length=60)
+    note: str = Field("", max_length=600)
+
+
+class ReportIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    reason: Literal["not_in_game", "rude_note", "wrong_code", "other"]
     note: str = Field("", max_length=600)
 
 
@@ -94,3 +110,56 @@ def remove(
 ) -> dict[str, Any]:
     trades.remove_listing(db, actor, listing_id)
     return {"removed": str(listing_id)}
+
+
+@router.post(
+    "/{listing_id}/report",
+    description="Report a trade listing for a reason. Three reports from different people hide it "
+    "until an admin reviews it. Signed-in people and visitors can report, once per listing.",
+)
+def report(
+    listing_id: uuid.UUID,
+    body: ReportIn,
+    request: Request,
+    tasks: BackgroundTasks,
+    principal: Principal | None = Depends(get_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    owner_id = None
+    if principal is not None:
+        if principal.actor.is_bot:
+            raise Forbidden("Trade reports are for people, not bots.")
+        check_csrf(request, principal)
+        reporter = f"user:{principal.actor.user_id}"
+        owner_id = principal.actor.user_id
+    else:
+        reporter = f"ip:{client_address(request)}"
+    key = trades.reporter_hash(reporter)
+    write_limiter.check(f"trade-report:{key}", market.REPORTS_PER_MINUTE)
+    write_limiter.check(
+        f"trade-report-day:{key}", market.REPORTS_PER_DAY, window=market.DAY_SECONDS
+    )
+    summary = trades.report_listing(
+        db, listing_id, reporter=reporter, owner_id=owner_id, reason=body.reason, note=body.note
+    )
+    tasks.add_task(
+        notify.send_market, notify.trade_report_message(summary, get_settings().frontend_url)
+    )
+    return {"reported": str(listing_id)}
+
+
+@router.get("/reports")
+def reports(
+    actor: Actor = Depends(require_actor), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    return trades.open_reports(db, actor)
+
+
+@router.post("/{listing_id}/dismiss-reports")
+def dismiss_reports(
+    listing_id: uuid.UUID,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    trades.dismiss_reports(db, actor, listing_id)
+    return {"dismissed": str(listing_id)}

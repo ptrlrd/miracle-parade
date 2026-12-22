@@ -16,7 +16,7 @@ export interface GameSystem {
   slug: string;
   tone: RouteSegment | "action";
   art: MarkName;
-  tables: readonly string[];
+  topics: readonly string[];
   guides: readonly string[];
   tools: readonly ToolHref[];
   sections: readonly SectionHref[];
@@ -24,64 +24,10 @@ export interface GameSystem {
 
 export const SYSTEMS = [
   {
-    slug: "catching",
-    art: "fish",
-    tone: "gallery",
-    tables: ["catching", "creature-sizes", "creature-trivia"],
-    guides: [],
-    tools: ["/tools/catch-now"],
-    sections: ["/gallery"],
-  },
-  {
-    slug: "omni-gallery",
-    art: "museum",
-    tone: "gallery",
-    tables: ["omni-gallery", "omnidex"],
-    guides: [],
-    tools: [],
-    sections: ["/gallery"],
-  },
-  {
-    slug: "farming",
-    art: "sprout",
-    tone: "gallery",
-    tables: ["farming", "crop-grades", "growth-stages", "drops"],
-    guides: ["farming"],
-    tools: ["/greennote", "/tools/profit-calculator"],
-    sections: ["/gallery", "/items"],
-  },
-  {
-    slug: "flowers",
-    art: "flower",
-    tone: "gallery",
-    tables: ["flower-breeding"],
-    guides: [],
-    tools: ["/tools/flower-breeding"],
-    sections: [],
-  },
-  {
-    slug: "cooking",
-    art: "pot",
-    tone: "recipes",
-    tables: ["cooking"],
-    guides: ["cooking"],
-    tools: ["/tools/recipe-finder"],
-    sections: ["/recipes"],
-  },
-  {
-    slug: "crafting",
-    art: "hammer",
-    tone: "recipes",
-    tables: [],
-    guides: [],
-    tools: ["/tools/crafting-calculator", "/tools/item-finder"],
-    sections: ["/recipes", "/furniture"],
-  },
-  {
     slug: "neighbors",
     art: "neighbors",
     tone: "neighbors",
-    tables: [
+    topics: [
       "neighbor-planner",
       "friendship",
       "bond-levels",
@@ -101,61 +47,25 @@ export const SYSTEMS = [
     slug: "home",
     art: "cottage",
     tone: "furniture",
-    tables: ["upgrades", "home-rating", "vignettes", "furniture-dyeing"],
+    topics: ["upgrades", "home-rating", "vignettes", "furniture-dyeing"],
     guides: ["house-upgrades", "home-rating", "vignettes", "how-to-unlock-terraforming"],
     tools: ["/tools/house-planner", "/minicorner", "/vignettes"],
     sections: ["/furniture", "/furniture-sets"],
   },
   {
-    slug: "appearance",
-    art: "mannequin",
-    tone: "clothing",
-    tables: ["outfit-sets", "hair-dye"],
-    guides: [],
-    tools: ["/tools/outfit-studio"],
-    sections: ["/clothing", "/outfit-sets"],
-  },
-  {
     slug: "starsea-voyage",
     art: "boat",
     tone: "starsea",
-    tables: ["islets", "galaxy-comparison", "voyage-companions", "neighbor-planner"],
+    topics: ["islets", "galaxy-comparison", "voyage-companions", "neighbor-planner"],
     guides: [],
     tools: ["/tools/starsea-voyage", "/tools/neighbor-planner"],
     sections: ["/starsea", "/islets"],
   },
   {
-    slug: "starsea-call",
-    art: "wish",
-    tone: "starsea-call",
-    tables: ["starsea-call-pools"],
-    guides: ["starsea-call"],
-    tools: ["/tools/starsea-call-tracker"],
-    sections: ["/starsea-call"],
-  },
-  {
-    slug: "luca-arbor",
-    art: "tree",
-    tone: "starsea",
-    tables: ["luca-arbor", "luca-fruits"],
-    guides: ["luca-arbor-levels"],
-    tools: ["/tools/luca-arbor-planner"],
-    sections: [],
-  },
-  {
-    slug: "weather-and-seasons",
-    art: "weather",
-    tone: "starsea",
-    tables: ["weather", "season-of-snowfall"],
-    guides: ["current-event-walkthrough"],
-    tools: [],
-    sections: ["/calendar"],
-  },
-  {
     slug: "money",
     art: "coins",
     tone: "shops",
-    tables: ["shops", "currencies", "item-sources"],
+    topics: ["shops", "currencies", "item-sources"],
     guides: [
       "how-to-earn-dough",
       "every-currency",
@@ -166,28 +76,10 @@ export const SYSTEMS = [
     sections: ["/shops", "/currencies"],
   },
   {
-    slug: "archiboos",
-    art: "gift",
-    tone: "currencies",
-    tables: ["neighbor-keepsakes"],
-    guides: [],
-    tools: [],
-    sections: ["/currencies/white-archiboo", "/currencies/snowspring-archiboo"],
-  },
-  {
-    slug: "galactic-bazaar",
-    art: "music",
-    tone: "shops",
-    tables: ["rhythm-game", "traffic-quiz"],
-    guides: ["beat-boogie"],
-    tools: [],
-    sections: ["/shops/galactic-bazaar-prize-kiosk"],
-  },
-  {
     slug: "progress",
     art: "medal",
     tone: "action",
-    tables: [
+    topics: [
       "quests",
       "daily-tasks",
       "achievements",
@@ -196,7 +88,7 @@ export const SYSTEMS = [
       "reactions",
     ],
     guides: ["first-week-walkthrough", "life-guide"],
-    tools: ["/dailies"],
+    tools: ["/dailies", "/achievements"],
     sections: [],
   },
 ] as const satisfies readonly GameSystem[];
@@ -206,10 +98,6 @@ export type SystemSlug = SystemEntry["slug"];
 
 export function findSystem(slug: string): SystemEntry | undefined {
   return SYSTEMS.find((system) => system.slug === slug);
-}
-
-export function systemsForTable(key: string): SystemEntry[] {
-  return SYSTEMS.filter((system) => (system.tables as readonly string[]).includes(key));
 }
 
 export function systemPaths(): string[] {

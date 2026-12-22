@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { useTranslations } from "next-intl";
 import { buttonClasses, LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -24,18 +25,10 @@ export default function StubPage({ title, lead, empty, children, planned }: Stub
   const p = useTranslations("plate");
   const s = useShellStrings();
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="max-w-measure">
-          <h1>{title}</h1>
-          <p className="mt-3 text-lead">{lead}</p>
-          {empty && (
-            <p className="mt-4 rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
-              {empty}
-            </p>
-          )}
-        </header>
-
+    <>
+      <PageBand title={title} lead={lead} />
+      <PageBody>
+        {empty && <p className="rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">{empty}</p>}
         {children}
 
         <section aria-labelledby="planned-heading" className="mt-8">
@@ -66,7 +59,7 @@ export default function StubPage({ title, lead, empty, children, planned }: Stub
             ))}
           </ul>
         </section>
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }

@@ -5,7 +5,6 @@ import { MarketBoard } from "@/app/components/tools/MarketBoard";
 import type { Locale } from "@/i18n/locales";
 import { getMarketCatalog, getShopCurrencyName } from "@/lib/calculator-data";
 import { pageMetadata } from "@/lib/seo";
-import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
 import { withMessages } from "@/app/components/shell/withMessages";
 
@@ -22,27 +21,20 @@ async function MarketBoardPage() {
   ]);
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <PageData
         href="/market"
         titleKey="marketBoard.pageTitle"
         descriptionKey="marketBoard.lead"
         kind="WebApplication"
       />
-      <div className="sheet section-gallery p-3.5 sm:p-[1.625rem]">
-        <MarketBoard
-          catalog={catalog}
-          currency={currency}
-          heading={
-            <div className="flex items-center gap-2.5">
-              <TitleMark name="market" className="max-[380px]:hidden" />
-              <h1 className="min-w-0">{t("nav.market")}</h1>
-              <SharePage title={t("nav.market")} className="ms-auto shrink-0" />
-            </div>
-          }
-        />
-      </div>
-    </div>
+      <MarketBoard
+        catalog={catalog}
+        currency={currency}
+        title={t("nav.market")}
+        share={<SharePage title={t("nav.market")} />}
+      />
+    </>
   );
 }
 

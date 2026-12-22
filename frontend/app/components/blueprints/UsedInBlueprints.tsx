@@ -34,7 +34,6 @@ export function UsedInBlueprints({ piece, name }: { piece: string; name: string 
       <LeafHeading
         id="blueprints-title"
         title={t("usedIn")}
-        tone="furniture"
         variant="article"
       />
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(10.5rem,100%),1fr))] gap-2.5">

@@ -102,7 +102,7 @@ export function MarketImportSheet({
       <form
         onSubmit={submit}
         noValidate
-        className="on-sheet flex h-dvh w-full flex-col bg-sheet text-ink sm:h-auto sm:max-h-[90dvh] sm:max-w-[40rem] sm:rounded-[1.75rem] sm:border-4 sm:border-sheet-border sm:shadow-pop"
+        className="on-sheet flex h-dvh w-full flex-col bg-sheet text-ink sm:h-auto sm:max-h-[90dvh] sm:max-w-[40rem] sm:rounded-panel sm:border sm:border-line sm:shadow-pop"
       >
         <header className="flex flex-none items-start gap-3 px-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] pb-3 sm:px-5 sm:pt-5">
           <div className="min-w-0 flex-1">
@@ -179,7 +179,7 @@ export function MarketImportSheet({
           {updating && share}
         </div>
 
-        <footer className="flex flex-none items-center gap-2 border-t-2 border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-[1.5rem] sm:px-5 sm:pb-5">
+        <footer className="flex flex-none items-center gap-2 border-t border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-panel sm:px-5 sm:pb-5">
           <Button
             variant="secondary"
             onClick={() => {

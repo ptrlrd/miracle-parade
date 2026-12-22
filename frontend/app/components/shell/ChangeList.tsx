@@ -29,7 +29,7 @@ export default function ChangeList({
       {updates.map((update) => (
         <li
           key={update.id}
-          className="flex items-baseline gap-2.5 border-b-2 border-dashed border-line py-2 last:border-b-0"
+          className="flex items-baseline gap-2.5 border-b border-line py-2 last:border-b-0"
         >
           <time dateTime={update.date} className="min-w-12 shrink-0 text-micro whitespace-nowrap text-muted">
             {day(update.date)}

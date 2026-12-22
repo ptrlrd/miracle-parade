@@ -31,6 +31,7 @@ export { UnknownSlip, type UnknownSlipProps } from "./Unknown";
 export { ScrollFade, useScrollEdges } from "./ScrollFade";
 export { Segmented, type SegmentOption } from "./Segmented";
 export { EnglishNote, InEnglish } from "./InEnglish";
-export { JumpChips, type JumpChip } from "./JumpChips";
+export { JumpRow, type JumpItem } from "./JumpRow";
 export { EmptyState } from "./EmptyState";
 export { CopyText, copyText } from "./CopyText";
+export { LongRows } from "./LongRows";

@@ -19,9 +19,18 @@ export interface IconTile {
   href: string | null;
 }
 
-export const ICON_KINDS: readonly EntityKind[] = ENTITY_KINDS.filter(
-  (kind) => kind !== "banner",
-);
+export const INTERFACE_GROUP = "ui";
+
+export type IconKind = EntityKind | typeof INTERFACE_GROUP;
+
+export const ICON_KINDS: readonly IconKind[] = [
+  ...ENTITY_KINDS.filter((kind) => kind !== "banner"),
+  INTERFACE_GROUP,
+];
+
+export function shownInGroup(entry: IconEntry): boolean {
+  return Boolean(entry.page) || entry.group === INTERFACE_GROUP;
+}
 
 export function iconTile(entry: IconEntry): IconTile {
   return {
@@ -35,11 +44,11 @@ export function iconTile(entry: IconEntry): IconTile {
 
 export function iconGroups(
   entries: readonly IconEntry[],
-): { kind: EntityKind; tiles: IconTile[] }[] {
+): { kind: IconKind; tiles: IconTile[] }[] {
   return ICON_KINDS.map((kind) => ({
     kind,
     tiles: entries
-      .filter((entry) => entry.group === kind && entry.page)
+      .filter((entry) => entry.group === kind && shownInGroup(entry))
       .map(iconTile),
   })).filter((group) => group.tiles.length > 0);
 }

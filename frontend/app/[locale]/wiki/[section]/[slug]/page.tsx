@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageSkeleton } from "@/app/components/shell/PageSkeleton";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -52,10 +53,8 @@ async function Article({ params }: Props) {
 
 export default function CommunityPagePage(props: Props) {
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <Suspense fallback={<div className="sheet h-96 p-4 motion-safe:animate-pulse" aria-hidden />}>
-        <Article {...props} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<PageSkeleton />}>
+      <Article {...props} />
+    </Suspense>
   );
 }

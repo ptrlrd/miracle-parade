@@ -1,16 +1,14 @@
 "use client";
 
-import { useId, useMemo } from "react";
+import { useId, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
-import { Check, Flag } from "lucide-react";
 import { changeArbor, useArbor } from "@/app/components/tools/luca-arbor-store";
-import { LeafHeading, RuledList, RuledRow, Select, Tag, TextInput } from "@/app/components/ui";
-import { Link } from "@/i18n/navigation";
+import { LucaArborList, type ListSelection } from "@/app/components/tools/LucaArborList";
+import { LucaArborTree, type NodeState } from "@/app/components/tools/LucaArborTree";
+import { ScrollFade, Select, TextInput } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import {
-  ARBOR_GUIDE,
-  ARBOR_TABLE,
   MAX_PER_DAY,
   arborHighlights,
   clampReached,
@@ -22,19 +20,20 @@ import {
   type ArborData,
   type ArborLevel,
 } from "@/lib/luca-arbor";
+import type { ArborViewLevel } from "@/lib/luca-arbor-view";
 
-const ROW =
-  "flex min-h-14 w-full cursor-pointer items-center gap-3 px-3 py-2 text-left transition-colors duration-150";
-const ROW_OFF = "hover:bg-panel";
-const ROW_ON = "bg-action/25";
-const ROW_PLAN = "bg-note";
-const RULED = "flex flex-col divide-y-2 divide-dotted divide-line overflow-hidden rounded-ctl border-2 border-line bg-paper";
-
-export function LucaArborPlanner({ levels, currency }: ArborData) {
+export function LucaArborPlanner({
+  levels,
+  currency,
+  view,
+  costLabel,
+  rewardLabel,
+}: ArborData & { view: ArborViewLevel[]; costLabel: string; rewardLabel: string }) {
   const t = useTranslations("lucaArbor");
   const format = useSiteFormatter();
   const uid = useId();
   const state = useArbor();
+  const [selection, setSelection] = useState<ListSelection | null>(null);
 
   const highlights = useMemo(() => arborHighlights(levels), [levels]);
   const reached = clampReached(state.reached, levels);
@@ -43,6 +42,7 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
   const ahead = useMemo(() => highlightsAhead(highlights, reached), [highlights, reached]);
   const total = useMemo(() => levels.reduce((sum, level) => sum + level.cost, 0), [levels]);
   const spent = useMemo(() => planTo(levels, 0, reached).luca, [levels, reached]);
+  const runningAt = useMemo(() => new Map(plan.steps.map((step) => [step.level.level, step.total])), [plan]);
 
   if (levels.length === 0) {
     return <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("unavailable")}</p>;
@@ -50,53 +50,49 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
 
   const coin = currency ?? t("luca");
   const sum = (amount: number) => t("amount", { amount: format.number(amount), currency: coin });
-  const luca = (amount: number) => (amount === 0 ? t("free") : sum(amount));
   const nameOf = (level: ArborLevel) =>
     joinOptionNames(
       level.options.map((option) => option.name),
       t("either"),
     );
-  const unlockOf = (level: ArborLevel) =>
-    [...new Set(level.options.flatMap((option) => (option.milestone ? [option.milestone] : [])))].join(
-      t("either"),
-    );
   const optionLabel = (level: ArborLevel) => t("levelNamed", { level: level.level, name: nameOf(level) });
   const days = daysFor(plan.luca, state.perDay);
-  const runningAt = new Map(plan.steps.map((step) => [step.level.level, step.total]));
   const done = reached >= levels.length;
+  const kindOf = (level: number) => view.find((each) => each.level === level)?.options[0].kind ?? "other";
+  const stateOf = (level: number): NodeState =>
+    level <= reached ? "done" : runningAt.has(level) ? "planned" : "open";
+  const select = (level: number, from: "tree" | "list") =>
+    setSelection((was) =>
+      was && was.level === level && was.from === from ? was : { level, from, n: (was?.n ?? 0) + 1 },
+    );
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-6">
-      <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-[calc(var(--spacing-header)+1rem)]">
-        <section className="panel flex flex-col gap-3" aria-labelledby={`${uid}-plan`}>
-          <LeafHeading id={`${uid}-plan`} title={t("plan")} tone="gallery" className="mb-0" />
-          <label className="flex flex-col gap-1">
+    <div className="flex flex-col gap-4">
+      <section className="panel flex flex-col gap-3" aria-labelledby={`${uid}-plan`}>
+        <h2 id={`${uid}-plan`} className="sr-only">
+          {t("plan")}
+        </h2>
+        <div className="grid grid-cols-1 gap-x-3 gap-y-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-5">
+          <label className="flex min-w-0 flex-col gap-1">
             <span className="font-extrabold">{t("reached")}</span>
-            <Select
-              value={reached}
-              onChange={(event) => changeArbor({ reached: Number(event.target.value) })}
-            >
+            <Select value={reached} onChange={(event) => changeArbor({ reached: Number(event.target.value) })}>
               {levels.map((level) => (
                 <option key={level.level} value={level.level}>
                   {optionLabel(level)}
                 </option>
               ))}
             </Select>
-            <span className="text-fine text-muted">{t("private")}</span>
           </label>
 
           {done || goal === null ? (
-            <p className="rounded-ctl bg-tag-positive px-3.5 py-2.5 font-bold text-tag-positive-ink">
+            <p className="rounded-ctl bg-tag-positive px-3.5 py-2.5 font-bold text-tag-positive-ink sm:col-span-2 lg:col-span-3">
               {t("complete")}
             </p>
           ) : (
             <>
-              <label className="flex flex-col gap-1">
+              <label className="flex min-w-0 flex-col gap-1">
                 <span className="font-extrabold">{t("goal")}</span>
-                <Select
-                  value={goal}
-                  onChange={(event) => changeArbor({ goal: Number(event.target.value) })}
-                >
+                <Select value={goal} onChange={(event) => changeArbor({ goal: Number(event.target.value) })}>
                   {levels
                     .filter((level) => level.level > reached)
                     .map((level) => (
@@ -107,7 +103,7 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
                 </Select>
               </label>
 
-              <div aria-live="polite" className="border-t-2 border-dashed border-line pt-3">
+              <div aria-live="polite" className="min-w-0">
                 <p className="font-extrabold">{t("needed")}</p>
                 <p className="font-display text-title leading-none font-extrabold tabular-nums">
                   {sum(plan.luca)}
@@ -117,7 +113,7 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
                 </p>
               </div>
 
-              <label className="flex flex-col gap-1 border-t-2 border-dashed border-line pt-3">
+              <label className="flex min-w-0 flex-col gap-1">
                 <span className="font-extrabold">{t("perDay", { currency: coin })}</span>
                 <TextInput
                   inputMode="numeric"
@@ -127,12 +123,10 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
                   placeholder={t("perDayPlaceholder")}
                   value={state.perDay === null ? "" : String(state.perDay)}
                   onChange={(event) => {
-                    const typed = event.target.value
-                      .replace(/\D/g, "")
-                      .slice(0, String(MAX_PER_DAY).length);
+                    const typed = event.target.value.replace(/\D/g, "").slice(0, String(MAX_PER_DAY).length);
                     changeArbor({ perDay: Number(typed) > 0 ? Number(typed) : null });
                   }}
-                  className="max-w-44 font-extrabold tabular-nums"
+                  className="font-extrabold tabular-nums"
                 />
                 <span aria-live="polite" className="text-small">
                   {days === null ? (
@@ -141,27 +135,26 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
                     <span className="font-bold">{t("days", { count: days })}</span>
                   )}
                 </span>
-                <span className="text-fine text-muted">{t("daysNote")}</span>
               </label>
             </>
           )}
+        </div>
+        <p className="border-t border-line pt-2 text-fine text-muted">
+          {t("spent")}: <span className="font-bold tabular-nums">{sum(spent)}</span>
+          {" · "}
+          {t("wholeTree")}: <span className="font-bold tabular-nums">{sum(total)}</span>
+          {" · "}
+          {t("private")}
+        </p>
+      </section>
 
-          <RuledList>
-            <RuledRow label={t("spent")}>{sum(spent)}</RuledRow>
-            <RuledRow label={t("wholeTree")}>{sum(total)}</RuledRow>
-          </RuledList>
-        </section>
-
-      </div>
-
-      <div className="flex min-w-0 flex-col gap-5">
-        {ahead.length > 0 && (
-          <section className="flex flex-col gap-2" aria-labelledby={`${uid}-ahead`}>
-            <div>
-              <LeafHeading id={`${uid}-ahead`} title={t("highlights")} tone="gallery" className="mb-1" />
-              <p className="text-small text-muted">{t("highlightsNote")}</p>
-            </div>
-            <ul className={RULED}>
+      {ahead.length > 0 && (
+        <section className="flex flex-col gap-1" aria-labelledby={`${uid}-ahead`}>
+          <h2 id={`${uid}-ahead`} className="text-small font-extrabold">
+            {t("highlights")}
+          </h2>
+          <ScrollFade className="overflow-x-auto [scrollbar-width:thin]">
+            <ul className="flex w-max gap-2 pb-1">
               {ahead.map((highlight) => {
                 const first = highlight.levels[0];
                 const picked = goal === first.level;
@@ -171,11 +164,14 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
                       type="button"
                       aria-pressed={picked}
                       onClick={() => changeArbor({ goal: first.level })}
-                      className={cn(ROW, picked ? ROW_ON : ROW_OFF)}
+                      className={cn(
+                        "flex min-h-11 cursor-pointer items-center gap-3 rounded-ctl border border-line-strong px-3 text-left transition-colors duration-150",
+                        picked ? "border-pick bg-pick text-pick-ink" : "bg-paper hover:bg-panel",
+                      )}
                     >
-                      <span className="min-w-0 flex-1">
-                        <span className="block leading-tight font-bold">{nameOf(first)}</span>
-                        <span className="block text-fine text-muted">
+                      <span className="flex flex-col leading-tight">
+                        <span className="text-small font-bold">{nameOf(first)}</span>
+                        <span className={cn("text-fine", picked ? "text-pick-ink" : "text-muted")}>
                           {t("atLevels", {
                             count: highlight.levels.length,
                             levels: format.list(
@@ -185,7 +181,7 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
                           })}
                         </span>
                       </span>
-                      <span className="flex-none text-right text-small font-extrabold tabular-nums">
+                      <span className="text-small font-extrabold tabular-nums">
                         {sum(planTo(levels, reached, first.level).luca)}
                       </span>
                     </button>
@@ -193,85 +189,34 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
                 );
               })}
             </ul>
-          </section>
-        )}
+          </ScrollFade>
+        </section>
+      )}
 
-      <section className="flex min-w-0 flex-col gap-2" aria-labelledby={`${uid}-tree`}>
-        <div>
-          <LeafHeading id={`${uid}-tree`} title={t("tree")} tone="gallery" className="mb-1" />
-          <p className="text-small text-muted">
-            {t("treeNote")} {plan.steps.length > 0 && t("treePlanNote")}
-          </p>
-        </div>
-        <ol className={RULED}>
-          {levels.map((level) => {
-            const checked = level.level <= reached;
-            const running = runningAt.get(level.level);
-            return (
-              <li key={level.level}>
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked={checked}
-                  onClick={() =>
-                    changeArbor({
-                      reached: level.level === reached ? Math.max(1, reached - 1) : level.level,
-                    })
-                  }
-                  className={cn(ROW, checked ? ROW_ON : running !== undefined ? ROW_PLAN : ROW_OFF)}
-                >
-                  <span
-                    className={cn(
-                      "flex size-7 flex-none items-center justify-center rounded-full border-2",
-                      checked
-                        ? "border-action-press bg-action text-action-ink"
-                        : "border-line-strong bg-paper",
-                    )}
-                  >
-                    {checked && <Check className="size-4" strokeWidth={3.2} aria-hidden />}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-fine font-extrabold text-muted">
-                      {t("level", { level: level.level })}
-                    </span>
-                    <span className="block leading-tight font-bold">{nameOf(level)}</span>
-                    {unlockOf(level) && (
-                      <span className="block text-fine text-muted">{unlockOf(level)}</span>
-                    )}
-                    {running !== undefined && level.options.length > 1 && (
-                      <span className="block text-fine text-muted">{t("galaxyNote")}</span>
-                    )}
-                  </span>
-                  <span className="flex flex-none flex-col items-end gap-1 text-right text-small font-extrabold tabular-nums">
-                    {luca(level.cost)}
-                    {running !== undefined && (
-                      <span className="text-fine font-bold text-muted">
-                        {t("running", { amount: format.number(running) })}
-                      </span>
-                    )}
-                    {goal === level.level && (
-                      <Tag className="bg-tag-positive text-tag-positive-ink">
-                        <Flag aria-hidden className="size-3" strokeWidth={3} />
-                        {t("goalTag")}
-                      </Tag>
-                    )}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-        <p className="text-fine text-muted">
-          {t("levelsNote")}{" "}
-          <Link href={ARBOR_GUIDE} className="link">
-            {t("guideLink")}
-          </Link>
-          {" · "}
-          <Link href={`/data/${ARBOR_TABLE}`} className="link">
-            {t("tableLink")}
-          </Link>
-        </p>
-      </section>
+      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,30rem)] lg:items-start lg:gap-6">
+        <LucaArborTree
+          headingId={`${uid}-tree`}
+          nodes={levels.map((level) => ({ level: level.level, name: nameOf(level), kind: kindOf(level.level) }))}
+          stateOf={stateOf}
+          goal={goal}
+          nextLevel={Math.min(reached + 1, levels.length)}
+          selected={selection?.level ?? null}
+          pan={selection?.from === "list" ? { level: selection.level, n: selection.n } : null}
+          onSelect={(level) => select(level, "tree")}
+          planNote={plan.steps.length > 0}
+        />
+        <LucaArborList
+          headingId={`${uid}-list`}
+          levels={view}
+          reached={reached}
+          goal={goal}
+          runningAt={runningAt}
+          selection={selection}
+          costLabel={costLabel}
+          rewardLabel={rewardLabel}
+          onSelect={(level, from) => select(level, from)}
+          onToggle={(level) => changeArbor({ reached: level === reached ? Math.max(1, reached - 1) : level })}
+        />
       </div>
     </div>
   );

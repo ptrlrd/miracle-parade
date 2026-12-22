@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { checkSize, matchCreatures, parseSize, type RecordCreature } from "./catch-records";
+import {
+  beatsBest,
+  checkSize,
+  findOwn,
+  matchCreatures,
+  parseSize,
+  withSaved,
+  withoutCreature,
+  type RecordCreature,
+} from "./catch-records";
+import type { OwnCatch } from "./editor-api";
 
 const creature = (id: string, name: string, english = name): RecordCreature => ({
   id,
@@ -61,5 +71,49 @@ describe("finding a creature", () => {
   it("returns nothing for an empty search and caps the list", () => {
     expect(matchCreatures(all, " ")).toEqual([]);
     expect(matchCreatures(all, "i", 2)).toHaveLength(2);
+  });
+});
+
+const own = (creature: string, sizeCm: number): OwnCatch => ({
+  id: `r-${creature}`,
+  creature,
+  sizeCm,
+  anonymous: false,
+  caughtOn: "2026-12-01",
+  caughtAt: "2026-12-01T20:00:00Z",
+});
+
+describe("own records on a creature page", () => {
+  it("finds the record of one creature", () => {
+    const list = [own("a", 10), own("b", 20)];
+    expect(findOwn(list, "b")?.sizeCm).toBe(20);
+    expect(findOwn(list, "c")).toBeNull();
+  });
+
+  it("adds a record and replaces the one for the same creature", () => {
+    const first = withSaved([own("b", 20)], own("a", 10));
+    expect(first.map((record) => record.creature)).toEqual(["a", "b"]);
+    const again = withSaved(first, own("a", 12));
+    expect(again).toHaveLength(2);
+    expect(findOwn(again, "a")?.sizeCm).toBe(12);
+  });
+
+  it("removes only the named creature", () => {
+    const left = withoutCreature([own("a", 10), own("b", 20)], "a");
+    expect(left.map((record) => record.creature)).toEqual(["b"]);
+  });
+
+  it("only a bigger size beats the best", () => {
+    expect(beatsBest(null, 5)).toBe(true);
+    expect(beatsBest(80, 87.5)).toBe(true);
+    expect(beatsBest(80, 80)).toBe(false);
+    expect(beatsBest(80, 60)).toBe(false);
+  });
+
+  it("applies the creature range to the typed size", () => {
+    const range = { min: 60, max: 120 };
+    expect(checkSize("87,5", range)).toEqual({ ok: true, size: 87.5 });
+    expect(checkSize("59", range)).toEqual({ ok: false, error: "tooSmall" });
+    expect(checkSize("121", range)).toEqual({ ok: false, error: "tooBig" });
   });
 });

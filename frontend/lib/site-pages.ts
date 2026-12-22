@@ -20,6 +20,7 @@ const EXTRA_PAGES: PageSource[] = [
   { key: "developers", href: "/developers", art: "code", tool: false, title: "developers.title" },
   { key: "iconIndex", href: "/developers/icons", art: "code", tool: false, title: "iconIndex.title" },
   { key: "contribute", href: "/contribute", art: "sprout", tool: false, title: "shell.phoneContribute" },
+  { key: "creatureTrivia", href: "/gallery/trivia", art: "gallery", tool: false, title: "galleryRules.trivia.title" },
   { key: "privacy", href: "/privacy", art: "book", tool: false, title: "privacy.title" },
 ];
 

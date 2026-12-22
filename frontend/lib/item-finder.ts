@@ -4,6 +4,7 @@ import { entityHref } from "@/lib/entity-links";
 import { splitTastes } from "@/lib/gift-tastes";
 import { localize } from "@/lib/localize";
 import { normalizeQuery, withinTypos } from "@/lib/search-index";
+import { tableSectionHref } from "@/lib/table-href";
 import type { Entity, EntityKind, ExtraDetail, Localized } from "@/types/game-data";
 
 export const SOURCE_TYPES = ["shop", "craft", "cook", "pool", "reward", "chance", "breed", "note"] as const;
@@ -396,7 +397,7 @@ export function buildFinderIndex({ entities, tables, locale, formatNumber }: Fin
     for (const section of table?.sections ?? []) {
       if (rule.section && !rule.section.test(section.id)) continue;
       const label = sectionLabel(table!, section, rule.type);
-      const href = `/data/${rule.table}#${section.id}`;
+      const href = tableSectionHref(rule.table, section.id);
       for (const row of section.rows) {
         const detail =
           rule.type === "shop"
@@ -423,7 +424,7 @@ export function buildFinderIndex({ entities, tables, locale, formatNumber }: Fin
     const [result] = cellItems(row, "result");
     if (!first || !second || !result) continue;
     const child = thing(result.name, result.ref);
-    const href = "/data/flower-breeding#pairs";
+    const href = "/tools/flower-breeding#flower-charts";
     const parents = [thing(first.name, first.ref), thing(second.name, second.ref)];
     note(child, {
       type: "breed",

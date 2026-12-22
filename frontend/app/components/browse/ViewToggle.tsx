@@ -20,28 +20,27 @@ export function ViewToggle({
     line
       ? { value: "grid", label: bs("viewLine"), icon: <LineIcon /> }
       : { value: "grid", label: bs("viewGrid"), icon: <GridIcon /> },
-    { value: "list", label: bs("viewList"), icon: <ListIcon /> },
+    { value: "list", label: bs("viewTable"), icon: <ListIcon /> },
   ];
   return (
     <div
       role="group"
       aria-label={bs("viewLabel")}
-      className="inline-flex shrink-0 gap-0.5 rounded-full bg-panel p-[3px] sm:order-last"
+      className="inline-flex shrink-0 gap-0.5 rounded-ctl bg-raise p-[3px] sm:order-last"
     >
       {options.map((option) => (
         <button
           key={option.value}
           type="button"
           aria-pressed={view === option.value}
-          aria-label={option.label}
-          title={option.label}
           onClick={() => onChange(option.value)}
           className={cn(
-            "inline-flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 sm:size-[2.125rem]",
-            view === option.value ? "bg-action text-action-ink" : "text-ink hover:bg-panel-edge",
+            "inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] px-3 text-small font-bold transition-colors duration-150",
+            view === option.value ? "bg-pick text-pick-ink" : "text-muted hover:bg-peach",
           )}
         >
           {option.icon}
+          <span>{option.label}</span>
         </button>
       ))}
     </div>

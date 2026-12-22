@@ -1,5 +1,5 @@
 import type { DataCell, DataSection, DataTable } from "@/lib/data-tables";
-import type { Entity, Islet, IsletZone, Localized } from "@/types/game-data";
+import type { Entity, EntityRef, Islet, IsletZone, Localized } from "@/types/game-data";
 
 type Row = Record<string, DataCell>;
 
@@ -62,6 +62,19 @@ export function zoneCell(
   return typeof cell === "object" && cell !== null && !Array.isArray(cell) && cell.eng
     ? cell
     : undefined;
+}
+
+export function zoneRow(section: DataSection | undefined, englishName: string | undefined): Row | undefined {
+  const wanted = plainName(englishName);
+  return wanted ? section?.rows.find((each) => plainName(rowIsletName(each)) === wanted) : undefined;
+}
+
+export function withRowRefs(own: readonly EntityRef[], cell: DataCell | undefined): EntityRef[] {
+  const fromRow = (Array.isArray(cell) ? cell : []).flatMap((item) =>
+    item.ref ? [{ id: item.ref, kind: item.ref.split(".")[0] as EntityRef["kind"] }] : [],
+  );
+  const kept = own.filter((ref) => !fromRow.some((each) => each.id === ref.id));
+  return [...fromRow, ...kept];
 }
 
 export function isletPictures(table: DataTable | null, artUrl: string): ReadonlyMap<string, string> {

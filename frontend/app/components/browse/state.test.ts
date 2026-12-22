@@ -9,6 +9,7 @@ import {
   outAtHour,
   parseHour,
   parseState,
+  pickFacet,
   resolveHour,
   secondaryFilterCount,
   serializeState,
@@ -366,5 +367,14 @@ describe("offered facet options", () => {
   it("leaves short lists alone so their chips do not jump", () => {
     const short = many.slice(0, 4);
     expect(offeredOptions(short, { v0: 0, v1: 0, v2: 0, v3: 0 }, [])).toHaveLength(4);
+  });
+});
+
+describe("picking one value of a facet", () => {
+  it("replaces what the facet held and leaves the others alone", () => {
+    const state = toggleFacet(toggleFacet(defaultState(config), "type", "fish"), "season", "spring");
+    const next = pickFacet(state, "type", "bug");
+    expect(next.facets).toEqual({ type: ["bug"], season: ["spring"] });
+    expect(state.facets.type).toEqual(["fish"]);
   });
 });

@@ -1,5 +1,6 @@
 import { DOUGH, type ShopListing } from "@/lib/shop-listing";
-import type { Entity } from "@/types/game-data";
+import type { DataTable } from "@/lib/data-tables";
+import type { Entity, EntityRef } from "@/types/game-data";
 
 export type SetKind = "furniture-set" | "outfit-set";
 
@@ -52,4 +53,33 @@ export function setPage(
     ? candidates.find((set) => plainName(set.name.eng) === wanted)
     : undefined;
   return named ?? (alone && candidates.length === 1 ? candidates[0] : undefined);
+}
+
+export function completeSetPieces(
+  own: readonly EntityRef[],
+  table: DataTable | null,
+  englishName: string | undefined,
+): EntityRef[] {
+  const wanted = plainName(englishName);
+  const row = wanted
+    ? table?.sections
+        .flatMap((section) => section.rows)
+        .find((candidate) => {
+          const named = candidate.set;
+          return (
+            typeof named === "object" &&
+            named !== null &&
+            !Array.isArray(named) &&
+            plainName(named.eng) === wanted
+          );
+        })
+    : undefined;
+  const listed = Array.isArray(row?.pieces) ? row.pieces : [];
+  const known = new Set(own.map((piece) => piece.id));
+  const extra = listed.flatMap((item) => {
+    if (!item.ref || known.has(item.ref)) return [];
+    known.add(item.ref);
+    return [{ kind: item.ref.split(".")[0] as EntityRef["kind"], id: item.ref }];
+  });
+  return [...own, ...extra];
 }

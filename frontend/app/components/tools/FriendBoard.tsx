@@ -138,7 +138,7 @@ export function ConfirmButton({
           size="sm"
           disabled={disabled}
           onClick={() => ask(true)}
-          className={danger ? "text-danger!" : undefined}
+          className={cn("max-lg:min-h-11!", danger && "text-danger!")}
         >
           <Trash2 aria-hidden className="size-4" strokeWidth={2.6} />
           {label}
@@ -152,6 +152,7 @@ export function ConfirmButton({
         variant="secondary"
         size="sm"
         disabled={disabled}
+        className="max-lg:min-h-11!"
         onClick={() => {
           setAsking(false);
           onConfirm();
@@ -159,7 +160,7 @@ export function ConfirmButton({
       >
         {confirmLabel}
       </Button>
-      <Button variant="quiet" size="sm" onClick={() => ask(false)}>
+      <Button variant="quiet" size="sm" className="max-lg:min-h-11!" onClick={() => ask(false)}>
         {cancelLabel}
       </Button>
     </span>
@@ -490,7 +491,6 @@ export function FriendBoard() {
         <LeafHeading
           id={`${uid}-board`}
           title={t("board")}
-          tone="neighbors"
           count={cards?.length}
           className="mb-0"
           action={

@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/navigation";
 import type { SizeRow } from "@/lib/creature-sizes";
 
 function percent(value: number, scale: number): string {
@@ -9,11 +10,17 @@ export function SizeBar({
   scale,
   rangeLabel,
   missingLabel,
+  label,
+  rangeText,
+  href,
 }: {
   row: SizeRow;
   scale: number;
   rangeLabel: string;
   missingLabel: string;
+  label?: string;
+  rangeText?: string;
+  href?: string;
 }) {
   const { range } = row;
   return (
@@ -23,19 +30,25 @@ export function SizeBar({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={row.icon} alt="" width={28} height={28} loading="lazy" decoding="async" className="size-7 flex-none object-contain" />
         ) : null}
-        <span className="break-words">{row.label}</span>
+        {href ? (
+          <Link href={href} className="link inline-flex min-h-11 min-w-11 items-center break-words sm:min-w-0 sm:min-h-0">
+            {label ?? row.label}
+          </Link>
+        ) : (
+          <span className="break-words">{label ?? row.label}</span>
+        )}
       </span>
       {range ? (
         <>
-          <span role="img" aria-label={rangeLabel} className="relative col-span-2 row-start-2 block h-3 rounded-full bg-panel sm:col-span-1 sm:col-start-2 sm:row-start-1">
+          <span role="img" aria-label={rangeLabel} className="relative col-span-2 row-start-2 block h-3 rounded-ctl bg-panel sm:col-span-1 sm:col-start-2 sm:row-start-1">
             <span
               aria-hidden
-              className="absolute inset-y-0 rounded-full bg-size-range"
+              className="absolute inset-y-0 rounded-ctl bg-size-range"
               style={{ left: percent(range.min, scale), width: percent(range.max - range.min, scale) }}
             />
           </span>
           <span className="col-start-2 row-start-1 text-end text-small font-extrabold tabular-nums sm:col-start-3" aria-hidden>
-            {range.min}–{range.max}
+            {rangeText ?? `${range.min}–${range.max}`}
           </span>
         </>
       ) : (

@@ -47,12 +47,37 @@ export function parseState(search: string, config: BrowseConfig): BrowseState {
   for (const facet of config.facets) {
     if (RESERVED.has(facet.key)) continue;
     const allowed = new Set(facet.options.map((o) => o.value));
+    const renamed = aliasMap(facet.options);
     const legacy = config.bar?.tabFacet === facet.key ? config.bar.legacy : {};
-    const asked = params.getAll(facet.key).flatMap((v) => (allowed.has(v) ? [v] : (legacy[v] ?? [])));
+    const asked = params
+      .getAll(facet.key)
+      .map((v) => renamed.get(v) ?? v)
+      .flatMap((v) => (allowed.has(v) ? [v] : (legacy[v] ?? [])));
     const picked = [...new Set(asked)].filter((v) => allowed.has(v));
     if (picked.length > 0) state.facets[facet.key] = picked;
   }
   return state;
+}
+
+function aliasMap(options: readonly BrowseOption[]): Map<string, string> {
+  return new Map(options.flatMap((o) => (o.aliases ?? []).map((alias): [string, string] => [alias, o.value])));
+}
+
+export function canonicalSearch(search: string, config: BrowseConfig): string {
+  const renamed = new Map(
+    config.facets.map((facet): [string, Map<string, string>] => [facet.key, aliasMap(facet.options)]),
+  );
+  const seen = new Set<string>();
+  const next = new URLSearchParams();
+  for (const [key, value] of new URLSearchParams(search)) {
+    const mapped = renamed.get(key)?.size ? (renamed.get(key)?.get(value) ?? value) : value;
+    const token = `${key}=${mapped}`;
+    if (renamed.get(key)?.size && seen.has(token)) continue;
+    seen.add(token);
+    next.append(key, mapped);
+  }
+  const result = next.toString();
+  return result === new URLSearchParams(search).toString() ? search : result;
 }
 
 export function serializeState(state: BrowseState, config: BrowseConfig): string {
@@ -77,6 +102,10 @@ export function toggleFacet(state: BrowseState, key: string, value: string): Bro
   if (next.length > 0) facets[key] = next;
   else delete facets[key];
   return { ...state, facets };
+}
+
+export function pickFacet(state: BrowseState, key: string, value: string): BrowseState {
+  return { ...state, facets: { ...state.facets, [key]: [value] } };
 }
 
 export function clearFacet(state: BrowseState, key: string): BrowseState {
@@ -232,7 +261,10 @@ export function applyState(
   const tokens = normalize(state.q).split(/\s+/).filter(Boolean);
   const hour = config.hourFilter ? resolveHour(state.hour, clockHour) : null;
   const byQuery = all.filter(
-    (item) => matchesQuery(item, tokens) && (hour === null || outAtHour(item, hour)),
+    (item) =>
+      (tokens.length > 0 || !item.variant) &&
+      matchesQuery(item, tokens) &&
+      (hour === null || outAtHour(item, hour)),
   );
   const foundOk = (item: BrowseItem) =>
     !isFound || state.found === "all" || isFound(item.id) === (state.found === "yes");

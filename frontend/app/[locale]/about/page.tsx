@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { TitleMark } from "@/app/components/icons/ArtMark";
 import { LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -13,7 +13,6 @@ const REPOSITORY = "https://github.com/ptrlrd/miracle-parade";
 
 const INSIDE = [
   { key: "entries", href: "/gallery" },
-  { key: "data", href: "/data" },
   { key: "guides", href: "/guides" },
   { key: "dailies", href: "/dailies" },
   { key: "calendar", href: "/calendar" },
@@ -79,16 +78,10 @@ export default async function AboutPage() {
   };
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
-      <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="max-w-measure">
-          <div className="flex items-center gap-2.5">
-            <TitleMark name="heart" />
-            <h1>{t("title")}</h1>
-          </div>
-          <p className="mt-3 text-lead">{t("lead")}</p>
-        </header>
+      <PageBand title={t("title")} lead={t("lead")} />
+      <PageBody>
 
         <section aria-labelledby="about-intro" className="panel mt-6 max-w-measure">
           <LeafHeading id="about-intro" title={t("introTitle")} tone="neighbors" variant="article" />
@@ -164,7 +157,7 @@ export default async function AboutPage() {
           <p className="text-small text-muted">{t("fanBody")}</p>
           <p className="mt-2 text-small text-muted">{t.rich("logoCredit", LINKS)}</p>
         </section>
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }

@@ -115,7 +115,7 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
     <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-6">
       <div className="flex min-w-0 flex-col gap-4">
         <section className="panel flex flex-col gap-2" aria-labelledby={`${uid}-needs`}>
-          <LeafHeading id={`${uid}-needs`} title={t("materials")} tone="recipes" className="mb-1" />
+          <LeafHeading id={`${uid}-needs`} title={t("materials")} className="mb-1" />
           {summary.needs.length === 0 ? (
             <p className="text-small text-muted">{t("noMaterials")}</p>
           ) : (
@@ -127,7 +127,7 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
                 {summary.needs.map(({ material, qty, cost }) => (
                   <li
                     key={material.key}
-                    className="flex items-center gap-2.5 border-b-2 border-dashed border-line py-1.5 last:border-b-0"
+                    className="flex items-center gap-2.5 border-b border-line py-1.5 last:border-b-0"
                   >
                     <IconTile entity={materialArt(material)} size="sm" />
                     <span className="min-w-0 flex-1">
@@ -154,7 +154,7 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
                   </li>
                 ))}
               </ul>
-              <div className="border-t-2 border-dashed border-line pt-2 text-small">
+              <div className="border-t border-line pt-2 text-small">
                 {summary.soldInShops > 0 ? (
                   <>
                     <p className="font-extrabold">{t("shopTotal", { price: money(summary.shopTotal) })}</p>
@@ -175,7 +175,6 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
             <LeafHeading
               id={`${uid}-list`}
               title={t("yourList")}
-              tone="recipes"
               count={lines.length > 0 ? lines.length : undefined}
               className="mb-0 min-w-0 flex-1 basis-48"
             />
@@ -193,7 +192,7 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
             )}
           </div>
           {lines.length === 0 ? (
-            <p className="rounded-ctl border-2 border-dashed border-rule-strong px-3 py-3 text-small text-muted">
+            <p className="rounded-ctl border border-line px-3 py-3 text-small text-muted">
               {t("empty")}{" "}
               <a href={`#${ADD_ANCHOR}`} className="link lg:hidden">
                 {t("jumpToAdd")}
@@ -209,7 +208,7 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
                     <li
                       key={line.key}
                       className={cn(
-                        "flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-ctl border-2 border-line bg-paper px-2.5 py-1.5",
+                        "flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-ctl border border-line-strong bg-paper px-2.5 py-1.5",
                         !listOpen && at >= LIST_FOLD && "max-lg:hidden",
                       )}
                     >
@@ -260,7 +259,7 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
       </div>
 
       <section id={ADD_ANCHOR} aria-labelledby={`${uid}-add`} className="flex min-w-0 scroll-mt-20 flex-col gap-3">
-        <LeafHeading id={`${uid}-add`} title={t("add")} tone="recipes" className="mb-0" />
+        <LeafHeading id={`${uid}-add`} title={t("add")} className="mb-0" />
 
         {data.sets.length > 0 && (
           <div className="panel flex flex-col gap-2">
@@ -347,7 +346,7 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
               return (
                 <li
                   key={craftable.key}
-                  className="flex min-h-14 items-center gap-2.5 rounded-ctl border-2 border-line bg-paper px-2.5 py-1.5"
+                  className="flex min-h-14 items-center gap-2.5 rounded-ctl border border-line-strong bg-paper px-2.5 py-1.5"
                 >
                   <IconTile entity={craftArt(craftable)} size="sm" />
                   <span className="min-w-0 flex-1">

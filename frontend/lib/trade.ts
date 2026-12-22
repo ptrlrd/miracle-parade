@@ -1,10 +1,23 @@
 import { isServer, type GameServer } from "./daily-reset";
-import { FRIEND_NOTE_MAX, starCodeError, textError, tidyText, type FriendCardError } from "./friend-card";
+import {
+  FRIEND_NOTE_MAX,
+  cleanStarCode,
+  starCodeError,
+  textError,
+  tidyText,
+  type FriendCardError,
+} from "./friend-card";
 import { normalizeQuery, type IndexEntry, type PreparedEntry } from "./search-index";
 
-export const TRADE_PATH = "/tools/trade-board";
+export const TRADE_PATH = "/market?view=trading";
 export const TRADE_KINDS = ["sell", "wanted"] as const;
 export type TradeKind = (typeof TRADE_KINDS)[number];
+export const TRADE_FILTERS = ["all", ...TRADE_KINDS] as const;
+export type TradeFilter = (typeof TRADE_FILTERS)[number];
+export const TRADE_REPORT_REASONS = ["not_in_game", "rude_note", "wrong_code", "other"] as const;
+export type TradeReportReason = (typeof TRADE_REPORT_REASONS)[number];
+export const TRADE_PER_KIND = 5;
+export const TRADE_SEARCH_MAX = 40;
 export const TRADE_ITEM_KINDS = ["critter", "crop", "forage", "furniture", "clothing", "item", "recipe"];
 export const TRADE_QUANTITY_MAX = 9999;
 export const TRADE_PRICE_MAX = 9_999_999;
@@ -79,4 +92,12 @@ export function pickItems(
     else if (item.names.some((name) => name.includes(wanted))) holds.push(item.entry);
   }
   return [...starts, ...holds].slice(0, limit);
+}
+
+export function knownTradeCode(code: string, server: string): string {
+  return cleanStarCode(code, server) ?? "";
+}
+
+export function ownCount(listings: readonly { kind: TradeKind }[], kind: TradeKind): number {
+  return listings.filter((listing) => listing.kind === kind).length;
 }

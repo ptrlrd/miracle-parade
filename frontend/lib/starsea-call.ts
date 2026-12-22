@@ -3,6 +3,15 @@ import type { Banner } from "@/lib/banners";
 import type { DataCell, DataItem, DataSection, DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { normalizeQuery } from "@/lib/search-index";
+import {
+  type PoolOutcome,
+  type PoolRules,
+  type RateStatus,
+  parseOutcomes,
+  parseRateStatus,
+  parseRules,
+  rateValue,
+} from "@/lib/starsea-odds";
 import type { Localized } from "@/types/game-data";
 
 export const POOLS_TABLE = "starsea-call-pools";
@@ -28,6 +37,11 @@ export interface PoolPiece {
   amount: number;
   duplicate?: number;
   price?: number;
+  icon?: string;
+  dropRate?: number;
+  duplicateValue?: number;
+  rateStatus?: RateStatus;
+  rateBasis?: string;
 }
 
 export interface Payout {
@@ -41,6 +55,7 @@ export interface ExchangeItem {
   quality: string;
   amount: number;
   price: number;
+  icon?: string;
 }
 
 export interface CallPool {
@@ -57,6 +72,9 @@ export interface CallPool {
   payouts: Payout[];
   exchange: ExchangeItem[];
   averagePayout: number | null;
+  rules: PoolRules | null;
+  ratesSource: string | null;
+  outcomes: PoolOutcome[];
 }
 
 export interface WhistleCost {
@@ -155,6 +173,10 @@ export function buildPools(table: DataTable | null, locale: Locale): CallPool[] 
       const key = itemKey(item);
       const duplicate = count(row.duplicate);
       const price = priceOf.get(key);
+      const dropRate = rateValue(row.dropRate);
+      const duplicateValue = count(row.duplicateValue) ?? duplicate;
+      const rateStatus = parseRateStatus(row.rateStatus);
+      const rateBasis = typeof row.rateBasis === "string" && row.rateBasis ? row.rateBasis : undefined;
       pieces.push({
         key,
         name: localize(item.name, locale),
@@ -162,8 +184,15 @@ export function buildPools(table: DataTable | null, locale: Locale): CallPool[] 
         amount,
         ...(duplicate === undefined ? {} : { duplicate }),
         ...(price === undefined ? {} : { price }),
+        ...(dropRate === undefined ? {} : { dropRate }),
+        ...(duplicateValue === undefined ? {} : { duplicateValue }),
+        ...(rateStatus ? { rateStatus } : {}),
+        ...(rateBasis ? { rateBasis } : {}),
       });
     }
+    const outcomes = parseOutcomes(section.outcomes);
+    const weighted: Payout[] =
+      outcomes.length > 0 ? outcomes.map((outcome) => ({ amount: outcome.amount, chance: outcome.dropRate })) : payouts;
     const paid = kind === "payout" ? firstItem(section.rows[0]?.item)?.name : undefined;
     const currency = exchange.currency ?? paid;
     pools.push({
@@ -179,7 +208,10 @@ export function buildPools(table: DataTable | null, locale: Locale): CallPool[] 
       pieces,
       payouts,
       exchange: exchange.items,
-      averagePayout: averagePayout(payouts),
+      averagePayout: averagePayout(weighted),
+      rules: parseRules(section.rules),
+      ratesSource: typeof section.ratesSource === "string" && section.ratesSource ? section.ratesSource : null,
+      outcomes,
     });
   }
   return pools;

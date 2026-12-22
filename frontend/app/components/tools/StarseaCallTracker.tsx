@@ -1,10 +1,13 @@
 "use client";
 
-import { useId, useSyncExternalStore } from "react";
+import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Check, Minus, Plus, Undo2 } from "lucide-react";
+import { StarseaCallPicker, type PoolPick } from "@/app/components/tools/StarseaCallPicker";
+import { savePoolPref, usePoolPref } from "@/app/components/tools/starsea-call-pool-pref";
 import { useServer } from "@/app/components/server/server-store";
+import { OddsPanel, RateMark } from "@/app/components/tools/StarseaCallOdds";
 import { roundButtonClasses, useAddressState } from "@/app/components/tools/calculator-parts";
 import { changeLog, setHeld, useTracker } from "@/app/components/tools/starsea-call-store";
 import {
@@ -12,16 +15,14 @@ import {
   LeafHeading,
   RuledList,
   RuledRow,
-  Select,
-  Tag,
   TextInput,
   UnknownSlip,
   buttonClasses,
-  chipClasses,
 } from "@/app/components/ui";
+import { InfoDialog } from "@/app/components/ui/InfoDialog";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { BANNER_GUIDE_SLUG, bannerEnd, type Banner } from "@/lib/banners";
+import { bannerEnd, type Banner } from "@/lib/banners";
 import { cn } from "@/lib/cn";
 import {
   EMPTY_LOG,
@@ -29,7 +30,6 @@ import {
   GUARANTEE_CALLS,
   MAX_CALLS,
   MAX_HELD,
-  POOLS_TABLE,
   addCalls,
   clearCalls,
   collectionSummary,
@@ -45,6 +45,7 @@ import {
   type CallLog,
   type CallPool,
 } from "@/lib/starsea-call";
+import { formatRate } from "@/lib/starsea-odds";
 
 const STEPS = [1, 10] as const;
 
@@ -61,15 +62,16 @@ function PoolEnd({ banner }: { banner: Banner | undefined }) {
   const locale = useLocale() as Locale;
   const server = useServer();
   const minute = useSyncExternalStore(subscribeMinute, currentMinute, serverNull);
+  const line = "flex min-h-7 items-center text-small";
 
-  if (!banner) return <UnknownSlip>{t("noEnd")}</UnknownSlip>;
-  if (minute === null) return <span className="text-fine text-muted">{t("endLoading")}</span>;
+  if (!banner) return <p className={cn(line, "text-muted")}>{t("noEnd")}</p>;
+  if (minute === null) return <p className={cn(line, "text-muted")}>{t("endLoading")}</p>;
   const now = minute * 60_000;
   const end = bannerEnd(banner, server);
-  const date = new Intl.DateTimeFormat(HTML_LANG[locale], { month: "short", day: "numeric" }).format(
+  const date = new Intl.DateTimeFormat(HTML_LANG[locale], { month: "short", day: "numeric", timeZone: "America/Los_Angeles" }).format(
     new Date(end),
   );
-  if (end <= now) return <Tag>{t("ended", { date })}</Tag>;
+  if (end <= now) return <p className={cn(line, "font-bold")}>{t("ended", { date })}</p>;
   const hours = Math.floor((end - now) / 3_600_000);
   const left =
     hours >= 48
@@ -78,9 +80,11 @@ function PoolEnd({ banner }: { banner: Banner | undefined }) {
         ? t("hoursLeft", { count: hours })
         : t("soon");
   return (
-    <Tag wrap className={hours < 72 ? "bg-tag-warning text-tag-warning-ink" : undefined}>
-      {t("ends", { date, left })}
-    </Tag>
+    <p className={line}>
+      <span className={cn(hours < 72 && "rounded-tag bg-tag-warning px-2 font-bold text-tag-warning-ink")}>
+        {t("ends", { date, left })}
+      </span>
+    </p>
   );
 }
 
@@ -90,12 +94,14 @@ function TickRow({
   name,
   detail,
   aside,
+  icon,
 }: {
   checked: boolean;
   onToggle: () => void;
   name: string;
   detail: string;
   aside: React.ReactNode;
+  icon?: string;
 }) {
   return (
     <li>
@@ -111,12 +117,16 @@ function TickRow({
       >
         <span
           className={cn(
-            "flex size-7 flex-none items-center justify-center rounded-full border-2",
+            "flex size-7 flex-none items-center justify-center rounded-ctl border-2",
             checked ? "border-action-press bg-action text-action-ink" : "border-line-strong bg-paper",
           )}
         >
           {checked && <Check className="size-4" strokeWidth={3.2} aria-hidden />}
         </span>
+        {icon && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={icon} alt="" loading="lazy" decoding="async" className="size-10 flex-none rounded-tag object-contain" />
+        )}
         <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:gap-3">
           <span className="min-w-0 flex-1">
             <span className="block leading-tight font-bold">{name}</span>
@@ -133,29 +143,38 @@ function pieceName(name: string, amount: number): string {
   return amount > 1 ? `${name} ×${amount}` : name;
 }
 
+const COLLAPSED_EXCHANGE = 8;
+
 function PayoutPlanner({
   pool,
   log,
   held,
   sproutsEach,
   sprout,
+  openLink,
 }: {
   pool: CallPool;
   log: CallLog;
   held: number;
   sproutsEach: number | null;
   sprout: string;
+  openLink: ReactNode;
 }) {
   const t = useTranslations("starseaCall");
   const format = useSiteFormatter();
   const uid = useId();
+  const [expanded, setExpanded] = useState(false);
   const plan = payoutPlan(pool, held, log.want);
+  const longer = pool.exchange.length > COLLAPSED_EXCHANGE;
+  const shown = expanded
+    ? pool.exchange
+    : pool.exchange.filter((item, at) => at < COLLAPSED_EXCHANGE || log.want.includes(item.key));
   const amount = (value: number) => t("amount", { amount: format.number(value), currency: pool.currency });
 
   return (
-    <section className="panel flex flex-col gap-3" aria-labelledby={`${uid}-title`}>
+    <section id="pieces" className="panel flex scroll-mt-26 flex-col gap-3" aria-labelledby={`${uid}-title`}>
       <div>
-        <LeafHeading id={`${uid}-title`} title={t("saving")} tone="starsea" className="mb-1" />
+        <LeafHeading id={`${uid}-title`} title={t("saving")} className="mb-1" />
         <p className="text-small text-muted">{t("pick", { currency: pool.currency })}</p>
       </div>
       <label className="flex flex-col gap-1">
@@ -179,7 +198,7 @@ function PayoutPlanner({
         <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("noExchange")}</p>
       ) : (
         <ul className="flex flex-col gap-1.5">
-          {pool.exchange.map((item) => (
+          {shown.map((item) => (
             <TickRow
               key={item.key}
               checked={log.want.includes(item.key)}
@@ -187,11 +206,17 @@ function PayoutPlanner({
                 changeLog(pool.id, (current) => ({ ...current, want: toggleKey(current.want, item.key) }))
               }
               name={pieceName(item.name, item.amount)}
+              icon={item.icon}
               detail={item.quality}
               aside={amount(item.price)}
             />
           ))}
         </ul>
+      )}
+      {longer && (
+        <Button variant="secondary" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="self-start">
+          {expanded ? t("showFewerPieces") : t("showAllPieces", { count: pool.exchange.length })}
+        </Button>
       )}
       <div aria-live="polite" className="flex flex-col gap-2">
         <RuledList>
@@ -227,39 +252,126 @@ function PayoutPlanner({
           </p>
         )}
       </div>
+      {openLink}
     </section>
   );
 }
 
-function Collection({ pool, log }: { pool: CallPool; log: CallLog }) {
+function PieceTile({
+  owned,
+  onToggle,
+  name,
+  icon,
+  detail,
+  aside,
+  rate,
+  hidden,
+}: {
+  owned: boolean;
+  onToggle: () => void;
+  name: string;
+  icon: string | undefined;
+  detail: string;
+  aside: React.ReactNode;
+  rate: React.ReactNode;
+  hidden: boolean;
+}) {
+  return (
+    <li className={cn("min-w-0", hidden && "max-sm:hidden")}>
+      <button
+        type="button"
+        aria-pressed={owned}
+        onClick={onToggle}
+        className={cn(
+          "relative flex size-full min-h-[10rem] cursor-pointer flex-col items-center gap-1 rounded-ctl border-2 px-1.5 pt-2 pb-1.5 text-center transition-colors duration-150",
+          owned ? "border-pick bg-pick text-pick-ink" : "border-line bg-paper hover:border-line-strong",
+        )}
+      >
+        {owned && (
+          <span className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-tag bg-pick-ink text-pick">
+            <Check className="size-3.5" strokeWidth={3.4} aria-hidden />
+          </span>
+        )}
+        <span className="flex size-14 flex-none items-center justify-center overflow-hidden rounded-tile bg-tile">
+          {icon && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={icon} alt="" loading="lazy" decoding="async" className="size-full object-contain" />
+          )}
+        </span>
+        <span className="text-fine leading-tight font-bold [overflow-wrap:anywhere]">{name}</span>
+        {rate && <span className="text-micro leading-tight font-extrabold tabular-nums">{rate}</span>}
+        <span className={cn("text-micro leading-tight", owned ? "text-pick-ink" : "text-muted")}>{detail}</span>
+        <span className="mt-auto text-micro font-extrabold tabular-nums">{aside}</span>
+      </button>
+    </li>
+  );
+}
+
+const COLLAPSED_PIECES = 6;
+
+function Collection({ pool, log, openLink }: { pool: CallPool; log: CallLog; openLink: ReactNode }) {
   const t = useTranslations("starseaCall");
   const format = useSiteFormatter();
   const uid = useId();
+  const [expanded, setExpanded] = useState(false);
   const summary = collectionSummary(pool, log.owned);
   const amount = (value: number) => t("amount", { amount: format.number(value), currency: pool.currency });
+  const longer = pool.pieces.length > COLLAPSED_PIECES;
+  const pieceKeys = new Set(pool.pieces.map((piece) => piece.key));
+  const extras = pool.exchange.filter((item) => !pieceKeys.has(item.key));
 
   return (
-    <section className="panel flex flex-col gap-3" aria-labelledby={`${uid}-title`}>
+    <section
+      id="pieces"
+      className="panel flex scroll-mt-26 flex-col gap-3 lg:h-0 lg:min-h-full"
+      aria-labelledby={`${uid}-title`}
+    >
       <div>
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <LeafHeading id={`${uid}-title`} title={t("collection")} tone="starsea" className="mb-1" />
+          <LeafHeading id={`${uid}-title`} title={t("collection")} className="mb-1" />
           <p className="text-small font-extrabold tabular-nums">
             {t("ownedCount", { owned: summary.owned, total: pool.pieces.length })}
           </p>
         </div>
         <p className="text-small text-muted">{t("tickHint", { currency: pool.currency })}</p>
       </div>
-      <ul className="flex flex-col gap-1.5">
-        {pool.pieces.map((piece) => {
+      <div aria-live="polite" className="flex flex-col gap-1">
+        {summary.missing.length === 0 ? (
+          <p className="rounded-ctl bg-tag-positive px-3 py-2 text-small font-bold text-tag-positive-ink">
+            {t("complete", { currency: pool.currency })}
+          </p>
+        ) : (
+          <p className="text-small">
+            <span className="font-display text-lead font-extrabold">{t("missing", { count: summary.missing.length })}</span>
+            {" · "}
+            {t("missingCost", { price: amount(summary.cost) })}
+          </p>
+        )}
+        {summary.unpriced > 0 && (
+          <p className="text-fine text-muted">{t("unpricedNote", { count: summary.unpriced })}</p>
+        )}
+      </div>
+      <ul className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 lg:min-h-0 lg:flex-1 lg:auto-rows-min lg:grid-cols-5 lg:overflow-y-auto lg:overscroll-contain lg:pr-1 xl:grid-cols-6">
+        {pool.pieces.map((piece, at) => {
           const owned = log.owned.includes(piece.key);
           return (
-            <TickRow
+            <PieceTile
               key={piece.key}
-              checked={owned}
+              owned={owned}
+              hidden={longer && !expanded && at >= COLLAPSED_PIECES}
               onToggle={() =>
                 changeLog(pool.id, (current) => ({ ...current, owned: toggleKey(current.owned, piece.key) }))
               }
               name={pieceName(piece.name, piece.amount)}
+              icon={piece.icon}
+              rate={
+                piece.dropRate === undefined ? null : (
+                  <>
+                    {formatRate(piece.dropRate)}
+                    <RateMark derived={piece.rateStatus === "derived"} />
+                  </>
+                )
+              }
               detail={
                 piece.duplicate === undefined
                   ? piece.quality
@@ -278,21 +390,19 @@ function Collection({ pool, log }: { pool: CallPool; log: CallLog }) {
           );
         })}
       </ul>
-      <div aria-live="polite" className="flex flex-col gap-2">
-        <p className="font-display text-lead font-extrabold">
-          {t("missing", { count: summary.missing.length })}
+      {longer && (
+        <Button variant="secondary" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="self-start sm:hidden">
+          {expanded ? t("showFewerPieces") : t("showAllPieces", { count: pool.pieces.length })}
+        </Button>
+      )}
+      {extras.length > 0 && (
+        <p className="text-small">
+          {t("alsoAtExchange", {
+            items: extras.map((item) => `${pieceName(item.name, item.amount)} (${amount(item.price)})`).join("; "),
+          })}
         </p>
-        {summary.missing.length === 0 ? (
-          <p className="rounded-ctl bg-tag-positive px-3 py-2 text-small font-bold text-tag-positive-ink">
-            {t("complete", { currency: pool.currency })}
-          </p>
-        ) : (
-          <p className="text-small">{t("missingCost", { price: amount(summary.cost) })}</p>
-        )}
-        {summary.unpriced > 0 && (
-          <p className="text-fine text-muted">{t("unpricedNote", { count: summary.unpriced })}</p>
-        )}
-      </div>
+      )}
+      {openLink}
     </section>
   );
 }
@@ -301,91 +411,92 @@ export function StarseaCallTracker({
   pools,
   costs,
   banners,
+  picks,
+  info,
 }: {
   pools: CallPool[];
   costs: CallCosts;
   banners: Banner[];
+  picks: PoolPick[];
+  info: ReactNode;
 }) {
   const t = useTranslations("starseaCall");
   const format = useSiteFormatter();
   const uid = useId();
   const tracker = useTracker();
+  const saved = usePoolPref();
   const { value: choice, change } = useAddressState<string>(readPoolChoice, writePoolChoice);
 
-  const links = (
-    <p className="flex flex-wrap gap-x-5 gap-y-1 text-small">
-      <Link href={`/guides/${BANNER_GUIDE_SLUG}`} className="link">
-        {t("guideLink")}
-      </Link>
-      <Link href={`/data/${POOLS_TABLE}`} className="link">
-        {t("tableLink")}
-      </Link>
-    </p>
-  );
+  const pickOf = (id: string) => picks.find((pick) => pick.poolId === id);
+  const matching = (key: string) =>
+    key ? pools.find((candidate) => candidate.id === key || pickOf(candidate.id)?.slug === key) : undefined;
+  const pool = matching(choice) ?? matching(saved) ?? pools[0];
 
-  const pool = pools.find((candidate) => candidate.id === choice) ?? pools[0];
-  if (!pool) {
-    return (
-      <>
-        <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("unavailable")}</p>
-        {links}
-      </>
-    );
-  }
+  useEffect(() => {
+    const hash = window.location.hash;
+    const old = /^#(?:pool|exchange)-(\d+)$/.exec(hash);
+    const target = old ? pools.find((candidate) => candidate.id === old[1]) : undefined;
+    if (target) {
+      change(() => pickOf(target.id)?.slug ?? target.id);
+      document.getElementById("tracker")?.scrollIntoView();
+    } else if (hash.startsWith("#banners-")) {
+      document.getElementById("pools")?.scrollIntoView();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
+  if (!pool) return <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("unavailable")}</p>;
+
+  const pick = pickOf(pool.id);
   const log = tracker.pools[pool.id] ?? EMPTY_LOG;
   const whistle = costs[pool.whistle];
   const whistleName = whistle.name ?? t(`whistles.${pool.whistle}`);
   const sprout = costs.sprout ?? t("sprout");
   const left = untilGuarantee(log.since);
+  const select = (slug: string) => {
+    change(() => slug);
+    savePoolPref(slug);
+  };
+  const openLink = pick ? (
+    <p className="text-small">
+      <Link href={`/starsea-call/${pick.slug}`} className="link inline-flex min-h-11 items-center font-extrabold">
+        {t("openPool", { pool: pool.name })}
+      </Link>
+    </p>
+  ) : null;
 
   return (
-    <div className="flex flex-col gap-4">
-      <label className="flex flex-col gap-1 sm:hidden">
-        <span className="font-extrabold">{t("pools")}</span>
-        <Select value={pool.id} onChange={(event) => change(() => event.target.value)}>
-          {pools.map((candidate) => {
-            const calls = tracker.pools[candidate.id]?.calls ?? 0;
-            return (
-              <option key={candidate.id} value={candidate.id}>
-                {calls > 0 ? `${candidate.name} (${format.number(calls)})` : candidate.name}
-              </option>
-            );
-          })}
-        </Select>
-      </label>
-      <div className="flex flex-wrap gap-1.5 max-sm:hidden" role="group" aria-label={t("pools")}>
-        {pools.map((candidate) => (
-          <button
-            key={candidate.id}
-            type="button"
-            aria-pressed={candidate.id === pool.id}
-            onClick={() => change(() => candidate.id)}
-            className={chipClasses({ pressed: candidate.id === pool.id, roomy: true })}
-          >
-            {candidate.name}
-            {(tracker.pools[candidate.id]?.calls ?? 0) > 0 && (
-              <span className="tabular-nums opacity-80">
-                {format.number(tracker.pools[candidate.id].calls)}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
+    <div className="flex flex-col gap-6">
+      <section id="pools" aria-labelledby={`${uid}-which`} className="flex scroll-mt-26 flex-col gap-2">
+        <h2 id={`${uid}-which`} className="font-display text-lead font-extrabold">
+          {t("question")}
+        </h2>
+        <StarseaCallPicker
+          picks={picks}
+          pools={pools}
+          chosen={pool.id}
+          calls={(id) => tracker.pools[id]?.calls ?? 0}
+          onPick={select}
+        />
+      </section>
 
-      <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-6">
-        <section className="panel flex min-w-0 flex-col gap-3" aria-labelledby={`${uid}-pool`}>
-          <div className="flex flex-col gap-1.5">
-            <h2 id={`${uid}-pool`} className="font-display text-heading font-extrabold">
-              {pool.name}
-            </h2>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Tag wrap>
-                {pool.kind === "direct" ? t("kinds.direct") : t("kinds.payout", { currency: pool.currency })}
-              </Tag>
-              <Tag wrap>{t("costEach", { whistle: whistleName })}</Tag>
-              <PoolEnd banner={poolBanner(pool, banners)} />
+      <div className={cn("grid gap-4 lg:grid-cols-[5fr_7fr] lg:gap-6", pool.kind === "payout" && "lg:items-start")}>
+        <section id="tracker" className="panel flex min-w-0 scroll-mt-26 flex-col gap-3" aria-labelledby={`${uid}-pool`}>
+          <div className="flex flex-col gap-1">
+            <div className="flex min-h-11 items-start justify-between gap-3">
+              <h2 id={`${uid}-pool`} className="font-display text-heading font-extrabold">
+                {pool.name}
+              </h2>
+              <InfoDialog label={t("poolsInfo")} plainFallback="noscript">
+                {info}
+              </InfoDialog>
             </div>
+            <p className="text-small text-muted">
+              {pool.kind === "direct" ? t("kinds.direct") : t("kinds.payout", { currency: pool.currency })}
+              {" · "}
+              {t("costEach", { whistle: whistleName })}
+            </p>
+            <PoolEnd banner={pick?.end ?? poolBanner(pool, banners)} />
           </div>
 
           <div aria-live="polite">
@@ -438,7 +549,7 @@ export function StarseaCallTracker({
             </p>
           )}
 
-          <div className="flex flex-col gap-2 border-t-2 border-dashed border-line pt-3">
+          <div className="flex flex-col gap-2 border-t border-line pt-3">
             <h3 className="font-display text-lead font-extrabold">{t("guarantee")}</h3>
             {pool.guarantee === null ? (
               <p className="rounded-ctl bg-note px-3 py-2 text-small font-bold">{t("noGuarantee")}</p>
@@ -497,18 +608,15 @@ export function StarseaCallTracker({
                 <p className="text-fine text-muted">{t("counterNote", { calls: GUARANTEE_CALLS })}</p>
               </>
             )}
-            {pool.kind !== "payout" && (
-              <p className="rounded-ctl bg-note px-3 py-2 text-small font-bold">{t("noOdds")}</p>
-            )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-dashed border-line pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
             <p className="text-fine text-muted">{t("private")}</p>
             <button
               type="button"
               disabled={log.calls === 0 && log.since === 0}
               onClick={() => changeLog(pool.id, clearCalls)}
-              className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-10")}
+              className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "max-lg:min-h-11! min-h-10")}
             >
               {t("clearCalls")}
             </button>
@@ -523,12 +631,13 @@ export function StarseaCallTracker({
             held={tracker.held[pool.currencyKey] ?? 0}
             sproutsEach={whistle.sprouts}
             sprout={sprout}
+            openLink={openLink}
           />
         ) : (
-          <Collection key={pool.id} pool={pool} log={log} />
+          <Collection key={pool.id} pool={pool} log={log} openLink={openLink} />
         )}
       </div>
-      {links}
+      <OddsPanel key={pool.id} pool={pool} />
     </div>
   );
 }

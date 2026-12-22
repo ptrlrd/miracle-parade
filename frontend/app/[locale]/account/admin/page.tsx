@@ -12,4 +12,4 @@ function Page() {
   return <AdminPage />;
 }
 
-export default withMessages(["marketBoard", "profit", "uninstall"], Page);
+export default withMessages(["marketBoard", "profit", "tradeBoard", "uninstall"], Page);

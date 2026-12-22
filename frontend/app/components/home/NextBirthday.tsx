@@ -69,7 +69,7 @@ export default function NextBirthday({ neighbors }: { neighbors: TodayNeighbor[]
         </div>
       </div>
       {then && then.neighbor !== neighbor && (
-        <p className="mt-3 border-t-2 border-dashed border-line pt-2.5 text-fine text-muted">
+        <p className="mt-3 border-t border-line pt-2.5 text-fine text-muted">
           {hs.rich("birthdayThen", {
             name: then.neighbor.name,
             date: dayMonth(then.neighbor.birthday),

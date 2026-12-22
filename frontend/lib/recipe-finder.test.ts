@@ -4,6 +4,7 @@ import {
   EMPTY_FINDER,
   MAX_HELD_QTY,
   buildRecipeFinder,
+  addHeld,
   chefLevels,
   echoQuery,
   dishFacts,
@@ -275,10 +276,55 @@ describe("finding recipes", () => {
   });
 });
 
+describe("finding recipes with quantities", () => {
+  const recipe = (needs: { id: string; qty: number }[]): FinderRecipe => ({
+    key: "r",
+    name: "R",
+    mode: "cooking",
+    href: "/recipes/r",
+    kind: "recipe",
+    needs: needs.map((need) => ({ options: [need.id], qty: need.qty })),
+  });
+  const run = (needs: { id: string; qty: number }[], held: Record<string, number>) =>
+    findRecipes([recipe(needs)], query({ held, counting: true }));
+
+  it("is ready only with at least the quantity every slot asks for", () => {
+    expect(run([{ id: "a", qty: 2 }], { a: 1 }).ready).toHaveLength(0);
+    expect(run([{ id: "a", qty: 2 }], { a: 2 }).ready).toHaveLength(1);
+    expect(run([{ id: "a", qty: 2 }, { id: "b", qty: 1 }], { a: 5, b: 1 }).ready).toHaveLength(1);
+  });
+
+  it("is one short when exactly one unit is missing in total", () => {
+    expect(run([{ id: "a", qty: 2 }], { a: 1 }).almost).toHaveLength(1);
+    expect(run([{ id: "a", qty: 2 }, { id: "b", qty: 1 }], { a: 2 }).almost).toHaveLength(1);
+    expect(run([{ id: "a", qty: 2 }, { id: "b", qty: 1 }], { a: 1, b: 1 }).almost).toHaveLength(1);
+  });
+
+  it("is not one short when two or more units are missing", () => {
+    expect(run([{ id: "a", qty: 3 }], { a: 1 }).almost).toHaveLength(0);
+    expect(run([{ id: "a", qty: 2 }, { id: "b", qty: 1 }], { a: 1 }).almost).toHaveLength(0);
+  });
+
+  it("does not offer a dish when nothing held goes toward it", () => {
+    expect(run([{ id: "a", qty: 1 }], { z: 1 }).almost).toHaveLength(0);
+    expect(run([{ id: "a", qty: 2 }], { z: 3 }).almost).toHaveLength(0);
+  });
+
+  it("always names exactly one missing unit for a one short dish", () => {
+    const found = run([{ id: "a", qty: 3 }, { id: "b", qty: 1 }], { a: 2, b: 1 });
+    expect(found.almost[0].missing.map((each) => each.short)).toEqual([1]);
+  });
+});
+
 describe("what the visitor holds", () => {
   it("adds and removes an ingredient", () => {
     expect(toggleHeld({}, "a")).toEqual({ a: 1 });
     expect(toggleHeld({ a: 3, b: 1 }, "a")).toEqual({ b: 1 });
+  });
+
+  it("adds an ingredient at one and keeps an existing quantity", () => {
+    expect(addHeld({}, "a")).toEqual({ a: 1 });
+    expect(addHeld({ a: 4 }, "a")).toEqual({ a: 4 });
   });
 
   it("sets a quantity only for held ingredients", () => {
@@ -286,6 +332,12 @@ describe("what the visitor holds", () => {
     expect(setHeldQty({ a: 1 }, "a", 0)).toEqual({ a: 1 });
     expect(setHeldQty({ a: 1 }, "a", 5000)).toEqual({ a: MAX_HELD_QTY });
     expect(setHeldQty({ a: 1 }, "b", 2)).toEqual({ a: 1 });
+  });
+
+  it("reads an older selection without quantities as one of each", () => {
+    expect(parseFinderState(JSON.stringify({ held: ["a", "b", 3, ""] })).held).toEqual({ a: 1, b: 1 });
+    expect(parseFinderState(JSON.stringify({ held: { a: true, b: 500 } })).held).toEqual({ b: MAX_HELD_QTY });
+    expect(parseFinderState(JSON.stringify({ held: "a" })).held).toEqual({});
   });
 
   it("reads saved state and ignores anything broken", () => {

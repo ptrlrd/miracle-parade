@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { ChefLevelSection } from "@/app/components/recipes/ChefLevelSection";
 import { PageData } from "@/app/components/server/PageData";
-import { JumpChips } from "@/app/components/ui";
+import { JumpRow } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getChefLevelGroups } from "@/lib/calculator-data";
@@ -55,8 +55,13 @@ async function RecipesByChefLevelPage() {
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("chefLevels.lead")}</p>
           <p className="mt-2 text-small">
-            <Link href="/tools/recipe-finder" className="link">
+            <Link href="/recipes#cook" className="link">
               {t("chefLevels.finderLink")}
+            </Link>
+          </p>
+          <p className="mt-1 text-small">
+            <Link href="/recipes#chef-levels" className="link">
+              {t("chefLevels.overviewLink")}
             </Link>
           </p>
         </header>
@@ -64,7 +69,7 @@ async function RecipesByChefLevelPage() {
           <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("recipeFinder.unavailable")}</p>
         ) : (
           <>
-            <JumpChips
+            <JumpRow
               label={t("chefLevels.jumpLabel")}
               chips={groups.map((group) => ({
                 id: levelAnchor(group.level),

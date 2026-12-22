@@ -91,6 +91,7 @@ describe("icon groups", () => {
     expect(groups.map((group) => group.kind)).toEqual([
       "neighbor",
       "furniture",
+      "ui",
     ]);
     expect(groups[0].tiles[0]).toEqual({
       id: "neighbor.1",

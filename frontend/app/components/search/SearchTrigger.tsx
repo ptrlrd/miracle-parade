@@ -69,14 +69,17 @@ export default function SearchTrigger({
         aria-keyshortcuts="Control+K Meta+K"
         data-hero-search=""
         className={cn(
-          "on-sheet group/search cursor-text flex w-full max-w-[35rem] items-center gap-2.5 rounded-full border-4 border-sheet-border bg-sheet py-1.5 pr-1.5 pl-4 text-left text-base text-muted shadow-drop transition-transform duration-150 active:translate-y-0.5 sm:py-2 sm:pr-2 sm:pl-[1.375rem] sm:text-lead",
+          "group/search flex w-full max-w-[35rem] cursor-text items-stretch gap-2 text-left text-base",
           className,
         )}
       >
-        <Icon name="search" className="size-5" />
-        <span className="min-w-0 flex-1 truncate">{s.searchPlaceholder}</span>
-        <span className="leaf inline-flex min-h-10 items-center bg-action px-[1.125rem] font-display text-base leading-none font-extrabold text-action-ink group-hover/search:brightness-110">
-          {t("search")}
+        <span className="on-sheet flex min-h-12 min-w-0 flex-1 items-center gap-2.5 rounded-ctl bg-surface-flat px-4 text-muted sm:min-h-14 sm:text-lead">
+          <Icon name="search" className="size-5 flex-none" />
+          <span className="min-w-0 flex-1 truncate">{s.searchPlaceholder}</span>
+        </span>
+        <span className="inline-flex min-h-12 items-center rounded-ctl bg-action px-5 text-small leading-none font-extrabold text-action-ink group-hover/search:bg-action-press sm:min-h-14 max-sm:w-12 max-sm:justify-center max-sm:px-0">
+          <Icon name="search" className="size-5 sm:hidden" />
+          <span className="max-sm:sr-only">{t("search")}</span>
         </span>
       </button>
     );
@@ -91,8 +94,8 @@ export default function SearchTrigger({
       aria-haspopup="dialog"
       aria-keyshortcuts="Control+K Meta+K"
       className={cn(
-        "on-sheet cursor-text items-center gap-2 rounded-full bg-sheet text-left text-muted transition-colors duration-150 hover:text-ink",
-        large ? "h-11 px-4 text-base" : "h-[2.375rem] px-3.5 text-small",
+        "cursor-text items-center gap-2 rounded-ctl bg-raise text-left text-muted transition-colors duration-150 hover:bg-night-3 hover:text-ink",
+        large ? "h-11 px-4 text-small" : "h-11 px-3.5 text-small",
         short ? "min-w-[8.75rem]" : "min-w-[11.5rem]",
         className ?? "flex w-full",
       )}
@@ -101,7 +104,7 @@ export default function SearchTrigger({
       <span className="min-w-0 flex-1 truncate">
         {short ? t("search") : large ? s.searchPlaceholder : s.searchTriggerLong}
       </span>
-      <kbd className="rounded-md bg-panel-edge px-1.5 py-0.5 text-micro leading-none font-bold whitespace-nowrap text-ink max-sm:hidden pointer-coarse:hidden">
+      <kbd className="rounded-[5px] border border-night-line px-1.5 py-0.5 text-micro leading-none font-bold whitespace-nowrap text-muted max-sm:hidden pointer-coarse:hidden">
         {shortcut}
       </kbd>
     </button>

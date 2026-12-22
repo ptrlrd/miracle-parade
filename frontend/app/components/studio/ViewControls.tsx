@@ -66,7 +66,7 @@ export function ViewControls({
       >
         <Focus aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
       </button>
-      <div className="flex flex-col overflow-hidden rounded-full border-2 border-line bg-chip max-sm:hidden">
+      <div className="flex flex-col overflow-hidden rounded-ctl border border-line-strong bg-chip max-sm:hidden">
         <button
           type="button"
           aria-label={t("zoomIn")}
@@ -76,7 +76,7 @@ export function ViewControls({
         >
           <Plus aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
         </button>
-        <span aria-hidden className="mx-2 h-0.5 rounded-full bg-line" />
+        <span aria-hidden className="mx-2 h-0.5 rounded-ctl bg-line" />
         <button
           type="button"
           aria-label={t("zoomOut")}

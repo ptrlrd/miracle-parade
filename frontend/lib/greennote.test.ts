@@ -209,7 +209,7 @@ describe("summaryFacts", () => {
     expect(out.stages.map((fact) => fact.detail)).toEqual(["Wheat, Rice", "Tomato", 'plants{"trees":2,"shrubs":0,"flowers":0}']);
   });
 
-  it("picks the best selling crops by base price", () => {
+  it("lists every crop, best base price first", () => {
     const out = summaryFacts(
       {
         "greenmarket-crops": {
@@ -232,7 +232,7 @@ describe("summaryFacts", () => {
       none,
       say,
     );
-    expect(out.selling.map((fact) => fact.label)).toEqual(["marketLabel", "Melon", "Corn"]);
+    expect(out.selling.map((fact) => fact.label)).toEqual(["marketLabel", "Melon", "Corn", "Wheat"]);
   });
 });
 
@@ -264,7 +264,7 @@ describe("page registration", () => {
       expect(eng.greennote.sections[plan.id].title.trim()).not.toBe("");
       expect(eng.greennote.sections[plan.id].lead.trim()).not.toBe("");
       for (const href of plan.tools) expect(toolLink(href)).toBeDefined();
-      expect(sectionHref(plan)).toMatch(/^\/data\/[a-z-]+(#[a-z-]+)?$/);
+      expect(sectionHref(plan)).toMatch(/^\/[a-z-]+(\/[a-z-]+)?(#[a-z-]+)?$/);
     }
     expect(new Set(FARMING_GUIDES).size).toBe(FARMING_GUIDES.length);
   });

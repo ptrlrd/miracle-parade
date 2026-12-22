@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DataMention, DataTable } from "@/lib/data-tables";
-import { cheapestDough, doughPrices, listingsFromMentions, listingsFromTable } from "./shop-listing";
+import { cheapestDough, doughPrices, listingsFromMentions, listingsFromTable, purchaseTerms } from "./shop-listing";
 
 const ID = "furniture.2449";
 const DOUGH = { eng: "Dough", jpn: "ドウ" };
@@ -153,5 +153,25 @@ describe("shop listings from the shops table", () => {
     expect(prices.get("furniture.7")).toBe(700);
     expect(prices.has("furniture.9")).toBe(false);
     expect(doughPrices(null, "eng").size).toBe(0);
+  });
+});
+
+describe("purchase terms", () => {
+  it("carries the shop level and purchase limit from the row", () => {
+    const withTerms = { ...row(350, DOUGH), level: 3, limit: 5 };
+    const found = listingsFromMentions(ID, [mention("glenn-tops", "Glenn's Goods", [withTerms])], "eng");
+    expect(found[0]).toMatchObject({ level: 3, limit: 5 });
+  });
+
+  it("leaves them out when the row has none", () => {
+    const found = listingsFromMentions(ID, [mention("glenn-tops", "Glenn's Goods", [row(350, DOUGH)])], "eng");
+    expect(found[0]).not.toHaveProperty("level");
+    expect(found[0]).not.toHaveProperty("limit");
+  });
+
+  it("states only terms that say something", () => {
+    expect(purchaseTerms({ level: 1, limit: 1 })).toEqual({});
+    expect(purchaseTerms({ level: 3, limit: 20 })).toEqual({ level: 3, limit: 20 });
+    expect(purchaseTerms({})).toEqual({});
   });
 });

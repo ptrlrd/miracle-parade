@@ -7,7 +7,7 @@ export interface BadgeStyle {
 
 export function badgeClasses({ wrap = false }: BadgeStyle = {}): string {
   return cn(
-    "inline-flex items-center gap-1.5 rounded-full border-2 border-line bg-chip px-2.5 py-px text-fine font-extrabold text-ink",
+    "inline-flex items-center gap-1.5 rounded-tag bg-raise px-2.5 py-px text-fine font-bold text-ink",
     wrap ? "max-w-full text-left" : "whitespace-nowrap",
   );
 }
@@ -22,7 +22,7 @@ export function Badge({ wrap, className, ...rest }: TagProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full bg-panel-edge px-2 text-fine leading-5 font-extrabold text-ink tabular-nums",
+        "inline-flex items-center gap-1 rounded-tag bg-panel-edge px-2 text-fine leading-5 font-bold text-ink tabular-nums",
         wrap ? "max-w-full text-left" : "whitespace-nowrap",
         className,
       )}
@@ -50,7 +50,7 @@ export function Status({ kind, className, ...rest }: StatusProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2 py-px text-micro leading-[1.125rem] font-extrabold whitespace-nowrap",
+        "inline-flex items-center rounded-tag px-2 py-px text-micro leading-[1.125rem] font-bold whitespace-nowrap",
         STATUS[kind],
         className,
       )}

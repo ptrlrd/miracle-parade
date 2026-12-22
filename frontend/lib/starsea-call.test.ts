@@ -172,6 +172,35 @@ describe("Starsea Call pools", () => {
   });
 });
 
+describe("Starsea Call confirmed rates", () => {
+  const confirmed: DataTable = {
+    ...POOLS,
+    sections: POOLS.sections.map((section) =>
+      section.id === "pool-2"
+        ? {
+            ...section,
+            outcomes: [
+              { amount: 100, dropRate: 2, rateStatus: "confirmed" },
+              { amount: 24, dropRate: 2.6667, rateStatus: "confirmed" },
+              { amount: 22, dropRate: 2.6667, rateStatus: "confirmed" },
+              { amount: 20, dropRate: 2.6667, rateStatus: "confirmed" },
+              { amount: 8, dropRate: 22.5, rateStatus: "confirmed" },
+              { amount: 7, dropRate: 22.5, rateStatus: "confirmed" },
+              { amount: 6, dropRate: 22.5, rateStatus: "confirmed" },
+              { amount: 5, dropRate: 22.5, rateStatus: "confirmed" },
+            ],
+          }
+        : section,
+    ),
+  };
+
+  it("averages over the confirmed drop rates when the pool has them", () => {
+    const [, soft] = buildPools(confirmed, "eng");
+    expect(soft.averagePayout).toBeCloseTo(9.61, 4);
+    expect(soft.outcomes).toHaveLength(8);
+  });
+});
+
 describe("Starsea Call log", () => {
   it("counts calls and restarts the guarantee counter on the tenth", () => {
     let log = addCalls(EMPTY_LOG, 1);

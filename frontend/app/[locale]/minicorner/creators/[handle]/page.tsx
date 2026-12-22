@@ -7,6 +7,7 @@ import { CreatorFollow } from "@/app/components/blueprints/CreatorFollow";
 import { ProfilePanel } from "@/app/components/profile/ProfilePanel";
 import { OwnerAvatarLink } from "@/app/components/profile/OwnerAvatarLink";
 import { ProfileCharacter } from "@/app/components/profile/ProfileCharacter";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -92,75 +93,52 @@ async function Creator({ params }: Props) {
       ))}
     </dl>
   );
-  const identity = (
-    <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <div className="min-w-0">
-          <h1 className="break-words">{page.creator.name}</h1>
-          <p className="text-small text-muted">
-            @{page.creator.handle} · {t("since", { date: since })}
-          </p>
-        </div>
-        <CreatorFollow handle={page.creator.handle} followers={page.followers} className="ms-auto" />
-      </div>
+  const intro = (
+    <>
       {page.creator.greeting && <p className="max-w-measure text-base font-bold break-words">{page.creator.greeting}</p>}
       {page.creator.bio && <p className="max-w-measure text-small whitespace-pre-line sm:text-base">{page.creator.bio}</p>}
-      {statsRow}
-    </div>
-  );
-
-  const crumb = (
-    <p className="text-fine">
-      <Link href={BLUEPRINTS_PATH} className="link">
-        {tb("title")}
-      </Link>
-    </p>
+    </>
   );
   const plain = (
     <>
-      <header className="flex flex-col gap-2">
-        {crumb}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <div className="min-w-0">
-            <h1 className="break-words">{page.creator.name}</h1>
-            <p className="text-small text-muted">
-              @{page.creator.handle} · {t("since", { date: since })}
-            </p>
-          </div>
-          <CreatorFollow handle={page.creator.handle} followers={page.followers} className="ms-auto" />
-        </div>
-        {page.creator.bio && <p className="max-w-measure text-small whitespace-pre-line sm:text-base">{page.creator.bio}</p>}
-        {statsRow}
-      </header>
+      {intro}
       <OwnerAvatarLink handle={page.creator.handle} />
       <ProfilePanel profile={page.creator} />
     </>
   );
 
   return (
-    <article className="sheet section-furniture flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
-      {showsCharacter(page.creator.wearing) ? (
-        <ProfileCharacter
-          wearing={page.creator.wearing}
-          body={page.look}
-          name={page.creator.name}
-          crumb={crumb}
-          plain={plain}
-          beside={
-            <>
-              {identity}
-              <OwnerAvatarLink handle={page.creator.handle} />
-              <ProfilePanel profile={page.creator} without={["greeting"]} />
-            </>
-          }
-        />
-      ) : (
-        plain
-      )}
+      <PageBand
+        crumb={{ href: BLUEPRINTS_PATH, label: tb("title") }}
+        title={<span className="break-words">{page.creator.name}</span>}
+        lead={`@${page.creator.handle} · ${t("since", { date: since })}`}
+        actions={<CreatorFollow handle={page.creator.handle} followers={page.followers} />}
+      >
+        <div className="mt-3">{statsRow}</div>
+      </PageBand>
+      <PageBody>
+        {showsCharacter(page.creator.wearing) ? (
+          <ProfileCharacter
+            wearing={page.creator.wearing}
+            body={page.look}
+            name={page.creator.name}
+            plain={plain}
+            beside={
+              <>
+                {intro}
+                <OwnerAvatarLink handle={page.creator.handle} />
+                <ProfilePanel profile={page.creator} without={["greeting"]} />
+              </>
+            }
+          />
+        ) : (
+          plain
+        )}
 
       <section aria-labelledby="creator-blueprints" className="flex flex-col gap-3">
-        <LeafHeading id="creator-blueprints" title={t("theirBlueprints")} tone="furniture" count={listed?.total ?? 0} className="mb-0" />
+        <LeafHeading id="creator-blueprints" title={t("theirBlueprints")} count={listed?.total ?? 0} className="mb-0" />
         {listed && listed.items.length > 0 ? (
           <BlueprintGrid blueprints={listed.items} tags={tags} />
         ) : (
@@ -170,14 +148,14 @@ async function Creator({ params }: Props) {
 
       {outfits && outfits.items.length > 0 && (
         <section aria-labelledby="creator-outfits" className="flex flex-col gap-3">
-          <LeafHeading id="creator-outfits" title={outfit("title")} tone="furniture" count={outfits.total} className="mb-0" />
+          <LeafHeading id="creator-outfits" title={outfit("title")} count={outfits.total} className="mb-0" />
           <BlueprintGrid blueprints={outfits.items} tags={tags} />
         </section>
       )}
 
       {page.collections.length > 0 && (
         <section aria-labelledby="creator-collections" className="flex flex-col gap-3">
-          <LeafHeading id="creator-collections" title={t("collections")} tone="furniture" count={page.collections.length} className="mb-0" />
+          <LeafHeading id="creator-collections" title={t("collections")} count={page.collections.length} className="mb-0" />
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {page.collections.map((collection) => (
               <li key={collection.id} className="min-w-0">
@@ -199,16 +177,15 @@ async function Creator({ params }: Props) {
           </ul>
         </section>
       )}
-    </article>
+      </PageBody>
+    </>
   );
 }
 
 export default function CreatorPage(props: Props) {
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <Suspense fallback={<div aria-hidden className="sheet h-96 motion-safe:animate-pulse" />}>
-        <Creator {...props} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<div aria-hidden className="min-h-svh motion-safe:animate-pulse" />}>
+      <Creator {...props} />
+    </Suspense>
   );
 }

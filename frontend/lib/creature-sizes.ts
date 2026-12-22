@@ -13,6 +13,7 @@ export interface SizeRange {
 
 export interface SizeRow {
   key: string;
+  ref: string | null;
   label: string;
   icon: string | null;
   range: SizeRange | null;
@@ -35,6 +36,7 @@ export function readSizeRows(
   rows: Record<string, DataCell>[],
   locale: Locale,
   iconOf: (ref: string) => string | null,
+  refByName: (englishName: string) => string | null = () => null,
 ): SizeRow[] {
   const sizes: SizeRow[] = [];
   rows.forEach((row, at) => {
@@ -43,10 +45,12 @@ export function readSizeRows(
     const names = nameOf(item.name);
     const min = numberOf(row.min);
     const max = numberOf(row.max);
+    const ref = typeof item.ref === "string" && item.ref ? item.ref : refByName(englishName(names));
     sizes.push({
       key: `${englishName(names) || item.ref || "row"}-${at}`,
+      ref,
       label: localize(names, locale),
-      icon: typeof item.ref === "string" && item.ref ? iconOf(item.ref) : null,
+      icon: ref ? iconOf(ref) : null,
       range: min !== null && max !== null && max >= min ? { min, max } : null,
     });
   });
@@ -59,4 +63,32 @@ export function sizeScale(rows: readonly SizeRow[]): number {
 
 export function hasRecordedSize(rows: readonly SizeRow[]): boolean {
   return rows.some((row) => row.range !== null);
+}
+
+export interface SizeRank {
+  rank: number;
+  count: number;
+}
+
+export function sizeRank(rows: readonly SizeRow[], ref: string): SizeRank | null {
+  const ranged = rows.filter((row) => row.range !== null);
+  const own = ranged.find((row) => row.ref === ref);
+  if (!own?.range || ranged.length < 2) return null;
+  const larger = ranged.filter((row) => row.range && row.range.max > own.range!.max).length;
+  return { rank: larger + 1, count: ranged.length };
+}
+
+export type SizeBand = "largest" | "average" | "smallest";
+
+export function sizeBand(rows: readonly SizeRow[], ref: string): SizeBand | null {
+  const ranged = rows.filter((row) => row.range !== null);
+  const own = ranged.find((row) => row.ref === ref);
+  if (!own?.range || ranged.length < 2) return null;
+  const larger = ranged.filter((row) => row.range && row.range.max > own.range!.max).length;
+  const smaller = ranged.filter((row) => row.range && row.range.max < own.range!.max).length;
+  const third = ranged.length / 3;
+  const top = larger < third;
+  const bottom = smaller < third;
+  if (top === bottom) return "average";
+  return top ? "largest" : "smallest";
 }

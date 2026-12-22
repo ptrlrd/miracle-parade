@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { isServer } from "./daily-reset";
 import {
   checkFriendCard,
   STAR_CODE_EXAMPLE,
@@ -9,6 +10,8 @@ import {
   starCodeServer,
   starCodeTail,
   typeStarCode,
+  editStarCode,
+  splitStarCode,
   looksLikeLink,
   textLength,
   tidyText,
@@ -117,6 +120,75 @@ describe("friend card", () => {
     expect(typeStarCode("abcdefghijklmnop", "europe").code).toBe("EUR-ABCDEFGHIJ");
     expect(typeStarCode("600123456", "")).toEqual({ code: "600123456", server: null });
     expect(typeStarCode("old-planet", "asia", true)).toEqual({ code: "OLD-PLANET", server: null });
+  });
+
+  it("reads a pasted or fully typed star code", () => {
+    const full = { code: "USA-1234567890", server: "america" };
+    expect(typeStarCode("USA-1234567890", "")).toEqual(full);
+    expect(typeStarCode("USA1234567890", "")).toEqual(full);
+    expect(typeStarCode("usa-1234567890", "")).toEqual(full);
+    expect(typeStarCode("usa1234567890", "")).toEqual(full);
+    expect(typeStarCode("USA-1234567890", "america")).toEqual(full);
+    expect(typeStarCode("USA1234567890", "america")).toEqual(full);
+    expect(typeStarCode("EUR-ABCD1234", "america")).toEqual({ code: "EUR-ABCD1234", server: "europe" });
+    expect(typeStarCode("THM1234567", "")).toEqual({ code: "THM-1234567", server: "tw" });
+    expect(typeStarCode("USA-12345678901234", "")).toEqual(full);
+    expect(typeStarCode("XYZ-1234567890", "")).toEqual({ code: "XYZ-1234567890", server: null });
+    expect(typeStarCode("XYZ-1234567890", "america")).toEqual({ code: "XYZ-1234567890", server: null });
+    expect(typeStarCode("EUR1234567", "america")).toEqual({ code: "EUR-1234567", server: "europe" });
+    expect(typeStarCode("EUR-ABC12345", "america")).toEqual({ code: "EUR-ABC12345", server: "europe" });
+    expect(typeStarCode("THM1234567890", "america")).toEqual({ code: "THM-1234567890", server: "tw" });
+    expect(typeStarCode("USA-1234567890", "europe")).toEqual(full);
+    expect(typeStarCode("USA-USA1234567", "europe")).toEqual({ code: "USA-USA1234567", server: "america" });
+    expect(typeStarCode("EUR12345", "america")).toEqual({ code: "USA-EUR12345", server: null });
+    expect(starCodeError(typeStarCode("XYZ-1234567890", "america").code, "america")).toBe("code");
+  });
+
+  function typeOut(text: string, server: string, start = "") {
+    let state = { code: start, dashed: false };
+    let chosen = server;
+    for (const key of text) {
+      const split = splitStarCode(state.code);
+      const shown = isServer(chosen) && (state.code === "" || split) ? (split?.tail ?? "") : state.code;
+      const next = editStarCode(state, state.code, shown + key, chosen);
+      state = { code: next.code, dashed: next.dashed };
+      chosen = next.server ?? chosen;
+    }
+    return { code: state.code, server: chosen };
+  }
+
+  function pasteIn(text: string, server: string) {
+    const next = editStarCode({ code: "", dashed: false }, "", text, server);
+    return { code: next.code, server: next.server ?? server };
+  }
+
+  it("types and pastes the same code", () => {
+    const cases: [string, string][] = [
+      ["EUR-ABC12345", "america"],
+      ["THM1234567890", "america"],
+      ["XYZ-1234567890", "america"],
+      ["USA-1234567890", "europe"],
+      ["USA-USA1234567", "europe"],
+      ["USA-USA1234567", "america"],
+      ["eur1234567", "asia"],
+      ["AB12CD34", "asia"],
+      ["EUR-ABC12345", ""],
+    ];
+    for (const [text, server] of cases) {
+      expect(typeOut(text, server), text).toEqual(pasteIn(text, server));
+    }
+    expect(typeOut("EUR-ABC12345", "america")).toEqual({ code: "EUR-ABC12345", server: "europe" });
+    expect(typeOut("USA-1234567890", "europe")).toEqual({ code: "USA-1234567890", server: "america" });
+    expect(typeOut("USA-USA1234567", "europe")).toEqual({ code: "USA-USA1234567", server: "america" });
+    expect(typeOut("XYZ-1234567890", "america").code).toBe("XYZ-1234567890");
+  });
+
+  it("does nothing destructive midway through a prefix", () => {
+    expect(typeOut("E", "america")).toEqual({ code: "USA-E", server: "america" });
+    expect(typeOut("EU", "america")).toEqual({ code: "USA-EU", server: "america" });
+    expect(typeOut("EUR", "america")).toEqual({ code: "USA-EUR", server: "america" });
+    expect(typeOut("EUR-", "america")).toEqual({ code: "", server: "europe" });
+    expect(typeOut("EUR-A", "america")).toEqual({ code: "EUR-A", server: "europe" });
   });
 
   it("moves a code to another server", () => {

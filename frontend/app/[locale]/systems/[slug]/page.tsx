@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getSiteFormatter } from "@/i18n/server-format";
-import { DataTableCard } from "@/app/components/data/DataTableCard";
 import { GuideCard } from "@/app/components/guides/GuideCard";
 import { PageData } from "@/app/components/server/PageData";
 import { Icon } from "@/app/components/shell/icons";
@@ -12,6 +11,7 @@ import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getEntity, listGuides } from "@/lib/api";
 import { isRetitled, listDataTables } from "@/lib/data-tables";
+import { tableHref } from "@/lib/table-href";
 import { localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -23,7 +23,6 @@ import {
   type SectionLink,
 } from "@/lib/systems";
 import { toolLink } from "@/lib/tool-links";
-import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
 
 type Props = PageProps<"/[locale]/systems/[slug]">;
@@ -54,14 +53,19 @@ export default async function SystemPage({ params }: Props) {
   const { slug } = await params;
   const system = findSystem(slug);
   if (!system) notFound();
-  const [locale, t, format, allTables, allGuides] = await Promise.all([
+  const [locale, t, allTopics, allGuides] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
-    getSiteFormatter(),
     loadedOrNone(listDataTables),
     loadedOrNone(listGuides),
   ]);
-  const tables = inListedOrder(system.tables, allTables, (table) => table.key);
+  const seenPages = new Set<string>();
+  const topics = inListedOrder(system.topics, allTopics, (table) => table.key).filter((table) => {
+    const target = tableHref(table.key);
+    if (seenPages.has(target)) return false;
+    seenPages.add(target);
+    return true;
+  });
   const guides = inListedOrder(system.guides, allGuides, (guide) => guide.slug);
   const tools = system.tools.flatMap((href) => toolLink(href) ?? []);
   const sections = (
@@ -76,7 +80,7 @@ export default async function SystemPage({ params }: Props) {
   const href = `/systems/${system.slug}`;
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <PageData
         href={href}
         titleKey={`systems.items.${system.slug}.name`}
@@ -84,23 +88,14 @@ export default async function SystemPage({ params }: Props) {
         kind="CollectionPage"
         parent={{ href: "/systems", nameKey: "nav.systems" }}
       />
-      <div className={`sheet ${TONE_CLASS[system.tone]} flex flex-col gap-6 p-3.5 sm:p-[1.625rem]`}>
-        <header>
-          <p className="text-fine">
-            <Link href="/systems" className="link">
-              {t("nav.systems")}
-            </Link>
-          </p>
-          <div className="mt-1 flex items-center gap-2.5">
-            <TitleMark name={system.art} />
-            <h1 className="min-w-0">{t(`systems.items.${system.slug}.name`)}</h1>
-            <SharePage title={t(`systems.items.${system.slug}.name`)} className="ms-auto shrink-0" />
-          </div>
-          <p className="mt-2 max-w-measure text-small sm:text-base">
-            {t(`systems.items.${system.slug}.body`)}
-          </p>
-        </header>
-
+      <PageBand
+        tone={TONE_CLASS[system.tone]}
+        crumb={{ href: "/systems", label: t("nav.systems") }}
+        title={t(`systems.items.${system.slug}.name`)}
+        lead={t(`systems.items.${system.slug}.body`)}
+        actions={<SharePage title={t(`systems.items.${system.slug}.name`)} />}
+      />
+      <PageBody>
         {guides.length > 0 && (
           <section aria-labelledby="system-guides">
             <LeafHeading
@@ -113,16 +108,7 @@ export default async function SystemPage({ params }: Props) {
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {guides.map((guide) => (
                 <li key={guide.id}>
-                  <GuideCard
-                    guide={guide}
-                    locale={locale}
-                    updated={t("guides.updated", {
-                      date: format.dateTime(new Date(guide.updatedAt), {
-                        dateStyle: "medium",
-                        timeZone: "UTC",
-                      }),
-                    })}
-                  />
+                  <GuideCard guide={guide} locale={locale} />
                 </li>
               ))}
             </ul>
@@ -173,30 +159,27 @@ export default async function SystemPage({ params }: Props) {
           </section>
         )}
 
-        {tables.length > 0 && (
-          <section aria-labelledby="system-tables">
+        {topics.length > 0 && (
+          <section aria-labelledby="system-topics">
             <LeafHeading
-              id="system-tables"
-              title={t("systems.tables")}
+              id="system-topics"
+              title={t("systems.topics")}
               tone={system.tone}
               variant="article"
-              count={tables.length}
+              count={topics.length}
             />
-            <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              {tables.map((table) => (
+            <ul className="flex flex-wrap gap-2">
+              {topics.map((table) => (
                 <li key={table.key}>
-                  <DataTableCard
-                    table={table}
-                    locale={locale}
-                    rows={t("data.rows", { count: table.rows })}
-                    title={isRetitled(table.key) ? t(`data.tableTitle.${table.key}`) : undefined}
-                  />
+                  <Link href={tableHref(table.key)} className={buttonClasses({ variant: "secondary" })}>
+                    {isRetitled(table.key) ? t(`data.tableTitle.${table.key}`) : localize(table.title, locale)}
+                  </Link>
                 </li>
               ))}
             </ul>
           </section>
         )}
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }

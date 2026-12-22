@@ -1,6 +1,6 @@
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from fastapi.responses import RedirectResponse, Response
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -14,11 +14,9 @@ from app.serialize import only_locales
 from app.services import datatables, dishes, public, retrieval
 from app.services import news as news_service
 from app.services import social as social_service
-from app.services.code_feed import MEMORY as CODE_FEED_MEMORY
+from app.services import tags as tags_service
 
 router = APIRouter(tags=["public"])
-
-PRIVATE_DATASETS = frozenset({CODE_FEED_MEMORY})
 
 
 def _locale(value: str | None) -> str:
@@ -66,6 +64,7 @@ def index() -> dict[str, Any]:
         "officialPosts": "/v1/official-posts",
         "communitySections": "/v1/community-sections",
         "export": "/v1/export",
+        "tags": "/v1/tags",
     }
 
 
@@ -201,6 +200,16 @@ def updates(
 
 
 @router.get(
+    "/tags",
+    description="The tag dictionary: every color, material, style and category tag used by "
+    "clothing, furniture and Neighbor gift tastes. Each has an `id` such as `color:white`, "
+    "a `family` and an official `name` per locale. Entries refer to tags by `id`.",
+)
+def tags(langs: str | None = LANGS, db: Session = Depends(get_session)) -> list[dict[str, Any]]:
+    return _only(tags_service.list_tags(db), langs)
+
+
+@router.get(
     "/export",
     description="Every public entry of every kind in one response. Use this instead of "
     "paging through the lists when you want the whole data set.",
@@ -213,7 +222,12 @@ def export(db: Session = Depends(get_session)) -> dict[str, Any]:
 @router.get(
     "/news",
     description="Every official announcement, newest first, one entry per official post. "
-    "`since` (a date or date-time, as in `publishedAt`) returns only newer ones.",
+    "`since` (a date or date-time, as in `publishedAt`) returns only newer ones. Each entry "
+    "has a stable `slug`, the cover picture in `image`, `hasBody` and `bodyLocales` for the "
+    "official text (served by `/news/{id}`), and our own `summary`, `take`, `keyDates`, "
+    "`rewards` and `related` when an editor has written them. `publishedUtc` is the "
+    "publication time in UTC; `updatedAt` moves when the official text changes. A news "
+    "page is meant to be indexed by search engines only once `take.eng` exists.",
 )
 def news(
     limit: int | None = Query(None, ge=1, le=200),
@@ -222,6 +236,26 @@ def news(
     db: Session = Depends(get_session),
 ) -> list[dict[str, Any]]:
     return _only(news_service.list_news(db, limit, since), langs)
+
+
+@router.get(
+    "/news/{ref}",
+    description="One official announcement by `slug`, old `id` or official id, with everything "
+    "the list has plus `body`: the official text as clean HTML (paragraphs, headings from "
+    "h3 down, lists, tables, links and pictures only) in the locale given by `lang`, or "
+    "English when the post has no text in that locale. `body` is null when there is none. "
+    "`image` and `sourceUrl` follow the same locale.",
+)
+def news_item(
+    ref: str = Path(max_length=200),
+    lang: str | None = None,
+    langs: str | None = LANGS,
+    db: Session = Depends(get_session),
+) -> Any:
+    found = news_service.news_detail(db, ref, _locale(lang))
+    if found is None:
+        raise HTTPException(404, "Not found.")
+    return _only(found, langs)
 
 
 @router.get(
@@ -283,8 +317,10 @@ def dataset_mentions(
     "both, and a bound is left out when it is not known.",
 )
 def dataset(key: str, langs: str | None = LANGS, db: Session = Depends(get_session)) -> Any:
-    if key in PRIVATE_DATASETS:
+    if key in datatables.PRIVATE_DATASETS:
         raise HTTPException(404, "Not found.")
+    if key == "news":
+        return _only(news_service.list_news(db), langs)
     served = datatables.table(db, key)
     if served is not None:
         return _only(served, langs)

@@ -4,6 +4,7 @@ import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { clampQty, shortKey } from "@/lib/profit";
 import { normalizeQuery } from "@/lib/search-index";
+import { tableSectionHref } from "@/lib/table-href";
 import type { Entity, EntityKind, ExtraDetail, Localized, Recipe } from "@/types/game-data";
 
 export const CRAFT_TYPES = ["furniture", "dish", "other"] as const;
@@ -94,7 +95,7 @@ export function shopOffers(shops: DataTable | null | undefined, locale: Locale):
   };
   for (const section of shops?.sections ?? []) {
     const label = localize(section.title, locale);
-    const href = `/data/shops#${section.id}`;
+    const href = tableSectionHref("shops", section.id);
     for (const row of section.rows) {
       if (typeof row.price !== "number") continue;
       if (!isLocalized(row.currency) || row.currency.eng !== SHOP_CURRENCY) continue;

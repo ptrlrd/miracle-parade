@@ -1,6 +1,6 @@
 import { DEFAULT_LOCALE, LOCALES } from "@/i18n/locales";
 
-const PRIVATE_PATHS = ["/api/", "/account", "/contribute", "/dev/", "/tools/questions/"];
+const PRIVATE_PATHS = ["/api/", "/account", "/contribute", "/dev/", "/minicorner/questions/"];
 
 export const PARAMETER_PATHS = "/*?";
 export const PARAMETER_EXCEPTIONS = ["/og/"];

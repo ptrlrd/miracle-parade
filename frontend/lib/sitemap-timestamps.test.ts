@@ -19,7 +19,7 @@ import {
 } from "./sitemap";
 
 const SLUGS = {
-  slugs: { guides: ["making-money"], recipes: ["mount-veggie-mash"] },
+  slugs: { guides: ["making-money"], recipes: ["mount-veggie-mash"], news: ["winter-event", "plain-notice"] },
   redirects: {},
 };
 
@@ -30,7 +30,10 @@ function respond(overrides: Record<string, () => unknown> = {}) {
     if (path === "/api/guide")
       return [{ slug: "making-money", updatedAt: "2026-12-01T08:30:00+00:00" }];
     if (path === "/api/page") return [];
-    if (path === "/api/datasets") return [{ key: "crops", updatedAt: "2026-11-02T00:00:00+00:00" }];
+    if (path === "/api/news") return [
+        { slug: "winter-event", updatedAt: "2026-12-10T08:30:00Z", take: { eng: "Our take." } },
+        { slug: "plain-notice", updatedAt: "2026-12-11T08:30:00Z", take: {} },
+      ];
     return null;
   });
 }
@@ -52,7 +55,6 @@ describe("sitemap timestamps", () => {
     respond();
     const xml = xmlFor(await sitemapEntries());
     expect(xml).toContain("/guides/making-money</loc><lastmod>2026-12-01T08:30:00+00:00</lastmod>");
-    expect(xml).toContain("/data/crops</loc><lastmod>2026-11-02T00:00:00+00:00</lastmod>");
     expect(xml).toContain("/recipes/mount-veggie-mash</loc></url>");
   });
 
@@ -72,7 +74,7 @@ describe("sitemap timestamps", () => {
     const xml = xmlFor(entries);
     expect(entries.map((entry) => entry.path)).toContain("/guides/making-money");
     expect(xml).toContain("/guides/making-money</loc></url>");
-    expect(xml).toContain("/data/crops</loc><lastmod>");
+    expect(xml).not.toMatch(/miracleparade\.com\/data[/<]/);
     expect(entries.length).toBeGreaterThan(50);
   });
 
@@ -91,13 +93,13 @@ describe("sitemap timestamps", () => {
     const asked = backend.get.mock.calls.map(([path]) => path);
     expect(asked).not.toContain("/api/guide");
     expect(asked).not.toContain("/api/page");
-    expect(asked).not.toContain("/api/datasets/news");
   });
 
-  it("does not ask for news timestamps", async () => {
+  it("lists only news pages that have our take, with the time their official text last changed", async () => {
     respond();
-    await sitemapEntries();
-    expect(backend.get.mock.calls.map(([path]) => path)).not.toContain("/api/datasets/news");
+    const xml = xmlFor(await sitemapEntries());
+    expect(xml).toContain("/news/winter-event</loc><lastmod>2026-12-10T08:30:00Z</lastmod>");
+    expect(xml).not.toContain("plain-notice");
   });
 
   it("serves a flat urlset with lastmod at /sitemap.xml", async () => {
@@ -116,7 +118,6 @@ describe("sitemap timestamps", () => {
     respond({
       "/api/guide": () => null,
       "/api/page": () => null,
-      "/api/datasets": () => null,
     });
     const xml = await (await indexRoute()).text();
     expect(xml).toContain("<urlset");

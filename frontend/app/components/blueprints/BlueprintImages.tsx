@@ -22,7 +22,7 @@ export function BlueprintImages({ images, title }: { images: BlueprintImage[]; t
           height={1000}
           decoding="async"
           fetchPriority={at === 0 ? "high" : "auto"}
-          className="w-full rounded-ctl border-4 border-snow bg-panel-edge object-contain"
+          className="w-full rounded-ctl border border-line bg-panel-edge object-contain"
         />
       </a>
       {images.length > 1 && (
@@ -35,7 +35,7 @@ export function BlueprintImages({ images, title }: { images: BlueprintImage[]; t
                 aria-current={index === at}
                 onClick={() => setAt(index)}
                 className={cn(
-                  "block overflow-hidden rounded-ctl border-[3px] border-snow",
+                  "block overflow-hidden rounded-ctl border border-line",
                   index === at ? "outline-[3px] outline-offset-1 outline-action" : "opacity-75 hover:opacity-100",
                 )}
               >

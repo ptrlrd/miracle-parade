@@ -97,6 +97,7 @@ def _record_payload(record: CatchRecord, username: str | None) -> dict[str, Any]
         "sizeCm": float(record.size_cm),
         "name": None if record.anonymous else username,
         "caughtOn": record.saved_at.astimezone(UTC).date().isoformat(),
+        "caughtAt": record.saved_at.astimezone(UTC).isoformat(),
     }
 
 
@@ -117,6 +118,7 @@ def own_payload(session: Session, record: CatchRecord) -> dict[str, Any]:
         "sizeCm": float(record.size_cm),
         "anonymous": record.anonymous,
         "caughtOn": record.saved_at.astimezone(UTC).date().isoformat(),
+        "caughtAt": record.saved_at.astimezone(UTC).isoformat(),
     }
 
 

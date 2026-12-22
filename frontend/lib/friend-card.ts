@@ -71,6 +71,8 @@ const STAR_CODE = new RegExp(
   `^(${Object.values(STAR_CODE_PREFIXES).join("|")})-[A-Z0-9]{${STAR_CODE_TAIL_MIN},${STAR_CODE_TAIL_MAX}}$`,
 );
 const TYPED_PREFIX = new RegExp(`^(${Object.values(STAR_CODE_PREFIXES).join("|")})-(.*)$`);
+const UNKNOWN_DASH = /^[A-Z]{3}-/;
+const BARE_PREFIX = /^(USA|EUR|THM)([A-Z0-9][A-Z0-9\s-]*)$/;
 const TLDS =
   "com|net|org|gg|io|me|co|xyz|ru|cn|jp|kr|de|fr|uk|tv|ly|app|dev|info|link|site|top|club|" +
   "shop|online|biz|cc|to|us|eu|tw|hk|id|vn|th|br|es|it|tr|in|live|fun|vip|page|store";
@@ -132,22 +134,59 @@ export function retargetStarCode(code: string, server: string): string {
   return `${STAR_CODE_PREFIXES[server]}-${starCodeTail(code)}`;
 }
 
+export function splitStarCode(code: string): { prefix: string; tail: string } | null {
+  const found = TYPED_PREFIX.exec(code);
+  return found ? { prefix: found[1], tail: found[2] } : null;
+}
+
 export function typeStarCode(
   text: string,
   server: string,
   full = false,
+  dashed = false,
 ): { code: string; server: GameServer | null } {
   const typed = text.trim().toUpperCase();
-  const prefixed = TYPED_PREFIX.exec(typed);
-  if (prefixed) {
-    const tail = prefixed[2].replace(/[^A-Z0-9]/g, "").slice(0, STAR_CODE_TAIL_MAX);
-    return { code: tail ? `${prefixed[1]}-${tail}` : "", server: starCodeServer(prefixed[1]) };
+  const dash = TYPED_PREFIX.exec(typed);
+  if (dash) {
+    const tail = dash[2].replace(/[^A-Z0-9]/g, "").slice(0, STAR_CODE_TAIL_MAX);
+    return { code: tail ? `${dash[1]}-${tail}` : "", server: starCodeServer(dash[1]) };
+  }
+  if (UNKNOWN_DASH.test(typed)) return { code: typed.slice(0, STAR_CODE_TAIL_MAX + 5), server: null };
+  const bare = dashed ? null : BARE_PREFIX.exec(typed);
+  const rest = bare ? bare[2].replace(/[^A-Z0-9]/g, "") : "";
+  if (bare && rest.length >= STAR_CODE_TAIL_MIN) {
+    return { code: `${bare[1]}-${rest.slice(0, STAR_CODE_TAIL_MAX)}`, server: starCodeServer(bare[1]) };
   }
   if (isServer(server) && !full) {
     const tail = typed.replace(/[^A-Z0-9]/g, "").slice(0, STAR_CODE_TAIL_MAX);
     return { code: tail ? `${STAR_CODE_PREFIXES[server]}-${tail}` : "", server: null };
   }
   return { code: typed.slice(0, STAR_CODE_TAIL_MAX + 5), server: null };
+}
+
+export interface StarCodeEdit {
+  code: string;
+  server: GameServer | null;
+  dashed: boolean;
+}
+
+export function editStarCode(
+  memory: { code: string; dashed: boolean },
+  value: string,
+  text: string,
+  server: string,
+): StarCodeEdit {
+  const split = splitStarCode(value);
+  const shown = isServer(server) && (value === "" || split) ? (split?.tail ?? "") : value;
+  const legacy = value !== "" && split === null;
+  const pasted = text.length - shown.length > 1;
+  const dashed = memory.dashed && memory.code === value && !pasted;
+  const next = typeStarCode(text, server, legacy, dashed);
+  return {
+    code: next.code,
+    server: next.server,
+    dashed: dashed || splitStarCode(text.trim().toUpperCase()) !== null,
+  };
 }
 
 export function tidyText(value: string): string {

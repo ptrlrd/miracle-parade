@@ -52,7 +52,7 @@ export function ItemPicker({
     return (
       <div className={labelClasses}>
         <span>{label}</span>
-        <span className="flex min-w-0 items-center gap-2 rounded-ctl border-2 border-line bg-paper p-1.5">
+        <span className="flex min-w-0 items-center gap-2 rounded-ctl border border-line-strong bg-paper p-1.5">
           <IconTile entity={artSource(chosen)} size="sm" className="flex-none" />
           <span className="min-w-0 flex-1 text-small font-extrabold break-words">{chosen.name}</span>
           <Button
@@ -92,7 +92,7 @@ export function ItemPicker({
             <button
               type="button"
               onClick={() => onChoose(entry)}
-              className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-ctl border-2 border-line bg-chip p-1.5 text-left transition-colors duration-150 hover:border-line-strong"
+              className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-ctl border border-line-strong bg-chip p-1.5 text-left transition-colors duration-150 hover:border-line-strong"
             >
               <IconTile entity={artSource(entry)} size="xs" className="flex-none" />
               <span className="min-w-0 text-small font-bold break-words">{entry.name}</span>

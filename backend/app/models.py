@@ -210,6 +210,19 @@ class Dataset(Base):
     )
 
 
+class NewsBody(Base):
+    __tablename__ = "news_bodies"
+
+    official_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    locale: Mapped[str] = mapped_column(Text, primary_key=True)
+    raw: Mapped[str] = mapped_column(Text)
+    digest: Mapped[str] = mapped_column(Text)
+    image: Mapped[str | None] = mapped_column(Text, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
 class SearchSubmission(Base):
     __tablename__ = "search_submissions"
 
@@ -305,6 +318,22 @@ class TradeListing(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class TradeReport(Base):
+    __tablename__ = "trade_reports"
+    __table_args__ = (
+        UniqueConstraint("listing_id", "reporter_hash", name="uq_trade_reports_reporter"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    listing_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("trade_listings.id", ondelete="CASCADE"), index=True
+    )
+    reason: Mapped[str] = mapped_column(Text)
+    note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    reporter_hash: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
 
 
 class Question(Base):

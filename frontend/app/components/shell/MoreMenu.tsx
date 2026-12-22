@@ -20,19 +20,19 @@ import { useCommunitySections } from "./community-sections";
 import { DiscordIcon, Icon, InstagramIcon, KofiIcon, TikTokIcon, XIcon, YouTubeIcon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
 import Modal from "./Modal";
-import { isActive, isNew, NAV_ITEMS, PASSPORT_ITEM, type NavItemKey } from "./nav";
+import { isActive, isNew, MENU_ITEMS, PASSPORT_ITEM, type NavItemKey } from "./nav";
 import { NewBadge } from "./NewBadge";
 import { SectionArt, type ArtKey } from "./SectionArt";
 import { ArtMark } from "@/app/components/icons/ArtMark";
 import { useShellStrings } from "./strings";
 
-const APPS: { key: NavItemKey | typeof PASSPORT_ITEM.key; href: string }[] = NAV_ITEMS.filter((item) => item.key !== "home").flatMap((item) =>
+const APPS: { key: NavItemKey | typeof PASSPORT_ITEM.key; href: string }[] = MENU_ITEMS.flatMap((item) =>
   item.key === "market" ? [item, PASSPORT_ITEM] : [item],
 );
 const appArt = (active: boolean) =>
   cn(
     "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-    active && "outline-[3px] outline-offset-2 outline-action-press",
+    active && "outline-[3px] outline-offset-2 outline-focus",
   );
 const SOCIAL_APPS = {
   X: { icon: XIcon, tile: "bg-social-x text-snow" },
@@ -43,13 +43,13 @@ const SOCIAL_APPS = {
 const TILE =
   "flex size-[3.75rem] items-center justify-center rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5";
 const APP_LINK = "group/app flex flex-col items-center gap-1.5 rounded-ctl text-center";
-const APP_LABEL = "line-clamp-3 max-w-full font-display text-fine leading-tight font-extrabold hyphens-auto [overflow-wrap:anywhere]";
+const APP_LABEL = "line-clamp-3 max-w-full font-display text-[0.8125rem] leading-tight font-extrabold tracking-tight hyphens-auto [overflow-wrap:anywhere]";
 const PAGES = [
   { key: "about", href: "/about", art: "book", label: "menuAbout" },
   { key: "api", href: "/developers", art: "code", label: "menuApi" },
 ] as const;
 const DOCK =
-  "inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-raise";
+  "inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-night-3";
 
 function subscribeSecond(onChange: () => void): () => void {
   const timer = window.setInterval(onChange, 1000);
@@ -161,7 +161,7 @@ function Menu({ pathname }: { pathname: string | null }) {
           label={s.menu}
           className="items-end justify-center p-3 sm:items-center lg:items-start lg:justify-end lg:p-0"
         >
-          <div className="on-sheet flex max-h-[92dvh] w-full max-w-[23rem] flex-col rounded-[2.75rem] border-[6px] border-bar bg-sheet px-5 pt-5 pb-4 text-ink shadow-[0_10px_0_var(--edge)] lg:mt-[calc(var(--spacing-header)+0.75rem)] lg:mr-[calc(max(0px,(100vw-80.5rem)/2)+var(--spacing-gutter))] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:max-w-[36rem] xl:max-w-[41rem] lg:rounded-[2.25rem] lg:px-6 lg:pt-6">
+          <div className="on-sheet flex max-h-[92dvh] w-full max-w-[23rem] flex-col rounded-[2.75rem] border-[6px] border-bar bg-sheet ring-1 ring-night-line px-5 pt-5 pb-4 text-ink shadow-pop lg:mt-[calc(var(--spacing-header)+0.75rem)] lg:mr-[calc(max(0px,(100vw-80.5rem)/2)+var(--spacing-gutter))] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:max-w-[36rem] xl:max-w-[41rem] lg:rounded-[2.25rem] lg:px-6 lg:pt-6">
             <div className="flex items-center justify-between gap-3 text-fine font-extrabold text-muted">
               <ResetClock />
               <LocaleSwitcher />
@@ -229,7 +229,7 @@ function Menu({ pathname }: { pathname: string | null }) {
                         name={page.art}
                         className={cn(
                           "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-                          active && "outline-[3px] outline-offset-2 outline-action-press",
+                          active && "outline-[3px] outline-offset-2 outline-focus",
                         )}
                       />
                       <span className={APP_LABEL}>{shell(page.label)}</span>
@@ -278,7 +278,7 @@ function Menu({ pathname }: { pathname: string | null }) {
                   aria-hidden
                   className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-sheet to-transparent pt-8 pb-0.5"
                 >
-                  <span className="flex size-8 items-center justify-center rounded-full bg-bar text-snow shadow-drop">
+                  <span className="flex size-8 items-center justify-center rounded-full bg-bar text-snow">
                     <Icon name="chevron" className="size-4 rotate-90" />
                   </span>
                 </span>

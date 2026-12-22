@@ -53,7 +53,7 @@ const serverNull = () => null;
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 
 const CHIP =
-  "inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-line bg-chip px-[0.6875rem] text-fine font-extrabold whitespace-nowrap text-ink transition-colors duration-150";
+  "inline-flex min-h-10 items-center gap-1.5 rounded-ctl border-2 border-line bg-chip px-[0.6875rem] text-fine font-extrabold whitespace-nowrap text-ink transition-colors duration-150";
 
 export interface ConditionState {
   season: Season | null;
@@ -132,7 +132,7 @@ export function ConditionControls({ state }: { state: ConditionState }) {
             value={hour ?? ""}
             disabled={!ready}
             onChange={(event) => update({ hour: Number(event.target.value) })}
-            className="cursor-pointer -my-2 appearance-none bg-transparent py-2 pr-3.5 font-extrabold tabular-nums outline-none"
+            className="cursor-pointer -my-3 appearance-none bg-transparent py-3 pr-3.5 font-extrabold tabular-nums outline-none"
           >
             {hour === null && <option value="">--:--</option>}
             {HOURS.map((option) => (

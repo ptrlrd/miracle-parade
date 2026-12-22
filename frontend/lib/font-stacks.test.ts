@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const css = readFileSync(join(__dirname, "..", "app", "globals.css"), "utf8");
-const JAPANESE = /font-jp|Hiragino|Yu Gothic|Meiryo/;
+const JAPANESE = /Hiragino|Yu Gothic|Yu Mincho|Meiryo|MS PMincho|Noto Sans JP/;
 
 function rule(selector: string): string {
   const escaped = selector.replace(/[()]/g, "\\$&");
@@ -20,9 +20,10 @@ describe("font stacks", () => {
     }
   });
 
-  it("give Japanese pages Zen Maru Gothic and the Japanese system faces", () => {
-    expect(rule(":lang(ja)")).toMatch(/font-jp/);
-    expect(rule(":lang(ja)")).toMatch(/Hiragino/);
+  it("give Japanese pages the script serif for headings and the Japanese system faces for text", () => {
+    expect(rule(":lang(ja)")).toMatch(/--font-script/);
+    expect(rule(":lang(ja)")).toMatch(/Hiragino Sans/);
+    expect(rule(":lang(ja)")).toMatch(/Hiragino Mincho/);
   });
 
   it("end each CJK stack in the system fonts of its own language", () => {
@@ -31,10 +32,10 @@ describe("font stacks", () => {
     expect(rule(":lang(ko)")).toMatch(/Apple SD Gothic Neo[\s\S]*Malgun Gothic[\s\S]*Noto Sans CJK KR/);
   });
 
-  it("keeps Baloo 2, which has no Cyrillic, out of the Russian stacks", () => {
+  it("gives Russian headings the Cyrillic serif behind Fraunces, which has no Cyrillic", () => {
     const russian = rule(":lang(ru)");
-    expect(russian).toMatch(/--font-display/);
-    expect(russian).not.toMatch(/font-heading/);
+    expect(russian).toMatch(/--font-display:[^;]*font-heading[^;]*font-script/);
+    expect(russian).toMatch(/--font-text-ext/);
     expect(russian).not.toMatch(JAPANESE);
   });
 

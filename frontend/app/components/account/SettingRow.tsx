@@ -6,8 +6,8 @@ export function SettingGroup({ title, children }: { title: ReactNode; children: 
   const id = useId();
   return (
     <section aria-labelledby={id} className="min-w-0">
-      <LeafHeading id={id} title={title} tone="action" className="mb-1" />
-      <div className="border-t-2 border-dashed border-rule">{children}</div>
+      <LeafHeading id={id} title={title} className="mb-1" />
+      <div className="border-t border-rule">{children}</div>
     </section>
   );
 }
@@ -26,7 +26,7 @@ export function SettingRow({
   return (
     <div
       className={cn(
-        "grid gap-x-8 gap-y-3 border-b-2 border-dashed border-rule py-4",
+        "grid gap-x-8 gap-y-3 border-b border-rule py-4",
         !stacked && "sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center",
       )}
     >

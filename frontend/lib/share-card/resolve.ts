@@ -11,7 +11,7 @@ import {
   resolveRefs,
   sectionCounts,
 } from "@/lib/api";
-import { getDataMentions, getDataTable } from "@/lib/data-tables";
+import { getDataMentions } from "@/lib/data-tables";
 import { inSegment, ROUTE_SEGMENTS, SEGMENT_KINDS, type RouteSegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { listingsFromMentions } from "@/lib/shop-listing";
@@ -156,18 +156,6 @@ export async function cardModel(words: CardWords, href: string): Promise<CardMod
   }
   if (parts.length === 2 && parts[0] === "systems" && findSystem(parts[1])) {
     return fromPage(words, systemCard(parts[1]));
-  }
-  if (parts.length === 2 && parts[0] === "data") {
-    const table = await getDataTable(parts[1]);
-    if (table) {
-      return textCard({
-        tone: "tools",
-        eyebrow: t("nav.data"),
-        title: localize(table.title, locale),
-        summary: localize(table.intro, locale),
-        art: { kind: "drawn", name: "book" },
-      });
-    }
   }
   if (parts.length === 2 && parts[0] === "news") {
     const item = await getNewsItem(parts[1]);

@@ -7,6 +7,7 @@ import { Badge, Segmented, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { breedingRoutes, pairResults, type BreedingPair } from "@/lib/flower-breeding";
+import { FlowerPicture } from "./FlowerPicture";
 
 export interface FlowerView {
   key: string;
@@ -27,31 +28,10 @@ export interface FlowerSpeciesView {
 
 type Mode = "want" | "have";
 
-function Picture({ flower, className }: { flower: FlowerView; className?: string }) {
-  if (!flower.icon) {
-    return (
-      <span
-        aria-hidden
-        className={cn("flex-none rounded-full border-2 border-dashed border-rule-strong", className)}
-      />
-    );
-  }
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={flower.icon}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      className={cn("flex-none object-contain", className)}
-    />
-  );
-}
-
 function Flower({ flower }: { flower: FlowerView }) {
   return (
     <span className="inline-flex min-w-0 items-center gap-1.5 font-bold">
-      <Picture flower={flower} className="size-8" />
+      <FlowerPicture icon={flower.icon} className="size-8" />
       {flower.href ? (
         <Link href={flower.href} className="link min-w-0">
           {flower.name}
@@ -121,11 +101,11 @@ function ColorCards({
                 className={cn(
                   "flex h-full w-full cursor-pointer items-center gap-2 rounded-ctl border-2 px-2 py-1.5 text-left transition-colors duration-150",
                   pressed
-                    ? "border-action-press bg-action text-action-ink"
+                    ? "border-pick bg-pick text-pick-ink"
                     : "border-line bg-chip text-ink hover:border-line-strong",
                 )}
               >
-                <Picture flower={color} className="size-9" />
+                <FlowerPicture icon={color.icon} className="size-9" />
                 <span className="min-w-0">
                   <span className="block text-small leading-tight font-extrabold break-words">
                     {color.short}
@@ -257,7 +237,7 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
                         </h4>
                       )}
                       {route.seeds.length > 0 && (
-                        <div className="border-b-2 border-dashed border-line pb-3">
+                        <div className="border-b border-line pb-3">
                           <p className="text-fine font-extrabold text-muted">{t("seedsToBuy")}</p>
                           <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1.5">
                             {route.seeds.map((key) => (
@@ -272,7 +252,7 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
                         {route.steps.map((step, at) => (
                           <li
                             key={step.result}
-                            className="flex flex-col gap-1 border-b-2 border-dashed border-line py-2 first:pt-0 last:border-b-0 last:pb-0 sm:flex-row sm:items-center sm:gap-3"
+                            className="flex flex-col gap-1 border-b border-line py-2 first:pt-0 last:border-b-0 last:pb-0 sm:flex-row sm:items-center sm:gap-3"
                           >
                             <span className="flex-none text-fine font-extrabold text-muted tabular-nums sm:w-14">
                               {t("step", { number: at + 1 })}

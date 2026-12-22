@@ -4,6 +4,167 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "A new look for the whole site: deep night-sky headers, warm light pages, a dark mode that follows your device, and a menu like the in-game phone"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Starsea opens on the voyage map: tap an islet to see what it gives and who to bring"
+        },
+        "href": "/starsea"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Omnidex follows the game's own book, with dishes included, and explains catching, creature sizes, ranks and drops below the list"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Starsea Call: tap a banner to track your calls and see every piece with its chance and exchange price"
+        },
+        "href": "/starsea-call"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Neighbors: pick what you're going to do and see who to bring. Each Neighbor's page has a 3D model, their loves, likes and dislikes, and what they want in their house"
+        },
+        "href": "/neighbors"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Official news posts have their own pages, with a short summary and key dates in Pacific time first"
+        },
+        "href": "/news"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "All guides revised: shorter, clearer and corrected, with picture cards on the Guides page. The Dreamcrown guide now says what to do with the crops"
+        },
+        "href": "/guides"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Farming Skill levels corrected to run from 1 to 12: Dreamcrown crops unlock at level 6 and Radiant Crown crops at level 12"
+        },
+        "href": "/greennote"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Recipes has a What can I cook? finder and all the cooking rules"
+        },
+        "href": "/recipes#cook"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "The Trading board is now a tab on the Market"
+        },
+        "href": "/market?view=trading"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Vignettes show a picture of each setup and what it needs"
+        },
+        "href": "/vignettes"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Currency pages show the game's own description and uses, and how many Archiboos each Neighbor takes"
+        },
+        "href": "/currencies"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Shop pages list everything a shop sells, with search, prices and limits"
+        },
+        "href": "/shops"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "New pages for Achievements, Memos and Beat Boogie"
+        },
+        "href": "/achievements"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Mark a creature as found and save its size to the biggest-catch records right on its page"
+        },
+        "href": "/tools/catch-records"
+      },
+      {
+        "date": "2026-12-21",
+        "title": {
+          "eng": "Redeem codes have a shorter address: miracleparade.com/redeemable-codes"
+        },
+        "href": "/redeemable-codes"
+      },
+      {
+        "date": "2026-12-09",
+        "title": {
+          "eng": "New Trading board: list items you are selling or looking for"
+        },
+        "href": "/market?view=trading"
+      },
+      {
+        "date": "2026-12-14",
+        "title": {
+          "eng": "Redeem codes now show when each one ends, and four rewards were corrected"
+        },
+        "href": "/redeemable-codes"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
+          "eng": "Redeem codes have a box to tick off the ones you've used and a button to report a code that no longer works"
+        },
+        "href": "/redeemable-codes"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
+          "eng": "New redeem codes: PTPLCOZYGIFT and 8BPTGJZNWM8Z"
+        },
+        "href": "/redeemable-codes"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
+          "eng": "Every redeem code on the list is verified working"
+        },
+        "href": "/redeemable-codes"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
+          "eng": "The redeem codes page now lists every code with its reward, status and end date, and says how to redeem and what to do when a code fails"
+        },
+        "href": "/redeemable-codes"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Redeem codes: one-tap links to the official redeem page, on the home page"
+        },
+        "href": "/redeemable-codes"
+      },
+      {
         "date": "2026-12-20",
         "title": {
           "eng": "The recipe finder shows ingredient pictures, groups ingredients by kind, and lists every dish with its ingredients below the tool"

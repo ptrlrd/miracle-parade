@@ -50,7 +50,7 @@ const STEPS = ["planet", "crops", "goods"] as const;
 const PICKER_PAGE = 8;
 const PICKED_VISIBLE = 4;
 const PRICE_INPUT =
-  "h-11 min-w-0 rounded-full border-2 border-line bg-paper px-2 text-center text-base font-extrabold text-ink tabular-nums placeholder:font-normal placeholder:text-muted hover:border-line-strong";
+  "h-11 min-w-0 rounded-ctl border border-line-strong bg-paper px-2 text-center text-base font-extrabold text-ink tabular-nums placeholder:font-normal placeholder:text-muted hover:border-line-strong";
 
 function artOf(good: MarketGood) {
   return { id: good.id, kind: good.kind, ...(good.icon ? { icon: good.icon } : {}) };
@@ -196,7 +196,13 @@ export function MarketHandSheet({
   }
 
   const problem = tried >= step ? stepProblem(step) : null;
-  const shownProblem = problem === codeMismatchText ? null : problem;
+  const rangeShownInline =
+    step === 1 &&
+    [...wantedCrops, ...pickedCrops].some(
+      (crop) =>
+        badCrop(crop) && problem === t("errors.priceRange", { name: crop.name, min: crop.min, max: crop.max }),
+    );
+  const shownProblem = problem === codeMismatchText || rangeShownInline ? null : problem;
   const pending = ready && step === 1 && guided && tried < 1 ? stepProblem(1) : null;
 
   function next() {
@@ -305,7 +311,7 @@ export function MarketHandSheet({
             type="button"
             aria-label={f("lower", { name: crop.name })}
             onClick={() => setPrice(crop, stepPrice(draft.prices[crop.id], crop, -1), true)}
-            className={cn(roundButtonClasses(), "size-11")}
+            className={cn(roundButtonClasses(), "max-lg:size-11!")}
           >
             <Minus aria-hidden className="size-4" strokeWidth={3} />
           </button>
@@ -329,7 +335,7 @@ export function MarketHandSheet({
             type="button"
             aria-label={f("raise", { name: crop.name })}
             onClick={() => setPrice(crop, stepPrice(draft.prices[crop.id], crop, 1), true)}
-            className={cn(roundButtonClasses(), "size-11")}
+            className={cn(roundButtonClasses(), "max-lg:size-11!")}
           >
             <Plus aria-hidden className="size-4" strokeWidth={3} />
           </button>
@@ -338,7 +344,7 @@ export function MarketHandSheet({
               type="button"
               onClick={() => toggleCrop(crop)}
               aria-label={t("removeNamed", { name: crop.name })}
-              className={cn(roundButtonClasses(), "size-11")}
+              className={cn(roundButtonClasses(), "max-lg:size-11!")}
             >
               <X aria-hidden className="size-4" strokeWidth={3} />
             </button>
@@ -366,7 +372,7 @@ export function MarketHandSheet({
           className={cn(
             "flex min-h-24 w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-ctl border-2 px-1.5 py-2 text-center transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-55",
             pressed
-              ? "border-action-press bg-action text-action-ink"
+              ? "border-pick bg-pick text-pick-ink"
               : "border-line bg-paper text-ink hover:border-line-strong",
           )}
         >
@@ -393,7 +399,7 @@ export function MarketHandSheet({
       <form
         onSubmit={submit}
         noValidate
-        className="on-sheet flex h-dvh w-full flex-col bg-sheet text-ink sm:h-auto sm:max-h-[90dvh] sm:max-w-[40rem] sm:rounded-[1.75rem] sm:border-4 sm:border-sheet-border sm:shadow-pop"
+        className="on-sheet flex h-dvh w-full flex-col bg-sheet text-ink sm:h-auto sm:max-h-[90dvh] sm:max-w-[40rem] sm:rounded-panel sm:border sm:border-line sm:shadow-pop"
       >
         <header className="flex flex-none items-start gap-3 px-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] pb-3 sm:px-5 sm:pt-5">
           <div className="min-w-0 flex-1">
@@ -407,7 +413,7 @@ export function MarketHandSheet({
               {STEPS.map((name, at) => (
                 <span
                   key={name}
-                  className={cn("h-1.5 rounded-full", at <= step ? "bg-action" : "bg-panel-edge")}
+                  className={cn("h-1.5 rounded-ctl", at <= step ? "bg-action" : "bg-panel-edge")}
                 />
               ))}
             </div>
@@ -637,7 +643,7 @@ export function MarketHandSheet({
                             type="button"
                             onClick={() => toggleActive(good)}
                             aria-label={t("removeNamed", { name: good.name })}
-                            className={cn(roundButtonClasses(), "size-11")}
+                            className={cn(roundButtonClasses(), "max-lg:size-11!")}
                           >
                             <X aria-hidden className="size-4" strokeWidth={3} />
                           </button>
@@ -752,7 +758,7 @@ export function MarketHandSheet({
           {updating && step === 0 && share}
         </div>
 
-        <footer className="flex flex-none flex-col gap-2 border-t-2 border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-[1.5rem] sm:px-5 sm:pb-5">
+        <footer className="flex flex-none flex-col gap-2 border-t border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-panel sm:px-5 sm:pb-5">
           {(shownProblem || failure) && <Notice tone="error">{shownProblem ?? failure}</Notice>}
           {pending && (
             <p id={`${uid}-pending`} className="text-small font-bold">

@@ -4,8 +4,13 @@ export interface MountedModel {
   dispose: () => void;
 }
 
-export async function mountModel(host: HTMLElement, url: string): Promise<MountedModel> {
-  const model = await loadModel(url);
+async function loadWithFallback(url: string, fallback?: string) {
+  if (!fallback) return loadModel(url);
+  return loadModel(url).catch(() => loadModel(fallback));
+}
+
+export async function mountModel(host: HTMLElement, url: string, fallback?: string): Promise<MountedModel> {
+  const model = await loadWithFallback(url, fallback);
   const stage = new OrbitStage(host, prefersStillness());
   model.scene.traverse((child) => {
     child.frustumCulled = false;

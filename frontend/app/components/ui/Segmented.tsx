@@ -39,7 +39,7 @@ export function Segmented<T extends string>({
       {...edges}
       disabled={disabled}
       className={cn(
-        "scroll-fade grid min-w-0 auto-cols-fr grid-flow-col gap-1 overflow-x-auto rounded-[1.75rem] border-2 border-line bg-chip p-1 [scrollbar-width:none]",
+        "scroll-fade grid min-w-0 auto-cols-fr grid-flow-col gap-1 overflow-x-auto rounded-ctl bg-ground-deep p-1 [scrollbar-width:none]",
         className,
       )}
     >
@@ -51,8 +51,8 @@ export function Segmented<T extends string>({
             key={option.value}
             title={option.name}
             className={cn(
-              "flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 py-1 text-center font-display text-small leading-[1.1] font-extrabold text-ink transition-colors duration-150 sm:px-4",
-              "not-has-[:checked]:hover:bg-panel-edge has-[:checked]:bg-action has-[:checked]:text-action-ink",
+              "relative flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] px-2.5 py-1 text-center text-small leading-[1.1] font-bold text-muted transition-colors duration-150 sm:px-4",
+              "not-has-[:checked]:hover:bg-peach has-[:checked]:bg-pick has-[:checked]:text-pick-ink",
               "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
               "has-[:disabled]:cursor-wait",
             )}

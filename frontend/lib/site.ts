@@ -22,7 +22,7 @@ export async function buildTimeSlugs<T extends string>(
   return [{ [param]: "-" } as Record<T, string>];
 }
 
-export const BAR_COLOR = "#414d60";
+export const BAR_COLOR = "#171238";
 export const KOFI_URL = "https://ko-fi.com/miracleparade";
 export const SOCIAL_LINKS = [
   { network: "X", href: "https://x.com/miracle_parade" },
@@ -31,10 +31,6 @@ export const SOCIAL_LINKS = [
   { network: "YouTube", href: "https://www.youtube.com/@MiracleParade-r2f" },
 ] as const;
 export const SEASON_GUIDE: string | null = "season-of-snowfall";
-export const TABLE_GUIDES: Record<string, string> = {
-  "season-of-snowfall": "season-of-snowfall",
-  vignettes: "vignettes",
-};
 export const DISCORD_URL = "https://discord.gg/gEMDpw6hFD";
 export const MOBAI_ICON_URL =
   "https://cdn.miracleparade.com/icons/1007Npc_Mobai_s.webp";

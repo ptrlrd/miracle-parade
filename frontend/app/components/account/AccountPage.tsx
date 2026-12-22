@@ -2,16 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Button, buttonClasses, LeafHeading } from "@/app/components/ui";
-import { getPathname, Link } from "@/i18n/navigation";
+import { Button } from "@/app/components/ui";
+import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
-import { signInHref } from "@/lib/editor-api";
 import { hashOf } from "@/lib/hash";
 import type { SectionCounts } from "@/lib/api";
 import { refreshAccount, useAccount } from "./account-store";
 import { CollectionList } from "./CollectionList";
-import { AccountHeader, AccountLoading, useOpenReports } from "./AccountFrame";
+import { AccountBand, AccountLoading, useOpenReports } from "./AccountFrame";
+import { PageBody } from "@/app/components/shell/PageBand";
 import { AccountSettings } from "./AccountSettings";
+import { SignInView } from "./SignInView";
 import { SignOutButton } from "./SignOutButton";
 import { AccountTabs, useHash } from "./AccountTabs";
 import { ADMIN_TABS } from "./admin-tabs";
@@ -67,41 +68,6 @@ function tabFor(hash: string): Tab {
   return ALIASES[hash] ?? "profile";
 }
 
-function SignedOut({ unavailable }: { unavailable: boolean }) {
-  const t = useTranslations("account");
-  const e = useTranslations("editor");
-  return (
-    <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-10">
-      <div className="flex max-w-measure flex-col items-start gap-3">
-        <p className="text-lead">{t("lead")}</p>
-        {unavailable ? (
-          <>
-            <p>{t("unavailable")}</p>
-            <Button variant="secondary" onClick={() => void refreshAccount()}>
-              {e("retry")}
-            </Button>
-          </>
-        ) : (
-          <a rel="nofollow" href={signInHref("/account")} className={buttonClasses()}>
-            {e("signIn")}
-          </a>
-        )}
-        <p className="text-small text-muted">{t("kept")}</p>
-      </div>
-      <section aria-labelledby="account-what" className="panel mt-6 lg:mt-0">
-        <LeafHeading id="account-what" title={t("whatTitle")} tone="neighbors" />
-        <ul className="list-disc space-y-1 pl-5">
-          <li>{t("whatEdit")}</li>
-          <li>{t("whatLists")}</li>
-        </ul>
-        <Link href="/contribute" className="link mt-3 inline-flex min-h-11 items-center">
-          {t("toContribute")}
-        </Link>
-      </section>
-    </div>
-  );
-}
-
 function Profile({
   neighbors,
   planets,
@@ -119,13 +85,13 @@ function Profile({
         <PlayerForm />
         <div
           id="character"
-          className="mt-8 scroll-mt-24 border-t-4 border-dotted border-line pt-7 lg:mt-0 lg:border-t-0 lg:pt-0"
+          className="mt-8 scroll-mt-24 border-t border-line-strong pt-7 lg:mt-0 lg:border-t-0 lg:pt-0"
         >
           <MyCharacterPanel />
         </div>
       </div>
       <PassportPanel />
-      <div id="planet" className="mt-8 scroll-mt-24 border-t-4 border-dotted border-line pt-7">
+      <div id="planet" className="mt-8 scroll-mt-24 border-t border-line-strong pt-7">
         <MyPlanetPanel neighbors={neighbors} planets={planets} />
       </div>
     </div>
@@ -142,6 +108,7 @@ export function AccountPage({
   totals: SectionCounts;
 }) {
   const t = useTranslations("account");
+  const e = useTranslations("editor");
   const locale = useLocale() as Locale;
   const account = useAccount({ eager: true });
   const hash = useHash();
@@ -168,17 +135,31 @@ export function AccountPage({
 
   const waiting = account.status === "idle" || account.status === "loading" || forwarding;
 
+  const unavailable = account.status === "unavailable";
+  const signedOutAction = unavailable ? (
+    <Button variant="secondary" onClick={() => void refreshAccount()}>
+      {e("retry")}
+    </Button>
+  ) : undefined;
+  const signedOutLead = unavailable ? t("unavailable") : undefined;
+  const bandTitle = !waiting && !me && !unavailable ? t("signIn") : t("title");
+
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <div className="sheet p-4 sm:p-[1.625rem]">
-        <AccountHeader me={me} title={t("title")} />
+    <>
+      <AccountBand
+        me={me}
+        title={bandTitle}
+        lead={waiting ? "\u00a0" : !me ? signedOutLead : undefined}
+        action={waiting ? <span aria-hidden className="block h-12 w-24" /> : !me ? signedOutAction : undefined}
+      />
+      <PageBody className="min-h-[calc(100svh-17.5rem)]">
         {waiting ? (
           <AccountLoading label={t("loading")} />
         ) : !me ? (
-          <SignedOut unavailable={account.status === "unavailable"} />
+          <SignInView next="/account" />
         ) : (
           <>
-            <div className="mt-5 border-b-4 border-dotted border-line pb-5 sm:mt-6">
+            <div className="border-b border-line-strong pb-5">
               <AccountTabs
                 label={t("tabsLabel")}
                 current={tab}
@@ -191,19 +172,17 @@ export function AccountPage({
                 ]}
               />
             </div>
-            <div className="mt-6">
-              {tab === "profile" && (
-                <Profile neighbors={neighbors} planets={planets} />
-              )}
+            <div>
+              {tab === "profile" && <Profile neighbors={neighbors} planets={planets} />}
               {tab === "collection" && <CollectionList totals={totals} />}
               {tab === "settings" && <AccountSettings me={me} />}
             </div>
-            <div className="mt-10 border-t-4 border-dotted border-line pt-6">
+            <div className="border-t border-line-strong pt-6">
               <SignOutButton className="w-full sm:w-auto" />
             </div>
           </>
         )}
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }

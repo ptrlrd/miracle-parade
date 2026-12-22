@@ -35,16 +35,16 @@ export default function TodayCard({ entries, counts }: TodayCardData) {
   return (
     <aside
       aria-labelledby={`${uid}-${card}`}
-      className="on-sheet min-w-0 rounded-[1.5rem] border-4 border-sheet-border bg-sheet p-3.5 shadow-[0_8px_0_var(--edge)] sm:rounded-[1.75rem] sm:border-[5px] sm:p-[1.125rem]"
+      className="on-sheet min-w-0 rounded-panel bg-ground-deep p-4 sm:p-5"
     >
-      <fieldset className="grid min-w-0 grid-cols-2 gap-1 rounded-[1.125rem] border-2 border-line bg-chip p-1">
+      <fieldset className="grid min-w-0 grid-cols-2 gap-1 rounded-ctl bg-surface-flat p-1">
         <legend className="sr-only">{hs("cardSwitch")}</legend>
         {HOME_CARDS.map((option) => (
           <label
             key={option}
             className={cn(
-              "flex min-h-10 cursor-pointer items-center justify-center rounded-[0.75rem] px-2 py-1 text-center font-display text-small leading-[1.15] font-extrabold text-ink transition-colors duration-150",
-              "has-[:checked]:bg-action has-[:checked]:text-action-ink",
+              "flex min-h-11 cursor-pointer items-center justify-center rounded-[6px] px-2 py-1 text-center text-small leading-[1.15] font-bold text-muted transition-colors duration-150",
+              "has-[:checked]:bg-pick has-[:checked]:text-pick-ink",
               "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
             )}
           >

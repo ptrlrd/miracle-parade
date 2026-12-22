@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { movedRules } from "./lib/moved-routes";
+import { retiredRules } from "./lib/retired-rules";
 
 const backend = (process.env.MP_API_URL ?? "").replace(/\/+$/, "");
 const assets = "https://cdn.miracleparade.com/icons";
@@ -21,6 +22,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...movedRules(),
+      ...retiredRules(),
+      { source: "/tools/recipe-finder", destination: "/recipes#cook", permanent: true },
+      { source: "/:locale([a-z]{3})/tools/recipe-finder", destination: "/:locale/recipes#cook", permanent: true },
       { source: "/tools/events", destination: "/calendar", permanent: true },
       {
         source: "/:locale([a-z]{3})/tools/events",

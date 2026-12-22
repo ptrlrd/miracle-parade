@@ -21,6 +21,7 @@ from app.kinds import (
 )
 from app.models import Dataset, Entity, SlugHistory, Update
 from app.serialize import public_condition, public_payloads
+from app.services import news as news_service
 
 DEFAULT_LOCALE = "eng"
 
@@ -161,13 +162,7 @@ def slug_index(session: Session) -> dict[str, Any]:
         .where(public_condition(), SlugHistory.slug != Entity.slug)
     ):
         redirects[section][_indexed_slug(section, old, typed)] = _indexed_slug(section, new, typed)
-    news = session.get(Dataset, "news")
-    slugs["news"] = [
-        item["id"]
-        for item in (news.data if news and isinstance(news.data, list) else [])
-        if isinstance(item, dict) and isinstance(item.get("id"), str)
-    ]
-    redirects["news"] = {}
+    slugs["news"], redirects["news"] = news_service.slug_index(session)
     return {"slugs": slugs, "redirects": redirects}
 
 

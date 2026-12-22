@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 from app.kinds import FieldError, validate_value
 from app.models import Entity, Revision, SlugHistory, Update
 from app.services.importer import ImportError_, import_data
-from tests.data import UNNAMED_KEY, sample
+from tests.data import UNNAMED_KEY, only_internal_links, pictures_are_ours, sample
 
 
 def snapshot(db) -> list[tuple]:
@@ -326,14 +326,17 @@ def test_the_site_written_guides_import_cleanly_and_twice(db, anon):
     db.commit()
     assert (again.created, again.updated) == (0, 0)
     for row in data["entities"]:
-        assert row["kind"] == "guide" and row["visibility"] == "public" and "catalogNo" not in row
+        assert row["kind"] == "guide" and "catalogNo" not in row
         page = anon.get(f"/api/guide/{row['slug']}")
+        if row["visibility"] == "dormant":
+            assert page.status_code == 404, row["slug"]
+            continue
+        assert row["visibility"] == "public"
         assert page.status_code == 200, row["slug"]
         body = page.json()
         assert body["name"]["eng"] == row["name"]["eng"]
         notes = row["notes"]["eng"]
-        assert notes.count("](") == notes.count("](/")
-        assert "http" not in notes
+        assert only_internal_links(notes) and pictures_are_ours(notes)
 
 
 def test_the_site_written_characters_import_and_link_both_ways(db, seeded, anon):
@@ -452,3 +455,15 @@ def test_a_forage_entry_takes_one_of_the_book_tabs_as_its_sub_category():
     for bad in ("Flowers", "crops", "", 3):
         with pytest.raises(FieldError):
             validate_value("forage", "subCategory", bad)
+
+
+def test_every_seed_guide_has_a_slug_and_real_english_text():
+    path = Path(__file__).parent.parent / "seed" / "guides.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    slugs = [row.get("slug") for row in data["entities"]]
+    assert all(isinstance(slug, str) and slug for slug in slugs)
+    assert len(set(slugs)) == len(slugs)
+    for row in data["entities"]:
+        assert len(row["name"]["eng"]) >= 5, row["slug"]
+        assert len(row["description"]["eng"]) >= 50, row["slug"]
+        assert len(row["notes"]["eng"]) >= 1500, row["slug"]

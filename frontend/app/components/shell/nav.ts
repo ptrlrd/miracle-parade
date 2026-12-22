@@ -23,11 +23,31 @@ export const DATABASE_NAV = NAV_SECTIONS.filter(
 export const COMMUNITY_NAV: NavItem[] = NAV_SECTIONS.filter((s) => !isSection(s.key));
 export const NAV_ITEMS: NavItem[] = [HOME, ...DATABASE_NAV, ...COMMUNITY_NAV];
 
+export const MENU_FIRST_ROW_END: NavKey = "guides";
+
+const MENU_ROW_LENGTH = 4;
+
+export const OFF_MENU_KEYS: readonly NavKey[] = ["memos", "beat-boogie"];
+
+const MENU_REST: NavItem[] = NAV_ITEMS.filter(
+  (item) => item.key !== "home" && item.key !== MENU_FIRST_ROW_END && !(OFF_MENU_KEYS as readonly string[]).includes(item.key),
+);
+
+const MENU_AFTER_SETS = MENU_REST.filter((item) => item.key !== "vignettes").flatMap((item) =>
+  item.key === "furniture-sets" ? [item, ...MENU_REST.filter((entry) => entry.key === "vignettes")] : [item],
+);
+
+export const MENU_ITEMS: NavItem[] = [
+  ...MENU_AFTER_SETS.slice(0, MENU_ROW_LENGTH - 1),
+  ...NAV_ITEMS.filter((item) => item.key === MENU_FIRST_ROW_END),
+  ...MENU_AFTER_SETS.slice(MENU_ROW_LENGTH - 1),
+];
+
 export const NAV_GROUPS = [
-  { key: "collect", items: ["neighbors", "npcs", "gallery", "recipes", "items"] },
-  { key: "style", items: ["furniture", "furniture-sets", "clothing", "outfit-sets"] },
-  { key: "explore", items: ["starsea", "islets", "starsea-call", "shops", "market", "currencies"] },
-  { key: "learn", items: ["systems", "guides", "data", "images", "tools"] },
+  { key: "collect", items: ["neighbors", "npcs", "memos", "gallery", "recipes", "items"] },
+  { key: "style", items: ["furniture", "furniture-sets", "vignettes", "clothing", "outfit-sets"] },
+  { key: "explore", items: ["starsea", "islets", "starsea-call", "shops", "market", "currencies", "beat-boogie"] },
+  { key: "learn", items: ["systems", "guides", "images", "tools"] },
   { key: "updates", items: ["calendar", "news", "changelog"] },
 ] as const satisfies readonly { key: string; items: readonly NavKey[] }[];
 
@@ -49,9 +69,11 @@ export const NAV_TILE: Record<NavItemKey, string> = {
   home: "bg-tile-yellow",
   neighbors: "bg-tile-pink",
   npcs: "bg-tile-yellow",
+  memos: "bg-tile-blue",
   gallery: "bg-tile-blue",
   furniture: "bg-tile-plum",
   "furniture-sets": "bg-tile-coral",
+  vignettes: "bg-tile-green",
   clothing: "bg-tile-blue",
   "outfit-sets": "bg-tile-green",
   recipes: "bg-tile-coral",
@@ -62,10 +84,10 @@ export const NAV_TILE: Record<NavItemKey, string> = {
   shops: "bg-tile-pink",
   market: "bg-tile-green",
   currencies: "bg-tile-yellow",
+  "beat-boogie": "bg-tile-plum",
   calendar: "bg-tile-pink",
   news: "bg-tile-coral",
   systems: "bg-tile-plum",
-  data: "bg-tile-green",
   images: "bg-tile-pink",
   guides: "bg-tile-blue",
   tools: "bg-tile-yellow",

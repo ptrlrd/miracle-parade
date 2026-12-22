@@ -132,7 +132,7 @@ export function SavedBlueprints({ tags }: { tags: BlueprintTags }) {
   return (
     <div className="flex flex-col gap-6">
       <section aria-labelledby={`${uid}-profile`} className="panel flex flex-col gap-3">
-        <LeafHeading id={`${uid}-profile`} title={tp("editorTitle")} tone="furniture" className="mb-0" />
+        <LeafHeading id={`${uid}-profile`} title={tp("editorTitle")} className="mb-0" />
         <p className="max-w-measure text-small">{tp("editorLead")}</p>
         {profile && (
           <Link href={creatorHref(profile.handle)} className="link self-start text-small font-bold">
@@ -143,7 +143,7 @@ export function SavedBlueprints({ tags }: { tags: BlueprintTags }) {
       </section>
 
       <section aria-labelledby={`${uid}-lists`} className="flex flex-col gap-3">
-        <LeafHeading id={`${uid}-lists`} title={t("collections")} tone="furniture" className="mb-0" />
+        <LeafHeading id={`${uid}-lists`} title={t("collections")} className="mb-0" />
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t("collections")}>
           {list.map((each) => (
             <button
@@ -153,8 +153,8 @@ export function SavedBlueprints({ tags }: { tags: BlueprintTags }) {
               aria-selected={each.id === activeId}
               onClick={() => setChosen(each.id)}
               className={cn(
-                "inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-3.5 text-small font-bold",
-                each.id === activeId ? "border-action bg-action text-action-ink" : "border-line bg-paper text-ink hover:bg-panel",
+                "inline-flex min-h-11 items-center gap-1.5 rounded-ctl border-2 px-3.5 text-small font-bold",
+                each.id === activeId ? "border-pick bg-pick text-pick-ink" : "border-line bg-paper text-ink hover:bg-panel",
               )}
             >
               {each.saved || !each.public ? (

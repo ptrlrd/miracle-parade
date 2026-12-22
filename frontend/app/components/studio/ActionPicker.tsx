@@ -31,7 +31,7 @@ export function ActionPicker({
         aria-label={t("label")}
         value={current}
         onChange={(event) => onChange(event.target.value || null)}
-        className="h-11 w-full min-w-0 cursor-pointer appearance-none truncate rounded-full border-2 border-line bg-chip pr-9 pl-4 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong"
+        className="h-11 w-full min-w-0 cursor-pointer appearance-none truncate rounded-ctl border border-line-strong bg-chip pr-9 pl-4 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong"
       >
         {groups[0]?.group !== "idle" && <option value="">{groupLabel("idle")}</option>}
         {groups.map((group) =>

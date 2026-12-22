@@ -138,7 +138,7 @@ function Stamp({ size, top, bottom, c }: { size: number; top: string; bottom: st
         width: size,
         height: size,
         borderRadius: size,
-        border: `${Math.max(2, Math.round(size * 0.022))}px dashed ${c.gold}`,
+        border: `${Math.max(2, Math.round(size * 0.022))}px solid ${c.gold}`,
         transform: "rotate(-9deg)",
       }}
     >
@@ -232,32 +232,6 @@ function Field({
   );
 }
 
-type Corner = "tl" | "tr" | "bl" | "br";
-
-function Bracket({ at, size, inset, c }: { at: Corner; size: number; inset: number; c: CardColors }) {
-  const edge = `3px solid ${c.gold}`;
-  const radius = "10px";
-  return (
-    <div
-      style={{
-        position: "absolute",
-        width: size,
-        height: size,
-        ...(at[0] === "t" ? { top: inset } : { bottom: inset }),
-        ...(at[1] === "l" ? { left: inset } : { right: inset }),
-        borderTop: at[0] === "t" ? edge : "none",
-        borderBottom: at[0] === "b" ? edge : "none",
-        borderLeft: at[1] === "l" ? edge : "none",
-        borderRight: at[1] === "r" ? edge : "none",
-        borderTopLeftRadius: at === "tl" ? radius : 0,
-        borderTopRightRadius: at === "tr" ? radius : 0,
-        borderBottomLeftRadius: at === "bl" ? radius : 0,
-        borderBottomRightRadius: at === "br" ? radius : 0,
-      }}
-    />
-  );
-}
-
 function PhotoFrame({
   width,
   height,
@@ -326,12 +300,9 @@ function PhotoFrame({
           width,
           height,
           borderRadius: radius,
-          border: `${Math.max(2, 2.5 * scale)}px ${photo ? "solid" : "dashed"} ${c.goldSoft}`,
+          border: `${Math.max(2, 2.5 * scale)}px solid ${c.goldSoft}`,
         }}
       />
-      {(["tl", "tr", "bl", "br"] as const).map((at) => (
-        <Bracket key={at} at={at} size={34 * scale} inset={16 * scale} c={c} />
-      ))}
     </div>
   );
 }
@@ -734,9 +705,9 @@ function Rule({ top, bottom, c }: { top: number; bottom: number; c: CardColors }
 
 function Divider({ height, vertical, c }: { height?: number; vertical?: boolean; c: CardColors }) {
   return vertical ? (
-    <div style={{ display: "flex", width: 0, borderLeft: `2px dashed ${c.rule}`, marginTop: 4, height }} />
+    <div style={{ display: "flex", width: 0, borderLeft: `2px solid ${c.rule}`, marginTop: 4, height }} />
   ) : (
-    <div style={{ display: "flex", height: 0, marginTop: 26, marginBottom: 24, borderTop: `2px dashed ${c.rule}` }} />
+    <div style={{ display: "flex", height: 0, marginTop: 26, marginBottom: 24, borderTop: `2px solid ${c.rule}` }} />
   );
 }
 

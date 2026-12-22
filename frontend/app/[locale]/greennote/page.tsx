@@ -1,12 +1,13 @@
+import { entityPath } from "@/lib/entity-links";
 import type { Metadata } from "next";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { getLocale, getTranslations } from "next-intl/server";
 import { GuideCard } from "@/app/components/guides/GuideCard";
-import { TitleMark } from "@/app/components/icons/ArtMark";
 import { PageData } from "@/app/components/server/PageData";
 import { SharePage } from "@/app/components/share/SharePage";
+import { FarmingTables } from "@/app/components/greennote/FarmingTables";
 import { ToolCard } from "@/app/components/tools/ToolCard";
-import { JumpChips, LeafHeading } from "@/app/components/ui";
-import { getSiteFormatter } from "@/i18n/server-format";
+import { JumpRow, LeafHeading } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { listGuides, resolveRefs, type Guide } from "@/lib/api";
@@ -57,7 +58,7 @@ function ItemChips({ items }: { items: RewardItem[] }) {
       {items.map((reward, at) => (
         <li key={`${reward.name}-${at}`} className="min-w-0 max-w-full">
           {reward.href ? (
-            <Link href={reward.href} className={`${chip} link`}>
+            <Link href={reward.href} className={`${linkChip} link`}>
               <span className="min-w-0 wrap-anywhere">{reward.name}</span>
               {reward.qty !== undefined && <span className="tabular-nums">×{reward.qty}</span>}
             </Link>
@@ -74,13 +75,14 @@ function ItemChips({ items }: { items: RewardItem[] }) {
 }
 
 const chip =
-  "inline-flex min-h-7 max-w-full items-baseline gap-1 rounded-2xl border-2 border-line bg-chip px-2.5 py-0.5 text-fine";
+  "inline-flex min-h-7 max-w-full items-baseline gap-1 rounded-tag border border-line bg-chip px-2.5 py-0.5 text-fine";
+const linkChip =
+  "inline-flex min-h-11 max-w-full items-center gap-1 rounded-tag border border-line-strong bg-chip px-2.5 py-0.5 text-fine";
 
 export default async function GreenNotePage() {
-  const [locale, t, format, tables, guides] = await Promise.all([
+  const [locale, t, tables, guides] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
-    getSiteFormatter(),
     loadTables(),
     loadedOrNone(listGuides),
   ]);
@@ -94,35 +96,32 @@ export default async function GreenNotePage() {
   const guideBySlug = new Map(guides.map((guide) => [guide.slug, guide]));
   const stripGuides = inListedOrder<Guide>(FARMING_GUIDES, guides, (guide) => guide.slug);
   const stripTools = TOOL_STRIP.flatMap((href) => toolLink(href) ?? []);
-  const updated = (guide: Guide) =>
-    t("guides.updated", {
-      date: format.dateTime(new Date(guide.updatedAt), { dateStyle: "medium", timeZone: "UTC" }),
-    });
   const chips = [
     ...(levels.length > 0 ? [{ id: "levels", label: t("greennote.levels.title") }] : []),
     ...SECTION_PLANS.map((plan) => ({ id: `gn-${plan.id}`, label: t(`greennote.sections.${plan.id}.title`) })),
+    ...(tables["crop-grades"] ? [{ id: "crops", label: t("greennote.crops.title") }] : []),
+    ...(tables.farming ? [{ id: "farming-rules", label: t("greennote.rules.title") }] : []),
+    ...(tables["growth-stages"] ? [{ id: "stages", label: t("greennote.stagesFull.title") }] : []),
     { id: "gn-tools", label: t("greennote.tools") },
     ...(stripGuides.length > 0 ? [{ id: "gn-guides", label: t("greennote.guides") }] : []),
   ];
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <PageData
         href="/greennote"
         titleKey="greennote.title"
         descriptionKey="greennote.description"
         kind="CollectionPage"
       />
-      <div className="sheet section-gallery flex flex-col gap-7 p-3.5 sm:gap-9 sm:p-[1.625rem]">
-        <header>
-          <div className="flex items-center gap-2.5">
-            <TitleMark name="sprout" />
-            <h1 className="min-w-0">{t("greennote.title")}</h1>
-            <SharePage title={t("greennote.title")} className="ms-auto shrink-0" />
-          </div>
-          <p className="mt-2 max-w-measure text-small sm:text-base">{t("greennote.lead")}</p>
-          <JumpChips label={t("greennote.jump")} chips={chips} className="mt-3" />
-        </header>
+      <PageBand
+        tone="section-gallery"
+        title={t("greennote.title")}
+        lead={t("greennote.lead")}
+        actions={<SharePage title={t("greennote.title")} />}
+      />
+      <PageBody>
+        <JumpRow label={t("greennote.jump")} chips={chips} />
 
         {levels.length > 0 && (
           <section id="levels" aria-labelledby="levels-title" className="scroll-mt-20">
@@ -138,7 +137,7 @@ export default async function GreenNotePage() {
               {levels.map((entry) => (
                 <li
                   key={entry.level}
-                  className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 border-t-2 border-dashed border-line py-3 first:border-t-0 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-x-4"
+                  className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 border-t border-line py-3 first:border-t-0 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-x-4"
                 >
                   <span
                     aria-label={t("greennote.levels.level", { level: entry.level })}
@@ -161,11 +160,6 @@ export default async function GreenNotePage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-2 text-small">
-              <Link href="/data/farming#levels" className="link font-extrabold">
-                {t("greennote.fullTable")}
-              </Link>
-            </p>
           </section>
         )}
 
@@ -191,7 +185,7 @@ export default async function GreenNotePage() {
                 {list.length > 0 && (
                   <ul className="mt-3 flex flex-col">
                     {list.map((fact, at) => (
-                      <li key={`${fact.label}-${at}`} className="border-t-2 border-dashed border-rule py-2 first:border-t-0">
+                      <li key={`${fact.label}-${at}`} className="border-t border-rule py-2 first:border-t-0">
                         <p className="flex flex-wrap items-baseline gap-x-2">
                           <span className="font-extrabold text-ink">{fact.label}</span>
                           {fact.tag && <span className="text-fine font-bold text-muted">{fact.tag}</span>}
@@ -202,21 +196,23 @@ export default async function GreenNotePage() {
                   </ul>
                 )}
                 <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small font-extrabold">
-                  <Link href={sectionHref(plan)} className="link">
-                    {t("greennote.fullTable")}
-                  </Link>
+                  {!sectionHref(plan).startsWith("/greennote") && (
+                    <Link href={sectionHref(plan)} className="link max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
+                      {t("greennote.fullTable")}
+                    </Link>
+                  )}
                   {sectionTools.map((tool) => (
-                    <Link key={tool.key} href={tool.href} className="link">
+                    <Link key={tool.key} href={tool.href} className="link max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                       {t(`toolsPage.items.${tool.key}.title`)}
                     </Link>
                   ))}
                   {sectionGuides.map((guide) => (
-                    <Link key={guide.slug} href={`/guides/${guide.slug}`} className="link">
+                    <Link key={guide.slug} href={entityPath({ kind: "guide", slug: guide.slug })} className="link max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                       {localize(guide.name, locale)}
                     </Link>
                   ))}
                   {plan.gallery && (
-                    <Link href={CROP_GALLERY_HREF} className="link">
+                    <Link href={CROP_GALLERY_HREF} className="link max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                       {t("greennote.cropsLink")}
                     </Link>
                   )}
@@ -225,6 +221,12 @@ export default async function GreenNotePage() {
             );
           })}
         </div>
+
+        <FarmingTables
+          farming={tables.farming}
+          cropGrades={tables["crop-grades"]}
+          growth={tables["growth-stages"]}
+        />
 
         <section id="gn-tools" aria-labelledby="gn-tools-title" className="scroll-mt-20">
           <LeafHeading id="gn-tools-title" title={t("greennote.tools")} tone="gallery" variant="article" />
@@ -253,13 +255,13 @@ export default async function GreenNotePage() {
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {stripGuides.map((guide) => (
                 <li key={guide.id}>
-                  <GuideCard guide={guide} locale={locale} updated={updated(guide)} />
+                  <GuideCard guide={guide} locale={locale} />
                 </li>
               ))}
             </ul>
           </section>
         )}
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }

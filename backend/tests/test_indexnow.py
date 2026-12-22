@@ -73,10 +73,11 @@ def test_a_refused_submission_is_tried_again(db, seeded, monkeypatch):
 
 
 def test_left_out_sections_are_never_submitted():
-    for path in ["/clothing/starry-curls", "/items/shovel", "/news/167638", "/outfit-sets/mocha"]:
+    for path in ["/clothing/starry-curls", "/items/shovel", "/outfit-sets/mocha"]:
         assert not is_submittable(path)
     for path in [
         "/clothing",
+        "/news/season-of-snowfall-is-now-live",
         "/gallery/starlit-koi",
         "/furniture/moon-lamp",
         "/guides/home-rating",

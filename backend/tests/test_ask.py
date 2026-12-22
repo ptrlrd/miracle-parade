@@ -16,6 +16,7 @@ from app.models import AskedQuestion, AskLog, Dataset, Entity
 from app.routes import ask as ask_routes
 from app.services import ask, asklog, notes, retrieval
 from app.services.importer import import_data
+from tests.data import only_internal_links, pictures_are_ours
 
 URL = "/api/editor/ask"
 MODEL_URL = "http://glm.test/v1/chat/completions"
@@ -89,10 +90,9 @@ def test_retrieval_ranks_the_named_entry_first(db, seeded):
 
 
 def test_retrieval_points_to_the_site_tools(db, seeded):
-    assert paths(db, "which crop is the most profitable to farm?")[0] == "/tools/profit-calculator"
-    assert "/tools/profit-calculator" in paths(db, "how much is my catch worth")
     assert "/tools/recipe-finder" in paths(db, "recipe finder")
-    assert "/tools/profit-calculator" in paths(db, "收益计算器", "chs")
+    assert "/tools/profit-calculator" not in paths(db, "which crop is the most profitable to farm?")
+    assert "/tools/gifts" in paths(db, "what gift should I give")
 
 
 def test_retrieval_never_returns_held_entries(db, seeded):
@@ -160,9 +160,11 @@ def test_retrieval_reads_tables_news_and_other_languages(db, seeded):
     koi.name = {**koi.name, "jpn": "ほしあかりのコイ"}
     db.commit()
     found = retrieval.retrieve(db, "starlit koi size", "eng")
-    assert {chunk.path for chunk, _ in found} >= {"/gallery/starlit-koi", "/data/creature-sizes"}
+    assert {chunk.path for chunk, _ in found} >= {"/gallery/starlit-koi", "/gallery#creature-sizes"}
     row = next(
-        chunk for chunk, _ in found if chunk.path == "/data/creature-sizes" and "120" in chunk.text
+        chunk
+        for chunk, _ in found
+        if chunk.path == "/gallery#creature-sizes" and "120" in chunk.text
     )
     assert "Size max: 120" in row.text
     assert paths(db, "when is lantern night")[0] == "/news/lantern-night"
@@ -555,7 +557,7 @@ def test_an_entry_page_outranks_rows_that_only_mention_the_word(db, crowded):
     found = kinds_and_paths(db, "where do koi appear")
     assert found[0] == ("critter", "/gallery/starlit-koi")
     assert found.index(("critter", "/gallery/starlit-koi")) < found.index(
-        ("table", "/data/creature-trivia")
+        ("table", "/gallery/trivia")
     )
 
 
@@ -612,7 +614,7 @@ def test_rare_words_count_for_more_than_common_ones(db, crowded):
     scores = dict(
         (chunk.path, score) for chunk, score in retrieval.search(corpus, "starlit appear", limit=12)
     )
-    assert scores["/gallery/starlit-koi"] > scores.get("/data/creature-trivia", 0)
+    assert scores["/gallery/starlit-koi"] > scores.get("/gallery/trivia", 0)
     assert retrieval.search(corpus, "starlit appear", limit=12)[0][0].path == "/gallery/starlit-koi"
     assert retrieval.search(corpus, "appear") == [] or all(
         chunk.kind != "table" or "appear" in chunk.text.lower()
@@ -794,7 +796,7 @@ def test_the_notes_answer_what_drops_a_material(db, seeded):
         reply = notes.answer(db, question, "eng", ranked)
         assert reply is not None and "Quartz Deposit 100%" in reply, question
     table = retrieval.ranked(db, "drops", "eng")
-    assert table.subject is not None and table.subject.chunk.path == "/data/drops"
+    assert table.subject is not None and table.subject.chunk.path == "/gallery#drops"
 
 
 def test_the_subject_must_clearly_lead_the_other_pages():
@@ -1151,7 +1153,7 @@ def test_questions_with_no_game_term_are_refused_before_the_model(anon, db, seed
         body = put(anon, question, ip=f"10.6.0.{at}").json()
         assert (body["kind"], body["sources"], body["via"]) == ("uncovered", [], None), question
     assert model.calls == []
-    assert paths(db, "how do i dye furniture")[0] == "/data/furniture-dyeing"
+    assert paths(db, "how do i dye furniture")[0] == "/furniture#dyeing"
     assert paths(db, "is the starlit koi friendly to strangers")[0] == "/gallery/starlit-koi"
     assert paths(db, "moon lamp")[0] == "/furniture/moon-lamp"
 
@@ -1775,7 +1777,21 @@ def test_the_seeded_season_guide_answers_when_the_season_starts(db, seeded):
     guide = next(e for e in body["entities"] if e["slug"] == "season-of-snowfall")
     assert guide["game"]["category"] == "events"
     assert "\u2014" not in guide["notes"]["eng"] and "\u2013" not in guide["notes"]["eng"]
-    assert guide["notes"]["eng"].count("](") == guide["notes"]["eng"].count("](/")
+    assert only_internal_links(guide["notes"]["eng"]) and pictures_are_ours(guide["notes"]["eng"])
+
+
+def test_picture_lines_do_not_change_what_retrieval_chunks(db, seeded):
+    plain = "Intro line about the season.\n\n## Rewards\n\nThe travel pass costs 30 gems."
+    shown = (
+        "Intro line about the season.\n\n"
+        "![Season banner](https://cdn.miracleparade.com/icons/guides/x/banner.webp)\n\n"
+        "## Rewards\n\n"
+        "![Pass](https://cdn.miracleparade.com/icons/guides/x/pass.webp)\n\n"
+        "The travel pass costs 30 gems.\n\n"
+        "![Pass](https://cdn.miracleparade.com/icons/guides/x/pass.webp)"
+    )
+    assert retrieval._passages(shown) == retrieval._passages(plain)
+    assert "![" not in " ".join(retrieval._passages(shown))
 
 
 def test_the_seeded_redeem_codes_are_a_dataset_and_answerable(anon, db, seeded):
@@ -1803,8 +1819,8 @@ def test_the_seeded_redeem_codes_are_a_dataset_and_answerable(anon, db, seeded):
     live = anon.get("/v1/guide/redeem-codes").json()
     assert live["slug"] == "redeem-codes" and "## How to redeem a code" in live["notes"]["eng"]
     found = paths(db, "are there any redeem codes")
-    assert found[0] in ("/guides/redeem-codes", "/data/redeem-codes")
-    assert {"/guides/redeem-codes", "/data/redeem-codes"} <= set(found)
+    assert found[0] == "/redeemable-codes"
+    assert "/data/redeem-codes" not in found
     hits = retrieval.retrieve(db, "what does the code EB6BZW2FK4YV give", "eng")
     assert any("Sea Whistle" in chunk.text for chunk, _score in hits)
 
@@ -2350,10 +2366,10 @@ def test_retrieval_puts_the_planner_first_for_who_to_bring(db, seeded):
     )
     db.commit()
     found = retrieval.retrieve(db, "I'm about to go catch bugs, who should I bring with me?", "eng")
-    rows = [chunk for chunk, _score in found if chunk.path == "/data/neighbor-planner"]
+    rows = [chunk for chunk, _score in found if chunk.path == "/neighbors#planner"]
     assert rows and rows[0].title == "Neighbor Planner: Bug-Catching"
     assert "name Bug-Catching" not in rows[0].text
-    assert "/data/neighbor-planner" not in paths(db, "where can I catch bugs")
+    assert "/neighbors#planner" not in paths(db, "where can I catch bugs")
 
 
 def test_banner_questions_with_everyday_words_get_the_pool_list(anon, db, seeded, model):

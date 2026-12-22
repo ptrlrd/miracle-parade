@@ -12,12 +12,12 @@ const QUESTIONS = [
 export async function StudioSeo({ pieces, sets, lead }: { pieces: number; sets: number; lead: string }) {
   const t = await getTranslations("studio.seo");
   return (
-    <section aria-labelledby="studio-about" className="grid gap-x-8 gap-y-6 border-t-4 border-dotted border-line pt-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+    <section aria-labelledby="studio-about" className="grid gap-x-8 gap-y-6 border-t border-line-strong pt-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
       <div className="min-w-0">
-        <LeafHeading title={t("heading")} id="studio-about" variant="panel" tone="clothing" />
+        <LeafHeading title={t("heading")} id="studio-about" variant="panel" />
         <p className="max-w-[68ch] text-small sm:text-base">{lead}</p>
         <p className="mt-2.5 max-w-[68ch] text-small sm:text-base">{t("intro", { pieces, sets })}</p>
-        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-small">
+        <p className="tap-links mt-3 flex flex-wrap gap-x-5 gap-y-2 text-small">
           <Link href="/clothing" className="link inline-flex items-center gap-1">
             {t("clothingLink")}
             <ArrowRight aria-hidden className="size-3.5" strokeWidth={2.5} />

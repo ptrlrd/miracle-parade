@@ -90,7 +90,7 @@ def test_a_member_records_a_catch_and_keeps_their_best(login, anon, db, sized):
     assert listed[0]["sizeCm"] == 99.25 and listed[0]["name"] == "member"
     assert listed[0]["creature"]["id"] == KOI and listed[0]["creature"]["slug"] == "starlit-koi"
     assert listed[0]["creature"]["category"] == "fish"
-    assert set(listed[0]) == {"id", "sizeCm", "name", "caughtOn", "creature"}
+    assert set(listed[0]) == {"id", "sizeCm", "name", "caughtOn", "caughtAt", "creature"}
 
 
 def test_a_catch_can_be_anonymous_and_switch_back(login, anon, db, sized):

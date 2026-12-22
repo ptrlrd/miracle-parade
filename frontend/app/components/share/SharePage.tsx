@@ -27,7 +27,7 @@ const MENU_WIDTH = 240;
 const MENU_MARGIN = 8;
 
 const ITEM =
-  "flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-ctl px-3 text-left text-small font-extrabold text-ink transition-colors duration-150 hover:bg-panel focus-visible:bg-panel";
+  "flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-ctl px-3 text-left text-small font-bold text-ink transition-colors duration-150 hover:bg-hover focus-visible:bg-peach";
 
 export function SharePage({ title, className }: { title: string; className?: string }) {
   const t = useTranslations("sharePage");
@@ -96,7 +96,7 @@ export function SharePage({ title, className }: { title: string; className?: str
         aria-expanded={open}
         aria-controls={`${id}menu`}
         onClick={() => void start()}
-        className={cn(chipClasses({ touch: true }), "font-display text-small")}
+        className={cn(chipClasses({ touch: true, roomy: true }), "bg-raise text-small")}
       >
         <Share2 aria-hidden className="size-4" strokeWidth={2.6} />
         {t("button")}
@@ -107,7 +107,7 @@ export function SharePage({ title, className }: { title: string; className?: str
           role="group"
           aria-label={t("title")}
           className={cn(
-            "absolute top-full z-30 mt-2 flex w-60 flex-col gap-0.5 rounded-tile border-2 border-line bg-paper p-1.5 text-ink shadow-[0_6px_0_var(--edge)]",
+            "on-sheet absolute top-full z-30 mt-2 flex w-60 flex-col gap-0.5 rounded-panel border border-line bg-paper p-1.5 text-ink shadow-pop",
             toRight ? "right-0" : "left-0",
           )}
         >

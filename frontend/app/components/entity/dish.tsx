@@ -13,7 +13,7 @@ import type { DishDetails, DishOption, DishSlot, EntryLink } from "@/types/game-
 
 function PlainLink({ entry, locale, price }: { entry: EntryLink; locale: Locale; price?: string }) {
   return (
-    <Link href={entityHref(entry)} className="link inline-flex min-h-9 items-center gap-2">
+    <Link href={entityHref(entry)} className="link inline-flex min-h-11 items-center gap-2 sm:min-h-9">
       <IconTile entity={artSource(entry)} size="xs" />
       <span>{localize(entry.name, locale)}</span>
       {price && (
@@ -50,8 +50,8 @@ export async function DishIngredients({ dish, locale }: { dish: DishDetails; loc
             </li>
           ))}
           {option.classKey && option.count > option.fits.length && (
-            <li className="inline-flex min-h-9 items-center">
-              <Link href={classHref(option.classKey)} className="link font-extrabold">
+            <li className="inline-flex min-h-11 items-center sm:min-h-9">
+              <Link href={classHref(option.classKey)} className="link tap font-extrabold">
                 {t("dish.seeAll", { count: option.count })}
               </Link>
             </li>
@@ -69,7 +69,7 @@ export async function DishIngredients({ dish, locale }: { dish: DishDetails; loc
   return (
     <dl className="grid gap-3">
       {dish.slots.map((slot, at) => (
-        <div key={at} className="border-t-2 border-dashed border-line pt-3 first:border-t-0 first:pt-0">
+        <div key={at} className="border-t border-line pt-3 first:border-t-0 first:pt-0">
           <dt className="font-display text-lead font-extrabold">{localize(slot.label, locale)}</dt>
           <dd className="mt-1">
             {slot.options.map((option, index) => (

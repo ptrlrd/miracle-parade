@@ -9,7 +9,8 @@ import { BlueprintImages } from "@/app/components/blueprints/BlueprintImages";
 import { BlueprintGrid } from "@/app/components/blueprints/BlueprintGrid";
 import { ByLine, FollowButton } from "@/app/components/blueprints/SocialParts";
 import { BlueprintPicture, CopyBlueprintCode } from "@/app/components/blueprints/BlueprintParts";
-import { IconTile, LeafHeading, SectionMark, Tag, buttonClasses } from "@/app/components/ui";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
+import { IconTile, LeafHeading, Tag, buttonClasses } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
@@ -94,14 +95,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function DetailSkeleton() {
   return (
-    <div aria-hidden className="sheet p-3.5 sm:p-[1.625rem]">
-      <div className="flex flex-col gap-4 motion-safe:animate-pulse">
-        <div className="h-5 w-40 rounded-full bg-panel-edge" />
-        <div className="h-10 w-72 max-w-full rounded-full bg-panel-edge" />
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div className="aspect-[16/10] rounded-ctl bg-panel" />
-          <div className="h-72 rounded-[1.5rem] bg-panel" />
+    <div aria-hidden className="motion-safe:animate-pulse">
+      <div className="band-night">
+        <div className="container-page pt-5 pb-8 sm:pt-7 sm:pb-10">
+          <div className="h-5 w-40 rounded-ctl bg-night-2" />
+          <div className="mt-3 h-10 w-72 max-w-full rounded-ctl bg-night-2 sm:h-12" />
         </div>
+      </div>
+      <div className="container-page grid gap-5 pt-6 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="aspect-[16/10] rounded-ctl bg-panel" />
+        <div className="h-72 rounded-ctl bg-panel" />
       </div>
     </div>
   );
@@ -112,9 +115,8 @@ async function Detail({ params }: Props) {
   const blueprint = await getBlueprint(id);
   if (!blueprint) notFound();
   const locale = (await getLocale()) as Locale;
-  const [t, nav, serverName, format, tags, entities, { heading, description }] = await Promise.all([
+  const [t, serverName, format, tags, entities, { heading, description }] = await Promise.all([
     getTranslations("blueprints"),
-    getTranslations("nav"),
     getTranslations("server.names"),
     getSiteFormatter(),
     getBlueprintTags(locale),
@@ -209,39 +211,20 @@ async function Detail({ params }: Props) {
   ];
 
   return (
-    <article className="sheet section-furniture p-3.5 sm:p-[1.625rem]">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
-      <p className="text-fine">
-        <Link href="/tools" className="link">
-          {nav("tools")}
-        </Link>
-        <span aria-hidden className="px-1.5 text-muted">
-          /
-        </span>
-        <Link href={BLUEPRINTS_PATH} className="link">
-          {t("title")}
-        </Link>
-        {isOutfit && (
-          <>
-            <span aria-hidden className="px-1.5 text-muted">
-              /
-            </span>
-            <Link href={listPath} className="link">
-              {listName}
-            </Link>
-          </>
-        )}
-      </p>
-      <header className="mt-1.5">
-        <h1 className="break-words">{blueprint.title}</h1>
+      <PageBand
+        crumb={{ href: isOutfit ? listPath : BLUEPRINTS_PATH, label: isOutfit ? listName : t("title") }}
+        title={<span className="break-words">{blueprint.title}</span>}
+      >
         {blueprint.by && (
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-small">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-small">
             <ByLine by={blueprint.by} />
             <FollowButton handle={blueprint.by.handle} />
           </div>
         )}
         {blueprint.remixSource && (
-          <p className="mt-1.5 text-small">
+          <p className="mt-2 text-small">
             {t.rich("remixOf", {
               title: () => (
                 <Link href={`${BLUEPRINTS_PATH}/${blueprint.remixSource!.id}`} className="link font-bold">
@@ -252,23 +235,18 @@ async function Detail({ params }: Props) {
           </p>
         )}
         {(places.length > 0 || styles.length > 0) && (
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-3 flex flex-wrap gap-1.5">
             {places.map((name) => (
-              <span
-                key={`p-${name}`}
-                className="inline-flex items-center rounded-full border-2 border-snow bg-tile-green px-2.5 py-px text-fine font-extrabold whitespace-nowrap text-ink"
-              >
-                {name}
-              </span>
+              <Tag key={`p-${name}`}>{name}</Tag>
             ))}
             {styles.map((name) => (
               <Tag key={`s-${name}`}>{name}</Tag>
             ))}
           </div>
         )}
-      </header>
-
-      <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-7">
+      </PageBand>
+      <PageBody>
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-7">
         <div className="min-w-0">
           {blueprint.images.length > 0 ? (
             <BlueprintImages images={blueprint.images} title={blueprint.title} />
@@ -281,7 +259,7 @@ async function Detail({ params }: Props) {
               height={630}
               decoding="async"
               fetchPriority="high"
-              className="w-full rounded-ctl border-4 border-snow bg-panel-edge object-contain"
+              className="w-full rounded-ctl border border-line bg-panel-edge object-contain"
             />
           ) : (
             <BlueprintPicture image={null} title={blueprint.title} large />
@@ -298,7 +276,6 @@ async function Detail({ params }: Props) {
           <LeafHeading
             id="blueprint-code"
             title={isOutfit ? outfit("heading") : heading}
-            tone="furniture"
             className="mb-0"
           />
           {isOutfit ? (
@@ -323,7 +300,7 @@ async function Detail({ params }: Props) {
               <p className="text-fine text-muted">{t("howTo")}</p>
             </>
           )}
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-t-2 border-dotted border-line pt-3 text-small">
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-t border-line-strong pt-3 text-small">
             {facts.map((fact) => (
               <div key={fact.label} className="contents">
                 <dt className="font-extrabold">{fact.label}</dt>
@@ -335,11 +312,10 @@ async function Detail({ params }: Props) {
         </aside>
       </div>
 
-      <section aria-labelledby="required" className="mt-8">
+      <section aria-labelledby="required">
         <LeafHeading
           id="required"
           title={isOutfit ? outfit("wearing") : t("required")}
-          tone="furniture"
           variant="article"
           count={blueprint.pieceCount}
         />
@@ -350,10 +326,7 @@ async function Detail({ params }: Props) {
           return (
             <div key={group} className="mt-4 first:mt-0">
               {!isOutfit && (
-                <h3 className="mb-2 flex items-center gap-2 text-subhead">
-                  <SectionMark tone="furniture" className="size-4" />
-                  {t(`groups.${group}`)}
-                </h3>
+                <h3 className="mb-2 text-subhead">{t(`groups.${group}`)}</h3>
               )}
               <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(13rem,100%),1fr))] gap-2">
                 {pieces.map((piece) => {
@@ -363,7 +336,7 @@ async function Detail({ params }: Props) {
                     <>
                       <IconTile entity={entity ? artSource(entity) : undefined} size="md" label={name} />
                       <span className="min-w-0 flex-1 text-small leading-tight font-bold break-words">{name}</span>
-                      <span className="flex-none rounded-full bg-paper px-2 text-fine font-extrabold tabular-nums">
+                      <span className="flex-none rounded-ctl bg-paper px-2 text-fine font-extrabold tabular-nums">
                         {t("qty", { qty: piece.qty })}
                       </span>
                     </>
@@ -392,11 +365,10 @@ async function Detail({ params }: Props) {
       </section>
 
       {blueprint.remixes.length > 0 && (
-        <section aria-labelledby="remixes" className="mt-8">
+        <section aria-labelledby="remixes">
           <LeafHeading
             id="remixes"
             title={social("remixes")}
-            tone="furniture"
             variant="article"
             count={blueprint.remixes.length}
           />
@@ -405,16 +377,15 @@ async function Detail({ params }: Props) {
       )}
 
       <BlueprintComments blueprintId={blueprint.id} ownerHandle={blueprint.by?.handle ?? null} />
-    </article>
+      </PageBody>
+    </>
   );
 }
 
 export default function BlueprintPage(props: Props) {
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <Suspense fallback={<DetailSkeleton />}>
-        <Detail {...props} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<DetailSkeleton />}>
+      <Detail {...props} />
+    </Suspense>
   );
 }

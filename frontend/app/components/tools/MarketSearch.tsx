@@ -99,7 +99,7 @@ export function MarketSearch({
       </label>
       <div
         className={cn(
-          "flex items-center gap-2 rounded-full border-2 border-line bg-paper pr-1 pl-4 transition-colors duration-150 hover:border-line-strong has-[input:focus-visible]:border-ink",
+          "flex items-center gap-2 rounded-ctl border border-line-strong bg-paper pr-1 pl-4 transition-colors duration-150 hover:border-line-strong has-[input:focus-visible]:border-ink",
           compact ? "py-0" : "py-0.5 sm:max-w-[30rem]",
         )}
       >
@@ -125,7 +125,7 @@ export function MarketSearch({
           spellCheck={false}
           className={cn(
             "min-w-0 flex-1 bg-transparent text-base font-bold text-ink outline-none placeholder:font-semibold placeholder:text-muted",
-            compact ? "h-10 sm:text-small" : "h-10",
+            compact ? "h-11 sm:text-small" : "h-11",
           )}
         />
         {query && (
@@ -136,7 +136,7 @@ export function MarketSearch({
               inputRef.current?.focus();
             }}
             aria-label={s.searchClear}
-            className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink hover:bg-raise"
+            className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-ctl text-ink hover:bg-raise"
           >
             <Icon name="close" className="size-4" />
           </button>
@@ -148,7 +148,7 @@ export function MarketSearch({
       <div
         hidden={!open}
         className={cn(
-          "absolute inset-x-0 top-full z-20 mt-1.5 rounded-ctl border-2 border-line bg-paper p-1.5 shadow-pop",
+          "absolute inset-x-0 top-full z-20 mt-1.5 rounded-ctl border border-line-strong bg-paper p-1.5 shadow-pop",
           !compact && "sm:max-w-[30rem]",
         )}
       >

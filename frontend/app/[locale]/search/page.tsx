@@ -1,8 +1,11 @@
+import { labelSkinResults } from "@/lib/tool-skins";
 import { Suspense } from "react";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import type { Metadata } from "next";
+import { tableHref } from "@/lib/table-href";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { Search } from "lucide-react";
-import { ArtMark, TitleMark } from "@/app/components/icons/ArtMark";
+import { ArtMark } from "@/app/components/icons/ArtMark";
 import { SectionArt } from "@/app/components/shell/SectionArt";
 import { Badge, Button, IconTile, LeafHeading } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -45,7 +48,7 @@ function SearchForm({ query, label, submit }: { query: string; label: string; su
           maxLength={MAX_QUERY}
           enterKeyHint="search"
           autoComplete="off"
-          className="h-11 w-full min-w-0 rounded-full border-2 border-line bg-paper pr-4 pl-10 text-base text-ink transition-colors duration-150 placeholder:text-muted hover:border-line-strong"
+          className="h-11 w-full min-w-0 rounded-ctl border-2 border-line bg-paper pr-4 pl-10 text-base text-ink transition-colors duration-150 placeholder:text-muted hover:border-line-strong"
         />
       </label>
       <Button type="submit">{submit}</Button>
@@ -103,7 +106,9 @@ async function Results({ searchParams }: Props) {
     );
   }
   const [groups, data, messages] = await Promise.all([
-    search(query, locale, { perGroup: PER_GROUP }).catch(() => null),
+    search(query, locale, { perGroup: PER_GROUP })
+      .then((found) => labelSkinResults(found, locale))
+      .catch(() => null),
     searchData(query, locale).catch(() => [] as DataHit[]),
     getMessages(),
   ]);
@@ -132,11 +137,11 @@ async function Results({ searchParams }: Props) {
   return (
     <>
       {form}
-      <p aria-live="polite" className="mt-3 text-small text-muted">
+      <p aria-live="polite" className="mt-3 text-small text-muted [overflow-wrap:anywhere]">
         {t("shell.searchPageCount", { count: total, query })}
       </p>
       {total === 0 && (
-        <div className="mt-6 rounded-ctl bg-note px-3.5 py-3">
+        <div className="mt-6 rounded-ctl bg-note px-3.5 py-3 [overflow-wrap:anywhere]">
           <p className="font-bold">
             {t("shell.searchNoResults")} “{query}”
           </p>
@@ -181,7 +186,7 @@ async function Results({ searchParams }: Props) {
           {group.results.length >= PER_GROUP && (
             <Link
               href={`${kindHref(group.kind)}?q=${encodeURIComponent(query)}`}
-              className="link mt-2 inline-flex min-h-11 items-center"
+              className="link mt-2 inline-flex min-h-11 max-w-full items-center [overflow-wrap:anywhere]"
             >
               {t("shell.searchMoreIn", { section: t(`kindsPlural.${group.kind}`), query })}
             </Link>
@@ -190,15 +195,15 @@ async function Results({ searchParams }: Props) {
       ))}
       {tables.length > 0 && (
         <section aria-labelledby="search-data" className="mt-8">
-          <LeafHeading id="search-data" title={t("nav.data")} tone="items" variant="article" count={data.length} />
+          <LeafHeading id="search-data" title={t("shell.searchFacts")} tone="items" variant="article" count={data.length} />
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {tables.map((table) => (
               <li key={table.key} className="min-w-0">
                 <Link
-                  href={table.hits.every((hit) => hit.href === table.hits[0].href) ? table.hits[0].href : `/data/${table.key}`}
+                  href={table.hits.every((hit) => hit.href === table.hits[0].href) ? table.hits[0].href : tableHref(table.key)}
                   className="flex h-full min-h-14 items-center gap-3 rounded-ctl bg-panel p-2 pr-3 text-ink transition-colors duration-150 hover:bg-panel-edge"
                 >
-                  <SectionArt section="data" className="size-10 rounded-[0.875rem]" />
+                  <SectionArt section="systems" className="size-10 rounded-[0.875rem]" />
                   <span className="min-w-0 flex-1">
                     <span className="block leading-tight font-extrabold break-words">
                       {table.title}{" "}
@@ -221,19 +226,15 @@ async function Results({ searchParams }: Props) {
 export default async function SearchPage(props: Props) {
   const t = await getTranslations();
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="max-w-measure">
-          <div className="flex items-center gap-2.5">
-            <TitleMark name="finder" />
-            <h1>{t("nav.search")}</h1>
-          </div>
-          <p className="mt-3 text-lead">{t("shell.searchPageLead")}</p>
-        </header>
-        <Suspense fallback={<div className="mt-4 h-11 max-w-xl rounded-full bg-panel motion-safe:animate-pulse" aria-hidden />}>
-          <Results {...props} />
-        </Suspense>
-      </div>
-    </div>
+    <>
+      <PageBand title={t("nav.search")} lead={t("shell.searchPageLead")} />
+      <PageBody>
+        <div className="min-h-[40dvh]">
+          <Suspense fallback={<div className="mt-4" aria-hidden><div className="h-11 max-w-xl rounded-ctl bg-panel motion-safe:animate-pulse" /></div>}>
+            <Results {...props} />
+          </Suspense>
+        </div>
+      </PageBody>
+    </>
   );
 }

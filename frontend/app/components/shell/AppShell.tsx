@@ -3,6 +3,8 @@ import { useMessages } from "next-intl";
 
 import GlobalSearch from "@/app/components/search/GlobalSearch";
 import { sitePages } from "@/lib/site-pages";
+import { InPageLinks } from "@/app/components/ui/InPageLinks";
+import BackToTop from "./BackToTop";
 import BottomNav from "./BottomNav";
 import Footer from "./Footer";
 import Header from "./Header";
@@ -16,7 +18,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-1 flex-col pb-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom))] lg:pb-0">
       <a
         href="#main-content"
-        className="sr-only z-50 rounded-full bg-action px-4 py-2 text-sm font-extrabold text-action-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-50 rounded-ctl bg-action px-4 py-3 text-sm font-extrabold text-action-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         {s.skipToContent}
       </a>
@@ -25,6 +27,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <InPageLinks />
+      <BackToTop />
       <BottomNav />
       <GlobalSearch pages={pages} />
       <Suspense fallback={null}>

@@ -4,26 +4,11 @@ import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { UserRound } from "lucide-react";
-import { Icon } from "@/app/components/shell/icons";
 import { buttonClasses, iconButtonClasses } from "@/app/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { signInHref } from "@/lib/editor-api";
 import { useAccount } from "./account-store";
-
-export default function AccountButton({ className }: { className?: string }) {
-  const t = useTranslations("editor");
-  return (
-    <Link
-      href="/contribute"
-      aria-label={t("title")}
-      title={t("title")}
-      className={cn(iconButtonClasses(), className)}
-    >
-      <Icon name="edit" />
-    </Link>
-  );
-}
 
 function SignInHere({ className }: { className?: string }) {
   const t = useTranslations("account");

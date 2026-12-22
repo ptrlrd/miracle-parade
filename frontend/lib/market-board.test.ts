@@ -390,6 +390,22 @@ describe("the board address", () => {
     expect(params.toString()).toBe("");
   });
 
+  it("keeps the Trading tab in the address and reads it back", () => {
+    const params = new URLSearchParams();
+    writeMarketAddress(params, { view: "trading", item: null, share: false, server: "tw", query: "lamp" });
+    expect(params.toString()).toBe("view=trading&server=tw&q=lamp");
+    expect(readMarketAddress(params)).toEqual({
+      view: "trading",
+      item: null,
+      share: false,
+      server: "tw",
+      query: "lamp",
+    });
+    expect(readMarketAddress(new URLSearchParams("view=trading")).view).toBe("trading");
+    writeMarketAddress(params, { view: "crops", item: null, share: false, server: null, query: "" });
+    expect(params.toString()).toBe("");
+  });
+
   it("ignores values it does not know", () => {
     const params = new URLSearchParams("view=moon&item=<b>&share=yes&server=moon");
     expect(readMarketAddress(params)).toEqual({

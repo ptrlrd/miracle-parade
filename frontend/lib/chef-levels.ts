@@ -52,6 +52,7 @@ export interface LevelDish {
 export interface LevelNote {
   title: string | null;
   requirement: string | null;
+  unlocks: string | null;
 }
 
 export interface ChefLevelGroup extends LevelNote {
@@ -164,6 +165,7 @@ export function levelNotes(cooking: DataTable | null | undefined, locale: Locale
     notes.set(level, {
       title: localize(localized(row.title), locale) || null,
       requirement: localize(localized(row.requirement), locale) || null,
+      unlocks: localize(localized(row.unlocks), locale) || null,
     });
   }
   return notes;
@@ -240,6 +242,7 @@ export function groupByChefLevel(
       level,
       title: level === null ? null : (notes.get(level)?.title ?? null),
       requirement: level === null ? null : (notes.get(level)?.requirement ?? null),
+      unlocks: level === null ? null : (notes.get(level)?.unlocks ?? null),
       dishes: [...list].sort((a, b) => compare(a.name, b.name) || a.key.localeCompare(b.key)),
     }));
 }

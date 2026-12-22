@@ -4,9 +4,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { BlueprintGrid } from "@/app/components/blueprints/BlueprintGrid";
 import { PrivateCollection } from "@/app/components/blueprints/PrivateCollection";
 import { ByLine } from "@/app/components/blueprints/SocialParts";
-import { LeafHeading } from "@/app/components/ui";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import type { Locale } from "@/i18n/locales";
-import { Link } from "@/i18n/navigation";
 import { BLUEPRINTS_PATH, collectionHref } from "@/lib/blueprints";
 import { getBlueprintTags, getCollection } from "@/lib/blueprints-server";
 import { alternatesFor, clip, shareMeta, twitterCard } from "@/lib/seo";
@@ -52,38 +51,37 @@ async function Collection({ params }: Props) {
   ]);
   if (!collection) return <PrivateCollection id={id} tags={tags} />;
   return (
-    <article className="sheet section-furniture flex flex-col gap-4 p-3.5 sm:p-[1.625rem]">
-      <header className="flex flex-col gap-1.5">
-        <p className="text-fine">
-          <Link href={BLUEPRINTS_PATH} className="link">
-            {tb("title")}
-          </Link>
-        </p>
-        <h1 className="break-words">{collection.title}</h1>
-        <p className="flex flex-wrap gap-x-3 text-small text-muted">
+    <>
+      <PageBand
+        crumb={{ href: BLUEPRINTS_PATH, label: tb("title") }}
+        title={<span className="break-words">{collection.title}</span>}
+        lead={collection.note || undefined}
+      >
+        <p className="mt-3 flex flex-wrap gap-x-3 text-small text-muted">
           <ByLine by={collection.by} />
           <span className="tabular-nums">{t("collectionCount", { count: collection.count })}</span>
         </p>
-        {collection.note && <p className="max-w-measure text-small sm:text-base">{collection.note}</p>}
-      </header>
-      <section aria-labelledby="collection-items" className="flex flex-col gap-3">
-        <LeafHeading id="collection-items" title={tb("title")} tone="furniture" className="sr-only" />
-        {collection.blueprints.length > 0 ? (
-          <BlueprintGrid blueprints={collection.blueprints} tags={tags} />
-        ) : (
-          <p className="text-small text-muted">{t("emptyCollection")}</p>
-        )}
-      </section>
-    </article>
+      </PageBand>
+      <PageBody>
+        <section aria-labelledby="collection-items" className="flex flex-col gap-3">
+          <h2 id="collection-items" className="sr-only">
+            {tb("title")}
+          </h2>
+          {collection.blueprints.length > 0 ? (
+            <BlueprintGrid blueprints={collection.blueprints} tags={tags} />
+          ) : (
+            <p className="text-small text-muted">{t("emptyCollection")}</p>
+          )}
+        </section>
+      </PageBody>
+    </>
   );
 }
 
 export default function CollectionPage(props: Props) {
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <Suspense fallback={<div aria-hidden className="sheet h-96 motion-safe:animate-pulse" />}>
-        <Collection {...props} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<div aria-hidden className="min-h-svh motion-safe:animate-pulse" />}>
+      <Collection {...props} />
+    </Suspense>
   );
 }

@@ -86,7 +86,12 @@ const COOKING: DataTable = {
       title: { eng: "Chef levels" },
       columns: [],
       rows: [
-        { level: 1, title: { eng: "Slow-Simmer Chef", jpn: "コトコト煮込みシェフ" }, requirement: null },
+        {
+          level: 1,
+          title: { eng: "Slow-Simmer Chef", jpn: "コトコト煮込みシェフ" },
+          requirement: null,
+          unlocks: { eng: "Can discover Simple Dishes" },
+        },
         { level: 2, title: { eng: "Stir-Fry Chef" }, requirement: { eng: "7 dishes discovered" } },
       ],
     },
@@ -195,7 +200,12 @@ describe("grouping by chef level", () => {
   });
 
   it("reads level titles in the reader's language", () => {
-    expect(levelNotes(COOKING, "jpn").get(1)).toEqual({ title: "コトコト煮込みシェフ", requirement: null });
+    expect(levelNotes(COOKING, "jpn").get(1)).toEqual({ title: "コトコト煮込みシェフ", requirement: null, unlocks: "Can discover Simple Dishes" })
+    expect(levelNotes(COOKING, "eng").get(1)).toEqual({
+      title: "Slow-Simmer Chef",
+      requirement: null,
+      unlocks: "Can discover Simple Dishes",
+    });
     expect(levelNotes(null, "eng").size).toBe(0);
   });
 

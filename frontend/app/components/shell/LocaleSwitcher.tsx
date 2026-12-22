@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { useSearchParams } from "next/navigation";
+import { useUrlSearch } from "@/lib/use-url-search";
 import { useLocale, useTranslations } from "next-intl";
 import { HTML_LANG, LOCALE_NAMES, LOCALES, type Locale } from "@/i18n/locales";
 import { getPathname, usePathname } from "@/i18n/navigation";
@@ -75,7 +75,7 @@ function LocaleMenu({ pathname, className }: SwitcherProps & { pathname: string 
         aria-controls={listId}
         aria-label={`${t("language")}: ${LOCALE_NAMES[locale]}`}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex min-h-10 max-w-44 cursor-pointer items-center gap-1.5 rounded-full bg-raise py-1 pr-2 pl-2.5 text-small font-extrabold text-ink transition-[filter] duration-150 hover:brightness-110"
+        className="inline-flex min-h-11 max-w-44 cursor-pointer items-center gap-1.5 rounded-ctl py-1 pr-2 pl-2.5 text-small font-bold text-muted transition-colors duration-150 hover:bg-raise hover:text-ink"
       >
         <Icon name="globe" className="size-[1.125rem] shrink-0" />
         <span className="truncate" lang={HTML_LANG[locale]}>
@@ -94,7 +94,7 @@ function LocaleMenu({ pathname, className }: SwitcherProps & { pathname: string 
         id={listId}
         hidden={!open}
         aria-label={t("language")}
-        className="on-sheet absolute top-full right-0 z-40 mt-2 grid w-[min(21rem,calc(100vw-2.5rem))] grid-cols-2 gap-1 rounded-panel border-4 border-sheet-border bg-sheet p-2 text-left shadow-pop"
+        className="on-sheet absolute top-full right-0 z-40 mt-2 grid w-[min(21rem,calc(100vw-2.5rem))] grid-cols-2 gap-1 rounded-panel border border-line bg-sheet p-2 text-left shadow-pop"
       >
         {LOCALES.map((code) => (
           <li key={code} className="min-w-0">
@@ -104,8 +104,8 @@ function LocaleMenu({ pathname, className }: SwitcherProps & { pathname: string 
               lang={HTML_LANG[code]}
               aria-current={code === locale ? "true" : undefined}
               className={cn(
-                "flex min-h-10 items-center rounded-ctl px-3 text-small font-extrabold transition-colors duration-150",
-                code === locale ? "bg-ink text-surface" : "text-ink hover:bg-raise",
+                "flex min-h-11 items-center rounded-ctl px-3 text-small font-bold transition-colors duration-150",
+                code === locale ? "bg-pick text-pick-ink" : "text-ink hover:bg-hover",
               )}
             >
               <span className="truncate">{LOCALE_NAMES[code]}</span>
@@ -118,8 +118,8 @@ function LocaleMenu({ pathname, className }: SwitcherProps & { pathname: string 
 }
 
 function CurrentPathMenu(props: SwitcherProps) {
-  const query = useSearchParams().toString();
   const pathname = usePathname();
+  const query = useUrlSearch();
   return <LocaleMenu pathname={query ? `${pathname}?${query}` : pathname} {...props} />;
 }
 

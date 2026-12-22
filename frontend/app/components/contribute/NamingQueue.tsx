@@ -69,7 +69,7 @@ function Row({ entry, me }: { entry: EditorEntity; me: Me }) {
             <EntryId entry={entry} />
           </span>
           {entry.pendingEdits > 0 && !result && (
-            <span className="rounded-full bg-tag-warning px-2 text-micro leading-[1.125rem] font-extrabold text-tag-warning-ink">
+            <span className="rounded-ctl bg-tag-warning px-2 text-micro leading-[1.125rem] font-extrabold text-tag-warning-ink">
               {t("naming.inReview", { count: entry.pendingEdits })}
             </span>
           )}

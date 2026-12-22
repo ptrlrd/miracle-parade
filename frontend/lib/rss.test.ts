@@ -7,7 +7,7 @@ describe("the RSS feed", () => {
       {
         id: "change-2026-12-12-1",
         title: "Dish prices & ranges <new>",
-        link: absolute("/data/cooking"),
+        link: absolute("/recipes"),
         date: "2026-12-12",
         description: 'Prices "from" ingredients',
       },
@@ -16,7 +16,7 @@ describe("the RSS feed", () => {
       "<title>Dish prices &amp; ranges &lt;new&gt;</title>",
     );
     expect(xml).toContain(
-      "<link>https://miracleparade.com/data/cooking</link>",
+      "<link>https://miracleparade.com/recipes</link>",
     );
     expect(xml).toContain("<pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>");
     expect(xml).toContain(

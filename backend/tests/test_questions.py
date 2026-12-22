@@ -206,7 +206,7 @@ def test_questions_and_replies_are_announced_for_moderation(login, monkeypatch):
     assert len(sent) == 2
     assert "Question asked by member" in sent[0]["content"]
     assert "Where do koi show up?" in sent[0]["content"]
-    assert f"http://frontend.test/tools/questions/{asked['id']}" in sent[0]["content"]
+    assert f"http://frontend.test/minicorner/questions/{asked['id']}" in sent[0]["content"]
     assert "Reply by editor" in sent[1]["content"] and "Try the pond" in sent[1]["content"]
     assert all(message["allowed_mentions"] == {"parse": []} for message in sent)
     ask(member, title="see www.example.com")

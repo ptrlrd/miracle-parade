@@ -1,4 +1,7 @@
 import { Suspense } from "react";
+import { PACIFIC_ZONE } from "@/lib/pacific";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
+import { PageSkeleton } from "@/app/components/shell/PageSkeleton";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -49,22 +52,18 @@ async function Section({ params }: Props) {
     sectionNameFor(section, pages[0].section),
   ]);
   return (
-    <div className="sheet p-4 sm:p-[1.625rem]">
-      <p className="text-small">
-        <Link href={COMMUNITY_ROOT} className="link">
-          {t("nav.wiki")}
-        </Link>
-      </p>
-      <header className="mt-2 flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-measure">
-          <h1 className="break-words">{name}</h1>
-          <p className="mt-3 text-lead">{t("wiki.sectionLead", { section: name })}</p>
-        </div>
-        <Link href="/contribute/new" className={buttonClasses()}>
-          {t("wiki.add")}
-        </Link>
-      </header>
-
+    <>
+      <PageBand
+        crumb={{ href: COMMUNITY_ROOT, label: t("nav.wiki") }}
+        title={name}
+        lead={t("wiki.sectionLead", { section: name })}
+        actions={
+          <Link href="/contribute/new" className={buttonClasses()}>
+            {t("wiki.add")}
+          </Link>
+        }
+      />
+      <PageBody>
       <PageList
         pages={pages.map((page) => ({
           id: page.id,
@@ -74,27 +73,26 @@ async function Section({ params }: Props) {
           updated: t("guides.updated", {
             date: format.dateTime(new Date(page.updatedAt), {
               dateStyle: "medium",
-              timeZone: "UTC",
+              timeZone: PACIFIC_ZONE,
             }),
           }),
         }))}
         words={{ search: t("wiki.search"), noMatches: t("wiki.noMatches") }}
       />
 
-      <p className="mt-8 flex flex-wrap items-center gap-2 text-small text-muted">
+      <p className="flex flex-wrap items-center gap-2 text-small text-muted">
         <Tag>{t("guides.communityTag")}</Tag>
         {t("wiki.note")}
       </p>
-    </div>
+      </PageBody>
+    </>
   );
 }
 
 export default function CommunitySectionPage(props: Props) {
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <Suspense fallback={<div className="sheet h-96 p-4 motion-safe:animate-pulse" aria-hidden />}>
-        <Section {...props} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<PageSkeleton />}>
+      <Section {...props} />
+    </Suspense>
   );
 }

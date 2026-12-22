@@ -33,14 +33,16 @@
     "showFewer": "Tampilkan lebih sedikit",
     "birthdayToday": "Hari ini",
     "nextBirthday": "Berikutnya",
-    "pageTitle": "Event Center Petit Planet: event, ulang tahun, musim, dan hitung mundur"
+    "pageTitle": "Event Center Petit Planet: event, ulang tahun, musim, dan hitung mundur",
+    "jump": "Di halaman ini"
   },
   "planet": {
     "setMine": "Ini planetku",
     "isMine": "Planetku",
     "showMine": "Tampilkan hanya yang ada di {name}",
     "pick": "{planets} adalah planet asal, dan beberapa makhluk hanya hidup di salah satunya. Yang mana planetmu?",
-    "hideNote": "Sembunyikan catatan ini"
+    "hideNote": "Sembunyikan catatan ini",
+    "ask": "Yang mana planetmu?"
   },
   "account": {
     "title": "Akunmu",
@@ -138,9 +140,11 @@
       "notAdmin": "Halaman ini hanya untuk admin. Semua yang lain ada di halaman akunmu.",
       "signIn": "Masuk dengan akun admin untuk membuka halaman ini.",
       "back": "Kembali ke akunmu"
-    }
+    },
+    "skip": "Lanjut memakai situs tanpa akun"
   },
   "news": {
+    "jump": "Di halaman ini",
     "lead": "Semua pengumuman resmi Petit Planet, dari yang terbaru, masing-masing dengan tautan ke postingan resminya. Banyak juga yang dilengkapi ringkasan singkat dari kami.",
     "official": "Postingan resmi",
     "empty": "Belum ada berita yang ditambahkan.",
@@ -159,9 +163,24 @@
       "view": "Lihat di X"
     },
     "itemDescription": "{title}. Pengumuman resmi Petit Planet, dengan tautan ke postingan lengkapnya.",
-    "readFull": "Baca pengumuman lengkapnya di situs resmi."
+    "readFull": "Baca pengumuman lengkapnya di situs resmi.",
+    "takeTitle": "Pandangan kami",
+    "keyDates": "Tanggal penting (waktu Pasifik)",
+    "rewards": "Hadiah",
+    "related": "Terkait di Miracle Parade",
+    "officialHeading": "Dari pengumuman resmi",
+    "officialNote": "Pengumuman asli seperti yang diterbitkan tim gim. Teks mereka menjadi sumber untuk tanggal dan aturan.",
+    "readOfficialSite": "Baca di situs resmi",
+    "intro": "Pengumuman resmi dalam kategori {category}, diposting pada {date} (waktu Pasifik).",
+    "older": "Pos lebih lama",
+    "newer": "Pos lebih baru",
+    "allNews": "Semua berita",
+    "updated": "Diperbarui {date}",
+    "coverAlt": "Gambar sampul: {title}",
+    "metaFallback": "{title}. Pengumuman resmi Petit Planet pada {date}."
   },
   "nav": {
+    "vignettes": "Vignette",
     "news": "Berita",
     "calendar": "Event Center",
     "home": "Beranda",
@@ -182,9 +201,8 @@
     "market": "Pasar",
     "new": "Baru",
     "systems": "Sistem",
-    "data": "Data",
     "images": "Gambar",
-    "guides": "Life Guide",
+    "guides": "Panduan",
     "tools": "Alat",
     "changelog": "Catatan perubahan",
     "search": "Cari",
@@ -200,7 +218,9 @@
       "community": "Komunitas"
     },
     "tab": {
-      "gallery": "Omnidex"
+      "gallery": "Omnidex",
+      "starsea": "Starsea",
+      "furniture": "Furnitur"
     },
     "passport": "Paspor"
   },
@@ -340,7 +360,9 @@
     "anySeason": "Semua musim",
     "anyWeather": "Semua cuaca",
     "copyCode": "Salin",
-    "codeCopied": "Tersalin"
+    "codeCopied": "Tersalin",
+    "showAllRows": "Tampilkan semua {count} baris",
+    "showFewerRows": "Tampilkan lebih sedikit baris"
   },
   "theme": {
     "label": "Tema",
@@ -459,7 +481,6 @@
     "footerSocialOn": "Miracle Parade di {network}",
     "footerGuides": "Panduan populer",
     "footerArbor": "Level Luca Arbor",
-    "footerVignettes": "Vignette",
     "footerCodes": "Kode tukar",
     "searchSeeAll": "Lihat semua hasil untuk “{query}”",
     "searchSubmit": "Cari",
@@ -467,6 +488,13 @@
     "searchPageEmpty": "Ketik nama untuk mencari di seluruh wiki.",
     "searchPageCount": "{count} hasil untuk “{query}”",
     "searchMoreIn": "Lihat semua yang cocok di {section}"
+  },
+  "serverError": {
+    "metaTitle": "Terjadi kesalahan",
+    "title": "Bintang-bintang di luar jangkauan",
+    "body": "Wiki tidak dapat memuat halaman ini saat ini. Coba lagi sebentar lagi.",
+    "retry": "Coba lagi",
+    "home": "Kembali ke beranda"
   },
   "notFound": {
     "metaTitle": "Halaman tidak ditemukan",
@@ -555,6 +583,7 @@
     "tileBlurb": {
       "neighbors": "hadiah, ulang tahun",
       "npcs": "Bazar, cerita",
+      "gallery": "ikan, serangga, tanaman panen, hidangan",
       "furniture": "set, ukuran",
       "clothing": "atasan, topi, sepatu",
       "recipes": "material",
@@ -568,14 +597,12 @@
       "tools": "Pelacak harian, pengingat",
       "changelog": "Perubahan di setiap patch",
       "systems": "Cara kerja setiap bagian game",
-      "data": "Toko, pencapaian, persahabatan",
       "currencies": "cara mendapat dan memakainya",
       "starsea-call": "kumpulan, undian, penukaran",
       "islets": "hewan, produk lokal",
       "furniture-sets": "semua item dalam satu set",
       "outfit-sets": "semua item dalam satu set pakaian",
-      "images": "Emoji, stiker, semua ikon",
-      "gallery": "ikan, serangga, tanaman panen, hidangan"
+      "images": "Emoji, stiker, semua ikon"
     },
     "neighborsAll": "Semua {count} Tetangga",
     "npcsAll": "Semua {count} NPC",
@@ -629,6 +656,7 @@
     "viewLabel": "Tampilan",
     "viewGrid": "Kisi",
     "viewList": "Daftar",
+    "viewTable": "Tabel",
     "filters": "Filter",
     "filtersTitle": "Saring hasil",
     "moreFilters": "Filter lainnya",
@@ -640,6 +668,8 @@
     "searchChip": "Pencarian",
     "remove": "Hapus filter",
     "showResults": "Tampilkan hasil",
+    "loadFailed": "Daftar lengkap tidak bisa dimuat, jadi hasil ini mungkin belum lengkap.",
+    "tryAgain": "Coba lagi",
     "emptyTitle": "Tidak ada yang cocok",
     "emptyBody": "Coba hapus satu filter atau cari yang lain.",
     "nameColumn": "Nama",
@@ -707,7 +737,7 @@
       },
       "starsea-call": {
         "noun": "kumpulan",
-        "intro": "Semua kumpulan Starsea Call di Petit Planet: apa saja yang bisa didapat dari satu undian, peluit mana yang dipakai, dan apa yang ditawarkan konter penukaran.",
+        "intro": "Pilih pool, hitung panggilanmu, dan lihat apa yang bisa kamu dapat serta harganya di loket penukaran. Hitunganmu tersimpan di browser ini.",
         "searchPlaceholder": "Cari kumpulan Starsea Call"
       },
       "furniture-sets": {
@@ -782,7 +812,15 @@
       "pieceCount": "Jumlah item",
       "pieceList": "Item dalam set",
       "countsAs": "Dihitung sebagai",
-      "dishType": "Jenis hidangan"
+      "dishType": "Jenis hidangan",
+      "skins": "Skin",
+      "skinOf": "Skin untuk",
+      "color": "Warna",
+      "material": "Bahan",
+      "style": "Gaya",
+      "kind": "Kategori game",
+      "request": "Permintaan penataan",
+      "sortOmnidex": "Urutan Omnidex"
     },
     "showMore": "Tampilkan lagi (sisa {count})",
     "metaTitles": {
@@ -791,8 +829,13 @@
     "andMore": "dan {count} lainnya",
     "searchWiki": "Cari “{q}” di seluruh wiki",
     "spentAt": "Dipakai di: {place}",
-    "loadFailed": "Daftar lengkap tidak bisa dimuat, jadi hasil ini mungkin belum lengkap.",
-    "tryAgain": "Coba lagi"
+    "skinCount": "{count, plural, other {# skin}}",
+    "skinOf": "Skin untuk {name}",
+    "requestOption": {
+      "potted": "Permintaan tanaman pot",
+      "table": "Permintaan meja"
+    },
+    "showPhoneMore": "Tampilkan {count} lagi"
   },
   "detail": {
     "breadcrumb": "Jejak navigasi",
@@ -831,6 +874,7 @@
     "time": "Waktu",
     "weather": "Cuaca",
     "learnedFrom": "Dipelajari dari",
+    "craftIt": "Cara membuatnya",
     "cookedIn": "Dimasak di",
     "makes": "Menghasilkan",
     "noMaterials": "Belum ada material yang tercatat.",
@@ -854,7 +898,6 @@
     "tabHistory": "Riwayat",
     "tabEdit": "Sunting",
     "tabPlanned": "direncanakan, belum tersedia",
-    "contents": "Daftar isi",
     "extras": "Detail lainnya",
     "formula": "Bahan untuk {name}",
     "availability": "Ketersediaan",
@@ -939,7 +982,8 @@
       "clothingSet": "<b>{name}</b> adalah {noun} dari set <set></set>.",
       "forageTree": "<b>{name}</b> jatuh dari <tree></tree>.",
       "planetoidTerrain": "<b>{name}</b> adalah planet dengan {terrain}, dan buah khasnya adalah {fruit}.",
-      "planetoidStart": "Ini salah satu dari dua planet yang bisa kamu pilih di awal."
+      "planetoidStart": "Ini salah satu dari dua planet yang bisa kamu pilih di awal.",
+      "skin": "{name} adalah skin yang mengubah tampilan <tool></tool>."
     },
     "critterNoun": {
       "fish": "ikan",
@@ -949,6 +993,7 @@
     "added": "Ditambahkan",
     "community": "Ditambahkan komunitas",
     "view3d": "Lihat dalam 3D",
+    "expandModel": "Perbesar",
     "viewPicture": "Kembali ke gambar",
     "tryOn": "Coba pakai",
     "openStudio": "Buka di My Look",
@@ -993,6 +1038,32 @@
       "hair": "gaya rambut",
       "face": "aksesori wajah",
       "other": "pakaian"
+    },
+    "onThisPage": "Di halaman ini",
+    "skins": "Skin",
+    "skinOf": "Skin untuk",
+    "otherSkins": "Skin {tool} lainnya",
+    "skinReward": "Hadiah Omnidex: {count} {category}",
+    "skinTitle": "{name} (skin untuk {tool})",
+    "gameInfo": {
+      "color": "Warna",
+      "material": "Bahan",
+      "style": "Gaya",
+      "sources": "Sumber",
+      "footprint": "Ukuran lahan",
+      "footprintValue": "{w} × {h} petak",
+      "sourcePrice": "{source}: {price} {currency}",
+      "loves": "Suka",
+      "likes": "Senang",
+      "dislikes": "Benci",
+      "houseBuy": "Beli dari Glenn · {price} Adonan",
+      "houseCraft": "Buat di Meja Kerja DIY",
+      "houseHandedOver": "Barang diserahkan ke tetangga dan habis terpakai.",
+      "houseSeeAll": "Lihat semua {count} yang memenuhi syarat",
+      "houseConflict": "Teks dan data game tidak cocok di sini; kami menampilkan yang diperiksa misi.",
+      "inGame": "Di dalam game",
+      "seasonEndTitle": "Saat musim berakhir",
+      "seasonEndConverts": "Sisanya berubah menjadi {currency}."
     }
   },
   "plate": {
@@ -1291,18 +1362,6 @@
       "title": "Suntingan",
       "body": "Perubahan yang kamu buat di wiki bersifat publik dan menampilkan nama pengguna Discord-mu."
     },
-    "api": {
-      "title": "Batas permintaan",
-      "body": "Untuk mencegah penyalahgunaan, server menghitung permintaan per alamat jaringan selama satu menit setiap kalinya. Log server biasa juga bisa mencatat alamat untuk waktu singkat."
-    },
-    "none": {
-      "title": "Berbagi data",
-      "body": "Kami tidak menjual apa pun tentang dirimu. Statistik pengunjung diproses oleh Google seperti dijelaskan di atas, dan hanya saat analitik menyala. Pertanyaan yang tidak bisa dijawab Trixie dari situs ini dikirim ke penyedia AI luar seperti dijelaskan di bagian Tanya Trixie. Tidak ada hal lain yang dibagikan kepada siapa pun."
-    },
-    "removal": {
-      "title": "Penghapusan",
-      "body": "Minta kepada admin di server Discord Miracle Parade dan akunmu akan dihapus."
-    },
     "friendCard": {
       "title": "Yoohoo",
       "body": "Kartu teman menyimpan apa yang kamu ketik di dalamnya dan bersifat publik sampai kedaluwarsa atau kamu hapus."
@@ -1312,8 +1371,8 @@
       "body": "Kiriman di papan Kode dan grup menyimpan apa yang kamu tulis dan bersifat publik sampai kedaluwarsa atau kamu hapus."
     },
     "tradeBoard": {
-      "title": "Papan tukar",
-      "body": "Daftar tukar menyimpan barang, jumlah, harga, server, Star Code, dan catatan yang kamu kirim, dan bersifat publik sampai kedaluwarsa setelah 7 hari atau kamu hapus. Nama Discord-mu tidak ditampilkan."
+      "title": "Tukar di Market",
+      "body": "Tukar di tab Tukar pada Market menyimpan barang, jumlah, harga, server, Star Code, dan catatan yang kamu kirim, dan bersifat publik sampai kedaluwarsa setelah 7 hari atau kamu hapus. Nama Discord-mu tidak ditampilkan. Laporan atas tukar disimpan dengan bentuk samaran dari pengirimnya, bukan namanya."
     },
     "questions": {
       "title": "Tanya jawab",
@@ -1335,6 +1394,18 @@
       "title": "Tanya Trixie",
       "body": "Pertanyaan yang diketik di Tanya Trixie disimpan bersama jawabannya tanpa apa pun yang mengenali penanya, agar jawaban umum siap untuk orang berikutnya. Sebagian besar jawaban berasal langsung dari halaman situs ini atau dari jawaban yang sudah tersimpan. Jika itu tidak cukup, teks pertanyaanmu dan kutipan dari halaman situs ini dikirim ke penyedia AI luar yang menulis jawabannya. Nama, akun, alamat, atau data pribadi lain tidak ikut dikirim. Mohon jangan mengetik informasi pribadi di obrolan. Setiap pertanyaan dan jawabannya juga disimpan hingga satu tahun dengan ID acak untuk obrolan itu, tanpa apa pun yang mengenali kamu, agar kami tahu apa yang masih kurang di situs. Kamu bisa melaporkan jawaban; alasan dan catatan opsional disimpan bersama pertanyaan itu tanpa data pribadi, jadi jangan menulis informasi pribadi di catatan."
     },
+    "api": {
+      "title": "Batas permintaan",
+      "body": "Untuk mencegah penyalahgunaan, server menghitung permintaan per alamat jaringan selama satu menit setiap kalinya. Log server biasa juga bisa mencatat alamat untuk waktu singkat."
+    },
+    "none": {
+      "title": "Berbagi data",
+      "body": "Kami tidak menjual apa pun tentang dirimu. Statistik pengunjung diproses oleh Google seperti dijelaskan di atas, dan hanya saat analitik menyala. Pertanyaan yang tidak bisa dijawab Trixie dari situs ini dikirim ke penyedia AI luar seperti dijelaskan di bagian Tanya Trixie. Tidak ada hal lain yang dibagikan kepada siapa pun."
+    },
+    "removal": {
+      "title": "Penghapusan",
+      "body": "Minta kepada admin di server Discord Miracle Parade dan akunmu akan dihapus."
+    },
     "blueprints": {
       "title": "MiniCorner"
     },
@@ -1355,12 +1426,8 @@
         "title": "Entri bergambar",
         "body": "Satu halaman untuk setiap Tetangga, hewan, furnitur, pakaian, resep, dan planetoid."
       },
-      "data": {
-        "title": "Tabel data",
-        "body": "Toko, pencapaian, ukuran, dan daftar lain yang bisa kamu urutkan dan cari."
-      },
       "guides": {
-        "title": "Life Guide",
+        "title": "Panduan",
         "body": "Ditulis oleh pemain, untuk memulai dan untuk hal-hal yang lebih mendalam."
       },
       "dailies": {
@@ -1405,6 +1472,7 @@
     "write": "Tulis panduan",
     "empty": "Belum ada panduan yang diterbitkan. Jadilah yang pertama menulisnya.",
     "updated": "Diperbarui {date}",
+    "readMinutes": "Baca {minutes} mnt",
     "by": "Oleh {names}",
     "contents": "Daftar isi",
     "noBody": "Panduan ini belum punya teks dalam bahasa apa pun.",
@@ -1430,13 +1498,6 @@
     "qaCount": "{shown} dari {total} pertanyaan"
   },
   "data": {
-    "lead": "Tabel rujukan besar untuk seluruh game: stok dan harga toko, pencapaian, angka keakraban, dan lainnya. Setiap tabel juga ada di API publik.",
-    "empty": "Belum ada tabel data yang ditambahkan.",
-    "rows": "{count, plural, other {# baris}}",
-    "description": "{name} di {game}: tabel berisi {count} baris.",
-    "source": "{count} baris di tabel ini.",
-    "json": "Ambil tabel ini sebagai JSON",
-    "sections": "Bagian",
     "filter": "Saring tabel ini",
     "shownAll": "{total} baris",
     "shownSome": "{shown} dari {total} baris",
@@ -1445,7 +1506,6 @@
     "clearFilter": "Hapus filter",
     "duplicateGives": "Duplikat memberi {currency}",
     "showMore": "Tampilkan lagi (sisa {count})",
-    "onEntry": "Di tabel data",
     "seeTable": "Lihat tabel lengkap",
     "anyTime": "Kapan saja sepanjang hari",
     "chapter": "Bab {n}",
@@ -1459,27 +1519,19 @@
       "furniture-sets": "Sisa set ini",
       "outfit-sets": "Sisa set ini"
     },
-    "groups": {
-      "neighbors": "Tetangga",
-      "creatures": "Hewan dan koleksi",
-      "farming": "Bertani dan memasak",
-      "home": "Rumah dan gaya",
-      "starsea": "Starsea dan musim",
-      "shops": "Toko dan item",
-      "activities": "Kegiatan",
-      "more": "Lainnya"
+    "tableTitle": {
+      "farming": "Peluang tingkatan panen"
     },
     "dishPriceLow": "Harga jual terendah",
     "dishPriceHigh": "Harga jual tertinggi",
     "dishPriceNote": "Hidangan yang sudah dimasak terjual kira-kira seharga jumlah harga jual bahan-bahannya, jadi tiap hidangan menunjukkan jumlah terendah dan tertinggi, dari bahan normal sampai Plump, sebelum bonus kemahiran. Miracle Feast punya harga jual tetap.",
-    "items": "{count, plural, other {# barang}}",
-    "filterTables": "Saring tabel",
-    "filterTablesPlaceholder": "Saring menurut nama atau topik",
-    "noTableMatch": "Tidak ada tabel yang cocok dengan “{query}”.",
-    "tableTitle": {
-      "farming": "Peluang tingkatan panen"
-    },
-    "jumpTo": "Lompat ke salah satu dari {count} bagian"
+    "favoredBy": "Lebih mungkin dekat tanaman {color}",
+    "greenmarket": "Greenmarket",
+    "range": "{low} sampai {high}"
+  },
+  "creatureSizes": {
+    "title": "Ukuran pada skala bersama",
+    "chartLink": "Lihat bagan ukuran lengkap"
   },
   "install": {
     "title": "Simpan Miracle Parade di layar utamamu",
@@ -1493,6 +1545,17 @@
     "install": "Tambahkan",
     "iosShareOther": "Ketuk <b>Bagikan</b> <icon></icon> di bilah alamat atau menu browsermu",
     "link": "Tambahkan ke layar utama"
+  },
+  "vignettes": {
+    "pageLink": "Buka kisi Vignette",
+    "jumpTo": "Lompat ke grup",
+    "pieces": "{count} bagian",
+    "title": "Vignette",
+    "pageTitle": "Vignette: setiap set, apa yang dibutuhkan, dan di mana menaruhnya",
+    "lead": "Vignette adalah pemandangan luar ruangan kecil dari aplikasi Vignette: pilih tempat di planetmu yang cocok dengan area penataan, taruh barang yang tercantum, dan ikuti aturan penempatan. Setiap Vignette memberi Jejak Kaki dan menaikkan Keahlian Dekorasi, dan beberapa menarik hewan baru. Buka kartu untuk melihat apa yang dibutuhkan.",
+    "guideLink": "Baca panduan Vignette",
+    "stars": "{count, plural, other {# bintang}}",
+    "starsShort": "{count, plural, other {# bintang}}"
   },
   "daily": {
     "pageTitle": "Pelacak Harian",
@@ -1558,7 +1621,8 @@
         "title": "Cek papan permintaan hasil panen",
         "hint": "Di Galactic Bazaar."
       }
-    }
+    },
+    "taskListsJump": "Lompat ke daftar tugas"
   },
   "toolsPage": {
     "title": "Alat",
@@ -1580,10 +1644,6 @@
       "calendar": {
         "title": "Event Center",
         "body": "Event, hitung mundur, ulang tahun, musim, dan periode pasar."
-      },
-      "data": {
-        "title": "Tabel data",
-        "body": "Toko, pencapaian, ukuran, dan lainnya."
       },
       "systems": {
         "title": "Sistem game",
@@ -1622,10 +1682,6 @@
         "title": "Pencari item",
         "body": "Ketik item apa saja untuk melihat asalnya dan kegunaannya."
       },
-      "profit": {
-        "title": "Kalkulator keuntungan",
-        "body": "Jumlahkan harga jual tangkapan, tanaman panen, temuan alam, dan hidanganmu, dengan kurs Greenmarket untuk tanaman panen."
-      },
       "crafting": {
         "title": "Kalkulator kreasi",
         "body": "Pilih furnitur, satu set utuh, atau hidangan dan dapatkan satu daftar berisi semua material yang kamu butuhkan."
@@ -1638,17 +1694,13 @@
         "title": "Kode dan grup",
         "body": "Undangan event dan ajakan main bareng dari pemain lain."
       },
-      "tradeBoard": {
-        "title": "Papan tukar",
-        "body": "Barang yang dijual dan dicari pemain, lengkap dengan Star Code untuk menghubungi mereka."
-      },
       "questions": {
         "title": "Tanya jawab",
         "body": "Tanyakan soal game kepada pemain lain dan jawab pertanyaan mereka."
       },
       "market": {
         "title": "Pasar",
-        "body": "Temukan planet yang membayar paling mahal untuk tanaman panen dan yang menjual barang Glenn's Goods incaranmu, lalu daftarkan planetmu sendiri."
+        "body": "Temukan planet yang membayar paling mahal untuk tanaman panen dan yang menjual barang Glenn's Goods incaranmu, daftarkan planetmu sendiri, dan tukar barang dengan pemain lain."
       },
       "discord": {
         "title": "Bot Discord",
@@ -1661,10 +1713,6 @@
       "arbor": {
         "title": "Perencana Luca Arbor",
         "body": "Berapa Luca lagi sampai pembukaan berikutnya, dan setiap level di sepanjang jalan."
-      },
-      "recipeFinder": {
-        "title": "Pencari resep",
-        "body": "Pilih apa yang kamu punya dan lihat apa yang bisa kamu masak atau buat, dan apa yang kurang satu bahan saja."
       },
       "neighborPlanner": {
         "title": "Perencana Tetangga",
@@ -1688,49 +1736,10 @@
     }
   },
   "systems": {
-    "lead": "Satu halaman untuk setiap bagian game: cara kerjanya, panduan yang menjelaskannya, kalkulator dan pelacaknya, serta tabel data di baliknya.",
     "guides": "Panduan",
     "tools": "Kalkulator dan pelacak",
     "sections": "Di database",
-    "tables": "Tabel data",
-    "partOf": "Bagian dari:",
-    "fromData": "Lihat tabel ini per sistem game",
-    "count": {
-      "tables": "{count, plural, other {# tabel}}",
-      "guides": "{count, plural, other {# panduan}}",
-      "tools": "{count, plural, other {# alat}}"
-    },
     "items": {
-      "catching": {
-        "name": "Menangkap",
-        "blurb": "Memancing, menangkap serangga, dan hewan pantai.",
-        "body": "Ikan, serangga, dan hewan pesisir mana yang muncul bergantung pada jam, musim, dan cuaca. Setiap tangkapan mendapat rating 1 sampai 3 bintang menurut posisi ukurannya di antara ukuran terkecil dan terbesar hewan itu, dan sebagian besar tangkapan berukuran mendekati yang terkecil. Ikan juga berbeda dalam besar bayangannya dan seberapa sulit ditarik, sedangkan serangga dan hewan pesisir punya tingkat kesulitan menurut jenisnya."
-      },
-      "omni-gallery": {
-        "name": "Omni-Gallery dan Omnidex",
-        "blurb": "Menyumbang hewan ke Omni-Gallery dan mengisi Omnidex.",
-        "body": "Omni-Gallery adalah museum yang dikelola Mors, tempat hewan tangkapanmu bisa disumbangkan lalu dipajang di Aquarium atau Insectarium. Omnidex adalah buku koleksinya: setiap hewan, tanaman, hidangan, furnitur, dan pakaian baru yang kamu dapatkan menambah satu entri dan menaikkan Skor Omnidex-mu. Skor itu menentukan peringkat arsiparismu, dan setiap kategori memberi hadiah pada jumlah entri tertentu."
-      },
-      "farming": {
-        "name": "Bertani",
-        "blurb": "Tanaman panen, pohon, dan pupuk.",
-        "body": "Bertani adalah cara planetmu memasok pasar: tanam benih, rawat sampai panen, lalu jual hasilnya. Panduan membahas rutinitas harian, kalkulator untung membandingkan hasil tiap tanaman, dan tabel memuat angka di balik setiap tingkatan."
-      },
-      "flowers": {
-        "name": "Bunga",
-        "blurb": "Budidaya bunga dan warnanya.",
-        "body": "Dua bunga dari spesies yang sama bisa menghasilkan warna baru. Sebagian warna dijual sebagai benih, dan sisanya hanya bisa didapat dengan menyilangkan warna lain. Kalkulator budidaya bunga menunjukkan benih mana yang perlu dibeli dan apa yang ditanam berdampingan untuk warna yang kamu inginkan."
-      },
-      "cooking": {
-        "name": "Memasak",
-        "blurb": "Memasak dan hidangan.",
-        "body": "Hidangan dimasak di Cooking Counter. Kamu punya Level Chef dan Keahlian tersendiri untuk tiap hidangan, dan setiap jenis hidangan punya Miracle Feast-nya sendiri. Makanan juga bisa memberi efek, yang dicantumkan di tabel memasak bila game menyebutkannya."
-      },
-      "crafting": {
-        "name": "Kreasi",
-        "blurb": "Membuat furnitur dan material yang dibutuhkan.",
-        "body": "Setiap Inspo Card berisi resep untuk satu furnitur dan menunjukkan material yang dibutuhkan. Setelah materialnya terkumpul, kamu membuat furniturnya di DIY Bench. InspoBox di Ponselmu menyimpan Inspo Card dan memungkinkanmu menelusuri set, melihat pratinjau desain, dan mengecek cara mendapatkannya."
-      },
       "neighbors": {
         "name": "Tetangga",
         "blurb": "Persahabatan, hadiah, permintaan, rutinitas, dan kenang-kenangan.",
@@ -1741,45 +1750,15 @@
         "blurb": "Peningkatan rumah, Rating Rumah, Vignette, dan pewarnaan furnitur.",
         "body": "Rumah yang lebih besar dipesan lewat Layanan Rumah di Loomix Mart, dan setiap rumah juga menambah kapasitas Gudangmu. Setelah rumahmu menjadi Small Cottage, kamu bisa meminta Rating Rumah, yang menilai furnitur di dalamnya: seberapa banyak, seberapa serasi warna, gaya, dan materialnya, seberapa langka, dan dari set mana asalnya. Tingkat bintang yang lebih tinggi dibutuhkan untuk memesan rumah yang lebih besar, dan furnitur milikmu bisa diwarnai ulang dengan Color Can di DIY Bench."
       },
-      "appearance": {
-        "name": "Penampilan",
-        "blurb": "Pakaian, gaya rambut, dan pewarna rambut.",
-        "body": "Lemari pakaian mengelompokkan pakaian ke dalam set bernama, dan sebagian set dilengkapi gaya rambut dan gaya mata. Di Spellbound Salon, sepasang bunga ditukar dengan pewarna rambut: bunga mewarnai warna dasar dan Spellbubble mewarnai highlight rambut. My Look memungkinkanmu mencoba pakaian dan set pakaian lengkap dalam 3D."
-      },
       "starsea-voyage": {
         "name": "Starsea Voyage",
         "blurb": "Berlayar di Starsea, Islet, dan pendamping.",
         "body": "Islet adalah pulau-pulau kecil tempat kamu mendarat selama Starsea Voyage. Masing-masing dari tiga zona Starsea punya dua belas Islet, dan kamu butuh Star Anchor untuk berlabuh di salah satunya. Setiap Islet punya hewan unggulan dan produk lokalnya sendiri, dan tiap Tetangga yang kamu ajak punya kemampuan mengumpulkan masing-masing."
       },
-      "starsea-call": {
-        "name": "Starsea Call",
-        "blurb": "Kumpulan Starsea Call, undian, dan penukaran.",
-        "body": "Starsea Call adalah gacha di game ini. Sebagian kumpulan memakai 1 Curio Sea Whistle per undian dan langsung memberi item set, dengan duplikat berubah menjadi Curio Cloth atau Curio Block. Sisanya memakai 1 Sea Whistle per undian dan memberi Yarn atau Block untuk ditukar dengan item di konter penukaran kumpulan itu, dengan paket berisi 20 atau lebih setidaknya sekali setiap 10 undian."
-      },
-      "luca-arbor": {
-        "name": "Luca Arbor",
-        "blurb": "Luca Arbor, levelnya, dan Luca Fruit.",
-        "body": "Luca Arbor tumbuh melalui 43 node progres, masing-masing dibeli dengan Luca dan membuka sesuatu yang baru di planetmu. Luca Fruit dipasang di slot Luca Arbor untuk mengubah tampilan sebagian planet: rumput, sungai, pantai, tebing, karang, atau langitnya. Hanya satu buah dari tiap jenis perubahan yang bisa aktif sekaligus, dan banyak di antaranya berasal dari Kenang-Kenangan Tetangga."
-      },
-      "weather-and-seasons": {
-        "name": "Cuaca dan musim",
-        "blurb": "Cuaca, musim, dan event musiman.",
-        "body": "Weather Clock di planetmu menampilkan cuaca dan Ramalan Cuaca. Setiap hari game memilih satu jenis hari, dan itu menentukan cuaca jam demi jam. Musim event seperti Musim Turunnya Salju membawa zona Starsea, Tetangga musiman, dan Kenang-Kenangan tersendiri."
-      },
       "money": {
         "name": "Uang dan toko",
         "blurb": "Dough, mata uang lainnya, dan toko.",
         "body": "Dough adalah uang sehari-hari: kamu mendapatkannya dengan menjual hasil tangkapan, panen, dan masakanmu, dan hampir semua barang di Glenn's Goods dibayar dengannya. Toko lain menerima mata uangnya sendiri: Loomix Mart menerima Footprint, Prize Kiosk di Galactic Bazaar menerima Bazaar Jelly, dan Neighbor Wardrobe menerima Neighbor Outfit Token. Rak dengan rotasi harian hanya menampilkan beberapa barangnya setiap hari."
-      },
-      "archiboos": {
-        "name": "Archiboo",
-        "blurb": "Archiboo dan Kenang-Kenangan Tetangga yang didapat darinya.",
-        "body": "Archiboo diberikan kepada Tetangga untuk ditukar dengan Kenang-Kenangan. Di Starcove, kamu mengirimkannya ke Planette milik seorang Tetangga untuk menaikkan Tahap Perkembangannya; setiap tahap memberi satu Kenang-Kenangan, dan tahap terakhir memberi Luca Fruit Tetangga itu. White Archiboo adalah jenis yang paling umum, sedangkan Snowspring Archiboo berasal dari Jejak Harian Musim Turunnya Salju dan diberikan kepada Tetangga musim itu."
-      },
-      "galactic-bazaar": {
-        "name": "Galactic Bazaar",
-        "blurb": "Game ritme, kuis, dan Prize Kiosk.",
-        "body": "Setiap aktivitas di Galactic Bazaar memberi Bazaar Jelly, sampai batas harian, dan Prize Kiosk di dekat panggung menukarnya dengan item berguna, pakaian Bazaar, alat musik, dan furnitur. Rhythm Challenge, game ritme yang dipandu Aleo di panggung Bazaar, buka setiap hari pukul 19:00 sampai 07:00 dan memberi hadiah menurut skor total tim, jadi bermain bersama pemain lain memberi lebih banyak. Kuis Lalu Lintas Starsea dari Harpeno mengajukan satu pertanyaan sehari setelah Level Persahabatanmu dengannya mencapai Lv. 6."
       },
       "progress": {
         "name": "Progres",
@@ -1825,7 +1804,6 @@
       "revert": "Warna langka bisa kembali ke warna induk setelah dipanen berulang kali."
     },
     "credit": "Pasangan-pasangan ini dikumpulkan dari panduan komunitas.",
-    "fullTable": "Lihat tabel lengkap",
     "faq": {
       "random": {
         "q": "Apakah budidaya bunga itu acak?",
@@ -1869,7 +1847,8 @@
     "empty": "Belum ada selera hadiah yang ditambahkan.",
     "colGift": "Hadiah",
     "itemsGroup": "Barang",
-    "tastesGroup": "Selera"
+    "tastesGroup": "Selera",
+    "carriersGroup": "Pakaian dan furnitur"
   },
   "events": {
     "loading": "Membaca jammu...",
@@ -1920,8 +1899,7 @@
     "officialNotice": "Pengumuman resmi",
     "eventsNote": "Tanggal mengikuti waktu game, UTC+8. Hitung mundur memakai jam kamu.",
     "timelineAbout": "Event dari pengumuman resmi HoYoverse, banner Starsea Call, musim, periode pasar hasil panen, dan ulang tahun Tetangga, dalam zona waktumu.",
-    "scrollHint": "Geser ke samping untuk melihat lebih banyak.",
-    "endedList": "Sudah berakhir:"
+    "scrollHint": "Geser ke samping untuk melihat lebih banyak."
   },
   "consent": {
     "label": "Pilihan analitik",
@@ -2006,7 +1984,8 @@
         "text": "Tingkat tampaknya tidak mengubah deposit yang bisa kamu temukan."
       },
       "note": "Nomor tingkat adalah sebutan situs ini sendiri, peluangnya bisa berubah setelah pembaruan game, dan rincian soal hewan, bunga, dan bijih belum semuanya dipastikan di dalam game."
-    }
+    },
+    "leadShort": "Setiap pulau Starsea: jenisnya, peluang tingkat, makhluk, dan pendamping terbaik."
   },
   "model": {
     "loading": "Memuat model 3D…",
@@ -2015,6 +1994,48 @@
     "piecesMissing": "{count, plural, other {# bagian tidak bisa dimuat}}"
   },
   "studio": {
+    "scan": {
+      "title": "Pindai penampilanku",
+      "howTitle": "Cara memindai",
+      "step1": "Di dalam game, buka aplikasi My Look (layar Dress Up).",
+      "step2": "Buka tab Pakaian lalu ambil tangkapan layar.",
+      "step3": "Untuk rambut, mata, alis, dan warna kulit, buka setiap tab Penampilan dan ambil tangkapan layar masing-masing.",
+      "step4": "Tambahkan hingga {max} tangkapan layar di bawah, lalu tekan Pindai.",
+      "accuracy": "Tangkapan layar setiap tab memberi hasil yang tepat. Satu tangkapan layar tab Pakaian dengan campuran kustom hanyalah tebakan.",
+      "fallback": "Tangkapan layar lain dari karaktermu juga bisa dipakai, tetapi kurang akurat.",
+      "privacy": "Tangkapan layarmu dibaca sekali dan tidak disimpan. Sudut dengan ID pemainmu tidak pernah dibaca.",
+      "hint": "Pilih, jatuhkan, atau tempel tangkapan layar. Karaktermu tidak berubah sampai kamu menekan Terapkan.",
+      "choose": "Tambah tangkapan layar",
+      "pictures": "{count} dari {max} tangkapan layar",
+      "remove": "Hapus tangkapan layar {number}",
+      "scan": "Pindai ({count})",
+      "scanning": "Memindai...",
+      "wait": "Membaca tangkapan layarmu. Ini bisa memakan waktu hingga satu menit.",
+      "nothing": "Tidak ada yang dikenali. Coba layar Dress Up, satu tab pada satu waktu.",
+      "found": "Ditemukan {count} item. Periksa sebelum menerapkan.",
+      "howName": "Dibaca dari nama",
+      "howNameClose": "Dibaca dari nama, ejaan tidak persis",
+      "howIcon": "Dikenali dari ikon yang disorot",
+      "howVisual": "Kecocokan visual terbaik, periksa lagi",
+      "howColor": "Warna perkiraan",
+      "skinTone": "Warna kulit",
+      "outfitSet": "Set pakaian: {name}",
+      "pickByHand": "Tidak ditemukan di wiki: {name}. Pilih secara manual.",
+      "keeps": "Slot yang tidak dipindai tetap seperti semula.",
+      "apply": "Terapkan",
+      "startOver": "Mulai ulang",
+      "cancel": "Batal",
+      "worn": "{count} item hasil pindai diterapkan",
+      "skinMissing": "Warna kulit {name} belum ada di lemari pakaian.",
+      "skippedCovered": "Rambutmu tertutup aksesori kepala sehingga tidak ditebak. Tambahkan tangkapan layar tab Penampilan > Gaya Rambut.",
+      "skippedAppearance": "Rambut, mata, dan alis hanya dibaca dari tab Penampilan masing-masing. Tambahkan tangkapan layar masing-masing untuk menyertakannya.",
+      "outerLayer": "Dipakai di atas atasan. Lemari pakaian hanya memakai satu atasan sekaligus, jadi pilih ini atau kemejanya.",
+      "alternatives": "Tebakan lain",
+      "partialSet": "Hanya {found} dari {total} bagian set ini yang ada di lemari pakaian.",
+      "pictureOther": "Tangkapan layar {number} bukan layar Dress Up, jadi dibaca dengan kurang akurat.",
+      "pictureSkipped": "Tangkapan layar {number} dilewati agar pemindaian tetap singkat.",
+      "pictureFailed": "Tangkapan layar {number} tidak dapat dibaca."
+    },
     "title": "My Look",
     "pageTitle": "My Look: dandani karaktermu dalam 3D",
     "lead": "Dandani karakter dalam 3D dengan setiap set pakaian dan setiap pakaian di wiki, pilih pose, lalu simpan tampilannya atau bagikan sebagai gambar.",
@@ -2222,49 +2243,7 @@
       "q3": "Bagaimana cara membagikan tampilan?",
       "a3": "Tekan Bagikan untuk membuat kartu gambar berisi tampilan, namanya, dan item-itemnya. Salin gambar atau tautannya, atau langsung posting ke X, Facebook, Reddit, atau Bluesky. Tautan itu membuka pakaian, warna, dan pose yang sama untuk siapa pun."
     },
-    "badLink": "Sebagian tautan itu tidak ada di studio, jadi dilewati.",
-    "scan": {
-      "title": "Pindai penampilanku",
-      "howTitle": "Cara memindai",
-      "step1": "Di dalam game, buka aplikasi My Look (layar Dress Up).",
-      "step2": "Buka tab Pakaian lalu ambil tangkapan layar.",
-      "step3": "Untuk rambut, mata, alis, dan warna kulit, buka setiap tab Penampilan dan ambil tangkapan layar masing-masing.",
-      "step4": "Tambahkan hingga {max} tangkapan layar di bawah, lalu tekan Pindai.",
-      "accuracy": "Tangkapan layar setiap tab memberi hasil yang tepat. Satu tangkapan layar tab Pakaian dengan campuran kustom hanyalah tebakan.",
-      "fallback": "Tangkapan layar lain dari karaktermu juga bisa dipakai, tetapi kurang akurat.",
-      "privacy": "Tangkapan layarmu dibaca sekali dan tidak disimpan. Sudut dengan ID pemainmu tidak pernah dibaca.",
-      "hint": "Pilih, jatuhkan, atau tempel tangkapan layar. Karaktermu tidak berubah sampai kamu menekan Terapkan.",
-      "choose": "Tambah tangkapan layar",
-      "pictures": "{count} dari {max} tangkapan layar",
-      "remove": "Hapus tangkapan layar {number}",
-      "scan": "Pindai ({count})",
-      "scanning": "Memindai...",
-      "wait": "Membaca tangkapan layarmu. Ini bisa memakan waktu hingga satu menit.",
-      "nothing": "Tidak ada yang dikenali. Coba layar Dress Up, satu tab pada satu waktu.",
-      "found": "Ditemukan {count} item. Periksa sebelum menerapkan.",
-      "howName": "Dibaca dari nama",
-      "howNameClose": "Dibaca dari nama, ejaan tidak persis",
-      "howIcon": "Dikenali dari ikon yang disorot",
-      "howVisual": "Kecocokan visual terbaik, periksa lagi",
-      "howColor": "Warna perkiraan",
-      "skinTone": "Warna kulit",
-      "outfitSet": "Set pakaian: {name}",
-      "pickByHand": "Tidak ditemukan di wiki: {name}. Pilih secara manual.",
-      "keeps": "Slot yang tidak dipindai tetap seperti semula.",
-      "apply": "Terapkan",
-      "startOver": "Mulai ulang",
-      "cancel": "Batal",
-      "worn": "{count} item hasil pindai diterapkan",
-      "skinMissing": "Warna kulit {name} belum ada di lemari pakaian.",
-      "skippedCovered": "Rambutmu tertutup aksesori kepala sehingga tidak ditebak. Tambahkan tangkapan layar tab Penampilan > Gaya Rambut.",
-      "skippedAppearance": "Rambut, mata, dan alis hanya dibaca dari tab Penampilan masing-masing. Tambahkan tangkapan layar masing-masing untuk menyertakannya.",
-      "outerLayer": "Dipakai di atas atasan. Lemari pakaian hanya memakai satu atasan sekaligus, jadi pilih ini atau kemejanya.",
-      "alternatives": "Tebakan lain",
-      "partialSet": "Hanya {found} dari {total} bagian set ini yang ada di lemari pakaian.",
-      "pictureOther": "Tangkapan layar {number} bukan layar Dress Up, jadi dibaca dengan kurang akurat.",
-      "pictureSkipped": "Tangkapan layar {number} dilewati agar pemindaian tetap singkat.",
-      "pictureFailed": "Tangkapan layar {number} tidak dapat dibaca."
-    }
+    "badLink": "Sebagian tautan itu tidak ada di studio, jadi dilewati."
   },
   "look": {
     "skin": "Warna kulit",
@@ -2319,7 +2298,17 @@
     "turned": "{name} diputar.",
     "removed": "{name} dihapus.",
     "added": "{name} ditambahkan.",
-    "seeRoom": "Lihat ruangan"
+    "seeRoom": "Lihat ruangan",
+    "backdrop": {
+      "label": "Latar",
+      "soft": "Lembut",
+      "night": "Malam berbintang",
+      "meadow": "Padang rumput",
+      "sunset": "Senja",
+      "sky": "Langit",
+      "paper": "Kertas pucat",
+      "white": "Putih"
+    }
   },
   "catch": {
     "title": "Yang sedang muncul sekarang",
@@ -2345,7 +2334,7 @@
     "onlyOn": "Hanya di {place}",
     "ends": "Berakhir",
     "none": "Tidak ada entri tercatat yang muncul dalam kondisi ini. Coba waktu, musim, atau cuaca lain.",
-    "note": "Segera berakhir menaruh yang pergi lebih dulu di atas: rentang waktu yang hampir tutup, lalu cuaca, lalu musim. Jika data game tidak mencantumkan batasan, entri ditandai kapan saja.",
+    "note": "Segera berakhir menaruh yang pergi lebih dulu di atas: rentang waktu yang hampir tutup, lalu cuaca, lalu musim. Jika tidak ada batasan yang diketahui, entri ditandai kapan saja.",
     "showGroup": "Tampilkan semua {count}",
     "jumpLabel": "Lompat ke tempat",
     "sellsFor": "Harga jual {price} Dough",
@@ -2404,69 +2393,16 @@
   },
   "bondQuests": {
     "title": "Misi Level Persahabatan dan permintaan",
-    "intro": "Setiap Level Persahabatan terbuka setelah satu Misi Level Persahabatan, dan inilah hal-hal yang diminta {name} untuk kamu bawa atau lakukan sepanjang jalan. Data tidak menyebutkan permintaan mana untuk level yang mana.",
+    "intro": "Setiap Level Persahabatan terbuka setelah satu Misi Level Persahabatan, dan inilah hal-hal yang diminta {name} untuk kamu bawa atau lakukan sepanjang jalan. Belum diketahui permintaan mana untuk level yang mana.",
     "homes": "Furnitur untuk permintaan Homi Decor mereka tercantum di bagian bawah."
   },
   "profit": {
-    "title": "Kalkulator keuntungan",
-    "pageTitle": "Kalkulator keuntungan: harga jual tangkapan, tanaman panen, dan hidanganmu",
-    "lead": "Pilih apa yang kamu punya, atur jumlahnya, dan lihat berapa harga jual semuanya. Hewan dijual lebih mahal jika bintangnya lebih banyak, dan kurs Greenmarket mengubah nilai tanaman panen. Tautan di bilah alamatmu selalu memuat daftarmu, jadi kamu bisa membagikannya.",
     "dough": "Dough",
     "amount": "{amount} {currency}",
-    "total": "Total",
-    "pieces": "{count, plural, =0 {Belum ada yang dijual} other {# item untuk dijual}}",
-    "unknownNote": "{count, plural, other {# item}} belum punya harga jual yang tercatat dan tidak masuk dalam total.",
-    "market": "Kurs Greenmarket untuk tanaman panen",
-    "percent": "{percent}%",
-    "marketPresets": "Kurs umum",
-    "marketNote": "Greenmarket membayar antara setengah hingga dua kali harga dasar untuk satu tanaman panen. Atur kurs hari ini di sini. Kurs ini hanya mengubah tanaman panen yang punya harga Greenmarket tercatat; yang lain tetap memakai harga dasarnya.",
-    "marketTag": "Greenmarket {percent}%",
-    "noMarket": "Belum ada harga Greenmarket yang tercatat, dihitung dengan harga dasar",
-    "yourItems": "Item milikmu",
-    "empty": "Belum ada apa-apa di sini. Tambahkan apa yang kamu punya dari daftar item.",
-    "jumpToAdd": "Ke daftar",
-    "copyLink": "Salin tautan",
-    "copied": "Tautan disalin",
-    "clear": "Kosongkan",
-    "each": "{price} per item",
-    "noPrice": "Belum ada harga yang tercatat",
-    "priceRange": "{low} sampai {high}",
-    "about": "sekitar {price}",
-    "orMore": "{price} atau lebih",
-    "dishNote": "Hidangan terjual kira-kira seharga jumlah harga jual bahan-bahannya, jadi tiap hidangan dihitung sebagai rentang, dari bahan normal sampai Plump.",
     "stars": "{count, plural, other {# bintang}}",
-    "starsFor": "Bintang {name}",
-    "quantity": "Jumlah {name}",
-    "less": "Kurangi satu {name}",
-    "more": "Tambah satu {name}",
-    "remove": "Hapus {name}",
-    "add": "Tambah item",
-    "addNamed": "Tambah {name}",
-    "inList": "{count} di daftarmu",
-    "view": "Tampilkan",
-    "views": {
-      "all": "Semua item",
-      "best": "Harga jual tertinggi"
-    },
-    "search": "Cari sesuatu untuk dijual",
-    "category": "Kategori",
-    "allCategories": "Semua",
     "categories": {
-      "fish": "Ikan",
-      "bug": "Serangga",
-      "critter": "Satwa",
-      "crop": "Tanaman Panen",
-      "forage": "Temuan Alam",
-      "dish": "Hidangan",
-      "furniture": "Furnitur"
-    },
-    "count": "{count, plural, other {# item}}",
-    "noMatch": "Tidak ada yang cocok. Periksa ejaannya atau coba nama yang lebih pendek.",
-    "showMore": "Tampilkan {count} lagi",
-    "bestNote": "Lima item dengan harga jual dasar tertinggi di setiap kategori. Hewan diurutkan menurut harga bintang satunya.",
-    "noMatchIn": "Tidak ada yang cocok di {category}. Pencarian hanya melihat kategori itu.",
-    "searchAll": "Cari semua barang",
-    "listAtRate": "harga tanaman pada Greenmarket {percent}%"
+      "dish": "Hidangan"
+    }
   },
   "crafting": {
     "title": "Kalkulator kreasi",
@@ -2637,22 +2573,9 @@
     "toLibrary": "Mencari kode cetak biru? Sekarang ada perpustakaannya sendiri, lengkap dengan gambar dan semua bagian yang dibutuhkan."
   },
   "tradeBoard": {
-    "title": "Papan tukar",
-    "pageTitle": "Papan tukar Petit Planet: barang yang dijual dan dicari pemain",
-    "lead": "Daftarkan barang yang kamu jual atau cari, dan temukan pemain untuk bertukar di servermu. Membaca papan tidak perlu akun.",
-    "toMarket": "Untuk harga tanaman hari ini dan stok Glenn's Goods, lihat Pasar.",
-    "rules": {
-      "cap": "Maksimal 5 daftar jual dan 5 daftar cari per akun.",
-      "expires": "Daftar turun 7 hari setelah dikirim. Hapus lebih cepat jika pertukaran sudah selesai.",
-      "kind": "Bersikaplah ramah. Daftar jual-beli yang tidak ramah akan dihapus."
-    },
     "kinds": {
       "sell": "Dijual",
       "wanted": "Dicari"
-    },
-    "yours": {
-      "sell": "Daftarkan barang untuk dijual",
-      "wanted": "Daftarkan barang yang dicari"
     },
     "item": "Barang",
     "noMatch": "Tidak ada barang dengan nama itu.",
@@ -2660,23 +2583,15 @@
     "quantity": "Jumlah",
     "price": "Harga satuan dalam {coin} (opsional)",
     "post": "Daftarkan",
-    "saved": "Daftarmu sudah ada di papan.",
     "errors": {
       "item": "Pilih barang terlebih dahulu.",
       "quantity": "Jumlah berupa bilangan bulat dari 1 sampai 9.999.",
       "price": "Harga berupa bilangan bulat, atau kosongkan."
     },
-    "used": "Daftarmu: {used} dari {max}",
-    "filterItem": "Nama barang",
-    "count": "{count, plural, other {# daftar}}",
     "capped": "Menampilkan {count} daftar terbaru.",
     "loading": "Memuat daftar…",
-    "empty": "Belum ada daftar di sini. Jadilah yang pertama.",
-    "emptyFiltered": "Tidak ada daftar yang cocok. Coba server atau barang lain.",
     "priceEach": "{price} {coin} per buah",
-    "noPrice": "Harga tidak dicantumkan",
-    "removeFailed": "Daftar tidak bisa dihapus. Coba lagi.",
-    "filterItemHint": "Barang apa saja"
+    "noPrice": "Harga tidak dicantumkan"
   },
   "questions": {
     "title": "Tanya jawab",
@@ -2840,7 +2755,15 @@
       "fish": "Ikan",
       "bug": "Serangga",
       "critter": "Satwa"
-    }
+    },
+    "addSize": "Tambah ukuran",
+    "editSize": "Ubah ukuran",
+    "yourBest": "Terbaikmu: {size}",
+    "panelTitle": "Catat ukuran {name} milikmu",
+    "save": "Simpan",
+    "skip": "Lewati",
+    "removeRecord": "Hapus rekor",
+    "keptBigger": "Terbaikmu adalah {size} cm. Hanya tangkapan yang lebih besar yang menggantikannya; hapus rekor dulu untuk menurunkannya."
   },
   "marketBoard": {
     "title": "Papan pasar",
@@ -2852,7 +2775,8 @@
     "viewLegend": "Toko",
     "views": {
       "crops": "Greenmarket",
-      "goods": "Glenn's Goods"
+      "goods": "Glenn's Goods",
+      "trading": "Tukar"
     },
     "search": {
       "label": "Cari di pasar hari ini",
@@ -2954,6 +2878,17 @@
       "raise": "Naikkan harga {name}",
       "otherCrops": "Tambah tanaman panen lain"
     },
+    "picture": {
+      "boardTip": "Ambil tangkapan layar di dalam game dengan papan pasarmu terlihat.",
+      "boardTipDetail": "Berdirilah di depan lapak Greenmarket agar papan harga terlihat jelas dan tidak ada yang menutupinya.",
+      "mistakes": "Hasil pindai kadang salah membaca harga. Periksa angkanya dan perbaiki secara manual sebelum memposting."
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "Isi nama dalam game dan Star Code di atas, lalu paspormu muncul di sini.",
+        "emptyAction": "Buat pasporku"
+      }
+    },
     "report": {
       "open": "Laporkan postingan ini",
       "short": "Laporkan",
@@ -2979,19 +2914,49 @@
         "count": "{count, plural, other {# laporan}}"
       }
     },
-    "card": {
-      "passport": {
-        "emptyLead": "Isi nama dalam game dan Star Code di atas, lalu paspormu muncul di sini.",
-        "emptyAction": "Buat pasporku"
+    "trading": {
+      "lead": "Barang yang sedang dijual dan dicari pemain.",
+      "open": "Pasang tukar",
+      "searchLabel": "Cari tukar",
+      "searchPlaceholder": "Cari barang",
+      "kindLegend": "Jenis tukar",
+      "all": "Semua",
+      "status": "{count, plural, other {# tukar}} di {server}",
+      "comesDown": "Turun {date}",
+      "yourTrades": "Tukarmu",
+      "yourCounts": "{selling} dari {max} dijual, {wanted} dari {max} dicari",
+      "yourEmpty": "Kamu belum memasang tukar.",
+      "hidden": "Disembunyikan sampai moderator memeriksa laporan",
+      "deleteFailed": "Tukar itu tidak bisa dihapus. Coba lagi.",
+      "loadFailed": "Tukar tidak bisa dimuat. Periksa koneksimu lalu coba lagi.",
+      "emptyServer": "Belum ada tukar di {server}. Jadilah yang pertama.",
+      "emptyFiltered": "Tidak ada tukar yang cocok. Coba server atau barang lain.",
+      "saved": "Tukarmu sudah terpasang.",
+      "change": "Ubah",
+      "footer": "Hanya barang dalam game. 5 dijual dan 5 dicari sekaligus. Pasangan turun setelah 7 hari. Penawaran dengan uang sungguhan dihapus.",
+      "signIn": "Masuk dengan Discord untuk memasang tukar",
+      "signInAgain": "Masuk lagi untuk memasang tukarmu.",
+      "checking": "Memeriksa apakah kamu sudah masuk…",
+      "unavailable": "Fitur masuk sedang tidak dapat dijangkau, jadi tukar belum bisa dipasang.",
+      "fullSell": "Kamu punya {count} tukar dijual. Hapus satu dulu.",
+      "fullWanted": "Kamu punya {count} tukar dicari. Hapus satu dulu.",
+      "kind": "Bersikaplah baik. Tukar yang tidak ramah dihapus.",
+      "report": {
+        "open": "Laporkan tukar ini",
+        "reasons": {
+          "not_in_game": "Bukan barang dalam game",
+          "rude_note": "Catatan kasar",
+          "wrong_code": "Star Code salah",
+          "other": "Lainnya"
+        },
+        "admin": {
+          "title": "Tukar"
+        }
       }
-    },
-    "picture": {
-      "boardTip": "Ambil tangkapan layar di dalam game dengan papan pasarmu terlihat.",
-      "boardTipDetail": "Berdirilah di depan lapak Greenmarket agar papan harga terlihat jelas dan tidak ada yang menutupinya.",
-      "mistakes": "Hasil pindai kadang salah membaca harga. Periksa angkanya dan perbaiki secara manual sebelum memposting."
     }
   },
   "starseaCall": {
+    "jump": "Di halaman ini",
     "title": "Pelacak Starsea Call",
     "pageTitle": "Pelacak Starsea Call: hitung undianmu dan rencanakan apa yang mau didapat",
     "lead": "Hitung undian Starsea Call-mu pool demi pool, lihat biayanya dan kapan jaminan berikutnya tiba, lalu hitung apa yang masih kamu butuhkan. Semua yang kamu masukkan tetap di browser ini.",
@@ -3060,7 +3025,45 @@
     "unpricedNote": "{count, plural, other {# barang yang kurang}} belum punya harga penukaran yang tercatat dan tidak dihitung.",
     "complete": "Kamu memiliki semua barang di pool ini. Setiap undian berikutnya berubah menjadi {currency}.",
     "guideLink": "Cara kerja Starsea Call",
-    "tableLink": "Semua pool dan konter penukarannya"
+    "poolsInfo": "Cara kerja pool",
+    "showAllPieces": "Tampilkan semua {count} barang",
+    "showFewerPieces": "Tampilkan lebih sedikit",
+    "odds": {
+      "title": "Peluang dalam game",
+      "tier": "Tingkat",
+      "base": "Peluang dasar",
+      "withGuarantee": "Dengan jaminan",
+      "guaranteeCall": "Satu item {tiers} dijamin dalam {window} panggilan.",
+      "guaranteeProduction": "Hasil {tiers} dijamin dalam {window} produksi.",
+      "duplicates": "Duplikat berubah menjadi {name}.",
+      "noExpire": "Tidak kedaluwarsa.",
+      "specific": "Satu item {quality} tertentu: {rate} per panggilan.",
+      "noIndividual": "Jaminan tidak menunjuk satu item tertentu.",
+      "outcomesTitle": "{currency} per produksi",
+      "amount": "Jumlah",
+      "rate": "Peluang",
+      "expected": "Perkiraan {currency}: {each} per produksi, {ten} per 10. Hitungan peluang dasar, tanpa jaminan.",
+      "source": "Peluang dari layar Daftar Curio dan Aturan di game, dicek {date}.",
+      "derived": "Dihitung dari total tingkat.",
+      "dropRate": "Peluang drop",
+      "dupTitle": "Duplikatmu",
+      "dupLess": "Kurangi satu duplikat {group}",
+      "dupMore": "Tambah satu duplikat {group}",
+      "dupWorth": "Bernilai {amount}",
+      "qualities": {
+        "Miracle": "Miracle",
+        "Stellar": "Stellar",
+        "Rare": "Langka",
+        "Uncommon": "Berkualitas"
+      }
+    },
+    "jumpTracker": "Pelacak tarikan",
+    "question": "Pool yang mana?",
+    "openPool": "Buka {pool}",
+    "alsoAtExchange": "Juga di loket penukaran: {items}.",
+    "jumpPick": "Pool",
+    "jumpPieces": "Barang",
+    "jumpOdds": "Peluang"
   },
   "lucaArbor": {
     "title": "Perencana Luca Arbor",
@@ -3111,12 +3114,30 @@
     "kindFruits": "Buah Luca",
     "kindEcology": "Pohon bunga",
     "levelShort": "Lv. {level}",
-    "treePlanNote": "Level yang masih harus ditumbuhkan menuju targetmu diberi warna, dengan total berjalan."
+    "treePlanNote": "Level yang masih harus ditumbuhkan menuju targetmu diberi warna, dengan total berjalan.",
+    "jump": "Lompat ke level berikutnya",
+    "fit": "Sesuaikan",
+    "expand": "Layar penuh",
+    "closeFull": "Tutup layar penuh",
+    "treeRegion": "Pohon pertumbuhan. Gulir atau seret untuk bergerak.",
+    "stateGoal": "target",
+    "stateDone": "tercapai",
+    "statePlanned": "direncanakan",
+    "stateOpen": "belum tercapai",
+    "filterLegend": "Tampilkan level",
+    "filterAll": "Semua",
+    "filterRemaining": "Tersisa",
+    "filterDone": "Selesai",
+    "remainingCost": "Sisa yang perlu dibelanjakan: {amounts}",
+    "remainingNone": "Tidak ada yang perlu dibelanjakan",
+    "showAll": "Tampilkan semua {count}",
+    "showLess": "Tampilkan lebih sedikit",
+    "infoOpen": "Tentang perencana ini",
+    "infoTitle": "Tentang perencana Luca Arbor",
+    "infoClose": "Tutup"
   },
   "recipeFinder": {
     "title": "Pencari resep",
-    "pageTitle": "Pencari resep: apa yang bisa kamu masak atau buat dengan apa yang kamu punya",
-    "lead": "Pilih bahan yang kamu punya dan lihat hidangan mana yang bisa kamu masak sekarang dan mana yang kurang satu bahan. Beralih ke kerajinan untuk melakukan hal yang sama dengan material. Pilihanmu tetap di browser ini.",
     "unavailable": "Data resep sedang tidak bisa dimuat. Coba lagi sebentar lagi.",
     "dough": "Dough",
     "mode": "Jenis resep",
@@ -3207,19 +3228,6 @@
     "priceRange": "{low}–{high}",
     "priceFrom": "{low}+"
   },
-  "wiki": {
-    "lead": "Bagian yang dibuat oleh para pemain, untuk segala hal yang belum tercakup di bagian lain. Siapa pun yang sudah masuk bisa menambah halaman atau memulai bagian baru.",
-    "empty": "Belum ada bagian komunitas. Jadilah yang pertama memulainya.",
-    "add": "Tambah halaman",
-    "note": "Siapa pun yang masuk dengan Discord bisa menambah atau memperbaiki halaman. Usulan ditinjau oleh editor sebelum ditampilkan.",
-    "tileBlurb": "Dibuat oleh pemain",
-    "sectionLead": "Halaman komunitas tentang {section}, ditulis dan terus diperbarui oleh para pemain.",
-    "search": "Cari di bagian ini",
-    "noMatches": "Tidak ada halaman yang cocok dengan pencarian itu.",
-    "noBody": "Halaman ini belum punya teks dalam bahasa apa pun.",
-    "footer": "Halaman komunitas ditulis oleh para pemain.",
-    "edit": "Sunting halaman ini"
-  },
   "discordBot": {
     "pageTitle": "Mobai, Bot Discord untuk Petit Planet",
     "title": "Mobai, bot Discord",
@@ -3230,6 +3238,10 @@
     "addNote": "Untuk menambahkan bot, kamu perlu izin Kelola Server di server yang kamu pilih. Kalau ingin mencoba perintahnya dulu, gabung ke Discord kami, tempat Mobai sudah berjalan. Setelah bot ditambahkan, staf servermu masuk ke dasbor dengan Discord untuk memilih channel berita dan menyalakan atau mematikan fitur.",
     "lookupsTitle": "Perintah pencarian",
     "lookupsLead": "Mulai ketik sebuah nama dan Discord akan menyarankan hasil yang cocok. Setiap jawaban berupa kartu singkat yang menautkan ke halaman lengkapnya di situs ini.",
+    "marketTitle": "Perintah Pasar",
+    "marketLead": "<market>Pasar</market> di Discord: harga beli dan barang jualan planet para pemain hari ini, lengkap dengan Star Code untuk berkunjung.",
+    "timelyTitle": "Progresmu dan apa yang sedang berlangsung",
+    "extrasTitle": "Juga tersedia",
     "commands": {
       "lookup": "Cari di seluruh wiki sekaligus.",
       "neighbor": "Galaksi seorang Tetangga, ulang tahunnya, cara bertemu dengannya, dan hadiah yang dia sukai.",
@@ -3259,10 +3271,6 @@
       "community": "Polling, pengingat, saran, dan pengumuman terjadwal."
     },
     "unofficial": "Mobai adalah proyek penggemar tidak resmi dan tidak berafiliasi dengan HoYoverse. Data game-nya berasal dari API publik Miracle Parade.",
-    "marketTitle": "Perintah Pasar",
-    "marketLead": "<market>Pasar</market> di Discord: harga beli dan barang jualan planet para pemain hari ini, lengkap dengan Star Code untuk berkunjung.",
-    "timelyTitle": "Progresmu dan apa yang sedang berlangsung",
-    "extrasTitle": "Juga tersedia",
     "copyCommand": "Salin perintah {command}"
   },
   "iconIndex": {
@@ -3284,6 +3292,19 @@
       "ui": "Antarmuka"
     }
   },
+  "wiki": {
+    "lead": "Bagian yang dibuat oleh para pemain, untuk segala hal yang belum tercakup di bagian lain. Siapa pun yang sudah masuk bisa menambah halaman atau memulai bagian baru.",
+    "empty": "Belum ada bagian komunitas. Jadilah yang pertama memulainya.",
+    "add": "Tambah halaman",
+    "note": "Siapa pun yang masuk dengan Discord bisa menambah atau memperbaiki halaman. Usulan ditinjau oleh editor sebelum ditampilkan.",
+    "tileBlurb": "Dibuat oleh pemain",
+    "sectionLead": "Halaman komunitas tentang {section}, ditulis dan terus diperbarui oleh para pemain.",
+    "search": "Cari di bagian ini",
+    "noMatches": "Tidak ada halaman yang cocok dengan pencarian itu.",
+    "noBody": "Halaman ini belum punya teks dalam bahasa apa pun.",
+    "footer": "Halaman komunitas ditulis oleh para pemain.",
+    "edit": "Sunting halaman ini"
+  },
   "dish": {
     "metaTitle": "Resep {name} dan Harga Jual",
     "metaLead": "Resep {name}: {ingredients}.",
@@ -3304,11 +3325,9 @@
     "priceFrom": "Harga jualnya kira-kira jumlah harga jual bahan-bahannya: {min} {currency} atau lebih dengan bahan yang dicantumkan wiki.",
     "priceOpen": "Harga jualnya kira-kira jumlah harga jual bahan-bahannya, jadi harganya tergantung bahan yang kamu pakai.",
     "lovedBy": "Hadiah yang sangat disukai {neighbors}.",
-    "ingredientsTitle": "Bahan {name}",
     "needsGrade": "Slot ini butuh kualitas {grade}.",
     "unknownSlot": "Wiki belum mencantumkan apa saja yang terhitung sebagai {name}.",
     "seeAll": "Lihat semua ({count})",
-    "relatedTitle": "Hidangan yang mirip {name}",
     "atLeast": "Yang ini pasti terhitung. Wiki belum mencantumkan sisanya.",
     "metaPrice": "Dijual {min}–{max} {currency}.",
     "metaPriceOne": "Dijual {price} {currency}.",
@@ -3344,10 +3363,15 @@
     "reportYes": "Ya, laporkan",
     "reportNo": "Batal"
   },
+  "galleryRules": {
+    "trivia": {
+      "more": "Lebih banyak fakta menarik tentang hewan"
+    }
+  },
   "images": {
+    "jump": "Di halaman ini",
     "title": "Gambar",
     "lead": "Semua gambar di Miracle Parade: emoji obrolan, stiker, reaksi, gambar banner, dan ikon setiap halaman.",
-    "sectionsLabel": "Bagian",
     "sections": {
       "emojis": "Emoji obrolan",
       "stickers": "Stiker tetangga",
@@ -3377,7 +3401,6 @@
     "title": "Perencana Tetangga",
     "lead": "Pilih apa yang ingin kamu kumpulkan untuk melihat Tetangga mana yang dibawa ke Starsea Voyage, dan rencanakan bakat persahabatan yang dibuka setiap pertemanan.",
     "empty": "Data perencana sedang tidak tersedia.",
-    "fullTable": "Lihat semuanya sebagai tabel",
     "gathering": "Apa yang ingin kamu kumpulkan?",
     "anySkill": "Apa saja",
     "galaxy": "Galaksi",
@@ -3709,26 +3732,22 @@
     "catch": "tangkap sekarang, memancing, serangga, makhluk, waktu, cuaca",
     "catchRecords": "ikan terbesar, rekor, ukuran, peringkat",
     "finder": "di mana menemukan, cara mendapatkan, sumber, bahan",
-    "profit": "uang, harga jual, keuntungan, koin",
     "crafting": "membuat, bahan, biaya, daftar belanja",
     "flowers": "bunga, persilangan, hibrida, warna",
     "gifts": "hadiah, suka, favorit, persahabatan",
     "friends": "teman, kode teman, pemain",
     "blueprints": "cetak biru, desain, kode rumah, bagikan",
     "codeBoard": "grup, klub, kode, komunitas",
-    "tradeBoard": "tukar, dagang, beli, jual",
     "questions": "pertanyaan, bantuan, jawaban",
-    "market": "pasar, harga panen, jual, stok",
+    "market": "pasar, harga panen, jual, stok, tukar, dagang, beli, jual",
     "discord": "Discord, bot, perintah",
     "voyage": "pelayaran, ekspedisi, perahu, peta, zona",
     "neighborPlanner": "tetangga, penghuni, pindah, persahabatan",
     "calls": "gacha, tarikan, banner, pity, riwayat",
     "arbor": "pohon Luca, pohon, level, pertumbuhan",
-    "recipeFinder": "resep, memasak, hidangan, bahan",
     "studio": "dandan, coba baju, 3D, lemari, pakaian, outfit, fesyen",
     "planner": "rumah, tata letak, ruangan, denah, furnitur, dekorasi",
     "calendar": "event, ulang tahun, linimasa, jam event, jadwal",
-    "data": "tabel, data, statistik, angka",
     "systems": "mekanik, cara kerja, aturan",
     "codes": "tukar, kode, kode hadiah, hadiah gratis",
     "planet": "akun, profil, koleksi, masuk",
@@ -3807,5 +3826,65 @@
         "q": "Bagaimana cara menghapus datamu?"
       }
     }
+  },
+  "shopStock": {
+    "searchPlaceholder": "Cari item",
+    "shelfLabel": "Rak",
+    "allShelves": "Semua rak",
+    "sortLabel": "Urutkan",
+    "currencyLabel": "Mata uang",
+    "allCurrencies": "Semua mata uang",
+    "limitedOnly": "Hanya penawaran terbatas waktu",
+    "viewLabel": "Tampilan",
+    "viewGrid": "Kisi",
+    "viewList": "Daftar",
+    "clear": "Hapus filter"
+  },
+  "beatBoogie": {
+    "guideLink": "Panduan Beat Boogie: lagu mana yang dipilih",
+    "pickerTitle": "Pilih lagu dan tingkat kesulitan",
+    "songLabel": "Lagu",
+    "difficultyLabel": "Tingkat kesulitan",
+    "jellyTitle": "Skor tim untuk setiap tahap Bazaar Jelly",
+    "tablesTitle": "Semua tabel"
+  },
+  "neighborRules": {
+    "picker": {
+      "prompt": "Mau melakukan apa?",
+      "idle": "Pilih aktivitas untuk melihat siapa yang diajak",
+      "empty": "Belum ada Tetangga yang dinilai untuk {skill}.",
+      "compare": "Bandingkan semua Tetangga dan galaksi: Perencana Tetangga",
+      "giftLead": "Mencari hadiah? Buka Pencari hadiah"
+    },
+    "bond": "Level Persahabatan",
+    "services": "Layanan",
+    "haggleLegend": "Arah tawar-menawar",
+    "haggleBuying": "Membeli",
+    "haggleSelling": "Menjual",
+    "keepsakesReactions": "Kenang-kenangan dan reaksi",
+    "jumpLetters": "Surat",
+    "homeRequests": "Permintaan penataan rumah",
+    "houseRequestsLead": "Setiap Tetangga meminta satu barang untuk menata rumahnya. Beli dari Glenn, buat di Meja Kerja DIY, lalu serahkan.",
+    "houseColNeighbor": "Tetangga",
+    "houseColBuy": "Beli dari Glenn",
+    "houseColCraft": "Buat di Meja Kerja DIY",
+    "showAll": "Tampilkan semua {count}",
+    "showFewer": "Tampilkan lebih sedikit",
+    "starCount": "{count, plural, other {# bintang}}"
+  },
+  "starsea": {
+    "jump": "Di halaman ini",
+    "leadShort": "Pilih zona, ketuk Islet, lalu lihat apa yang bisa dikumpulkan di sana dan siapa yang diajak.",
+    "jumpIslets": "Islet",
+    "jumpKinds": "Jenis Islet"
+  },
+  "homeIntro": {
+    "heroName": "Miracle Parade, wiki dan database Petit Planet",
+    "heroLine": "Sudut nyaman di <gold>Starsea</gold> untuk pemain Petit Planet",
+    "heroLede": "Semua Tetangga, resep, hewan, dan furnitur terkumpul di satu tempat, lengkap dengan panduan dan alat untuk membantu planetmu bermekaran. <link>Pelajari Miracle Parade</link>",
+    "oneLine": "Sudut nyaman di Starsea untuk pemain Petit Planet, tempat semua Tetangga, resep, hewan, dan furnitur terkumpul di satu tempat, lengkap dengan panduan dan alat untuk membantu planetmu bermekaran. <link>Pelajari Miracle Parade</link>"
+  },
+  "rulesJump": {
+    "archiboos": "Cara kerja Archiboo"
   }
 }

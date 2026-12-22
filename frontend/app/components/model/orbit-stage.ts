@@ -20,6 +20,7 @@ import {
   WebGLRenderer,
   type Material,
 } from "three";
+import { usesMeshopt } from "./glb-format";
 import { frameOf, viewOf, type PhotoView } from "@/lib/passport-recipe";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -61,8 +62,22 @@ function fileBytes(url: string): Promise<ArrayBuffer> {
   return request;
 }
 
+type Decoder = typeof import("three/examples/jsm/libs/meshopt_decoder.module.js").MeshoptDecoder;
+
+let meshoptDecoder: Promise<Decoder> | null = null;
+
+function loadMeshopt(): Promise<Decoder> {
+  meshoptDecoder ??= import("three/examples/jsm/libs/meshopt_decoder.module.js").then(
+    (module) => module.MeshoptDecoder,
+  );
+  return meshoptDecoder;
+}
+
 export async function loadModel(url: string): Promise<GLTF> {
-  return new GLTFLoader().parseAsync(await fileBytes(url), "");
+  const bytes = await fileBytes(url);
+  const loader = new GLTFLoader();
+  if (usesMeshopt(bytes)) loader.setMeshoptDecoder(await loadMeshopt());
+  return loader.parseAsync(bytes, "");
 }
 
 export function prefersStillness(): boolean {

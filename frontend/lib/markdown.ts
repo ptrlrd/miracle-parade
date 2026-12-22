@@ -1,13 +1,21 @@
 import { ASSETS_URL } from "./site";
 
-const GUIDE_IMAGE = /\.(?:png|webp|jpg|svg)$/;
+const GUIDE_IMAGE = /^[a-z0-9-]+(?:\/[a-z0-9-]+)*\.(?:png|webp|jpg|svg)$/;
 
 export function guideImageSrc(src: string): string | null {
   const prefix = `${ASSETS_URL}/guides/`;
   if (!src.startsWith(prefix)) return null;
   const rest = src.slice(prefix.length);
-  if (rest.includes("..") || !GUIDE_IMAGE.test(rest)) return null;
+  if (!GUIDE_IMAGE.test(rest)) return null;
   return src;
+}
+
+export function isSafeHref(href: string): boolean {
+  return !href.includes("\\");
+}
+
+export function isInternalHref(href: string): boolean {
+  return isSafeHref(href) && href.startsWith("/") && !href.startsWith("//");
 }
 
 export function headingId(text: string): string {
@@ -26,12 +34,20 @@ export interface TocEntry {
 }
 
 const FAQ_MARKER = /\s*\{#faq\}\s*$/i;
+const ID_MARKER = /\s*\{#([\p{L}\p{N}_-]+)\}\s*$/u;
+
+export function splitIdMarker(text: string): { text: string; id: string | null } {
+  const match = ID_MARKER.exec(text);
+  if (!match) return { text, id: null };
+  return { text: text.slice(0, match.index), id: match[1].toLowerCase() === "faq" ? null : match[1] };
+}
 const FAQ_TITLES = new Set(["faq", "questions", "frequently asked questions"]);
 
 interface HeadingLine {
   level: number;
   title: string;
   faq: boolean;
+  id: string | null;
 }
 
 function inlineText(text: string): string {
@@ -43,9 +59,10 @@ function headingLine(line: string): HeadingLine | null {
   if (!match) return null;
   const level = match[1].length;
   const marked = level === 2 && FAQ_MARKER.test(match[2]);
-  const title = inlineText(marked ? match[2].replace(FAQ_MARKER, "") : match[2]).trim();
+  const split = splitIdMarker(match[2]);
+  const title = inlineText(marked ? match[2].replace(FAQ_MARKER, "") : split.text).trim();
   if (!title) return null;
-  return { level, title, faq: marked || (level <= 2 && FAQ_TITLES.has(title.toLowerCase())) };
+  return { level, title, id: marked ? null : split.id, faq: marked || (level <= 2 && FAQ_TITLES.has(title.toLowerCase())) };
 }
 
 function togglesFence(line: string): boolean {
@@ -60,7 +77,7 @@ export function tableOfContents(markdown: string): TocEntry[] {
     if (fenced) continue;
     const heading = headingLine(line);
     if (!heading || heading.level > 2) continue;
-    out.push({ id: headingId(heading.title), title: heading.title });
+    out.push({ id: heading.id ?? headingId(heading.title), title: heading.title });
   }
   return out;
 }
@@ -68,6 +85,7 @@ export function tableOfContents(markdown: string): TocEntry[] {
 export function plainText(markdown: string): string {
   return markdown
     .replace(/```[\s\S]*?```/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^[#>\-*+\s|]+/gm, "")
     .replace(/[*_`~|]/g, "")
@@ -126,7 +144,7 @@ export function splitFaq(markdown: string): FaqSplit {
     if (togglesFence(line)) fenced = !fenced;
     const heading = fenced || closed ? null : headingLine(line);
     if (!found) {
-      if (heading?.faq) found = { id: headingId(heading.title), title: heading.title };
+      if (heading?.faq) found = { id: heading.id ?? headingId(heading.title), title: heading.title };
       else before.push(line);
     } else if (closed) {
       after.push(line);

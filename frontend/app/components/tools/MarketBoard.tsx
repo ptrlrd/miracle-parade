@@ -11,15 +11,17 @@ import {
 } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
-import { ChevronRight, RefreshCw, Sprout, Store } from "lucide-react";
+import { ChevronRight, IdCard, RefreshCw, Repeat2, Sprout, Store } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { setServer, useServer } from "@/app/components/server/server-store";
 import { useAddressState } from "@/app/components/tools/calculator-parts";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { PassportLink } from "@/app/components/passport/PassportLink";
 import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { MarketItemSheet } from "@/app/components/tools/MarketItemSheet";
 import { MarketListSheet } from "@/app/components/tools/MarketListSheet";
+import { MarketTrading, TradeSearch } from "@/app/components/tools/MarketTrading";
 import {
   GridSkeleton,
   PriceFrom,
@@ -53,6 +55,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { FRIEND_NAME_MAX } from "@/lib/friend-card";
 import { SERVERS, isServer, type GameServer } from "@/lib/daily-reset";
+import { knownTradeCode } from "@/lib/trade";
 import {
   ApiError,
   editorApi,
@@ -89,14 +92,14 @@ import {
   type MarketCatalog,
   type MarketDraft,
   type MarketListingFields,
+  type MarketItemView,
   type MarketMemory,
-  type MarketView,
 } from "@/lib/market-board";
 import type { EntityKind } from "@/types/game-data";
 
 const HASH_EVENT = "hashchange";
 const GRID_PAGE = 24;
-const VIEW_ICONS = { crops: Sprout, goods: Store } as const;
+const VIEW_ICONS = { crops: Sprout, goods: Store, trading: Repeat2 } as const;
 const KIND_LABELS: Partial<Record<EntityKind, "furniture" | "clothing">> = {
   furniture: "furniture",
   clothing: "clothing",
@@ -384,14 +387,14 @@ function CropsView({
       )}
       {others.length > 0 && (
         <section className="flex flex-col gap-2">
-          {wantedCrops.length > 0 && <LeafHeading as="h3" title={t("crops.others")} tone="gallery" className="mb-0" />}
+          {wantedCrops.length > 0 && <LeafHeading as="h3" title={t("crops.others")} className="mb-0" />}
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((entry) => (
               <li key={entry.id} className="min-w-0">
                 <button
                   type="button"
                   onClick={() => onOpen(entry.id)}
-                  className="flex min-h-14 w-full cursor-pointer items-center gap-2.5 rounded-ctl border-2 border-line bg-paper px-2.5 py-1.5 text-left transition-colors duration-150 hover:border-line-strong"
+                  className="flex min-h-14 w-full cursor-pointer items-center gap-2.5 rounded-ctl border border-line-strong bg-paper px-2.5 py-1.5 text-left transition-colors duration-150 hover:border-line-strong"
                 >
                   <IconTile entity={cropArt(entry)} size="sm" />
                   <span className="min-w-0 flex-1">
@@ -419,11 +422,13 @@ function CropsView({
 export function MarketBoard({
   catalog,
   currency,
-  heading,
+  title,
+  share: shareAction,
 }: {
   catalog: MarketCatalog;
   currency: string | null;
-  heading: ReactNode;
+  title: ReactNode;
+  share: ReactNode;
 }) {
   const t = useTranslations("marketBoard");
   const fb = useTranslations("friendBoard");
@@ -469,10 +474,9 @@ export function MarketBoard({
       return;
     }
     let current = true;
-    editorApi
-      .marketReports()
-      .then((found) => {
-        if (current) setOpenReports(found.listings.length);
+    Promise.all([editorApi.marketReports(), editorApi.tradeReports()])
+      .then(([planets, trades]) => {
+        if (current) setOpenReports(planets.listings.length + trades.listings.length);
       })
       .catch(() => {
         if (current) setOpenReports(null);
@@ -483,6 +487,7 @@ export function MarketBoard({
   }, [admin, stamp, router]);
 
   useEffect(() => {
+    if (address.view === "trading") return;
     let current = true;
     editorApi
       .marketBoard(server, locale)
@@ -495,7 +500,7 @@ export function MarketBoard({
     return () => {
       current = false;
     };
-  }, [server, locale, stamp]);
+  }, [server, locale, stamp, address.view]);
 
   const ownerKey = settled ? `${userId ?? ""}|${token}` : null;
   useEffect(() => {
@@ -543,7 +548,7 @@ export function MarketBoard({
     shareHash.clear();
     change((current) => ({ ...current, share: false }));
   };
-  const openItem = (view: MarketView, id: string) =>
+  const openItem = (view: MarketItemView, id: string) =>
     change((current) => ({ ...current, view, item: id, query: "" }));
   const closeItem = () => change((current) => ({ ...current, item: null }));
 
@@ -554,7 +559,18 @@ export function MarketBoard({
   const data = loaded && loaded.server === server ? loaded.data : null;
   const failed = loaded !== null && !waiting && loaded.data === null;
   const view = address.view;
+  const trading = view === "trading";
   const listing = address.share || shareHash.open;
+  const tradeCode = memory
+    ? ([memory.starCode, player.starCode, friendCard?.card?.starCode ?? ""]
+        .map((code) => knownTradeCode(code, server))
+        .find((code) => code !== "") ?? "")
+    : "";
+  const rememberTradeCode = (code: string) => {
+    if (memory) saveMarketMemory({ ...memory, starCode: code, server });
+  };
+  const searchTrades = (query: string) =>
+    change((current) => (current.query === query ? current : { ...current, query }));
 
   async function saveListing(fields: MarketListingFields): Promise<string | null> {
     if (!memory || ownerKey === null) return fb("errors.failed");
@@ -637,7 +653,7 @@ export function MarketBoard({
   const openCrop = view === "crops" ? data?.crops.find((crop) => crop.id === address.item) : undefined;
   const openGood = view === "goods" ? data?.shop.find((good) => good.id === address.item) : undefined;
   const sought =
-    address.item && data && !openCrop && !openGood
+    address.item && data && !trading && !openCrop && !openGood
       ? (view === "crops" ? catalog.crops : catalog.goods).find((each) => each.id === address.item)
       : undefined;
   const sheetTools = {
@@ -686,21 +702,31 @@ export function MarketBoard({
   const empty = data !== null && (view === "crops" ? data.crops.length : data.shop.length) === 0;
 
   return (
-    <div className="flex flex-col gap-3 sm:gap-4">
-      <header id={SHARE_ANCHOR} className="flex scroll-mt-24 flex-col gap-1.5">
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <div className="min-w-0">{heading}</div>
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <PassportLink label={t("share.makePassport")} size="md" />
-            <Button onClick={openList} className="flex-none">
-              {mine?.listing ? t("share.update") : t("share.open")}
+    <>
+      <div id={SHARE_ANCHOR} className="scroll-mt-24">
+      <PageBand
+        compact
+        title={title}
+        lead={trading ? t("trading.lead") : t("short")}
+        actions={
+          <>
+            {shareAction}
+            <PassportLink
+              label={t("share.makePassport")}
+              size="compact"
+              icon={<IdCard aria-hidden className="size-5 sm:hidden" />}
+              className="max-sm:w-11 max-sm:px-0 sm:min-h-12 sm:px-[22px]"
+            />
+            <Button onClick={openList} size="compact" className="flex-none max-sm:order-first sm:min-h-12 sm:px-[22px]">
+              {trading ? t("trading.open") : mine?.listing ? t("share.update") : t("share.open")}
             </Button>
-          </div>
-        </div>
-        <details className="group/about min-w-0 text-small">
+          </>
+        }
+      >
+        {!trading && (
+        <details className="group/about min-w-0 text-small sm:mt-2">
           <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-2 [&::-webkit-details-marker]:hidden">
-            <span>{t("short")}</span>
-            <span className="link inline-flex min-h-8 items-center gap-0.5 text-fine">
+            <span className="link inline-flex min-h-11 items-center gap-0.5 text-fine">
               {t("about")}
               <ChevronRight
                 aria-hidden
@@ -712,8 +738,10 @@ export function MarketBoard({
           <p className="mt-1 max-w-measure text-fine text-muted">{t("lead")}</p>
           <p className="mt-1 max-w-measure text-fine text-muted">{t("visitHint")}</p>
         </details>
-      </header>
-
+        )}
+      </PageBand>
+      </div>
+      <PageBody tight>
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
       {mine?.listing && (
         <p className="-mt-1 text-fine leading-relaxed text-muted sm:-mt-2">
@@ -737,17 +765,32 @@ export function MarketBoard({
         </p>
       )}
 
-      <div className="sticky top-[calc(var(--spacing-header)-0.375rem)] z-20 -mx-3.5 grid gap-1.5 border-b-2 border-line bg-sheet px-3.5 pt-3 pb-2 sm:-mx-[1.625rem] sm:px-[1.625rem] md:grid-cols-2 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:items-center">
+      <div className="sticky top-[calc(var(--spacing-header)-0.375rem)] z-20 grid gap-1.5 border-b border-line-strong bg-ground py-2 md:grid-cols-2 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:items-center">
         <Segmented
           legend={t("viewLegend")}
           name={`${uid}-view`}
           value={view}
-          onChange={(next) => change((current) => ({ ...current, view: next, item: null }))}
-          options={MARKET_VIEWS.map((id) => ({
-            value: id,
-            label: t(`views.${id}`),
-            icon: VIEW_ICONS[id],
-          }))}
+          onChange={(next) =>
+            change((current) => ({
+              ...current,
+              view: next,
+              item: null,
+              share: false,
+              query: next === "trading" || current.view === "trading" ? "" : current.query,
+            }))
+          }
+          options={MARKET_VIEWS.map((id) => {
+            const Icon = VIEW_ICONS[id];
+            return {
+              value: id,
+              label: (
+                <span className="inline-flex items-center justify-center gap-1.5">
+                  <Icon aria-hidden className="size-4 flex-none max-sm:hidden" strokeWidth={2.6} />
+                  {t(`views.${id}`)}
+                </span>
+              ),
+            };
+          })}
         />
         <Segmented
           legend={fb("server")}
@@ -761,40 +804,46 @@ export function MarketBoard({
           }))}
         />
         <div className="min-w-0 md:col-span-2 lg:col-span-1">
-          <MarketSearch
-            compact
-            index={searchIndex}
-          initialQuery={address.query}
-          money={money}
-          onType={() => {
-            if (address.query) change((current) => ({ ...current, query: "" }));
-          }}
-            onChoose={(hit) => openItem(hit.view, hit.id)}
-          />
+          {trading ? (
+            <TradeSearch initial={address.query} onChange={searchTrades} />
+          ) : (
+            <MarketSearch
+              compact
+              index={searchIndex}
+              initialQuery={address.query}
+              money={money}
+              onType={() => {
+                if (address.query) change((current) => ({ ...current, query: "" }));
+              }}
+              onChoose={(hit) => openItem(hit.view, hit.id)}
+            />
+          )}
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2">
-        <div className="min-w-0 flex-1">
-          <p role="status" className="text-fine font-bold text-muted tabular-nums">
-            {status.join(" · ")}
-          </p>
-          {view === "crops" && wantedNames.length > 0 && (
-            <p className="text-fine">
-              {t("board.wants", { crops: format.list(wantedNames, { type: "conjunction" }) })}
+      {!trading && (
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <p role="status" className="text-fine font-bold text-muted tabular-nums">
+              {status.join(" · ")}
             </p>
-          )}
+            {view === "crops" && wantedNames.length > 0 && (
+              <p className="text-fine">
+                {t("board.wants", { crops: format.list(wantedNames, { type: "conjunction" }) })}
+              </p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={reload}
+            aria-label={t("board.refresh")}
+            title={t("board.refresh")}
+            className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong"
+          >
+            <RefreshCw aria-hidden className={cn("size-4", waiting && "animate-spin")} strokeWidth={2.6} />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={reload}
-          aria-label={t("board.refresh")}
-          title={t("board.refresh")}
-          className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-2 border-line bg-chip text-ink transition-colors duration-150 hover:border-line-strong"
-        >
-          <RefreshCw aria-hidden className={cn("size-4", waiting && "animate-spin")} strokeWidth={2.6} />
-        </button>
-      </div>
+      )}
 
       {admin && openReports !== null && openReports > 0 && (
         <p className="text-small">
@@ -804,18 +853,30 @@ export function MarketBoard({
         </p>
       )}
 
-      {!loaded && (view === "goods" ? <GridSkeleton /> : <RowSkeleton />)}
-      {failed && (
+      {trading && (
+        <MarketTrading
+          server={server}
+          query={address.query}
+          starCode={tradeCode}
+          sheetOpen={listing}
+          onOpenSheet={openList}
+          onCloseSheet={closeList}
+          onRemember={rememberTradeCode}
+          onClearQuery={() => change((current) => ({ ...current, query: "" }))}
+        />
+      )}
+      {!trading && !loaded && (view === "goods" ? <GridSkeleton /> : <RowSkeleton />)}
+      {!trading && failed && (
         <div className="panel flex flex-col items-start gap-2">
           <p role="alert" className="text-small">
             {t("board.unreachable")}
           </p>
-          <Button variant="secondary" onClick={reload}>
+          <Button variant="secondary" onClick={reload} className="border border-line-strong bg-paper">
             {fb("retry")}
           </Button>
         </div>
       )}
-      {data && (
+      {!trading && data && (
         <div
           aria-busy={waiting}
           className={cn("transition-opacity duration-150", waiting && "opacity-60")}
@@ -928,7 +989,7 @@ export function MarketBoard({
           {...sheetTools}
         />
       )}
-      {listing && memory && (
+      {!trading && listing && memory && (
         <MarketListSheet
           key={`${mine?.listing?.id ?? "new"}:${formReady}`}
           catalog={catalog}
@@ -944,6 +1005,7 @@ export function MarketBoard({
           onClose={closeList}
         />
       )}
-    </div>
+      </PageBody>
+    </>
   );
 }

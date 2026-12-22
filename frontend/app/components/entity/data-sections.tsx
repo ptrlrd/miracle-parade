@@ -1,22 +1,25 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { MoreRows } from "./MoreRows";
+import { RowLimit } from "@/app/components/ui/RowLimit";
+import { Reveal } from "@/app/components/entity/Reveal";
 import { ScrollFade } from "@/app/components/ui/ScrollFade";
 import { Link } from "@/i18n/navigation";
+import { isPair, phoneLead } from "@/lib/table-rows";
 import type { Locale } from "@/i18n/locales";
-import type {
-  DataCell,
-  DataColumn,
-  DataItem,
-  DataMention,
-} from "@/lib/data-tables";
+import { type DataCell, type DataColumn, type DataItem, type DataMention } from "@/lib/data-tables";
+import { isRetiredTable, tableHref, tableSectionHref } from "@/lib/table-href";
 import { clothingNumber, studioHref } from "@/lib/character";
 import { entityHref } from "@/lib/entity-links";
+import { FlowerBreedingBlock } from "@/app/components/entity/FlowerBreedingBlock";
 import { isletPage, rowIsletName } from "@/lib/islets";
 import { requestSubjects } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
 import { setPage } from "@/lib/sets";
+import { DOUGH_ICON } from "@/lib/site";
 import type { Entity, Localized } from "@/types/game-data";
 
-type Row = Record<string, DataCell>;
+export type Row = Record<string, DataCell>;
 
 export interface DataPartContext {
   entity: Entity;
@@ -26,34 +29,47 @@ export interface DataPartContext {
   sets?: readonly Entity[];
   islets?: readonly Entity[];
   number: Intl.NumberFormat;
-  words: { anyTime: string; chapter: (n: number) => string; seeSet: string };
+  words: {
+    anyTime: string;
+    chapter: (n: number) => string;
+    seeSet: string;
+    everyActivity: string;
+    memoCount: (count: number) => string;
+    showAnswer: string;
+    memosLink: (planet: boolean) => string;
+    favoredBy: (color: string) => string;
+    greenmarket: string;
+    range: (low: string, high: string) => string;
+  };
+  radiant?: Row[];
 }
 
 const LIST_ROWS = 8;
+const FLOWER_BREEDING_TABLE = "flower-breeding";
 const WORD_ROWS = 12;
 
 function isLocalized(cell: DataCell): cell is Localized {
   return typeof cell === "object" && cell !== null && !Array.isArray(cell);
 }
 
-function text(row: Row, key: string, locale: Locale): string {
+export function text(row: Row, key: string, locale: Locale): string {
   const cell = row[key];
   if (typeof cell === "string") return cell;
   if (typeof cell === "number") return String(cell);
   return isLocalized(cell) ? localize(cell, locale) : "";
 }
 
-function figure(row: Row, key: string): number | null {
+export function figure(row: Row, key: string): number | null {
   const cell = row[key];
   return typeof cell === "number" ? cell : null;
 }
 
-function items(row: Row, key: string): DataItem[] {
+export function items(row: Row, key: string): DataItem[] {
   const cell = row[key];
   return Array.isArray(cell) ? cell : [];
 }
 
-function label(columns: DataColumn[], key: string, locale: Locale): string {
+export function label(columns: DataColumn[], key: string, locale: Locale): string {
   const column = columns.find((candidate) => candidate.key === key);
   return column ? localize(column.label, locale) : "";
 }
@@ -67,24 +83,26 @@ function grouped<T>(rows: T[], keyOf: (row: T) => string): [string, T[]][] {
   return [...groups];
 }
 
-function Items({
+export type ItemsContext = Pick<DataPartContext, "lookup" | "locale" | "number">;
+
+export function Items({
   list,
   ctx,
   everyQty = false,
 }: {
   list: DataItem[];
-  ctx: DataPartContext;
+  ctx: ItemsContext;
   everyQty?: boolean;
 }) {
   return (
-    <>
+    <span className="min-w-0">
       {list.map((item, at) => {
         const entity = item.ref ? ctx.lookup(item.ref) : undefined;
         const name = entity
           ? localize(entity.name, ctx.locale)
           : localize(item.name, ctx.locale);
         return (
-          <span key={at} className="mr-2 last:mr-0">
+          <span key={at} className="mr-2 inline-flex max-w-full items-center last:mr-0">
             {entity?.icon && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -92,11 +110,11 @@ function Items({
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="mr-1 inline-block size-5 object-contain align-[-0.3125rem]"
+                className="mr-1 inline-block size-5 shrink-0 object-contain"
               />
             )}
             {entity ? (
-              <Link href={entityHref(entity)} className="link">
+              <Link href={entityHref(entity)} className="link tap">
                 {name}
               </Link>
             ) : (
@@ -111,11 +129,11 @@ function Items({
           </span>
         );
       })}
-    </>
+    </span>
   );
 }
 
-function PartHeading({ children }: { children: ReactNode }) {
+export function PartHeading({ children }: { children: ReactNode }) {
   return (
     <h3 className="mt-5 mb-1.5 font-display text-[1.0625rem] font-extrabold first:mt-0">
       {children}
@@ -131,7 +149,7 @@ function Label({ children }: { children: ReactNode }) {
   );
 }
 
-function Words({ children }: { children: ReactNode }) {
+export function Words({ children }: { children: ReactNode }) {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-1 font-bold">{children}</ul>
   );
@@ -141,20 +159,53 @@ interface PartColumn {
   label: string;
   show?: ReactNode;
   number?: boolean;
+  bare?: boolean;
+  wide?: boolean;
+  half?: boolean;
+  unit?: (value: string) => string;
 }
 
-function PartTable({
+export interface PartGroup {
+  group: ReactNode;
+}
+
+function shownRows(rows: (ReactNode[] | PartGroup)[], limit: number | undefined): boolean[] {
+  let seen = 0;
+  const extra = rows.map((row) => {
+    if ("group" in row) return false;
+    seen += 1;
+    return limit !== undefined && seen > limit;
+  });
+  return extra.map((flag, at) => {
+    if (!("group" in rows[at])) return flag;
+    const next = rows.slice(at + 1).findIndex((row) => !("group" in row));
+    return next >= 0 && extra[at + 1 + next];
+  });
+}
+
+export function PartTable({
   columns,
   rows,
+  limit,
+  showAll,
+  showFewer,
+  dense = false,
 }: {
   columns: PartColumn[];
-  rows: ReactNode[][];
+  rows: (ReactNode[] | PartGroup)[];
+  limit?: number;
+  showAll?: string;
+  showFewer?: string;
+  dense?: boolean;
 }) {
   const headed = columns.some((column) => column.label);
-  return (
+  const pair = isPair(columns.length);
+  const extra = shownRows(rows, limit);
+  const count = rows.filter((row) => !("group" in row)).length;
+  const table = (
     <div className="overflow-hidden rounded-ctl border-2 border-line bg-paper">
       <ScrollFade className="sm:overflow-x-auto">
-      <table className="w-full border-collapse text-small max-sm:block">
+      <table className="w-full border-collapse text-small max-sm:block" {...(pair ? { "data-pair": "" } : {})}>
         {headed && (
           <thead className="max-sm:sr-only">
             <tr className="bg-panel text-left">
@@ -171,44 +222,76 @@ function PartTable({
           </thead>
         )}
         <tbody className="max-sm:block">
-          {rows.map((row, index) => (
+          {rows.map((row, index) =>
+            "group" in row ? (
+              <tr key={index} {...(extra[index] ? { "data-extra": "" } : {})} className="border-t border-line bg-panel first:border-t-0 max-sm:block">
+                <th scope="colgroup" colSpan={columns.length} className="px-3 py-2 text-left font-display text-fine font-extrabold max-sm:block">
+                  {row.group}
+                </th>
+              </tr>
+            ) : (
             <tr
               key={index}
-              className="border-t-2 border-dashed border-line align-top first:border-t-0 max-sm:block max-sm:px-3 max-sm:py-2.5"
+              {...(extra[index] ? { "data-extra": "" } : {})}
+              className={`border-t border-line align-top first:border-t-0 ${pair ? "max-sm:flex max-sm:min-h-12 max-sm:items-baseline max-sm:gap-x-3 max-sm:px-3 max-sm:py-3" : dense ? "max-sm:flex max-sm:flex-wrap max-sm:items-baseline max-sm:gap-x-3 max-sm:px-3 max-sm:py-2" : "max-sm:block max-sm:px-3 max-sm:py-2.5"}`}
             >
               {row.map((cell, at) => {
                 const column = columns[at];
                 const empty = cell === null || cell === undefined || cell === "";
                 const Cell = at === 0 ? "th" : "td";
+                const lead = at === 0 ? phoneLead(cell, column.label, column.unit) : null;
                 return (
                   <Cell
                     key={at}
                     scope={at === 0 ? "row" : undefined}
                     data-label={column.label}
-                    className={`px-3 py-2 text-left max-sm:px-0 max-sm:py-1 ${column.number ? "tabular-nums sm:text-right" : ""} ${
-                      at === 0
-                        ? "font-bold max-sm:block max-sm:text-base"
-                        : empty
-                          ? "font-normal max-sm:hidden"
-                          : column.label
-                            ? "font-normal max-sm:grid max-sm:grid-cols-[6.5rem_minmax(0,1fr)] max-sm:gap-x-3 max-sm:before:text-fine max-sm:before:font-extrabold max-sm:before:text-muted max-sm:before:content-[attr(data-label)]"
-                            : "font-normal max-sm:block"
+                    className={`px-3 py-2 text-left max-sm:px-0 ${dense ? "max-sm:py-0" : "max-sm:py-1"} ${column.number ? "tabular-nums sm:text-right" : ""} ${
+                      pair
+                        ? at === 0
+                          ? `font-bold max-sm:block max-sm:shrink-0 max-sm:py-0 ${lead !== null ? (column.unit ? "max-sm:w-16 max-sm:tabular-nums" : "max-sm:max-w-[45%] max-sm:tabular-nums") : "max-sm:max-w-[40%]"}`
+                          : "font-normal max-sm:block max-sm:min-w-0 max-sm:flex-1 max-sm:py-0"
+                        : dense
+                        ? `${column.wide ? "max-sm:basis-full" : column.half ? "max-sm:min-w-0 max-sm:basis-[calc(50%-0.375rem)]" : ""} ${at === 0 ? "font-bold max-sm:block max-sm:py-0" : empty ? "font-normal max-sm:hidden" : column.label && !column.bare ? "font-normal max-sm:block max-sm:py-0 max-sm:before:me-1.5 max-sm:before:text-fine max-sm:before:font-extrabold max-sm:before:text-muted max-sm:before:content-[attr(data-label)]" : "font-normal max-sm:block max-sm:py-0"}`
+                        : at === 0
+                          ? "font-bold max-sm:block max-sm:text-base"
+                          : empty
+                            ? "font-normal max-sm:hidden"
+                            : column.label && !column.bare
+                              ? "font-normal max-sm:grid max-sm:grid-cols-[6.5rem_minmax(0,1fr)] max-sm:gap-x-3 max-sm:before:text-fine max-sm:before:font-extrabold max-sm:before:text-muted max-sm:before:content-[attr(data-label)]"
+                              : "font-normal max-sm:block"
                     }`}
                   >
-                    {empty ? <span className="text-muted">–</span> : cell}
+                    {empty ? (
+                      <span className="text-muted">–</span>
+                    ) : lead !== null ? (
+                      <>
+                        <span className="sm:hidden">{lead}</span>
+                        <span className="max-sm:hidden">{cell}</span>
+                      </>
+                    ) : (
+                      cell
+                    )}
                   </Cell>
                 );
               })}
             </tr>
-          ))}
+            ),
+          )}
         </tbody>
       </table>
       </ScrollFade>
     </div>
   );
+  return limit !== undefined && count > limit ? (
+    <RowLimit total={count} showAll={showAll} showFewer={showFewer}>
+      {table}
+    </RowLimit>
+  ) : (
+    table
+  );
 }
 
-function listed(list: DataItem[], ctx: DataPartContext, everyQty = false): ReactNode {
+export function listed(list: DataItem[], ctx: ItemsContext, everyQty = false): ReactNode {
   return list.length > 0 ? <Items list={list} ctx={ctx} everyQty={everyQty} /> : null;
 }
 
@@ -220,6 +303,8 @@ function windowsOf(hours: string): [number, number][] {
     Number(match[3]) + Number(match[4]) / 60,
   ]);
 }
+
+const ROUTINE_COLUMNS = ["activity", "hours", "likes", "avoids", "early", "close"];
 
 function Routine({
   mention,
@@ -262,13 +347,13 @@ function Routine({
                 <span className="font-bold leading-tight">
                   {text(row, "activity", locale)}
                 </span>
-                <span className="relative block h-2 rounded-full bg-panel">
+                <span className="relative block h-2 rounded-ctl bg-panel">
                   <span className="sr-only">{text(row, "hours", locale)}</span>
                   {windows.map(([from, to], n) => (
                     <span
                       key={n}
                       aria-hidden
-                      className="absolute top-0 h-2 rounded-full bg-(--accent)"
+                      className="absolute top-0 h-2 rounded-ctl bg-(--accent)"
                       style={{
                         left: `${(from / 24) * 100}%`,
                         width: `${((to - from) / 24) * 100}%`,
@@ -317,6 +402,12 @@ function Routine({
           </ul>
         </>
       )}
+      <Reveal summary={ctx.words.everyActivity} className="mt-2">
+        <PartTable
+          columns={ROUTINE_COLUMNS.map((key) => ({ label: label(columns, key, locale) }))}
+          rows={mention.rows.map((row) => ROUTINE_COLUMNS.map((key) => text(row, key, locale)))}
+        />
+      </Reveal>
     </>
   );
 }
@@ -380,11 +471,13 @@ function CoBuild({
       columns={[
         { label: label(columns, "action", locale) },
         { label: label(columns, "house", locale), number: true },
+        { label: label(columns, "step", locale), number: true },
         { label: label(columns, "cost", locale) },
       ]}
       rows={mention.rows.map((row) => [
         text(row, "action", locale),
         figure(row, "house") === null ? null : ctx.number.format(figure(row, "house") ?? 0),
+        figure(row, "step") === null ? null : ctx.number.format(figure(row, "step") ?? 0),
         listed(items(row, "cost"), ctx),
       ])}
     />
@@ -433,7 +526,7 @@ function IsletNames({
           return (
             <li key={at}>
               {page ? (
-                <Link href={entityHref(page)} className="link">
+                <Link href={entityHref(page)} className="link tap">
                   {text(row, "islet", locale)}
                 </Link>
               ) : (
@@ -476,6 +569,7 @@ function DesignRequests({
     <PartTable
       columns={[
         { label: label(columns, "request", locale) },
+        { label: label(columns, "number", locale), number: true },
         { label: label(columns, "opens", locale) },
         ...stars.map((count) => ({
           label: label(columns, `s${count}`, locale),
@@ -490,6 +584,7 @@ function DesignRequests({
       ]}
       rows={mention.rows.map((row) => [
         text(row, "request", locale),
+        figure(row, "number") === null ? null : ctx.number.format(figure(row, "number") ?? 0),
         text(row, "opens", locale),
         ...stars.map((count) => {
           const need = figure(row, `s${count}`);
@@ -535,11 +630,12 @@ function RequestedFurniture({
 
 function BondMemos({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
   const { locale } = ctx;
+  const planner = useTranslations("neighborPlanner");
   const columns = mention.section.columns;
   return (
     <PartTable
       columns={[
-        { label: label(columns, "level", locale), number: true },
+        { label: label(columns, "level", locale), number: true, unit: (level) => planner("level", { level }) },
         { label: label(columns, "memo", locale) },
       ]}
       rows={mention.rows.map((row) => [
@@ -617,7 +713,7 @@ function SetPieces({ mention, ctx }: { mention: DataMention; ctx: DataPartContex
           <div key={at}>
             <Label>
               {page ? (
-                <Link href={entityHref(page)} className="link">
+                <Link href={entityHref(page)} className="link tap">
                   {text(row, "set", locale)}
                 </Link>
               ) : (
@@ -633,7 +729,7 @@ function SetPieces({ mention, ctx }: { mention: DataMention; ctx: DataPartContex
             </ul>
             {mention.key === "outfit-sets" && worn.length > 0 && (
               <p className="mt-1.5 text-small">
-                <Link href={studioHref(worn)} className="link">
+                <Link href={studioHref(worn)} className="link tap">
                   {ctx.words.seeSet}
                 </Link>
               </p>
@@ -652,7 +748,7 @@ function RuledList({
   mention: DataMention;
   ctx: DataPartContext;
 }) {
-  const rows = mention.rows.slice(0, LIST_ROWS);
+  const rows = isRetiredTable(mention.key) ? mention.rows : mention.rows.slice(0, LIST_ROWS);
   const columns = filledColumns(mention, ctx, rows);
   const lead = columns.find((column) => column.type !== "number") ?? columns[0];
   if (!lead) return null;
@@ -668,11 +764,171 @@ function RuledList({
   );
 }
 
+const GREENMARKET_BASE_STEP_DOWN = new Set(["Strange", "Plump"]);
+
+function marketRange(row: Row, sell: number | null, bought: boolean): [number, number] | null {
+  const low = figure(row, "market_low");
+  const high = figure(row, "market_high");
+  if (low !== null && high !== null) return [low, high];
+  if (!bought || sell === null) return null;
+  const base = sell % 2 === 1 && GREENMARKET_BASE_STEP_DOWN.has(text(row, "grade", "eng" as Locale)) ? sell - 1 : sell;
+  return [Math.ceil(base / 2), base * 2];
+}
+
+function GradeTable({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
+  const { locale } = ctx;
+  const bought = mention.rows.some((row) => figure(row, "market_low") !== null);
+  const colorOf = (row: Row) => {
+    const name = items(row, "item")[0]?.name.eng;
+    return name ? ctx.radiant?.find((found) => items(found, "variant")[0]?.name.eng === name) : undefined;
+  };
+  return (
+    <ul className="overflow-hidden rounded-ctl border-2 border-line bg-paper">
+      {mention.rows.map((row, at) => {
+        const item = items(row, "item")[0];
+        if (!item) return null;
+        const entity = item.ref ? ctx.lookup(item.ref) : undefined;
+        const sell = figure(row, "sell");
+        const range = marketRange(row, sell, bought);
+        const color = colorOf(row);
+        const body = (
+          <>
+            <span className="flex size-14 flex-none items-center justify-center rounded-ctl bg-ground-deep">
+              {entity?.icon && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={entity.icon} alt="" loading="lazy" decoding="async" className="size-12 object-contain" />
+              )}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold leading-snug text-balance">{entity ? localize(entity.name, locale) : localize(item.name, locale)}</span>
+              <span className="block text-fine text-muted">{text(row, "grade", locale)}</span>
+              {color && text(color, "color", locale) && (
+                <span className="mt-0.5 block text-fine text-muted">
+                  {ctx.words.favoredBy(text(color, "color", locale))}
+                </span>
+              )}
+            </span>
+            <span className="flex-none text-right tabular-nums">
+              {sell !== null && (
+                <span className="inline-flex items-center gap-1 font-bold">
+                  {ctx.number.format(sell)}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={DOUGH_ICON} alt="" loading="lazy" decoding="async" className="size-4 flex-none" />
+                </span>
+              )}
+              {range && (
+                <span className="mt-0.5 block text-fine text-muted">
+                  <span className="block">{ctx.words.greenmarket}</span>
+                  <span className="block">{ctx.words.range(ctx.number.format(range[0]), ctx.number.format(range[1]))}</span>
+                </span>
+              )}
+            </span>
+          </>
+        );
+        const rowClass = "flex min-h-16 items-center gap-3 px-3 py-2";
+        return (
+          <li key={at} className="border-t border-line first:border-t-0">
+            {entity ? (
+              <Link href={entityHref(entity)} className={`${rowClass} hover:bg-ground-deep`}>
+                {body}
+              </Link>
+            ) : (
+              <div className={rowClass}>{body}</div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function TrafficPrizes({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
+  return (
+    <>
+      {mention.rows.map((row, at) => (
+        <div key={at} className="mt-3 first:mt-0">
+          <Label>{text(row, "result", ctx.locale)}</Label>
+          <ul className="flex flex-col gap-1">
+            {items(row, "prize").map((item, n) => (
+              <li key={n}>
+                <Items list={[item]} ctx={ctx} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </>
+  );
+}
+
+const MEMO_ROWS_SHOWN = 30;
+
+function Memos({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
+  const { locale } = ctx;
+  const columns = mention.section.columns;
+  const required = mention.rows.some((row) => text(row, "unlock", locale));
+  const planet = mention.section.id === "planet-memos";
+  const heads = [
+    { label: label(columns, "memo", locale) },
+    ...(required ? [{ label: label(columns, "unlock", locale) }] : []),
+  ];
+  const cells = (rows: DataMention["rows"]) =>
+    rows.map((row) => [text(row, "memo", locale), ...(required ? [text(row, "unlock", locale)] : [])]);
+  const first = mention.rows.slice(0, MEMO_ROWS_SHOWN);
+  const rest = mention.rows.slice(MEMO_ROWS_SHOWN);
+  return (
+    <>
+      <p className="mb-2 text-small">
+        <Link
+          href={planet ? "/memos#planet-story" : `/memos#neighbor-${ctx.entity.slug}`}
+          className="link tap font-bold"
+        >
+          {ctx.words.memosLink(planet)}
+        </Link>
+      </p>
+      <PartTable columns={heads} rows={cells(first)} />
+      {rest.length > 0 && (
+        <MoreRows label={ctx.words.memoCount(mention.rows.length)}>
+          <div className="mt-2">
+            <PartTable columns={heads.map(() => ({ label: "" }))} rows={cells(rest)} />
+          </div>
+        </MoreRows>
+      )}
+    </>
+  );
+}
+
+function TrafficQuestions({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
+  const { locale } = ctx;
+  return (
+    <ol className="flex flex-col gap-3">
+      {mention.rows.map((row, at) => (
+        <li key={at} className="rounded-ctl border-2 border-line bg-paper px-3 py-2">
+          <p className="font-bold">
+            <span className="mr-1.5 text-muted tabular-nums">{figure(row, "no") ?? at + 1}.</span>
+            {text(row, "question", locale)}
+          </p>
+          <ul className="mt-1 flex flex-col gap-0.5 text-small">
+            {["a", "b", "c"].flatMap((key) =>
+              text(row, key, locale) ? [<li key={key}>{text(row, key, locale)}</li>] : [],
+            )}
+          </ul>
+          <Reveal collapsible summary={ctx.words.showAnswer}>
+            <p className="font-bold">{text(row, "answer", locale)}</p>
+          </Reveal>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 const LAYOUTS: Record<
   string,
   (props: { mention: DataMention; ctx: DataPartContext }) => ReactNode
 > = {
   "neighbor-routines": Routine,
+  "crop-grades": GradeTable,
+  "crop-grades/crops": OneRow,
   letters: Letters,
   "neighbor-stories/chapters": Stories,
   "friendship/co-build": CoBuild,
@@ -684,6 +940,9 @@ const LAYOUTS: Record<
   "bond-levels/bond-memos": BondMemos,
   "bond-levels/bff-gifts": BffGifts,
   "neighbor-requests": NeighborRequests,
+  quests: Memos,
+  "traffic-quiz/questions": TrafficQuestions,
+  "traffic-quiz/prizes": TrafficPrizes,
 };
 
 function filledColumns(mention: DataMention, ctx: DataPartContext, rows: Row[]): DataColumn[] {
@@ -694,11 +953,18 @@ function filledColumns(mention: DataMention, ctx: DataPartContext, rows: Row[]):
       : column.type === "number"
         ? figure(row, column.key) !== null
         : text(row, column.key, locale) !== "";
+  const english = "eng" as Locale;
+  const ownName = (entity.name.eng ?? "").trim().toLowerCase();
   return mention.section.columns.filter(
     (column) =>
       rows.some((row) => filled(row, column)) &&
       !mention.rows.every((row) =>
         items(row, column.key).some((item) => item.ref === entity.id),
+      ) &&
+      !(
+        column.type === "text" &&
+        ownName !== "" &&
+        mention.rows.every((row) => text(row, column.key, english).trim().toLowerCase() === ownName)
       ),
   );
 }
@@ -726,14 +992,10 @@ function OneRow({
   return (
     <dl className="grid grid-cols-[minmax(6rem,38%)_minmax(0,1fr)] gap-x-3 text-small">
       {columns.map((column, at) => (
-        <Fragment key={column.key}>
-          <dt className={`py-1.5 font-extrabold text-muted ${at > 0 ? "border-t-2 border-dashed border-line" : ""}`}>
-            {localize(column.label, ctx.locale)}
-          </dt>
-          <dd className={`min-w-0 py-1.5 text-pretty ${at > 0 ? "border-t-2 border-dashed border-line" : ""}`}>
-            {cellOf(row, column, ctx)}
-          </dd>
-        </Fragment>
+        <div key={column.key} className={`col-span-full grid grid-cols-subgrid ${at > 0 ? "border-t border-line" : ""}`}>
+          <dt className="min-w-0 py-1.5 font-extrabold text-muted hyphens-auto [overflow-wrap:anywhere]">{localize(column.label, ctx.locale)}</dt>
+          <dd className="min-w-0 py-1.5 text-pretty">{cellOf(row, column, ctx)}</dd>
+        </div>
       ))}
     </dl>
   );
@@ -745,7 +1007,7 @@ function specificLayout(mention: DataMention, entity: Entity) {
 }
 
 export function isOneRow(mention: DataMention, entity: Entity): boolean {
-  return mention.rows.length === 1 && !specificLayout(mention, entity);
+  return mention.key !== FLOWER_BREEDING_TABLE && mention.rows.length === 1 && !specificLayout(mention, entity);
 }
 
 function layoutFor(mention: DataMention, entity: Entity) {
@@ -754,7 +1016,7 @@ function layoutFor(mention: DataMention, entity: Entity) {
 
 function truncated(mention: DataMention, entity: Entity): boolean {
   const layout = layoutFor(mention, entity);
-  if (layout === RuledList) return mention.rows.length > LIST_ROWS;
+  if (layout === RuledList) return !isRetiredTable(mention.key) && mention.rows.length > LIST_ROWS;
   if (layout === Routine) {
     const free = mention.rows.filter((row) => windowsOf(text(row, "hours", "eng" as Locale)).length === 0);
     return free.length > WORD_ROWS;
@@ -775,6 +1037,8 @@ function accentOf(entity: Entity): CSSProperties {
   } as CSSProperties;
 }
 
+const LINKED_HEADINGS: ReadonlySet<string> = new Set(["starsea-call-pools"]);
+
 export function DataParts({
   mentions,
   ctx,
@@ -786,6 +1050,9 @@ export function DataParts({
   more: (mention: DataMention) => string;
   intro?: ReactNode;
 }) {
+  if (mentions.some((mention) => mention.key === FLOWER_BREEDING_TABLE)) {
+    return <FlowerBreedingBlock entity={ctx.entity} locale={ctx.locale} />;
+  }
   const tables = [...new Map(mentions.map((mention) => [mention.key, mention])).values()];
   const cut = tables.filter((table) =>
     mentions.some((mention) => mention.key === table.key && truncated(mention, ctx.entity)),
@@ -799,8 +1066,17 @@ export function DataParts({
           <div key={`${mention.key}-${mention.section.id}`} className={at > 0 ? "mt-4" : undefined}>
             {mentions.length > 1 && (
               <PartHeading>
-                {localize(mention.section.title, ctx.locale)}
+                {LINKED_HEADINGS.has(mention.key) ? (
+                  <Link href={tableSectionHref(mention.key, mention.section.id)} className="link tap text-ink!">
+                    {localize(mention.section.title, ctx.locale)}
+                  </Link>
+                ) : (
+                  localize(mention.section.title, ctx.locale)
+                )}
               </PartHeading>
+            )}
+            {mention.intro && (
+              <p className="mb-2 max-w-measure text-small text-muted">{localize(mention.intro, ctx.locale)}</p>
             )}
             <Layout mention={mention} ctx={ctx} />
           </div>
@@ -809,7 +1085,7 @@ export function DataParts({
       {cut.length > 0 && (
         <p className="mt-1 flex flex-wrap gap-x-4 text-fine">
           {cut.map((table) => (
-            <Link key={table.key} href={`/data/${table.key}`} className="link py-1">
+            <Link key={table.key} href={tableHref(table.key)} className="link tap py-1">
               {tables.length > 1 ? localize(table.title, ctx.locale) : more(table)}
             </Link>
           ))}
@@ -817,6 +1093,12 @@ export function DataParts({
       )}
     </div>
   );
+}
+
+function groupHref(group: { key: string; mentions: DataMention[] }): string {
+  return isRetiredTable(group.key) && group.mentions.length === 1
+    ? tableSectionHref(group.key, group.mentions[0].section.id)
+    : tableHref(group.key);
 }
 
 export function OneRowFacts({
@@ -836,7 +1118,7 @@ export function OneRowFacts({
       {groups.map((group) => (
         <li key={group.key} className="panel min-w-0 px-4 py-3">
           <h3 className="mb-1 font-display text-lead font-extrabold">
-            <Link href={group.href ?? `/data/${group.key}`} className="link text-ink!">
+            <Link href={group.href ?? groupHref(group)} className="link tap text-ink!">
               {group.title}
             </Link>
           </h3>

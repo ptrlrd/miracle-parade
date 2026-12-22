@@ -1,9 +1,16 @@
+export const REDEEMABLE_CODES_PATH = "/redeemable-codes";
+
 export const MOVED_ROUTES: readonly (readonly [from: string, to: string])[] = [
   ["/tools/market-board", "/market"],
   ["/blueprints", "/minicorner"],
+  ["/tools/questions", "/minicorner/questions"],
+  ["/guides/redeem-codes", REDEEMABLE_CODES_PATH],
+  ["/guides/neighbor-gift-strategy", "/guides/neighbor-gift-guide"],
+  ["/guides/things-the-game-doesnt-tell-you-2", "/guides/things-the-game-doesnt-tell-you"],
+  ["/catch-records", "/tools/catch-records"],
 ];
 
-const PREFIXED_LOCALES = ["chs", "cht", "fra", "deu", "spa", "por", "rus", "jpn", "kor", "tha", "vie", "ind", "tur", "ita"];
+export const PREFIXED_LOCALES = ["chs", "cht", "fra", "deu", "spa", "por", "rus", "jpn", "kor", "tha", "vie", "ind", "tur", "ita"];
 
 export interface MovedRule {
   source: string;

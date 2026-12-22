@@ -123,7 +123,7 @@ export function BlueprintActions({
   }
 
   return (
-    <div className="flex flex-col gap-2.5 border-t-2 border-dotted border-line pt-3">
+    <div className="flex flex-col gap-2.5 border-t border-line-strong pt-3">
       <div className="flex flex-wrap items-center gap-2">
         {me ? (
           <Button

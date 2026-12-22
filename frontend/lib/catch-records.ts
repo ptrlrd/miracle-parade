@@ -1,9 +1,11 @@
 import type { ArtSource } from "@/lib/placeholder-art";
 import type { CritterCategory } from "@/types/game-data";
+import type { OwnCatch } from "@/lib/editor-api";
 
 export const RECORDS_PATH = "/tools/catch-records";
 export const SIZE_MAX = 9999.99;
 export const CREATURE_MATCHES = 8;
+export const CATCH_EVENT = "mp-catch-change";
 
 export interface RecordCreature {
   id: string;
@@ -61,4 +63,20 @@ export function matchCreatures(
     else if (names.some((name) => name.includes(wanted))) holds.push(creature);
   }
   return [...starts, ...holds].slice(0, limit);
+}
+
+export function findOwn(records: readonly OwnCatch[], creature: string): OwnCatch | null {
+  return records.find((record) => record.creature === creature) ?? null;
+}
+
+export function withSaved(records: readonly OwnCatch[], saved: OwnCatch): OwnCatch[] {
+  return [saved, ...records.filter((record) => record.creature !== saved.creature)];
+}
+
+export function withoutCreature(records: readonly OwnCatch[], creature: string): OwnCatch[] {
+  return records.filter((record) => record.creature !== creature);
+}
+
+export function beatsBest(best: number | null, size: number): boolean {
+  return best === null || size > best;
 }

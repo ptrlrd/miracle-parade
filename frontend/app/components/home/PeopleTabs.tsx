@@ -22,7 +22,7 @@ export function PeopleTabs({ tabs, label }: { tabs: PeopleTab[]; label: string }
         <div
           role="tablist"
           aria-label={label}
-          className="inline-flex rounded-full border-2 border-line bg-chip p-1"
+          className="inline-flex gap-1 rounded-ctl bg-raise p-1"
         >
           {tabs.map((tab) => {
             const active = tab.key === shown.key;
@@ -36,12 +36,12 @@ export function PeopleTabs({ tabs, label }: { tabs: PeopleTab[]; label: string }
                 aria-controls={`${base}-${tab.key}-panel`}
                 onClick={() => setCurrent(tab.key)}
                 className={cn(
-                  "min-h-9 rounded-full px-4 font-display text-small font-extrabold transition-colors duration-150",
-                  active ? "bg-action text-action-ink" : "text-ink hover:bg-raise",
+                  "min-h-11 rounded-[6px] px-4 text-small font-bold transition-colors duration-150",
+                  active ? "bg-pick text-pick-ink" : "text-muted hover:bg-night-3",
                 )}
               >
                 {tab.label}
-                <span className="ml-1.5 tabular-nums opacity-75">{tab.count}</span>
+                <span className="ml-1.5 tabular-nums">{tab.count}</span>
               </button>
             );
           })}

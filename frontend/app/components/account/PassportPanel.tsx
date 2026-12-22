@@ -97,7 +97,7 @@ export function PassportPanel() {
     <section
       id="passport"
       aria-labelledby={heading}
-      className="mt-8 flex scroll-mt-24 flex-col gap-3 border-t-4 border-dotted border-line pt-7"
+      className="mt-8 flex scroll-mt-24 flex-col gap-3 border-t border-line-strong pt-7"
     >
       <div>
         <h2 id={heading}>{t("title")}</h2>

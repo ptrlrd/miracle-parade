@@ -19,7 +19,6 @@ export interface LeafHeadingProps {
 
 export function LeafHeading({
   title,
-  tone = "gallery",
   variant = "panel",
   count,
   action,
@@ -31,12 +30,11 @@ export function LeafHeading({
   return (
     <div
       className={cn(
-        "flex items-center gap-2.5",
-        article ? "mb-3 border-b-4 border-dotted border-line pb-1.5" : "mb-3",
+        "flex items-baseline gap-2.5",
+        article ? "mb-4" : "mb-3",
         className,
       )}
     >
-      <SectionMark tone={tone} className={article ? "size-6" : "size-[1.375rem]"} />
       <Heading
         id={id}
         className={cn("min-w-0 text-ink", article ? "text-heading" : "text-headline")}

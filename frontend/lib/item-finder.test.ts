@@ -245,7 +245,7 @@ describe("building the item finder index", () => {
       {
         type: "shop",
         label: "Glenn's Goods: Supplies",
-        href: "/data/shops#glenn-supplies",
+        href: "/shops/glenns-goods#glenn-supplies",
         detail: "1,200 Dough · Daily",
       },
     ]);
@@ -261,7 +261,7 @@ describe("building the item finder index", () => {
       {
         type: "reward",
         label: "Neighbor Keepsakes",
-        href: "/data/neighbor-keepsakes#keepsakes",
+        href: "/neighbors#keepsakes",
         qty: 200,
         detail: "Tika · Stage 3",
       },
@@ -307,7 +307,7 @@ describe("building the item finder index", () => {
       {
         type: "breed",
         label: "Breeding pairs",
-        href: "/data/flower-breeding#pairs",
+        href: "/tools/flower-breeding#flower-charts",
         detail: "White Lily + Yellow Lily",
       },
     ]);
@@ -315,7 +315,7 @@ describe("building the item finder index", () => {
       {
         type: "parent",
         label: "Golden Lily",
-        href: "/data/flower-breeding#pairs",
+        href: "/tools/flower-breeding#flower-charts",
         detail: "+ Yellow Lily",
       },
     ]);
@@ -341,7 +341,7 @@ describe("building the item finder index", () => {
       { type: "note", label: "How to get", detail: "Glenn's Goods: 5 Dough" },
     ]);
     expect(buildFinderIndex({ ...input, tables: { shops: shop } })[0].sources).toEqual([
-      { type: "shop", label: "Glenn's Goods", href: "/data/shops#glenn", detail: "5 Dough" },
+      { type: "shop", label: "Glenn's Goods", href: "/shops", detail: "5 Dough" },
     ]);
   });
 

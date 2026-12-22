@@ -13,7 +13,6 @@ import {
 import {
   Box,
   Check,
-  ChevronRight,
   Copy,
   ExternalLink,
   Grid2x2,
@@ -35,6 +34,7 @@ import {
   TextInput,
   chipClasses,
 } from "@/app/components/ui";
+import { PlannerBackdropPicker } from "@/app/components/tools/PlannerBackdropPicker";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import {
@@ -60,6 +60,15 @@ import {
   type Room,
   type Surface,
 } from "@/lib/house-plan";
+import {
+  backdropClass,
+  backdropFromSearch,
+  chosenBackdrop,
+  shownBackdrop,
+  useStoredBackdrop,
+  writeBackdropParam,
+  type PlannerBackdrop,
+} from "@/lib/planner-backdrop";
 import { normalizeQuery } from "@/lib/search-index";
 import { MODELS_URL } from "@/lib/site";
 import { FURNITURE_CATEGORIES, type FurnitureCategory } from "@/types/game-data";
@@ -67,7 +76,7 @@ import { FURNITURE_CATEGORIES, type FurnitureCategory } from "@/types/game-data"
 const PAGE = 48;
 const SIDES = Array.from({ length: MAX_SIDE - MIN_SIDE + 1 }, (_, index) => MIN_SIDE + index);
 const ICON_BUTTON =
-  "inline-flex size-10 cursor-pointer items-center justify-center rounded-full border-2 border-line bg-chip text-ink transition-colors duration-150 hover:border-line-strong";
+  "inline-flex size-10 cursor-pointer items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong";
 
 function isCategory(value: string): value is FurnitureCategory {
   return (FURNITURE_CATEGORIES as readonly string[]).includes(value);
@@ -92,9 +101,10 @@ function readSearch(): string {
   return window.location.search;
 }
 
-function planUrl(rooms: readonly Room[]): URL {
+function planUrl(rooms: readonly Room[], backdrop: PlannerBackdrop | null): URL {
   const url = new URL(window.location.href);
   writePlanParams(url.searchParams, rooms);
+  writeBackdropParam(url.searchParams, backdrop);
   return url;
 }
 
@@ -123,6 +133,10 @@ export function HousePlanner({
     () => planFromSearch(search, catalog),
     [search, catalog],
   );
+  const [picked, setPicked] = useState<PlannerBackdrop | null>(null);
+  const [stored, storeBackdrop] = useStoredBackdrop();
+  const chosen = chosenBackdrop(picked, backdropFromSearch(search), stored);
+  const backdrop = shownBackdrop(chosen);
   const [edited, setEdited] = useState<Room[] | null>(null);
   const rooms = edited ?? saved ?? START;
   const setRooms = (update: (all: Room[]) => Room[]) =>
@@ -143,11 +157,11 @@ export function HousePlanner({
   useEffect(() => {
     if (!edited) return;
     const timer = window.setTimeout(
-      () => window.history.replaceState(window.history.state, "", planUrl(edited)),
+      () => window.history.replaceState(window.history.state, "", planUrl(edited, chosen)),
       WRITE_DELAY_MS,
     );
     return () => window.clearTimeout(timer);
-  }, [edited]);
+  }, [edited, chosen]);
 
   useEffect(() => {
     if (!added) return;
@@ -216,6 +230,11 @@ export function HousePlanner({
         (!q || normalizeQuery(piece.name).includes(q)),
     );
   }, [furniture, query, category]);
+
+  function chooseBackdrop(id: PlannerBackdrop) {
+    setPicked(id);
+    storeBackdrop(id);
+  }
 
   function changeRoom(update: (current: Room) => Room) {
     setRooms((all) => all.map((each, index) => (index === roomIndex ? update(each) : each)));
@@ -323,7 +342,7 @@ export function HousePlanner({
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(planUrl(rooms).href);
+      await navigator.clipboard.writeText(planUrl(rooms, chosen).href);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -358,7 +377,7 @@ export function HousePlanner({
             className={chipClasses({ pressed: level === house.level, roomy: true })}
           >
             {houseLabel(house.level)}
-            <span className="font-bold opacity-80">{houseSize(house)}</span>
+            <span className="font-bold">{houseSize(house)}</span>
           </button>
         ))}
       </div>
@@ -376,7 +395,7 @@ export function HousePlanner({
             label: (
               <>
                 {t("room", { number: index + 1 })}{" "}
-                <span className="font-bold opacity-80 tabular-nums">{each.items.length}</span>
+                <span className="font-bold tabular-nums">{each.items.length}</span>
               </>
             ),
           }))}
@@ -384,18 +403,15 @@ export function HousePlanner({
         />
       )}
 
-      <details className="group rounded-ctl border-2 border-line">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3.5 text-small [&::-webkit-details-marker]:hidden">
-          <ChevronRight
-            aria-hidden
-            className="size-4 flex-none transition-transform duration-150 group-open:rotate-90"
-            strokeWidth={2.6}
-          />
-          <span className="font-extrabold">{t("roomOptions")}</span>
+      <section aria-labelledby="room-options-title" className="rounded-ctl border-2 border-line">
+        <div className="flex min-h-11 items-center gap-2 px-3.5 text-small">
+          <h2 id="room-options-title" className="font-sans text-small font-extrabold">
+            {t("roomOptions")}
+          </h2>
           <span className="min-w-0 truncate text-muted">
             {room.w} × {room.h} {tAll("detail.tiles")}
           </span>
-        </summary>
+        </div>
         <div className="flex flex-col gap-3 border-t-2 border-line px-3.5 pt-3 pb-3.5">
           <div className="flex flex-wrap items-center gap-2 text-small">
             <span className="font-extrabold">{t("roomSize")}</span>
@@ -451,7 +467,7 @@ export function HousePlanner({
             ))}
           </div>
         </div>
-      </details>
+      </section>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-start lg:gap-6">
         <div
@@ -471,6 +487,8 @@ export function HousePlanner({
             />
           )}
 
+          <PlannerBackdropPicker value={backdrop} onChange={chooseBackdrop} />
+
           <div className={cn("mx-auto w-full max-w-[34rem]", !solid && "hidden")}>
             {solid && (
               <RoomStage
@@ -478,12 +496,18 @@ export function HousePlanner({
                 label={t("stageLabel")}
                 onSelect={setSelected}
                 onMove={(index, x, y) => changeItem(index, (item) => ({ ...item, x, y }))}
-                className="aspect-square rounded-ctl border-[3px] border-line-strong bg-chip"
+                className={cn("aspect-square rounded-ctl border-[3px] border-line-strong", backdropClass(backdrop))}
               />
             )}
           </div>
 
-          <div className={cn("mx-auto w-full max-w-[34rem]", solid && "hidden")}>
+          <div
+            className={cn(
+              "mx-auto w-full max-w-[34rem] rounded-ctl border-[3px] border-line-strong p-3",
+              backdropClass(backdrop),
+              solid && "hidden",
+            )}
+          >
             <div
               ref={grid}
               role="group"
@@ -493,7 +517,7 @@ export function HousePlanner({
               onPointerDown={(event) => {
                 if (event.target === event.currentTarget) setSelected(null);
               }}
-              className="relative w-full touch-none overflow-hidden rounded-ctl border-[3px] border-line-strong bg-paper select-none focus:outline-none"
+              className="relative w-full touch-none overflow-hidden rounded-ctl border-2 border-line-strong bg-paper select-none focus:outline-none"
               style={{
                 aspectRatio: `${room.w} / ${room.h}`,
                 backgroundImage:
@@ -523,7 +547,7 @@ export function HousePlanner({
                     onKeyDown={(event) => onPieceKey(event, index)}
                     onFocus={() => setSelected(index)}
                     className={cn(
-                      "absolute flex cursor-grab touch-none items-center justify-center rounded-[10px] border-2 bg-tile-plum/90 p-[3%] active:cursor-grabbing",
+                      "absolute flex cursor-grab touch-none items-center justify-center rounded-[10px] border-2 bg-lantern-wash p-[3%] active:cursor-grabbing",
                       selected === index
                         ? "z-10 border-action-press outline-[3px] outline-action"
                         : clashes.has(index)
@@ -553,7 +577,7 @@ export function HousePlanner({
               })}
               {room.items.length === 0 && (
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4">
-                  <p className="max-w-[20rem] rounded-ctl border-2 border-line bg-paper px-4 py-2.5 text-center text-small font-bold shadow-[0_3px_8px_var(--edge)]">
+                  <p className="max-w-[20rem] rounded-ctl border border-line-strong bg-paper px-4 py-2.5 text-center text-small font-bold shadow-[0_3px_8px_var(--edge)]">
                     {t("empty")}
                   </p>
                 </div>
@@ -635,7 +659,7 @@ export function HousePlanner({
             <span className="ml-auto flex gap-2">
               <Button
                 variant="secondary"
-                size="sm"
+                size="touch"
                 disabled={room.items.length === 0}
                 onClick={() => {
                   setSelected(null);
@@ -644,7 +668,7 @@ export function HousePlanner({
               >
                 {t("clearRoom")}
               </Button>
-              <Button size="sm" disabled={count === 0} onClick={copyLink}>
+              <Button size="touch" disabled={count === 0} onClick={copyLink}>
                 {copied ? <Check aria-hidden className="size-4" /> : <Link2 aria-hidden className="size-4" />}
                 {copied ? t("copied") : t("copyLink")}
               </Button>
@@ -656,9 +680,9 @@ export function HousePlanner({
 
         <section
           aria-labelledby={`${uid}-add`}
-          className="flex min-w-0 flex-col gap-3 border-t-2 border-dashed border-line pt-4 *:shrink-0 lg:sticky lg:top-[calc(var(--spacing-header)+1rem)] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-ctl lg:border-t-0 lg:bg-panel lg:p-3.5"
+          className="flex min-w-0 flex-col gap-3 border-t border-line pt-4 *:shrink-0 lg:sticky lg:top-[calc(var(--spacing-header)+1rem)] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-ctl lg:border-t-0 lg:bg-panel lg:p-3.5"
         >
-          <LeafHeading id={`${uid}-add`} title={t("add")} tone="furniture" className="mb-0" />
+          <LeafHeading id={`${uid}-add`} title={t("add")} className="mb-0" />
           <TextInput
             type="search"
             value={query}
@@ -728,7 +752,7 @@ export function HousePlanner({
             </ul>
           )}
           {matches.length > shown && (
-            <Button variant="secondary" size="sm" className="self-start" onClick={() => setShown(shown + PAGE)}>
+            <Button variant="secondary" size="touch" className="self-start" onClick={() => setShown(shown + PAGE)}>
               {t("showMore", { count: Math.min(PAGE, matches.length - shown) })}
             </Button>
           )}
@@ -742,7 +766,7 @@ export function HousePlanner({
         {added && (
           <div
             key={added.stamp}
-            className="flex min-h-14 max-w-full items-center gap-2 rounded-full border-2 border-line-strong bg-paper py-1.5 pr-1.5 pl-4 shadow-[0_3px_8px_var(--edge)]"
+            className="flex min-h-14 max-w-full items-center gap-2 rounded-ctl border-2 border-line-strong bg-paper py-1.5 pr-1.5 pl-4 shadow-[0_3px_8px_var(--edge)]"
           >
             <span className="min-w-0 truncate text-small font-bold">{t("added", { name: added.name })}</span>
             <Button size="compact" className="flex-none" onClick={showRoom}>

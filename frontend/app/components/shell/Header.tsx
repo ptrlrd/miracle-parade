@@ -1,4 +1,5 @@
-import AccountButton, { AccountIconLink, SignInButton } from "@/app/components/account/AccountButton";
+import { Suspense } from "react";
+import { AccountIconLink, SignInButton } from "@/app/components/account/AccountButton";
 import { NotificationBell } from "@/app/components/blueprints/NotificationBell";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
 import HeaderSearch from "./HeaderSearch";
@@ -10,18 +11,19 @@ import MoreMenu from "./MoreMenu";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-30">
+    <header className="band-night sticky top-0 z-30 max-w-dvw border-b border-night-line">
       <div className="container-page">
-        <div className="group/bar on-bar relative flex min-h-header items-center gap-1 sm:gap-1.5 rounded-b-[1.375rem] bg-bar py-2 pr-2.5 pl-3.5 shadow-bar xl:rounded-b-[1.625rem] xl:px-[1.125rem]">
-          <Brand className="max-sm:gap-1.5 max-sm:pr-0 xl:mr-2.5" />
+        <div className="group/bar relative flex min-h-header items-center gap-1 py-1.5 sm:gap-1.5 lg:min-h-16">
+          <Brand className="xl:mr-4 max-sm:pr-0" />
           <HeaderNav />
           <HeaderSearch />
           <span className="flex-1 md:hidden" />
           <SearchTrigger variant="icon" className="md:hidden" />
           {backendUrl() && <AccountIconLink className="sm:hidden" />}
           {backendUrl() && <NotificationBell />}
-          <LocaleSwitcher className="hidden xl:inline-flex" />
-          {backendUrl() && <AccountButton className="max-sm:hidden" />}
+          <Suspense fallback={null}>
+            <LocaleSwitcher className="hidden xl:inline-flex" />
+          </Suspense>
           {backendUrl() && <SignInButton className="max-sm:hidden" />}
           <MoreMenu />
         </div>

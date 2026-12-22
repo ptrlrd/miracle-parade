@@ -42,7 +42,7 @@ const RING = 2 * Math.PI * 19;
 const PHONE = "(max-width: 639px)";
 const TOUCH = "(pointer: coarse)";
 const SPOT =
-  "fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+var(--ask-lift,1.75rem))] size-14 rounded-full border-[3px] border-paper shadow-[0_4px_0_var(--edge)] lg:right-6 lg:bottom-6 lg:size-20 lg:border-4 lg:shadow-[0_5px_0_var(--edge)]";
+  "fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+var(--ask-lift,1.75rem))] size-14 rounded-ctl border-[3px] border-paper shadow-[0_4px_0_var(--edge)] lg:right-6 lg:bottom-6 lg:size-20 lg:border-4 lg:shadow-[0_5px_0_var(--edge)]";
 const WINDOW =
   "fixed inset-x-0 top-[var(--ask-top,0px)] z-50 h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+6.25rem)] sm:z-40 sm:h-auto sm:w-[23.75rem] lg:top-auto lg:right-6 lg:bottom-32 lg:h-[min(35rem,calc(100dvh-13.25rem))]";
 const CALM = "[-webkit-tap-highlight-color:transparent] touch-manipulation";
@@ -114,7 +114,7 @@ function Dots() {
       {[0, 1, 2].map((at) => (
         <span
           key={at}
-          className="size-2 rounded-full bg-line-strong motion-safe:animate-[ask-dot_1.2s_ease-in-out_infinite]"
+          className="size-2 rounded-ctl bg-line-strong motion-safe:animate-[ask-dot_1.2s_ease-in-out_infinite]"
           style={{ animationDelay: `${at * 0.18}s` }}
         />
       ))}
@@ -387,7 +387,7 @@ export function AskSite() {
       <Face helper={helper} className="on-sheet size-full text-headline" />
       <span
           aria-hidden
-          className="absolute -top-1 -right-1 inline-flex size-6 lg:size-7 lg:text-lead items-center justify-center rounded-full border-2 border-paper bg-ask-badge font-display text-small leading-none font-extrabold text-ask-badge-ink"
+          className="absolute -top-1 -right-1 inline-flex size-6 lg:size-7 lg:text-lead items-center justify-center rounded-ctl border-2 border-paper bg-ask-badge font-display text-small leading-none font-extrabold text-ask-badge-ink"
         >
           {open ? "×" : "?"}
         </span>
@@ -413,7 +413,7 @@ export function AskSite() {
             aria-hidden
             className="absolute right-[1.125rem] lg:right-[2.125rem] -bottom-[0.7rem] hidden size-5 rotate-45 rounded-[0.3rem] border-r-[3px] border-b-[3px] border-panel-edge bg-sheet sm:block"
           />
-          <header className="flex flex-none items-center gap-2 border-b-[3px] border-dotted border-line bg-panel px-3 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 sm:rounded-t-[1.3rem] sm:pt-2">
+          <header className="flex flex-none items-center gap-2 border-b border-line-strong bg-panel px-3 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 sm:rounded-t-[1.3rem] sm:pt-2">
             <Face helper={helper} className="size-10 flex-none border-2 border-paper" />
             <div className="min-w-0 flex-1">
               <h2 id={`${uid}-title`} className="truncate font-display text-lead leading-tight font-extrabold">
@@ -427,7 +427,7 @@ export function AskSite() {
               disabled={thread.length === 0}
               aria-label={t("clear")}
               title={t("clear")}
-              className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-raise disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
+              className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl text-ink transition-colors duration-150 hover:bg-raise disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
             >
               <Eraser aria-hidden className="size-5" strokeWidth={2.4} />
             </button>
@@ -435,7 +435,7 @@ export function AskSite() {
               type="button"
               onClick={close}
               aria-label={t("close")}
-              className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-raise"
+              className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl text-ink transition-colors duration-150 hover:bg-raise"
             >
               <X aria-hidden className="size-5" strokeWidth={2.6} />
             </button>
@@ -466,7 +466,7 @@ export function AskSite() {
                       type="button"
                       disabled={busy || waitFor > 0}
                       onClick={() => void send(question)}
-                      className="min-h-11 cursor-pointer rounded-full border-2 border-line-strong bg-chip px-3.5 py-1.5 text-left text-small font-bold transition-colors duration-150 hover:bg-raise active:bg-raise disabled:cursor-default disabled:opacity-60"
+                      className="min-h-11 cursor-pointer rounded-ctl border-2 border-line-strong bg-chip px-3.5 py-1.5 text-left text-small font-bold transition-colors duration-150 hover:bg-raise active:bg-raise disabled:cursor-default disabled:opacity-60"
                     >
                       {question}
                     </button>
@@ -476,7 +476,7 @@ export function AskSite() {
                   <button
                     type="button"
                     onClick={support}
-                    className="min-h-11 cursor-pointer rounded-full border-2 border-line-strong bg-chip px-3.5 py-1.5 text-left text-small font-bold transition-colors duration-150 hover:bg-raise active:bg-raise"
+                    className="min-h-11 cursor-pointer rounded-ctl border-2 border-line-strong bg-chip px-3.5 py-1.5 text-left text-small font-bold transition-colors duration-150 hover:bg-raise active:bg-raise"
                   >
                     {t("starters.support")}
                   </button>
@@ -555,7 +555,7 @@ export function AskSite() {
                         href={DISCORD_URL}
                         target="_blank"
                         rel="noopener"
-                        className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border-2 border-line-strong bg-chip px-3.5 py-1.5 text-small font-bold transition-colors duration-150 hover:bg-raise active:bg-raise"
+                        className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-ctl border-2 border-line-strong bg-chip px-3.5 py-1.5 text-small font-bold transition-colors duration-150 hover:bg-raise active:bg-raise"
                       >
                         <MessagesSquare aria-hidden className="size-4 flex-none" strokeWidth={2.4} />
                         <span className="min-w-0 break-words">{t("supportLink")}</span>
@@ -569,7 +569,7 @@ export function AskSite() {
                             <li key={source.href} className="min-w-0">
                               <Link
                                 href={source.href}
-                                className="inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full border-2 border-line bg-chip px-2.5 py-1 text-fine font-bold transition-colors duration-150 hover:border-line-strong"
+                                className="inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-ctl border-2 border-line bg-chip px-2.5 py-1 text-fine font-bold transition-colors duration-150 hover:border-line-strong"
                               >
                                 <FileText aria-hidden className="size-3.5 flex-none" strokeWidth={2.4} />
                                 <span className="min-w-0 truncate">{source.title}</span>
@@ -602,7 +602,7 @@ export function AskSite() {
           </div>
           </div>
 
-          <form onSubmit={submit} noValidate className="relative flex flex-none items-end gap-2 border-t-[3px] border-dotted border-line px-3 pt-2.5">
+          <form onSubmit={submit} noValidate className="relative flex flex-none items-end gap-2 border-t border-line-strong px-3 pt-2.5">
             {picking && (
               <div
                 ref={stickerPanel}
@@ -642,7 +642,7 @@ export function AskSite() {
               title={t("sendSticker")}
               aria-expanded={picking}
               aria-controls={`${uid}-stickers`}
-              className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-2 border-line-strong bg-chip text-ink transition-colors duration-150 hover:bg-raise active:bg-raise aria-expanded:bg-raise"
+              className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl border-2 border-line-strong bg-chip text-ink transition-colors duration-150 hover:bg-raise active:bg-raise aria-expanded:bg-raise"
             >
               <Smile aria-hidden className="size-5" strokeWidth={2.4} />
             </button>
@@ -671,7 +671,7 @@ export function AskSite() {
               disabled={idle || waitFor > 0}
               onMouseDown={(event) => event.preventDefault()}
               aria-label={waitFor > 0 ? t("waitLabel", { seconds: waitFor }) : t("send")}
-              className="action-edge relative inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full bg-action text-action-ink transition-transform duration-150 hover:brightness-110 active:scale-95 disabled:cursor-default disabled:bg-panel-edge disabled:text-muted disabled:shadow-none disabled:hover:brightness-100"
+              className="action-edge relative inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl bg-action text-action-ink transition-transform duration-150 hover:brightness-110 active:scale-95 disabled:cursor-default disabled:bg-panel-edge disabled:text-muted disabled:shadow-none disabled:hover:brightness-100"
             >
               {waitFor > 0 ? (
                 <>

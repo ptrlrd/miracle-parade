@@ -33,14 +33,16 @@
     "showFewer": "たたむ",
     "birthdayToday": "今日",
     "nextBirthday": "次",
-    "pageTitle": "Petit Planet Event Center：イベント・誕生日・季節・カウントダウン"
+    "pageTitle": "Petit Planet Event Center：イベント・誕生日・季節・カウントダウン",
+    "jump": "このページの内容"
   },
   "planet": {
     "setMine": "この星に住んでいる",
     "isMine": "自分の星",
     "showMine": "{name}で見つかるものだけを表示",
     "pick": "{planets}はどちらもホームの星で、片方にしかいない生き物もいます。あなたの星はどちら？",
-    "hideNote": "このお知らせを隠す"
+    "hideNote": "このお知らせを隠す",
+    "ask": "あなたの星はどちら？"
   },
   "account": {
     "admin": {
@@ -371,9 +373,11 @@
       "notAdmin": "このページは管理者専用です。そのほかの機能はアカウントページにあります。",
       "signIn": "管理者アカウントでサインインすると、このページを開けます。",
       "back": "アカウントに戻る"
-    }
+    },
+    "skip": "アカウントなしでサイトを使い続ける"
   },
   "news": {
+    "jump": "このページの内容",
     "lead": "Petit Planet 公式のお知らせをすべて新しい順に掲載。各記事に公式ページへのリンクがあり、一部には短い要約も付けています。",
     "official": "公式記事",
     "empty": "まだニュースがありません。",
@@ -392,28 +396,38 @@
       "view": "Xで見る"
     },
     "itemDescription": "{title}。Petit Planet 公式のお知らせ（公式記事へのリンク付き）。",
-    "readFull": "お知らせの全文は公式サイトでご覧ください。"
+    "readFull": "お知らせの全文は公式サイトでご覧ください。",
+    "takeTitle": "私たちの解説",
+    "keyDates": "主な日程（太平洋時間）",
+    "rewards": "報酬",
+    "related": "Miracle Parade の関連ページ",
+    "officialHeading": "公式投稿より",
+    "officialNote": "ゲームの運営チームが公開した元のお知らせです。日程やルールは公式の文面が基準になります。",
+    "readOfficialSite": "公式サイトで読む",
+    "intro": "{category}の公式お知らせ。{date}（太平洋時間）に公開。",
+    "older": "古い投稿",
+    "newer": "新しい投稿",
+    "allNews": "ニュース一覧",
+    "updated": "{date}に更新",
+    "coverAlt": "カバー画像：{title}",
+    "metaFallback": "{title}。{date}のプチプラネット公式お知らせ。"
   },
   "nav": {
+    "vignettes": "ヴィネット",
     "news": "ニュース",
     "calendar": "Event Center",
     "home": "ホーム",
     "neighbors": "ご近所さん",
     "npcs": "NPC",
+    "memos": "メモ",
+    "beat-boogie": "リズムdeトライ",
+    "gallery": "Omnidex",
     "furniture": "家具",
     "furniture-sets": "家具セット",
     "clothing": "服",
     "outfit-sets": "コーデセット",
     "recipes": "レシピ",
     "items": "アイテム",
-    "systems": "システム",
-    "data": "データ",
-    "images": "画像",
-    "guides": "Life Guide",
-    "tools": "ツール",
-    "search": "検索",
-    "language": "言語",
-    "gallery": "Omnidex",
     "starsea": "星の海",
     "currencies": "通貨",
     "islets": "スターランド",
@@ -421,7 +435,13 @@
     "shops": "ショップ",
     "market": "マーケット",
     "new": "新着",
+    "systems": "システム",
+    "images": "画像",
+    "guides": "ガイド",
+    "tools": "ツール",
     "changelog": "更新履歴",
+    "search": "検索",
+    "language": "言語",
     "wiki": "コミュニティページ",
     "browse": "さがす",
     "groups": {
@@ -433,107 +453,11 @@
       "community": "コミュニティ"
     },
     "tab": {
-      "gallery": "Omnidex"
+      "gallery": "Omnidex",
+      "starsea": "星の海",
+      "furniture": "家具"
     },
     "passport": "パスポート"
-  },
-  "common": {
-    "unknown": "不明",
-    "addThis": "追加する",
-    "yes": "はい",
-    "no": "いいえ",
-    "viewAll": "すべて見る",
-    "allDay": "終日",
-    "anySeason": "通年",
-    "anyWeather": "天気を問わない",
-    "addThisHint": "この値をご存じですか？サインインして追加できます。",
-    "curated": "手動で確認",
-    "fromGame": "ゲーム内データ",
-    "rarity": "レア度: 5段階中{count}",
-    "rarityUnknown": "レア度不明",
-    "tiers": {
-      "common": "普通",
-      "rare": "こだわり",
-      "stellar": "ステラ"
-    },
-    "copyCode": "コピー",
-    "codeCopied": "コピーしました"
-  },
-  "theme": {
-    "label": "テーマ",
-    "dark": "ダーク",
-    "light": "ライト",
-    "switchTo": "{theme}テーマに切り替える"
-  },
-  "shell": {
-    "skipToContent": "本文へスキップ",
-    "database": "データベース",
-    "community": "コミュニティ",
-    "more": "その他",
-    "moreTitle": "その他のページ",
-    "close": "閉じる",
-    "cancel": "キャンセル",
-    "searchPlaceholder": "ご近所さん、生き物、家具を検索...",
-    "searchTriggerLong": "Wiki を検索",
-    "searchRecent": "最近の検索",
-    "searchJump": "移動",
-    "searchPages": "ツールとページ",
-    "searchToolBadge": "ツール",
-    "searchPageBadge": "ページ",
-    "comingSoon": "近日公開",
-    "mainNav": "メインナビゲーション",
-    "quickNav": "クイックナビゲーション",
-    "devPreview": "開発プレビュー",
-    "footerExplore": "探す",
-    "footerCommunity": "コミュニティ",
-    "footerMade": "ファンによる、ファンのためのサイト。",
-    "searchClear": "検索をクリア",
-    "searchClearRecentLong": "最近の検索を消去",
-    "searchNoResults": "一致する項目がありません:",
-    "searchNoResultsHint": "短い言葉で試すか、カテゴリから探してみてください。",
-    "searchMore": "さらに{count}件表示",
-    "searchMatches": "{count}件一致",
-    "searchError": "現在検索を利用できません。もう一度お試しください。",
-    "searchLoading": "検索中",
-    "searchResultCount": "件",
-    "hintNavigate": "移動",
-    "hintOpen": "開く",
-    "hintClose": "閉じる",
-    "browseDatabase": "Wiki を見る",
-    "latestChanges": "最新のデータ更新",
-    "menu": "メニュー",
-    "sections": "セクション",
-    "footerNav": "サイト",
-    "stubEmptyGuides": "公開されたガイドはまだありません。",
-    "stubEmptyTools": "利用できるツールはまだありません。",
-    "changePatch": "パッチ {patch}",
-    "searchHint": "検索",
-    "planned": "予定している内容",
-    "meanwhile": "それまでは",
-    "changeColumnDate": "日付",
-    "phoneReset": "デイリーリセットまで{hours}時間{minutes}分",
-    "phoneUser": "{name}でログイン中",
-    "phoneContribute": "編集に参加",
-    "phoneAccount": "アカウント",
-    "phoneSignIn": "未ログイン",
-    "menuAbout": "このサイトについて",
-    "menuApi": "API",
-    "menuKofi": "Ko-fi",
-    "footerKofi": "Ko-fiで支援する",
-    "menuDiscord": "Discord",
-    "footerDiscord": "Discordに参加する",
-    "footerSocial": "Miracle Parade をフォロー",
-    "footerSocialOn": "{network} の Miracle Parade",
-    "footerGuides": "人気のガイド",
-    "footerArbor": "ルカの樹のレベル",
-    "footerVignettes": "ヴィネット",
-    "footerCodes": "交換コード",
-    "searchSeeAll": "「{query}」の検索結果をすべて見る",
-    "searchSubmit": "検索",
-    "searchPageLead": "Wiki のご近所さん、生き物、家具、レシピ、データ表をまとめて検索します。",
-    "searchPageEmpty": "名前を入力すると Wiki 全体を検索できます。",
-    "searchPageCount": "「{query}」の検索結果：{count}件",
-    "searchMoreIn": "{section}で一致するものをすべて見る"
   },
   "kinds": {
     "neighbor": "ご近所さん",
@@ -592,285 +516,6 @@
     "rain": "雨",
     "snow": "雪"
   },
-  "changeType": {
-    "added": "追加",
-    "updated": "更新",
-    "corrected": "修正",
-    "verified": "確認済み"
-  },
-  "notFound": {
-    "metaTitle": "ページが見つかりません",
-    "title": "星の海で迷子になりました",
-    "body": "このページは存在しないか、まだ確認されていない項目です。",
-    "home": "ホームに戻る",
-    "search": "データベースを検索",
-    "waysOut": "こちらもどうぞ",
-    "blueprints": "プラネタグラムに戻る"
-  },
-  "home": {
-    "heroLead": "Petit Planet のコミュニティ Wiki とデータベース。ご近所さん、生き物、家具、レシピ、スターシーの小惑星まで。",
-    "todayTitle": "今日のあなたの星",
-    "todayLead": "星の季節、天気、時刻を選ぶと、いま出会えるものが分かります。選んだ内容はこの端末に保存されます。",
-    "cardSwitch": "カードの表示",
-    "marketTitle": "今日のマーケット",
-    "marketLead": "あなたのサーバーで投稿された、作物の最高値と掲載の多いショップ商品です。",
-    "marketEmpty": "このサーバーにはまだ投稿がありません。最初にあなたの星を掲載してみましょう。",
-    "marketNone": "まだありません",
-    "season": "季節",
-    "time": "時刻",
-    "weather": "天気",
-    "clockFollowing": "端末の時計に合わせています",
-    "useClock": "端末の時計に戻す",
-    "outCount": "いま{count}件に出会えます。",
-    "seeAll": "すべて見る",
-    "showFewer": "たたむ",
-    "noneAvailable": "この条件で出会えるサンプルデータはありません。別の時刻や天気を試してください。",
-    "loading": "星の様子を確認中...",
-    "browseTitle": "Wiki を見る",
-    "pages": "{count}ページ",
-    "foundNote": "発見済み {count}",
-    "tileBlurb": {
-      "neighbors": "贈り物、誕生日",
-      "npcs": "バザール、ストーリー",
-      "furniture": "シリーズ、サイズ",
-      "clothing": "トップス、ぼうし、くつ",
-      "recipes": "素材",
-      "items": "道具、ギフトボックス、設計図",
-      "starsea": "環境、生き物",
-      "shops": "品ぞろえ、価格",
-      "market": "作物の価格、ショップ情報",
-      "calendar": "イベント、誕生日、季節",
-      "news": "公式のお知らせ",
-      "guides": "はじめかた、コツ",
-      "tools": "デイリートラッカー、お知らせ",
-      "changelog": "パッチごとの変更点",
-      "systems": "ゲームの各要素のしくみ",
-      "data": "ショップ、実績、なかよし度",
-      "currencies": "入手先と使い道",
-      "starsea-call": "プール、ガチャ、交換",
-      "islets": "生き物、特産品",
-      "furniture-sets": "セットの家具一覧",
-      "outfit-sets": "セットの衣装一覧",
-      "images": "絵文字、スタンプ、全アイコン",
-      "gallery": "魚、虫、作物、料理"
-    },
-    "neighborsAll": "ご近所さん全{count}人",
-    "npcsAll": "NPC全{count}人",
-    "updatesTitle": "最近の更新",
-    "updatesEmpty": "更新はまだありません。",
-    "allChanges": "すべての更新履歴",
-    "resetTitle": "デイリーリセット",
-    "resetIn": "デイリーリセットまでの時間",
-    "resetAt": "お使いのサーバーは毎日{time}に日付が変わります。",
-    "birthdayTitle": "次の誕生日",
-    "birthdayToday": "今日",
-    "birthdayTomorrow": "明日",
-    "birthdayIn": "{days}日後",
-    "loves": "大好き:",
-    "birthdayThen": "その次は{date}の<link>{name}</link>です。",
-    "noBirthdays": "誕生日の記録はまだありません。",
-    "helpTitle": "Wiki に協力する",
-    "helpBody": "編集機能を公開しました。Discord でサインインして、不足している情報の追加や間違いの修正ができます。",
-    "helpUnknown": "{count}ページに未記録の値があります。",
-    "helpComplete": "すべてのページの値が記録されています。",
-    "codesTitle": "交換コード",
-    "codesLead": "コードをタップすると公式サイトで交換できます。",
-    "codesMore": "交換の手順とコードの報告",
-    "bannersTitle": "開催中のスターシーコール",
-    "bannersMore": "仕組み",
-    "bannersNone": "現在開催中の期間限定プールはありません。",
-    "bannerDays": "残り{count}日",
-    "bannerHours": "残り{count}時間",
-    "bannerSoon": "まもなく終了",
-    "bannerUntil": "{date}まで",
-    "helpStart": "編集に参加する",
-    "trustLine": "数値はすべてリリース済みのゲームに基づき、プレイヤーが確認・修正しています。",
-    "trustLink": "データの正確さを保つしくみ",
-    "labelToday": "今日",
-    "labelBrowse": "カテゴリ",
-    "peopleTabs": "住民とNPC",
-    "heroSeason": "Petit Planetに{season}がやってきた。",
-    "heroToday": "今日のPetit Planet。",
-    "onlyIn": "{season, select, spring {春} summer {夏} autumn {秋} other {冬}}だけ",
-    "creatureCount": "{count, plural, other {#種の生き物}}",
-    "seasonGuide": "シーズンガイド",
-    "labelMore": "その他のページ",
-    "toolsAll": "ツール全{count}件",
-    "codesAll": "コード全{count}件",
-    "codesCount": "{count, plural, other {#件}}"
-  },
-  "browse": {
-    "searchLabel": "名前で絞り込む",
-    "clearSearch": "検索をクリア",
-    "sortLabel": "並び替え",
-    "viewLabel": "表示",
-    "viewGrid": "グリッド",
-    "viewList": "リスト",
-    "filters": "フィルター",
-    "filtersTitle": "結果を絞り込む",
-    "moreFilters": "その他のフィルター",
-    "fewerFilters": "フィルターを減らす",
-    "closeFilters": "フィルターを閉じる",
-    "clearAll": "すべてクリア",
-    "clearGroup": "クリア",
-    "activeFilters": "適用中のフィルター",
-    "searchChip": "検索",
-    "remove": "フィルターを外す",
-    "showResults": "結果を表示",
-    "emptyTitle": "一致する項目なし",
-    "emptyBody": "フィルターを外すか、別の言葉で検索してみてください。",
-    "nameColumn": "名前",
-    "details": "詳細を見る",
-    "countAll": "{noun} <n>{total}</n>件",
-    "countSome": "{noun} {total}件中 <n>{shown}</n>件",
-    "viewLine": "小惑星ごと",
-    "foundYes": "発見済み",
-    "foundNo": "未発見",
-    "moreOptions": "ほか{count}件",
-    "fewerOptions": "たたむ",
-    "stationEmpty": "まだ記録がありません",
-    "markColumn": "マーク",
-    "directories": {
-      "neighbors": {
-        "noun": "ご近所さん",
-        "intro": "引っ越してくるご近所さんたち。誕生日と大好きな贈り物がわかります。",
-        "searchPlaceholder": "ご近所さんを検索"
-      },
-      "npcs": {
-        "noun": "NPC",
-        "intro": "ギャラクシーバザールの司会者や店主、ご近所さんのストーリーで出会うキャラクターたち。どんな人で、どこで会えるかをまとめています。",
-        "searchPlaceholder": "NPCを検索"
-      },
-      "gallery": {
-        "noun": "図鑑"
-      },
-      "furniture": {
-        "noun": "家具",
-        "intro": "すべての家具をシリーズとカテゴリ別に。サイズと作り方がわかります。",
-        "searchPlaceholder": "家具を検索"
-      },
-      "clothing": {
-        "noun": "着",
-        "intro": "すべての服を種類別に。売値もわかります。",
-        "searchPlaceholder": "服を検索"
-      },
-      "recipes": {
-        "noun": "レシピ",
-        "intro": "レシピで作れるもの、必要な素材、覚え方がわかります。",
-        "searchPlaceholder": "レシピを検索"
-      },
-      "starsea": {
-        "noun": "小惑星",
-        "intro": "星の海の小惑星たち。環境、行き方、そこにいる生き物がわかります。",
-        "searchPlaceholder": "小惑星を検索"
-      },
-      "currencies": {
-        "noun": "種",
-        "intro": "プチプラネットのすべての通貨。使い道、使える場所、交換先がわかります。",
-        "searchPlaceholder": "通貨を検索"
-      },
-      "shops": {
-        "noun": "店",
-        "intro": "プチプラネットのすべてのショップ。店主、使える通貨、品ぞろえがわかります。",
-        "searchPlaceholder": "ショップを検索"
-      },
-      "starsea-call": {
-        "noun": "ラインナップ",
-        "intro": "プチプラネットの星海の呼び舟のすべてのラインナップ。出るもの、必要な笛、交換所の内容がわかります。",
-        "searchPlaceholder": "ラインナップを検索"
-      },
-      "furniture-sets": {
-        "noun": "セット",
-        "intro": "プチプラネットのすべての家具セット。セットに含まれる家具がすべてわかります。",
-        "searchPlaceholder": "家具セットを検索"
-      },
-      "outfit-sets": {
-        "noun": "セット",
-        "intro": "プチプラネットのすべてのコーデセット。セットに含まれる服がすべてわかります。",
-        "searchPlaceholder": "コーデセットを検索"
-      },
-      "items": {
-        "noun": "個",
-        "intro": "プチプラネットのすべての道具、ギフトボックス、設計図、農業用品。価格と中身がわかります。",
-        "searchPlaceholder": "アイテムを検索"
-      },
-      "islets": {
-        "noun": "スターランド",
-        "intro": "星の海のすべてのスターランド。種類、出現条件、そこで見つかる生き物や特産がわかります。",
-        "searchPlaceholder": "スターランドを検索"
-      }
-    },
-    "labels": {
-      "sortCatalog": "標準の並び順",
-      "sortName": "名前順",
-      "found": "発見",
-      "pronouns": "代名詞",
-      "galaxy": "銀河",
-      "birthday": "誕生日",
-      "birthdayMonth": "誕生月",
-      "loved": "大好き",
-      "liked": "好き",
-      "disliked": "苦手",
-      "type": "種類",
-      "rarity": "レア度",
-      "buyPrice": "買値",
-      "sellPrice": "売値",
-      "seasons": "季節",
-      "season": "季節",
-      "weather": "天気",
-      "hours": "活動時間",
-      "where": "出現場所",
-      "biome": "環境",
-      "set": "シリーズ",
-      "category": "カテゴリ",
-      "size": "サイズ",
-      "recipe": "レシピ",
-      "materials": "素材",
-      "sortNameDesc": "名前(降順)",
-      "sortPriceHigh": "売値(高い順)",
-      "sortPriceLow": "売値(安い順)",
-      "sortRarityHigh": "レア度(高い順)",
-      "sortRarityLow": "レア度(低い順)",
-      "sortBirthday": "誕生日(1月から)",
-      "sortMaterials": "素材が少ない順",
-      "sortCritters": "生き物が多い順",
-      "sortCrittersFew": "生き物が少ない順",
-      "sortPieces": "点数が多い順",
-      "sortPiecesFew": "点数が少ない順",
-      "unlock": "解放方法",
-      "growth": "成長",
-      "craftable": "クラフト可",
-      "crafts": "作れるもの",
-      "madeWith": "使う素材・食材",
-      "critters": "生き物",
-      "forage": "採集物",
-      "keeper": "店主",
-      "currencies": "通貨",
-      "status": "状態",
-      "cost": "必要なもの",
-      "pieceCount": "点数",
-      "pieceList": "セットの内容",
-      "countsAs": "食材の分類",
-      "dishType": "料理の種類"
-    },
-    "sortedAscending": "昇順で並び替え中",
-    "sortedDescending": "降順で並び替え中",
-    "notApplicable": "該当なし",
-    "growthDays": "{days, plural, other {#日}}",
-    "growthRegrows": "{days, plural, other {#日}}、再収穫可",
-    "pieceCount": "{count, plural, other {#点}}",
-    "notCraftable": "クラフト不可",
-    "hours": "{start}〜{end}",
-    "showMore": "もっと見る（残り{count}件）",
-    "metaTitles": {
-      "recipes": "レシピ一覧と材料"
-    },
-    "andMore": "ほか{count}か所",
-    "searchWiki": "wiki全体で「{q}」を検索",
-    "spentAt": "使い道：{place}",
-    "loadFailed": "全リストを読み込めなかったため、この結果は不完全かもしれません。",
-    "tryAgain": "もう一度試す"
-  },
   "biome": {
     "meadow": "草原",
     "forest": "森",
@@ -924,6 +569,42 @@
     "cooksInto": "使える料理",
     "cookedWith": "使える生き物"
   },
+  "changeType": {
+    "added": "追加",
+    "updated": "更新",
+    "corrected": "修正",
+    "verified": "確認済み"
+  },
+  "common": {
+    "unknown": "不明",
+    "yes": "はい",
+    "no": "いいえ",
+    "addThis": "追加する",
+    "addThisHint": "この値をご存じですか？サインインして追加できます。",
+    "curated": "手動で確認",
+    "fromGame": "ゲーム内データ",
+    "rarity": "レア度: 5段階中{count}",
+    "rarityUnknown": "レア度不明",
+    "tiers": {
+      "common": "普通",
+      "rare": "こだわり",
+      "stellar": "ステラ"
+    },
+    "viewAll": "すべて見る",
+    "allDay": "終日",
+    "anySeason": "通年",
+    "anyWeather": "天気を問わない",
+    "copyCode": "コピー",
+    "codeCopied": "コピーしました",
+    "showAllRows": "{count}行をすべて表示",
+    "showFewerRows": "表示する行を減らす"
+  },
+  "theme": {
+    "label": "テーマ",
+    "dark": "ダーク",
+    "light": "ライト",
+    "switchTo": "{theme}テーマに切り替える"
+  },
   "furnitureCategory": {
     "basic": "家具・ベーシック",
     "functional": "機能性",
@@ -974,7 +655,426 @@
     "encounter": "出会い",
     "other": "その他"
   },
+  "shell": {
+    "skipToContent": "本文へスキップ",
+    "mainNav": "メインナビゲーション",
+    "quickNav": "クイックナビゲーション",
+    "database": "データベース",
+    "community": "コミュニティ",
+    "more": "その他",
+    "moreTitle": "その他のページ",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "devPreview": "開発プレビュー",
+    "footerExplore": "探す",
+    "footerCommunity": "コミュニティ",
+    "footerMade": "ファンによる、ファンのためのサイト。",
+    "searchPlaceholder": "ご近所さん、生き物、家具を検索...",
+    "searchTriggerLong": "Wiki を検索",
+    "searchClear": "検索をクリア",
+    "searchRecent": "最近の検索",
+    "searchClearRecentLong": "最近の検索を消去",
+    "searchJump": "移動",
+    "searchPages": "ツールとページ",
+    "searchToolBadge": "ツール",
+    "searchPageBadge": "ページ",
+    "searchNoResults": "一致する項目がありません:",
+    "searchNoResultsHint": "短い言葉で試すか、カテゴリから探してみてください。",
+    "searchMore": "さらに{count}件表示",
+    "searchMatches": "{count}件一致",
+    "searchError": "現在検索を利用できません。もう一度お試しください。",
+    "searchLoading": "検索中",
+    "searchResultCount": "件",
+    "hintNavigate": "移動",
+    "hintOpen": "開く",
+    "hintClose": "閉じる",
+    "comingSoon": "近日公開",
+    "planned": "予定している内容",
+    "meanwhile": "それまでは",
+    "browseDatabase": "Wiki を見る",
+    "latestChanges": "最新のデータ更新",
+    "menu": "メニュー",
+    "sections": "セクション",
+    "footerNav": "サイト",
+    "stubEmptyGuides": "公開されたガイドはまだありません。",
+    "stubEmptyTools": "利用できるツールはまだありません。",
+    "changeColumnDate": "日付",
+    "changePatch": "パッチ {patch}",
+    "searchHint": "検索",
+    "phoneReset": "デイリーリセットまで{hours}時間{minutes}分",
+    "phoneUser": "{name}でログイン中",
+    "phoneContribute": "編集に参加",
+    "phoneAccount": "アカウント",
+    "phoneSignIn": "未ログイン",
+    "menuAbout": "このサイトについて",
+    "menuApi": "API",
+    "menuKofi": "Ko-fi",
+    "footerKofi": "Ko-fiで支援する",
+    "menuDiscord": "Discord",
+    "footerDiscord": "Discordに参加する",
+    "footerSocial": "Miracle Parade をフォロー",
+    "footerSocialOn": "{network} の Miracle Parade",
+    "footerGuides": "人気のガイド",
+    "footerArbor": "ルカの樹のレベル",
+    "footerCodes": "交換コード",
+    "searchSeeAll": "「{query}」の検索結果をすべて見る",
+    "searchSubmit": "検索",
+    "searchPageLead": "Wiki のご近所さん、生き物、家具、レシピ、データ表をまとめて検索します。",
+    "searchPageEmpty": "名前を入力すると Wiki 全体を検索できます。",
+    "searchPageCount": "「{query}」の検索結果：{count}件",
+    "searchMoreIn": "{section}で一致するものをすべて見る"
+  },
+  "serverError": {
+    "metaTitle": "問題が発生しました",
+    "title": "星に手が届きません",
+    "body": "いまはこのページを読み込めませんでした。しばらくしてからもう一度お試しください。",
+    "retry": "もう一度試す",
+    "home": "ホームに戻る"
+  },
+  "notFound": {
+    "metaTitle": "ページが見つかりません",
+    "title": "星の海で迷子になりました",
+    "body": "このページは存在しないか、まだ確認されていない項目です。",
+    "home": "ホームに戻る",
+    "search": "データベースを検索",
+    "waysOut": "こちらもどうぞ",
+    "blueprints": "プラネタグラムに戻る"
+  },
+  "stubs": {
+    "guides": {
+      "lead": "あなたの星での暮らしに役立つ、コミュニティ執筆のガイドです。まだメモを集めている段階で、今は棚が空です。",
+      "planned": {
+        "a": {
+          "title": "はじめに",
+          "body": "最初の数日: 何を植え、誰に会い、何のために貯めるべきか。"
+        },
+        "b": {
+          "title": "贈り物ガイド",
+          "body": "ご近所さんごとの大好き・好きな贈り物を、入手場所へのリンクつきで。"
+        },
+        "c": {
+          "title": "季節のチェックリスト",
+          "body": "季節が終わる前に捕る・育てる・採るもの。"
+        }
+      }
+    },
+    "tools": {
+      "lead": "データベースを使った小さな計算機やトラッカーです。元になるデータの確認が済み次第、公開します。",
+      "planned": {
+        "a": {
+          "title": "コレクショントラッカー",
+          "body": "見つけた生き物、作物、家具にチェックを入れて、ブラウザに保存。"
+        },
+        "b": {
+          "title": "クラフト計算機",
+          "body": "作りたい家具を選ぶと、必要な素材をひとつのリストにまとめます。"
+        },
+        "c": {
+          "title": "いま出会えるもの",
+          "body": "季節、天気、時間帯で生き物を絞り込んで、次のおでかけを計画。"
+        }
+      }
+    },
+    "changelog": {
+      "lead": "データベースとゲームの変更点を、パッチごとにたどれる履歴です。完全なタイムラインは準備中です。",
+      "planned": {
+        "a": {
+          "title": "パッチごとの年表",
+          "body": "各バージョンで追加・変更されたものを1ページにまとめます。"
+        },
+        "b": {
+          "title": "項目ごとの履歴",
+          "body": "値がいつ抽出され、手で修正され、ゲーム内で確認されたかが分かります。"
+        },
+        "c": {
+          "title": "フィード",
+          "body": "新しい項目や修正を、見に来なくても追えるようにします。"
+        }
+      }
+    }
+  },
+  "home": {
+    "heroLead": "Petit Planet のコミュニティ Wiki とデータベース。ご近所さん、生き物、家具、レシピ、スターシーの小惑星まで。",
+    "todayTitle": "今日のあなたの星",
+    "todayLead": "星の季節、天気、時刻を選ぶと、いま出会えるものが分かります。選んだ内容はこの端末に保存されます。",
+    "cardSwitch": "カードの表示",
+    "marketTitle": "今日のマーケット",
+    "marketLead": "あなたのサーバーで投稿された、作物の最高値と掲載の多いショップ商品です。",
+    "marketEmpty": "このサーバーにはまだ投稿がありません。最初にあなたの星を掲載してみましょう。",
+    "marketNone": "まだありません",
+    "season": "季節",
+    "time": "時刻",
+    "weather": "天気",
+    "clockFollowing": "端末の時計に合わせています",
+    "useClock": "端末の時計に戻す",
+    "outCount": "いま{count}件に出会えます。",
+    "seeAll": "すべて見る",
+    "showFewer": "たたむ",
+    "noneAvailable": "この条件で出会えるサンプルデータはありません。別の時刻や天気を試してください。",
+    "loading": "星の様子を確認中...",
+    "browseTitle": "Wiki を見る",
+    "pages": "{count}ページ",
+    "foundNote": "発見済み {count}",
+    "tileBlurb": {
+      "neighbors": "贈り物、誕生日",
+      "npcs": "バザール、ストーリー",
+      "memos": "ストーリーとご近所さんのメモ",
+      "gallery": "魚、虫、作物、料理",
+      "furniture": "シリーズ、サイズ",
+      "clothing": "トップス、ぼうし、くつ",
+      "recipes": "素材",
+      "items": "道具、ギフトボックス、設計図",
+      "starsea": "環境、生き物",
+      "shops": "品ぞろえ、価格",
+      "market": "作物の価格、ショップ情報",
+      "calendar": "イベント、誕生日、季節",
+      "news": "公式のお知らせ",
+      "guides": "はじめかた、コツ",
+      "tools": "デイリートラッカー、お知らせ",
+      "changelog": "パッチごとの変更点",
+      "systems": "ゲームの各要素のしくみ",
+      "currencies": "入手先と使い道",
+      "starsea-call": "プール、ガチャ、交換",
+      "islets": "生き物、特産品",
+      "furniture-sets": "セットの家具一覧",
+      "outfit-sets": "セットの衣装一覧",
+      "images": "絵文字、スタンプ、全アイコン"
+    },
+    "neighborsAll": "ご近所さん全{count}人",
+    "npcsAll": "NPC全{count}人",
+    "updatesTitle": "最近の更新",
+    "updatesEmpty": "更新はまだありません。",
+    "allChanges": "すべての更新履歴",
+    "resetTitle": "デイリーリセット",
+    "resetIn": "デイリーリセットまでの時間",
+    "resetAt": "お使いのサーバーは毎日{time}に日付が変わります。",
+    "birthdayTitle": "次の誕生日",
+    "birthdayToday": "今日",
+    "birthdayTomorrow": "明日",
+    "birthdayIn": "{days}日後",
+    "loves": "大好き:",
+    "birthdayThen": "その次は{date}の<link>{name}</link>です。",
+    "noBirthdays": "誕生日の記録はまだありません。",
+    "helpTitle": "Wiki に協力する",
+    "helpBody": "編集機能を公開しました。Discord でサインインして、不足している情報の追加や間違いの修正ができます。",
+    "helpUnknown": "{count}ページに未記録の値があります。",
+    "helpComplete": "すべてのページの値が記録されています。",
+    "codesTitle": "交換コード",
+    "codesLead": "コードをタップすると公式サイトで交換できます。",
+    "codesMore": "交換の手順とコードの報告",
+    "bannersTitle": "開催中のスターシーコール",
+    "bannersMore": "仕組み",
+    "bannersNone": "現在開催中の期間限定プールはありません。",
+    "bannerDays": "残り{count}日",
+    "bannerHours": "残り{count}時間",
+    "bannerSoon": "まもなく終了",
+    "bannerUntil": "{date}まで",
+    "helpStart": "編集に参加する",
+    "trustLine": "数値はすべてリリース済みのゲームに基づき、プレイヤーが確認・修正しています。",
+    "trustLink": "データの正確さを保つしくみ",
+    "labelToday": "今日",
+    "labelBrowse": "カテゴリ",
+    "peopleTabs": "住民とNPC",
+    "heroSeason": "Petit Planetに{season}がやってきた。",
+    "heroToday": "今日のPetit Planet。",
+    "onlyIn": "{season, select, spring {春} summer {夏} autumn {秋} other {冬}}だけ",
+    "creatureCount": "{count, plural, other {#種の生き物}}",
+    "seasonGuide": "シーズンガイド",
+    "labelMore": "その他のページ",
+    "toolsAll": "ツール全{count}件",
+    "codesAll": "コード全{count}件",
+    "codesCount": "{count, plural, other {#件}}"
+  },
+  "browse": {
+    "searchLabel": "名前で絞り込む",
+    "clearSearch": "検索をクリア",
+    "sortLabel": "並び替え",
+    "viewLabel": "表示",
+    "viewGrid": "グリッド",
+    "viewList": "リスト",
+    "viewTable": "表",
+    "filters": "フィルター",
+    "filtersTitle": "結果を絞り込む",
+    "moreFilters": "その他のフィルター",
+    "fewerFilters": "フィルターを減らす",
+    "closeFilters": "フィルターを閉じる",
+    "clearAll": "すべてクリア",
+    "clearGroup": "クリア",
+    "activeFilters": "適用中のフィルター",
+    "searchChip": "検索",
+    "remove": "フィルターを外す",
+    "showResults": "結果を表示",
+    "loadFailed": "全リストを読み込めなかったため、この結果は不完全かもしれません。",
+    "tryAgain": "もう一度試す",
+    "emptyTitle": "一致する項目なし",
+    "emptyBody": "フィルターを外すか、別の言葉で検索してみてください。",
+    "nameColumn": "名前",
+    "sortedAscending": "昇順で並び替え中",
+    "sortedDescending": "降順で並び替え中",
+    "notApplicable": "該当なし",
+    "details": "詳細を見る",
+    "countAll": "{noun} <n>{total}</n>件",
+    "countSome": "{noun} {total}件中 <n>{shown}</n>件",
+    "growthDays": "{days, plural, other {#日}}",
+    "growthRegrows": "{days, plural, other {#日}}、再収穫可",
+    "pieceCount": "{count, plural, other {#点}}",
+    "notCraftable": "クラフト不可",
+    "hours": "{start}〜{end}",
+    "viewLine": "小惑星ごと",
+    "foundYes": "発見済み",
+    "foundNo": "未発見",
+    "moreOptions": "ほか{count}件",
+    "fewerOptions": "たたむ",
+    "stationEmpty": "まだ記録がありません",
+    "markColumn": "マーク",
+    "directories": {
+      "neighbors": {
+        "noun": "ご近所さん",
+        "intro": "引っ越してくるご近所さんたち。誕生日と大好きな贈り物がわかります。",
+        "searchPlaceholder": "ご近所さんを検索"
+      },
+      "npcs": {
+        "noun": "NPC",
+        "intro": "ギャラクシーバザールの司会者や店主、ご近所さんのストーリーで出会うキャラクターたち。どんな人で、どこで会えるかをまとめています。",
+        "searchPlaceholder": "NPCを検索"
+      },
+      "gallery": {
+        "noun": "図鑑"
+      },
+      "furniture": {
+        "noun": "家具",
+        "intro": "すべての家具をシリーズとカテゴリ別に。サイズと作り方がわかります。",
+        "searchPlaceholder": "家具を検索"
+      },
+      "clothing": {
+        "noun": "着",
+        "intro": "すべての服を種類別に。売値もわかります。",
+        "searchPlaceholder": "服を検索"
+      },
+      "recipes": {
+        "noun": "レシピ",
+        "intro": "レシピで作れるもの、必要な素材、覚え方がわかります。",
+        "searchPlaceholder": "レシピを検索"
+      },
+      "starsea": {
+        "noun": "小惑星",
+        "intro": "星の海の小惑星たち。環境、行き方、そこにいる生き物がわかります。",
+        "searchPlaceholder": "小惑星を検索"
+      },
+      "currencies": {
+        "noun": "種",
+        "intro": "プチプラネットのすべての通貨。使い道、使える場所、交換先がわかります。",
+        "searchPlaceholder": "通貨を検索"
+      },
+      "shops": {
+        "noun": "店",
+        "intro": "プチプラネットのすべてのショップ。店主、使える通貨、品ぞろえがわかります。",
+        "searchPlaceholder": "ショップを検索"
+      },
+      "starsea-call": {
+        "noun": "ラインナップ",
+        "intro": "プールを選んでコールを数え、手に入るものと交換所での価格を確認できます。回数はこのブラウザにだけ保存されます。",
+        "searchPlaceholder": "ラインナップを検索"
+      },
+      "furniture-sets": {
+        "noun": "セット",
+        "intro": "プチプラネットのすべての家具セット。セットに含まれる家具がすべてわかります。",
+        "searchPlaceholder": "家具セットを検索"
+      },
+      "outfit-sets": {
+        "noun": "セット",
+        "intro": "プチプラネットのすべてのコーデセット。セットに含まれる服がすべてわかります。",
+        "searchPlaceholder": "コーデセットを検索"
+      },
+      "items": {
+        "noun": "個",
+        "intro": "プチプラネットのすべての道具、ギフトボックス、設計図、農業用品。価格と中身がわかります。",
+        "searchPlaceholder": "アイテムを検索"
+      },
+      "islets": {
+        "noun": "スターランド",
+        "intro": "星の海のすべてのスターランド。種類、出現条件、そこで見つかる生き物や特産がわかります。",
+        "searchPlaceholder": "スターランドを検索"
+      }
+    },
+    "labels": {
+      "sortCatalog": "標準の並び順",
+      "sortName": "名前順",
+      "sortNameDesc": "名前(降順)",
+      "found": "発見",
+      "sortPriceHigh": "売値(高い順)",
+      "sortPriceLow": "売値(安い順)",
+      "sortRarityHigh": "レア度(高い順)",
+      "sortRarityLow": "レア度(低い順)",
+      "sortBirthday": "誕生日(1月から)",
+      "sortMaterials": "素材が少ない順",
+      "sortCritters": "生き物が多い順",
+      "sortCrittersFew": "生き物が少ない順",
+      "sortPieces": "点数が多い順",
+      "sortPiecesFew": "点数が少ない順",
+      "pronouns": "代名詞",
+      "galaxy": "銀河",
+      "birthday": "誕生日",
+      "birthdayMonth": "誕生月",
+      "loved": "大好き",
+      "liked": "好き",
+      "disliked": "苦手",
+      "unlock": "解放方法",
+      "type": "種類",
+      "rarity": "レア度",
+      "buyPrice": "買値",
+      "sellPrice": "売値",
+      "seasons": "季節",
+      "season": "季節",
+      "weather": "天気",
+      "hours": "活動時間",
+      "where": "出現場所",
+      "biome": "環境",
+      "growth": "成長",
+      "set": "シリーズ",
+      "category": "カテゴリ",
+      "size": "サイズ",
+      "recipe": "レシピ",
+      "craftable": "クラフト可",
+      "crafts": "作れるもの",
+      "materials": "素材",
+      "madeWith": "使う素材・食材",
+      "critters": "生き物",
+      "forage": "採集物",
+      "keeper": "店主",
+      "currencies": "通貨",
+      "status": "状態",
+      "cost": "必要なもの",
+      "pieceCount": "点数",
+      "pieceList": "セットの内容",
+      "countsAs": "食材の分類",
+      "dishType": "料理の種類",
+      "skins": "スキン",
+      "skinOf": "スキンの対象",
+      "color": "色",
+      "material": "素材",
+      "style": "スタイル",
+      "kind": "ゲーム内の分類",
+      "request": "ハウス依頼",
+      "sortOmnidex": "Omnidex順"
+    },
+    "showMore": "もっと見る（残り{count}件）",
+    "metaTitles": {
+      "recipes": "レシピ一覧と材料"
+    },
+    "andMore": "ほか{count}か所",
+    "searchWiki": "wiki全体で「{q}」を検索",
+    "spentAt": "使い道：{place}",
+    "skinCount": "{count, plural, other {#種類のスキン}}",
+    "skinOf": "{name}のスキン",
+    "requestOption": {
+      "potted": "鉢植えの依頼",
+      "table": "テーブルの依頼"
+    },
+    "showPhoneMore": "さらに{count}件を表示"
+  },
   "detail": {
+    "breadcrumb": "パンくずリスト",
     "details": "詳細",
     "notes": "メモ",
     "pronouns": "代名詞",
@@ -985,22 +1085,12 @@
     "category": "カテゴリ",
     "buyPrice": "買値",
     "sellPrice": "売値",
-    "set": "シリーズ",
-    "size": "サイズ",
-    "biome": "環境",
-    "season": "季節",
-    "time": "時刻",
-    "weather": "天気",
-    "lovedGifts": "大好きな贈り物",
-    "loves": "大好き",
-    "likedGifts": "好きな贈り物",
-    "dislikedGifts": "苦手な贈り物",
-    "previous": "前へ",
-    "next": "次へ",
-    "breadcrumb": "パンくずリスト",
     "seedPrice": "種の値段",
     "growthTime": "成長日数",
     "regrows": "再収穫",
+    "set": "シリーズ",
+    "size": "サイズ",
+    "biome": "環境",
     "materialCount": "素材",
     "day": "日",
     "days": "日",
@@ -1016,14 +1106,24 @@
       "planetoid": "行き方",
       "currency": "入手方法"
     },
+    "season": "季節",
+    "time": "時刻",
+    "weather": "天気",
     "learnedFrom": "入手元",
+    "craftIt": "作り方",
     "cookedIn": "調理器具",
     "makes": "作れるもの",
     "noMaterials": "素材はまだ記録されていません。",
     "notCraftable": "このアイテムのレシピはまだ記録されていません。",
     "growIn": "植える季節",
+    "lovedGifts": "大好きな贈り物",
+    "loves": "大好き",
+    "likedGifts": "好きな贈り物",
+    "dislikedGifts": "苦手な贈り物",
     "noGifts": "贈り物の好みはまだ記録されていません。",
     "pager": "このカテゴリの前後",
+    "previous": "前へ",
+    "next": "次へ",
     "where": "場所",
     "fishGroup": "魚",
     "bugGroup": "虫",
@@ -1034,7 +1134,6 @@
     "tabHistory": "履歴",
     "tabEdit": "編集",
     "tabPlanned": "準備中、まだ使えません",
-    "contents": "目次",
     "extras": "その他の情報",
     "formula": "{name}の材料",
     "availability": "出現",
@@ -1119,7 +1218,8 @@
       "clothingSet": "<b>{name}</b>は<set></set>セットの{noun}です。",
       "forageTree": "<b>{name}</b>は<tree></tree>から落ちます。",
       "planetoidTerrain": "<b>{name}</b>は{terrain}の星で、名物の果物は{fruit}です。",
-      "planetoidStart": "最初に選べる2つの星のひとつです。"
+      "planetoidStart": "最初に選べる2つの星のひとつです。",
+      "skin": "{name}は<tool></tool>の見た目を変えるスキンです。"
     },
     "critterNoun": {
       "fish": "魚",
@@ -1129,6 +1229,7 @@
     "added": "追加",
     "community": "コミュニティ追加",
     "view3d": "3Dで見る",
+    "expandModel": "拡大",
     "viewPicture": "画像に戻す",
     "tryOn": "試着する",
     "openStudio": "My Lookで開く",
@@ -1173,6 +1274,32 @@
       "hair": "髪型",
       "face": "フェイスアイテム",
       "other": "服飾アイテム"
+    },
+    "onThisPage": "このページの内容",
+    "skins": "スキン",
+    "skinOf": "スキンの対象",
+    "otherSkins": "ほかの{tool}のスキン",
+    "skinReward": "Omnidex報酬：{category} {count}",
+    "skinTitle": "{name}（{tool}のスキン）",
+    "gameInfo": {
+      "color": "色",
+      "material": "素材",
+      "style": "スタイル",
+      "sources": "入手方法",
+      "footprint": "占有面積",
+      "footprintValue": "{w} × {h} マス",
+      "sourcePrice": "{source}：{price} {currency}",
+      "loves": "お気に入り",
+      "likes": "好き",
+      "dislikes": "嫌い",
+      "houseBuy": "グレンで購入 · {price} 生地",
+      "houseCraft": "工作台で作る",
+      "houseHandedOver": "アイテムはお隣さんに渡され、消費されます。",
+      "houseSeeAll": "条件を満たす{count}件をすべて見る",
+      "houseConflict": "ゲーム内のテキストとデータが食い違っています。ここではクエストが確認する内容を載せています。",
+      "inGame": "ゲーム内の説明",
+      "seasonEndTitle": "シーズン終了時",
+      "seasonEndConverts": "残ったものは{currency}に変わります。"
     }
   },
   "plate": {
@@ -1182,59 +1309,6 @@
     "unmarkFound": "{name}は発見済みです。マークを外す",
     "foundLabel": "発見済み",
     "planned": "予定"
-  },
-  "stubs": {
-    "guides": {
-      "lead": "あなたの星での暮らしに役立つ、コミュニティ執筆のガイドです。まだメモを集めている段階で、今は棚が空です。",
-      "planned": {
-        "a": {
-          "title": "はじめに",
-          "body": "最初の数日: 何を植え、誰に会い、何のために貯めるべきか。"
-        },
-        "b": {
-          "title": "贈り物ガイド",
-          "body": "ご近所さんごとの大好き・好きな贈り物を、入手場所へのリンクつきで。"
-        },
-        "c": {
-          "title": "季節のチェックリスト",
-          "body": "季節が終わる前に捕る・育てる・採るもの。"
-        }
-      }
-    },
-    "tools": {
-      "lead": "データベースを使った小さな計算機やトラッカーです。元になるデータの確認が済み次第、公開します。",
-      "planned": {
-        "a": {
-          "title": "コレクショントラッカー",
-          "body": "見つけた生き物、作物、家具にチェックを入れて、ブラウザに保存。"
-        },
-        "b": {
-          "title": "クラフト計算機",
-          "body": "作りたい家具を選ぶと、必要な素材をひとつのリストにまとめます。"
-        },
-        "c": {
-          "title": "いま出会えるもの",
-          "body": "季節、天気、時間帯で生き物を絞り込んで、次のおでかけを計画。"
-        }
-      }
-    },
-    "changelog": {
-      "lead": "データベースとゲームの変更点を、パッチごとにたどれる履歴です。完全なタイムラインは準備中です。",
-      "planned": {
-        "a": {
-          "title": "パッチごとの年表",
-          "body": "各バージョンで追加・変更されたものを1ページにまとめます。"
-        },
-        "b": {
-          "title": "項目ごとの履歴",
-          "body": "値がいつ抽出され、手で修正され、ゲーム内で確認されたかが分かります。"
-        },
-        "c": {
-          "title": "フィード",
-          "body": "新しい項目や修正を、見に来なくても追えるようにします。"
-        }
-      }
-    }
   },
   "editor": {
     "title": "編集に参加",
@@ -1524,18 +1598,6 @@
       "title": "編集",
       "body": "ウィキに加えた変更は公開され、Discordのユーザー名が表示されます。"
     },
-    "api": {
-      "title": "レート制限",
-      "body": "不正利用を防ぐため、サーバーはネットワークアドレスごとのリクエスト数を1分単位で数えています。通常のサーバーログにも、アドレスが短期間記録されることがあります。"
-    },
-    "none": {
-      "title": "第三者への提供",
-      "body": "あなたに関する情報を販売することはありません。アクセス統計は上記のとおりGoogleが処理しますが、それはアクセス解析がオンのときだけです。トリクシーがサイトの内容から答えられない質問は、「トリクシーに聞く」の項にあるとおり外部のAI事業者に送られます。それ以外の情報を誰かと共有することはありません。"
-    },
-    "removal": {
-      "title": "削除",
-      "body": "Miracle ParadeのDiscordサーバーで管理者に依頼すれば、アカウントを削除します。"
-    },
     "friendCard": {
       "title": "Yoohoo",
       "body": "フレンドカードには入力した内容が保存され、期限が切れるか自分で削除するまで公開されます。"
@@ -1545,8 +1607,8 @@
       "body": "コードと募集の掲示板への投稿には入力した内容が保存され、掲載期限が切れるか自分で削除するまで公開されます。"
     },
     "tradeBoard": {
-      "title": "トレード掲示板",
-      "body": "トレードの掲載には、投稿したアイテム、数量、価格、サーバー、星空コード、メモが保存され、7日後に期限が切れるか自分で削除するまで公開されます。Discordの名前は表示されません。"
+      "title": "マーケットのトレード",
+      "body": "マーケットの「トレード」タブの掲載には、投稿したアイテム、数量、価格、サーバー、星空コード、メモが保存され、7日後に期限が切れるか自分で削除するまで公開されます。Discordの名前は表示されません。報告は送信者を特定できない形で保存され、名前は残りません。"
     },
     "questions": {
       "title": "質問掲示板",
@@ -1568,6 +1630,18 @@
       "title": "トリクシーに聞く",
       "body": "「トリクシーに聞く」に入力された質問は、よくある質問にすぐ答えられるよう、質問者を特定できる情報なしで回答と一緒に保存されます。ほとんどの回答は、このサイトのページや保存済みの回答からそのまま作られます。それで答えられない場合は、質問の文章とこのサイトのページの抜粋が外部のAI事業者に送られ、そこで回答が作成されます。名前、アカウント、住所などの個人情報は一緒に送られません。チャットには個人情報を入力しないでください。各質問とその回答は、チャットごとのランダムなIDとともに最長1年間保存されます。あなたを特定できる情報は含まれず、サイトに足りない内容を把握するために使います。回答は報告できます。選んだ理由と任意のメモは、個人を特定する情報なしでその質問と一緒に保存されます。メモに個人情報を書かないでください。"
     },
+    "api": {
+      "title": "レート制限",
+      "body": "不正利用を防ぐため、サーバーはネットワークアドレスごとのリクエスト数を1分単位で数えています。通常のサーバーログにも、アドレスが短期間記録されることがあります。"
+    },
+    "none": {
+      "title": "第三者への提供",
+      "body": "あなたに関する情報を販売することはありません。アクセス統計は上記のとおりGoogleが処理しますが、それはアクセス解析がオンのときだけです。トリクシーがサイトの内容から答えられない質問は、「トリクシーに聞く」の項にあるとおり外部のAI事業者に送られます。それ以外の情報を誰かと共有することはありません。"
+    },
+    "removal": {
+      "title": "削除",
+      "body": "Miracle ParadeのDiscordサーバーで管理者に依頼すれば、アカウントを削除します。"
+    },
     "blueprints": {
       "title": "プラネタグラム"
     },
@@ -1588,12 +1662,8 @@
         "title": "画像つきの項目",
         "body": "ご近所さん、生き物、家具、服、レシピ、小惑星のそれぞれにページがあります。"
       },
-      "data": {
-        "title": "データ表",
-        "body": "ショップ、実績、サイズなど、並べ替えや検索ができる一覧です。"
-      },
       "guides": {
-        "title": "Life Guide",
+        "title": "ガイド",
         "body": "はじめての人にも、やり込みたい人にも役立つ、プレイヤーによるガイドです。"
       },
       "dailies": {
@@ -1638,6 +1708,7 @@
     "write": "ガイドを書く",
     "empty": "まだガイドは公開されていません。最初の1本を書いてみませんか。",
     "updated": "{date} 更新",
+    "readMinutes": "読了 約{minutes}分",
     "by": "執筆: {names}",
     "contents": "目次",
     "noBody": "このガイドにはまだ本文がありません。",
@@ -1663,13 +1734,6 @@
     "qaCount": "{total}件中{shown}件の質問"
   },
   "data": {
-    "lead": "ゲーム全体を引ける大きな早見表です。ショップの品ぞろえと価格、実績、なかよし度の数値など。すべて公開APIでも取得できます。",
-    "empty": "データ表はまだありません。",
-    "rows": "{count}行",
-    "description": "{game}の{name}：{count}行の表。",
-    "source": "この表は{count}行です。",
-    "json": "この表をJSONで取得",
-    "sections": "セクション",
     "filter": "この表を絞り込む",
     "shownAll": "{total}行",
     "shownSome": "{total}行中{shown}行",
@@ -1678,7 +1742,6 @@
     "clearFilter": "絞り込みを解除",
     "duplicateGives": "重複時の{currency}",
     "showMore": "もっと見る（残り{count}件）",
-    "onEntry": "データ表での記載",
     "seeTable": "表で見る",
     "anyTime": "時間を問わず",
     "chapter": "第{n}章",
@@ -1692,27 +1755,19 @@
       "furniture-sets": "同じセットの家具",
       "outfit-sets": "同じセットのアイテム"
     },
-    "groups": {
-      "neighbors": "ご近所さん",
-      "creatures": "生き物と図鑑",
-      "farming": "農業と料理",
-      "home": "家とおしゃれ",
-      "starsea": "星の海と季節",
-      "shops": "ショップとアイテム",
-      "activities": "やること",
-      "more": "その他"
+    "tableTitle": {
+      "farming": "作物の等級の出やすさ"
     },
     "dishPriceLow": "最低売値",
     "dishPriceHigh": "最高売値",
     "dishPriceNote": "料理の売値はだいたい材料の売値の合計になるため、各料理にはふつうの材料から「大きな」材料までで作ったときの最低と最高の合計を、熟練度ボーナスを含めずに載せています。至高の宴の売値は固定です。",
-    "items": "{count}点",
-    "filterTables": "表を絞り込む",
-    "filterTablesPlaceholder": "名前やテーマで絞り込む",
-    "noTableMatch": "「{query}」に一致する表はありません。",
-    "tableTitle": {
-      "farming": "作物の等級の出やすさ"
-    },
-    "jumpTo": "{count}個のセクションへ移動"
+    "favoredBy": "{color}の植物の近くで出やすい",
+    "greenmarket": "青果市",
+    "range": "{low}〜{high}"
+  },
+  "creatureSizes": {
+    "title": "共通スケールでのサイズ",
+    "chartLink": "サイズ表をすべて見る"
   },
   "install": {
     "title": "Miracle Paradeをホーム画面に追加",
@@ -1726,6 +1781,17 @@
     "install": "追加する",
     "iosShareOther": "ブラウザのアドレスバーかメニューの<b>共有</b> <icon></icon> をタップ",
     "link": "ホーム画面に追加"
+  },
+  "vignettes": {
+    "pageLink": "ヴィネット一覧を開く",
+    "jumpTo": "グループへ移動",
+    "pieces": "{count}点",
+    "title": "ヴィネット",
+    "pageTitle": "ヴィネット：すべてのセット、必要なものと置き場所",
+    "lead": "ヴィネットは、ヴィネットアプリの小さな屋外シーンです。星の上でセット用のエリアに合う場所を選び、記載のアイテムを置いて、配置のルールに従います。1つごとにトレイルがもらえ、デコ力が上がり、新しい生き物が来ることもあります。タイルを開くと必要なものが見られます。",
+    "guideLink": "ヴィネットのガイドを読む",
+    "stars": "{count, plural, other {星#}}",
+    "starsShort": "{count, plural, other {星#}}"
   },
   "daily": {
     "pageTitle": "デイリートラッカー",
@@ -1791,7 +1857,8 @@
         "title": "今期の買取作物をチェック",
         "hint": "スターマーケットで。"
       }
-    }
+    },
+    "taskListsJump": "タスクリストへ移動"
   },
   "toolsPage": {
     "title": "ツール",
@@ -1813,10 +1880,6 @@
       "calendar": {
         "title": "Event Center",
         "body": "イベント、カウントダウン、誕生日、季節、マーケットの期間。"
-      },
-      "data": {
-        "title": "データ表",
-        "body": "ショップ、実績、サイズなど。"
       },
       "systems": {
         "title": "ゲームのシステム",
@@ -1855,10 +1918,6 @@
         "title": "アイテム検索",
         "body": "アイテム名を入力すると、入手場所と使い道がわかります。"
       },
-      "profit": {
-        "title": "売上計算機",
-        "body": "捕まえた生き物、作物、採集物、料理の売値を合計します。作物は青果市のレートで計算できます。"
-      },
       "crafting": {
         "title": "クラフト計算機",
         "body": "家具、シリーズまるごと、料理を選ぶと、必要な素材が1つのリストにまとまります。"
@@ -1871,17 +1930,13 @@
         "title": "コードと募集の掲示板",
         "body": "ほかのプレイヤーのイベント招待、メンバー募集。"
       },
-      "tradeBoard": {
-        "title": "トレード掲示板",
-        "body": "プレイヤーが売りたいもの・探しているものと、連絡用の星空コード。"
-      },
       "questions": {
         "title": "質問掲示板",
         "body": "ゲームについてプレイヤー同士で質問したり答えたりできます。"
       },
       "market": {
         "title": "マーケット",
-        "body": "作物を高く買い取る星や、欲しいグレンマートの商品を売っている星を探せます。自分の星も掲載できます。"
+        "body": "作物を高く買い取る星や、欲しいグレンマートの商品を売っている星を探せます。自分の星の掲載や、プレイヤー同士のアイテムトレードもできます。"
       },
       "discord": {
         "title": "Discordボット",
@@ -1894,10 +1949,6 @@
       "arbor": {
         "title": "ルカの樹プランナー",
         "body": "次の解放までに必要なルカと、そこまでの各レベルがわかります。"
-      },
-      "recipeFinder": {
-        "title": "レシピ検索",
-        "body": "持っているものを選ぶと、作れる料理やクラフト、あと食材1つで作れるものがわかります。"
       },
       "neighborPlanner": {
         "title": "ご近所さんプランナー",
@@ -1921,49 +1972,10 @@
     }
   },
   "systems": {
-    "lead": "ゲームの要素ごとに1ページずつ用意しました。しくみの説明、関連するガイド、計算機やトラッカー、もとになるデータ表をまとめて見られます。",
     "guides": "ガイド",
     "tools": "計算機とトラッカー",
     "sections": "データベースで見る",
-    "tables": "データ表",
-    "partOf": "関連システム：",
-    "fromData": "ゲームのシステムごとに表を見る",
-    "count": {
-      "tables": "表{count}件",
-      "guides": "ガイド{count}件",
-      "tools": "ツール{count}件"
-    },
     "items": {
-      "catching": {
-        "name": "生き物を捕まえる",
-        "blurb": "釣り、虫とり、海辺の生き物。",
-        "body": "どの魚、虫、海辺の生き物に出会えるかは、時間帯、季節、天気によって変わります。捕まえた生き物の星の数（1〜3）は、その生き物の最小サイズと最大サイズの間のどこにあたるかで決まり、ほとんどの場合は最小に近いサイズになります。魚は魚影の大きさと釣り上げる難しさにも違いがあり、虫と海辺の生き物には種類ごとの難易度があります。"
-      },
-      "omni-gallery": {
-        "name": "万象館と万象フォリオ",
-        "blurb": "万象館への寄付と万象フォリオ。",
-        "body": "万象館はモルスが運営する博物館で、捕まえた生き物を寄付すると水族館か自然館に展示されます。万象フォリオはコレクション図鑑で、新しい生き物、植物、料理、家具、服を手に入れるたびに項目が増え、スコアが上がります。スコアによってアーキビストのランクが決まり、カテゴリごとに決まった収集数で報酬がもらえます。"
-      },
-      "farming": {
-        "name": "農業",
-        "blurb": "作物、木、肥料、コンポスター。",
-        "body": "農業は、星から市場へ作物を届ける仕事です。種をまき、収穫まで世話をして、採れたものを売ります。攻略では毎日の流れを、収益計算機では作物ごとの稼ぎを、データ表では各等級を決める数値を確認できます。"
-      },
-      "flowers": {
-        "name": "花",
-        "blurb": "花の交配と花色。",
-        "body": "同じ種類の花2本から、新しい色の花が生まれることがあります。種で買える色もあれば、ほかの色を交配しないと手に入らない色もあります。花の交配ツールでは、ほしい色のためにどの種を買い、何を一緒に植えればよいかがわかります。"
-      },
-      "cooking": {
-        "name": "料理",
-        "blurb": "料理と料理の種類。",
-        "body": "料理は調理台で作ります。シェフレベルと料理ごとの上達度があり、料理の種類ごとに至高の宴があります。食事で効果が得られることもあり、料理の表にはゲーム内に名前があるものを載せています。"
-      },
-      "crafting": {
-        "name": "クラフト",
-        "blurb": "工作台での家具作りとクリエイトカード。",
-        "body": "クリエイトカードには、1枚につき家具1つ分の作り方と必要な素材が記録されています。素材がそろったら、工作台で家具を作ります。スマホのカード集には集めたクリエイトカードが収録され、セットごとに眺めたり、完成予想図や入手方法を確認したりできます。"
-      },
       "neighbors": {
         "name": "ご近所さん",
         "blurb": "好感度、贈り物、リクエスト、過ごし方、記念ギフト。",
@@ -1974,45 +1986,15 @@
         "blurb": "家のアップグレード、住宅評価、ヴィネット、家具の染色。",
         "body": "より大きな家はルミーマートのハウジングサービスで注文し、家が大きくなると倉庫の容量も増えます。家が小さなコテージになると住宅評価を依頼でき、家の中の家具の数、色やスタイルや素材のそろい具合、レア度、どのセットの家具かが見られます。より大きな家を注文するには高い星レベルが必要で、持っている家具は工作台でカラー缶を使って色を変えられます。"
       },
-      "appearance": {
-        "name": "おしゃれ",
-        "blurb": "コーデ、髪型、ヘアカラー。",
-        "body": "クローゼットでは服が名前つきのセットにまとめられていて、髪型や目の形がついてくるセットもあります。スペルサロンでは2色の花の組み合わせを髪色と交換でき、花は全体の髪色を、スペルバブルはハイライトカラーを染めます。My Lookでは、服やコーデセットを3Dで試着できます。"
-      },
       "starsea-voyage": {
         "name": "星の海の旅",
         "blurb": "星の海の航海、スターランド、同行者。",
         "body": "スターランドは、星の海の旅の途中で上陸する小さな島です。星の海の3つのエリアにそれぞれ12か所あり、船を泊めるにはスターアンカーが必要です。スターランドごとに注目の生き物と特産があり、連れて行くご近所さんはそれぞれ得意な採集スキルを持っています。"
       },
-      "starsea-call": {
-        "name": "星海の呼び舟",
-        "blurb": "星海の呼び舟のラインナップ、抽選、交換所。",
-        "body": "星海の呼び舟は、このゲームのガチャです。1回につきキュリオの海笛1個で引くラインナップではセットのアイテムが直接出て、重複した場合はキュリオクローズかキュリオブロックに変わります。1回につき海笛1個で引くラインナップでは、交換所でアイテムと交換するためのステラヤーンかブロックが出て、10回に1回以上は20個以上のまとまりが出ます。"
-      },
-      "luca-arbor": {
-        "name": "ルカの樹",
-        "blurb": "ルカの樹とそのレベル、ルカの実。",
-        "body": "ルカの樹には43個の成長ノードがあり、ルカを使って育てるたびに星に新しい要素が解放されます。ルカの実は、ルカの樹の枠にセットして星の一部の見た目を変えるアイテムで、草地、川、砂浜、崖、岩礁、空を変えられます。同じ種類の変化で有効にできる実は一度に1つだけで、多くはご近所さん記念ギフトで手に入ります。"
-      },
-      "weather-and-seasons": {
-        "name": "天気と季節",
-        "blurb": "天気、季節、シーズンイベント。",
-        "body": "星にある気象時計で、天気と天気予報を確認できます。ゲームは毎日「一日の種類」を1つ選び、それによって1時間ごとの天気が決まります。雪見シーズンのようなシーズンイベントでは、専用の星の海のエリア、シーズン限定のご近所さん、記念ギフトが登場します。"
-      },
       "money": {
         "name": "お金とショップ",
         "blurb": "コイン、そのほかの通貨、ショップ。",
         "body": "コインはふだん使うお金で、捕まえたもの、育てたもの、作った料理を売って稼ぎ、グレンマートのほとんどの買い物に使います。ほかのショップにはそれぞれの通貨があり、ルミーマートはトレイル、スターマーケットの賞品交換所はマーケットゼリー、ご近所クローゼットはご近所さんの服コインで買い物をします。日替わりの棚には、掲載されている商品のうち毎日数点だけが並びます。"
-      },
-      "archiboos": {
-        "name": "アーキボ",
-        "blurb": "アーキボと、交換できるご近所さん記念ギフト。",
-        "body": "アーキボは、ご近所さんに渡して記念ギフトと交換します。スターベイでご近所さんの小惑星にアーキボを送ると成長段階が上がり、段階ごとに記念ギフトが、最後の段階ではそのご近所さんのルカの実がもらえます。白いアーキボはいちばんよく見かける種類で、スノースプリングのアーキボは雪見シーズンのデイリートレイルで集まり、そのシーズンのご近所さんに渡します。"
-      },
-      "galactic-bazaar": {
-        "name": "スターマーケット",
-        "blurb": "リズムゲーム、クイズ、賞品交換所。",
-        "body": "スターマーケットのアクティビティではマーケットゼリーがもらえ（1日の上限あり）、ステージ近くの賞品交換所で便利グッズ、マーケットの服、楽器、家具と交換できます。リズムdeトライはステージでアレーが開催するリズムゲームで、毎日19:00から07:00まで遊べ、チームの合計スコアに応じて報酬が決まるので、ほかの人と一緒に遊ぶほどお得です。ハーペノの交通クイズは、親密度がLv.6になると1日1問出題されます。"
       },
       "progress": {
         "name": "進行度",
@@ -2058,7 +2040,6 @@
       "revert": "レアな色は、収穫を繰り返すと親の色に戻ることがあります。"
     },
     "credit": "組み合わせはコミュニティのガイドから集めたものです。",
-    "fullTable": "すべての表を見る",
     "faq": {
       "random": {
         "q": "花の交配はランダムですか？",
@@ -2102,7 +2083,8 @@
     "empty": "プレゼントの好みはまだ追加されていません。",
     "colGift": "プレゼント",
     "itemsGroup": "アイテム",
-    "tastesGroup": "好み"
+    "tastesGroup": "好み",
+    "carriersGroup": "服と家具"
   },
   "events": {
     "loading": "時刻を確認しています…",
@@ -2153,8 +2135,7 @@
     "officialNotice": "公式のお知らせ",
     "eventsNote": "日付はゲーム内の時間（UTC+8）です。カウントダウンはあなたの時計で表示します。",
     "timelineAbout": "HoYoverse公式のお知らせにあるイベント、星海の呼び舟、季節、作物マーケットの期間、誕生日を、あなたのタイムゾーンで表示します。",
-    "scrollHint": "横にスクロールすると続きが見られます。",
-    "endedList": "終了："
+    "scrollHint": "横にスクロールすると続きが見られます。"
   },
   "consent": {
     "label": "アクセス解析の設定",
@@ -2239,7 +2220,8 @@
         "text": "ティアが変わっても、見つかる鉱床は変わらないようです。"
       },
       "note": "ティアの番号は当サイト独自の呼び方で、確率はゲームのアップデートで変わることがあります。生き物・花・鉱石に関する内容は、すべてがゲーム内で確認できているわけではありません。"
-    }
+    },
+    "leadShort": "星の海の全ての島：種類、ティアの確率、生き物、おすすめの仲間。"
   },
   "model": {
     "loading": "3Dモデルを読み込み中…",
@@ -2248,6 +2230,48 @@
     "piecesMissing": "{count}点のアイテムを読み込めませんでした"
   },
   "studio": {
+    "scan": {
+      "title": "マイルックをスキャン",
+      "howTitle": "スキャンのしかた",
+      "step1": "ゲームで My Look アプリ（Dress Up 画面）を開きます。",
+      "step2": "「コーデ」タブを開いてスクリーンショットを撮ります。",
+      "step3": "髪・目・眉・肌の色は、「見た目」の各タブを開いてそれぞれスクリーンショットを撮ります。",
+      "step4": "下に最大{max}枚のスクリーンショットを追加して、「スキャン」を押します。",
+      "accuracy": "各タブのスクリーンショットなら正確に読み取れます。カスタムの組み合わせを写した「コーデ」タブ1枚は、あくまで推測です。",
+      "fallback": "キャラクターが写っていればほかのスクリーンショットでも使えますが、精度は下がります。",
+      "privacy": "スクリーンショットは1回読み取るだけで保存しません。プレイヤーIDが写る隅は読み取りません。",
+      "hint": "スクリーンショットを選択・ドロップ・貼り付けしてください。「適用」を押すまでキャラクターは変わりません。",
+      "choose": "スクリーンショットを追加",
+      "pictures": "{count}/{max}枚",
+      "remove": "スクリーンショット{number}を削除",
+      "scan": "スキャン（{count}）",
+      "scanning": "スキャン中...",
+      "wait": "スクリーンショットを読み取っています。最大1分ほどかかります。",
+      "nothing": "何も認識できませんでした。Dress Up 画面を1タブずつ試してください。",
+      "found": "{count}件見つかりました。適用する前に確認してください。",
+      "howName": "名前から読み取り",
+      "howNameClose": "名前から読み取り（つづりは完全一致ではありません）",
+      "howIcon": "ハイライトされたアイコンから判定",
+      "howVisual": "見た目での最有力候補（要確認）",
+      "howColor": "おおよその色",
+      "skinTone": "肌の色",
+      "outfitSet": "コーデセット：{name}",
+      "pickByHand": "ウィキで見つかりません：{name}。手動で選んでください。",
+      "keeps": "スキャンしなかった部位はそのままです。",
+      "apply": "適用",
+      "startOver": "やり直す",
+      "cancel": "キャンセル",
+      "worn": "スキャンした{count}件を適用しました",
+      "skinMissing": "肌の色 {name} はまだドレッサーにありません。",
+      "skippedCovered": "髪が帽子などで隠れているため、推測しませんでした。「見た目 > 髪型」タブのスクリーンショットを追加してください。",
+      "skippedAppearance": "髪・目・眉は「見た目」の各タブからのみ読み取ります。含めるには、それぞれのスクリーンショットを追加してください。",
+      "outerLayer": "トップスの上に着ています。ドレッサーでは一度にトップスを1つしか着られないので、これかシャツのどちらかを選んでください。",
+      "alternatives": "ほかの候補",
+      "partialSet": "このセットのうち、ドレッサーにあるのは{total}点中{found}点だけです。",
+      "pictureOther": "スクリーンショット{number}は Dress Up 画面ではないため、精度が下がります。",
+      "pictureSkipped": "スクリーンショット{number}は、スキャンを短く保つためスキップしました。",
+      "pictureFailed": "スクリーンショット{number}を読み取れませんでした。"
+    },
     "title": "My Look",
     "pageTitle": "My Look：キャラクターを3Dで着せ替え",
     "lead": "Wikiにあるすべてのコーデセットと服でキャラクターを3Dで着せ替えて、ポーズを決めたら、コーデを保存したり画像でシェアしたりできます。",
@@ -2455,49 +2479,7 @@
       "q3": "コーデをシェアするには？",
       "a3": "「シェア」を押すと、コーデとその名前、アイテムが入った画像カードを作れます。画像やリンクをコピーするか、X、Facebook、Reddit、Blueskyに直接投稿できます。リンクを開くと、誰でも同じ服・色・ポーズで見られます。"
     },
-    "badLink": "リンクの一部がスタジオにないため、省きました。",
-    "scan": {
-      "title": "マイルックをスキャン",
-      "howTitle": "スキャンのしかた",
-      "step1": "ゲームで My Look アプリ（Dress Up 画面）を開きます。",
-      "step2": "「コーデ」タブを開いてスクリーンショットを撮ります。",
-      "step3": "髪・目・眉・肌の色は、「見た目」の各タブを開いてそれぞれスクリーンショットを撮ります。",
-      "step4": "下に最大{max}枚のスクリーンショットを追加して、「スキャン」を押します。",
-      "accuracy": "各タブのスクリーンショットなら正確に読み取れます。カスタムの組み合わせを写した「コーデ」タブ1枚は、あくまで推測です。",
-      "fallback": "キャラクターが写っていればほかのスクリーンショットでも使えますが、精度は下がります。",
-      "privacy": "スクリーンショットは1回読み取るだけで保存しません。プレイヤーIDが写る隅は読み取りません。",
-      "hint": "スクリーンショットを選択・ドロップ・貼り付けしてください。「適用」を押すまでキャラクターは変わりません。",
-      "choose": "スクリーンショットを追加",
-      "pictures": "{count}/{max}枚",
-      "remove": "スクリーンショット{number}を削除",
-      "scan": "スキャン（{count}）",
-      "scanning": "スキャン中...",
-      "wait": "スクリーンショットを読み取っています。最大1分ほどかかります。",
-      "nothing": "何も認識できませんでした。Dress Up 画面を1タブずつ試してください。",
-      "found": "{count}件見つかりました。適用する前に確認してください。",
-      "howName": "名前から読み取り",
-      "howNameClose": "名前から読み取り（つづりは完全一致ではありません）",
-      "howIcon": "ハイライトされたアイコンから判定",
-      "howVisual": "見た目での最有力候補（要確認）",
-      "howColor": "おおよその色",
-      "skinTone": "肌の色",
-      "outfitSet": "コーデセット：{name}",
-      "pickByHand": "ウィキで見つかりません：{name}。手動で選んでください。",
-      "keeps": "スキャンしなかった部位はそのままです。",
-      "apply": "適用",
-      "startOver": "やり直す",
-      "cancel": "キャンセル",
-      "worn": "スキャンした{count}件を適用しました",
-      "skinMissing": "肌の色 {name} はまだドレッサーにありません。",
-      "skippedCovered": "髪が帽子などで隠れているため、推測しませんでした。「見た目 > 髪型」タブのスクリーンショットを追加してください。",
-      "skippedAppearance": "髪・目・眉は「見た目」の各タブからのみ読み取ります。含めるには、それぞれのスクリーンショットを追加してください。",
-      "outerLayer": "トップスの上に着ています。ドレッサーでは一度にトップスを1つしか着られないので、これかシャツのどちらかを選んでください。",
-      "alternatives": "ほかの候補",
-      "partialSet": "このセットのうち、ドレッサーにあるのは{total}点中{found}点だけです。",
-      "pictureOther": "スクリーンショット{number}は Dress Up 画面ではないため、精度が下がります。",
-      "pictureSkipped": "スクリーンショット{number}は、スキャンを短く保つためスキップしました。",
-      "pictureFailed": "スクリーンショット{number}を読み取れませんでした。"
-    }
+    "badLink": "リンクの一部がスタジオにないため、省きました。"
   },
   "look": {
     "skin": "肌の色",
@@ -2552,7 +2534,17 @@
     "turned": "{name}を回転しました。",
     "removed": "{name}を取り除きました。",
     "added": "{name}を追加しました。",
-    "seeRoom": "部屋を見る"
+    "seeRoom": "部屋を見る",
+    "backdrop": {
+      "label": "背景",
+      "soft": "やわらか",
+      "night": "星空の夜",
+      "meadow": "草原",
+      "sunset": "夕焼け",
+      "sky": "空",
+      "paper": "淡い紙",
+      "white": "白"
+    }
   },
   "catch": {
     "title": "いま出会えるもの",
@@ -2578,7 +2570,7 @@
     "onlyOn": "{place}だけ",
     "ends": "終了",
     "none": "この条件で出会えるものは記録されていません。別の時刻、季節、天気を試してください。",
-    "note": "「終わりが近い順」では、先にいなくなるものを上に表示します。まずもうすぐ終わる時間帯、次に天気、その次に季節の順です。ゲームデータに条件がないものは「いつでも」として表示します。",
+    "note": "「終わりが近い順」では、先にいなくなるものを上に表示します。まずもうすぐ終わる時間帯、次に天気、その次に季節の順です。条件がわかっていないものは「いつでも」として表示します。",
     "showGroup": "{count}件をすべて表示",
     "jumpLabel": "場所へ移動",
     "sellsFor": "売値 {price} コイン",
@@ -2637,69 +2629,16 @@
   },
   "bondQuests": {
     "title": "親密度クエストとリクエスト",
-    "intro": "親密度レベルは、親密度クエストをひとつクリアするごとに解放されます。ここにあるのは、その途中で{name}から持ってきてほしい、またはやってほしいと頼まれることです。どのリクエストがどのレベルのものかは、データに記載がありません。",
+    "intro": "親密度レベルは、親密度クエストをひとつクリアするごとに解放されます。ここにあるのは、その途中で{name}から持ってきてほしい、またはやってほしいと頼まれることです。どのリクエストがどのレベルのものかは、わかっていません。",
     "homes": "ホーミーリフォームのリクエストに使う家具は、下のほうにまとめています。"
   },
   "profit": {
-    "title": "売上計算機",
-    "pageTitle": "売上計算機：捕まえた生き物・作物・料理の売値",
-    "lead": "持っているものを選んで数を入れると、合計でいくらになるかがわかります。生き物は星が多いほど高く売れ、作物の価値は青果市のレートで変わります。アドレスバーのリンクにはいまのリストが入っているので、そのまま共有できます。",
     "dough": "コイン",
     "amount": "{amount}{currency}",
-    "total": "合計",
-    "pieces": "{count, plural, =0 {売るものはまだありません} other {売るもの #個}}",
-    "unknownNote": "{count, plural, other {#個}}は売値の記録がないため、合計に含まれていません。",
-    "market": "作物の青果市レート",
-    "percent": "{percent}%",
-    "marketPresets": "よく使うレート",
-    "marketNote": "青果市は、作物を基本価格の半額から2倍の間で買い取ります。今日のレートをここで設定してください。変わるのは青果市の価格が記録されている作物だけで、それ以外は基本価格のままです。",
-    "marketTag": "青果市 {percent}%",
-    "noMarket": "青果市の価格の記録なし。基本価格で計算",
-    "yourItems": "持ち物",
-    "empty": "まだ何もありません。アイテムのリストから持っているものを追加してください。",
-    "jumpToAdd": "リストへ移動",
-    "copyLink": "リンクをコピー",
-    "copied": "コピーしました",
-    "clear": "クリア",
-    "each": "1個 {price}",
-    "noPrice": "価格の記録なし",
-    "priceRange": "{low}～{high}",
-    "about": "約{price}",
-    "orMore": "{price}以上",
-    "dishNote": "料理の売値はだいたい材料の売値の合計なので、料理はふつうの材料から「大きな」材料までの幅で数えます。",
     "stars": "{count, plural, other {星#}}",
-    "starsFor": "{name}の星の数",
-    "quantity": "{name}の個数",
-    "less": "{name}を1つ減らす",
-    "more": "{name}を1つ増やす",
-    "remove": "{name}を取り除く",
-    "add": "アイテムを追加",
-    "addNamed": "{name}を追加",
-    "inList": "リストに{count}個",
-    "view": "表示",
-    "views": {
-      "all": "すべてのアイテム",
-      "best": "高く売れるもの"
-    },
-    "search": "売るものを検索",
-    "category": "カテゴリ",
-    "allCategories": "すべて",
     "categories": {
-      "fish": "魚",
-      "bug": "虫",
-      "critter": "動物",
-      "crop": "作物",
-      "forage": "採集物",
-      "dish": "料理",
-      "furniture": "家具"
-    },
-    "count": "{count, plural, other {#件}}",
-    "noMatch": "一致するものがありません。つづりを確認するか、短い名前で試してください。",
-    "showMore": "あと{count}件を表示",
-    "bestNote": "各カテゴリで基本売値が高い上位5つです。生き物は星1の売値で並べています。",
-    "noMatchIn": "「{category}」に一致するものがありません。検索はこのカテゴリの中だけを探します。",
-    "searchAll": "すべてのアイテムを検索",
-    "listAtRate": "作物は青果市 {percent}% の価格"
+      "dish": "料理"
+    }
   },
   "crafting": {
     "title": "クラフト計算機",
@@ -2870,22 +2809,9 @@
     "toLibrary": "設計図コードをお探しですか？画像と必要なアイテム一覧つきの設計図ページができました。"
   },
   "tradeBoard": {
-    "title": "トレード掲示板",
-    "pageTitle": "Petit Planetトレード掲示板：売りたいアイテム・欲しいアイテム",
-    "lead": "売りたいものや探しているものを掲載して、同じサーバーの取引相手を見つけましょう。見るだけならアカウントは不要です。",
-    "toMarket": "今日の作物価格とグレンマートの品ぞろえはマーケットへ。",
-    "rules": {
-      "cap": "1アカウントにつき「売ります」5件、「求む」5件まで掲載できます。",
-      "expires": "掲載は投稿から7日で終了します。取引が済んだら早めに削除してください。",
-      "kind": "思いやりを持って書きましょう。思いやりのない出品は取り除かれます。"
-    },
     "kinds": {
       "sell": "売ります",
       "wanted": "求む"
-    },
-    "yours": {
-      "sell": "売りたいものを掲載",
-      "wanted": "欲しいものを掲載"
     },
     "item": "アイテム",
     "noMatch": "その名前のアイテムは見つかりません。",
@@ -2893,23 +2819,15 @@
     "quantity": "数量",
     "price": "1個あたりの価格（{coin}・任意）",
     "post": "掲載する",
-    "saved": "掲示板に掲載しました。",
     "errors": {
       "item": "先にアイテムを選んでください。",
       "quantity": "数量は1～9,999の整数で入力してください。",
       "price": "価格は整数で入力するか、空欄にしてください。"
     },
-    "used": "あなたの掲載：{used}/{max}件",
-    "filterItem": "アイテム名",
-    "count": "{count, plural, other {#件}}",
     "capped": "新しい順に{count}件を表示しています。",
     "loading": "掲載を読み込み中…",
-    "empty": "まだ掲載がありません。最初の掲載をしてみましょう。",
-    "emptyFiltered": "条件に合う掲載がありません。別のサーバーやアイテムを試してください。",
     "priceEach": "1個 {price} {coin}",
-    "noPrice": "価格の記載なし",
-    "removeFailed": "掲載を削除できませんでした。もう一度お試しください。",
-    "filterItemHint": "すべてのアイテム"
+    "noPrice": "価格の記載なし"
   },
   "questions": {
     "title": "質問掲示板",
@@ -3073,7 +2991,15 @@
       "fish": "魚",
       "bug": "虫",
       "critter": "動物"
-    }
+    },
+    "addSize": "サイズを追加",
+    "editSize": "サイズを編集",
+    "yourBest": "あなたの最大: {size}",
+    "panelTitle": "{name}のサイズを記録",
+    "save": "保存",
+    "skip": "スキップ",
+    "removeRecord": "記録を削除",
+    "keptBigger": "あなたの最大は{size} cmです。より大きい釣果だけが置き換えます。小さくするには先に記録を削除してください。"
   },
   "marketBoard": {
     "title": "マーケット掲示板",
@@ -3085,7 +3011,8 @@
     "viewLegend": "ショップ",
     "views": {
       "crops": "青果市",
-      "goods": "グレンマート"
+      "goods": "グレンマート",
+      "trading": "トレード"
     },
     "search": {
       "label": "今日のマーケットを検索",
@@ -3187,6 +3114,17 @@
       "raise": "{name}の価格を上げる",
       "otherCrops": "ほかの作物を追加"
     },
+    "picture": {
+      "boardTip": "ゲーム内でマーケット掲示板が映るようにスクリーンショットを撮ってください。",
+      "boardTipDetail": "青果市の屋台の正面に立って、価格板がはっきり見え、何にも隠れていない状態にしてください。",
+      "mistakes": "読み取りで価格を間違えることがあります。投稿する前に数字を確認し、手で直してください。"
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "上でゲーム内の名前と星空コードを入力すると、ここにパスポートが表示されます。",
+        "emptyAction": "パスポートを作る"
+      }
+    },
     "report": {
       "open": "この投稿を報告",
       "short": "報告",
@@ -3213,19 +3151,49 @@
         "openLink": "{count, plural, other {未処理の報告がある投稿が#件}}"
       }
     },
-    "card": {
-      "passport": {
-        "emptyLead": "上でゲーム内の名前と星空コードを入力すると、ここにパスポートが表示されます。",
-        "emptyAction": "パスポートを作る"
+    "trading": {
+      "lead": "プレイヤーが売りたいもの・探しているもの。",
+      "open": "トレードを掲載",
+      "searchLabel": "トレードを検索",
+      "searchPlaceholder": "アイテムを検索",
+      "kindLegend": "トレードの種類",
+      "all": "すべて",
+      "status": "{server}のトレード {count}件",
+      "comesDown": "{date}に掲載終了",
+      "yourTrades": "あなたのトレード",
+      "yourCounts": "売ります {selling}/{max}、求む {wanted}/{max}",
+      "yourEmpty": "掲載中のトレードはありません。",
+      "hidden": "報告をモデレーターが確認するまで非表示",
+      "deleteFailed": "そのトレードを削除できませんでした。もう一度お試しください。",
+      "loadFailed": "トレードを読み込めませんでした。接続を確認してもう一度お試しください。",
+      "emptyServer": "{server}にはまだトレードがありません。最初の一件をどうぞ。",
+      "emptyFiltered": "一致するトレードがありません。別のサーバーやアイテムをお試しください。",
+      "saved": "トレードを掲載しました。",
+      "change": "変更",
+      "footer": "ゲーム内アイテムのみ。売ります・求むは各5件まで。掲載は7日後に終了します。現実のお金を使った取引の呼びかけは削除されます。",
+      "signIn": "トレードを掲載するにはDiscordでサインインしてください",
+      "signInAgain": "トレードを掲載するには、もう一度サインインしてください。",
+      "checking": "サインイン状態を確認しています…",
+      "unavailable": "現在サインインに接続できないため、トレードを掲載できません。",
+      "fullSell": "「売ります」が{count}件あります。先に1件削除してください。",
+      "fullWanted": "「求む」が{count}件あります。先に1件削除してください。",
+      "kind": "思いやりを大切に。不親切なトレードは削除されます。",
+      "report": {
+        "open": "このトレードを報告",
+        "reasons": {
+          "not_in_game": "ゲーム内アイテムではない",
+          "rude_note": "失礼なメモ",
+          "wrong_code": "星空コードが違う",
+          "other": "その他"
+        },
+        "admin": {
+          "title": "トレード"
+        }
       }
-    },
-    "picture": {
-      "boardTip": "ゲーム内でマーケット掲示板が映るようにスクリーンショットを撮ってください。",
-      "boardTipDetail": "青果市の屋台の正面に立って、価格板がはっきり見え、何にも隠れていない状態にしてください。",
-      "mistakes": "読み取りで価格を間違えることがあります。投稿する前に数字を確認し、手で直してください。"
     }
   },
   "starseaCall": {
+    "jump": "このページの内容",
     "title": "スターシーコールトラッカー",
     "pageTitle": "スターシーコールトラッカー：回数を数えて、欲しいものを計画",
     "lead": "スターシーコールを引いた回数をプールごとに数えて、かかったコストや次の確定までの回数、あと必要なものを確認できます。入力した内容はこのブラウザにのみ保存されます。",
@@ -3294,7 +3262,45 @@
     "unpricedNote": "{count, plural, other {未入手の#個}}は交換価格の記録がないため、含まれていません。",
     "complete": "このプールのアイテムをすべて持っています。今後のコールはすべて{currency}に変わります。",
     "guideLink": "スターシーコールの仕組み",
-    "tableLink": "すべてのプールと交換所"
+    "poolsInfo": "プールの仕組み",
+    "showAllPieces": "{count}個すべて表示",
+    "showFewerPieces": "表示を減らす",
+    "odds": {
+      "title": "ゲーム内の確率",
+      "tier": "ランク",
+      "base": "基本確率",
+      "withGuarantee": "保証込み",
+      "guaranteeCall": "{window}回のコール以内に{tiers}が1つ保証されます。",
+      "guaranteeProduction": "{window}回の生産以内に{tiers}が保証されます。",
+      "duplicates": "重複は{name}に変わります。",
+      "noExpire": "期限はありません。",
+      "specific": "特定の{quality}1つ：1回あたり{rate}。",
+      "noIndividual": "保証は特定の1つを指定しません。",
+      "outcomesTitle": "1回の生産で得られる{currency}",
+      "amount": "数量",
+      "rate": "確率",
+      "expected": "期待値{currency}：1回の生産で{each}、10回で{ten}。保証なしの基本確率での計算です。",
+      "source": "確率はゲーム内のキュリオ一覧とルール画面より、{date}確認。",
+      "derived": "ランク合計から算出。",
+      "dropRate": "ドロップ率",
+      "dupTitle": "持っている重複",
+      "dupLess": "{group}の重複を1つ減らす",
+      "dupMore": "{group}の重複を1つ増やす",
+      "dupWorth": "価値 {amount}",
+      "qualities": {
+        "Miracle": "ミラクル",
+        "Stellar": "ステラ",
+        "Rare": "こだわり",
+        "Uncommon": "上質"
+      }
+    },
+    "jumpTracker": "ガチャ記録",
+    "question": "どのプール?",
+    "openPool": "{pool}を開く",
+    "alsoAtExchange": "交換所にはこちらもあります:{items}。",
+    "jumpPick": "プール",
+    "jumpPieces": "アイテム",
+    "jumpOdds": "確率"
   },
   "lucaArbor": {
     "title": "ルカの樹プランナー",
@@ -3345,12 +3351,30 @@
     "kindFruits": "ルカの実",
     "kindEcology": "花の木",
     "levelShort": "Lv.{level}",
-    "treePlanNote": "目標までにまだ育てるレベルは色付きで、累計も表示します。"
+    "treePlanNote": "目標までにまだ育てるレベルは色付きで、累計も表示します。",
+    "jump": "次のレベルへ移動",
+    "fit": "全体表示",
+    "expand": "全画面",
+    "closeFull": "全画面を閉じる",
+    "treeRegion": "成長ツリー。スクロールまたはドラッグで移動できます。",
+    "stateGoal": "目標",
+    "stateDone": "到達済み",
+    "statePlanned": "計画中",
+    "stateOpen": "未到達",
+    "filterLegend": "レベルを表示",
+    "filterAll": "すべて",
+    "filterRemaining": "残り",
+    "filterDone": "完了",
+    "remainingCost": "あと必要な額：{amounts}",
+    "remainingNone": "必要な額はありません",
+    "showAll": "すべて表示（{count}件）",
+    "showLess": "表示を減らす",
+    "infoOpen": "このプランナーについて",
+    "infoTitle": "ルカのアーバープランナーについて",
+    "infoClose": "閉じる"
   },
   "recipeFinder": {
     "title": "レシピ検索",
-    "pageTitle": "レシピ検索：持っているもので作れる料理とクラフト",
-    "lead": "持っている食材を選ぶと、今すぐ作れる料理と、あと食材1つで作れる料理がわかります。クラフトに切り替えると、素材でも同じように調べられます。選んだ内容はこのブラウザにのみ保存されます。",
     "unavailable": "現在レシピのデータを読み込めません。しばらくしてからもう一度お試しください。",
     "dough": "コイン",
     "mode": "レシピの種類",
@@ -3441,19 +3465,6 @@
     "priceRange": "{low}～{high}",
     "priceFrom": "{low}～"
   },
-  "wiki": {
-    "lead": "ほかのセクションに収まらない話題のために、プレイヤーが立ち上げたセクションです。ログインすれば誰でもページを追加したり、新しいセクションを始めたりできます。",
-    "empty": "コミュニティのセクションはまだありません。最初のセクションを始めてみませんか。",
-    "add": "ページを追加",
-    "note": "Discord でログインすれば誰でもページを追加したり改善したりできます。提案は編集者がレビューしてから公開されます。",
-    "tileBlurb": "プレイヤーが始めたセクション",
-    "sectionLead": "プレイヤーが書いて更新している、「{section}」のコミュニティページ。",
-    "search": "このセクションを検索",
-    "noMatches": "検索に一致するページがありません。",
-    "noBody": "このページにはまだ本文がありません。",
-    "footer": "コミュニティページはプレイヤーによって書かれています。",
-    "edit": "このページを編集"
-  },
   "discordBot": {
     "pageTitle": "Mobai：Petit PlanetのDiscordボット",
     "title": "Discordボット「Mobai」",
@@ -3464,6 +3475,8 @@
     "addNote": "ボットを追加するには、追加先サーバーの「サーバー管理」権限が必要です。先にコマンドを試したい場合は、Mobaiが稼働している私たちのDiscordに参加してください。追加後は、サーバーのスタッフがDiscordでダッシュボードにサインインし、ニュース用チャンネルの選択や機能のオン・オフを行えます。",
     "lookupsTitle": "検索コマンド",
     "lookupsLead": "名前を入力し始めると、Discordが候補を表示します。回答はどれも短いカードで、このサイトの詳細ページにリンクします。",
+    "marketTitle": "マーケットのコマンド",
+    "marketLead": "Discordで使える<market>マーケット</market>：プレイヤーの星の今日の買取価格と品ぞろえを、訪問用の星空コードつきで確認できます。",
     "timelyTitle": "あなたの進み具合と今起きていること",
     "extrasTitle": "そのほかの機能",
     "commands": {
@@ -3495,8 +3508,6 @@
       "community": "投票、リマインダー、提案、予約投稿のお知らせ。"
     },
     "unofficial": "Mobaiは非公式のファンプロジェクトで、HoYoverseとは関係ありません。ゲームデータはMiracle Paradeの公開APIから取得しています。",
-    "marketTitle": "マーケットのコマンド",
-    "marketLead": "Discordで使える<market>マーケット</market>：プレイヤーの星の今日の買取価格と品ぞろえを、訪問用の星空コードつきで確認できます。",
     "copyCommand": "コマンド {command} をコピー"
   },
   "iconIndex": {
@@ -3518,6 +3529,19 @@
       "ui": "インターフェース"
     }
   },
+  "wiki": {
+    "lead": "ほかのセクションに収まらない話題のために、プレイヤーが立ち上げたセクションです。ログインすれば誰でもページを追加したり、新しいセクションを始めたりできます。",
+    "empty": "コミュニティのセクションはまだありません。最初のセクションを始めてみませんか。",
+    "add": "ページを追加",
+    "note": "Discord でログインすれば誰でもページを追加したり改善したりできます。提案は編集者がレビューしてから公開されます。",
+    "tileBlurb": "プレイヤーが始めたセクション",
+    "sectionLead": "プレイヤーが書いて更新している、「{section}」のコミュニティページ。",
+    "search": "このセクションを検索",
+    "noMatches": "検索に一致するページがありません。",
+    "noBody": "このページにはまだ本文がありません。",
+    "footer": "コミュニティページはプレイヤーによって書かれています。",
+    "edit": "このページを編集"
+  },
   "dish": {
     "metaTitle": "{name}のレシピと売値",
     "metaLead": "{name}のレシピ：{ingredients}。",
@@ -3538,11 +3562,9 @@
     "priceFrom": "売値はだいたい材料の売値の合計です。ウィキに載っている材料なら{min}{currency}以上になります。",
     "priceOpen": "売値はだいたい材料の売値の合計なので、何を使って作るかで変わります。",
     "lovedBy": "{neighbors}が大好きな贈り物です。",
-    "ingredientsTitle": "{name}の材料",
     "needsGrade": "この枠は品質{grade}が必要です。",
     "unknownSlot": "{name}に当てはまるものは、まだウィキに載っていません。",
     "seeAll": "{count}件すべて見る",
-    "relatedTitle": "{name}に似た料理",
     "atLeast": "これらは確実に当てはまります。ほかのものは、まだウィキに載っていません。",
     "metaPrice": "売値は{min}～{max}{currency}。",
     "metaPriceOne": "売値は{price}{currency}。",
@@ -3578,10 +3600,15 @@
     "reportYes": "はい、報告する",
     "reportNo": "キャンセル"
   },
+  "galleryRules": {
+    "trivia": {
+      "more": "生き物のトリビアをもっと見る"
+    }
+  },
   "images": {
+    "jump": "このページの内容",
     "title": "画像",
     "lead": "Miracle Parade のすべての画像：チャット絵文字、スタンプ、リアクション、ガチャのバナー画像、各ページのアイコン。",
-    "sectionsLabel": "セクション",
     "sections": {
       "emojis": "チャット絵文字",
       "stickers": "ご近所さんスタンプ",
@@ -3611,7 +3638,6 @@
     "title": "ご近所さんプランナー",
     "lead": "集めたいものを選ぶと、星の海の旅に連れて行くべきご近所さんがわかります。親密度で解放される特典も計画できます。",
     "empty": "プランナーのデータは現在利用できません。",
-    "fullTable": "すべてを表で見る",
     "gathering": "何を集めますか？",
     "anySkill": "なんでも",
     "galaxy": "星図",
@@ -3943,26 +3969,22 @@
     "catch": "いま釣れる魚, 釣り, 虫, 生き物, 時間, 天気",
     "catchRecords": "大物, 記録, 最大サイズ, ランキング",
     "finder": "入手場所, 入手方法, どこで手に入る, 素材",
-    "profit": "お金, 売値, 利益, 稼ぎ, コイン",
     "crafting": "クラフト, 素材, 材料, コスト, 買い物リスト",
     "flowers": "花, 交配, 色, 品種",
     "gifts": "プレゼント, 贈り物, 好物, 好きなもの, 好感度",
     "friends": "フレンド, フレンドコード, 友達募集",
     "blueprints": "設計図, デザイン, ハウスコード, 共有",
     "codeBoard": "グループ, 募集, コード, コミュニティ",
-    "tradeBoard": "トレード, 交換, 売買",
     "questions": "質問, 相談, 回答, ヘルプ",
-    "market": "マーケット, 作物の値段, 相場, 売る, 在庫",
+    "market": "マーケット, 作物の値段, 相場, 売る, 在庫, トレード, 交換, 売買",
     "discord": "Discord, ボット, モバイ, コマンド",
     "voyage": "航海, 探検, 船, 地図, エリア",
     "neighborPlanner": "ご近所さん, 住人, 引っ越し, 好感度",
     "calls": "ガチャ, 召喚, 天井, 履歴, ピックアップ",
     "arbor": "ルカの樹, 木, レベル, 成長",
-    "recipeFinder": "レシピ, 料理, 食材, 作れる料理",
     "studio": "着せ替え, 試着, 3D, ワードローブ, 服, コーデ, ファッション",
     "planner": "家, 間取り, 部屋, レイアウト, 家具, 模様替え",
     "calendar": "イベント, 誕生日, タイムライン, イベント時計, スケジュール",
-    "data": "データ, 表, 数値, ステータス",
     "systems": "仕組み, システム, ルール, ゲームの仕組み",
     "codes": "引き換え, コード, ギフトコード, 無料報酬",
     "planet": "アカウント, プロフィール, 図鑑, ログイン",
@@ -4041,5 +4063,67 @@
         "q": "情報を消すには？"
       }
     }
+  },
+  "shopStock": {
+    "searchPlaceholder": "アイテムを検索",
+    "shelfLabel": "棚",
+    "allShelves": "すべての棚",
+    "sortLabel": "並べ替え",
+    "currencyLabel": "通貨",
+    "allCurrencies": "すべての通貨",
+    "limitedOnly": "期間限定のみ",
+    "viewLabel": "表示",
+    "viewGrid": "グリッド",
+    "viewList": "リスト",
+    "clear": "フィルターを解除"
+  },
+  "beatBoogie": {
+    "title": "リズムdeトライ",
+    "parent": "スターマーケット",
+    "guideLink": "リズムdeトライ攻略：どの曲を選ぶか",
+    "pickerTitle": "曲と難易度を選ぶ",
+    "songLabel": "曲",
+    "difficultyLabel": "難易度",
+    "jellyTitle": "Bazaar Jelly の各ステップのチームスコア",
+    "tablesTitle": "すべての表"
+  },
+  "neighborRules": {
+    "picker": {
+      "prompt": "何をしますか？",
+      "idle": "活動を選ぶと、連れていく人がわかります",
+      "empty": "{skill}が得意なご近所さんはまだいません。",
+      "compare": "ご近所さんと銀河をまとめて比較：ご近所さんプランナー",
+      "giftLead": "プレゼントをお探しですか？プレゼント検索を開く"
+    },
+    "bond": "親密度レベル",
+    "services": "サービス",
+    "haggleLegend": "値段交渉の向き",
+    "haggleBuying": "買う",
+    "haggleSelling": "売る",
+    "keepsakesReactions": "記念ギフトとモーション",
+    "jumpLetters": "パフメール",
+    "homeRequests": "ハウス飾り付けの依頼",
+    "houseRequestsLead": "ご近所さんはそれぞれ、自分の家に飾る家具を1点お願いしてきます。グレンで買うか工作台で作って、渡しましょう。",
+    "houseColNeighbor": "ご近所さん",
+    "houseColBuy": "グレンで購入",
+    "houseColCraft": "工作台で作る",
+    "showAll": "{count}件をすべて表示",
+    "showFewer": "たたむ",
+    "starCount": "{count, plural, other {星#}}"
+  },
+  "starsea": {
+    "jump": "このページの内容",
+    "leadShort": "エリアを選んでスターランドをタップすると、採れるものと連れて行く相手がわかります。",
+    "jumpIslets": "スターランド",
+    "jumpKinds": "スターランドの種類"
+  },
+  "homeIntro": {
+    "heroName": "Miracle Parade、Petit Planet の攻略Wiki・データベース",
+    "heroLine": "Petit Planet のプレイヤーのための<gold>星の海</gold>のくつろぎスポット",
+    "heroLede": "ご近所さん、レシピ、生き物、家具のすべてを一か所に集め、あなたの星を花開かせるガイドとツールも用意しました。<link>Miracle Parade について</link>",
+    "oneLine": "Petit Planet のプレイヤーのための星の海のくつろぎスポット。ご近所さん、レシピ、生き物、家具のすべてを一か所に集め、あなたの星を花開かせるガイドとツールも用意しました。<link>Miracle Parade について</link>"
+  },
+  "rulesJump": {
+    "archiboos": "アーキブーのしくみ"
   }
 }

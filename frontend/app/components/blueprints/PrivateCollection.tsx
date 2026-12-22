@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { BlueprintGrid } from "@/app/components/blueprints/BlueprintGrid";
 import { useAccount } from "@/app/components/account/account-store";
 import { NotFoundView } from "@/app/components/shell/NotFoundView";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { BLUEPRINTS_PATH, isBlueprintId, type BlueprintTags, type CollectionPage } from "@/lib/blueprints";
@@ -31,7 +32,7 @@ export function PrivateCollection({ id, tags }: { id: string; tags: BlueprintTag
 
   const settled =
     account.status === "signedOut" || account.status === "unavailable" || (found && found.userId === userId);
-  if (!settled) return <div aria-hidden className="sheet h-96 motion-safe:animate-pulse" />;
+  if (!settled) return <div aria-hidden className="min-h-svh motion-safe:animate-pulse" />;
   const page = found && found.userId === userId ? found.page : null;
   if (!page) {
     return (
@@ -45,18 +46,19 @@ export function PrivateCollection({ id, tags }: { id: string; tags: BlueprintTag
     );
   }
   return (
-    <article className="sheet section-furniture flex flex-col gap-4 p-3.5 sm:p-[1.625rem]">
-      <header className="flex flex-col gap-1.5">
-        <h1 className="break-words">{page.title}</h1>
-        <p className="text-small text-muted">
-          {page.public ? t("collectionCount", { count: page.count }) : t("privateCollection")}
-        </p>
-      </header>
-      {page.blueprints.length > 0 ? (
-        <BlueprintGrid blueprints={page.blueprints} tags={tags} />
-      ) : (
-        <p className="text-small text-muted">{t("emptyCollection")}</p>
-      )}
-    </article>
+    <>
+      <PageBand
+        crumb={{ href: BLUEPRINTS_PATH, label: tn("blueprints") }}
+        title={<span className="break-words">{page.title}</span>}
+        lead={page.public ? t("collectionCount", { count: page.count }) : t("privateCollection")}
+      />
+      <PageBody>
+        {page.blueprints.length > 0 ? (
+          <BlueprintGrid blueprints={page.blueprints} tags={tags} />
+        ) : (
+          <p className="text-small text-muted">{t("emptyCollection")}</p>
+        )}
+      </PageBody>
+    </>
   );
 }

@@ -89,3 +89,78 @@ describe("toCard", () => {
     );
   });
 });
+
+import { pageCount, pageHref, pageWindow, slicePage, toTile } from "./browse-listing";
+
+describe("numbered pages", () => {
+  it("counts pages and builds addresses", () => {
+    expect(pageCount(0)).toBe(1);
+    expect(pageCount(60)).toBe(1);
+    expect(pageCount(936)).toBe(16);
+    expect(pageHref("furniture", 1)).toBe("/furniture");
+    expect(pageHref("furniture", 3)).toBe("/furniture/page/3");
+  });
+
+  it("links every page when there are few and thins out when there are many", () => {
+    expect(pageWindow(1, 5)).toEqual([1, 2, 3, 4, 5]);
+    const many = pageWindow(1, 40);
+    expect(many).toContain(null);
+    expect(many).toContain(40);
+    expect(many).toContain(10);
+    expect(many.length).toBeLessThan(20);
+  });
+});
+
+describe("tiles on numbered pages", () => {
+  it("keeps only what the tile draws and drops the description and the other fields", () => {
+    const wide: BrowseConfig = { ...config, plate: [{ left: ["a", "b"], right: "c" }] };
+    const card = {
+      ...toCard(item(1)),
+      fields: { a: { type: "none" as const }, c: { type: "none" as const }, z: { type: "none" as const } },
+    };
+    const tile = toTile(card, wide);
+    expect(Object.keys(tile.fields).sort()).toEqual(["a", "c"]);
+    expect(tile.description).toBe("");
+    expect(tile.name).toBe(card.name);
+    expect(tile.href).toBe(card.href);
+  });
+});
+
+describe("numbered pages and variants", () => {
+  it("leaves variant entries out of every page and the page count", () => {
+    const base = data(70);
+    const withSkins: BrowseData = {
+      ...base,
+      items: [...base.items, ...Array.from({ length: 5 }, (_, n) => ({ ...item(900 + n), variant: true }))],
+    };
+    const first = firstListing(withSkins, "en");
+    expect(first.total).toBe(70);
+    const second = slicePage(withSkins, "en", 2);
+    expect(second.pages).toBe(2);
+    expect(second.cards).toHaveLength(10);
+    const listed = [...first.cards, ...second.cards].map((card) => card.id);
+    expect(listed.some((id) => Number(id.split(".")[1]) >= 900)).toBe(false);
+  });
+});
+
+describe("numbered page contents", () => {
+  it("continues the default order exactly where the first page ends", () => {
+    const all = data(150);
+    const first = firstListing(all, "en").cards.map((card) => card.id);
+    const second = slicePage(all, "en", 2);
+    const third = slicePage(all, "en", 3);
+    expect(second.pages).toBe(3);
+    expect(second.cards).toHaveLength(CHUNK);
+    expect(third.cards).toHaveLength(30);
+    expect([...first, ...second.cards.map((card) => card.id), ...third.cards.map((card) => card.id)]).toEqual(
+      Array.from({ length: 150 }, (_, at) => `critter.${149 - at}`),
+    );
+  });
+
+  it("gives the same card fields as the first page so the cards look alike", () => {
+    const all = data(150);
+    const [shown] = firstListing(all, "en").cards;
+    const [paged] = slicePage(all, "en", 2).cards;
+    expect(Object.keys(paged).sort()).toEqual(Object.keys(shown).sort());
+  });
+});

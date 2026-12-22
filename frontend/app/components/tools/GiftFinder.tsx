@@ -3,12 +3,19 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { IconTile, ScrollFade, Segmented, TextInput, chipClasses } from "@/app/components/ui";
+import { GiftTastes, type GiftTasteLabels } from "@/app/components/entity/GiftTastes";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import {
+  carrierEntries,
   giftIndex,
   hasGiftData,
+  isTasteKey,
+  lacksGiftData,
   matchGifts,
+  tasteItem,
+  tasteTag,
+  type GiftCarrier,
   type GiftEntry,
   type GiftNeighbor,
   type GiftThing,
@@ -18,69 +25,27 @@ type View = "neighbor" | "gift";
 
 const SHOWN_AT_FIRST = 40;
 
-function Thing({ thing, onPick }: { thing: GiftThing; onPick?: (name: string) => void }) {
-  if (!thing.href) {
-    const label = (
-      <>
-        {thing.art && <IconTile entity={thing.art} size="xs" />}
-        <span className="min-w-0">{thing.name}</span>
-      </>
-    );
-    return onPick ? (
-      <button
-        type="button"
-        onClick={() => onPick(thing.name)}
-        className="link inline-flex min-h-8 min-w-0 cursor-pointer items-center gap-1.5 text-left font-bold"
-      >
-        {label}
-      </button>
-    ) : (
-      <span className="inline-flex min-w-0 items-center gap-1.5 font-bold">{label}</span>
-    );
-  }
+function Thing({ thing }: { thing: GiftThing }) {
+  const label = (
+    <>
+      {thing.art && <IconTile entity={thing.art} size="xs" />}
+      <span className="min-w-0">{thing.name}</span>
+    </>
+  );
+  if (!thing.href) return <span className="inline-flex min-w-0 items-center gap-1.5 font-bold">{label}</span>;
   return (
     <span className="inline-flex min-w-0 items-center gap-1.5">
       {thing.art && <IconTile entity={thing.art} size="xs" />}
-      {thing.href ? (
-        <Link href={thing.href} className="link min-w-0 font-bold">
-          {thing.name}
-        </Link>
-      ) : (
-        <span className="min-w-0 font-bold">{thing.name}</span>
-      )}
+      <Link href={thing.href} className="link inline-flex min-h-11 min-w-0 items-center font-bold sm:min-h-0">
+        {thing.name}
+      </Link>
     </span>
-  );
-}
-
-function ThingGroup({
-  label,
-  things,
-  onPick,
-}: {
-  label: string;
-  things: GiftThing[];
-  onPick: (name: string) => void;
-}) {
-  if (things.length === 0) return null;
-  return (
-    <div className="border-b-2 border-dashed border-line py-2.5 last:border-b-0 last:pb-0 sm:flex sm:gap-4">
-      <dt className="flex-none text-fine font-extrabold text-muted sm:w-28 sm:pt-1">{label}</dt>
-      <dd className="mt-1 min-w-0 sm:mt-0">
-        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-          {things.map((thing) => (
-            <li key={thing.key} className="min-w-0">
-              <Thing thing={thing} onPick={onPick} />
-            </li>
-          ))}
-        </ul>
-      </dd>
-    </div>
   );
 }
 
 function NeighborLink({ neighbor }: { neighbor: GiftNeighbor }) {
   return (
-    <Link href={neighbor.href} className="inline-flex min-w-0 items-center gap-1.5 font-bold">
+    <Link href={neighbor.href} className="inline-flex min-h-11 min-w-0 items-center gap-1.5 font-bold sm:min-h-0">
       <IconTile entity={neighbor.art} size="xs" />
       <span className="link min-w-0">{neighbor.name}</span>
     </Link>
@@ -118,7 +83,7 @@ function GiftTable({ title, entries }: { title: string; entries: GiftEntry[] }) 
   return (
     <section aria-label={title} className="flex flex-col gap-2">
       <h3 className="font-display text-lead font-extrabold">{title}</h3>
-      <div className="overflow-hidden rounded-ctl border-2 border-line bg-paper">
+      <div className="overflow-hidden rounded-ctl border border-line-strong bg-paper">
         <div
           aria-hidden
           className={cn(
@@ -131,7 +96,7 @@ function GiftTable({ title, entries }: { title: string; entries: GiftEntry[] }) 
           <span>{t("likedBy")}</span>
           <span>{t("dislikedBy")}</span>
         </div>
-        <ul className="divide-y-2 divide-dotted divide-line">
+        <ul className="divide-y divide-line">
           {entries.map((entry) => (
             <li key={entry.thing.key} className={cn("grid gap-x-4 gap-y-1.5 px-3.5 py-2.5", GIFT_ROW)}>
               <Thing thing={entry.thing} />
@@ -148,11 +113,19 @@ function GiftTable({ title, entries }: { title: string; entries: GiftEntry[] }) 
   );
 }
 
-export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
+export function GiftFinder({
+  neighbors,
+  carriers = [],
+  tasteLabels,
+}: {
+  neighbors: GiftNeighbor[];
+  carriers?: GiftCarrier[];
+  tasteLabels: GiftTasteLabels;
+}) {
   const t = useTranslations("gifts");
   const uid = useId();
   const known = useMemo(() => neighbors.filter(hasGiftData), [neighbors]);
-  const unknown = useMemo(() => neighbors.filter((neighbor) => !hasGiftData(neighbor)), [neighbors]);
+  const unknown = useMemo(() => neighbors.filter(lacksGiftData), [neighbors]);
   const index = useMemo(() => giftIndex(known), [known]);
   const [view, setView] = useState<View>("neighbor");
   const [chosen, setChosen] = useState(known[0]?.id ?? "");
@@ -170,19 +143,17 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
   const neighbor = known.find((entry) => entry.id === chosen) ?? known[0];
   const matched = useMemo(() => {
     const collator = new Intl.Collator(undefined, { sensitivity: "base" });
-    const taste = (entry: GiftEntry) => Number(entry.thing.key.startsWith("taste:"));
+    const taste = (entry: GiftEntry) => Number(isTasteKey(entry.thing.key));
     return matchGifts(index, query).sort(
       (a, b) => taste(a) - taste(b) || collator.compare(a.thing.name, b.thing.name),
     );
   }, [index, query]);
-  const isTaste = (entry: GiftEntry) => entry.thing.key.startsWith("taste:");
-  const items = matched.filter((entry) => !isTaste(entry));
+  const isTaste = (entry: GiftEntry) => isTasteKey(entry.thing.key);
+  const carried = useMemo(() => carrierEntries(carriers, known, query), [carriers, known, query]);
+  const carriedKeys = new Set(carried.map((entry) => entry.thing.key));
+  const items = matched.filter((entry) => !isTaste(entry) && !carriedKeys.has(entry.thing.key));
   const tastes = matched.filter(isTaste);
   const shownItems = all || query.trim() ? items : items.slice(0, SHOWN_AT_FIRST);
-  const lookUp = (name: string) => {
-    setView("gift");
-    setQuery(name);
-  };
 
   return (
     <div className="flex flex-col gap-5">
@@ -211,7 +182,7 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
                   {known.map((entry) => {
                     const pressed = entry.id === neighbor.id;
                     return (
-                      <li key={entry.id} className="w-[4.5rem] flex-none snap-start sm:w-auto sm:min-w-0">
+                      <li key={entry.id} className="w-[5.5rem] flex-none snap-start sm:w-auto sm:min-w-0">
                         <button
                           type="button"
                           aria-pressed={pressed}
@@ -219,12 +190,12 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
                           className={cn(
                             "block h-full w-full cursor-pointer rounded-ctl border-2 px-1 py-1.5 text-center text-micro leading-[1.15] font-bold transition-colors duration-150",
                             pressed
-                              ? "border-action-press bg-action text-action-ink"
+                              ? "border-pick bg-pick text-pick-ink"
                               : "border-line bg-chip text-ink hover:border-line-strong",
                           )}
                         >
                           <IconTile entity={entry.art} size="fill" className="mb-1" />
-                          <span className="line-clamp-2 break-words">{entry.name}</span>
+                          <span className="line-clamp-2 hyphens-auto break-words">{entry.name}</span>
                         </button>
                       </li>
                     );
@@ -238,21 +209,30 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
                 <IconTile entity={neighbor.art} size="lg" />
                 <div className="min-w-0 flex-1">
                   <h2 className="text-headline leading-tight">{neighbor.name}</h2>
-                  <Link href={neighbor.href} className="link inline-block py-1 text-small whitespace-nowrap">
+                  <Link href={neighbor.href} className="link inline-flex min-h-11 items-center text-small whitespace-nowrap sm:min-h-0">
                     {t("openPage", { name: neighbor.name })}
                   </Link>
                 </div>
               </div>
-              <dl className="mt-2">
-                <ThingGroup label={t("loved")} things={neighbor.loved} onPick={lookUp} />
-                <ThingGroup label={t("liked")} things={neighbor.liked} onPick={lookUp} />
-                <ThingGroup label={t("alsoLikes")} things={neighbor.alsoLikes} onPick={lookUp} />
-                <ThingGroup
-                  label={t("dislikes")}
-                  things={[...neighbor.disliked, ...neighbor.alsoDislikes]}
-                  onPick={lookUp}
-                />
-              </dl>
+              <GiftTastes
+                idPrefix="finder"
+                level="h3"
+                framed={false}
+                labels={tasteLabels}
+                className="mt-4"
+                loves={neighbor.loved.flatMap(tasteItem)}
+                likes={{
+                  items: neighbor.liked.flatMap(tasteItem),
+                  tags: [...(neighbor.likedTags?.length ? [] : neighbor.alsoLikes), ...(neighbor.likedTags ?? [])].map(tasteTag),
+                }}
+                dislikes={{
+                  items: neighbor.disliked.flatMap(tasteItem),
+                  tags: [
+                    ...(neighbor.dislikedTags?.length ? [] : neighbor.alsoDislikes),
+                    ...(neighbor.dislikedTags ?? []),
+                  ].map(tasteTag),
+                }}
+              />
             </section>
           </>
         )}
@@ -272,7 +252,7 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
                 {t("count", { shown: matched.length, total: index.length })}
               </span>
             </div>
-            {matched.length === 0 ? (
+            {matched.length + carried.length === 0 ? (
               <p className="text-small text-muted">{t("noMatch")}</p>
             ) : (
               <div className="flex flex-col gap-5">
@@ -286,6 +266,7 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
                     {t("showAll", { count: items.length - shownItems.length })}
                   </button>
                 )}
+                <GiftTable title={t("carriersGroup")} entries={carried} />
                 <GiftTable title={t("tastesGroup")} entries={tastes} />
               </div>
             )}

@@ -52,13 +52,13 @@ export function AccountTabs({
       <div
         ref={track}
         {...edges}
-        className="scroll-fade flex min-w-0 gap-1 overflow-x-auto rounded-[1.75rem] border-2 border-line bg-chip p-1 [scrollbar-width:none] max-sm:grid max-sm:auto-cols-[minmax(max-content,1fr)] max-sm:grid-flow-col"
+        className="scroll-fade flex min-w-0 gap-1 overflow-x-auto rounded-ctl bg-ground-deep p-1 [scrollbar-width:none] max-sm:grid max-sm:auto-cols-[minmax(max-content,1fr)] max-sm:grid-flow-col"
       >
         {tabs.map((tab) => {
           const here = tab.key === current;
           const className = cn(
-            "flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-3 text-center font-display text-small leading-[1.1] font-extrabold break-keep whitespace-nowrap transition-colors duration-150 sm:px-5",
-            here ? "bg-action text-action-ink" : "text-ink hover:bg-panel-edge",
+            "flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-[6px] px-3 text-center text-small leading-[1.1] font-bold break-keep whitespace-nowrap transition-colors duration-150 sm:px-5",
+            here ? "bg-pick text-pick-ink" : "text-muted hover:bg-peach",
           );
           const content = (
             <>
@@ -66,8 +66,8 @@ export function AccountTabs({
               {tab.badge ? (
                 <span
                   className={cn(
-                    "rounded-full px-1.5 font-sans text-fine leading-5 font-extrabold tabular-nums",
-                    here ? "bg-action-ink text-action" : "bg-action text-action-ink",
+                    "rounded-ctl px-1.5 font-sans text-fine leading-5 font-extrabold tabular-nums",
+                    here ? "bg-pick-ink text-pick" : "bg-pick text-pick-ink",
                   )}
                 >
                   {tab.badge}

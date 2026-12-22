@@ -13,7 +13,6 @@ import {
   sectionLink,
   systemPaths,
   SYSTEMS,
-  systemsForTable,
 } from "./systems";
 
 const PAGES = join(__dirname, "..", "app", "[locale]");
@@ -29,9 +28,9 @@ describe("systems config", () => {
     for (const slug of slugs) expect(slug).toMatch(/^[a-z][a-z-]*[a-z]$/);
   });
 
-  it("lists no table, guide, tool or section twice within a system", () => {
+  it("lists no topic, guide, tool or section twice within a system", () => {
     for (const system of SYSTEMS) {
-      for (const list of [system.tables, system.guides, system.tools, system.sections]) {
+      for (const list of [system.topics, system.guides, system.tools, system.sections]) {
         expect(new Set<string>(list).size).toBe(list.length);
       }
     }
@@ -40,7 +39,7 @@ describe("systems config", () => {
   it("gives every system something to link to", () => {
     for (const system of SYSTEMS) {
       const links =
-        system.tables.length + system.guides.length + system.tools.length + system.sections.length;
+        system.topics.length + system.guides.length + system.tools.length + system.sections.length;
       expect(links).toBeGreaterThan(0);
     }
   });
@@ -91,18 +90,10 @@ describe("systems config", () => {
 
 describe("system lookups", () => {
   it("finds a system by slug and nothing for an unknown one", () => {
-    expect(findSystem("farming")?.slug).toBe("farming");
-    expect(findSystem("Farming")).toBeUndefined();
+    expect(findSystem("money")?.slug).toBe("money");
+    expect(findSystem("Money")).toBeUndefined();
+    expect(findSystem("farming")).toBeUndefined();
     expect(findSystem("")).toBeUndefined();
-  });
-
-  it("names every system that lists a table", () => {
-    expect(systemsForTable("neighbor-keepsakes").map((system) => system.slug)).toEqual([
-      "neighbors",
-      "archiboos",
-    ]);
-    expect(systemsForTable("cooking").map((system) => system.slug)).toEqual(["cooking"]);
-    expect(systemsForTable("icons")).toEqual([]);
   });
 
   it("puts the hub and every system page in the sitemap", () => {

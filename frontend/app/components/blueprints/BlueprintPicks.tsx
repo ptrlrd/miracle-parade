@@ -17,7 +17,7 @@ export async function BlueprintPicks({ limit = 6, more = false }: { limit?: numb
   return (
     <section aria-labelledby="blueprint-picks" className="flex flex-col gap-3">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <LeafHeading id="blueprint-picks" title={t("topThisWeek")} tone="furniture" className="mb-0" />
+        <LeafHeading id="blueprint-picks" title={t("topThisWeek")} className="mb-0" />
         {more && (
           <Link href={`${BLUEPRINTS_PATH}?sort=trending`} rel="nofollow" className="link text-small font-bold">
             {t("seeTrending")}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { chosenLook, LOOK_INIT_SCRIPT, lookFor, otherLook } from "./theme";
 
-function run(values: Record<string, string>, prefersLight: boolean | "broken") {
+function run(values: Record<string, string>, prefersDark: boolean | "broken") {
   const stored = { ...values };
   let applied = "";
   const storage = {
@@ -15,8 +15,8 @@ function run(values: Record<string, string>, prefersLight: boolean | "broken") {
   };
   const page = { documentElement: { setAttribute: (_name: string, value: string) => (applied = value) } };
   const media = () => {
-    if (prefersLight === "broken") throw new Error("no media");
-    return { matches: prefersLight };
+    if (prefersDark === "broken") throw new Error("no media");
+    return { matches: prefersDark };
   };
   new Function("localStorage", "document", "matchMedia", LOOK_INIT_SCRIPT)(storage, page, media);
   return { applied, stored };
@@ -33,19 +33,19 @@ describe("the light and dark look", () => {
     expect(otherLook("light")).toBe("dark");
   });
 
-  it("follows the system when nothing was chosen, and is dark without a preference", () => {
-    expect(lookFor(null, null, true)).toBe("light");
-    expect(lookFor(null, null, false)).toBe("dark");
-    expect(lookFor(null, "starlight", true)).toBe("light");
-    expect(lookFor("dark", null, true)).toBe("dark");
+  it("follows the system when nothing was chosen, and is light without a preference", () => {
+    expect(lookFor(null, null, true)).toBe("dark");
+    expect(lookFor(null, null, false)).toBe("light");
+    expect(lookFor(null, "starlight", true)).toBe("dark");
+    expect(lookFor("light", null, true)).toBe("light");
   });
 
   it("applies the same rules before first paint and tidies the old key", () => {
-    expect(run({}, false)).toEqual({ applied: "dark", stored: {} });
-    expect(run({}, true)).toEqual({ applied: "light", stored: {} });
-    expect(run({}, "broken").applied).toBe("dark");
-    expect(run({ "mp-theme": "starlight" }, true)).toEqual({ applied: "light", stored: {} });
-    expect(run({ "mp-theme": "daylight" }, false)).toEqual({ applied: "light", stored: { "mp-look": "light" } });
+    expect(run({}, true)).toEqual({ applied: "dark", stored: {} });
+    expect(run({}, false)).toEqual({ applied: "light", stored: {} });
+    expect(run({}, "broken").applied).toBe("light");
+    expect(run({ "mp-theme": "starlight" }, false)).toEqual({ applied: "light", stored: {} });
+    expect(run({ "mp-theme": "daylight" }, true)).toEqual({ applied: "light", stored: { "mp-look": "light" } });
     expect(run({ "mp-look": "dark" }, true)).toEqual({ applied: "dark", stored: { "mp-look": "dark" } });
     expect(run({ "mp-look": "dark", "mp-theme": "daylight" }, true).applied).toBe("dark");
   });

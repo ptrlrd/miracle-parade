@@ -4,11 +4,14 @@ import { messagesFor } from "@/i18n/messages";
 import { listEntitiesFor } from "@/lib/api";
 import { buildBrowseData, DIRECTORIES, type BrowseContext, type DirectoryDef } from "@/lib/browse-config";
 import { getDataTable } from "@/lib/data-tables";
+import { tagDictionary } from "@/lib/tags";
 import { doughPrices } from "@/lib/shop-listing";
+import { shopShelves, stockSummary, type StockSummary } from "@/lib/shop-stock";
+import { loadToolSkinGroups } from "@/lib/tool-skins";
 import { buildDishListing } from "@/lib/dish-listing";
 import { BROWSE_KINDS, listedIn, ROUTE_SEGMENTS, type RouteSegment } from "@/lib/entity-links";
 import type { BrowseData } from "@/app/components/browse/types";
-import { ENTITY_KINDS, type Entity, type Recipe } from "@/types/game-data";
+import { ENTITY_KINDS, type Entity, type Item, type Recipe } from "@/types/game-data";
 
 export function isBrowseSegment(value: string): value is RouteSegment {
   return (ROUTE_SEGMENTS as readonly string[]).includes(value);
@@ -23,18 +26,24 @@ export function parseIndexFile(file: string): { segment: RouteSegment; locale: L
 }
 
 export async function loadBrowseData(segment: RouteSegment, locale: Locale): Promise<BrowseData> {
-  const [messages, lists, shops] = await Promise.all([
+  const [messages, lists, shops, tags] = await Promise.all([
     messagesFor(locale),
     Promise.all(ENTITY_KINDS.map((kind) => listEntitiesFor(kind, locale))),
-    segment === "items" ? getDataTable("shops") : Promise.resolve(null),
+    segment === "items" || segment === "shops" ? getDataTable("shops") : Promise.resolve(null),
+    segment === "clothing" || segment === "furniture" ? tagDictionary() : Promise.resolve(undefined),
   ]);
   const translate = createTranslator({ locale, messages });
   const all: Entity[] = lists.flat();
   const byId = new Map(all.map((entity) => [entity.id, entity]));
+  const toolSkins =
+    segment === "items"
+      ? await loadToolSkinGroups(all.filter((entity): entity is Item => entity.kind === "item"))
+      : undefined;
   const ctx: BrowseContext = {
     locale,
     t: translate as unknown as BrowseContext["t"],
     all,
+    ...(tags ? { tags } : {}),
     get: (ref) => {
       const entity = byId.get(ref.id);
       return entity?.kind === ref.kind ? entity : undefined;
@@ -48,7 +57,18 @@ export async function loadBrowseData(segment: RouteSegment, locale: Locale): Pro
           }),
         }
       : {}),
-    ...(segment === "items" ? { shopPrices: doughPrices(shops, locale) } : {}),
+    ...(segment === "items" ? { shopPrices: doughPrices(shops, locale), toolSkins } : {}),
+    ...(segment === "shops"
+      ? {
+          shopStock: new Map<string, StockSummary>(
+            all.flatMap((entity) =>
+              entity.kind === "shop" && entity.stock
+                ? [[entity.id, stockSummary(shopShelves(shops, entity.stock), locale)] as const]
+                : [],
+            ),
+          ),
+        }
+      : {}),
   };
   const entities = BROWSE_KINDS[segment].flatMap((kind) =>
     all.filter((entity) => entity.kind === kind && listedIn(segment, entity)),

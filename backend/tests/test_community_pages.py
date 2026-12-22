@@ -173,6 +173,8 @@ def test_paths_and_review_messages_name_the_section():
     assert entity_path("critter", "starlit-koi", {"category": "fish"}) == "/gallery/starlit-koi"
     assert site_path("critter", "starlit-koi", {"category": "fish"}) == "/gallery/starlit-koi"
     assert site_path("recipe", "tea") == "/recipes/tea"
+    assert site_path("guide", "redeem-codes") == "/redeemable-codes"
+    assert site_path("guide", "farming") == "/guides/farming"
     assert site_path("page", "wave", {"section": "Emotes & Poses"}) == "/wiki/emotes-poses/wave"
     assert entity_path("guide", "making-money") == "/guides/making-money"
     revision = {

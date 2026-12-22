@@ -13,7 +13,7 @@ export function StageNote({ children, progress = false }: { children: string; pr
       {children}
       {progress && (
         <span aria-hidden className="relative block h-1.5 w-32 overflow-hidden rounded-full bg-panel-edge">
-          <span className="stage-progress absolute inset-y-0 w-1/3 rounded-full bg-section-bright" />
+          <span className="stage-progress absolute inset-y-0 w-1/3 rounded-full bg-lantern" />
         </span>
       )}
     </p>
@@ -22,12 +22,18 @@ export function StageNote({ children, progress = false }: { children: string; pr
 
 export function ModelCanvas({
   src,
+  fallback,
   label,
   className,
+  onReady,
+  onFail,
 }: {
   src: string;
+  fallback?: string;
   label: string;
   className?: string;
+  onReady?: () => void;
+  onFail?: () => void;
 }) {
   const t = useTranslations("model");
   const host = useRef<HTMLDivElement>(null);
@@ -39,20 +45,23 @@ export function ModelCanvas({
     let stopped = false;
     let mounted: { dispose: () => void } | null = null;
     import("./single-model")
-      .then(({ mountModel }) => mountModel(element, src))
+      .then(({ mountModel }) => mountModel(element, src, fallback))
       .then((model) => {
         if (stopped) return model.dispose();
         mounted = model;
         setState("ready");
+        onReady?.();
       })
       .catch(() => {
-        if (!stopped) setState("failed");
+        if (stopped) return;
+        setState("failed");
+        onFail?.();
       });
     return () => {
       stopped = true;
       mounted?.dispose();
     };
-  }, [src]);
+  }, [src, fallback, onReady, onFail]);
 
   return (
     <div

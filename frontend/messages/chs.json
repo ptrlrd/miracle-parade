@@ -33,14 +33,16 @@
     "showFewer": "收起",
     "birthdayToday": "今天",
     "nextBirthday": "下一个",
-    "pageTitle": "《星布谷地》Event Center：活动、生日、季节与倒计时"
+    "pageTitle": "《星布谷地》Event Center：活动、生日、季节与倒计时",
+    "jump": "本页内容"
   },
   "planet": {
     "setMine": "这是我的星球",
     "isMine": "我的星球",
     "showMine": "只显示能在{name}找到的内容",
     "pick": "{planets}都是家园星球，有些生物只生活在其中一颗上。你的是哪一颗？",
-    "hideNote": "隐藏此提示"
+    "hideNote": "隐藏此提示",
+    "ask": "哪个是你的星球？"
   },
   "account": {
     "title": "你的账号",
@@ -138,9 +140,11 @@
       "notAdmin": "这个页面只对管理员开放。其他内容都在你的账号页面。",
       "signIn": "请用管理员账号登录来打开这个页面。",
       "back": "返回你的账号"
-    }
+    },
+    "skip": "不登录，继续使用本站"
   },
   "news": {
+    "jump": "本页内容",
     "lead": "《星布谷地》的所有官方公告，按时间从新到旧排列，每条都附有官方帖子的链接。其中不少还附有我们写的简短摘要。",
     "official": "官方帖子",
     "empty": "还没有添加任何新闻。",
@@ -159,9 +163,24 @@
       "view": "在 X 上查看"
     },
     "itemDescription": "{title}。《星布谷地》官方公告，附完整帖子的链接。",
-    "readFull": "完整公告请见官方网站。"
+    "readFull": "完整公告请见官方网站。",
+    "takeTitle": "我们的解读",
+    "keyDates": "重要日期（太平洋时间）",
+    "rewards": "奖励",
+    "related": "Miracle Parade 相关内容",
+    "officialHeading": "来自官方公告",
+    "officialNote": "以下是游戏团队发布的原始公告。日期和规则以官方文字为准。",
+    "readOfficialSite": "在官方网站阅读",
+    "intro": "官方公告，分类：{category}，发布于 {date}（太平洋时间）。",
+    "older": "较早的公告",
+    "newer": "较新的公告",
+    "allNews": "全部新闻",
+    "updated": "更新于 {date}",
+    "coverAlt": "封面图：{title}",
+    "metaFallback": "{title}。{date} 的星布谷地官方公告。"
   },
   "nav": {
+    "vignettes": "小景",
     "news": "新闻",
     "calendar": "Event Center",
     "home": "首页",
@@ -182,9 +201,8 @@
     "market": "行情",
     "new": "新",
     "systems": "玩法",
-    "data": "数据",
     "images": "图片",
-    "guides": "Life Guide",
+    "guides": "攻略",
     "tools": "工具",
     "changelog": "更新日志",
     "search": "搜索",
@@ -200,7 +218,9 @@
       "community": "社区"
     },
     "tab": {
-      "gallery": "Omnidex"
+      "gallery": "Omnidex",
+      "starsea": "星海",
+      "furniture": "家具"
     },
     "passport": "护照"
   },
@@ -340,7 +360,9 @@
     "anySeason": "任意季节",
     "anyWeather": "任意天气",
     "copyCode": "复制",
-    "codeCopied": "已复制"
+    "codeCopied": "已复制",
+    "showAllRows": "显示全部 {count} 行",
+    "showFewerRows": "显示较少行"
   },
   "theme": {
     "label": "主题",
@@ -459,7 +481,6 @@
     "footerSocialOn": "Miracle Parade 的 {network}",
     "footerGuides": "热门攻略",
     "footerArbor": "露卡树等级",
-    "footerVignettes": "小景",
     "footerCodes": "兑换码",
     "searchSeeAll": "查看“{query}”的全部结果",
     "searchSubmit": "搜索",
@@ -467,6 +488,13 @@
     "searchPageEmpty": "输入名称即可搜索整个百科。",
     "searchPageCount": "“{query}”共有 {count} 个结果",
     "searchMoreIn": "在{section}中查看全部匹配项"
+  },
+  "serverError": {
+    "metaTitle": "出了点问题",
+    "title": "星星暂时够不着",
+    "body": "百科暂时无法加载此页面，请稍后再试。",
+    "retry": "重试",
+    "home": "返回首页"
   },
   "notFound": {
     "metaTitle": "页面未找到",
@@ -555,6 +583,7 @@
     "tileBlurb": {
       "neighbors": "礼物、生日",
       "npcs": "集市、故事",
+      "gallery": "鱼、昆虫、作物、料理",
       "furniture": "套组、尺寸",
       "clothing": "上装、帽子、鞋子",
       "recipes": "材料",
@@ -568,14 +597,12 @@
       "tools": "每日清单、提醒",
       "changelog": "各版本的变更",
       "systems": "游戏各部分的玩法",
-      "data": "商店、成就、亲密度",
       "currencies": "获取途径和用途",
       "starsea-call": "奖池、抽取、兑换",
       "islets": "生物、特产",
       "furniture-sets": "套组里的每一件家具",
       "outfit-sets": "套装里的每一件服饰",
-      "images": "表情、贴纸和所有图标",
-      "gallery": "鱼、昆虫、作物、料理"
+      "images": "表情、贴纸和所有图标"
     },
     "neighborsAll": "全部 {count} 位友邻",
     "npcsAll": "全部 {count} 位NPC",
@@ -629,6 +656,7 @@
     "viewLabel": "视图",
     "viewGrid": "网格",
     "viewList": "列表",
+    "viewTable": "表格",
     "filters": "筛选",
     "filtersTitle": "筛选结果",
     "moreFilters": "更多筛选",
@@ -640,6 +668,8 @@
     "searchChip": "搜索",
     "remove": "移除筛选条件",
     "showResults": "显示结果",
+    "loadFailed": "无法加载完整列表，所以这些结果可能不完整。",
+    "tryAgain": "重试",
     "emptyTitle": "没有匹配项",
     "emptyBody": "试着移除一个筛选条件，或者搜索别的内容。",
     "nameColumn": "名称",
@@ -707,7 +737,7 @@
       },
       "starsea-call": {
         "noun": "个奖池",
-        "intro": "《星布谷地》中的所有星海唤舟奖池：唤舟能获得什么、消耗哪种海哨，以及兑换处能换到什么。",
+        "intro": "选一个卡池,记录抽取次数,看看能获得什么以及在兑换处的价格。次数只保存在此浏览器中。",
         "searchPlaceholder": "搜索星海唤舟奖池"
       },
       "furniture-sets": {
@@ -782,7 +812,15 @@
       "pieceCount": "件数",
       "pieceList": "套组内容",
       "countsAs": "食材类别",
-      "dishType": "菜肴类型"
+      "dishType": "菜肴类型",
+      "skins": "皮肤",
+      "skinOf": "皮肤所属工具",
+      "color": "颜色",
+      "material": "材质",
+      "style": "风格",
+      "kind": "游戏分类",
+      "request": "布置请求",
+      "sortOmnidex": "Omnidex 顺序"
     },
     "showMore": "显示更多（还有 {count} 项）",
     "metaTitles": {
@@ -791,8 +829,13 @@
     "andMore": "等 {count} 处",
     "searchWiki": "在整个百科中搜索“{q}”",
     "spentAt": "用于：{place}",
-    "loadFailed": "无法加载完整列表，所以这些结果可能不完整。",
-    "tryAgain": "重试"
+    "skinCount": "{count, plural, other {# 款皮肤}}",
+    "skinOf": "{name}的皮肤",
+    "requestOption": {
+      "potted": "盆栽请求",
+      "table": "桌子请求"
+    },
+    "showPhoneMore": "再显示 {count} 个"
   },
   "detail": {
     "breadcrumb": "面包屑导航",
@@ -831,6 +874,7 @@
     "time": "时间",
     "weather": "天气",
     "learnedFrom": "习得途径",
+    "craftIt": "制作方法",
     "cookedIn": "烹饪器具",
     "makes": "成品",
     "noMaterials": "还没有材料记录。",
@@ -854,7 +898,6 @@
     "tabHistory": "历史",
     "tabEdit": "编辑",
     "tabPlanned": "计划中，暂未开放",
-    "contents": "目录",
     "extras": "更多信息",
     "formula": "{name}的配方",
     "availability": "出现条件",
@@ -939,7 +982,8 @@
       "clothingSet": "<b>{name}</b>是<set></set>套装中的{noun}。",
       "forageTree": "<b>{name}</b>从<tree></tree>上掉落。",
       "planetoidTerrain": "<b>{name}</b>的地形是{terrain}，招牌水果是{fruit}。",
-      "planetoidStart": "它是开局时可选的两颗星球之一。"
+      "planetoidStart": "它是开局时可选的两颗星球之一。",
+      "skin": "{name}是一款皮肤，可改变<tool></tool>的外观。"
     },
     "critterNoun": {
       "fish": "一种鱼",
@@ -949,6 +993,7 @@
     "added": "新增",
     "community": "社区添加",
     "view3d": "3D 查看",
+    "expandModel": "放大",
     "viewPicture": "返回图片",
     "tryOn": "试穿",
     "openStudio": "在My Look中打开",
@@ -993,6 +1038,32 @@
       "hair": "发型",
       "face": "脸部装饰",
       "other": "服饰"
+    },
+    "onThisPage": "本页内容",
+    "skins": "皮肤",
+    "skinOf": "皮肤所属工具",
+    "otherSkins": "其他{tool}皮肤",
+    "skinReward": "Omnidex 奖励：{category} {count} 项",
+    "skinTitle": "{name}（{tool}皮肤）",
+    "gameInfo": {
+      "color": "颜色",
+      "material": "材质",
+      "style": "风格",
+      "sources": "获取途径",
+      "footprint": "占地",
+      "footprintValue": "{w} × {h} 格",
+      "sourcePrice": "{source}：{price} {currency}",
+      "loves": "喜爱",
+      "likes": "好感",
+      "dislikes": "反感",
+      "houseBuy": "向格连购买 · {price} 面团",
+      "houseCraft": "在手工图桌制作",
+      "houseHandedOver": "这些物品会交给友邻并被消耗。",
+      "houseSeeAll": "查看全部 {count} 件符合条件的",
+      "houseConflict": "游戏文本与数据在此不一致；这里列出任务实际检查的内容。",
+      "inGame": "游戏内描述",
+      "seasonEndTitle": "赛季结束时",
+      "seasonEndConverts": "剩下的会变成{currency}。"
     }
   },
   "plate": {
@@ -1291,18 +1362,6 @@
       "title": "编辑",
       "body": "你对百科所做的修改是公开的，并会显示你的 Discord 用户名。"
     },
-    "api": {
-      "title": "请求限制",
-      "body": "为了防止滥用，服务器会按网络地址统计请求数，每次统计一分钟。普通的服务器日志也可能短期记录地址。"
-    },
-    "none": {
-      "title": "共享",
-      "body": "我们不出售任何与你有关的信息。访客统计按上文所述由 Google 处理，且仅在统计分析开启时进行。鹊可无法根据本站内容回答的问题，会按“问问鹊可”一节所述发送给 外部 AI 服务商。除此之外不与任何人共享。"
-    },
-    "removal": {
-      "title": "删除",
-      "body": "在 Miracle Parade 的 Discord 服务器中联系管理员，你的账号就会被删除。"
-    },
     "friendCard": {
       "title": "Yoohoo",
       "body": "好友名片会保存你在上面填写的内容，在过期或被你删除之前都是公开的。"
@@ -1312,8 +1371,8 @@
       "body": "“代码与组队”看板上的帖子会保存你填写的内容，在过期或你删除之前公开可见。"
     },
     "tradeBoard": {
-      "title": "交易看板",
-      "body": "交易登记会保存你发布的物品、数量、价格、服务器、星空码和备注，在 7 天后过期或你删除之前公开可见。登记上不会显示你的 Discord 名称。"
+      "title": "市场上的交易",
+      "body": "市场“交易”页上的交易会保存你发布的物品、数量、价格、服务器、星空码和备注，在 7 天后过期或你删除之前公开可见。交易上不会显示你的 Discord 名称。对交易的举报只保存举报者的加密标记，不会保存其名称。"
     },
     "questions": {
       "title": "问答",
@@ -1335,6 +1394,18 @@
       "title": "问问鹊可",
       "body": "在“问问鹊可”中输入的问题会连同回答一起保存，但不含任何可识别提问者的信息，以便为下一位准备好常见回答。大多数回答直接来自本站页面或之前保存的回答。当这些无法回答时，你的问题文本和本站页面的摘录会发送给外部 AI 服务商，由其撰写回答。发送时不会附带姓名、账号、地址或其他个人信息。请不要在聊天中输入个人信息。每个问题及其回答还会连同一个随机的对话编号保存最多一年，其中不含任何能识别你身份的信息，以便我们了解本站还缺少什么。你可以报告某个回答；你选择的原因和可选的说明会与该问题一起保存，不含个人信息，请不要在说明中填写个人信息。"
     },
+    "api": {
+      "title": "请求限制",
+      "body": "为了防止滥用，服务器会按网络地址统计请求数，每次统计一分钟。普通的服务器日志也可能短期记录地址。"
+    },
+    "none": {
+      "title": "共享",
+      "body": "我们不出售任何与你有关的信息。访客统计按上文所述由 Google 处理，且仅在统计分析开启时进行。鹊可无法根据本站内容回答的问题，会按“问问鹊可”一节所述发送给 外部 AI 服务商。除此之外不与任何人共享。"
+    },
+    "removal": {
+      "title": "删除",
+      "body": "在 Miracle Parade 的 Discord 服务器中联系管理员，你的账号就会被删除。"
+    },
     "blueprints": {
       "title": "小街角"
     },
@@ -1355,12 +1426,8 @@
         "title": "带图片的条目",
         "body": "每位友邻、每种生物、每件家具、每套服饰、每个配方和每颗小行星都有自己的页面。"
       },
-      "data": {
-        "title": "数据表",
-        "body": "商店、成就、尺寸等可以排序和搜索的列表。"
-      },
       "guides": {
-        "title": "Life Guide",
+        "title": "攻略",
         "body": "由玩家撰写，既有新手入门，也有进阶细节。"
       },
       "dailies": {
@@ -1405,6 +1472,7 @@
     "write": "撰写攻略",
     "empty": "还没有发布任何攻略。来写第一篇吧。",
     "updated": "更新于 {date}",
+    "readMinutes": "阅读约 {minutes} 分钟",
     "by": "作者：{names}",
     "contents": "目录",
     "noBody": "这篇攻略还没有任何语言的正文。",
@@ -1430,13 +1498,6 @@
     "qaCount": "{total} 个问题中的 {shown} 个"
   },
   "data": {
-    "lead": "涵盖整个游戏的大型查询表：商店货品与价格、成就、亲密度数值等等。每张表格也都可以通过公开 API 获取。",
-    "empty": "还没有添加任何数据表。",
-    "rows": "{count, plural, other {# 行}}",
-    "description": "{game}中的{name}：一张共 {count} 行的表格。",
-    "source": "{count, plural, other {本表共 # 行。}}",
-    "json": "以 JSON 格式获取此表格",
-    "sections": "栏目",
     "filter": "筛选此表格",
     "shownAll": "{total} 行",
     "shownSome": "{shown} / {total} 行",
@@ -1445,7 +1506,6 @@
     "clearFilter": "清除筛选",
     "duplicateGives": "重复时获得{currency}",
     "showMore": "显示更多（还有 {count} 行）",
-    "onEntry": "数据表中的相关内容",
     "seeTable": "查看完整表格",
     "anyTime": "全天任意时段",
     "chapter": "第 {n} 章",
@@ -1459,27 +1519,19 @@
       "furniture-sets": "同套组的其他家具",
       "outfit-sets": "同套装的其他服饰"
     },
-    "groups": {
-      "neighbors": "友邻",
-      "creatures": "生物与收集",
-      "farming": "种植与烹饪",
-      "home": "家园与穿搭",
-      "starsea": "星海与季节",
-      "shops": "商店与物品",
-      "activities": "可以做的事",
-      "more": "更多"
+    "tableTitle": {
+      "farming": "作物等级概率"
     },
     "dishPriceLow": "最低售价",
     "dishPriceHigh": "最高售价",
     "dishPriceNote": "做好的菜肴售价大致等于所用食材的售价之和，所以每道菜显示的是从普通到丰硕食材的最低和最高总和，未计熟练度加成。奇迹盛宴的售价是固定的。",
-    "items": "{count, plural, other {# 件}}",
-    "filterTables": "筛选表格",
-    "filterTablesPlaceholder": "按名称或主题筛选",
-    "noTableMatch": "没有与“{query}”匹配的表格。",
-    "tableTitle": {
-      "farming": "作物等级概率"
-    },
-    "jumpTo": "跳转到 {count} 个分区之一"
+    "favoredBy": "靠近{color}植物时更容易出现",
+    "greenmarket": "菜市",
+    "range": "{low} 至 {high}"
+  },
+  "creatureSizes": {
+    "title": "共用比例尺下的大小",
+    "chartLink": "查看完整大小图表"
   },
   "install": {
     "title": "把 Miracle Parade 放到主屏幕上",
@@ -1493,6 +1545,17 @@
     "install": "添加",
     "iosShareOther": "点按浏览器地址栏或菜单中的<b>分享</b> <icon></icon>",
     "link": "添加到主屏幕"
+  },
+  "vignettes": {
+    "pageLink": "打开小景网格",
+    "jumpTo": "跳转到分组",
+    "pieces": "{count} 件",
+    "title": "小景",
+    "pageTitle": "小景：每个布置的所需物品与摆放位置",
+    "lead": "小景是小景应用里的户外小场景：在星球上选一处适合布置区域的地方，摆上所列物品，并遵守摆放规则。每个小景都会奖励足迹并提升装饰技能，少数还会吸引新的生物。打开卡片即可查看所需物品。",
+    "guideLink": "阅读小景攻略",
+    "stars": "{count, plural, other {# 星}}",
+    "starsShort": "{count, plural, other {# 星}}"
   },
   "daily": {
     "pageTitle": "每日清单",
@@ -1558,7 +1621,8 @@
         "title": "查看本期市场收购作物",
         "hint": "在星空街市。"
       }
-    }
+    },
+    "taskListsJump": "跳转到任务列表"
   },
   "toolsPage": {
     "title": "工具",
@@ -1580,10 +1644,6 @@
       "calendar": {
         "title": "Event Center",
         "body": "活动、倒计时、生日、季节和市场收购期。"
-      },
-      "data": {
-        "title": "数据表",
-        "body": "商店、成就、尺寸等等。"
       },
       "systems": {
         "title": "玩法系统",
@@ -1622,10 +1682,6 @@
         "title": "物品查找",
         "body": "输入任意物品名称，查看它的来源和用途。"
       },
-      "profit": {
-        "title": "收益计算器",
-        "body": "把捕获的生物、作物、采集物和菜肴的售价加起来，作物可按菜市行情计算。"
-      },
       "crafting": {
         "title": "制作计算器",
         "body": "挑选家具、整套套组或菜肴，得到一份所需全部材料的清单。"
@@ -1638,17 +1694,13 @@
         "title": "代码与组队",
         "body": "其他玩家分享的活动邀请和组队帖。"
       },
-      "tradeBoard": {
-        "title": "交易看板",
-        "body": "玩家出售和求购的物品，并附联系用的星空码。"
-      },
       "questions": {
         "title": "问答",
         "body": "向其他玩家提问并解答他们的问题。"
       },
       "market": {
         "title": "行情",
-        "body": "查找作物收购价最高的星球，以及正在出售你想要的格连商店商品的星球，也可以登记你自己的星球。"
+        "body": "查找作物收购价最高的星球，以及正在出售你想要的格连商店商品的星球，登记你自己的星球，也可以与玩家交易物品。"
       },
       "discord": {
         "title": "Discord 机器人",
@@ -1661,10 +1713,6 @@
       "arbor": {
         "title": "露卡树规划器",
         "body": "距离下一个解锁还需要多少露卡，以及途中的每一级。"
-      },
-      "recipeFinder": {
-        "title": "配方查找",
-        "body": "选出你手头有的东西，看看能烹饪或制作什么，以及哪些只差一种食材。"
       },
       "neighborPlanner": {
         "title": "友邻规划",
@@ -1688,49 +1736,10 @@
     }
   },
   "systems": {
-    "lead": "游戏的每个玩法各有一页：玩法说明、相关攻略、计算器与记录工具，以及背后的数据表。",
     "guides": "攻略",
     "tools": "计算器与记录工具",
     "sections": "资料库中的相关栏目",
-    "tables": "数据表",
-    "partOf": "所属玩法：",
-    "fromData": "按玩法查看这些表格",
-    "count": {
-      "tables": "{count, plural, other {# 张表格}}",
-      "guides": "{count, plural, other {# 篇攻略}}",
-      "tools": "{count, plural, other {# 个工具}}"
-    },
     "items": {
-      "catching": {
-        "name": "捕捉",
-        "blurb": "钓鱼、捕虫和海边生物。",
-        "body": "哪些鱼、昆虫和海边生物会出现，取决于时段、季节和天气。每次捕获都会根据其尺寸在该生物最小与最大尺寸之间的位置，获得 1 到 3 星的评级，而大多数捕获都接近最小尺寸。鱼的鱼影大小和上钩难度也各不相同，昆虫和海边生物则按种类有各自的难度等级。"
-      },
-      "omni-gallery": {
-        "name": "万象馆与万象收藏",
-        "blurb": "向万象馆捐赠生物，填满万象收藏。",
-        "body": "万象馆是由墨尔斯经营的博物馆，你捕到的生物可以捐赠到这里，在水族馆或自然馆中展出。万象收藏则是收集图鉴：每获得一种新的生物、植物、料理、家具或服饰，都会新增一个条目并提高你的万象收藏值。这个数值决定你的记录员等级，每个分类在达到固定的条目数时都会发放奖励。"
-      },
-      "farming": {
-        "name": "种植",
-        "blurb": "作物、树木和肥料。",
-        "body": "种植是星球供应市场的方式：播下种子，照料到收获，再卖掉收成。攻略介绍日常流程，收益计算器比较每种作物能赚多少，数据表列出每个等级背后的数字。"
-      },
-      "flowers": {
-        "name": "花朵",
-        "blurb": "花朵培育与花色。",
-        "body": "两朵同种的花可以培育出新的花色。有些花色可以直接买到种子，其余的只能用其他花色培育出来。花朵培育计算器会告诉你，想要某种花色时该买哪些种子、把哪些花种在一起。"
-      },
-      "cooking": {
-        "name": "烹饪",
-        "blurb": "烹饪与料理。",
-        "body": "料理在烹饪台上制作。你有一个厨师等级，每道料理还有各自的熟练度，每种料理类型都有自己的奇迹盛宴。料理还能带来效果，凡是游戏中写明的效果都会列在烹饪表中。"
-      },
-      "crafting": {
-        "name": "制作",
-        "blurb": "制作家具与所需材料。",
-        "body": "每张创想卡都记载着一件家具的配方，并标明需要哪些材料。备齐材料后，就可以在手工图桌上制作这件家具。手机里的创想卡集会保存你的创想卡，还可以浏览套组、预览设计并查看获取方式。"
-      },
       "neighbors": {
         "name": "友邻",
         "blurb": "好感、礼物、请求、日常和纪念礼。",
@@ -1741,45 +1750,15 @@
         "blurb": "房屋升级、房屋评分、小栖地和家具染色。",
         "body": "更大的房屋要在络米电视购的房屋服务中订购，每次升级还会提高仓库的容量。房屋升到迷你小瓦屋之后，就可以申请房屋评分，它会考察屋内的家具：数量有多少，颜色、风格和材质搭配得如何，稀有度有多高，以及来自哪些套组。订购更大的房屋需要更高的星级，已拥有的家具可以在手工图桌上用色彩罐头重新染色。"
       },
-      "appearance": {
-        "name": "穿搭",
-        "blurb": "服装、发型和染发。",
-        "body": "衣橱会把服饰按名称归为套装，有些套装还附带发型和眼型。在魔发小铺，可以用成对的花朵兑换染发剂：花朵染底色，魔发泡泡染挑染色。在My Look里，可以用 3D 试穿单件服饰和整套套装。"
-      },
       "starsea-voyage": {
         "name": "星海旅行",
         "blurb": "在星海航行、星屿和同伴。",
         "body": "星屿是你在星海旅行中登陆的小岛。三个星海区域各有十二座星屿，停靠时需要一个星锚。每座星屿都有自己的特色生物和特产，你带上的每位友邻也各有自己的采集技能。"
       },
-      "starsea-call": {
-        "name": "星海唤舟",
-        "blurb": "星海唤舟的奖池、抽取与兑换。",
-        "body": "星海唤舟是游戏中的抽卡玩法。有些奖池每次抽取消耗 1 个奇物海哨，直接获得套组物品，重复的物品会变成奇物星布或奇物积木。其他奖池每次抽取消耗 1 个小海哨，获得小星线或积木，用来在该奖池的兑换处兑换物品，并且每 10 次抽取至少会出现一次 20 个以上的大份奖励。"
-      },
-      "luca-arbor": {
-        "name": "露卡树",
-        "blurb": "露卡树、它的等级和露卡果实。",
-        "body": "露卡树共有 43 个成长节点，每个节点都用露卡购买，并为你的星球解锁新内容。把露卡果实放进露卡树的槽位，就能改变星球某一部分的样貌：草地、河流、沙滩、悬崖、礁石或天空。同一类变化同时只能有一颗果实生效，其中许多来自友邻的纪念礼。"
-      },
-      "weather-and-seasons": {
-        "name": "天气与季节",
-        "blurb": "天气、季节和季节活动。",
-        "body": "星球上的气象钟会显示天气和天气预报。游戏每天会选定一种日子，并由它决定每个小时的天气。沐雪季这样的奇季会带来专属的星海区域、季节友邻和纪念礼。"
-      },
       "money": {
         "name": "货币与商店",
         "blurb": "碎钱、其他货币和商店。",
         "body": "碎钱是日常使用的货币：出售你捕到、种出和烹饪的东西就能赚到，格连商店里几乎所有东西都用它购买。其他商店收取各自的货币：络米电视购收络米足迹，星空街市的奖品兑换处收街乐果冻，友邻衣橱收友邻服饰币。每日轮换的货架每天只会摆出其商品清单中的几件。"
-      },
-      "archiboos": {
-        "name": "阿奇宝",
-        "blurb": "阿奇宝，以及能用它换到的友邻纪念礼。",
-        "body": "把阿奇宝送给友邻，可以换取纪念礼。在星湾，把阿奇宝送到友邻的小星球上可以提升它的成长阶段；每个阶段都会回赠一份纪念礼，最后一个阶段会送出这位友邻的露卡果实。白色阿奇宝是最常见的一种，雪泉阿奇宝则来自沐雪季的每日足迹，要送给该季节的友邻。"
-      },
-      "galactic-bazaar": {
-        "name": "星空街市",
-        "blurb": "节奏游戏、问答和奖品兑换处。",
-        "body": "星空街市的每项活动都会奖励街乐果冻，每天有获取上限，舞台旁的奖品兑换处可以用它兑换实用道具、街市服饰、乐器和家具。节奏挑战是阿莱在街市舞台上主持的节奏游戏，每天 19:00 到次日 07:00 开放，按队伍总分发放奖励，所以和别人一起玩能拿到更多。与哈佩诺的亲密度达到 6 级后，她的趣味交通问答每天会出一道题。"
       },
       "progress": {
         "name": "进度",
@@ -1825,7 +1804,6 @@
       "revert": "稀有颜色在反复采收后可能变回亲本的颜色。"
     },
     "credit": "这些组合整理自社区攻略。",
-    "fullTable": "查看完整表格",
     "faq": {
       "random": {
         "q": "花卉杂交是随机的吗？",
@@ -1869,7 +1847,8 @@
     "empty": "还没有添加任何礼物喜好。",
     "colGift": "礼物",
     "itemsGroup": "物品",
-    "tastesGroup": "喜好"
+    "tastesGroup": "喜好",
+    "carriersGroup": "服装与家具"
   },
   "events": {
     "loading": "正在读取你的时钟…",
@@ -1920,8 +1899,7 @@
     "officialNotice": "官方公告",
     "eventsNote": "日期为游戏时间（UTC+8）。倒计时按你的时钟显示。",
     "timelineAbout": "来自 HoYoverse 官方公告的活动、星海唤舟、季节、作物市场收购期和友邻生日，以你的时区显示。",
-    "scrollHint": "左右滑动查看更多。",
-    "endedList": "已结束："
+    "scrollHint": "左右滑动查看更多。"
   },
   "consent": {
     "label": "统计分析选项",
@@ -2006,7 +1984,8 @@
         "text": "等级似乎不会改变能找到的矿床种类。"
       },
       "note": "等级编号是本站自己的叫法，几率也可能随游戏更新而变化，生物、花和矿石方面的细节也尚未全部在游戏中确认。"
-    }
+    },
+    "leadShort": "星海每个岛屿：类型、等级概率、生物和最佳同伴。"
   },
   "model": {
     "loading": "正在加载 3D 模型…",
@@ -2015,6 +1994,48 @@
     "piecesMissing": "{count, plural, other {有 # 个部件无法加载}}"
   },
   "studio": {
+    "scan": {
+      "title": "扫描我的造型",
+      "howTitle": "如何扫描",
+      "step1": "在游戏中打开 My Look 应用（Dress Up 界面）。",
+      "step2": "进入“套装”标签页并截图。",
+      "step3": "头发、眼睛、眉毛和肤色，请打开“外观”下的每个标签页，分别截图。",
+      "step4": "在下方最多添加 {max} 张截图，然后点击“扫描”。",
+      "accuracy": "每个标签页各一张截图可得到准确结果。只用一张自定义搭配的“套装”截图只是大致推测。",
+      "fallback": "角色的其他截图也可以，但准确度较低。",
+      "privacy": "你的截图只会被读取一次，不会被保存。带有玩家 ID 的角落不会被读取。",
+      "hint": "选择、拖入或粘贴截图。点击“应用”之前，角色不会有任何变化。",
+      "choose": "添加截图",
+      "pictures": "{count}/{max} 张截图",
+      "remove": "移除截图 {number}",
+      "scan": "扫描（{count}）",
+      "scanning": "正在扫描...",
+      "wait": "正在读取你的截图，最多可能需要一分钟。",
+      "nothing": "没有识别到任何内容。请试试 Dress Up 界面，一次一个标签页。",
+      "found": "找到 {count} 项。应用前请先检查。",
+      "howName": "根据名称读取",
+      "howNameClose": "根据名称读取，拼写不完全一致",
+      "howIcon": "根据高亮图标识别",
+      "howVisual": "最佳视觉匹配，请检查",
+      "howColor": "近似颜色",
+      "skinTone": "肤色",
+      "outfitSet": "套装：{name}",
+      "pickByHand": "在百科中未找到：{name}。请手动选择。",
+      "keeps": "未扫描的部位保持不变。",
+      "apply": "应用",
+      "startOver": "重新开始",
+      "cancel": "取消",
+      "worn": "已应用 {count} 项扫描结果",
+      "skinMissing": "肤色 {name} 暂未收录到换装器中。",
+      "skippedCovered": "头发被头饰遮住了，所以没有猜测。请添加“外观 > 发型”标签页的截图。",
+      "skippedAppearance": "头发、眼睛和眉毛只能从各自的“外观”标签页读取。请为每一项添加截图。",
+      "outerLayer": "穿在上衣外面。换装器一次只能穿一件上衣，请选择这件或衬衫。",
+      "alternatives": "其他候选",
+      "partialSet": "此套装在换装器中只有 {found}/{total} 件。",
+      "pictureOther": "截图 {number} 不是 Dress Up 界面，因此识别精度较低。",
+      "pictureSkipped": "为了控制扫描时长，已跳过截图 {number}。",
+      "pictureFailed": "无法读取截图 {number}。"
+    },
     "title": "My Look",
     "pageTitle": "My Look：以 3D 方式装扮你的角色",
     "lead": "用百科里的每一套服装套装和每一件服饰以 3D 方式装扮角色，摆个姿势，然后保存造型或分享成图片。",
@@ -2222,49 +2243,7 @@
       "q3": "怎样分享造型？",
       "a3": "点击“分享”即可生成一张包含造型、名称和服饰的图片卡片。你可以复制图片或链接，也可以直接发布到 X、Facebook、Reddit 或 Bluesky。任何人打开链接都会看到同样的服饰、颜色和姿势。"
     },
-    "badLink": "链接中有部分内容不在工作室里，已略过。",
-    "scan": {
-      "title": "扫描我的造型",
-      "howTitle": "如何扫描",
-      "step1": "在游戏中打开 My Look 应用（Dress Up 界面）。",
-      "step2": "进入“套装”标签页并截图。",
-      "step3": "头发、眼睛、眉毛和肤色，请打开“外观”下的每个标签页，分别截图。",
-      "step4": "在下方最多添加 {max} 张截图，然后点击“扫描”。",
-      "accuracy": "每个标签页各一张截图可得到准确结果。只用一张自定义搭配的“套装”截图只是大致推测。",
-      "fallback": "角色的其他截图也可以，但准确度较低。",
-      "privacy": "你的截图只会被读取一次，不会被保存。带有玩家 ID 的角落不会被读取。",
-      "hint": "选择、拖入或粘贴截图。点击“应用”之前，角色不会有任何变化。",
-      "choose": "添加截图",
-      "pictures": "{count}/{max} 张截图",
-      "remove": "移除截图 {number}",
-      "scan": "扫描（{count}）",
-      "scanning": "正在扫描...",
-      "wait": "正在读取你的截图，最多可能需要一分钟。",
-      "nothing": "没有识别到任何内容。请试试 Dress Up 界面，一次一个标签页。",
-      "found": "找到 {count} 项。应用前请先检查。",
-      "howName": "根据名称读取",
-      "howNameClose": "根据名称读取，拼写不完全一致",
-      "howIcon": "根据高亮图标识别",
-      "howVisual": "最佳视觉匹配，请检查",
-      "howColor": "近似颜色",
-      "skinTone": "肤色",
-      "outfitSet": "套装：{name}",
-      "pickByHand": "在百科中未找到：{name}。请手动选择。",
-      "keeps": "未扫描的部位保持不变。",
-      "apply": "应用",
-      "startOver": "重新开始",
-      "cancel": "取消",
-      "worn": "已应用 {count} 项扫描结果",
-      "skinMissing": "肤色 {name} 暂未收录到换装器中。",
-      "skippedCovered": "头发被头饰遮住了，所以没有猜测。请添加“外观 > 发型”标签页的截图。",
-      "skippedAppearance": "头发、眼睛和眉毛只能从各自的“外观”标签页读取。请为每一项添加截图。",
-      "outerLayer": "穿在上衣外面。换装器一次只能穿一件上衣，请选择这件或衬衫。",
-      "alternatives": "其他候选",
-      "partialSet": "此套装在换装器中只有 {found}/{total} 件。",
-      "pictureOther": "截图 {number} 不是 Dress Up 界面，因此识别精度较低。",
-      "pictureSkipped": "为了控制扫描时长，已跳过截图 {number}。",
-      "pictureFailed": "无法读取截图 {number}。"
-    }
+    "badLink": "链接中有部分内容不在工作室里，已略过。"
   },
   "look": {
     "skin": "肤色",
@@ -2319,7 +2298,17 @@
     "turned": "{name}已旋转。",
     "removed": "{name}已移除。",
     "added": "已添加{name}。",
-    "seeRoom": "查看房间"
+    "seeRoom": "查看房间",
+    "backdrop": {
+      "label": "背景",
+      "soft": "柔和",
+      "night": "星夜",
+      "meadow": "草地",
+      "sunset": "日落",
+      "sky": "天空",
+      "paper": "浅色纸张",
+      "white": "白色"
+    }
   },
   "catch": {
     "title": "现在能遇到什么",
@@ -2345,7 +2334,7 @@
     "onlyOn": "仅在{place}",
     "ends": "结束",
     "none": "已收录的内容中没有在这些条件下出现的。换个时间、季节或天气试试。",
-    "note": "“最快结束”会把最先离开的排在最前：先是即将结束的时间段，然后是天气，再然后是季节。游戏数据没有给出限制的条目，会标为任何时间。",
+    "note": "“最快结束”会把最先离开的排在最前：先是即将结束的时间段，然后是天气，再然后是季节。没有已知限制的条目，会标为任何时间。",
     "showGroup": "显示全部 {count} 个",
     "jumpLabel": "跳到某个地点",
     "sellsFor": "售价 {price} 碎钱",
@@ -2404,69 +2393,16 @@
   },
   "bondQuests": {
     "title": "亲密度任务与请求",
-    "intro": "每个亲密度等级都要完成一个亲密度任务才会开启，下面是{name}一路上请你带来的东西或要你做的事。数据中没有说明每项请求对应哪个等级。",
+    "intro": "每个亲密度等级都要完成一个亲密度任务才会开启，下面是{name}一路上请你带来的东西或要你做的事。目前还不清楚每项请求对应哪个等级。",
     "homes": "米友家装请求用到的家具列在下方。"
   },
   "profit": {
-    "title": "收益计算器",
-    "pageTitle": "收益计算器：捕获的生物、作物和菜肴能卖多少",
-    "lead": "选出你手头的东西，设好数量，看看一共能卖多少。生物的星级越高，卖得越贵；菜市行情会改变作物的价值。地址栏中的链接始终保存着你的清单，方便你分享。",
     "dough": "碎钱",
     "amount": "{amount} {currency}",
-    "total": "合计",
-    "pieces": "{count, plural, =0 {还没有要卖的东西} other {# 件待售}}",
-    "unknownNote": "{count, plural, other {# 件}}没有售价记录，未计入合计。",
-    "market": "作物的菜市行情",
-    "percent": "{percent}%",
-    "marketPresets": "常用行情",
-    "marketNote": "菜市收购作物的价格在基础价的一半到两倍之间。在这里设置今天的行情。它只影响有菜市价格记录的作物，其他物品仍按基础价计算。",
-    "marketTag": "菜市 {percent}%",
-    "noMarket": "没有菜市价格记录，按基础价计算",
-    "yourItems": "你的物品",
-    "empty": "这里还什么都没有。从物品列表中添加你手头的东西。",
-    "jumpToAdd": "前往列表",
-    "copyLink": "复制链接",
-    "copied": "链接已复制",
-    "clear": "清空",
-    "each": "每件 {price}",
-    "noPrice": "没有价格记录",
-    "priceRange": "{low} 至 {high}",
-    "about": "约 {price}",
-    "orMore": "{price} 以上",
-    "dishNote": "菜肴的售价大致等于所用食材的售价之和，所以每道菜按一个范围计算：从普通食材到丰硕食材。",
     "stars": "{count, plural, other {# 星}}",
-    "starsFor": "{name}的星级",
-    "quantity": "{name}的数量",
-    "less": "{name}减少一件",
-    "more": "{name}增加一件",
-    "remove": "移除{name}",
-    "add": "添加物品",
-    "addNamed": "添加{name}",
-    "inList": "清单中已有 {count} 件",
-    "view": "显示",
-    "views": {
-      "all": "全部物品",
-      "best": "最值钱的"
-    },
-    "search": "搜索要卖的东西",
-    "category": "分类",
-    "allCategories": "全部",
     "categories": {
-      "fish": "鱼",
-      "bug": "昆虫",
-      "critter": "动物",
-      "crop": "作物",
-      "forage": "采集物",
-      "dish": "菜肴",
-      "furniture": "家具"
-    },
-    "count": "{count, plural, other {# 件物品}}",
-    "noMatch": "没有匹配的内容。检查一下拼写，或者试试更短的名称。",
-    "showMore": "再显示 {count} 件",
-    "bestNote": "每个分类中基础售价最高的五件物品。生物按一星售价排名。",
-    "noMatchIn": "“{category}”中没有匹配的内容。搜索只在这个类别里查找。",
-    "searchAll": "搜索全部物品",
-    "listAtRate": "作物价格按菜市 {percent}% 计算"
+      "dish": "菜肴"
+    }
   },
   "crafting": {
     "title": "制作计算器",
@@ -2637,22 +2573,9 @@
     "toLibrary": "在找蓝图代码？它们现在有了自己的蓝图页面，附图片和每个蓝图所需的全部摆件。"
   },
   "tradeBoard": {
-    "title": "交易看板",
-    "pageTitle": "Petit Planet 交易看板：玩家出售与求购的物品",
-    "lead": "登记你要出售或想要的物品，在同一服务器找到交易对象。浏览无需账号。",
-    "toMarket": "今日作物价格和格连商店货品请看行情。",
-    "rules": {
-      "cap": "每个账号最多 5 条出售和 5 条求购。",
-      "expires": "登记在发布 7 天后下架。交易完成后请尽早删除。",
-      "kind": "请友善待人。不友善的挂单会被移除。"
-    },
     "kinds": {
       "sell": "出售",
       "wanted": "求购"
-    },
-    "yours": {
-      "sell": "登记要出售的物品",
-      "wanted": "登记想要的物品"
     },
     "item": "物品",
     "noMatch": "没有叫这个名字的物品。",
@@ -2660,23 +2583,15 @@
     "quantity": "数量",
     "price": "单价（{coin}，可选）",
     "post": "登记",
-    "saved": "你的登记已发布到看板。",
     "errors": {
       "item": "请先选择物品。",
       "quantity": "数量为 1 到 9,999 的整数。",
       "price": "价格需为整数，或留空。"
     },
-    "used": "你的登记：{used}/{max}",
-    "filterItem": "物品名称",
-    "count": "{count, plural, other {# 条登记}}",
     "capped": "显示最新的 {count} 条登记。",
     "loading": "正在加载登记…",
-    "empty": "这里还没有登记，来发第一条吧。",
-    "emptyFiltered": "没有符合条件的登记，试试其他服务器或物品。",
     "priceEach": "单价 {price} {coin}",
-    "noPrice": "未填写价格",
-    "removeFailed": "无法移除该登记，请重试。",
-    "filterItemHint": "任意物品"
+    "noPrice": "未填写价格"
   },
   "questions": {
     "title": "问答",
@@ -2840,7 +2755,15 @@
       "fish": "鱼",
       "bug": "昆虫",
       "critter": "动物"
-    }
+    },
+    "addSize": "添加大小",
+    "editSize": "编辑大小",
+    "yourBest": "你的最大纪录：{size}",
+    "panelTitle": "记录你的{name}的大小",
+    "save": "保存",
+    "skip": "跳过",
+    "removeRecord": "删除纪录",
+    "keptBigger": "你的最大纪录是 {size} 厘米。只有更大的渔获才能替换；要调低请先删除纪录。"
   },
   "marketBoard": {
     "title": "行情板",
@@ -2852,7 +2775,8 @@
     "viewLegend": "商店",
     "views": {
       "crops": "菜市",
-      "goods": "格连商店"
+      "goods": "格连商店",
+      "trading": "交易"
     },
     "search": {
       "label": "搜索今日行情",
@@ -2954,6 +2878,17 @@
       "raise": "提高{name}的价格",
       "otherCrops": "添加其他作物"
     },
+    "picture": {
+      "boardTip": "在游戏中截一张图，并让行情板出现在画面里。",
+      "boardTipDetail": "站在菜市摊位前，让价格板清晰可见，不要有东西挡住。",
+      "mistakes": "识别有时会把价格读错。发布前请核对数字，并手动修正。"
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "先在上方填写游戏内名字和星空码，护照就会出现在这里。",
+        "emptyAction": "制作我的护照"
+      }
+    },
     "report": {
       "open": "举报这条信息",
       "short": "举报",
@@ -2979,19 +2914,49 @@
         "count": "{count, plural, other {#条举报}}"
       }
     },
-    "card": {
-      "passport": {
-        "emptyLead": "先在上方填写游戏内名字和星空码，护照就会出现在这里。",
-        "emptyAction": "制作我的护照"
+    "trading": {
+      "lead": "玩家正在出售和求购的物品。",
+      "open": "登记交易",
+      "searchLabel": "搜索交易",
+      "searchPlaceholder": "搜索物品",
+      "kindLegend": "交易类型",
+      "all": "全部",
+      "status": "{server}上有 {count} 笔交易",
+      "comesDown": "{date} 下架",
+      "yourTrades": "你的交易",
+      "yourCounts": "出售 {selling}/{max}，求购 {wanted}/{max}",
+      "yourEmpty": "你还没有登记交易。",
+      "hidden": "版主审核举报期间已隐藏",
+      "deleteFailed": "无法移除这笔交易，请重试。",
+      "loadFailed": "无法加载交易。请检查网络后重试。",
+      "emptyServer": "{server}上还没有交易，来做第一个吧。",
+      "emptyFiltered": "没有符合的交易。试试其他服务器或物品。",
+      "saved": "你的交易已上架。",
+      "change": "更改",
+      "footer": "仅限游戏内物品。出售和求购各最多 5 条。登记 7 天后下架。涉及现实货币的交易会被移除。",
+      "signIn": "使用 Discord 登录后即可登记交易",
+      "signInAgain": "请重新登录后再登记交易。",
+      "checking": "正在确认你是否已登录…",
+      "unavailable": "登录服务暂时无法访问，因此无法登记交易。",
+      "fullSell": "你已有 {count} 条出售交易，请先删除一条。",
+      "fullWanted": "你已有 {count} 条求购交易，请先删除一条。",
+      "kind": "请友善相处，不友善的交易会被移除。",
+      "report": {
+        "open": "举报这笔交易",
+        "reasons": {
+          "not_in_game": "不是游戏内物品",
+          "rude_note": "留言不友善",
+          "wrong_code": "星空码有误",
+          "other": "其他"
+        },
+        "admin": {
+          "title": "交易"
+        }
       }
-    },
-    "picture": {
-      "boardTip": "在游戏中截一张图，并让行情板出现在画面里。",
-      "boardTipDetail": "站在菜市摊位前，让价格板清晰可见，不要有东西挡住。",
-      "mistakes": "识别有时会把价格读错。发布前请核对数字，并手动修正。"
     }
   },
   "starseaCall": {
+    "jump": "本页内容",
     "title": "星海唤舟记录",
     "pageTitle": "星海唤舟记录：统计抽取次数，规划想要的东西",
     "lead": "按卡池统计你的星海唤舟抽取次数，查看花费和下一次保底何时到来，并算出还需要什么。你输入的内容只保存在此浏览器中。",
@@ -3060,7 +3025,45 @@
     "unpricedNote": "{count, plural, other {# 件缺少的部件}}没有兑换价格记录，未计入。",
     "complete": "你已拥有此卡池的全部部件。之后的每次抽取都会转化为{currency}。",
     "guideLink": "星海唤舟玩法说明",
-    "tableLink": "所有卡池及其兑换柜台"
+    "poolsInfo": "卡池如何运作",
+    "showAllPieces": "显示全部 {count} 个部件",
+    "showFewerPieces": "收起部件",
+    "odds": {
+      "title": "游戏内概率",
+      "tier": "等级",
+      "base": "基础概率",
+      "withGuarantee": "含保底",
+      "guaranteeCall": "{window}次唤舟内必得一件{tiers}。",
+      "guaranteeProduction": "{window}次生产内必得{tiers}。",
+      "duplicates": "重复获得会转化为{name}。",
+      "noExpire": "不会过期。",
+      "specific": "指定的某一件{quality}：每次{rate}。",
+      "noIndividual": "保底不会指向某一件。",
+      "outcomesTitle": "每次生产获得{currency}",
+      "amount": "数量",
+      "rate": "概率",
+      "expected": "预期{currency}：每次生产{each}，每10次{ten}。基础概率计算，不含保底。",
+      "source": "概率来自游戏内的唤舟列表和规则界面，核对于{date}。",
+      "derived": "由等级总概率推算。",
+      "dropRate": "掉落率",
+      "dupTitle": "你的重复",
+      "dupLess": "少一个{group}重复",
+      "dupMore": "多一个{group}重复",
+      "dupWorth": "价值{amount}",
+      "qualities": {
+        "Miracle": "奇迹",
+        "Stellar": "特等",
+        "Rare": "珍稀",
+        "Uncommon": "优质"
+      }
+    },
+    "jumpTracker": "抽取记录器",
+    "question": "选哪个卡池?",
+    "openPool": "打开{pool}",
+    "alsoAtExchange": "兑换处还有:{items}。",
+    "jumpPick": "卡池",
+    "jumpPieces": "部件",
+    "jumpOdds": "概率"
   },
   "lucaArbor": {
     "title": "露卡树规划器",
@@ -3111,12 +3114,30 @@
     "kindFruits": "露卡果实",
     "kindEcology": "花树",
     "levelShort": "Lv.{level}",
-    "treePlanNote": "通往目标还要升的等级会标上底色，并显示累计总数。"
+    "treePlanNote": "通往目标还要升的等级会标上底色，并显示累计总数。",
+    "jump": "跳到我的下一级",
+    "fit": "适应",
+    "expand": "全屏",
+    "closeFull": "退出全屏",
+    "treeRegion": "成长树。滚动或拖动即可浏览。",
+    "stateGoal": "目标",
+    "stateDone": "已达成",
+    "statePlanned": "计划中",
+    "stateOpen": "未达成",
+    "filterLegend": "显示等级",
+    "filterAll": "全部",
+    "filterRemaining": "剩余",
+    "filterDone": "已完成",
+    "remainingCost": "还需花费：{amounts}",
+    "remainingNone": "没有需要花费的了",
+    "showAll": "显示全部 {count} 项",
+    "showLess": "收起",
+    "infoOpen": "关于此规划器",
+    "infoTitle": "关于 Luca 树规划器",
+    "infoClose": "关闭"
   },
   "recipeFinder": {
     "title": "配方查找",
-    "pageTitle": "配方查找：用手头的东西能烹饪或制作什么",
-    "lead": "选出你拥有的食材，看看现在能烹饪哪些菜肴、哪些只差一种食材。切换到制作，即可用材料做同样的查询。你的选择只保存在此浏览器中。",
     "unavailable": "暂时无法加载配方数据。请稍后再试。",
     "dough": "碎钱",
     "mode": "配方类型",
@@ -3207,19 +3228,6 @@
     "priceRange": "{low}–{high}",
     "priceFrom": "{low}起"
   },
-  "wiki": {
-    "lead": "由玩家创建的版块，用来收录其他版块没有涵盖的内容。登录后任何人都可以添加页面或创建新版块。",
-    "empty": "还没有人创建社区版块。来创建第一个吧。",
-    "add": "添加页面",
-    "note": "任何使用 Discord 登录的人都可以添加或完善页面。建议经编辑审核后才会显示。",
-    "tileBlurb": "由玩家创建",
-    "sectionLead": "关于“{section}”的社区页面，由玩家撰写并持续更新。",
-    "search": "搜索这个版块",
-    "noMatches": "没有符合搜索的页面。",
-    "noBody": "这个页面还没有任何语言的正文。",
-    "footer": "社区页面由玩家撰写。",
-    "edit": "编辑这个页面"
-  },
   "discordBot": {
     "pageTitle": "Mobai：《星布谷地》Discord 机器人",
     "title": "Discord 机器人 Mobai",
@@ -3230,6 +3238,10 @@
     "addNote": "添加机器人需要你在所选服务器上拥有“管理服务器”权限。想先试试这些指令，可以加入我们的 Discord，Mobai 已经在那里运行。添加之后，服务器的管理人员可以用 Discord 登录控制面板，选择新闻频道并开启或关闭各项功能。",
     "lookupsTitle": "查询指令",
     "lookupsLead": "开始输入名称，Discord 就会给出匹配的建议。每个回答都是一张简短的卡片，并链接到本站的完整页面。",
+    "marketTitle": "行情指令",
+    "marketLead": "在 Discord 里查看<market>行情</market>：玩家星球今天的收购价和货品，并附上可前往的星空码。",
+    "timelyTitle": "你的进度和当前动态",
+    "extrasTitle": "其他功能",
     "commands": {
       "lookup": "一次搜索百科里的所有内容。",
       "neighbor": "友邻的星系、生日、相遇方式和喜爱的礼物。",
@@ -3259,10 +3271,6 @@
       "community": "投票、提醒、建议和定时公告。"
     },
     "unofficial": "Mobai 是非官方的粉丝项目，与 HoYoverse 没有任何关联。它的游戏数据来自公开的 Miracle Parade API。",
-    "marketTitle": "行情指令",
-    "marketLead": "在 Discord 里查看<market>行情</market>：玩家星球今天的收购价和货品，并附上可前往的星空码。",
-    "timelyTitle": "你的进度和当前动态",
-    "extrasTitle": "其他功能",
     "copyCommand": "复制指令 {command}"
   },
   "iconIndex": {
@@ -3284,6 +3292,19 @@
       "ui": "界面"
     }
   },
+  "wiki": {
+    "lead": "由玩家创建的版块，用来收录其他版块没有涵盖的内容。登录后任何人都可以添加页面或创建新版块。",
+    "empty": "还没有人创建社区版块。来创建第一个吧。",
+    "add": "添加页面",
+    "note": "任何使用 Discord 登录的人都可以添加或完善页面。建议经编辑审核后才会显示。",
+    "tileBlurb": "由玩家创建",
+    "sectionLead": "关于“{section}”的社区页面，由玩家撰写并持续更新。",
+    "search": "搜索这个版块",
+    "noMatches": "没有符合搜索的页面。",
+    "noBody": "这个页面还没有任何语言的正文。",
+    "footer": "社区页面由玩家撰写。",
+    "edit": "编辑这个页面"
+  },
   "dish": {
     "metaTitle": "{name}食谱与售价",
     "metaLead": "{name}配方：{ingredients}。",
@@ -3304,11 +3325,9 @@
     "priceFrom": "售价大致等于所用食材的售价之和：使用维基列出的食材时，至少 {min} {currency}。",
     "priceOpen": "售价大致等于所用食材的售价之和，所以价格取决于你用什么来烹饪。",
     "lovedBy": "{neighbors}很喜欢收到它。",
-    "ingredientsTitle": "{name}的食材",
     "needsGrade": "这一格需要{grade}品质。",
     "unknownSlot": "维基还没有列出哪些东西算作{name}。",
     "seeAll": "查看全部{count}种",
-    "relatedTitle": "与{name}相似的料理",
     "atLeast": "以上这些确定可用，其余的维基尚未列出。",
     "metaPrice": "售价{min}–{max}{currency}。",
     "metaPriceOne": "售价{price}{currency}。",
@@ -3344,10 +3363,15 @@
     "reportYes": "是，提交报告",
     "reportNo": "取消"
   },
+  "galleryRules": {
+    "trivia": {
+      "more": "更多生物小知识"
+    }
+  },
   "images": {
+    "jump": "本页内容",
     "title": "图片",
     "lead": "Miracle Parade 上的所有图片：聊天表情、贴纸、表情动作、卡池图和每个页面的图标。",
-    "sectionsLabel": "分区",
     "sections": {
       "emojis": "聊天表情",
       "stickers": "友邻贴纸",
@@ -3377,7 +3401,6 @@
     "title": "友邻规划",
     "lead": "选择要采集的东西，看看星海旅行该带哪些友邻，并规划每段友谊能解锁的亲密度天赋。",
     "empty": "规划数据暂时无法使用。",
-    "fullTable": "以表格查看全部",
     "gathering": "你要采集什么？",
     "anySkill": "全部",
     "galaxy": "星图",
@@ -3709,26 +3732,22 @@
     "catch": "现在能钓, 钓鱼, 虫子, 生物, 时间, 天气",
     "catchRecords": "最大的鱼, 纪录, 尺寸, 排行榜",
     "finder": "在哪里获得, 获取方式, 来源, 材料",
-    "profit": "金钱, 售价, 收益, 赚钱, 金币",
     "crafting": "制作, 材料, 成本, 购物清单",
     "flowers": "花, 杂交, 颜色, 培育",
     "gifts": "礼物, 送礼, 喜欢, 最爱, 好感度",
     "friends": "好友, 好友码, 加好友, 玩家",
     "blueprints": "蓝图, 设计, 房屋代码, 分享",
     "codeBoard": "组队, 公会, 代码, 社区",
-    "tradeBoard": "交易, 交换, 买卖",
     "questions": "问题, 提问, 回答, 帮助",
-    "market": "行情, 作物价格, 出售, 库存",
+    "market": "行情, 作物价格, 出售, 库存, 交易, 交换, 买卖",
     "discord": "Discord, 机器人, 指令",
     "voyage": "航行, 探险, 船, 地图, 区域",
     "neighborPlanner": "友邻, 居民, 入住, 好感度",
     "calls": "抽卡, 祈愿, 保底, 记录, 卡池",
     "arbor": "露卡树, 树, 等级, 成长",
-    "recipeFinder": "配方, 烹饪, 料理, 食材",
     "studio": "换装, 试穿, 3D, 衣柜, 衣服, 穿搭, 时装",
     "planner": "家, 布局, 房间, 户型, 家具, 装修",
     "calendar": "活动, 生日, 时间线, 活动时钟, 日程",
-    "data": "数据, 表格, 数值, 属性",
     "systems": "机制, 系统, 规则, 玩法",
     "codes": "兑换, 兑换码, 礼包码, 免费奖励",
     "planet": "账号, 个人资料, 收藏, 登录",
@@ -3807,5 +3826,65 @@
         "q": "怎么删除我的资料？"
       }
     }
+  },
+  "shopStock": {
+    "searchPlaceholder": "搜索物品",
+    "shelfLabel": "货架",
+    "allShelves": "全部货架",
+    "sortLabel": "排序",
+    "currencyLabel": "货币",
+    "allCurrencies": "全部货币",
+    "limitedOnly": "仅限时特惠",
+    "viewLabel": "视图",
+    "viewGrid": "网格",
+    "viewList": "列表",
+    "clear": "清除筛选"
+  },
+  "beatBoogie": {
+    "guideLink": "Beat Boogie 攻略：选哪首歌",
+    "pickerTitle": "选择歌曲和难度",
+    "songLabel": "歌曲",
+    "difficultyLabel": "难度",
+    "jellyTitle": "Bazaar Jelly 各阶段的队伍得分",
+    "tablesTitle": "完整表格"
+  },
+  "neighborRules": {
+    "picker": {
+      "prompt": "你打算做什么？",
+      "idle": "选择一项活动，查看该带谁",
+      "empty": "还没有友邻擅长{skill}。",
+      "compare": "对比全部友邻与星系：友邻规划",
+      "giftLead": "想找礼物？打开礼物查询"
+    },
+    "bond": "亲密度等级",
+    "services": "服务",
+    "haggleLegend": "议价方向",
+    "haggleBuying": "购买",
+    "haggleSelling": "出售",
+    "keepsakesReactions": "纪念礼与表情动作",
+    "jumpLetters": "信件",
+    "homeRequests": "家园布置请求",
+    "houseRequestsLead": "每位友邻会请你为他的家布置一件物品：向格连购买，在手工图桌制作，再交给他。",
+    "houseColNeighbor": "友邻",
+    "houseColBuy": "向格连购买",
+    "houseColCraft": "在手工图桌制作",
+    "showAll": "显示全部 {count} 个",
+    "showFewer": "收起",
+    "starCount": "{count, plural, other {# 星}}"
+  },
+  "starsea": {
+    "jump": "本页内容",
+    "leadShort": "选择一个区域，点按星屿，看看那里能采集什么、该带谁同行。",
+    "jumpIslets": "星屿",
+    "jumpKinds": "星屿类型"
+  },
+  "homeIntro": {
+    "heroName": "Miracle Parade：《星布谷地》百科与资料库",
+    "heroLine": "《星布谷地》玩家的<gold>星海</gold>温馨角落",
+    "heroLede": "所有友邻、配方、生物和家具都汇集在这里，还有攻略和工具，帮你的星球绽放光彩。<link>了解 Miracle Parade</link>",
+    "oneLine": "《星布谷地》玩家的星海温馨角落，所有友邻、配方、生物和家具都汇集在这里，还有攻略和工具，帮你的星球绽放光彩。<link>了解 Miracle Parade</link>"
+  },
+  "rulesJump": {
+    "archiboos": "阿奇布的运作方式"
   }
 }

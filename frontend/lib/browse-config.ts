@@ -19,6 +19,9 @@ import { extraText, partLabel, type DishListing, type DishSource } from "@/lib/d
 import { CHEF_LEVELS_PATH, entityHref, isDish, type RouteSegment } from "@/lib/entity-links";
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
+import { tagName, tagSlug, type TagDictionary } from "@/lib/tags";
+import type { StockSummary } from "@/lib/shop-stock";
+import type { ToolSkinGroups } from "@/lib/tool-skins";
 import {
   OMNIDEX_CATEGORIES,
   OMNIDEX_LEGACY_TYPES,
@@ -71,6 +74,7 @@ import {
   type Recipe,
   type Season,
   type Shop,
+  type TagId,
   type Weather,
 } from "@/types/game-data";
 
@@ -101,12 +105,18 @@ export type BrowseMessageKey =
   | "recipeFinder.chefLevel"
   | `browse.labels.${BrowseLabelKey}`
   | `browse.directories.${RouteSegment}.${"noun" | "intro" | "searchPlaceholder"}`
+  | "browse.skinCount"
+  | "browse.skinOf"
   | "browse.growthDays"
   | "browse.growthRegrows"
   | "browse.pieceCount"
   | "browse.notCraftable"
   | "browse.hours"
   | "browse.spentAt"
+  | `browse.requestOption.${(typeof REQUEST_KINDS)[number]}`
+  | "shopStock.itemCount"
+  | "shopStock.priceRange"
+  | "shopStock.singlePrice"
   | "nav.starsea-call";
 export type Translator = (key: BrowseMessageKey, values?: Record<string, string | number>) => string;
 
@@ -119,6 +129,9 @@ export interface BrowseContext {
   all: readonly Entity[];
   dishes?: ReadonlyMap<string, DishListing>;
   shopPrices?: ReadonlyMap<string, number>;
+  shopStock?: ReadonlyMap<string, StockSummary>;
+  tags?: TagDictionary;
+  toolSkins?: ToolSkinGroups;
 }
 
 export interface FacetDef<E> {
@@ -150,9 +163,10 @@ export interface DirectoryDef<E extends Entity> {
   rarity?: (entity: E) => number | null | undefined;
   hours?: (entity: E) => HourRange[] | null;
   bar?: (ctx: BrowseContext) => BrowseBar;
-  defaultSort?: { key: string; field: string };
+  defaultSort?: { key: string; field: string; label?: BrowseLabelKey };
   numbered?: boolean;
   keywords?: (entity: E, ctx: BrowseContext) => string[];
+  variant?: (entity: E, ctx: BrowseContext) => boolean;
   art?: (entity: E, ctx: BrowseContext) => ArtSource;
 }
 
@@ -217,6 +231,25 @@ function formatHours([start, end]: HourRange, ctx: BrowseContext): string {
 
 function unique<T>(list: readonly T[]): T[] {
   return [...new Set(list)];
+}
+
+export function tagFacet<E extends Entity>(
+  key: string,
+  label: BrowseLabelKey,
+  read: (entity: E) => readonly TagId[],
+): FacetDef<E> {
+  return {
+    key,
+    label,
+    options: (ctx, entities) => {
+      const dictionary: TagDictionary = ctx.tags ?? new Map();
+      const ids = unique(entities.flatMap((entity) => read(entity)));
+      return ids
+        .map((id) => ({ value: tagSlug(id), label: tagName(dictionary, id, ctx.locale) }))
+        .sort((a, b) => a.label.localeCompare(b.label, HTML_LANG[ctx.locale]));
+    },
+    values: (entity) => read(entity).map(tagSlug),
+  };
 }
 
 function seasonOptions(ctx: BrowseContext): BrowseOption[] {
@@ -383,7 +416,7 @@ const gallery: DirectoryDef<OmnidexEntity> = {
   segment: "gallery",
   primary: ["season", "rarity"],
   bar: galleryBar,
-  defaultSort: { key: "game", field: "game" },
+  defaultSort: { key: "game", field: "game", label: "sortOmnidex" },
   numbered: true,
   facets: [
     {
@@ -435,8 +468,8 @@ const gallery: DirectoryDef<OmnidexEntity> = {
       options: (ctx) =>
         ctx.all
           .filter((p): p is Planetoid => p.kind === "planetoid")
-          .map((p) => ({ value: p.id, label: localize(p.name, ctx.locale) })),
-      values: (e) => galleryPlanetoids(e).map((ref) => ref.id),
+          .map((p) => ({ value: p.slug, label: localize(p.name, ctx.locale), aliases: [p.id] })),
+      values: (e, ctx) => galleryPlanetoids(e).flatMap((ref) => ctx.get(ref)?.slug ?? []),
     },
   ],
   fields: [
@@ -535,6 +568,27 @@ const gallery: DirectoryDef<OmnidexEntity> = {
   ],
 };
 
+export const REQUEST_KINDS = ["potted", "table"] as const;
+
+const requestPiecesByList = new WeakMap<readonly Entity[], Map<string, string[]>>();
+
+function requestPieces(ctx: BrowseContext): Map<string, string[]> {
+  const cached = requestPiecesByList.get(ctx.all);
+  if (cached) return cached;
+  const pieces = new Map<string, string[]>();
+  for (const entity of ctx.all) {
+    const request = entity.kind === "neighbor" ? entity.houseRequest?.value : undefined;
+    if (!request) continue;
+    for (const piece of request.category.qualifying) {
+      const kinds = pieces.get(piece.id) ?? [];
+      if (!kinds.includes(request.category.kind)) kinds.push(request.category.kind);
+      pieces.set(piece.id, kinds);
+    }
+  }
+  requestPiecesByList.set(ctx.all, pieces);
+  return pieces;
+}
+
 export function furnitureTypeValue(f: Pick<Furniture, "subCategory">): string | null {
   const value = (f.subCategory ?? "")
     .toLowerCase()
@@ -590,6 +644,23 @@ const furniture: DirectoryDef<Furniture> = {
         return value ? [value] : [];
       },
     },
+    {
+      key: "request",
+      label: "request",
+      options: (ctx) => {
+        const wanted = new Set([...requestPieces(ctx).values()].flat());
+        return REQUEST_KINDS.filter((kind) => wanted.has(kind)).map((kind) => ({
+          value: kind,
+          label: ctx.t(`browse.requestOption.${kind}`),
+        }));
+      },
+      values: (f, ctx) => requestPieces(ctx).get(f.id) ?? [],
+    },
+    tagFacet<Furniture>("color", "color", (f) => f.colors?.value ?? []),
+    tagFacet<Furniture>("material", "material", (f) => f.materials?.value ?? []),
+    tagFacet<Furniture>("kind", "kind", (f) =>
+      [f.slot?.value, f.subType?.value, f.leafType?.value].filter((id): id is TagId => Boolean(id)),
+    ),
     {
       key: "craftable",
       label: "craftable",
@@ -665,6 +736,12 @@ const clothing: DirectoryDef<Clothing> = {
         CLOTHING_CATEGORIES.map((c) => ({ value: c, label: ctx.t(`clothingCategory.${c}`) })),
       values: (c) => [c.category],
     },
+    tagFacet<Clothing>("color", "color", (c) => c.colors?.value ?? []),
+    tagFacet<Clothing>("material", "material", (c) => c.materials?.value ?? []),
+    tagFacet<Clothing>("style", "style", (c) => c.styles?.value ?? []),
+    tagFacet<Clothing>("type", "type", (c) =>
+      [c.slot?.value, c.subType?.value].filter((id): id is TagId => Boolean(id)),
+    ),
   ],
   fields: [
     {
@@ -710,6 +787,23 @@ const items: DirectoryDef<Item> = {
       value: (i, ctx) => tags(ctx.t(`itemCategory.${i.category}`)),
     },
     {
+      key: "skins",
+      label: "skins",
+      value: (i, ctx) => {
+        const count = ctx.toolSkins?.skinsOf.get(i.id)?.length ?? 0;
+        return count > 0 ? text(ctx.t("browse.skinCount", { count })) : NONE;
+      },
+    },
+    {
+      key: "skinOf",
+      label: "skinOf",
+      value: (i, ctx) => {
+        const base = ctx.toolSkins?.baseOf.get(i.id);
+        const entity = base ? ctx.get({ kind: "item", id: base }) : undefined;
+        return entity ? text(ctx.t("browse.skinOf", { name: localize(entity.name, ctx.locale) })) : NONE;
+      },
+    },
+    {
       key: "price",
       label: "sellPrice",
       value: (i, ctx) =>
@@ -731,7 +825,7 @@ const items: DirectoryDef<Item> = {
     { key: "price-desc", label: "sortPriceHigh", field: "price", dir: "desc" },
     { key: "price-asc", label: "sortPriceLow", field: "price", dir: "asc" },
   ],
-  plate: [{ left: ["category"], right: "price" }],
+  plate: [{ left: ["category"], right: "price" }, { left: ["skins", "skinOf"] }],
   preview: { tags: ["category"], facts: ["price", "buy"] },
   columns: [
     { field: "category", stack: true },
@@ -739,6 +833,7 @@ const items: DirectoryDef<Item> = {
     { field: "price", sortField: "price", align: "right" },
   ],
   keywords: (i, ctx) => [ctx.t(`itemCategory.${i.category}`)],
+  variant: (i, ctx) => ctx.toolSkins?.baseOf.has(i.id) ?? false,
 };
 
 function recipeMaterials(recipe: Recipe, ctx: BrowseContext): BrowseValue {
@@ -1014,14 +1109,36 @@ const shops: DirectoryDef<Shop> = {
       value: (shop, ctx) => (shop.keeper ? links([shop.keeper], ctx) : NONE),
     },
     { key: "currencies", label: "currencies", value: (shop, ctx) => links(shop.currencies, ctx) },
+    {
+      key: "stock",
+      label: "stock",
+      value: (shop, ctx) => {
+        const summary = ctx.shopStock?.get(shop.id);
+        if (!summary || summary.count === 0) return NONE;
+        const number = new Intl.NumberFormat(HTML_LANG[ctx.locale]);
+        const range = summary.ranges
+          .map((each) =>
+            each.min === each.max
+              ? ctx.t("shopStock.singlePrice", { price: number.format(each.min), currency: each.currency })
+              : ctx.t("shopStock.priceRange", {
+                  min: number.format(each.min),
+                  max: number.format(each.max),
+                  currency: each.currency,
+                }),
+          )
+          .join(", ");
+        return text(`${ctx.t("shopStock.itemCount", { count: summary.count })}${range ? `, ${range}` : ""}`);
+      },
+    },
   ],
   sortValues: {},
   sorts: [],
-  plate: [{ left: ["keeper"] }, { left: ["currencies"] }],
-  preview: { tags: [], facts: ["keeper", "currencies"] },
+  plate: [{ left: ["keeper"] }, { left: ["currencies"] }, { left: ["stock"] }],
+  preview: { tags: [], facts: ["keeper", "currencies", "stock"] },
   columns: [
     { field: "keeper", stack: true },
     { field: "currencies", stack: true },
+    { field: "stock", stack: true },
   ],
   keywords: (shop, ctx) =>
     [...(shop.keeper ? [shop.keeper] : []), ...shop.currencies].map((ref) =>
@@ -1225,6 +1342,7 @@ export function buildBrowseData<E extends Entity>(
       catalogNo: entity.catalogNo,
       ...(def.rarity ? { rarity: def.rarity(entity) } : {}),
       ...(hours ? { hours } : {}),
+      ...(def.variant?.(entity, ctx) ? { variant: true } : {}),
       search: normalize(
         [...Object.values(entity.name), description, ...(def.keywords?.(entity, ctx) ?? [])].join(" "),
       ),
@@ -1253,7 +1371,12 @@ export function buildBrowseData<E extends Entity>(
     primary: def.primary ?? def.facets.slice(0, 2).map((facet) => facet.key),
     sorts: [
       def.defaultSort
-        ? { ...def.defaultSort, label: label("sortCatalog"), dir: "asc" as const }
+        ? {
+            key: def.defaultSort.key,
+            field: def.defaultSort.field,
+            label: label(def.defaultSort.label ?? "sortCatalog"),
+            dir: "asc" as const,
+          }
         : { key: "catalog", label: label("sortCatalog"), field: "catalog", dir: "asc" as const },
       { key: "name", label: label("sortName"), field: "name", dir: "asc" },
       { key: "name-desc", label: label("sortNameDesc"), field: "name", dir: "desc" },

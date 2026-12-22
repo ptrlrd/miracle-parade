@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { TitleMark } from "@/app/components/icons/ArtMark";
 import { PageData } from "@/app/components/server/PageData";
 import { SharePage } from "@/app/components/share/SharePage";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { withMessages } from "@/app/components/shell/withMessages";
-import { VignetteGrid } from "@/app/components/vignettes/VignetteGrid";
+import { DetailKeys } from "@/app/components/vignettes/DetailKeys";
+import { StarFilter } from "@/app/components/vignettes/StarFilter";
+import { VignetteCards } from "@/app/components/vignettes/VignetteCards";
+import { JumpRow } from "@/app/components/ui/JumpRow";
 import { LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -64,48 +67,53 @@ async function VignettesPage() {
   const levels = table ? skillLevels(table, locale, lookup) : [];
   const labels = table ? fieldLabels(table, locale) : {};
   const skillTitle = table?.sections.find((section) => section.id === "decorating-skill")?.title;
+  const skillName = skillTitle ? localize(skillTitle, locale) : t("vignettes.skillTitle");
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <PageData
         href="/vignettes"
         titleKey="vignettes.pageTitle"
         descriptionKey="vignettes.lead"
         kind="CollectionPage"
-        parent={{ href: "/data", nameKey: "nav.data" }}
       />
-      <div className="sheet section-furniture flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
-        <header>
-          <p className="text-fine">
-            <Link href="/systems/home" className="link">
-              {t("systems.items.home.name")}
-            </Link>
-          </p>
-          <div className="mt-1 flex items-center gap-2.5">
-            <TitleMark name="cottage" />
-            <h1 className="min-w-0 break-words">{t("vignettes.title")}</h1>
-            <SharePage title={t("vignettes.title")} className="ms-auto shrink-0" />
-          </div>
-          <p className="mt-2 max-w-measure text-small sm:text-base">{t("vignettes.lead")}</p>
-          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-small">
-            <Link href="/guides/vignettes" className="link font-extrabold">
+      <PageBand
+        tone="section-furniture"
+        title={t("vignettes.title")}
+        lead={t("vignettes.lead")}
+        actions={
+          <>
+            <Link href="/guides/vignettes" className="link inline-flex min-h-11 items-center font-extrabold">
               {t("vignettes.guideLink")}
             </Link>
-            <Link href={`/data/${VIGNETTES_TABLE}`} className="link font-extrabold">
-              {t("vignettes.dataLink")}
-            </Link>
-          </p>
-        </header>
+            <SharePage title={t("vignettes.title")} />
+          </>
+        }
+      />
+      <PageBody>
         {groups.length === 0 ? (
           <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("vignettes.unavailable")}</p>
         ) : (
-          <VignetteGrid groups={groups} labels={labels} />
+          <>
+            <JumpRow
+              label={t("vignettes.jumpTo")}
+              chips={[
+                ...groups.map((group) => ({ id: group.id, label: group.title, count: group.tiles.length })),
+                ...(levels.length > 0 ? [{ id: "decorating-skill", label: skillName }] : []),
+              ]}
+            />
+            <StarFilter target="vignette-groups" />
+            <div id="vignette-groups" className="flex flex-col gap-6">
+              <VignetteCards groups={groups} labels={labels} />
+            </div>
+            <DetailKeys />
+          </>
         )}
         {levels.length > 0 && (
-          <section aria-labelledby="skill-title">
+          <section id="decorating-skill" aria-labelledby="skill-title" className="scroll-mt-24">
             <LeafHeading
               id="skill-title"
-              title={skillTitle ? localize(skillTitle, locale) : t("vignettes.skillTitle")}
+              title={skillName}
               tone="furniture"
               variant="article"
               count={levels.length}
@@ -127,8 +135,8 @@ async function VignettesPage() {
             </ol>
           </section>
         )}
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }
 

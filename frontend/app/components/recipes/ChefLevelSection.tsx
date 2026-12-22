@@ -40,8 +40,8 @@ function NeedChip({ need, t }: { need: DishNeed; t: Translate }) {
     <li
       className={
         pictures.length > 0
-          ? "inline-flex min-h-8 items-center gap-1.5 rounded-full border-2 border-line bg-chip py-0.5 pr-2.5 pl-0.5 text-fine leading-tight font-bold"
-          : "inline-flex min-h-8 items-center rounded-full border-2 border-line bg-chip px-2.5 py-0.5 text-fine leading-tight font-bold"
+          ? "inline-flex min-h-8 items-center gap-1.5 rounded-ctl border-2 border-line bg-chip py-0.5 pr-2.5 pl-0.5 text-fine leading-tight font-bold"
+          : "inline-flex min-h-8 items-center rounded-ctl border-2 border-line bg-chip px-2.5 py-0.5 text-fine leading-tight font-bold"
       }
     >
       {pictures.length > 0 && (
@@ -164,11 +164,18 @@ export async function ChefLevelSection({ group, game }: { group: ChefLevelGroup;
           {group.level === null ? (
             <p className="mt-1 max-w-measure text-fine text-muted">{t("chefLevels.otherNote")}</p>
           ) : (
-            group.requirement && (
-              <p className="mt-1 max-w-measure text-fine text-muted">
-                {t("chefLevels.reach", { requirement: group.requirement })}
-              </p>
-            )
+            <>
+              {group.unlocks && (
+                <p className="mt-1 max-w-measure text-fine text-muted">
+                  {t("chefLevels.unlocks", { unlocks: group.unlocks })}
+                </p>
+              )}
+              {group.requirement && (
+                <p className="mt-1 max-w-measure text-fine text-muted">
+                  {t("chefLevels.reach", { requirement: group.requirement })}
+                </p>
+              )}
+            </>
           )}
         </div>
         <ShareLevel

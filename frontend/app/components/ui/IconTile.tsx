@@ -81,7 +81,7 @@ export function IconTile({ entity, size = "md", round, tone, label, className, e
       <span
         aria-hidden
         className={cn(
-          "inline-flex shrink-0 border-dashed border-rule-strong",
+          "inline-flex shrink-0 border border-line",
           SIZES[size],
           RADIUS[size],
           className,

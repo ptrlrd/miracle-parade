@@ -110,7 +110,7 @@ export function StudioToolbar({
       >
         <Bookmark aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
         {savedCount > 0 && (
-          <span className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-chip bg-action px-1 text-micro leading-none font-extrabold text-action-ink tabular-nums">
+          <span className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-tag border-2 border-chip bg-action px-1 text-micro leading-none font-extrabold text-action-ink tabular-nums">
             {savedCount}
           </span>
         )}
