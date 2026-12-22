@@ -14,7 +14,7 @@ from app.services import auth as auth_service
 from app.services.code_feed import CodesSyncError, sync_codes
 from app.services.editing import ALL_SCOPES
 from app.services.importer import ImportError_, import_data
-from app.services.news import NewsSyncError, sync_news
+from app.services.news import NewsSyncError, NewsTakesError, import_takes, sync_news
 from app.services.pool_dates import PoolDatesError, sync_pool_dates
 from app.services.social import SocialSyncError, sync_posts
 
@@ -30,11 +30,22 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="also replace names that differ, on entries no person has edited",
     )
+    importing.add_argument(
+        "--create-only",
+        action="store_true",
+        help="add entries that do not exist yet and leave existing ones untouched",
+    )
 
     commands.add_parser(
         "sync-news",
         help="mirror the official news, Starsea Call dates, official X posts and new redeem codes",
     )
+
+    takes = commands.add_parser(
+        "import-news-takes",
+        help="load our own write-ups for news posts from a JSON file (idempotent)",
+    )
+    takes.add_argument("file", type=Path)
 
     bot = commands.add_parser("create-bot", help="create a bot account and print its API key")
     bot.add_argument("name")
@@ -63,13 +74,27 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "import-data":
             try:
                 data = json.loads(args.file.read_text(encoding="utf-8"))
-                report = import_data(session, data, refresh_names=args.refresh_names)
+                report = import_data(
+                    session,
+                    data,
+                    refresh_names=args.refresh_names,
+                    create_only=args.create_only,
+                )
             except (ImportError_, json.JSONDecodeError, OSError) as exc:
                 session.rollback()
                 print(f"Import failed, nothing written: {exc}", file=sys.stderr)
                 return 1
             session.commit()
             print(json.dumps(report.as_dict(), indent=2))
+        elif args.command == "import-news-takes":
+            try:
+                report = import_takes(session, json.loads(args.file.read_text(encoding="utf-8")))
+            except (NewsTakesError, json.JSONDecodeError, OSError) as exc:
+                session.rollback()
+                print(f"Import failed, nothing written: {exc}", file=sys.stderr)
+                return 1
+            session.commit()
+            print(json.dumps(report))
         elif args.command == "sync-news":
             sources = (
                 ("news", "News", sync_news, NewsSyncError),

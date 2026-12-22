@@ -146,7 +146,7 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
       <div>
         <ConditionControls state={state} />
       </div>
-      <div className="flex flex-col gap-3 border-t-2 border-dashed border-line pt-4">
+      <div className="flex flex-col gap-3 border-t border-line pt-4">
         <div className="flex flex-wrap items-start gap-2">
           <div className="flex flex-1 flex-wrap gap-1.5" role="group" aria-label={c("show")}>
             <button
@@ -156,7 +156,7 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
               className={chipClasses({ pressed: group === null, roomy: true })}
             >
               {c("all")}
-              <span className="font-bold opacity-80">{here.length}</span>
+              <span className="font-bold">{here.length}</span>
             </button>
             {tracked.map((key) => (
               <button
@@ -167,7 +167,7 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
                 className={chipClasses({ pressed: group === key, roomy: true })}
               >
                 {c(`groups.${key}`)}
-                <span className="font-bold opacity-80">{counts[key]}</span>
+                <span className="font-bold">{counts[key]}</span>
               </button>
             ))}
           </div>
@@ -215,7 +215,7 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
       </div>
       <div aria-live="polite" aria-busy={conditions === null}>
         {conditions === null ? (
-          <p className="text-small text-muted">{t("home.loading")}</p>
+          <p className="min-h-[34rem] text-small text-muted">{t("home.loading")}</p>
         ) : shown.length === 0 ? (
           <div className="panel flex flex-col items-start gap-2 py-6">
             <p className="max-w-measure">{c("none")}</p>
@@ -289,7 +289,7 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
                 <ul className="flex flex-wrap gap-x-4 gap-y-1 text-small">
                   {groups.map((each, at) => (
                     <li key={each.key}>
-                      <a href={`#catch-${at}`} className="link inline-flex min-h-8 items-center gap-1">
+                      <a href={`#catch-${at}`} className="link inline-flex min-h-11 items-center gap-1 sm:min-h-8">
                         {groupTitle(each.places)}
                         <span className="text-muted tabular-nums">{each.items.length}</span>
                       </a>
@@ -309,7 +309,6 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
                 >
                   <LeafHeading
                     title={groupTitle(each.places)}
-                    tone="action"
                     count={each.items.length}
                   />
                   <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">

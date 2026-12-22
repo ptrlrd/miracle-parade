@@ -11,7 +11,6 @@ import {
 import {
   Anchor,
   Bug,
-  ChevronRight,
   Fish,
   Gamepad2,
   Gem,
@@ -33,6 +32,7 @@ import {
   chipClasses,
 } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
+import { TierInfoButton, TierInfoProvider } from "@/app/components/tools/VoyageTierInfo";
 import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
 import { VOYAGE_ART_URL } from "@/lib/site";
@@ -47,6 +47,7 @@ export interface VoyageThing {
 
 export interface VoyageIslet {
   name: string;
+  href?: string;
   kind: string;
   kindKey: string;
   id: number | null;
@@ -108,7 +109,7 @@ const SPOTS: [number, number][] = [
 
 function Name({ thing }: { thing: VoyageThing }) {
   return thing.href ? (
-    <Link href={thing.href} className="link">
+    <Link href={thing.href} className="link tap">
       {thing.name}
     </Link>
   ) : (
@@ -116,34 +117,19 @@ function Name({ thing }: { thing: VoyageThing }) {
   );
 }
 
-const TIER_NOTES = ["creatures", "crops", "flowers", "ore"] as const;
-
-function TierGuide() {
-  const t = useTranslations("voyage.tierGuide");
-  return (
-    <details className="panel group">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-subhead font-extrabold [&::-webkit-details-marker]:hidden">
-        {t("summary")}
-        <ChevronRight
-          aria-hidden
-          className="size-5 shrink-0 text-muted transition-transform duration-150 group-open:rotate-90 motion-reduce:transition-none"
-          strokeWidth={3}
-        />
-      </summary>
-      <div className="mt-2 flex max-w-[68ch] flex-col gap-2 pb-1 text-small">
-        <p>{t("intro")}</p>
-        <p>{t("fourth")}</p>
-        <ul className="flex flex-col gap-1.5">
-          {TIER_NOTES.map((key) => (
-            <li key={key}>
-              <span className="font-extrabold">{t(`${key}.label`)}</span>{" "}
-              {t(`${key}.text`)}
-            </li>
-          ))}
-        </ul>
-        <p className="text-fine text-muted">{t("note")}</p>
-      </div>
-    </details>
+function CreatureTile({ creature }: { creature: VoyageThing }) {
+  const body = (
+    <>
+      <IconTile entity={creature.art} size="fill" className="mb-1" />
+      <span className="line-clamp-3 [overflow-wrap:normal] hyphens-none">{creature.name}</span>
+    </>
+  );
+  return creature.href ? (
+    <Link href={creature.href} className="link block">
+      {body}
+    </Link>
+  ) : (
+    body
   );
 }
 
@@ -179,16 +165,19 @@ function Tiers({ tiers }: { tiers: number[] }) {
 
 function Part({
   label,
+  aside,
   children,
 }: {
   label: string;
+  aside?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
     <div>
-      <h4 className="mb-1 text-fine font-extrabold text-(--section-text)">
-        {label}
-      </h4>
+      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3">
+        <h3 className="text-fine font-extrabold text-lantern-text">{label}</h3>
+        {aside}
+      </div>
       {children}
     </div>
   );
@@ -229,13 +218,23 @@ function Islet({
       )}
       <div className="flex min-w-0 flex-col gap-3">
         <div>
-          <h3 className="font-display text-subhead font-extrabold">{islet.name}</h3>
+          <h2 className="font-display text-subhead font-extrabold">
+            {islet.href ? (
+              <Link href={islet.href} className="link tap text-ink!">
+                {islet.name}
+              </Link>
+            ) : (
+              islet.name
+            )}
+          </h2>
           <p className="text-small text-muted">
             {islet.kind} · {islet.unlock}
           </p>
         </div>
         {islet.tiers.length > 0 && (
-          <Part label={t("tiers")}>
+          <Part
+            label={t("tiers")}
+          >
             <Tiers tiers={islet.tiers} />
           </Part>
         )}
@@ -243,7 +242,7 @@ function Islet({
           <Part label={t("creatures")}>
             <ul
               className={cn(
-                "grid grid-cols-5 gap-x-1.5 gap-y-2.5",
+                "grid grid-cols-4 gap-x-1.5 gap-y-2.5",
                 row ? "sm:grid-cols-8 lg:grid-cols-10" : "sm:grid-cols-8 lg:grid-cols-5",
               )}
             >
@@ -252,10 +251,7 @@ function Islet({
                   key={creature.name}
                   className="min-w-0 text-center text-micro leading-[1.15] font-bold"
                 >
-                  <IconTile entity={creature.art} size="fill" className="mb-1" />
-                  <span className="line-clamp-2 break-words">
-                    <Name thing={creature} />
-                  </span>
+                  <CreatureTile creature={creature} />
                 </li>
               ))}
             </ul>
@@ -703,12 +699,25 @@ function sameCreatures(islets: VoyageIslet[]): Map<string, string[]> {
   );
 }
 
+function isletSlug(islet: VoyageIslet): string {
+  return islet.href?.split("/").pop() ?? islet.name;
+}
+
+export const PICK_EVENT = "starsea:pick";
+
+export interface PickDetail {
+  zone: string;
+  islet: string;
+}
+
 export function VoyageGuide({
   zones,
   encounters,
+  simple = false,
 }: {
   zones: VoyageZone[];
   encounters: VoyageEncounter[];
+  simple?: boolean;
 }) {
   const t = useTranslations("voyage");
   const tb = useTranslations("blueprints");
@@ -739,8 +748,55 @@ export function VoyageGuide({
     setKind(null);
   }
 
+  function remember(nextZone: string, islet: VoyageIslet | undefined) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("zone", nextZone);
+    if (islet) url.searchParams.set("islet", isletSlug(islet));
+    else url.searchParams.delete("islet");
+    window.history.replaceState(window.history.state, "", url);
+  }
+
+  useEffect(() => {
+    if (!simple) return;
+    const restore = () => {
+    const params = new URLSearchParams(window.location.search);
+    const wantedZone = zones.find((entry) => entry.id === params.get("zone"));
+    const slug = params.get("islet");
+    const home =
+      wantedZone ??
+      zones.find((entry) => entry.islets.some((islet) => isletSlug(islet) === slug)) ??
+      zones[0];
+    const found = home.islets.find((islet) => isletSlug(islet) === slug);
+    setZoneId(home.id);
+    setPicked(found?.name ?? null);
+    };
+    const frame = window.requestAnimationFrame(restore);
+    return () => window.cancelAnimationFrame(frame);
+  }, [simple, zones]);
+
+  useEffect(() => {
+    if (!simple) return;
+    const onPick = (event: Event) => {
+      const { zone: wanted, islet } = (event as CustomEvent<PickDetail>).detail;
+      const home = zones.find((entry) => entry.id === wanted);
+      if (!home) return;
+      setZoneId(home.id);
+      setKind(null);
+      setQuery("");
+      setPicked(islet);
+      remember(home.id, home.islets.find((entry) => entry.name === islet));
+      const top = document.getElementById("map")?.getBoundingClientRect().top;
+      if (top === undefined) return;
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollBy({ top: top - 104, behavior: still ? "auto" : "smooth" });
+    };
+    window.addEventListener(PICK_EVENT, onPick);
+    return () => window.removeEventListener(PICK_EVENT, onPick);
+  }, [simple, zones]);
+
   function pick(name: string) {
     setPicked(name);
+    if (simple) remember(zone.id, zone.islets.find((islet) => islet.name === name));
     if (window.matchMedia(WIDE).matches) return;
     window.requestAnimationFrame(() => {
       const box = detail.current?.getBoundingClientRect();
@@ -777,124 +833,153 @@ export function VoyageGuide({
     </EmptyState>
   );
 
+  const search = (
+    <TextInput
+      type="search"
+      value={query}
+      onChange={(event) => setQuery(event.target.value)}
+      placeholder={t("filter")}
+      aria-label={t("filter")}
+      className="w-full sm:w-80"
+    />
+  );
+
+  const zonePicker = (
+    <Segmented
+      legend={t("zones")}
+      value={zone.id}
+      onChange={(next) => {
+        setZoneId(next);
+        setKind(null);
+        setPicked(null);
+        if (simple) remember(next, undefined);
+      }}
+      options={zones.map((entry) => ({
+        value: entry.id,
+        label: simple ? (
+          entry.title
+        ) : (
+          <>
+            {entry.title} <span className="tabular-nums">{entry.islets.length}</span>
+          </>
+        ),
+      }))}
+      className={simple ? "w-full" : "flex-1 sm:max-w-[40rem]"}
+    />
+  );
+
+  const map =
+    hasMap && zone.map ? (
+      <ZoneMap
+        zone={{ ...zone, map: zone.map }}
+        note={t(hasMeasuredSpots(zone.id) ? "measuredNote" : "schematic")}
+        dimmed={(islet) => !shown.includes(islet)}
+        picked={chosen?.name ?? null}
+        onPick={pick}
+      />
+    ) : (
+      <Chart
+        islets={zone.islets}
+        dimmed={(islet) => !shown.includes(islet)}
+        picked={chosen?.name ?? null}
+        onPick={pick}
+        label={zone.title}
+      />
+    );
+
+  const panel = chosen ? (
+    <Islet islet={chosen} sharedWith={shared.get(chosen.name) ?? []} layout="side" />
+  ) : (
+    noMatch
+  );
+
+  const panelBox =
+    "min-w-0 lg:sticky lg:top-[calc(var(--spacing-header)+1rem)] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-ctl lg:bg-panel lg:p-3.5";
+
   return (
+    <TierInfoProvider>
     <div className="flex flex-col gap-4">
-      <TierGuide />
-      <div className="flex items-center justify-between gap-3">
-        <Segmented
-          legend={t("zones")}
-          value={zone.id}
-          onChange={(next) => {
-            setZoneId(next);
-            setKind(null);
-            setPicked(null);
-          }}
-          options={zones.map((entry) => ({
-            value: entry.id,
-            label: (
-              <>
-                {entry.title} <span className="tabular-nums opacity-75">{entry.islets.length}</span>
-              </>
-            ),
-          }))}
-          className="flex-1 sm:max-w-[40rem]"
-        />
-        {viewSwitch("flex-none max-sm:hidden")}
-      </div>
+      {simple ? (
+        zonePicker
+      ) : (
+        <div className="flex items-center justify-between gap-3">
+          {zonePicker}
+          {viewSwitch("flex-none max-sm:hidden")}
+        </div>
+      )}
 
-      <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-        <TextInput
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t("filter")}
-          aria-label={t("filter")}
-          className="w-full sm:w-80"
-        />
-        <ScrollFade className="-mx-3.5 min-w-0 overflow-x-auto px-3.5 [scrollbar-width:none] sm:mx-0 sm:flex-1 sm:overflow-visible sm:px-0">
-          <div role="group" aria-label={t("kinds")} className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
-            <button
-              type="button"
-              aria-pressed={kind === null}
-              onClick={() => setKind(null)}
-              className={chipClasses({ pressed: kind === null, touch: true })}
-            >
-              {t("allKinds")}
-            </button>
-            {kinds.map((entry) => (
+      {!simple && (
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+          {search}
+          <ScrollFade className="-mx-3.5 min-w-0 overflow-x-auto px-3.5 [scrollbar-width:none] sm:mx-0 sm:flex-1 sm:overflow-visible sm:px-0">
+            <div role="group" aria-label={t("kinds")} className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
               <button
-                key={entry}
                 type="button"
-                aria-pressed={kind === entry}
-                onClick={() => setKind(kind === entry ? null : entry)}
-                className={chipClasses({ pressed: kind === entry, touch: true })}
+                aria-pressed={kind === null}
+                onClick={() => setKind(null)}
+                className={chipClasses({ pressed: kind === null, touch: true })}
               >
-                {entry}
+                {t("allKinds")}
               </button>
-            ))}
-          </div>
-        </ScrollFade>
-      </div>
+              {kinds.map((entry) => (
+                <button
+                  key={entry}
+                  type="button"
+                  aria-pressed={kind === entry}
+                  onClick={() => setKind(kind === entry ? null : entry)}
+                  className={chipClasses({ pressed: kind === entry, touch: true })}
+                >
+                  {entry}
+                </button>
+              ))}
+            </div>
+          </ScrollFade>
+        </div>
+      )}
 
-      {viewSwitch("self-start sm:hidden")}
+      {!simple && viewSwitch("self-start sm:hidden")}
 
-      {view === "chart" ? (
+      {simple || view === "chart" ? (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-          <div className="flex min-w-0 flex-col gap-2">
-            {hasMap && zone.map ? (
-              <ZoneMap
-                zone={{ ...zone, map: zone.map }}
-                note={t(hasMeasuredSpots(zone.id) ? "measuredNote" : "schematic")}
-                dimmed={(islet) => !shown.includes(islet)}
-                picked={chosen?.name ?? null}
-                onPick={pick}
-              />
-            ) : (
-              <Chart
-                islets={zone.islets}
-                dimmed={(islet) => !shown.includes(islet)}
-                picked={chosen?.name ?? null}
-                onPick={pick}
-                label={zone.title}
-              />
-            )}
-            {!hasMap && <p className="text-fine text-muted">{t("chartNote")}</p>}
+          <div className="flex min-w-0 flex-col gap-3">
+            <div className="relative flex flex-col gap-2">
+              <TierInfoButton onMap={simple} />
+              {map}
+              {!hasMap && <p className="text-fine text-muted">{t("chartNote")}</p>}
+            </div>
+            {simple && search}
           </div>
-          <div
-            ref={detail}
-            className="min-w-0 lg:sticky lg:top-[calc(var(--spacing-header)+1rem)] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-ctl lg:bg-panel lg:p-3.5"
-          >
-            {chosen ? (
-              <Islet islet={chosen} sharedWith={shared.get(chosen.name) ?? []} layout="side" />
-            ) : (
-              noMatch
-            )}
+          <div ref={detail} className={panelBox}>
+            {panel}
           </div>
         </div>
       ) : shown.length === 0 ? (
         noMatch
       ) : (
-        <ul>
+        <div className="relative">
+          <TierInfoButton />
+          <ul>
           {shown.map((islet) => (
             <li
               key={islet.name}
-              className="border-b-2 border-dashed border-line py-4 first:pt-0 last:border-b-0"
+              className="border-b border-line py-4 first:pt-0 last:border-b-0"
             >
               <Islet islet={islet} sharedWith={shared.get(islet.name) ?? []} layout="row" />
             </li>
           ))}
-        </ul>
+          </ul>
+        </div>
       )}
 
       {encounters.length > 0 && (
         <section aria-labelledby="voyage-encounters" className="pt-2">
-          <LeafHeading id="voyage-encounters" title={t("encounters")} tone="starsea" />
+          <LeafHeading id="voyage-encounters" title={t("encounters")} />
           <p className="max-w-measure text-small text-muted">{t("encountersLead")}</p>
           <ul className="mt-2.5 grid gap-x-6 sm:grid-cols-2">
             {encounters.map((encounter) => (
               <li
                 key={encounter.name}
-                className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b-2 border-dashed border-line py-2"
+                className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-line py-2"
               >
                 <span className="font-display font-extrabold">{encounter.name}</span>
                 <span className="text-small text-muted">{encounter.galaxy}</span>
@@ -912,5 +997,6 @@ export function VoyageGuide({
         </section>
       )}
     </div>
+    </TierInfoProvider>
   );
 }

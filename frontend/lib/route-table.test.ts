@@ -9,7 +9,7 @@ function pagesUnder(dir: string, prefix: string): string[] {
   if (names.some((name) => name === "page.tsx" || name === "route.ts")) found.push(prefix || "/");
   for (const name of names) {
     const path = join(dir, name);
-    if (statSync(path).isDirectory() && name !== "[...rest]") found.push(...pagesUnder(path, `${prefix}/${name}`));
+    if (statSync(path).isDirectory() && name !== "[...rest]" && name !== "not-found" && name !== "unavailable") found.push(...pagesUnder(path, `${prefix}/${name}`));
   }
   return found;
 }

@@ -70,7 +70,7 @@ export function SetDetails({ slug, onClose }: { slug: string; onClose: () => voi
               const href = pieceHref(piece, wardrobe);
               const label = pieceLabel(piece);
               return (
-                <li key={id} className="flex min-h-12 items-center gap-3 border-b-2 border-dashed border-line py-1.5 last:border-b-0">
+                <li key={id} className="flex min-h-12 items-center gap-3 border-b border-line py-1.5 last:border-b-0">
                   <IconTile entity={{ id: piece.ref, kind: "clothing", icon: wardrobe[id]?.icon }} size="md" />
                   <span className="min-w-0 flex-1">
                     {href ? (

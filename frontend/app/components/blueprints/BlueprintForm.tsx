@@ -13,7 +13,6 @@ import {
   Button,
   IconTile,
   LeafHeading,
-  SectionMark,
   Select,
   Status,
   TextInput,
@@ -185,7 +184,6 @@ function ShareView({ tags, edit, remix = null }: { tags: BlueprintTags; edit: st
         <LeafHeading
           id={`${uid}-form`}
           title={account.status === "signedOut" || account.status === "unavailable" ? t("signInToShare") : edit ? t("editTitle") : t("detailsTitle")}
-          tone="furniture"
           className="mb-0"
         />
         {(account.status === "idle" || account.status === "loading" || (userId && !mine)) && (
@@ -234,7 +232,6 @@ function ShareView({ tags, edit, remix = null }: { tags: BlueprintTags; edit: st
       {userId && mine?.data && listed.length > 0 && (
         <section aria-labelledby={`${uid}-yours`} className="flex flex-col gap-2.5">
           <div className="flex flex-wrap items-center gap-x-2.5">
-            <SectionMark tone="furniture" className="size-[1.375rem]" />
             <h2 id={`${uid}-yours`} className="text-headline">
               {t("yours")}
             </h2>
@@ -577,7 +574,7 @@ export function PieceSearch({
                 setSearch("");
                 field.current?.focus();
               }}
-              className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-ctl border-2 border-line bg-chip p-1.5 text-left transition-colors duration-150 hover:border-line-strong"
+              className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-ctl border border-line-strong bg-chip p-1.5 text-left transition-colors duration-150 hover:border-line-strong"
             >
               <IconTile entity={artSource(entry)} size="xs" className="flex-none" />
               <span className="min-w-0 flex-1 text-small font-bold break-words">{entry.name}</span>
@@ -981,7 +978,7 @@ function BlueprintForm({
                             pieces: setQty(draft.pieces, piece.ref, Number(event.target.value)),
                           })
                         }
-                        className="h-11 w-16 rounded-full border-2 border-line bg-paper text-center text-base font-bold text-ink tabular-nums sm:h-10 sm:text-small"
+                        className="h-11 w-16 rounded-ctl border border-line-strong bg-paper text-center text-base font-bold text-ink tabular-nums sm:h-10 sm:text-small"
                       />
                       <Button
                         variant="secondary"
@@ -1040,11 +1037,11 @@ function BlueprintForm({
                     <img
                       src={image.small}
                       alt={t("picturePreview")}
-                      className="aspect-[16/10] w-full rounded-ctl border-[3px] border-snow bg-panel-edge object-cover"
+                      className="aspect-[16/10] w-full rounded-ctl border border-line bg-panel-edge object-cover"
                     />
                     <span className="flex flex-wrap items-center gap-1">
                       {index === 0 ? (
-                        <span className="rounded-full bg-tile-green px-2 text-fine font-extrabold text-ink">{ts("cover")}</span>
+                        <span className="rounded-ctl bg-raise px-2 text-fine font-extrabold text-ink">{ts("cover")}</span>
                       ) : (
                         <Button
                           type="button"

@@ -19,7 +19,7 @@ import {
 function Step({ number, children }: { number: number; children: ReactNode }) {
   return (
     <li className="flex items-center gap-2.5">
-      <span className="flex size-[1.625rem] flex-none items-center justify-center rounded-full bg-action font-extrabold text-action-ink tabular-nums">
+      <span className="flex size-[1.625rem] flex-none items-center justify-center rounded-ctl bg-action font-extrabold text-action-ink tabular-nums">
         {number}
       </span>
       <span>{children}</span>
@@ -51,7 +51,7 @@ export function InstallPrompt() {
         <img
           src={SITE_ICON}
           alt=""
-          className="size-14 flex-none rounded-[0.875rem] border-[3px] border-paper bg-tile-green object-contain p-1"
+          className="size-14 flex-none rounded-[0.875rem] border border-line bg-raise object-contain p-1"
         />
         <div className="min-w-0">
           <h2 id="install-title" className="text-subhead leading-tight">

@@ -101,7 +101,31 @@ def trade_listing_message(listing: dict[str, Any], frontend_url: str) -> dict[st
     ]
     if listing["note"]:
         lines.append(f"> {_plain(listing['note'])}")
-    lines.append(f"See the board: {frontend_url.rstrip('/')}/tools/trade-board")
+    lines.append(f"See the board: {frontend_url.rstrip('/')}/market?view=trading")
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
+TRADE_REPORT_REASONS = {
+    "not_in_game": "not an in-game item",
+    "rude_note": "rude note",
+    "wrong_code": "wrong Star Code",
+    "other": "other",
+}
+
+
+def trade_report_message(report: dict[str, Any], frontend_url: str) -> dict[str, Any]:
+    label = "Selling" if report["kind"] == "sell" else "Wanted"
+    name = _plain((report["item"]["name"] or {}).get("eng") or report["item"]["id"], 60)
+    reason = TRADE_REPORT_REASONS.get(report["reason"], "other")
+    lines = [
+        f"Trade listing reported ({reason}): {label} **{name}** x{report['quantity']} "
+        f"({report['server']}), Star Code `{_plain(report['starCode'], 30)}`."
+    ]
+    if report["note"]:
+        lines.append(f"> {_plain(report['note'])}")
+    state = "hidden until an admin reviews it" if report["hidden"] else "still visible"
+    lines.append(f"Reports: {report['reports']} ({state}).")
+    lines.append(f"Review: {frontend_url.rstrip('/')}/account#market")
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 
@@ -109,7 +133,7 @@ def question_message(question: dict[str, Any], frontend_url: str) -> dict[str, A
     lines = [
         f"Question asked by {_plain(question['author'], 40)}: **{_plain(question['title'], 100)}**",
         f"> {_plain(question['body'], 300)}",
-        f"Read it: {frontend_url.rstrip('/')}/tools/questions/{question['id']}",
+        f"Read it: {frontend_url.rstrip('/')}/minicorner/questions/{question['id']}",
     ]
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
@@ -118,7 +142,7 @@ def question_reply_message(reply: dict[str, Any], frontend_url: str) -> dict[str
     lines = [
         f"Reply by {_plain(reply['author'], 40)} on **{_plain(reply['questionTitle'], 100)}**",
         f"> {_plain(reply['body'], 300)}",
-        f"Read it: {frontend_url.rstrip('/')}/tools/questions/{reply['questionId']}",
+        f"Read it: {frontend_url.rstrip('/')}/minicorner/questions/{reply['questionId']}",
     ]
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
@@ -186,7 +210,7 @@ def code_feed_message(report: dict[str, Any], frontend_url: str) -> dict[str, An
         lines.append(f"Redeem code no longer works: `{_plain(code, 40)}`, marked expired.")
     if not lines:
         return None
-    lines.append(f"Codes page: {frontend_url.rstrip('/')}/guides/redeem-codes")
+    lines.append(f"Codes page: {frontend_url.rstrip('/')}/redeemable-codes")
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 

@@ -100,7 +100,7 @@ export function CodeReportsPanel() {
               {codes.map((row) => (
                 <tr
                   key={row.code}
-                  className="border-b-2 border-dashed border-rule"
+                  className="border-b border-rule"
                 >
                   <th
                     scope="row"

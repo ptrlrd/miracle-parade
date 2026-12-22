@@ -44,6 +44,32 @@ export interface ExtraDetail {
   href?: string;
 }
 
+export type TagId = string;
+
+export interface Tag {
+  id: TagId;
+  family: string;
+  name: Localized;
+}
+
+export type GiftProfile = "known" | "none";
+
+export interface HouseRequest {
+  questName: Localized;
+  buy: { entity: EntityRef; price: number };
+  craft: { entity: EntityRef };
+  category: { kind: "potted" | "table"; prepare: Localized; qualifying: EntityRef[] };
+  confidence: "data" | "conflict";
+  note?: string;
+}
+
+export interface SourceLine {
+  type: string;
+  label: Localized;
+  price?: number;
+  currency?: Localized;
+}
+
 export interface EntityBase<K extends EntityKind = EntityKind> {
   extra?: ExtraDetail[];
   id: string;
@@ -108,6 +134,10 @@ export interface Neighbor extends EntityBase<"neighbor"> {
   unlock: Field<Localized>;
   partner?: EntityRef<"neighbor">;
   role?: NeighborRole;
+  likedTags?: Field<TagId[]>;
+  dislikedTags?: Field<TagId[]>;
+  giftProfile?: Field<GiftProfile>;
+  houseRequest?: Field<HouseRequest>;
 }
 
 
@@ -184,6 +214,15 @@ export interface Furniture extends EntityBase<"furniture"> {
   sellPrice: Field<number>;
   recipe?: EntityRef<"recipe">;
   subCategory?: string;
+  slot?: Field<TagId>;
+  subType?: Field<TagId>;
+  leafType?: Field<TagId>;
+  colors?: Field<TagId[]>;
+  materials?: Field<TagId[]>;
+  sizeTag?: Field<string>;
+  footprint?: Field<{ w: number; h: number }>;
+  flavor?: Field<Localized>;
+  sources?: Field<SourceLine[]>;
 }
 
 export const CLOTHING_CATEGORIES = [
@@ -204,6 +243,13 @@ export type ClothingCategory = (typeof CLOTHING_CATEGORIES)[number];
 export interface Clothing extends EntityBase<"clothing"> {
   category: ClothingCategory;
   sellPrice: Field<number>;
+  slot?: Field<TagId>;
+  subType?: Field<TagId>;
+  colors?: Field<TagId[]>;
+  materials?: Field<TagId[]>;
+  styles?: Field<TagId[]>;
+  flavor?: Field<Localized>;
+  sources?: Field<SourceLine[]>;
 }
 
 export interface RecipeMaterial {
@@ -276,7 +322,25 @@ export interface Planetoid extends EntityBase<"planetoid"> {
   unlock: Field<Localized>;
 }
 
-export type Currency = EntityBase<"currency">;
+export interface UsedLine {
+  label: Localized;
+  entity?: EntityRef;
+}
+
+export interface SeasonEnd {
+  convertsTo: EntityRef;
+  warningDays: number;
+  warning: Localized;
+  message: Localized;
+}
+
+export interface Currency extends EntityBase<"currency"> {
+  gameDescription?: Field<Localized>;
+  gameHelp?: Field<Localized[]>;
+  sources?: Field<SourceLine[]>;
+  usedFor?: Field<UsedLine[]>;
+  seasonEnd?: Field<SeasonEnd>;
+}
 
 export interface ShopStock {
   table: string;
@@ -317,6 +381,7 @@ export interface Banner extends EntityBase<"banner"> {
 
 export interface FurnitureSet extends EntityBase<"furniture-set"> {
   pieces: EntityRef[];
+  sources?: Field<SourceLine[]>;
 }
 
 export interface OutfitSet extends EntityBase<"outfit-set"> {

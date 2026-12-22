@@ -1,4 +1,5 @@
-import { Suspense } from "react";
+import { INLINE_CONTENT } from "@/lib/inline-content";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
@@ -13,28 +14,28 @@ import { EntityView } from "./EntityView";
 import { entityDescription } from "./metadata";
 
 function Bar({ className }: { className: string }) {
-  return <div className={cn("rounded-full bg-panel-edge", className)} />;
+  return <div className={cn("rounded-ctl bg-panel-edge", className)} />;
 }
 
 export function EntityDetailSkeleton() {
   return (
-    <div aria-hidden className="container-page">
-      <div className="h-[3.25rem] sm:h-[3.875rem]" />
-      <div className="h-10" />
-      <div className="sheet p-3.5 sm:p-[1.625rem]">
-        <div className="grid gap-x-7 gap-y-4 motion-safe:animate-pulse lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div className="flex min-w-0 flex-col gap-3">
-            <Bar className="h-10 w-64 max-w-full sm:h-12" />
-            <Bar className="h-7 w-40" />
-            <div className="mt-4 flex flex-col gap-2.5">
-              {["w-full", "w-11/12", "w-2/3"].map((width) => (
-                <Bar key={width} className={cn("h-5", width)} />
-              ))}
-            </div>
-            <div className="mt-6 h-40 rounded-ctl bg-panel" />
-          </div>
-          <div className="h-80 rounded-[1.5rem] bg-panel max-lg:order-first max-lg:h-56" />
+    <div aria-hidden className="min-h-svh motion-safe:animate-pulse">
+      <div className="band-night">
+        <div className="container-page pt-6 pb-8">
+          <div className="h-10 w-64 max-w-full rounded-ctl bg-night-2 sm:h-12" />
+          <div className="mt-3 h-6 w-40 rounded-ctl bg-night-2" />
         </div>
+      </div>
+      <div className="container-page grid gap-x-7 gap-y-4 pt-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex flex-col gap-2.5">
+            {["w-full", "w-11/12", "w-2/3"].map((width) => (
+              <Bar key={width} className={cn("h-5", width)} />
+            ))}
+          </div>
+          <div className="mt-6 h-40 rounded-ctl bg-panel" />
+        </div>
+        <div className="h-80 rounded-panel bg-panel max-lg:order-first max-lg:h-56" />
       </div>
     </div>
   );
@@ -104,9 +105,9 @@ async function Breadcrumbs({ entity }: { entity: Entity }) {
 export function EntityRoute({ lookup }: { lookup: Promise<Entity | null> }) {
   return (
     <PageMessages names={["catchRecords", "detail", "studio"]}>
-      <Suspense fallback={<EntityDetailSkeleton />}>
+      <ContentBoundary inline={INLINE_CONTENT} fallback={<EntityDetailSkeleton />}>
         <Resolved lookup={lookup} />
-      </Suspense>
+      </ContentBoundary>
     </PageMessages>
   );
 }

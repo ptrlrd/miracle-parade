@@ -1,5 +1,5 @@
 import { HTML_LANG, type Locale } from "@/i18n/locales";
-import { getCalendar, getGuide, listEntities } from "@/lib/api";
+import { getCalendar, getGuide, listEntities, resolveRefs } from "@/lib/api";
 import { backendUrl } from "@/lib/backend";
 import { BANNER_GUIDE_SLUG, parseBanners, type Banner } from "@/lib/banners";
 import { buildLevelDishes, groupByChefLevel, levelNotes, type ChefLevelGroup } from "@/lib/chef-levels";
@@ -8,7 +8,6 @@ import { getDataTable, type DataCell, type DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { ARBOR_TABLE, buildArborData, type ArborData } from "@/lib/luca-arbor";
 import { buildMarketCatalog, type MarketCatalog } from "@/lib/market-board";
-import { buildSellables, type Sellable } from "@/lib/profit";
 import { buildRecipeFinder, COOKING_TABLE, type RecipeFinderIndex } from "@/lib/recipe-finder";
 import {
   buildCosts,
@@ -18,22 +17,10 @@ import {
   type CallCosts,
   type CallPool,
 } from "@/lib/starsea-call";
-import type { Localized } from "@/types/game-data";
+import type { EntityKind, Localized } from "@/types/game-data";
 
 async function tableIfReachable(key: string): Promise<DataTable | null> {
   return backendUrl() ? getDataTable(key) : null;
-}
-
-export async function getSellables(locale: Locale): Promise<Sellable[]> {
-  const [critters, crops, forage, furniture, recipes, cooking] = await Promise.all([
-    listEntities("critter"),
-    listEntities("crop"),
-    listEntities("forage"),
-    listEntities("furniture"),
-    listEntities("recipe"),
-    tableIfReachable("cooking"),
-  ]);
-  return buildSellables({ critters, crops, forage, furniture, recipes, cooking, locale });
 }
 
 export async function getCraftData(locale: Locale): Promise<CraftData> {
@@ -79,8 +66,26 @@ export async function getStarseaCallData(
     tableIfReachable(CURRENCIES_TABLE),
     getGuide(BANNER_GUIDE_SLUG),
   ]);
+  const built = buildPools(pools, locale);
+  const refs = [
+    ...new Set(built.flatMap((pool) => [...pool.pieces, ...pool.exchange].map((piece) => piece.key))),
+  ].filter(
+    (key) => !key.startsWith("name:"),
+  );
+  const found = await resolveRefs(refs.map((id) => ({ kind: id.split(".")[0] as EntityKind, id })));
+  const icons = new Map(found.flatMap((entity) => (entity.icon ? [[entity.id, entity.icon] as const] : [])));
   return {
-    pools: buildPools(pools, locale),
+    pools: built.map((pool) => ({
+      ...pool,
+      pieces: pool.pieces.map((piece) => {
+        const icon = icons.get(piece.key);
+        return icon ? { ...piece, icon } : piece;
+      }),
+      exchange: pool.exchange.map((item) => {
+        const icon = icons.get(item.key);
+        return icon ? { ...item, icon } : item;
+      }),
+    })),
     costs: buildCosts(currencies, locale),
     banners: parseBanners(guide?.notes?.eng ?? ""),
   };

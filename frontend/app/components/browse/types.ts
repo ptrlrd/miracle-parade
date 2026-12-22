@@ -45,11 +45,13 @@ export interface BrowseCard {
   art: ArtSource;
   catalogNo: number;
   rarity?: number | null;
+  tab?: string;
   fields: Record<string, BrowseValue>;
 }
 
 export interface BrowseItem extends BrowseCard {
   search: string;
+  variant?: boolean;
   hours?: HourRange[];
   facets: Record<string, string[]>;
   sort: Record<string, SortValue>;
@@ -62,6 +64,7 @@ export interface BrowseOption {
   label: string;
   glyph?: MarkGlyphName;
   rarity?: number;
+  aliases?: string[];
 }
 
 export interface BrowseFacet {

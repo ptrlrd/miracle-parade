@@ -3,9 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
 import { PassportAction } from "@/app/components/passport/PassportAction";
 import { PassportMaker } from "@/app/components/passport/PassportMaker";
-import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
-import { LeafHeading } from "@/app/components/ui";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { Link } from "@/i18n/navigation";
 import { faqPageData } from "@/lib/markdown";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
@@ -29,7 +28,7 @@ async function PassportPage() {
   const nav = await getTranslations("nav");
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <PageData
         href="/tools/passport"
         titleKey="passportPage.pageTitle"
@@ -37,55 +36,46 @@ async function PassportPage() {
         kind="WebApplication"
         parent={{ href: "/tools", nameKey: "toolsPage.title" }}
       />
-      <div className="sheet section-neighbors flex flex-col gap-7 p-3.5 sm:gap-9 sm:p-[1.625rem]">
-        <header>
-          <p className="text-fine">
-            <Link href="/tools" className="link">
-              {nav("tools")}
-            </Link>
+      <PageBand
+        crumb={{ href: "/tools", label: nav("tools") }}
+        title={t("title")}
+        lead={t("what")}
+        actions={<SharePage title={t("title")} />}
+      >
+        <div className="mt-4 flex flex-col items-start gap-3">
+          <PassportAction />
+          <p className="max-w-measure text-small text-muted">
+            {t.rich("discord", {
+              bot: (chunks) => (
+                <Link href="/tools/discord-bot" className="link">
+                  {chunks}
+                </Link>
+              ),
+            })}
           </p>
-          <div className="mt-1 flex items-center gap-2.5">
-            <TitleMark name="planet" />
-            <h1 className="min-w-0">{t("title")}</h1>
-            <SharePage title={t("title")} className="ms-auto shrink-0" />
-          </div>
-        </header>
-
-        <section className="grid items-center gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-9">
-          <div className="flex flex-col items-start gap-4">
-            <p className="max-w-measure text-base sm:text-lead">{t("what")}</p>
-            <PassportAction />
-            <p className="max-w-measure text-small text-muted">
-              {t.rich("discord", {
-                bot: (chunks) => (
-                  <Link href="/tools/discord-bot" className="link">
-                    {chunks}
-                  </Link>
-                ),
-              })}
-            </p>
-          </div>
-          <figure className="min-w-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={samplePassportPath("wide")}
-              alt={t("sampleAlt")}
-              width={1200}
-              height={630}
-              decoding="async"
-              className="block h-auto w-full rounded-panel border-2 border-line"
-            />
-            <figcaption className="mt-1.5 text-fine text-muted">{t("sampleNote")}</figcaption>
-          </figure>
-        </section>
+        </div>
+      </PageBand>
+      <PageBody>
+        <figure className="min-w-0 max-w-[40rem]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={samplePassportPath("wide")}
+            alt={t("sampleAlt")}
+            width={1200}
+            height={630}
+            decoding="async"
+            className="block h-auto w-full rounded-ctl border border-line"
+          />
+          <figcaption className="mt-1.5 text-fine text-muted">{t("sampleNote")}</figcaption>
+        </figure>
 
         <PassportMaker />
 
         <section aria-labelledby="passport-steps">
-          <LeafHeading id="passport-steps" title={t("stepsTitle")} tone="action" />
+          <h2 id="passport-steps" className="text-heading">{t("stepsTitle")}</h2>
           <ol className="mt-3 grid gap-3 sm:grid-cols-3 sm:gap-4">
             {STEPS.map((key, index) => (
-              <li key={key} className="panel flex min-w-0 flex-col gap-1 p-3.5!">
+              <li key={key} className="flex min-w-0 flex-col gap-1 border-t-2 border-ink pt-3">
                 <span className="font-display text-lead leading-tight font-extrabold text-ink">
                   {index + 1}. {t(`steps.${key}.title`)}
                 </span>
@@ -119,7 +109,7 @@ async function PassportPage() {
               ),
             }}
           />
-          <LeafHeading id="passport-faq" title={t("faqTitle")} tone="action" />
+          <h2 id="passport-faq" className="text-heading">{t("faqTitle")}</h2>
           <dl className="mt-3 grid gap-x-8 gap-y-4 lg:grid-cols-2">
             {QUESTIONS.map((key) => (
               <div key={key} className="max-w-measure">
@@ -129,8 +119,8 @@ async function PassportPage() {
             ))}
           </dl>
         </section>
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }
 

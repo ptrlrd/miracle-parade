@@ -85,7 +85,7 @@ export function RovingTabs<T extends string>({
           >
             <span className={labelClassName}>{item.label}</span>
             {item.dot && (
-              <span aria-hidden className={cn("size-2 flex-none rounded-full", selected ? "bg-action-ink" : "bg-action")} />
+              <span aria-hidden className={cn("size-2 flex-none rounded-ctl", selected ? "bg-pick-ink" : "bg-pick")} />
             )}
             {item.count !== undefined && (
               <span className="ml-auto flex-none text-micro tabular-nums opacity-80">{item.count}</span>

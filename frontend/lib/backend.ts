@@ -8,16 +8,29 @@ export function backendUrl(): string {
 
 export const BACKEND_TAG = "game-data";
 
-async function request<T>(path: string, init?: RequestInit): Promise<T | null> {
-  const response = await fetch(`${backendUrl()}${path}`, {
-    ...init,
-    headers: { accept: "application/json" },
-  });
-  if (response.status === 404) return null;
-  if (!response.ok) {
-    throw new Error(`Backend GET ${path} answered ${response.status}`);
+const RETRY_PAUSE_MS = 250;
+
+export async function retryOnce<T>(attempt: () => Promise<T>, pauseMs = RETRY_PAUSE_MS): Promise<T> {
+  try {
+    return await attempt();
+  } catch {
+    await new Promise((resolve) => setTimeout(resolve, pauseMs));
+    return attempt();
   }
-  return (await response.json()) as T;
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T | null> {
+  return retryOnce(async () => {
+    const response = await fetch(`${backendUrl()}${path}`, {
+      ...init,
+      headers: { accept: "application/json" },
+    });
+    if (response.status === 404) return null;
+    if (!response.ok) {
+      throw new Error(`Backend GET ${path} answered ${response.status}`);
+    }
+    return (await response.json()) as T;
+  });
 }
 
 type LocaleSource = () => Promise<string | null>;
@@ -49,7 +62,7 @@ async function leaveForTheServer(): Promise<void> {
   await connection();
 }
 
-const NEWS_PATH = /^\/api\/(datasets\/news|official-posts)/;
+const NEWS_PATH = /^\/api\/(news|datasets\/news|official-posts)/;
 
 export async function backendGet<T>(path: string): Promise<T | null> {
   if (BUILDING) await leaveForTheServer();

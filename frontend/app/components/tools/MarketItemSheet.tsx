@@ -11,7 +11,7 @@ import { Link } from "@/i18n/navigation";
 import type { EntityKind } from "@/types/game-data";
 
 export const SHEET_FRAME =
-  "on-sheet flex max-h-[92dvh] w-full flex-col rounded-t-[1.75rem] border-4 border-b-0 border-sheet-border bg-sheet text-ink shadow-pop sm:max-h-[86dvh] sm:max-w-[34rem] sm:rounded-[1.75rem] sm:border-b-4";
+  "on-sheet flex max-h-[92dvh] w-full flex-col rounded-t-panel border border-b-0 border-line bg-sheet text-ink shadow-pop sm:max-h-[86dvh] sm:max-w-[34rem] sm:rounded-panel sm:border-b";
 
 export function SheetClose({ onClose }: { onClose: () => void }) {
   const s = useShellStrings();
@@ -20,7 +20,7 @@ export function SheetClose({ onClose }: { onClose: () => void }) {
       type="button"
       onClick={onClose}
       aria-label={s.close}
-      className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full bg-panel text-ink transition-colors duration-150 hover:bg-panel-edge"
+      className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl bg-panel text-ink transition-colors duration-150 hover:bg-panel-edge"
     >
       <X aria-hidden className="size-5" strokeWidth={2.8} />
     </button>

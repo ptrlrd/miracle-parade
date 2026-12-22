@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Trophy } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { RECORDS_PATH } from "@/lib/catch-records";
+import { CATCH_EVENT, RECORDS_PATH } from "@/lib/catch-records";
 import { editorApi, type CatchEntry } from "@/lib/editor-api";
 
 export function BiggestCatch({ creature }: { creature: string }) {
@@ -15,14 +15,19 @@ export function BiggestCatch({ creature }: { creature: string }) {
 
   useEffect(() => {
     let current = true;
-    editorApi
-      .creatureCatches(creature)
-      .then((found) => {
-        if (current && found.records.length > 0) setBest({ creature, record: found.records[0] });
-      })
-      .catch(() => undefined);
+    const load = () => {
+      editorApi
+        .creatureCatches(creature)
+        .then((found) => {
+          if (current) setBest(found.records.length > 0 ? { creature, record: found.records[0] } : null);
+        })
+        .catch(() => undefined);
+    };
+    load();
+    window.addEventListener(CATCH_EVENT, load);
     return () => {
       current = false;
+      window.removeEventListener(CATCH_EVENT, load);
     };
   }, [creature]);
 
@@ -30,7 +35,7 @@ export function BiggestCatch({ creature }: { creature: string }) {
   const size = format.number(best.record.sizeCm, { maximumFractionDigits: 2 });
   return (
     <p className="mt-2 text-small">
-      <Link href={RECORDS_PATH} className="link inline-flex min-h-9 items-center gap-1.5">
+      <Link href={RECORDS_PATH} className="link inline-flex min-h-11 items-center gap-1.5 sm:min-h-9">
         <Trophy aria-hidden className="size-4 flex-none" strokeWidth={2.4} />
         {best.record.name
           ? t("biggestBy", { size, name: best.record.name })

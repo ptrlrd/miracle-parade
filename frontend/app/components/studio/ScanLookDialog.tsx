@@ -280,7 +280,7 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
                             picturesRef.current = picturesRef.current.filter((one) => one.id !== picture.id);
                             setPictures(picturesRef.current);
                           }}
-                          className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full hover:bg-raise"
+                          className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl hover:bg-raise"
                         >
                           <X aria-hidden className="size-4" strokeWidth={2.5} />
                         </button>
@@ -338,7 +338,7 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
                           {row.swatch && (
                             <span
                               aria-hidden
-                              className="size-5 flex-none rounded-full border-2 border-ink"
+                              className="size-5 flex-none rounded-ctl border-2 border-ink"
                               style={{ backgroundColor: row.swatch.color }}
                             />
                           )}

@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 const WRITE_DELAY_MS = 300;
 const COPIED_MS = 2000;
 const ROUND_BUTTON =
-  "inline-flex size-10 flex-none cursor-pointer items-center justify-center rounded-full border-2 border-line bg-chip text-ink transition-colors duration-150 hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-55";
+  "inline-flex size-11 flex-none cursor-pointer sm:size-10 items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-55";
 
 function subscribeHistory(onChange: () => void): () => void {
   window.addEventListener("popstate", onChange);
@@ -93,7 +93,7 @@ export function QuantityStepper({
           if (typed && amount >= 1) onChange(Math.min(max, amount));
         }}
         onBlur={() => setDraft(null)}
-        className="h-10 w-16 min-w-0 rounded-full border-2 border-line bg-paper px-1 text-center text-base font-extrabold text-ink tabular-nums hover:border-line-strong"
+        className="h-10 w-16 min-w-0 rounded-ctl border border-line-strong bg-paper px-1 text-center text-base font-extrabold text-ink tabular-nums hover:border-line-strong"
       />
       <button
         type="button"

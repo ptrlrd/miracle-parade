@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/cn";
 
 export function inputClasses(): string {
-  return "h-11 w-full min-w-0 rounded-full border-2 border-line bg-paper px-4 text-base text-ink transition-colors duration-150 placeholder:text-muted hover:border-line-strong sm:h-10 sm:text-small";
+  return "h-12 w-full min-w-0 rounded-ctl border border-line-strong bg-paper px-4 text-base text-ink transition-colors duration-150 placeholder:text-muted hover:border-muted sm:h-11 sm:text-small";
 }
 
 export function TextInput({ className, type = "text", ...rest }: ComponentPropsWithoutRef<"input">) {
@@ -20,7 +20,7 @@ export function Select({
       <select
         className={cn(
           compact
-            ? "h-9 w-full min-w-0 rounded-full border-2 border-line bg-paper pl-3 text-fine text-ink transition-colors duration-150 hover:border-line-strong sm:h-8"
+            ? "h-11 w-full min-w-0 rounded-ctl border border-line-strong bg-paper pl-3 text-fine text-ink transition-colors duration-150 hover:border-muted sm:h-9"
             : inputClasses(),
           "cursor-pointer appearance-none font-bold",
           compact ? "pr-8" : "pr-9",

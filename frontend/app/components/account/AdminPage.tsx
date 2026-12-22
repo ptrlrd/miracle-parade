@@ -5,7 +5,8 @@ import { Button, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { signInHref } from "@/lib/editor-api";
 import { refreshAccount, useAccount } from "./account-store";
-import { AccountHeader, AccountLoading, useOpenReports } from "./AccountFrame";
+import { AccountBand, AccountLoading, useOpenReports } from "./AccountFrame";
+import { PageBody } from "@/app/components/shell/PageBand";
 import { AccountTabs, useHash } from "./AccountTabs";
 import { adminTabFor, ADMIN_TABS } from "./admin-tabs";
 import { AskLogPanel } from "./AskLogPanel";
@@ -54,34 +55,36 @@ export function AdminPage() {
   const tab = adminTabFor(hash);
   const waiting = account.status === "idle" || account.status === "loading";
 
+  const gateAction =
+    account.status === "unavailable" ? (
+      <Button variant="secondary" onClick={() => void refreshAccount()}>
+        {e("retry")}
+      </Button>
+    ) : !me ? (
+      <a rel="nofollow" href={signInHref("/account/admin")} className={buttonClasses()}>
+        {e("signIn")}
+      </a>
+    ) : undefined;
+
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <div className="sheet p-4 sm:p-[1.625rem]">
-        <AccountHeader
-          me={isAdmin ? me : null}
-          title={t("adminPage.title")}
-          lead={t("adminPage.lead")}
-        />
+    <>
+      <AccountBand
+        me={isAdmin ? me : null}
+        title={t("adminPage.title")}
+        lead={t("adminPage.lead")}
+        action={!waiting && !isAdmin ? gateAction : undefined}
+      />
+      <PageBody className="min-h-[calc(100svh-17.5rem)]">
         {waiting ? (
           <AccountLoading label={t("loading")} />
         ) : !isAdmin ? (
-          <div className="mt-4 flex max-w-measure flex-col items-start gap-3">
+          <div className="flex max-w-measure flex-col items-start gap-3">
             {account.status === "unavailable" ? (
-              <>
-                <p>{t("unavailable")}</p>
-                <Button variant="secondary" onClick={() => void refreshAccount()}>
-                  {e("retry")}
-                </Button>
-              </>
+              <p>{t("unavailable")}</p>
             ) : me ? (
               <p>{t("adminPage.notAdmin")}</p>
             ) : (
-              <>
-                <p>{t("adminPage.signIn")}</p>
-                <a rel="nofollow" href={signInHref("/account/admin")} className={buttonClasses()}>
-                  {e("signIn")}
-                </a>
-              </>
+              <p>{t("adminPage.signIn")}</p>
             )}
             <Link href="/account" className="link inline-flex min-h-11 items-center font-bold">
               {t("adminPage.back")}
@@ -89,7 +92,7 @@ export function AdminPage() {
           </div>
         ) : (
           <>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-b-4 border-dotted border-line pb-5 sm:mt-6">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line-strong pb-5">
               <AccountTabs
                 label={t("adminPage.tabsLabel")}
                 current={tab}
@@ -104,12 +107,12 @@ export function AdminPage() {
                 {t("adminPage.back")}
               </Link>
             </div>
-            <div className="mt-6">
+            <div>
               <AdminPanel tab={tab} />
             </div>
           </>
         )}
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }

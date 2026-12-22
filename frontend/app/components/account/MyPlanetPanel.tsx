@@ -93,7 +93,7 @@ export function MyPlanetPanel({
                     className={cn(
                       "block w-full cursor-pointer rounded-ctl border-2 p-1.5 text-center text-micro leading-[1.15] font-bold transition-colors duration-150",
                       here
-                        ? "border-action-press bg-action text-action-ink"
+                        ? "border-pick bg-pick text-pick-ink"
                         : "border-line bg-chip text-ink hover:border-line-strong",
                     )}
                   >

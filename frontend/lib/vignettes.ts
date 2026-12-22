@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/locales";
 import type { DataCell, DataItem, DataSection, DataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { ASSETS_URL } from "@/lib/site";
 import type { Entity, Localized } from "@/types/game-data";
 
 export const VIGNETTES_TABLE = "vignettes";
@@ -15,14 +16,20 @@ export interface TileItem {
   icon?: string;
 }
 
+export type VignetteStatus = "live" | "testMarked";
+
 export interface VignetteTile {
   id: string;
+  status: VignetteStatus;
+  terrain: string;
+  unlock: string;
   group: string;
   number: number | null;
   special: boolean;
   name: string;
   stars: number | null;
   size: string;
+  image: string | null;
   items: TileItem[];
   needs: string[];
   rules: string[];
@@ -57,6 +64,7 @@ export interface FieldLabels {
   level: string;
   unlocks: string;
   blueprints: string;
+  terrain: string;
 }
 
 const LABEL_KEYS: readonly (keyof FieldLabels)[] = [
@@ -71,6 +79,7 @@ const LABEL_KEYS: readonly (keyof FieldLabels)[] = [
   "level",
   "unlocks",
   "blueprints",
+  "terrain",
 ];
 
 const SPLIT = /\s*[;；]\s*/;
@@ -105,6 +114,10 @@ function numberOf(cell: DataCell): number | null {
   return typeof cell === "number" && Number.isFinite(cell) ? cell : null;
 }
 
+export function statusOf(cell: DataCell): VignetteStatus {
+  return cell === "testMarked" ? "testMarked" : "live";
+}
+
 function itemsOf(
   cell: DataCell,
   locale: Locale,
@@ -120,6 +133,28 @@ function itemsOf(
       ...(entity?.icon ? { icon: entity.icon } : {}),
     };
   });
+}
+
+function imageOf(cell: DataCell | undefined): string | null {
+  const url = typeof cell === "string" ? cell.trim() : "";
+  return url.startsWith(`${ASSETS_URL}/`) ? url : null;
+}
+
+export function vignetteSize(tile: Pick<VignetteTile, "size">): string {
+  return tile.size;
+}
+
+export function pieceCount(tile: Pick<VignetteTile, "items">): number {
+  return tile.items.reduce((sum, item) => sum + (item.qty ?? 1), 0);
+}
+
+export function compositeIcons(tile: Pick<VignetteTile, "items">, limit = 4): string[] {
+  const icons: string[] = [];
+  for (const item of tile.items) {
+    if (item.icon && !icons.includes(item.icon)) icons.push(item.icon);
+    if (icons.length === limit) break;
+  }
+  return icons;
 }
 
 export function tileIds(names: readonly string[]): string[] {
@@ -153,16 +188,21 @@ export function shapeVignettes(
       const tiles = section.rows.flatMap((row): VignetteTile[] => {
         const id = ids[at++];
         const name = textOf(row.name, locale);
-        if (!name) return [];
+        const status = statusOf(row.status);
+        if (!name || status === "testMarked") return [];
         return [
           {
             id,
+            status,
+            terrain: textOf(row.terrain, locale),
+            unlock: textOf(row.unlock, locale),
             group: section.id,
             number: numberOf(row.number),
             special: textOf(row.special, "eng") !== "",
             name,
             stars: numberOf(row.stars),
             size: textOf(row.size, locale),
+            image: imageOf(row.image),
             items: itemsOf(row.items, locale, lookup),
             needs: splitLines(textOf(row.other, locale)),
             rules: splitLines(textOf(row.rules, locale)),

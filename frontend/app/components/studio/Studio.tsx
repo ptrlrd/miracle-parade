@@ -95,7 +95,7 @@ const ScanLookDialog = dynamic(() => import("./ScanLookDialog"), {
 function ScanLoading() {
   const t = useTranslations("studio");
   return (
-    <p role="status" className="fixed inset-x-0 bottom-6 z-50 mx-auto w-fit rounded-full border-2 border-line bg-chip px-4 py-2 font-display text-small font-extrabold text-ink">
+    <p role="status" className="fixed inset-x-0 bottom-6 z-50 mx-auto w-fit rounded-ctl border border-line-strong bg-chip px-4 py-2 font-display text-small font-extrabold text-ink">
       {t("loading")}
     </p>
   );
@@ -157,13 +157,13 @@ function StudioWaiting({ missing }: { missing: boolean }) {
   return (
     <div className={STUDIO_GRID}>
       <div data-backdrop="glow" className={cn("studio-backdrop grid place-items-center rounded-panel", STAGE_HEIGHT, "lg:h-full")}>
-        <p role="status" className="inline-flex min-h-10 items-center gap-2.5 rounded-full border-2 border-line bg-chip px-4 font-display text-small font-extrabold text-ink">
+        <p role="status" className="inline-flex min-h-10 items-center gap-2.5 rounded-ctl border border-line-strong bg-chip px-4 font-display text-small font-extrabold text-ink">
           {missing ? t("model.unavailable") : t("studio.loading")}
         </p>
       </div>
       <div aria-hidden className="flex flex-col gap-3">
-        <div className="h-12 rounded-full bg-panel" />
-        <div className="h-11 rounded-full bg-panel" />
+        <div className="h-12 rounded-ctl bg-panel" />
+        <div className="h-11 rounded-ctl bg-panel" />
         <div className="flex gap-2 overflow-hidden md:grid md:grid-cols-4 lg:grid-cols-3">
           {Array.from({ length: 6 }, (_, at) => (
             <div key={at} className="aspect-[4/5] w-[calc((100%-1rem)/2.4)] flex-none rounded-tile bg-panel md:w-auto" />
@@ -420,13 +420,13 @@ function StudioApp({
   const close = () => setDialog(null);
 
   const titleChip = (
-    <p className="pointer-events-none max-w-full truncate rounded-full border-2 border-line bg-chip px-3.5 py-1 font-display text-small font-extrabold text-ink sm:text-lead">
+    <p className="pointer-events-none max-w-full truncate rounded-ctl border border-line-strong bg-chip px-3.5 py-1 font-display text-small font-extrabold text-ink sm:text-lead">
       {title}
     </p>
   );
 
   const stageWrap = cn(
-    "z-20 md:-mx-[1.625rem] md:bg-sheet md:px-[1.625rem] md:pt-1 md:pb-2 md:max-lg:sticky md:max-lg:top-(--spacing-header)",
+    "z-20 md:bg-ground md:pt-1 md:pb-2 md:max-lg:sticky md:max-lg:top-(--spacing-header)",
     "lg:static lg:mx-0 lg:flex lg:min-h-0 lg:flex-col lg:gap-2.5 lg:bg-transparent lg:p-0",
   );
 
@@ -506,11 +506,11 @@ function StudioApp({
           />
         </div>
 
-        <div className="flex items-center gap-2 rounded-panel border-[3px] border-sheet-border bg-panel p-2 max-lg:fixed max-lg:inset-x-3 max-lg:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+0.5rem)] max-lg:z-30 max-lg:shadow-[0_6px_0_var(--edge)] sm:max-lg:inset-x-6 lg:border-0 lg:p-2.5">
+        <div className="flex items-center gap-2 rounded-ctl border border-line bg-panel p-2 max-lg:fixed max-lg:inset-x-3 max-lg:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+0.5rem)] max-lg:z-30 max-lg:bg-sheet sm:max-lg:inset-x-6 lg:border-0 lg:p-2.5">
           <button
             type="button"
             onClick={() => setDialog({ name: "wearing" })}
-            className="inline-flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-full border-2 border-line bg-chip py-1 pr-4 pl-1.5 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong max-sm:pl-3"
+            className="inline-flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-ctl border border-line-strong bg-chip py-1 pr-4 pl-1.5 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong max-sm:pl-3"
           >
             <span aria-hidden className="flex -space-x-3 max-sm:hidden">
               {preview.map((piece) => (

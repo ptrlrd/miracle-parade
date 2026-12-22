@@ -12,7 +12,7 @@ export function WornMark() {
   return (
     <span
       aria-hidden
-      className="absolute top-2 left-2 z-10 grid size-6 place-items-center rounded-full border-2 border-paper bg-action text-action-ink"
+      className="absolute top-2 left-2 z-10 grid size-6 place-items-center rounded-ctl border border-line bg-action text-action-ink"
     >
       <Check className="size-3.5" strokeWidth={3.5} />
     </span>
@@ -26,7 +26,7 @@ export function DetailsButton({ label, onClick }: { label: string; onClick: () =
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="absolute top-1 right-1 z-10 grid size-11 cursor-pointer place-items-center rounded-full text-ink before:absolute before:inset-1.5 before:rounded-full before:border-2 before:border-line before:bg-chip before:transition-colors before:duration-150 hover:before:border-line-strong"
+      className="absolute top-1 right-1 z-10 grid size-11 cursor-pointer place-items-center rounded-ctl text-ink before:absolute before:inset-1.5 before:rounded-ctl before:border-2 before:border-line before:bg-chip before:transition-colors before:duration-150 hover:before:border-line-strong"
     >
       <Info aria-hidden className="relative size-[1.125rem]" strokeWidth={2.5} />
     </button>

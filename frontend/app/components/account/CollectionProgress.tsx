@@ -4,7 +4,6 @@ import { useId, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { useFoundMap } from "@/app/components/found/found-store";
 import { DATABASE_NAV } from "@/app/components/shell/nav";
-import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { SectionCounts } from "@/lib/api";
 import { SEGMENT_KINDS, UNTRACKED_SEGMENTS } from "@/lib/entity-links";
@@ -21,10 +20,10 @@ export function Bar({ found, total, label }: { found: number; total: number; lab
       aria-valuemin={0}
       aria-valuemax={total}
       aria-valuenow={Math.min(found, total)}
-      className="h-2.5 w-full overflow-hidden rounded-full bg-panel-edge"
+      className="h-2.5 w-full overflow-hidden rounded-ctl bg-panel-edge"
     >
       <div
-        className="h-full rounded-full bg-action transition-[width] duration-300"
+        className="h-full rounded-ctl bg-action transition-[width] duration-300"
         style={{ width: `${share * 100}%` }}
       />
     </div>
@@ -90,10 +89,9 @@ export function CollectionProgress({ totals }: { totals: SectionCounts }) {
         {rows.map((row) => (
           <li
             key={row.key}
-            className="flex flex-col gap-1.5 border-b-2 border-dashed border-line py-2.5 last:border-b-0"
+            className="flex flex-col gap-1.5 border-b border-line py-2.5 last:border-b-0"
           >
             <div className="flex items-center gap-2.5">
-              <SectionMark tone={row.key} className="size-7" />
               <Link href={row.href} className="link min-w-0 font-display text-lead font-extrabold">
                 {t(`nav.${row.key}`)}
               </Link>

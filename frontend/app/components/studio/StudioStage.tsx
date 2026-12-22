@@ -111,9 +111,9 @@ export function StudioStage({
           role="status"
           className="pointer-events-none absolute inset-0 grid place-items-center px-4 text-center"
         >
-          <span className="inline-flex min-h-10 items-center gap-2.5 rounded-full border-2 border-line bg-chip px-4 font-display text-small font-extrabold text-ink">
+          <span className="inline-flex min-h-10 items-center gap-2.5 rounded-ctl border border-line-strong bg-chip px-4 font-display text-small font-extrabold text-ink">
             {status === "loading" && (
-              <span aria-hidden className="size-2.5 rounded-full bg-action motion-safe:animate-pulse" />
+              <span aria-hidden className="size-2.5 rounded-ctl bg-action motion-safe:animate-pulse" />
             )}
             {status === "loading" ? t("loading") : null}
             {status === "failed" ? <StageFailed /> : null}

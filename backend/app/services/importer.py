@@ -11,6 +11,7 @@ from app.config import get_settings
 from app.kinds import (
     COMMUNITY_MARK,
     ENTITY_KINDS,
+    INFO_FIELDS,
     KIND_FIELDS,
     KIND_SECTION,
     MAX_BODY,
@@ -39,6 +40,9 @@ class ImportReport:
     updates_created: int = 0
     updates_updated: int = 0
     datasets: int = 0
+    facts_updated: int = 0
+    facts_unchanged: int = 0
+    facts_missing: int = 0
 
     def as_dict(self) -> dict[str, Any]:
         return self.__dict__.copy()
@@ -119,18 +123,80 @@ def _clean_row(row: Any, index: int) -> dict[str, Any]:
     }
 
 
+def _clean_fact(item: Any, index: int) -> dict[str, Any]:
+    where = f"facts[{index}]"
+    if not isinstance(item, dict):
+        raise ImportError_(f"{where}: expected an object")
+    key = item.get("key")
+    if not isinstance(key, str) or not KEY_PATTERN.match(key):
+        raise ImportError_(f"{where}: needs a 'key'")
+    where = f"{where} ({key})"
+    kind = item.get("kind")
+    if kind not in ENTITY_KINDS:
+        raise ImportError_(f"{where}: unknown kind '{kind}'")
+    game = item.get("game") or {}
+    if not isinstance(game, dict):
+        raise ImportError_(f"{where}: game must be an object")
+    try:
+        game = validate_game(kind, game)
+    except FieldError as exc:
+        raise ImportError_(f"{where}: {exc}") from None
+    unknown = [name for name in game if name not in KIND_FIELDS[kind]]
+    if unknown:
+        raise ImportError_(f"{where}: not a field of {kind}: {', '.join(sorted(unknown))}")
+    return {
+        "key": key,
+        "kind": kind,
+        "game": game,
+        "description": _texts(item, "description", where),
+    }
+
+
+def _apply_fact(
+    session: Session, fact: dict[str, Any], report: ImportReport, refresh_names: bool
+) -> None:
+    entity = session.scalar(select(Entity).where(Entity.key == fact["key"]))
+    if entity is None:
+        report.facts_missing += 1
+        return
+    row = {
+        "key": fact["key"],
+        "game_id": None,
+        "kind": fact["kind"],
+        "visibility": entity.visibility,
+        "game": {**entity.game, **fact["game"]},
+        "added_in_patch": None,
+        "icon": None,
+        "name": {},
+        "description": fact["description"],
+        "notes": {},
+    }
+    if _refresh(session, entity, row, report, refresh_names):
+        report.facts_updated += 1
+    else:
+        report.facts_unchanged += 1
+
+
 def _next_catalog_no(session: Session, section: str) -> int:
     highest = session.scalar(select(func.max(Entity.catalog_no)).where(Entity.section == section))
     return (highest or 0) + 1
 
 
-def import_data(session: Session, data: Any, *, refresh_names: bool = False) -> ImportReport:
+def import_data(
+    session: Session,
+    data: Any,
+    *,
+    refresh_names: bool = False,
+    create_only: bool = False,
+) -> ImportReport:
     if not isinstance(data, dict) or data.get("format") != 1:
         raise ImportError_('expected an object with "format": 1')
     rows = [_clean_row(row, i) for i, row in enumerate(data.get("entities") or [])]
     keys = [row["key"] for row in rows]
     if len(set(keys)) != len(keys):
         raise ImportError_("duplicate entity keys in the file")
+
+    facts = [_clean_fact(item, i) for i, item in enumerate(data.get("facts") or [])]
 
     report = ImportReport()
     for row in rows:
@@ -145,10 +211,16 @@ def import_data(session: Session, data: Any, *, refresh_names: bool = False) -> 
         if entity is None:
             _create(session, row)
             report.created += 1
+        elif create_only:
+            report.unchanged += 1
         elif _refresh(session, entity, row, report, refresh_names):
             report.updated += 1
         else:
             report.unchanged += 1
+        session.flush()
+
+    for fact in [] if create_only else facts:
+        _apply_fact(session, fact, report, refresh_names)
         session.flush()
 
     for i, item in enumerate(data.get("updates") or []):
@@ -269,6 +341,13 @@ def _refresh(
     if entity.kind != row["kind"]:
         raise ImportError_(f"{row['key']}: kind changed from {entity.kind} to {row['kind']}")
     changed = False
+    if row["game"] is not None:
+        kept = {
+            name: entity.game[name]
+            for name in INFO_FIELDS.get(entity.kind, ())
+            if name in entity.game
+        }
+        row = {**row, "game": {**row["game"], **kept}}
     for attr in ("game", "added_in_patch", "icon"):
         if row[attr] is not None and getattr(entity, attr) != row[attr]:
             setattr(entity, attr, row[attr])

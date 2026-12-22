@@ -33,7 +33,7 @@ import {
 } from "@/lib/market-board";
 
 const PRICE_INPUT =
-  "h-11 w-24 min-w-0 rounded-full border-2 border-line bg-paper px-2 text-center text-base font-extrabold text-ink tabular-nums placeholder:font-normal placeholder:text-muted hover:border-line-strong";
+  "h-11 w-24 min-w-0 rounded-ctl border border-line-strong bg-paper px-2 text-center text-base font-extrabold text-ink tabular-nums placeholder:font-normal placeholder:text-muted hover:border-line-strong";
 
 type Phase = "idle" | "scanning" | "rows";
 
@@ -85,10 +85,10 @@ export function MarketPictureSheet({
     scanning.current = true;
     setPhase("scanning");
     try {
-      const { shrinkPicture } = await import("@/app/components/blueprints/BlueprintForm");
-      const data = await shrinkPicture(file);
+      const { shrinkPictureResult } = await import("@/app/components/blueprints/BlueprintForm");
+      const { data, problem: unfit } = await shrinkPictureResult(file);
       if (!data) {
-        setProblem(p("tooBig"));
+        setProblem(unfit === "tooBig" ? p("tooBig") : p("failed"));
         setPhase("idle");
         return;
       }
@@ -182,7 +182,7 @@ export function MarketPictureSheet({
       <form
         onSubmit={submit}
         noValidate
-        className="on-sheet flex h-dvh w-full flex-col bg-sheet text-ink sm:h-auto sm:max-h-[90dvh] sm:max-w-[40rem] sm:rounded-[1.75rem] sm:border-4 sm:border-sheet-border sm:shadow-pop"
+        className="on-sheet flex h-dvh w-full flex-col bg-sheet text-ink sm:h-auto sm:max-h-[90dvh] sm:max-w-[40rem] sm:rounded-panel sm:border sm:border-line sm:shadow-pop"
       >
         <header className="flex flex-none items-start gap-3 px-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] pb-3 sm:px-5 sm:pt-5">
           <div className="min-w-0 flex-1">
@@ -368,7 +368,7 @@ export function MarketPictureSheet({
           {updating && share}
         </div>
 
-        <footer className="flex flex-none flex-col gap-2 border-t-2 border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-[1.5rem] sm:px-5 sm:pb-5">
+        <footer className="flex flex-none flex-col gap-2 border-t border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-panel sm:px-5 sm:pb-5">
           {problem && <Notice tone="error">{problem}</Notice>}
           <div className="flex items-center gap-2">
             <Button variant="secondary" disabled={busy} onClick={onClose} className="min-h-12">
@@ -387,7 +387,7 @@ export function MarketPictureSheet({
             size="sm"
             disabled={busy}
             onClick={() => onByHand(draft)}
-            className="min-h-11 self-center"
+            className="min-h-11! self-center"
           >
             {p("byHand")}
           </Button>

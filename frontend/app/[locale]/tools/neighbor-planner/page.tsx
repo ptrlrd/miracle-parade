@@ -9,7 +9,6 @@ import {
   type PlannerThing,
 } from "@/app/components/tools/NeighborPlanner";
 import type { Locale } from "@/i18n/locales";
-import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
 import { getDataTable, type DataCell, type DataItem } from "@/lib/data-tables";
 import { rowRefs } from "@/lib/data-view";
@@ -18,8 +17,8 @@ import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
 import type { Entity, EntityKind, Localized } from "@/types/game-data";
-import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { withMessages } from "@/app/components/shell/withMessages";
 
 const SKILLS = ["mining", "woodcutting", "fishing", "bug-catching", "beachcombing", "harvesting"];
@@ -144,7 +143,7 @@ async function NeighborPlannerPage() {
   const galaxies = [...new Map([...galaxyOf.values()].map((entry) => [entry.key, entry])).values()];
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <PageData
         href="/tools/neighbor-planner"
         titleKey="neighborPlanner.pageTitle"
@@ -152,20 +151,13 @@ async function NeighborPlannerPage() {
         kind="WebApplication"
         parent={{ href: "/tools", nameKey: "toolsPage.title" }}
       />
-      <div className="sheet section-neighbors flex flex-col gap-5 p-3.5 sm:p-[1.625rem]">
-        <header>
-          <p className="text-fine">
-            <Link href="/tools" className="link">
-              {t("nav.tools")}
-            </Link>
-          </p>
-          <div className="mt-1 flex items-center gap-2.5">
-            <TitleMark name="heart" />
-            <h1 className="min-w-0">{t("neighborPlanner.title")}</h1>
-            <SharePage title={t("neighborPlanner.title")} className="ms-auto shrink-0" />
-          </div>
-          <p className="mt-2 max-w-measure text-small sm:text-base">{t("neighborPlanner.lead")}</p>
-        </header>
+      <PageBand
+        crumb={{ href: "/tools", label: t("nav.tools") }}
+        title={t("neighborPlanner.title")}
+        lead={t("neighborPlanner.lead")}
+        actions={<SharePage title={t("neighborPlanner.title")} />}
+      />
+      <PageBody>
         {neighbors.length > 0 ? (
           <NeighborPlanner
             neighbors={neighbors}
@@ -178,13 +170,8 @@ async function NeighborPlannerPage() {
         ) : (
           <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("neighborPlanner.empty")}</p>
         )}
-        <p className="text-small">
-          <Link href="/data/neighbor-planner" className="link font-bold">
-            {t("neighborPlanner.fullTable")}
-          </Link>
-        </p>
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }
 

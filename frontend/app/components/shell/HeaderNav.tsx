@@ -14,10 +14,10 @@ import { SectionArt } from "./SectionArt";
 import { ArtMark } from "@/app/components/icons/ArtMark";
 
 const ROW =
-  "flex items-center gap-2.5 rounded-ctl p-1.5 font-display text-base leading-tight font-extrabold text-ink transition-colors duration-150 hover:bg-raise";
-const ROW_ACTIVE = "bg-raise outline-[3px] outline-action-press";
+  "flex min-h-12 items-center gap-2.5 rounded-ctl p-1.5 text-small leading-tight font-bold text-ink transition-colors duration-150 hover:bg-hover";
+const ROW_ACTIVE = "bg-peach shadow-[inset_3px_0_0_var(--lantern)]";
 const GLYPH = "flex size-10 shrink-0 items-center justify-center text-muted";
-const HEADING = "mb-1.5 px-1.5 text-fine font-extrabold text-muted";
+const HEADING = "mb-1.5 px-1.5 text-fine font-bold text-muted";
 
 function CommunityGroup({ pathname, onOpen }: { pathname: string | null; onOpen: () => void }) {
   const t = useTranslations("nav");
@@ -132,8 +132,8 @@ function Browse({ pathname }: { pathname: string | null }) {
         aria-expanded={shown}
         aria-controls="browse-menu"
         className={cn(
-          "flex min-h-[2.375rem] cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-display text-base leading-none font-extrabold whitespace-nowrap transition-colors duration-150",
-          shown ? "bg-action text-action-ink" : "text-ink hover:bg-raise",
+          "flex min-h-11 cursor-pointer items-center gap-1.5 px-3 text-small leading-none font-bold whitespace-nowrap transition-colors duration-150",
+          shown ? "text-ink shadow-[inset_0_-3px_0_var(--lantern)]" : "text-muted hover:bg-raise hover:text-ink",
         )}
       >
         {t("browse")}
@@ -146,7 +146,7 @@ function Browse({ pathname }: { pathname: string | null }) {
         <nav
           id="browse-menu"
           aria-label={t("browse")}
-          className="on-sheet absolute inset-x-0 top-full z-40 mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[1.625rem] border-[5px] border-bar bg-sheet p-5 text-ink shadow-[0_8px_0_var(--edge)]"
+          className="on-sheet absolute inset-x-0 top-full z-40 mt-1 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-panel border border-line bg-sheet p-5 text-ink shadow-pop"
         >
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(11.5rem,1fr))] gap-x-4 gap-y-5">
             {NAV_GROUPS.map((group) => (
@@ -203,8 +203,8 @@ function HeaderLink({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "hidden min-h-[2.375rem] items-center gap-1.5 rounded-full px-3 font-display text-base leading-none font-extrabold whitespace-nowrap text-ink transition-colors duration-150 hover:bg-raise lg:flex xl:px-3.5",
-        active && "bg-raise",
+        "hidden min-h-11 items-center gap-1.5 px-3 text-small leading-none font-bold whitespace-nowrap text-muted no-underline transition-colors duration-150 hover:bg-raise! hover:text-ink lg:flex",
+        active && "text-ink shadow-[inset_0_-3px_0_var(--lantern)]",
       )}
     >
       {label}

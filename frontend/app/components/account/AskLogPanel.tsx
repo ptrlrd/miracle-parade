@@ -26,7 +26,7 @@ import { AskStickersSent } from "./AskStickersSent";
 const CELL = "border-b border-line px-2 py-1 align-top";
 const HEAD = "border-b-2 border-line px-2 py-1 text-left font-extrabold";
 const FIELD =
-  "min-h-10 rounded-ctl border-2 border-line bg-paper px-2.5 text-small text-ink hover:border-line-strong";
+  "min-h-10 rounded-ctl border border-line-strong bg-paper px-2.5 text-small text-ink hover:border-line-strong";
 
 export function AskLogPanel({ source = "site" }: { source?: AskLogSource }) {
   const t = useTranslations("account.askLog");
@@ -91,7 +91,7 @@ export function AskLogPanel({ source = "site" }: { source?: AskLogSource }) {
       {row.answer && <p className="break-words whitespace-pre-line">{row.answer}</p>}
       {row.sources.length > 0 && <p className="break-all text-muted">{row.sources.join(" · ")}</p>}
       <p className="break-words">
-        <span className="rounded-full bg-panel-edge px-2 text-fine leading-5 font-extrabold">
+        <span className="rounded-ctl bg-panel-edge px-2 text-fine leading-5 font-extrabold">
           {row.reportReason ? t(`reason.${row.reportReason as "wrong"}`) : t("noReason")}
         </span>{" "}
         {row.reportNote}
@@ -205,7 +205,7 @@ export function AskLogPanel({ source = "site" }: { source?: AskLogSource }) {
             <h3 className="flex items-center gap-2">
               {t("reported")}
               {ready.reported.length > 0 && (
-                <span className="rounded-full bg-action px-2 font-sans text-fine leading-5 font-extrabold text-action-ink tabular-nums">
+                <span className="rounded-ctl bg-action px-2 font-sans text-fine leading-5 font-extrabold text-action-ink tabular-nums">
                   {ready.reported.length}
                 </span>
               )}
@@ -407,7 +407,7 @@ export function AskLogPanel({ source = "site" }: { source?: AskLogSource }) {
                           {discord && (
                             <td className={CELL}>
                               {row.entry && (
-                                <span className="rounded-full bg-panel-edge px-2 text-fine leading-5 font-extrabold whitespace-nowrap">
+                                <span className="rounded-ctl bg-panel-edge px-2 text-fine leading-5 font-extrabold whitespace-nowrap">
                                   {t(`entry.${row.entry}`)}
                                 </span>
                               )}

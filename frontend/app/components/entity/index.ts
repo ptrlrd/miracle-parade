@@ -4,7 +4,7 @@ export { HoverCard } from "./HoverCard";
 export { entityMetadata } from "./metadata";
 export {
   ArticleTabs,
-  Contents,
+  OnThisPage,
   Crumbs,
   EntityLink,
   EntityLinks,
@@ -15,5 +15,4 @@ export {
   PreviewBody,
   RelRow,
   RelTile,
-  UnknownNote,
 } from "./sections";

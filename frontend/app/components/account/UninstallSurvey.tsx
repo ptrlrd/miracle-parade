@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { useLocale, useTranslations } from "next-intl";
 import { Button, buttonClasses, inputClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
@@ -68,26 +69,36 @@ export function UninstallSurvey() {
 
   if (status === "sent") {
     return (
-      <div className="container-page pt-5 sm:pt-8">
-        <div className="sheet flex flex-col items-start gap-3 p-4 sm:p-[1.625rem]">
-          <h1>{t("thanks")}</h1>
-          <p>{t("thanksBody")}</p>
+      <>
+        <PageBand title={t("thanks")} lead={t("thanksBody")} />
+        <PageBody>
           <a
             href={DISCORD_URL}
             target="_blank"
             rel="noreferrer"
-            className={buttonClasses({ variant: "secondary" })}
+            className={cn(buttonClasses({ variant: "secondary" }), "self-start")}
           >
             {t("discord")}
           </a>
-        </div>
-      </div>
+        </PageBody>
+      </>
     );
   }
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <div className="sheet p-4 sm:p-[1.625rem]">
+    <>
+      <PageBand
+        title={t("title")}
+        lead={
+          <>
+            {t("lead")}{" "}
+            <a href={DISCORD_URL} target="_blank" rel="noreferrer" className="link">
+              {t("discord")}
+            </a>
+          </>
+        }
+      />
+      <PageBody>
         <form
           className="flex max-w-measure flex-col gap-6"
           onSubmit={(event) => {
@@ -95,34 +106,19 @@ export function UninstallSurvey() {
             void send();
           }}
         >
-          <header className="flex flex-col gap-2">
-            <h1>{t("title")}</h1>
-            <p>
-              {t("lead")}{" "}
-              <a
-                href={DISCORD_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="link"
-              >
-                {t("discord")}
-              </a>
-            </p>
-          </header>
-
           <fieldset className="flex flex-col gap-1.5">
             <legend className="mb-2 font-display font-extrabold">
               {t("reasonTitle")}
             </legend>
             {REASONS.map((id) => (
               <div key={id}>
-                <label className="flex cursor-pointer items-start gap-2.5">
+                <label className="flex min-h-11 cursor-pointer items-start gap-2.5 py-1.5">
                   <input
                     type="radio"
                     name="reason"
                     checked={reason === id}
                     onChange={() => setReason(id)}
-                    className="mt-1 accent-(--action)"
+                    className="mt-0.5 size-5 flex-none accent-(--action)"
                   />
                   <span>{t(`reasons.${id}`)}</span>
                 </label>
@@ -163,7 +159,7 @@ export function UninstallSurvey() {
                   className={cn(
                     "h-9 w-10 cursor-pointer rounded-ctl border-2 font-extrabold tabular-nums transition-colors",
                     rating === value
-                      ? "border-action-press bg-action text-action-ink"
+                      ? "border-pick bg-pick text-pick-ink"
                       : "border-line bg-chip text-ink hover:border-line-strong",
                   )}
                 >
@@ -199,14 +195,14 @@ export function UninstallSurvey() {
               {RETURNS.map((value) => (
                 <label
                   key={value}
-                  className="flex cursor-pointer items-center gap-2"
+                  className="flex min-h-11 cursor-pointer items-center gap-2"
                 >
                   <input
                     type="radio"
                     name="would-return"
                     checked={wouldReturn === value}
                     onChange={() => setWouldReturn(value)}
-                    className="accent-(--action)"
+                    className="size-5 flex-none accent-(--action)"
                   />
                   {t(`return.${value}`)}
                 </label>
@@ -227,7 +223,7 @@ export function UninstallSurvey() {
             {status === "sending" ? t("sending") : t("send")}
           </Button>
         </form>
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }

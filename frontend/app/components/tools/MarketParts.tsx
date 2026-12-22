@@ -15,13 +15,13 @@ const COPIED_MS = 2000;
 export function RangeMeter({ price, min, max }: { price: number; min: number; max: number }) {
   const at = meterPosition(price, min, max) * 100;
   return (
-    <span aria-hidden className="relative block h-2 w-full rounded-full bg-panel-edge">
+    <span aria-hidden className="relative block h-2 w-full rounded-ctl bg-panel-edge">
       <span
-        className="absolute inset-y-0 left-0 rounded-full bg-action"
+        className="absolute inset-y-0 left-0 rounded-ctl bg-action"
         style={{ width: `${at}%` }}
       />
       <span
-        className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper bg-action"
+        className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-ctl border border-line bg-action"
         style={{ left: `${at}%` }}
       />
     </span>
@@ -96,14 +96,14 @@ export function StarCodeRow({
         type="button"
         onClick={copy}
         aria-label={fb("copy", { code: offer.starCode })}
-        className="flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-ctl border-2 border-line bg-paper py-1.5 pr-2 pl-3.5 text-left transition-colors duration-150 hover:border-line-strong"
+        className="flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-ctl border border-line-strong bg-paper py-1.5 pr-2 pl-3.5 text-left transition-colors duration-150 hover:border-line-strong"
       >
         <span className="min-w-0 flex-1 font-display text-subhead leading-tight font-extrabold tracking-wide break-all tabular-nums">
           {offer.starCode}
         </span>
         <span
           className={cn(
-            "inline-flex min-h-10 flex-none items-center gap-1.5 rounded-full px-3 font-display text-small font-extrabold",
+            "inline-flex min-h-10 flex-none items-center gap-1.5 rounded-ctl px-3 font-display text-small font-extrabold",
             copied ? "bg-tag-positive text-tag-positive-ink" : "bg-action text-action-ink",
           )}
         >
@@ -162,8 +162,8 @@ export function GridSkeleton({ count = 6 }: { count?: number }) {
       {Array.from({ length: count }, (_, at) => (
         <li key={at} className="tile flex motion-safe:animate-pulse flex-col gap-2 p-2">
           <span className="aspect-square w-full rounded-ctl bg-panel-edge" />
-          <span className="h-4 w-4/5 rounded-full bg-panel-edge" />
-          <span className="h-3.5 w-1/2 rounded-full bg-panel-edge" />
+          <span className="h-4 w-4/5 rounded-ctl bg-panel-edge" />
+          <span className="h-3.5 w-1/2 rounded-ctl bg-panel-edge" />
         </li>
       ))}
     </ul>
@@ -177,8 +177,8 @@ export function RowSkeleton({ count = 3 }: { count?: number }) {
         <li key={at} className="tile flex motion-safe:animate-pulse items-center gap-3 p-3">
           <span className="size-12 flex-none rounded-[0.875rem] bg-panel-edge" />
           <span className="flex flex-1 flex-col gap-2">
-            <span className="h-4 w-2/3 rounded-full bg-panel-edge" />
-            <span className="h-2 w-full rounded-full bg-panel-edge" />
+            <span className="h-4 w-2/3 rounded-ctl bg-panel-edge" />
+            <span className="h-2 w-full rounded-ctl bg-panel-edge" />
           </span>
         </li>
       ))}

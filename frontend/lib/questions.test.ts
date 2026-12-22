@@ -31,6 +31,6 @@ describe("question text", () => {
   });
 
   it("builds a stable address", () => {
-    expect(questionHref("abc-123")).toBe("/tools/questions/abc-123");
+    expect(questionHref("abc-123")).toBe("/minicorner/questions/abc-123");
   });
 });

@@ -63,7 +63,7 @@ function Fact({ fact, finding }: { fact: FinderFact; finding: Finding }) {
   const format = useSiteFormatter();
   const isNote = fact.type === "note";
   return (
-    <li className="border-b-2 border-dashed border-line py-2 first:pt-0 last:border-b-0 last:pb-0">
+    <li className="border-b border-line py-2 first:pt-0 last:border-b-0 last:pb-0">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         {isNote ? (
           <span className="min-w-0">
@@ -182,7 +182,7 @@ function Result({
     ? { id: item.key, kind: item.kind, icon: item.icon, category: item.category }
     : undefined;
   return (
-    <li className="rounded-ctl border-2 border-line bg-paper">
+    <li className="rounded-ctl border border-line-strong bg-paper">
       <h2 className="text-base">
         <button
           type="button"
@@ -322,12 +322,14 @@ export function ItemFinder() {
               setLoad({ status: "loading" });
               setAttempt((count) => count + 1);
             }}
-            className={buttonClasses({ variant: "secondary", size: "sm" })}
+            className={buttonClasses({ variant: "secondary", size: "touch" })}
           >
             {t("retry")}
           </button>
         </div>
       )}
+
+      {load.status === "loading" && !query.trim() && <div aria-hidden className="panel min-h-32" />}
 
       {items && !query.trim() && suggestions.length > 0 && (
         <section className="panel">

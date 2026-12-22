@@ -138,7 +138,7 @@ export function BlueprintPicture({
       loading={large ? "eager" : "lazy"}
       decoding="async"
       className={cn(
-        "aspect-[16/10] w-full rounded-ctl border-[3px] border-snow bg-panel-edge object-cover",
+        "aspect-[16/10] w-full rounded-ctl border border-line bg-panel-edge object-cover",
         className,
       )}
     />
@@ -158,7 +158,7 @@ export function PieceIcon({
   return (
     <span className="relative inline-flex flex-none" title={entry?.name}>
       <IconTile entity={entry ? artSource(entry) : undefined} size={size} label={entry?.name} />
-      <span className="absolute -right-1 -bottom-1 rounded-full bg-paper px-1 text-micro leading-4 font-extrabold text-ink tabular-nums ring-2 ring-line">
+      <span className="absolute -right-1 -bottom-1 rounded-ctl bg-paper px-1 text-micro leading-4 font-extrabold text-ink tabular-nums ring-2 ring-line">
         {t("qty", { qty: piece.qty })}
       </span>
       {!entry && <span className="sr-only">{t("unknownPiece")}</span>}
@@ -186,7 +186,7 @@ export function PieceStrip({ pieces, index }: { pieces: readonly BlueprintPiece[
         );
       })}
       {more > 0 && (
-        <li className="flex size-9 items-center justify-center rounded-[0.625rem] border-2 border-line bg-chip text-fine font-extrabold text-ink tabular-nums">
+        <li className="flex size-9 items-center justify-center rounded-[0.625rem] border border-line-strong bg-chip text-fine font-extrabold text-ink tabular-nums">
           <span aria-hidden>{t("morePieces", { count: more })}</span>
           <span className="sr-only">{t("morePiecesLabel", { count: more })}</span>
         </li>
@@ -212,7 +212,7 @@ export function BlueprintTagList({
       {places.map((name) => (
         <span
           key={`p-${name}`}
-          className="inline-flex items-center rounded-full border-2 border-snow bg-tile-green px-2.5 py-px text-fine font-extrabold whitespace-nowrap text-ink"
+          className="inline-flex items-center rounded-ctl border border-line bg-raise px-2.5 py-px text-fine font-extrabold whitespace-nowrap text-ink"
         >
           {name}
         </span>

@@ -3,7 +3,7 @@
 import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
-import { ArtMark, type MarkName } from "@/app/components/icons/ArtMark";
+import { CalendarDays, Clock, Gift, Star, Store, type LucideIcon } from "lucide-react";
 import { useResetHour } from "@/app/components/server/server-store";
 import { Icon } from "@/app/components/shell/icons";
 import { IconTile } from "@/app/components/ui";
@@ -20,7 +20,6 @@ import { useLiveBanners, useTimeLeft } from "./OngoingBanners";
 import { usePhoneLayout } from "./phone-layout";
 import { birthdayDate, birthdayOutlook, type TodayNeighbor } from "./today";
 
-const lineMark = "size-11 rounded-[0.875rem]";
 
 function TodayLine({
   href,
@@ -28,7 +27,6 @@ function TodayLine({
   mark,
   label,
   value,
-  note,
   aside,
 }: {
   href: string;
@@ -36,19 +34,17 @@ function TodayLine({
   mark: ReactNode;
   label: string;
   value: ReactNode;
-  note?: ReactNode;
   aside?: ReactNode;
 }) {
   const body = (
     <>
-      {mark}
+      <span className="flex size-8 flex-none items-center justify-center">{mark}</span>
       <span className="min-w-0 flex-1 leading-tight">
-        <span className="block text-fine font-bold text-muted">{label}</span>
-        <span className="line-clamp-2 block font-display text-lead font-extrabold break-words group-hover/line:underline">
+        <span className="block truncate text-fine font-bold text-muted">{label}</span>
+        <span className="line-clamp-1 block font-display text-lead font-semibold break-words group-hover/line:underline">
           {value}
         </span>
-        {note && <span className="mt-0.5 block text-fine text-muted">{note}</span>}
-      </span>
+              </span>
       {aside && (
         <span className="max-w-[40%] flex-none text-right text-fine leading-tight font-bold text-muted tabular-nums">
           {aside}
@@ -57,7 +53,7 @@ function TodayLine({
       <Icon name="chevron" className="size-4 flex-none text-muted" />
     </>
   );
-  const look = "group/line flex min-h-14 items-center gap-3 rounded-ctl py-1.5 text-ink";
+  const look = "group/line flex h-14 items-center gap-3 py-1.5 text-ink no-underline";
   return (
     <li className="min-w-0">
       {external ? (
@@ -73,8 +69,8 @@ function TodayLine({
   );
 }
 
-function DrawnMark({ name }: { name: MarkName }) {
-  return <ArtMark name={name} className={lineMark} />;
+function LineMark({ icon: Glyph }: { icon: LucideIcon }) {
+  return <Glyph aria-hidden className="size-6 flex-none text-lantern-text" strokeWidth={1.75} />;
 }
 
 function subscribeSecond(onChange: () => void): () => void {
@@ -92,7 +88,7 @@ export function ResetLine() {
   return (
     <TodayLine
       href="/calendar#coming-up"
-      mark={<DrawnMark name="hourglass" />}
+      mark={<LineMark icon={Clock} />}
       label={hs("resetTitle")}
       value={
         <span role="timer" aria-label={hs("resetIn")} className="tabular-nums">
@@ -130,9 +126,9 @@ export function BirthdayLine({ neighbors }: { neighbors: TodayNeighbor[] }) {
       href={next ? entityHref({ kind: "neighbor", slug: next.neighbor.slug }) : "/calendar"}
       mark={
         next ? (
-          <IconTile entity={next.neighbor.art} size="md" className="size-11" />
+          <IconTile entity={next.neighbor.art} size="xs" className="size-8" />
         ) : (
-          <DrawnMark name="neighbors" />
+          <LineMark icon={CalendarDays} />
         )
       }
       label={hs("birthdayTitle")}
@@ -152,7 +148,7 @@ export function BannerLine({ banners, href }: { banners: Banner[]; href: string 
   return (
     <TodayLine
       href={first?.banner.href ?? href}
-      mark={<DrawnMark name="starsea-call" />}
+      mark={<LineMark icon={Star} />}
       label={hs("bannersTitle")}
       value={first ? first.banner.name : hi("bannersLine")}
       aside={
@@ -174,7 +170,7 @@ export function CodesLine({ codes, href }: { codes: string[]; href: string }) {
   return (
     <TodayLine
       href={href}
-      mark={<DrawnMark name="ticket" />}
+      mark={<LineMark icon={Gift} />}
       label={hs("codesTitle")}
       value={<span className="font-mono text-base tracking-wide">{newest}</span>}
       aside={hs("codesCount", { count: codes.length })}
@@ -195,12 +191,11 @@ export function MarketLine() {
   return (
     <TodayLine
       href={crop ? marketItemHref("crops", crop.id, server) : MARKET_PATH}
-      mark={<DrawnMark name="market" />}
+      mark={<LineMark icon={Store} />}
       label={hs("marketTitle")}
-      value={crop ? localize(crop.name, locale) : "—"}
-      note={
+      value={
         crop
-          ? undefined
+          ? localize(crop.name, locale)
           : status === "loading"
             ? hi("marketLine")
             : status === "unreachable"

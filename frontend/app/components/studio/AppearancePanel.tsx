@@ -54,10 +54,10 @@ export function SkinCards({ row = false }: { row?: boolean }) {
               className={cardButton(active)}
             >
               {active && <WornMark />}
-              <span className="grid aspect-square w-full place-items-center rounded-ctl border-[3px] border-paper bg-tile">
+              <span className="grid aspect-square w-full place-items-center rounded-ctl border border-line bg-tile">
                 <span
                   aria-hidden
-                  className="block size-3/5 rounded-full border-[3px] border-paper"
+                  className="block size-3/5 rounded-ctl border border-line"
                   style={{ background: swatch.color }}
                 />
               </span>
@@ -72,10 +72,10 @@ export function SkinCards({ row = false }: { row?: boolean }) {
   );
 }
 
-const CHIP = "relative grid size-11 cursor-pointer place-items-center rounded-full border-[3px] transition-[border-color,transform] duration-150 active:scale-95";
+const CHIP = "relative grid size-11 cursor-pointer place-items-center rounded-ctl border-[3px] transition-[border-color,transform] duration-150 active:scale-95";
 
 function chip(active: boolean): string {
-  return cn(CHIP, active ? "border-action" : "border-line hover:border-line-strong");
+  return cn(CHIP, active ? "border-pick" : "border-line hover:border-line-strong");
 }
 
 function ColorChips({ colorKey }: { colorKey: Exclude<LookColor, "skin"> }) {
@@ -123,7 +123,7 @@ function ColorChips({ colorKey }: { colorKey: Exclude<LookColor, "skin"> }) {
             {active && (
               <span
                 aria-hidden
-                className="absolute -right-1 -bottom-1 grid size-5 place-items-center rounded-full border-2 border-paper bg-action text-action-ink"
+                className="absolute -right-1 -bottom-1 grid size-5 place-items-center rounded-ctl border border-line bg-action text-action-ink"
               >
                 <Check className="size-3" strokeWidth={4} />
               </span>

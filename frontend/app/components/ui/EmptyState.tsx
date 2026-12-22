@@ -19,7 +19,7 @@ export function EmptyState({
     <div
       role={role}
       className={cn(
-        "flex flex-wrap items-center gap-x-3.5 gap-y-3 rounded-ctl border-2 border-dashed border-line px-3.5 py-4",
+        "flex flex-wrap items-center gap-x-3.5 gap-y-3 rounded-ctl border border-line px-3.5 py-4",
         className,
       )}
     >

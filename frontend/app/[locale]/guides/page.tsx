@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { JumpRow } from "@/app/components/ui/JumpRow";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getSiteFormatter } from "@/i18n/server-format";
 import { GuideCard } from "@/app/components/guides/GuideCard";
-import { guideTone } from "@/app/components/guides/guide-tone";
-import { TitleMark } from "@/app/components/icons/ArtMark";
-import { buttonClasses, LeafHeading, Tag } from "@/app/components/ui";
+import { GuideDrawer } from "@/app/components/guides/GuideDrawer";
+import { buttonClasses, Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { GUIDE_CATEGORIES, listGuides, type Guide } from "@/lib/api";
@@ -17,9 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function GuidesPage() {
-  const [t, format, locale, guides] = await Promise.all([
+  const [t, locale, guides] = await Promise.all([
     getTranslations(),
-    getSiteFormatter(),
     getLocale() as Promise<Locale>,
     listGuides(),
   ]);
@@ -32,60 +31,60 @@ export default async function GuidesPage() {
 
   const card = (guide: Guide) => (
     <li key={guide.id}>
-      <GuideCard
-        guide={guide}
-        locale={locale}
-        updated={t("guides.updated", {
-          date: format.dateTime(new Date(guide.updatedAt), { dateStyle: "medium", timeZone: "UTC" }),
-        })}
-      />
+      <GuideCard guide={guide} locale={locale} />
     </li>
   );
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <PageData
         href="/guides"
         titleKey="nav.guides"
         descriptionKey="guides.lead"
         kind="CollectionPage"
       />
-      <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-measure">
-            <div className="flex items-center gap-2.5">
-              <TitleMark name="guides" />
-              <h1>{t("nav.guides")}</h1>
-            </div>
-            <p className="mt-3 text-lead">{t("guides.lead")}</p>
-          </div>
+      <PageBand
+        title={t("nav.guides")}
+        lead={t("guides.lead")}
+        actions={
           <Link href="/contribute/guide" className={buttonClasses()}>
             {t("guides.write")}
           </Link>
-        </header>
-
+        }
+      />
+      <PageBody>
+        {groups.length > 1 && (
+          <JumpRow
+            label={t("guides.jumpTo")}
+            chips={groups.map(({ category, guides }) => ({
+              id: `category-${category ?? "other"}`,
+              label: t(`guides.category.${category ?? "other"}`),
+              count: guides.length,
+            }))}
+          />
+        )}
         {groups.length === 0 ? (
-          <p className="mt-6 rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
+          <p className="rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
             {t("guides.empty")}
           </p>
         ) : (
           groups.map(({ category, guides }) => (
-            <section key={category ?? "none"} className="mt-8">
-              <LeafHeading
-                title={t(`guides.category.${category ?? "other"}`)}
-                tone={guideTone(category)}
-                variant="article"
-              />
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{guides.map(card)}</ul>
-            </section>
+            <GuideDrawer
+              key={category ?? "none"}
+              id={`category-${category ?? "other"}`}
+              title={t(`guides.category.${category ?? "other"}`)}
+              count={guides.length}
+            >
+              <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">{guides.map(card)}</ul>
+            </GuideDrawer>
           ))
         )}
 
-        <p className="mt-8 flex flex-wrap items-center gap-2 text-small text-muted">
+        <p className="flex flex-wrap items-center gap-2 text-small text-muted">
           <Tag>{t("guides.communityTag")}</Tag>
           {t("guides.note")}
         </p>
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }

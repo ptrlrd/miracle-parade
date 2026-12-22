@@ -225,7 +225,6 @@ export function QuestionList() {
         <LeafHeading
           id={`${uid}-list`}
           title={t("title")}
-          tone="neighbors"
           className="mb-0"
           action={
             <a href={`#${uid}-ask`} className="link inline-flex min-h-11 items-center font-bold">
@@ -256,8 +255,7 @@ export function QuestionList() {
             </p>
             <Button
               variant="secondary"
-              size="sm"
-              className="min-h-11"
+              size="compact"
               onClick={() => setQuery({ ...query, stamp: query.stamp + 1 })}
             >
               {fb("retry")}
@@ -450,7 +448,7 @@ export function QuestionPage({ id }: { id: string }) {
         {back}
         <p role="alert">{found.missing ? t("notFound") : fb("unreachable")}</p>
         {!found.missing && (
-          <Button variant="secondary" size="sm" className="min-h-11" onClick={reload}>
+          <Button variant="secondary" size="compact" onClick={reload}>
             {fb("retry")}
           </Button>
         )}

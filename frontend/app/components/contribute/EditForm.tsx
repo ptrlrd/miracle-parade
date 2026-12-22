@@ -391,7 +391,7 @@ function ReleasePanel({ entry, onChanged }: { entry: EditorEntity; onChanged: ()
 
   return (
     <section className="mt-8">
-      <LeafHeading title={t("release.title")} tone="starsea" variant="article" />
+      <LeafHeading title={t("release.title")} variant="article" />
       <p className="max-w-measure">
         <b className="font-extrabold">{t(`visibility.${entry.visibility}`)}.</b>{" "}
         {t(`release.about.${entry.visibility}`)}
@@ -478,7 +478,6 @@ function Form({
       <section>
         <LeafHeading
           title={guide ? t("editor.guide.titleField") : t("editor.form.namesTitle")}
-          tone="neighbors"
           variant="article"
         />
         <p className="mb-3 max-w-measure text-small">
@@ -512,7 +511,6 @@ function Form({
         <section key={field}>
           <LeafHeading
             title={guide ? t(`editor.guide.${field}Field`) : t(`editor.fields.${field}`)}
-            tone={field === "description" ? "gallery" : "recipes"}
             variant="article"
           />
           <p className="mb-3 max-w-measure text-small">
@@ -536,7 +534,7 @@ function Form({
                     <summary className="cursor-pointer text-fine font-extrabold">
                       {t("editor.guide.preview")}
                     </summary>
-                    <div className="mt-2 rounded-ctl border-2 border-line bg-paper p-3 text-base">
+                    <div className="mt-2 rounded-ctl border border-line-strong bg-paper p-3 text-base">
                       <Markdown>{draft.texts.notes[locale]}</Markdown>
                     </div>
                   </details>
@@ -551,7 +549,6 @@ function Form({
         <section>
           <LeafHeading
             title={guide ? t("editor.guide.detailsTitle") : t("editor.form.factsTitle")}
-            tone="furniture"
             variant="article"
           />
           {!guide && <p className="mb-3 max-w-measure text-small">{t("editor.form.factsHelp")}</p>}
@@ -566,7 +563,7 @@ function Form({
                       <th scope="row" className="w-1/4 min-w-28 bg-panel! align-top font-display font-extrabold">
                         {t(`editor.fields.${fact.field}`)}
                         {current.override !== undefined && (
-                          <span className="mt-1 block w-fit rounded-full bg-tag-warning px-2 font-sans text-micro leading-[1.125rem] font-extrabold text-tag-warning-ink">
+                          <span className="mt-1 block w-fit rounded-ctl bg-tag-warning px-2 font-sans text-micro leading-[1.125rem] font-extrabold text-tag-warning-ink">
                             {t("editor.form.corrected")}
                           </span>
                         )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { tableHref } from "@/lib/table-href";
 import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCommunitySections } from "@/app/components/shell/community-sections";
@@ -42,7 +43,7 @@ const ANCHOR_MIN_WIDTH = 448;
 const ANCHOR_MIN_VIEWPORT = 640;
 const VIEWPORT_MARGIN = 8;
 const optionId = (index: number) => `global-search-option-${index}`;
-const BROWSE_KEYS: readonly NavItemKey[] = ["neighbors", "gallery", "furniture", "recipes", "starsea", "guides", "data"];
+const BROWSE_KEYS: readonly NavItemKey[] = ["neighbors", "gallery", "furniture", "recipes", "starsea", "guides"];
 const BROWSE_NAV = BROWSE_KEYS.flatMap((key) => NAV_ITEMS.filter((item) => item.key === key));
 
 type Item =
@@ -96,7 +97,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
 }
 
 function dataGroupHref(hits: DataHit[]): string {
-  return hits.every((hit) => hit.href === hits[0].href) ? hits[0].href : `/data/${hits[0].key}`;
+  return hits.every((hit) => hit.href === hits[0].href) ? hits[0].href : tableHref(hits[0].key);
 }
 
 function anchoredFrame(anchor: SearchAnchor | undefined): { top: number; left: number; width: number } | null {
@@ -249,7 +250,7 @@ function SearchDialog({
       for (const hit of fetched?.data ?? []) tables.set(hit.key, [...(tables.get(hit.key) ?? []), hit]);
       push(
         "data",
-        t("nav.data"),
+        t("shell.searchFacts"),
         [...tables.values()].map((hits): Item => (hits.length === 1 ? { type: "data", hit: hits[0] } : { type: "dataGroup", hits })),
       );
     } else {
@@ -400,7 +401,7 @@ function SearchDialog({
     if (item.type === "recent") {
       return (
         <button key={`recent-${item.query}`} type="button" {...common} onClick={() => activate(item)}>
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-panel-edge text-ink">
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-ctl bg-panel-edge text-ink">
             <Icon name="history" />
           </span>
           <span className="min-w-0 flex-1 truncate text-small">{item.query}</span>
@@ -410,7 +411,7 @@ function SearchDialog({
     if (item.type === "more") {
       return (
         <button key={`more-${item.kind}`} type="button" {...common} onClick={() => activate(item)}>
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-panel-edge text-ink">
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-ctl bg-panel-edge text-ink">
             <Icon name="chevron" className="size-4 rotate-90" />
           </span>
           <span className="min-w-0 flex-1 truncate text-small font-extrabold text-ink">
@@ -438,7 +439,7 @@ function SearchDialog({
       const [table] = item.hits[0].description.split(" · ");
       return (
         <Link key={`data-${item.hits[0].key}`} href={dataGroupHref(item.hits)} {...common} onClick={commit}>
-          <SectionArt section="data" className="size-10 rounded-[0.875rem]" />
+          <SectionArt section="systems" className="size-10 rounded-[0.875rem]" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-small font-extrabold">
               {table || item.hits[0].key}{" "}
@@ -460,7 +461,7 @@ function SearchDialog({
       const [table, ...part] = item.hit.description.split(" · ");
       return (
         <Link key={`data-${item.hit.href}-${item.hit.name}`} href={item.hit.href} {...common} onClick={commit}>
-          <SectionArt section="data" className="size-10 rounded-[0.875rem]" />
+          <SectionArt section="systems" className="size-10 rounded-[0.875rem]" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-small font-extrabold">
               {table && <span className="font-bold text-muted">{table}: </span>}
@@ -562,7 +563,7 @@ function SearchDialog({
             : "h-dvh max-sm:rounded-none max-sm:border-0 sm:h-auto sm:max-h-[72vh] sm:max-w-xl",
         )}
       >
-        <div className="m-2.5 mb-1 flex items-center gap-2 rounded-full border-2 border-line bg-paper py-1 pr-1.5 pl-4 transition-colors duration-150 has-[input:focus-visible]:border-ink">
+        <div className="m-2.5 mb-1 flex items-center gap-2 rounded-ctl border-2 border-line bg-paper py-1 pr-1.5 pl-4 transition-colors duration-150 has-[input:focus-visible]:border-ink">
           <Icon name="search" className={cn("text-ink", loading && "motion-safe:animate-pulse")} />
           <input
             ref={inputRef}
@@ -592,7 +593,7 @@ function SearchDialog({
                 inputRef.current?.focus();
               }}
               aria-label={s.searchClear}
-              className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink hover:bg-raise"
+              className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-ctl text-ink hover:bg-raise"
             >
               <Icon name="close" className="size-4" />
             </button>
@@ -601,7 +602,7 @@ function SearchDialog({
             type="button"
             onClick={onClose}
             aria-label={s.close}
-            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center rounded-full bg-panel-edge px-3 text-fine font-extrabold text-ink hover:brightness-95 sm:min-h-8"
+            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center rounded-ctl bg-panel-edge px-3 text-fine font-extrabold text-ink hover:brightness-95 sm:min-h-8"
           >
             <span className="sm:hidden">{s.cancel}</span>
             <kbd className="hidden font-sans sm:inline">Esc</kbd>
@@ -641,7 +642,7 @@ function SearchDialog({
               <div
                 role="presentation"
                 aria-hidden
-                className="mx-2.5 mt-2 mb-1 border-b-4 border-dotted border-line pb-0.5 font-display text-small font-extrabold text-ink"
+                className="mx-2.5 mt-2 mb-1 border-b border-line-strong pb-0.5 font-display text-small font-extrabold text-ink"
               >
                 {section.label}
               </div>
@@ -680,7 +681,7 @@ function SearchDialog({
                         <Link
                           href={nav.href}
                           onClick={onClose}
-                          className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-line bg-chip py-1 pr-3.5 pl-1.5 text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong"
+                          className="inline-flex min-h-11 items-center gap-2 rounded-ctl border-2 border-line bg-chip py-1 pr-3.5 pl-1.5 text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong"
                         >
                           <SectionArt section={nav.key} className="size-8 rounded-[0.625rem]" />
                           {t(`nav.${nav.key}`)}

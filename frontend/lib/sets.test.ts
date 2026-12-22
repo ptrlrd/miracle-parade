@@ -3,7 +3,7 @@ import type { Entity, FurnitureSet, OutfitSet } from "@/types/game-data";
 import { createTranslator } from "use-intl";
 import messages from "@/messages/eng.json";
 import type { ShopListing } from "@/lib/shop-listing";
-import { setPage, setTotals, type SetKind } from "./sets";
+import { completeSetPieces, setPage, setTotals, type SetKind } from "./sets";
 
 function set(kind: SetKind, name: string): FurnitureSet | OutfitSet {
   return {
@@ -96,5 +96,43 @@ describe("setPage", () => {
     expect(setPage(sets, "outfit-set", "Renamed", true)?.slug).toBe("Clover Stroll");
     expect(setPage(sets, "outfit-set", "Renamed", false)).toBeUndefined();
     expect(setPage(sets, "furniture-set", "Renamed", true)).toBeUndefined();
+  });
+});
+
+describe("completeSetPieces", () => {
+  const table = {
+    title: { eng: "Furniture Sets" },
+    sections: [
+      {
+        id: "sets",
+        title: { eng: "Sets" },
+        columns: [],
+        rows: [
+          {
+            set: { eng: "Wildwinds Reedgrass" },
+            pieces: [
+              { name: { eng: "Chair" }, ref: "furniture.1" },
+              { name: { eng: "Wall" }, ref: "furniture.2" },
+              { name: { eng: "Unlinked" } },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+
+  it("adds the pieces the table lists and the set record lacks", () => {
+    const own = [{ kind: "furniture" as const, id: "furniture.1" }];
+    expect(completeSetPieces(own, table, " wildwinds reedgrass ")).toEqual([
+      { kind: "furniture", id: "furniture.1" },
+      { kind: "furniture", id: "furniture.2" },
+    ]);
+  });
+
+  it("keeps the own pieces when the set is not in the table", () => {
+    const own = [{ kind: "furniture" as const, id: "furniture.1" }];
+    expect(completeSetPieces(own, table, "Other")).toEqual(own);
+    expect(completeSetPieces(own, null, "Other")).toEqual(own);
+    expect(completeSetPieces(own, table, undefined)).toEqual(own);
   });
 });

@@ -34,6 +34,14 @@ export const DEFAULT_TASKS = [
   "market",
 ] as const;
 
+const TASK_PAGES: Partial<Record<(typeof DEFAULT_TASKS)[number], string>> = {
+  glenn: "/shops/glenns-goods",
+  diy: "/shops/glenns-goods",
+  neighbors: "/neighbors",
+  mors: "/neighbors/mors",
+  market: "/market",
+};
+
 function subscribeSecond(onChange: () => void): () => void {
   const timer = window.setInterval(onChange, 1000);
   return () => window.clearInterval(timer);
@@ -67,6 +75,7 @@ function Ring({ done, total, className = "size-20" }: { done: number; total: num
 function Task({
   label,
   hint,
+  hintHref,
   done,
   onToggle,
   onRemove,
@@ -74,6 +83,7 @@ function Task({
 }: {
   label: string;
   hint?: string;
+  hintHref?: string;
   done: boolean;
   onToggle: () => void;
   onRemove?: () => void;
@@ -81,29 +91,41 @@ function Task({
 }) {
   return (
     <li className="flex items-stretch gap-1.5">
-      <button
-        type="button"
-        role="checkbox"
-        aria-checked={done}
-        onClick={onToggle}
+      <div
         className={cn(
-          "flex min-h-14 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-ctl border-2 px-3 py-2 text-left transition-colors duration-150",
+          "relative min-h-14 min-w-0 flex-1 rounded-ctl border-2 px-3 py-2 transition-colors duration-150",
           done ? "border-action-press bg-action/25" : "border-line bg-paper hover:border-line-strong",
         )}
       >
-        <span
-          className={cn(
-            "flex size-7 flex-none items-center justify-center rounded-full border-2",
-            done ? "border-action-press bg-action text-action-ink" : "border-line-strong bg-paper",
-          )}
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={done}
+          onClick={onToggle}
+          className="flex min-h-11 w-full cursor-pointer items-center gap-3 text-left after:absolute after:inset-0 after:content-['']"
         >
-          {done && <Check className="size-4" strokeWidth={3.2} aria-hidden />}
-        </span>
-        <span className="min-w-0">
-          <span className={cn("block font-bold", done && "text-muted line-through")}>{label}</span>
-          {hint && <span className="block text-fine text-muted">{hint}</span>}
-        </span>
-      </button>
+          <span
+            className={cn(
+              "flex size-7 flex-none items-center justify-center rounded-ctl border-2",
+              done ? "border-action-press bg-action text-action-ink" : "border-line-strong bg-paper",
+            )}
+          >
+            {done && <Check className="size-4" strokeWidth={3.2} aria-hidden />}
+          </span>
+          <span className={cn("min-w-0 font-bold", done && "text-muted line-through")}>{label}</span>
+        </button>
+        {hint &&
+          (hintHref ? (
+            <Link
+              href={hintHref}
+              className="link relative z-10 -mt-1.5 -mb-3.5 ms-10 inline-flex min-h-11 items-center text-fine text-muted"
+            >
+              {hint}
+            </Link>
+          ) : (
+            <p className="ms-10 -mt-1 text-fine text-muted">{hint}</p>
+          ))}
+      </div>
       {onRemove && (
         <button
           type="button"
@@ -175,7 +197,7 @@ export function DailyTracker() {
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="min-w-0">
-        <div className="sticky top-[calc(var(--spacing-header)+0.5rem)] z-20 mb-2 flex min-h-14 items-center gap-3 rounded-full border-2 border-line-strong bg-paper py-1.5 pr-4 pl-1.5 shadow-[0_3px_0_var(--edge)] lg:hidden">
+        <div className="sticky top-[calc(var(--spacing-header)+0.5rem)] z-20 mb-2 flex min-h-14 items-center gap-3 rounded-ctl border-2 border-line-strong bg-paper py-1.5 pr-4 pl-1.5 shadow-[0_3px_0_var(--edge)] lg:hidden">
           <Ring done={finished} total={ids.length} className="size-10" />
           <p className="min-w-0 flex-1 leading-tight">
             <span className="block font-display font-extrabold tabular-nums">
@@ -192,6 +214,7 @@ export function DailyTracker() {
               key={id}
               label={t(`tasks.${id}.title`)}
               hint={t(`tasks.${id}.hint`)}
+              hintHref={id === "footprints" ? "#footprints" : TASK_PAGES[id]}
               done={done.includes(id)}
               onToggle={() => toggleTask(id, Date.now())}
             />
@@ -209,7 +232,7 @@ export function DailyTracker() {
         </ul>
 
         <div className="mt-4">
-          <LeafHeading as="h3" title={t("yoursTitle")} tone="action" className="mb-1" />
+          <LeafHeading as="h2" title={t("yoursTitle")} tone="action" className="mb-1" />
           {signedIn ? (
             custom.length >= MAX_CUSTOM ? (
               <p className="mt-1 text-small text-muted">{t("yoursFull", { count: MAX_CUSTOM })}</p>
@@ -241,21 +264,23 @@ export function DailyTracker() {
 
       <aside className="flex flex-col gap-3">
         <div className="panel flex items-center gap-4">
-          <div className="relative">
+          <div className="relative max-lg:hidden">
             <Ring done={finished} total={ids.length} />
             <span className="absolute inset-0 flex items-center justify-center font-display text-subhead font-extrabold tabular-nums">
               {ready ? `${finished}/${ids.length}` : "–"}
             </span>
           </div>
           <div className="min-w-0">
-            <p className="font-display text-lead font-extrabold">
-              {finished === ids.length && ready ? t("allDone") : t("progress")}
-            </p>
-            <p className="text-fine text-muted">{t("resetsIn")}</p>
-            <p role="timer" className="font-display text-headline font-extrabold tabular-nums">
-              {ready ? countdown(secondsUntilReset(now, resetHour)) : "--:--:--"}
-            </p>
-            <ServerPicker className="mt-1.5 flex items-center" />
+            <div className="max-lg:hidden">
+              <p className="font-display text-lead font-extrabold">
+                {finished === ids.length && ready ? t("allDone") : t("progress")}
+              </p>
+              <p className="text-fine text-muted">{t("resetsIn")}</p>
+              <p role="timer" className="font-display text-headline font-extrabold tabular-nums">
+                {ready ? countdown(secondsUntilReset(now, resetHour)) : "--:--:--"}
+              </p>
+            </div>
+            <ServerPicker className="flex items-center lg:mt-1.5" />
           </div>
         </div>
         {signedIn ? (

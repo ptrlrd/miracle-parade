@@ -8,24 +8,27 @@ import { useCharacterManifest } from "@/app/components/character/manifest-store"
 import { CharacterStage } from "@/app/components/model/CharacterStage";
 import { ModelCanvas } from "@/app/components/model/ModelCanvas";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
 import { clothingNumber, mergeLooks, picksFromIds, studioHref } from "@/lib/character";
 import { MODELS_URL } from "@/lib/site";
 
 type View = "picture" | "model" | "worn";
 
 const CHIP =
-  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border-2 border-line bg-chip px-3.5 text-fine sm:min-h-9 sm:px-3 font-extrabold text-ink transition-colors duration-150 hover:border-line-strong";
+  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-ctl bg-surface-flat px-3.5 text-fine font-bold text-ink transition-colors duration-150 hover:bg-peach";
 
 export function ModelView({
   id,
   label,
   hasModel,
   children,
+  className,
 }: {
   id: string;
   label: string;
   hasModel: boolean;
-  children: ReactNode;
+  children?: ReactNode;
+  className?: string;
 }) {
   const t = useTranslations("detail");
   const [view, setView] = useState<View>("picture");
@@ -38,8 +41,10 @@ export function ModelView({
   const views: View[] = [...(model ? ["model" as const] : []), ...(wearable ? ["worn" as const] : [])];
   const shown = views.includes(view) ? view : "picture";
 
+  if (shown === "picture" && !children && views.length === 0) return null;
+
   return (
-    <div className="flex w-full flex-col items-center gap-2">
+    <div className={cn("flex w-full flex-col items-center gap-2", className)}>
       {shown === "model" ? (
         <ModelCanvas src={`${MODELS_URL}/e/${id}.glb`} label={label} className="h-64" />
       ) : shown === "worn" && manifest && pieceId ? (

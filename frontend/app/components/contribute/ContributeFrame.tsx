@@ -49,7 +49,7 @@ function AccountLine({ me }: { me: Me }) {
           b: (chunks) => <b className="font-extrabold">{chunks}</b>,
         })}
       </span>
-      <span className="rounded-full bg-panel-edge px-2 text-fine leading-5 font-extrabold">
+      <span className="rounded-ctl bg-panel-edge px-2 text-fine leading-5 font-extrabold">
         {t(`role.${me.user.role}`)}
       </span>
       <Button

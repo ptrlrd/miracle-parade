@@ -9,9 +9,9 @@ import { cn } from "@/lib/cn";
 import { askSiteReport } from "@/lib/editor-api";
 
 const CHIP =
-  "min-h-9 cursor-pointer rounded-full border-2 px-3 text-fine font-bold transition-colors duration-150";
+  "min-h-9 cursor-pointer rounded-ctl border-2 px-3 text-fine font-bold transition-colors duration-150";
 const QUIET =
-  "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-2 text-fine font-bold text-muted transition-colors duration-150 hover:text-ink";
+  "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-ctl px-2 text-fine font-bold text-muted transition-colors duration-150 hover:text-ink";
 
 export function AskReport({
   token,
@@ -76,7 +76,7 @@ export function AskReport({
               onClick={() => setReason(reason === each ? null : each)}
               className={cn(
                 CHIP,
-                reason === each ? "border-action-press bg-action text-action-ink" : "border-line bg-chip hover:border-line-strong",
+                reason === each ? "border-pick bg-pick text-pick-ink" : "border-line bg-chip hover:border-line-strong",
               )}
             >
               {t(`reasons.${each}`)}

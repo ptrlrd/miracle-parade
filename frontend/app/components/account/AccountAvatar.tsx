@@ -17,7 +17,7 @@ export function AccountAvatar({ user, className }: { user: Me["user"]; className
     <span
       aria-hidden
       className={cn(
-        "flex shrink-0 items-center justify-center overflow-hidden rounded-full border-[3px] border-paper bg-tile-green font-display font-extrabold text-ink uppercase",
+        "flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-raise font-display font-extrabold text-ink uppercase",
         className,
       )}
     >

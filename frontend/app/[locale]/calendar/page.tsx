@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ChevronDown } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
-import { IconTile, LeafHeading } from "@/app/components/ui";
+import { IconTile, JumpRow, LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { getCalendar, getGuide, listEntities, type CalendarData } from "@/lib/api";
@@ -20,11 +20,11 @@ import { SEASONS, type Critter, type Neighbor, type Season } from "@/types/game-
 import { pageMetadata } from "@/lib/seo";
 import { today } from "@/lib/today";
 import { PageData } from "@/app/components/server/PageData";
-import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SeasonalCreatures, type SeasonalCreature } from "@/app/components/calendar/SeasonalCreatures";
 import { seasonForMonth } from "@/app/components/home/today";
 import { cn } from "@/lib/cn";
 import { SharePage } from "@/app/components/share/SharePage";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -82,7 +82,7 @@ async function CalendarPage() {
   const pastWindows = market.filter((row) => at(row.end) < now);
   const comingWindows = market.filter((row) => at(row.end) >= now);
   const nowTag = (
-    <span className="ml-2 inline-flex items-center rounded-full bg-note px-2 text-fine leading-5 font-extrabold text-ink">
+    <span className="ml-2 inline-flex items-center rounded-ctl bg-note px-2 text-fine leading-5 font-extrabold text-ink">
       {t("calendar.now")}
     </span>
   );
@@ -171,24 +171,29 @@ async function CalendarPage() {
   );
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <PageData
         href="/calendar"
         titleKey="nav.calendar"
         descriptionKey="calendar.lead"
         kind="WebPage"
       />
-      <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="max-w-measure">
-          <div className="flex items-center gap-2.5">
-            <TitleMark name="calendar" />
-            <h1 className="min-w-0">{t("nav.calendar")}</h1>
-            <SharePage title={t("nav.calendar")} className="ms-auto shrink-0" />
-          </div>
-          <p className="mt-3 text-lead">{t("calendar.lead")}</p>
-        </header>
+      <PageBand title={t("nav.calendar")} lead={t("calendar.lead")} actions={<SharePage title={t("nav.calendar")} />} />
+      <PageBody>
+        <JumpRow
+              label={t("calendar.jump")}
+              chips={[
+                { id: "timeline", label: t("events.timelineTitle") },
+                ...(gameEvents.length > 0 ? [{ id: "events", label: t("events.eventsTitle") }] : []),
+                { id: "birthdays", label: t("calendar.birthdays") },
+                { id: "coming-up", label: t("events.listTitle") },
+                { id: "seasons", label: t("calendar.seasons") },
+                { id: "seasonal", label: t("calendar.seasonal") },
+                ...(market.length > 0 ? [{ id: "market", label: t("calendar.market") }] : []),
+              ]}
+            />
 
-        <section id="timeline" aria-labelledby="timeline-title" className="mt-8 scroll-mt-24">
+        <section id="timeline" aria-labelledby="timeline-title" className="mt-8 scroll-mt-32">
           <CalendarTimeline
             events={gameEvents}
             banners={banners}
@@ -204,12 +209,12 @@ async function CalendarPage() {
         </section>
 
         {gameEvents.length > 0 && (
-          <section id="events" aria-labelledby="events-list" className="mt-8 scroll-mt-24">
-            <CalendarEvents events={gameEvents} lang={HTML_LANG[locale]} />
+          <section id="events" aria-labelledby="events-list" className="mt-8 scroll-mt-32">
+            <CalendarEvents events={gameEvents} lang={HTML_LANG[locale]} serverNow={now} />
           </section>
         )}
 
-        <section id="birthdays" aria-labelledby="birthdays-heading" className="mt-8 scroll-mt-24">
+        <section id="birthdays" aria-labelledby="birthdays-heading" className="mt-8 scroll-mt-32">
           <LeafHeading
             id="birthdays-heading"
             title={t("calendar.birthdays")}
@@ -234,11 +239,11 @@ async function CalendarPage() {
                         <li key={n.id} className="flex items-center gap-2.5">
                           <IconTile entity={artSource(n)} size="sm" />
                           <span className="min-w-0">
-                            <Link href={entityHref(n)} className="link font-bold break-words">
+                            <Link href={entityHref(n)} className="link tap font-bold break-words">
                               {localize(n.name, locale)}
                             </Link>
                             {dayKey(month, n.birthday.value!.day) === nextKey && (
-                              <span className="ml-1.5 inline-flex items-center rounded-full bg-note px-2 text-fine leading-5 font-extrabold whitespace-nowrap text-ink">
+                              <span className="ml-1.5 inline-flex items-center rounded-ctl bg-note px-2 text-fine leading-5 font-extrabold whitespace-nowrap text-ink">
                                 {isToday ? t("calendar.birthdayToday") : t("calendar.nextBirthday")}
                               </span>
                             )}
@@ -259,11 +264,11 @@ async function CalendarPage() {
           </ul>
         </section>
 
-        <section id="coming-up" aria-labelledby="clock-list" className="mt-8 scroll-mt-24">
+        <section id="coming-up" aria-labelledby="clock-list" className="mt-8 scroll-mt-32">
           <ComingUp banners={banners} windows={windows} />
         </section>
 
-        <section id="seasons" aria-labelledby="seasons-heading" className="mt-8 scroll-mt-24">
+        <section id="seasons" aria-labelledby="seasons-heading" className="mt-8 scroll-mt-32">
           <LeafHeading
             id="seasons-heading"
             title={t("calendar.seasons")}
@@ -302,7 +307,7 @@ async function CalendarPage() {
           )}
         </section>
 
-        <section id="seasonal" aria-labelledby="seasonal-heading" className="mt-8 scroll-mt-24">
+        <section id="seasonal" aria-labelledby="seasonal-heading" className="mt-8 scroll-mt-32">
           <LeafHeading
             id="seasonal-heading"
             title={t("calendar.seasonal")}
@@ -315,7 +320,7 @@ async function CalendarPage() {
         </section>
 
         {market.length > 0 && (
-          <section id="market" aria-labelledby="market-heading" className="mt-8 scroll-mt-24">
+          <section id="market" aria-labelledby="market-heading" className="mt-8 scroll-mt-32">
             <LeafHeading
               id="market-heading"
               title={t("calendar.market")}
@@ -327,7 +332,7 @@ async function CalendarPage() {
             {marketTable(comingWindows)}
             {pastWindows.length > 0 && (
               <details className="group mt-4">
-                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border-2 border-line bg-chip px-4 font-display text-small font-extrabold text-ink hover:border-line-strong [&::-webkit-details-marker]:hidden">
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-ctl border-2 border-line bg-chip px-4 font-display text-small font-extrabold text-ink hover:border-line-strong [&::-webkit-details-marker]:hidden">
                   <ChevronDown
                     aria-hidden
                     className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none"
@@ -342,8 +347,8 @@ async function CalendarPage() {
             )}
           </section>
         )}
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }
 

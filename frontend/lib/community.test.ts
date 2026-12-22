@@ -112,6 +112,14 @@ describe("community links", () => {
     ]);
     expect(detailPaths({ wiki: [] })).toEqual([]);
   });
+
+  it("lists the redeem codes page at its own address and not under the guides", () => {
+    expect(STATIC_PATHS).toContain("/redeemable-codes");
+    const listed = detailPaths({ guides: ["redeem-codes", "farming"] });
+    expect(listed).toEqual(["/guides/farming"]);
+    expect(entityHref({ kind: "guide", slug: "redeem-codes" })).toBe("/redeemable-codes");
+    expect(entityHref({ kind: "guide", slug: "farming" })).toBe("/guides/farming");
+  });
 });
 
 describe("searching one section", () => {

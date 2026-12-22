@@ -4,7 +4,9 @@ import {
   FlowerBreeder,
   type FlowerSpeciesView,
 } from "@/app/components/tools/FlowerBreeder";
-import { LeafHeading, Markdown } from "@/app/components/ui";
+import { FlowerChart } from "@/app/components/tools/FlowerChart";
+import { HairDyeSection } from "@/app/components/tools/HairDyeSection";
+import { JumpRow, LeafHeading, Markdown } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getGuide, resolveRefs } from "@/lib/api";
@@ -17,8 +19,8 @@ import { faqPageData } from "@/lib/markdown";
 import { jsonLd, pageMetadata } from "@/lib/seo";
 import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef } from "@/types/game-data";
 import { PageData } from "@/app/components/server/PageData";
-import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { withMessages } from "@/app/components/shell/withMessages";
 
 const HOW = ["same", "plant", "water", "helper", "bud", "revert"] as const;
@@ -56,12 +58,18 @@ function shortName(name: string, species: string): string {
 }
 
 async function FlowerBreedingPage() {
-  const [locale, t, table, cheatSheet] = await Promise.all([
+  const [locale, t, table, hairDye, cheatSheet] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
     backendUrl() ? getDataTable("flower-breeding") : null,
+    backendUrl() ? getDataTable("hair-dye").catch(() => null) : null,
     getGuide(CHEAT_SHEET_SLUG).catch(() => null),
   ]);
+  const dyeFlowers = await entitiesFor(
+    (hairDye?.sections.find((section) => section.id === "flowers")?.rows ?? []).flatMap((row) =>
+      Array.isArray(row.colour) ? row.colour.flatMap((item) => item.ref ?? []) : [],
+    ),
+  );
   const cheatSheetText = cheatSheet ? localize(cheatSheet.notes, locale) : "";
   const book = hasBreedingPairs(table) ? readFlowerBreeding(table) : [];
   const entities = await entitiesFor(
@@ -90,8 +98,20 @@ async function FlowerBreedingPage() {
     };
   });
 
+  const chips = [
+    ...(species.length > 0
+      ? [
+          { id: "breeder", label: t("flowers.breederTitle") },
+          { id: "charts", label: t("flowers.chartsTitle") },
+        ]
+      : []),
+    ...(hairDye ? [{ id: "hair-dye", label: t("flowers.hairDyeTitle") }] : []),
+    ...(cheatSheetText ? [{ id: "cheat-sheet", label: t("flowers.cheatSheetTitle") }] : []),
+    { id: "how-breeding-works-section", label: t("flowers.howTitle") },
+  ];
+
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <PageData
         href="/tools/flower-breeding"
         titleKey="flowers.pageTitle"
@@ -99,45 +119,55 @@ async function FlowerBreedingPage() {
         kind="WebApplication"
         parent={{ href: "/tools", nameKey: "toolsPage.title" }}
       />
-      <div className="sheet section-starsea flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
-        <header>
-          <p className="text-fine">
-            <Link href="/tools" className="link">
-              {t("nav.tools")}
-            </Link>
-          </p>
-          <div className="mt-1 flex items-center gap-2.5">
-            <TitleMark name="flower" />
-            <h1 className="min-w-0">{t("flowers.title")}</h1>
-            <SharePage title={t("flowers.title")} className="ms-auto shrink-0" />
-          </div>
-          <p className="mt-2 max-w-measure text-small sm:text-base">{t("flowers.lead")}</p>
-        </header>
-
+      <PageBand
+        crumb={{ href: "/tools", label: t("nav.tools") }}
+        title={t("flowers.title")}
+        lead={t("flowers.lead")}
+        actions={<SharePage title={t("flowers.title")} />}
+      />
+      <PageBody>
+        <JumpRow label={t("flowers.jump")} chips={chips} />
         {species.length > 0 ? (
-          <FlowerBreeder species={species} />
+          <div id="breeder" className="scroll-mt-20">
+            <FlowerBreeder species={species} />
+          </div>
         ) : (
           <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("flowers.noPairs")}</p>
         )}
 
+        {species.length > 0 && (
+          <section id="charts" aria-labelledby="flower-charts" className="scroll-mt-20">
+            <LeafHeading
+              id="flower-charts"
+              title={t("flowers.chartsTitle")}
+              variant="article"
+            />
+            <p className="mt-2 max-w-measure text-small">{t("flowers.chartsLead")}</p>
+            <div className="mt-5">
+              <FlowerChart species={species} />
+            </div>
+          </section>
+        )}
+
+        {hairDye && <HairDyeSection table={hairDye} locale={locale} lookup={(id) => dyeFlowers.get(id)} />}
+
         {cheatSheetText && (
-          <section aria-labelledby="flower-cheat-sheet">
+          <section id="cheat-sheet" aria-labelledby="flower-cheat-sheet" className="scroll-mt-20">
             <LeafHeading
               id="flower-cheat-sheet"
               title={t("flowers.cheatSheetTitle")}
-              tone="action"
               variant="article"
             />
             <Markdown className="max-w-[62rem]! [&>p]:max-w-measure [&>ul]:max-w-measure">{cheatSheetText}</Markdown>
             <p className="mt-4 text-small">
-              <Link href={CHEAT_SHEET_PATH} className="link font-bold">
+              <Link href={CHEAT_SHEET_PATH} className="link inline-flex min-h-11 items-center font-bold sm:min-h-0">
                 {t("flowers.cheatSheetLink")}
               </Link>
             </p>
           </section>
         )}
 
-        <section aria-labelledby="how-breeding-works">
+        <section id="how-breeding-works-section" aria-labelledby="how-breeding-works" className="scroll-mt-20">
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -154,7 +184,6 @@ async function FlowerBreedingPage() {
           <LeafHeading
             id="how-breeding-works"
             title={t("flowers.howTitle")}
-            tone="action"
             variant="article"
           />
           <ul className="max-w-measure list-disc space-y-1 pl-5">
@@ -173,14 +202,11 @@ async function FlowerBreedingPage() {
             ))}
           </dl>
           <p className="mt-5 max-w-measure text-small text-muted">
-            {t("flowers.credit")}{" "}
-            <Link href="/data/flower-breeding" className="link">
-              {t("flowers.fullTable")}
-            </Link>
+            {t("flowers.credit")}
           </p>
         </section>
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }
 

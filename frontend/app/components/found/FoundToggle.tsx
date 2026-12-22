@@ -1,5 +1,6 @@
 "use client";
 
+import type { Ref } from "react";
 import { useTranslations } from "next-intl";
 import { useCanTrack, useTracking } from "@/app/components/account/tracking";
 import { cn } from "@/lib/cn";
@@ -46,32 +47,38 @@ export interface FoundToggleProps {
   name: string;
   variant?: "pill" | "dot";
   className?: string;
+  buttonRef?: Ref<HTMLButtonElement>;
+  onMarked?: () => void;
 }
 
-export function FoundToggle({ id, kind, name, variant = "dot", className }: FoundToggleProps) {
+export function FoundToggle({ id, kind, name, variant = "dot", className, buttonRef, onMarked }: FoundToggleProps) {
   const t = useTranslations("plate");
   const { found, toggle: record } = useFound(id, kind);
   const track = useTracking();
   const popup = useCanTrack() ? undefined : "dialog";
-  const toggle = () => track(record);
+  const toggle = () =>
+    track(() => {
+      const wasFound = found;
+      record();
+      if (!wasFound) onMarked?.();
+    });
   if (UNCOLLECTED_KINDS.includes(kind)) return null;
   if (variant === "pill") {
     return (
       <button
+        ref={buttonRef}
         type="button"
         aria-pressed={found}
         aria-haspopup={popup}
         data-found={found}
         onClick={toggle}
         className={cn(
-          "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border-2 px-3.5 sm:min-h-10 font-display text-base leading-none font-extrabold whitespace-nowrap transition-colors duration-150 active:translate-y-px",
-          found
-            ? "border-action-press bg-action text-action-ink"
-            : "border-line bg-chip text-ink hover:border-line-strong",
+          "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-ctl px-[1.125rem] text-small leading-none font-extrabold whitespace-nowrap transition-colors duration-150",
+          found ? "bg-raise text-ink hover:bg-night-3" : "bg-action text-action-ink hover:bg-action-press",
           className,
         )}
       >
-        {found ? <Tick /> : <Star />}
+        {found ? <Tick className="text-lantern" /> : <Star />}
         <span>{t(found ? "found" : "markFoundShort")}</span>
         <span className="sr-only">: {name}</span>
       </button>
@@ -86,14 +93,14 @@ export function FoundToggle({ id, kind, name, variant = "dot", className }: Foun
       aria-label={t(found ? "unmarkFound" : "markFound", { name })}
       title={t(found ? "found" : "markFoundShort")}
       onClick={toggle}
-      className={cn("group/found inline-flex size-11 cursor-pointer items-center justify-center rounded-full sm:size-10", className)}
+      className={cn("group/found inline-flex size-11 cursor-pointer items-center justify-center rounded-ctl", className)}
     >
       <span
         className={cn(
-          "inline-flex size-7 items-center justify-center rounded-full border-2 transition-colors duration-150",
+          "inline-flex size-7 items-center justify-center rounded-ctl border-2 transition-colors duration-150",
           found
-            ? "border-action-press bg-action text-action-ink"
-            : "border-line bg-chip text-muted group-hover/found:border-line-strong group-hover/found:text-ink",
+            ? "border-lantern bg-action text-action-ink"
+            : "border-line-strong bg-chip text-muted group-hover/found:text-ink",
         )}
       >
         {found ? <Tick className="size-3.5" /> : <Star className="size-3.5" />}
@@ -110,7 +117,7 @@ export function FoundTag({ id, kind, className }: { id: string; kind: EntityKind
     <span
       data-found="true"
       className={cn(
-        "inline-flex items-center gap-1 rounded-full bg-action px-2 py-px text-micro leading-[1.125rem] font-extrabold text-action-ink",
+        "inline-flex items-center gap-1 rounded-tag bg-action px-2 py-px text-micro leading-[1.125rem] font-extrabold text-action-ink",
         className,
       )}
     >

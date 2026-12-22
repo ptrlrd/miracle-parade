@@ -6,8 +6,10 @@ import {
   communitySectionHref,
   sectionSlugsIn,
 } from "@/lib/community";
+import { entityPath } from "@/lib/entity-links";
 import { isInspoCard } from "@/lib/inspo";
-import { INDEXED_LOCALES, isIndexedLocale, isIndexedPath } from "@/lib/index-policy";
+import { REDEEM_GUIDE_SLUG } from "@/lib/redeem-codes";
+import { hasOurTake, INDEXED_LOCALES, isIndexedLocale, isIndexedPath } from "@/lib/index-policy";
 import { localePath } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { systemPaths } from "@/lib/systems";
@@ -18,13 +20,16 @@ export const STATIC_PATHS = [
   "/",
   "/neighbors",
   "/npcs",
+  "/memos",
   "/gallery",
+  "/gallery/trivia",
   "/furniture",
   "/clothing",
   "/recipes",
   "/recipes/by-chef-level",
   "/starsea",
   "/currencies",
+  "/beat-boogie",
   "/shops",
   "/market",
   "/starsea-call",
@@ -35,7 +40,6 @@ export const STATIC_PATHS = [
   "/calendar",
   "/news",
   ...systemPaths(),
-  "/data",
   "/greennote",
   "/images",
   "/guides",
@@ -50,21 +54,19 @@ export const STATIC_PATHS = [
   "/tools/outfit-studio",
   "/tools/house-planner",
   "/tools/item-finder",
-  "/tools/profit-calculator",
   "/tools/crafting-calculator",
   "/tools/friend-board",
   "/tools/passport",
   "/minicorner",
   "/minicorner/outfits",
   "/tools/code-board",
-  "/tools/trade-board",
-  "/tools/questions",
+  "/minicorner/questions",
   "/tools/catch-records",
   "/tools/discord-bot",
   "/developers/icons",
-  "/tools/starsea-call-tracker",
   "/tools/luca-arbor-planner",
-  "/tools/recipe-finder",
+  "/achievements",
+  "/redeemable-codes",
   "/vignettes",
   "/changelog",
   "/about",
@@ -81,6 +83,7 @@ export function detailPaths(slugs: SlugIndex["slugs"]): string[] {
       for (const section of sectionSlugsIn(listed)) paths.push(communitySectionHref(section));
     }
     for (const slug of listed) {
+      if (segment === "guides" && slug === REDEEM_GUIDE_SLUG) continue;
       paths.push(`/${segment}/${slug.split("/").map(encodeURIComponent).join("/")}`);
     }
   }
@@ -136,19 +139,21 @@ async function timestampSource<T>(path: string): Promise<T[]> {
 }
 
 export async function modifiedTimes(): Promise<Map<string, string | undefined>> {
-  const [guides, pages, tables] = await Promise.all([
+  const [guides, pages, news] = await Promise.all([
     timestampSource<Stamped>("/api/guide"),
     timestampSource<Stamped & { sectionSlug: string }>("/api/page"),
-    timestampSource<{ key: string; updatedAt?: string }>("/api/datasets"),
+    timestampSource<Stamped>("/api/news"),
   ]);
   const modified = new Map<string, string | undefined>();
   for (const guide of guides) {
-    modified.set(`/guides/${encodeURIComponent(guide.slug)}`, guide.updatedAt);
+    modified.set(entityPath({ kind: "guide", slug: guide.slug }), guide.updatedAt);
+  }
+  for (const post of news) {
+    modified.set(`/news/${encodeURIComponent(post.slug)}`, post.updatedAt);
   }
   for (const page of pages) {
     modified.set(communityPageHref(page.sectionSlug, page.slug), page.updatedAt);
   }
-  for (const table of tables) modified.set(`/data/${table.key}`, table.updatedAt);
   return modified;
 }
 
@@ -162,9 +167,15 @@ export async function sitemapPaths(): Promise<string[]> {
   const paths = [...STATIC_PATHS];
   if (!backendUrl()) return paths;
   const index = await backendGetShared<SlugIndex>("/api/slugs");
-  paths.push(...detailPaths(index?.slugs ?? {}).filter(isIndexedPath));
-  const tables = await backendGetShared<{ key: string }[]>("/api/datasets");
-  for (const table of tables ?? []) paths.push(`/data/${table.key}`);
+  const news = await timestampSource<{ slug: string; take?: Record<string, string> }>("/api/news");
+  const withTake = new Set(news.filter(hasOurTake).map((post) => post.slug));
+  paths.push(
+    ...detailPaths(index?.slugs ?? {})
+      .filter(isIndexedPath)
+      .filter(
+        (path) => !path.startsWith("/news/") || withTake.has(decodeURIComponent(path.slice("/news/".length))),
+      ),
+  );
   return paths;
 }
 

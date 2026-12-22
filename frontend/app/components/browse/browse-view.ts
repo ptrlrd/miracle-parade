@@ -45,7 +45,7 @@ export function listView(
     };
   }
   const { items, counts } = applyState(everything, state, config, lang, isFound, clockHour);
-  return { everything, items, counts, total: everything.length, matches: items.length };
+  return { everything, items, counts, total: everything.filter((item) => !item.variant).length, matches: items.length };
 }
 
 export type ListPhase = "ready" | "waiting" | "failed";

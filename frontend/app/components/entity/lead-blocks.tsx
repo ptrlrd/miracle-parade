@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { Cake, Clock, Cloud, Coins, CookingPot, Gift, Hourglass, Leaf, MapPin, Ruler, ShoppingBag, Sprout, Star, Tag } from "lucide-react";
 import { Icon } from "@/app/components/shell/icons";
 import { IconTile } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -9,12 +10,30 @@ import { localize } from "@/lib/localize";
 import type { ArtSource } from "@/lib/placeholder-art";
 import { artSource } from "@/lib/placeholder-art";
 import type { Entity } from "@/types/game-data";
-import { HoverCard } from "./HoverCard";
-import { PreviewBody } from "./sections";
+
+const FACT_ICONS = {
+  pin: MapPin,
+  leaf: Leaf,
+  clock: Clock,
+  cloud: Cloud,
+  ruler: Ruler,
+  sprout: Sprout,
+  hourglass: Hourglass,
+  coin: Coins,
+  bag: ShoppingBag,
+  gift: Gift,
+  star: Star,
+  tag: Tag,
+  pot: CookingPot,
+  cake: Cake,
+} as const;
+
+export type FactIcon = keyof typeof FACT_ICONS;
 
 export interface Fact {
   label: string;
   value: ReactNode;
+  icon?: FactIcon;
 }
 
 export function FactStrip({
@@ -27,23 +46,57 @@ export function FactStrip({
   className?: string;
 }) {
   if (facts.length === 0) return null;
+  if (bare) {
+    return (
+      <dl className={cn("flex flex-wrap gap-x-6 gap-y-1", className)}>
+        {facts.map((fact) => (
+          <div key={fact.label} className="min-w-0 flex-[0_1_auto] py-2">
+            <dt className="flex items-center gap-2 text-small font-bold text-muted">
+              {fact.icon && (() => {
+                const Glyph = FACT_ICONS[fact.icon];
+                return <Glyph aria-hidden className="size-5 flex-none text-lantern-text" strokeWidth={1.75} />;
+              })()}
+              {fact.label}
+            </dt>
+            <dd className={cn("tap-links mt-0.5 font-display text-lead leading-snug font-semibold break-words", fact.icon && "pl-7")}>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
   return (
     <dl
       className={cn(
-        "flex flex-wrap gap-0.5 overflow-hidden",
-        !bare && "rounded-ctl border-2 border-section-bright bg-section-bright",
+        "grid grid-cols-2 items-center gap-x-4 gap-y-5 lg:flex lg:flex-wrap lg:gap-x-9 lg:gap-y-4",
         className,
       )}
     >
-      {facts.map((fact) => (
-        <div
-          key={fact.label}
-          className={cn("min-w-0 flex-[1_1_8.5rem] py-2.5", bare ? "pr-3.5" : "bg-paper px-3.5")}
-        >
-          <dt className="text-fine font-extrabold text-section-text">{fact.label}</dt>
-          <dd className="mt-0.5 font-display text-lead leading-snug font-extrabold break-words">{fact.value}</dd>
-        </div>
-      ))}
+      {facts.map((fact, at) => {
+        const Glyph = FACT_ICONS[fact.icon ?? "star"];
+        const lead = at === 0;
+        return (
+          <div
+            key={fact.label}
+            className={cn(
+              "min-w-0",
+              lead ? "col-span-2 rounded-callout bg-lantern-wash p-4 text-ink lg:flex-[1.7_1_17rem]" : "lg:flex-[1_1_8rem]",
+            )}
+          >
+            <dt className={cn("flex items-start gap-3 text-small font-bold", lead ? "text-ink" : "text-muted")}>
+              <Glyph aria-hidden className="size-6 flex-none text-lantern-text" strokeWidth={1.75} />
+              <span className="pt-0.5">{fact.label}</span>
+            </dt>
+            <dd
+              className={cn(
+                "tap-links pl-9 font-display leading-tight font-semibold break-words",
+                lead ? "mt-1 text-[1.625rem] sm:text-[1.75rem]" : "mt-0.5 text-[1.25rem]",
+              )}
+            >
+              {fact.value}
+            </dd>
+          </div>
+        );
+      })}
     </dl>
   );
 }
@@ -66,19 +119,19 @@ function FormulaTile({ part, big = false }: { part: FormulaPart; big?: boolean }
           className={big ? "size-[3.75rem] sm:size-[4.5rem]" : "size-12 border-2 sm:size-[3.75rem] sm:border-[3px]"}
         />
         {part.qty !== undefined && part.qty > 1 && (
-          <span className="absolute -right-1.5 -bottom-1 rounded-full border-2 border-paper bg-section-bright px-1.5 text-fine leading-5 font-extrabold text-ink tabular-nums">
+          <span className="absolute -right-1.5 -bottom-1 rounded-tag bg-lantern px-1.5 text-fine leading-5 font-extrabold text-lantern-ink tabular-nums">
             ×{part.qty}
           </span>
         )}
       </span>
-      <span className="mt-1.5 line-clamp-3 text-fine leading-tight font-extrabold [overflow-wrap:anywhere]">
+      <span className="mt-1.5 line-clamp-3 w-full text-fine leading-tight font-extrabold hyphens-auto [overflow-wrap:anywhere]">
         {part.label}
       </span>
     </>
   );
   const shape = cn(
     "flex flex-col items-center text-center",
-    big ? "w-[4.25rem] sm:w-[5.5rem]" : "w-[3.75rem] sm:w-[4.5rem]",
+    big ? "w-[5rem] sm:w-[6rem]" : "w-[5rem] sm:w-[5.5rem]",
   );
   return part.href ? (
     <Link href={part.href} className={cn(shape, "rounded-ctl text-ink hover:text-section-text")}>
@@ -103,7 +156,7 @@ export function Formula({
   children?: ReactNode;
 }) {
   return (
-    <figure aria-label={label} className="max-w-full rounded-panel border-2 sm:w-fit sm:min-w-[min(100%,34rem)] border-section-bright bg-paper p-2.5 sm:p-4">
+    <figure aria-label={label} className="max-w-full rounded-panel bg-ground-deep p-3 sm:w-fit sm:min-w-[min(100%,34rem)] sm:p-4">
       <div className="flex flex-wrap items-start gap-x-0.5 gap-y-3 sm:gap-x-1">
         {inputs.map((part, at) => (
           <Fragment key={part.key}>
@@ -125,7 +178,7 @@ export function Formula({
         <FormulaTile part={output} big />
       </div>
       {children && (
-        <figcaption className="mt-3 border-t-2 border-dashed border-section-bright/60">{children}</figcaption>
+        <figcaption className="mt-3 border-t border-line-strong">{children}</figcaption>
       )}
     </figure>
   );
@@ -139,39 +192,4 @@ export function entityPart(entity: Entity, locale: Locale, qty?: number): Formul
     href: entityHref(entity),
     qty,
   };
-}
-
-const LONG_WORD = 11;
-
-export function LovesRow({ title, entities, locale }: { title: string; entities: readonly Entity[]; locale: Locale }) {
-  const names = entities.map((entity) => localize(entity.name, locale));
-  const wide = names.some((name) => name.split(/[\s-]+/).some((word) => word.length > LONG_WORD));
-  return (
-    <div className="mt-3">
-      <p className="infobox-sub mt-0!">{title}</p>
-      <ul className={cn("mt-2 grid gap-x-1.5 gap-y-2", wide ? "grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))]" : "grid-cols-4")}>
-        {entities.map((entity, index) => {
-          const name = names[index];
-          return (
-            <li key={entity.id} className="min-w-0">
-              <HoverCard card={<PreviewBody entity={entity} />}>
-                <Link
-                  href={entityHref(entity)}
-                  className={cn(
-                    "flex items-center gap-1 leading-tight font-extrabold text-ink hover:text-section-text",
-                    wide ? "min-h-12 flex-row gap-2.5 text-left text-fine" : "flex-col text-center text-micro",
-                  )}
-                >
-                  <IconTile entity={artSource(entity)} size="md" className="shrink-0" />
-                  <span className="line-clamp-3 min-w-0 hyphens-auto [hyphenate-limit-chars:8_4_4] [overflow-wrap:anywhere]">
-                    {name}
-                  </span>
-                </Link>
-              </HoverCard>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
 }

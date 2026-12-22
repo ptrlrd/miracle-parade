@@ -44,7 +44,7 @@ export function SeasonalCreatures({
           label: (
             <>
               {t(`season.${each}`)}
-              <span className="ml-1 font-bold opacity-80 tabular-nums">{bySeason[each].length}</span>
+              <span className="ml-1 font-bold tabular-nums">{bySeason[each].length}</span>
             </>
           ),
         }))}
@@ -58,7 +58,7 @@ export function SeasonalCreatures({
             {shown.map((critter) => (
               <li key={critter.id} className="flex min-w-0 items-center gap-2">
                 <IconTile entity={critter.art} size="sm" />
-                <Link href={critter.href} className="link min-w-0 text-small font-bold break-words">
+                <Link href={critter.href} className="link tap min-w-0 text-small font-bold break-words">
                   {critter.name}
                 </Link>
               </li>

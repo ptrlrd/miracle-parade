@@ -2,14 +2,16 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
 import { isIndexedLocale, UNINDEXED_HEADER } from "@/lib/index-policy";
-import { hasCommunitySection, hasEntityPage, movedEntitySlug } from "@/lib/api";
+import { backendReachable, hasBlueprintPage, hasCollectionPage, hasCreatorPage, hasCommunitySection, hasEntityPage, movedEntitySlug } from "@/lib/api";
 import { COMMUNITY_ROOT } from "@/lib/community";
 import { inspoCardItemSlug, CRAFT_SECTION_ID } from "@/lib/inspo";
-import { ROUTE_SEGMENTS, SECTION_PAGES } from "@/lib/entity-links";
-import { isPageRoute } from "@/lib/route-table";
+import { entityPath, ROUTE_SEGMENTS, SECTION_PAGES } from "@/lib/entity-links";
+import { PAGE_ROUTES, isPageRoute } from "@/lib/route-table";
+import { remembered } from "@/lib/reachability";
 import { findSystem } from "@/lib/systems";
 
 const MISSING_PATH = "/not-found";
+const UNAVAILABLE_PATH = "/unavailable";
 
 const REWRITTEN = "x-mp-rewritten";
 
@@ -18,11 +20,21 @@ type DetailSegment = (typeof DETAIL_SEGMENTS)[number];
 const NPC_DETAIL = /^\/npcs\/([^/]+)\/?$/;
 const DETAIL = new RegExp(`^/(${DETAIL_SEGMENTS.join("|")})/([^/]+)/?$`);
 const INSPO_CARD = /^\/recipes\/([^/]+)\/?$/;
+const MINICORNER_POST = /^\/minicorner\/([^/]+)\/?$/;
+const MINICORNER_PAGES: ReadonlySet<string> = new Set(
+  PAGE_ROUTES.flatMap((route) => /^\/minicorner\/([^/[]+)$/.exec(route)?.[1] ?? []),
+);
+const SELF_FETCH_MS = 1500;
+const INDEX_FOR_HOME = "neighbors";
+const LISTING = new RegExp(`^/(${ROUTE_SEGMENTS.join("|")})(?:/page/\\d+)?/?$`);
+const MINICORNER_COLLECTION = /^\/minicorner\/collections\/([^/]+)\/?$/;
+const MINICORNER_CREATOR = /^\/minicorner\/creators\/([^/]+)\/?$/;
+const SESSION_COOKIE = "mp_session";
 const SYSTEM = /^\/systems\/([^/]+)\/?$/;
 const COMMUNITY = new RegExp(`^${COMMUNITY_ROOT}/([^/]+)(?:/([^/]+))?/?$`);
 
 export async function proxy(req: NextRequest) {
-  const response = await route(req);
+  const response = await route(req).catch(() => unavailable(req));
   const first = req.nextUrl.pathname.split("/")[1];
   if (isLocale(first) && !isIndexedLocale(first)) response.headers.set("x-robots-tag", UNINDEXED_HEADER);
   return response;
@@ -39,9 +51,15 @@ async function route(req: NextRequest) {
   }
   const locale = isLocale(first) ? first : DEFAULT_LOCALE;
   const path = isLocale(first) ? pathname.slice(first.length + 1) || "/" : pathname;
-  if (path === MISSING_PATH && req.headers.get(REWRITTEN)) return NextResponse.next();
+  if ((path === MISSING_PATH || path === UNAVAILABLE_PATH) && req.headers.get(REWRITTEN)) return NextResponse.next();
 
   if (!isPageRoute(path)) return missing(req, locale);
+
+  const listing = path === "/" ? INDEX_FOR_HOME : LISTING.exec(path)?.[1];
+  if (listing && !req.headers.get(REWRITTEN)) {
+    const held = await listingWhileDown(req, locale, listing);
+    if (held) return held;
+  }
 
   const npc = NPC_DETAIL.exec(path);
   if (npc) {
@@ -67,7 +85,8 @@ async function route(req: NextRequest) {
     const url = req.nextUrl.clone();
     const moved = await movedEntitySlug(detail[1] as DetailSegment, safeDecode(detail[2]));
     if (moved) {
-      url.pathname = `${isLocale(first) ? `/${first}` : ""}/${detail[1]}/${moved}`;
+      const target = detail[1] === "guides" ? entityPath({ kind: "guide", slug: moved }) : `/${detail[1]}/${moved}`;
+      url.pathname = `${isLocale(first) ? `/${first}` : ""}${target}`;
       return NextResponse.redirect(url, 308);
     }
     return missing(req, locale);
@@ -89,6 +108,21 @@ async function route(req: NextRequest) {
     }
   }
 
+  const post = MINICORNER_POST.exec(path);
+  if (post && !MINICORNER_PAGES.has(post[1]) && !(await hasBlueprintPage(safeDecode(post[1])))) {
+    return missing(req, locale);
+  }
+
+  const collection = MINICORNER_COLLECTION.exec(path);
+  if (collection && !req.cookies.has(SESSION_COOKIE) && !(await hasCollectionPage(safeDecode(collection[1])))) {
+    return missing(req, locale);
+  }
+
+  const creator = MINICORNER_CREATOR.exec(path);
+  if (creator && !(await hasCreatorPage(safeDecode(creator[1])))) {
+    return missing(req, locale);
+  }
+
   const system = SYSTEM.exec(path);
   if (system && !findSystem(safeDecode(system[1]))) {
     return missing(req, locale);
@@ -100,26 +134,58 @@ async function route(req: NextRequest) {
   return NextResponse.rewrite(url, rewritten(req));
 }
 
-async function missing(req: NextRequest, locale: string) {
+async function listingWhileDown(req: NextRequest, locale: string, segment: string) {
+  if (await remembered(backendReachable)) return null;
+  const headers = new Headers({ [REWRITTEN]: "1" });
+  try {
+    const index = await fetch(`http://127.0.0.1:${process.env.PORT || "3000"}/browse-index/${segment}.${locale}.json`, {
+      headers,
+      cache: "no-store",
+      signal: AbortSignal.timeout(SELF_FETCH_MS),
+    });
+    return index.status === 503 ? unavailable(req) : null;
+  } catch {
+    return null;
+  }
+}
+
+function missing(req: NextRequest, locale: string) {
+  return designedPage(req, locale, MISSING_PATH, 404, "Not found", "public, max-age=60");
+}
+
+function unavailable(req: NextRequest) {
+  const first = req.nextUrl.pathname.split("/")[1];
+  const locale = isLocale(first) ? first : DEFAULT_LOCALE;
+  return designedPage(req, locale, UNAVAILABLE_PATH, 503, "Service unavailable", "no-store");
+}
+
+async function designedPage(
+  req: NextRequest,
+  locale: string,
+  path: string,
+  status: number,
+  plain: string,
+  cacheControl: string,
+) {
   const headers = new Headers({ [REWRITTEN]: "1" });
   for (const name of ["user-agent", "accept-language", "cookie"]) {
     const value = req.headers.get(name);
     if (value) headers.set(name, value);
   }
   try {
-    const page = await fetch(`http://127.0.0.1:${process.env.PORT || "3000"}/${locale}${MISSING_PATH}`, {
+    const page = await fetch(`http://127.0.0.1:${process.env.PORT || "3000"}/${locale}${path}`, {
       headers,
       cache: "no-store",
     });
     return new NextResponse(page.body, {
-      status: 404,
+      status,
       headers: {
         "content-type": page.headers.get("content-type") ?? "text/html; charset=utf-8",
-        "cache-control": "public, max-age=60",
+        "cache-control": cacheControl,
       },
     });
   } catch {
-    return new NextResponse("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
+    return new NextResponse(plain, { status, headers: { "content-type": "text/plain; charset=utf-8" } });
   }
 }
 

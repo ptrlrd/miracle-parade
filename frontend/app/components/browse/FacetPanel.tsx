@@ -122,7 +122,7 @@ function Group({
             aria-expanded={expanded}
             onClick={onExpand}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 font-extrabold text-ink hover:bg-panel-edge",
+              "inline-flex cursor-pointer items-center gap-1 rounded-ctl px-2.5 font-extrabold text-ink hover:bg-panel-edge",
               sheet ? "min-h-10 text-small" : "min-h-8 text-fine",
             )}
           >
@@ -281,7 +281,7 @@ export function FacetPanel({
           hidden={!moreOpen}
           className={cn(
             grid,
-            "border-t-2 border-dashed border-line",
+            "border-t border-line",
             roomy ? "pt-5" : "pt-3",
             !moreOpen && "hidden",
           )}
@@ -299,13 +299,13 @@ export function FacetPanel({
               aria-controls={moreId}
               onClick={() => setMoreOpen((value) => !value)}
               className={cn(
-                "-ml-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 font-display font-extrabold text-ink hover:bg-panel-edge",
+                "-ml-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-ctl px-2.5 font-display font-extrabold text-ink hover:bg-panel-edge",
                 roomy ? "min-h-11 text-base" : "min-h-9 text-small",
               )}
             >
               {moreOpen ? bs("fewerFilters") : bs("moreFilters")}
               {!moreOpen && hidden > 0 && (
-                <span className="inline-flex min-w-5 justify-center rounded-full bg-action px-1.5 text-fine leading-5 font-extrabold text-action-ink tabular-nums">
+                <span className="inline-flex min-w-5 justify-center rounded-ctl bg-action px-1.5 text-fine leading-5 font-extrabold text-action-ink tabular-nums">
                   {hidden}
                 </span>
               )}

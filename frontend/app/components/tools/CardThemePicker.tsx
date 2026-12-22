@@ -33,7 +33,7 @@ export function CardThemePicker({
               <span
                 aria-hidden
                 style={{ background: cardThemeSwatch(id) }}
-                className={cn("h-11 w-full rounded-md border-2", active ? "border-action ring-2 ring-action" : "border-line")}
+                className={cn("h-11 w-full rounded-md border-2", active ? "border-pick ring-2 ring-pick" : "border-line")}
               />
               <span
                 className={cn(

@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { FoundItem } from "@/app/api/found/route";
 import { useFoundMap } from "@/app/components/found/found-store";
 import { DATABASE_NAV } from "@/app/components/shell/nav";
-import { IconTile, SectionMark, TextInput } from "@/app/components/ui";
+import { IconTile, TextInput } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { SectionCounts } from "@/lib/api";
 import { SEGMENT_KINDS, UNTRACKED_SEGMENTS, type RouteSegment } from "@/lib/entity-links";
@@ -190,7 +190,7 @@ export function CollectionList({ totals }: { totals: SectionCounts }) {
           return (
             <li
               key={row.key}
-              className="border-b-2 border-dashed border-line py-2.5 last:border-b-0"
+              className="border-b border-line py-2.5 last:border-b-0"
             >
               <button
                 type="button"
@@ -200,7 +200,6 @@ export function CollectionList({ totals }: { totals: SectionCounts }) {
                 className="flex w-full max-w-measure cursor-pointer flex-col gap-1.5 text-left"
               >
                 <span className="flex w-full items-center gap-2.5">
-                  <SectionMark tone={row.key} className="size-7" />
                   <span className="min-w-0 font-display text-lead font-extrabold">
                     {t(`nav.${row.key}`)}
                   </span>

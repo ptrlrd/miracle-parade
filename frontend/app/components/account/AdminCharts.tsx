@@ -241,9 +241,9 @@ export function RankChart({
             {format.number(row.value)}
           </span>
           <span className="col-span-2 flex items-center gap-2">
-            <span className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-panel-edge">
+            <span className="h-2 min-w-0 flex-1 overflow-hidden rounded-ctl bg-panel-edge">
               <span
-                className="block h-full rounded-full"
+                className="block h-full rounded-ctl"
                 style={{
                   width: `${(row.value / top) * 100}%`,
                   background: MAIN,
@@ -288,7 +288,7 @@ export function ShareChart({
   return (
     <figure className="flex flex-col gap-3">
       <div
-        className="flex h-4 overflow-hidden rounded-full bg-panel-edge"
+        className="flex h-4 overflow-hidden rounded-ctl bg-panel-edge"
         role="img"
         aria-label={summary}
       >
@@ -328,7 +328,7 @@ function Swatch({ color, label }: { color: string; label: string }) {
   return (
     <span className="flex min-w-0 items-center gap-1.5">
       <span
-        className="size-2.5 flex-none rounded-full"
+        className="size-2.5 flex-none rounded-ctl"
         style={{ background: color }}
         aria-hidden
       />

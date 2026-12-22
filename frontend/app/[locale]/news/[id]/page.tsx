@@ -1,17 +1,39 @@
-import { UNINDEXED_ROBOTS } from "@/lib/index-policy";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { ExternalLink } from "lucide-react";
 import { getSiteFormatter } from "@/i18n/server-format";
 import { buttonClasses, EnglishNote, LeafHeading, Tag } from "@/app/components/ui";
+import { KeyDateList, RelatedList, RewardList } from "@/app/components/news/NewsParts";
 import type { Locale } from "@/i18n/locales";
 import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { distinctNews, getNews, getNewsItem } from "@/lib/api";
+import { distinctNews, getEntitiesByIds, getNews, getNewsDetail } from "@/lib/api";
+import { hasOurTake, newsRobots } from "@/lib/index-policy";
 import { inEnglish, localize } from "@/lib/localize";
-import { absoluteUrl, alternatesFor, GAME_NAME, jsonLd, localePath, clip, fitTitle, shareMeta, twitterCard } from "@/lib/seo";
+import {
+  adjacentNews,
+  newsArticleData,
+  newsDescription,
+  newsInstant,
+  newsModified,
+  takeParagraphs,
+} from "@/lib/news";
+import { pacificDay } from "@/lib/pacific";
+import {
+  absoluteUrl,
+  alternatesFor,
+  fitTitle,
+  GAME_NAME,
+  jsonLd,
+  localePath,
+  shareMeta,
+  twitterCard,
+} from "@/lib/seo";
 import { buildTimeSlugs } from "@/lib/site";
+import type { Entity } from "@/types/game-data";
 
 type Props = { params: Promise<{ locale: string; id: string }> };
 
@@ -21,59 +43,76 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const item = await getNewsItem(id);
-  if (!item) return {};
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
-  const { title, shown } = fitTitle(localize(item.title, locale), `${GAME_NAME} ${t("nav.news")}`);
-  const description = clip(
-    localize(item.summary, locale) || t("news.itemDescription", { title: item.officialTitle }),
+  const item = await getNewsDetail(id, locale);
+  if (!item) return {};
+  const format = await getSiteFormatter();
+  const name = localize(item.title, locale);
+  const { title, shown } = fitTitle(name, `${GAME_NAME} ${t("nav.news")}`);
+  const description = newsDescription(
+    item,
+    locale,
+    t("news.metaFallback", { title: item.officialTitle.replace(/[.!?。]+$/, ""), date: pacificDay(format, newsInstant(item)) }),
   );
-  const href = `/news/${item.id}`;
+  const href = `/news/${item.slug}`;
   const share = shareMeta(locale, { title: shown, description, href });
+  const images = item.image ? [{ url: item.image, alt: name }] : share.images;
   return {
     title,
     description,
     keywords: item.tags,
-    robots: UNINDEXED_ROBOTS,
+    robots: newsRobots(href, locale, hasOurTake(item)),
     alternates: alternatesFor(href, locale),
     openGraph: {
       ...share,
+      images,
       type: "article",
-      publishedTime: `${item.date}T00:00:00Z`,
+      publishedTime: newsInstant(item),
+      modifiedTime: newsModified(item),
       tags: item.tags,
     },
-    twitter: twitterCard(share.images),
+    twitter: item.image
+      ? { card: "summary_large_image" as const, images: [item.image] }
+      : twitterCard(share.images),
   };
 }
 
 async function Item({ params }: Props) {
   const { id } = await params;
-  const [item, all] = await Promise.all([getNewsItem(id), getNews()]);
-  if (!item) notFound();
-  const [t, format, locale] = await Promise.all([
+  const locale = (await getLocale()) as Locale;
+  const [item, all, t, format] = await Promise.all([
+    getNewsDetail(id, locale),
+    getNews(),
     getTranslations(),
     getSiteFormatter(),
-    getLocale() as Promise<Locale>,
   ]);
+  if (!item) notFound();
+  const href = `/news/${item.slug}`;
+  if (id !== item.slug) permanentRedirect(localePath(href, locale));
+
+  const ids = [
+    ...item.rewards.flatMap((reward) => (reward.entityId ? [reward.entityId] : [])),
+    ...item.related,
+  ];
+  const found = await getEntitiesByIds(ids);
+  const byId = new Map<string, Entity>(found.map((entity) => [entity.id, entity]));
+  const related = item.related.flatMap((key) => byId.get(key) ?? []);
+
   const title = localize(item.title, locale);
-  const href = `/news/${item.id}`;
-  const others = distinctNews(all.filter((other) => other.id !== item.id)).slice(0, 5);
+  const published = newsInstant(item);
+  const modified = newsModified(item);
+  const publishedDay = pacificDay(format, published);
+  const modifiedDay = pacificDay(format, modified);
   const summary = localize(item.summary, locale);
-  const englishShown = inEnglish(item.title, locale) || inEnglish(item.summary, locale);
+  const paragraphs = takeParagraphs(localize(item.take, locale));
+  const ours = Boolean(summary) || paragraphs.length > 0;
+  const takeInEnglish = inEnglish(item.take, locale) || inEnglish(item.summary, locale);
+  const { newer, older } = adjacentNews(distinctNews(all), item.slug);
+  const body = item.body;
+  const bodyInEnglish = Boolean(body) && body?.locale !== locale;
+  const description = newsDescription(item, locale, "");
   const data = [
-    {
-      "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      headline: title,
-      description: localize(item.summary, locale) || undefined,
-      inLanguage: HTML_LANG[locale],
-      datePublished: `${item.date}T00:00:00Z`,
-      keywords: item.tags.join(", "),
-      isBasedOn: item.sourceUrl,
-      publisher: { "@type": "Organization", name: "Miracle Parade", url: absoluteUrl("/") },
-      mainEntityOfPage: absoluteUrl(localePath(href, locale)),
-      about: { "@type": "VideoGame", name: GAME_NAME },
-    },
+    newsArticleData(item, locale, title, description || item.officialTitle, href),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -89,84 +128,166 @@ async function Item({ params }: Props) {
       })),
     },
   ];
+  const sideBySide = item.keyDates.length > 0 && item.rewards.length > 0;
+
   return (
-    <article className="sheet p-4 sm:p-[1.625rem]">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
-      <p className="text-small">
-        <Link href="/news" className="link">
-          {t("nav.news")}
-        </Link>
-      </p>
-      <header className="mt-2 max-w-measure">
-        <h1 lang={inEnglish(item.title, locale) ? "en" : undefined}>{title}</h1>
+      <PageBand
+        crumb={{ href: "/news", label: t("nav.news") }}
+        title={<span lang={inEnglish(item.title, locale) ? "en" : undefined}>{title}</span>}
+      >
         <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-small text-muted">
           <Tag>{t(`news.category.${item.category}`)}</Tag>
-          <time dateTime={item.date}>
-            {format.dateTime(new Date(`${item.date}T00:00:00Z`), {
-              dateStyle: "long",
-              timeZone: "UTC",
-            })}
-          </time>
+          <time dateTime={published}>{publishedDay}</time>
+          {modifiedDay !== publishedDay && (
+            <span>
+              <time dateTime={modified}>{t("news.updated", { date: modifiedDay })}</time>
+            </span>
+          )}
         </p>
-      </header>
-      {summary && (
-        <p className="mt-5 max-w-measure text-lead" lang={inEnglish(item.summary, locale) ? "en" : undefined}>
-          {summary}
-        </p>
-      )}
-      {englishShown && <EnglishNote className="mt-2">{t("detail.shownInEnglish")}</EnglishNote>}
+      </PageBand>
+      <PageBody className="gap-0">
+        <article className="max-w-3xl">
+          {item.image && (
+            <div className="aspect-video w-full overflow-hidden rounded-panel border-2 border-line bg-panel">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.image}
+                alt={t("news.coverAlt", { title })}
+                width={1920}
+                height={1080}
+                fetchPriority="high"
+                decoding="async"
+                className="size-full object-cover"
+              />
+            </div>
+          )}
 
-      <div className="panel mt-6 flex max-w-measure flex-col items-start gap-2.5">
-        {item.officialTitle.trim() !== (item.title.eng ?? "").trim() && (
-          <p className="text-small">
-            <b className="font-extrabold">{t("news.official")}:</b> <span lang="en">{item.officialTitle}</span>
+          {ours ? (
+            <section aria-labelledby="our-take" className="mt-6 max-w-measure">
+              <LeafHeading id="our-take" title={t("news.takeTitle")} tone="starsea" variant="article" />
+              <div
+                className="flex flex-col gap-3"
+                lang={takeInEnglish ? "en" : undefined}
+              >
+                {summary && <p className="text-lead">{summary}</p>}
+                {paragraphs.map((paragraph, at) => (
+                  <p key={at}>{paragraph}</p>
+                ))}
+              </div>
+              {takeInEnglish && <EnglishNote className="mt-2">{t("detail.shownInEnglish")}</EnglishNote>}
+            </section>
+          ) : (
+            <p className="mt-6 max-w-measure text-lead">
+              {t("news.intro", { category: t(`news.category.${item.category}`), date: publishedDay })}
+            </p>
+          )}
+
+          {(item.keyDates.length > 0 || item.rewards.length > 0) && (
+            <div className={sideBySide ? "mt-6 grid gap-3 sm:grid-cols-2" : "mt-6 max-w-measure"}>
+              {item.keyDates.length > 0 && (
+                <section aria-labelledby="key-dates" className="panel">
+                  <LeafHeading id="key-dates" title={t("news.keyDates")} tone="starsea" />
+                  <KeyDateList dates={item.keyDates} locale={locale} format={format} />
+                </section>
+              )}
+              {item.rewards.length > 0 && (
+                <section aria-labelledby="rewards" className="panel">
+                  <LeafHeading id="rewards" title={t("news.rewards")} tone="starsea" />
+                  <RewardList rewards={item.rewards} entities={byId} locale={locale} format={format} />
+                </section>
+              )}
+            </div>
+          )}
+
+          {related.length > 0 && (
+            <section aria-labelledby="related" className="mt-6">
+              <LeafHeading id="related" title={t("news.related")} tone="starsea" />
+              <RelatedList entities={related} locale={locale} />
+            </section>
+          )}
+
+          <section
+            aria-labelledby="official"
+            className={ours ? "mt-8 border-t-2 border-line pt-6" : "mt-6"}
+          >
+            <LeafHeading id="official" title={t("news.officialHeading")} tone="starsea" variant="article" />
+            <p className="max-w-measure text-small text-muted">{t("news.officialNote")}</p>
+            {bodyInEnglish && <EnglishNote className="mt-1">{t("detail.shownInEnglish")}</EnglishNote>}
+            {body ? (
+              <div
+                className="prose-wiki news-official mt-4"
+                lang={HTML_LANG[body.locale]}
+                dangerouslySetInnerHTML={{ __html: body.html }}
+              />
+            ) : (
+              <p className="mt-4 max-w-measure">{t("news.readFull")}</p>
+            )}
+            <p className="mt-5">
+              <a
+                href={item.sourceUrl}
+                target="_blank"
+                rel="noopener"
+                className={buttonClasses()}
+              >
+                {t("news.readOfficialSite")}
+                <ExternalLink aria-hidden className="size-4" strokeWidth={2.6} />
+              </a>
+            </p>
+            {item.officialTitle.trim() !== (item.title.eng ?? "").trim() && (
+              <p className="mt-3 text-small">
+                <b className="font-extrabold">{t("news.official")}:</b>{" "}
+                <span lang="en">{item.officialTitle}</span>
+              </p>
+            )}
+          </section>
+
+          {item.curated !== false && <p className="mt-6 text-fine text-muted">{t("news.note")}</p>}
+
+          <nav aria-label={t("nav.news")} className="mt-8 grid gap-2 sm:grid-cols-2">
+            {older ? (
+              <Link
+                href={`/news/${older.slug}`}
+                rel="prev"
+                className="link flex min-h-11 flex-col justify-center rounded-ctl border-2 border-line px-3.5 py-2"
+                lang={inEnglish(older.title, locale) ? "en" : undefined}
+              >
+                <span className="text-fine text-muted">{t("news.older")}</span>
+                <span className="font-bold [overflow-wrap:anywhere]">{localize(older.title, locale)}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {newer ? (
+              <Link
+                href={`/news/${newer.slug}`}
+                rel="next"
+                className="link flex min-h-11 flex-col justify-center rounded-ctl border-2 border-line px-3.5 py-2 sm:text-right"
+                lang={inEnglish(newer.title, locale) ? "en" : undefined}
+              >
+                <span className="text-fine text-muted">{t("news.newer")}</span>
+                <span className="font-bold [overflow-wrap:anywhere]">{localize(newer.title, locale)}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+          <p className="mt-3">
+            <Link href="/news" className="link inline-flex min-h-11 items-center font-bold">
+              {t("news.allNews")}
+            </Link>
           </p>
-        )}
-        {!summary && <p>{t("news.readFull")}</p>}
-        <a href={item.sourceUrl} target="_blank" rel="noopener" className={buttonClasses()}>
-          {t("news.readOfficial")}
-        </a>
-        {item.curated !== false && <p className="text-fine text-muted">{t("news.note")}</p>}
-      </div>
-
-      {locale === "eng" && item.tags.length > 0 && (
-        <ul className="mt-5 flex flex-wrap gap-1.5">
-          {item.tags.map((tag) => (
-            <li key={tag}>
-              <Tag>{tag}</Tag>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {others.length > 0 && (
-        <section aria-labelledby="more-news" className="mt-8">
-          <LeafHeading id="more-news" title={t("news.more")} tone="starsea" variant="article" />
-          <ul className="flex flex-col gap-1">
-            {others.map((other) => (
-              <li key={other.id}>
-                <Link
-                  href={`/news/${other.id}`}
-                  className="link flex min-h-11 items-center py-2"
-                  lang={inEnglish(other.title, locale) ? "en" : undefined}
-                >
-                  {localize(other.title, locale)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </article>
+        </article>
+      </PageBody>
+    </>
   );
 }
 
 export default function NewsItemPage(props: Props) {
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <Suspense fallback={<div className="sheet h-80 p-4 motion-safe:animate-pulse" aria-hidden />}>
-        <Item {...props} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<div className="min-h-svh motion-safe:animate-pulse" aria-hidden />}>
+      <Item {...props} />
+    </Suspense>
   );
 }

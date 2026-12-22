@@ -78,7 +78,7 @@ export function CodeHaveBox({ code, labeled = false }: { code: string; labeled?:
         checked={have}
         onChange={(event) => toggle(HAVE_KEY, code, event.target.checked)}
         aria-label={t("haveLabel", { code })}
-        className="size-5 cursor-pointer accent-[var(--action)]"
+        className="size-6 cursor-pointer accent-[var(--action)]"
       />
       {labeled && <span aria-hidden className="whitespace-nowrap">{t("have")}</span>}
     </label>

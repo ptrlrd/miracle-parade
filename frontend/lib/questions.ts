@@ -1,6 +1,6 @@
 import { textError, textLength, tidyText, type FriendCardError } from "./friend-card";
 
-export const QUESTIONS_PATH = "/tools/questions";
+export const QUESTIONS_PATH = "/minicorner/questions";
 export const QUESTION_TITLE_MAX = 100;
 export const QUESTION_BODY_MAX = 1000;
 

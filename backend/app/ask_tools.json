@@ -159,52 +159,6 @@
     "aliases": []
   },
   {
-    "path": "/tools/profit-calculator",
-    "title": {
-      "chs": "收益计算器",
-      "cht": "收益計算機",
-      "deu": "Gewinnrechner",
-      "eng": "Profit calculator",
-      "fra": "Calculateur de gains",
-      "ind": "Kalkulator keuntungan",
-      "ita": "Calcolatore di guadagni",
-      "jpn": "売上計算機",
-      "kor": "수익 계산기",
-      "por": "Calculadora de lucro",
-      "rus": "Калькулятор прибыли",
-      "spa": "Calculadora de ganancias",
-      "tha": "เครื่องคำนวณรายได้",
-      "tur": "Kazanç hesaplayıcı",
-      "vie": "Tính tiền bán hàng"
-    },
-    "body": {
-      "chs": "把捕获的生物、作物、采集物和菜肴的售价加起来，作物可按菜市行情计算。",
-      "cht": "把捕獲的生物、作物、採摘素材和料理的售價加起來，作物可依農市行情計算。",
-      "deu": "Rechne zusammen, was dein Fang, deine Feldfrüchte, Sammelbares und Gerichte einbringen, mit dem Bauernmarkt-Kurs für Feldfrüchte.",
-      "eng": "Add up what your catch, crops, forage and dishes sell for, with the Greenmarket rate for crops.",
-      "fra": "Additionne ce que rapportent tes prises, cultures, cueillettes et plats, avec le cours de la bourse verte pour les cultures.",
-      "ind": "Jumlahkan harga jual tangkapan, tanaman panen, temuan alam, dan hidanganmu, dengan kurs Greenmarket untuk tanaman panen.",
-      "ita": "Somma quanto valgono le tue catture, colture, materiali raccoglibili e piatti, con la quotazione del Mercato giornaliero per le colture.",
-      "jpn": "捕まえた生き物、作物、採集物、料理の売値を合計します。作物は青果市のレートで計算できます。",
-      "kor": "잡은 생물, 작물, 채집 재료, 요리의 판매가를 합산해 보세요. 작물은 채소 시장 시세로 계산할 수 있어요.",
-      "por": "Some quanto rendem suas capturas, plantações, itens de coleta e pratos, com a cotação da Feira Verde para as plantações.",
-      "rus": "Подсчитайте, сколько принесут ваш улов, урожай, материалы для сбора и блюда, с учётом курса Дневного рынка для урожая.",
-      "spa": "Suma lo que valen tus capturas, cultivos, recolectables y platos, con la cotización del mercado verde para los cultivos.",
-      "tha": "รวมราคาขายของสิ่งที่จับได้ พืชผล วัสดุที่เก็บได้ และอาหาร พร้อมเรตตลาดสดสำหรับพืชผล",
-      "tur": "Yakaladıklarının, mahsullerinin, toplanan malzemelerinin ve yemeklerinin satış değerini topla; mahsuller için Organik Pazar oranıyla.",
-      "vie": "Cộng tiền bán những gì bạn bắt được, cây trồng, vật thu thập và món ăn, kèm tỷ giá Chợ Xanh cho cây trồng."
-    },
-    "words": "profit profitable most money earn earning Dough sell price worth value crop crops farm farming catch forage dish dishes Greenmarket rate best",
-    "aliases": [
-      "most profitable",
-      "most money",
-      "earns the most",
-      "sells for the most",
-      "worth the most",
-      "best way to make money"
-    ]
-  },
-  {
     "path": "/tools/crafting-calculator",
     "title": {
       "chs": "制作计算器",
@@ -524,7 +478,7 @@
     "aliases": []
   },
   {
-    "path": "/tools/trade-board",
+    "path": "/market?view=trading",
     "title": {
       "chs": "交易看板",
       "cht": "交易看板",
@@ -563,7 +517,7 @@
     "aliases": []
   },
   {
-    "path": "/tools/questions",
+    "path": "/minicorner/questions",
     "title": {
       "chs": "问答",
       "cht": "問答",

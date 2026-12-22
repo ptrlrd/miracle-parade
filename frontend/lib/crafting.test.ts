@@ -215,7 +215,7 @@ describe("shop prices", () => {
     expect(offers.get(STONE.id)).toEqual({
       price: 2.5,
       label: "Glenn's Goods: Offers",
-      href: "/data/shops#glenn-offers",
+      href: "/shops/glenns-goods#glenn-offers",
     });
     expect(offers.get("name:milk")?.price).toBe(10);
     expect(offers.has(WOOD.id)).toBe(false);

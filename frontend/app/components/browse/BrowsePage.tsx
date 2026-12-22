@@ -1,17 +1,19 @@
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { INLINE_BROWSE } from "@/lib/inline-content";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { hasOwnMessage } from "@/i18n/messages";
 import { absoluteUrl, GAME_NAME, jsonLd, localePath, pageMetadata } from "@/lib/seo";
-import { firstListing } from "@/lib/browse-listing";
+import { firstListing, pageCount } from "@/lib/browse-listing";
 import { loadBrowseData } from "@/lib/browse-load";
 import { sectionTitleKey, type RouteSegment } from "@/lib/entity-links";
 import { PageMessages } from "@/app/components/shell/PageMessages";
 import { BrowseDirectory } from "./BrowseDirectory";
+import { BrowsePager } from "./BrowsePager";
 import { BrowseShell } from "./BrowseShell";
-import { NameIndex } from "./NameIndex";
-import { shownItems, unlistedItems } from "./name-index";
+import { shownItems } from "./name-index";
 
 type DescriptionKey = "browse.metaDescriptions.gallery" | `browse.directories.${RouteSegment}.intro`;
 
@@ -34,18 +36,22 @@ export async function browseMetadata(segment: RouteSegment): Promise<Metadata> {
 export interface BrowsePageProps {
   segment: RouteSegment;
   showcase?: ReactNode;
+  jump?: ReactNode;
+  below?: ReactNode;
   showcaseOnly?: boolean;
+  cook?: { open: boolean };
+  heading?: { title: string; intro: string };
 }
 
 export function BrowsePage(props: BrowsePageProps) {
   return (
-    <Suspense fallback={<BrowseShell segment={props.segment} />}>
+    <ContentBoundary inline={INLINE_BROWSE} fallback={<BrowseShell segment={props.segment} />}>
       <BrowseContent {...props} />
-    </Suspense>
+    </ContentBoundary>
   );
 }
 
-async function BrowseContent({ segment, showcase, showcaseOnly = false }: BrowsePageProps) {
+async function BrowseContent({ segment, showcase, jump, below, showcaseOnly = false, cook, heading }: BrowsePageProps) {
   const [t, locale] = await Promise.all([getTranslations(), getLocale() as Promise<Locale>]);
   const data = await loadBrowseData(segment, locale);
   const url = absoluteUrl(localePath(`/${segment}`, locale));
@@ -53,7 +59,6 @@ async function BrowseContent({ segment, showcase, showcaseOnly = false }: Browse
   const shown = shownItems(listing);
   const foldedIn = (item: { href: string }) => item.href.includes("#");
   const pages = (shown.some(foldedIn) ? data.items : shown).filter((item) => !foldedIn(item));
-  const unlisted = showcaseOnly ? [] : unlistedItems(data.items, listing).map(({ href, name }) => ({ href, name }));
   const listed = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -75,16 +80,23 @@ async function BrowseContent({ segment, showcase, showcaseOnly = false }: Browse
   };
   return (
     <PageMessages names={["browse", "recipeFinder"]}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listed) }} />
+      {!heading && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listed) }} />}
       <BrowseDirectory
         listing={listing}
         indexUrl={`/browse-index/${segment}.${locale}.json`}
-        title={t(sectionTitleKey(segment))}
-        intro={t(`browse.directories.${segment}.intro`)}
+        title={heading?.title ?? t(sectionTitleKey(segment))}
+        intro={heading?.intro ?? t(`browse.directories.${segment}.intro`)}
         showcase={showcase}
+        jump={jump}
+        below={
+          <>
+            {listing.everything === null && <BrowsePager segment={segment} current={1} pages={pageCount(listing.total)} />}
+            {below}
+          </>
+        }
         showcaseOnly={showcaseOnly}
+        {...(cook ? { cook: { open: cook.open, finderUrl: `/finder-index/${locale}.json` } } : {})}
       />
-      <NameIndex locale={locale} title={t("browse.nameIndex", { count: unlisted.length })} items={unlisted} />
     </PageMessages>
   );
 }

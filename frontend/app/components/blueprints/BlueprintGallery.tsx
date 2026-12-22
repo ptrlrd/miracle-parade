@@ -11,7 +11,7 @@ import {
 } from "@/app/components/blueprints/BlueprintParts";
 import { ItemPicker } from "@/app/components/tools/ItemPicker";
 import { Segmented } from "@/app/components/ui/Segmented";
-import { Button, EmptyState, SectionMark, Select, TextInput, buttonClasses, chipClasses } from "@/app/components/ui";
+import { Button, EmptyState, Select, TextInput, buttonClasses, chipClasses } from "@/app/components/ui";
 import { useSocial } from "./social-store";
 import { Link } from "@/i18n/navigation";
 import {
@@ -323,7 +323,6 @@ function GalleryView({ tags, kind, search }: { tags: BlueprintTags; kind: PostKi
             {activeFilters > 0 ? t("filtersActive", { count: activeFilters }) : t("filters")}
           </Button>
           <div className="sr-only lg:not-sr-only lg:mb-3 lg:flex lg:items-center lg:gap-2.5">
-            <SectionMark tone="furniture" className="size-[1.375rem]" />
             <h2 id={`${uid}-filters`} className="lg:text-headline">
               {t("filters")}
             </h2>
@@ -339,7 +338,6 @@ function GalleryView({ tags, kind, search }: { tags: BlueprintTags; kind: PostKi
         <section ref={resultsRef} aria-labelledby={`${uid}-results`} className="flex min-w-0 scroll-mt-24 flex-col gap-3">
           <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
             <div className="flex flex-wrap items-center gap-x-2.5">
-              <SectionMark tone="furniture" className="size-[1.375rem]" />
               <h2 id={`${uid}-results`} className="text-headline">
                 {outfits && !feedOnly ? ts("outfitResults") : t("results")}
               </h2>

@@ -8,7 +8,9 @@ import {
   isletsWithoutRow,
   rowIsletName,
   rowsWithoutPage,
+  withRowRefs,
   zoneCell,
+  zoneRow,
   zoneSection,
 } from "./islets";
 
@@ -110,5 +112,27 @@ describe("encounter islet names", () => {
 
   it("matches pages to rows with or without the label", () => {
     expect(isletKey("Encounter: Treelodge Islet")).toBe(isletKey("Treelodge Islet"));
+  });
+});
+
+describe("withRowRefs", () => {
+  it("puts the table row first and keeps the page's own extras", () => {
+    const own = [{ id: "forage.1", kind: "forage" as const }, { id: "forage.9", kind: "forage" as const }];
+    const cell = [
+      { ref: "forage.1", name: { eng: "A" } },
+      { ref: "forage.2", name: { eng: "B" } },
+      { name: { eng: "Loose" } },
+    ];
+    expect(withRowRefs(own, cell).map((ref) => ref.id)).toEqual(["forage.1", "forage.2", "forage.9"]);
+    expect(withRowRefs(own, undefined).map((ref) => ref.id)).toEqual(["forage.1", "forage.9"]);
+  });
+});
+
+describe("zoneRow", () => {
+  it("finds the table row of an islet by its plain name", () => {
+    const section = { id: "z", title: { eng: "Z" }, columns: [], rows: [{ islet: { eng: "Encounter: Moon Islet" } }] };
+    expect(zoneRow(section, "Moon Islet")).toBe(section.rows[0]);
+    expect(zoneRow(section, "Sun Islet")).toBeUndefined();
+    expect(zoneRow(undefined, "Moon Islet")).toBeUndefined();
   });
 });

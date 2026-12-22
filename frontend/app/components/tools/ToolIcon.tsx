@@ -1,0 +1,62 @@
+import {
+  Bot,
+  CalendarDays,
+  CircleHelp,
+  ClipboardCheck,
+  Fish,
+  Flower,
+  Gift,
+  Globe,
+  Hammer,
+  Heart,
+  House,
+  Layers,
+  Medal,
+  Megaphone,
+  Ruler,
+  Sailboat,
+  Search,
+  Shirt,
+  Sparkles,
+  Sprout,
+  Store,
+  Ticket,
+  TreeDeciduous,
+  Trophy,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import type { ToolLink } from "@/lib/tool-links";
+
+const ICONS: Record<ToolLink["art"], LucideIcon> = {
+  blueprint: Ruler,
+  boat: Sailboat,
+  calendar: CalendarDays,
+  checklist: ClipboardCheck,
+  cottage: House,
+  finder: Search,
+  fish: Fish,
+  flower: Flower,
+  friend: Users,
+  gift: Gift,
+  hammer: Hammer,
+  heart: Heart,
+  mannequin: Shirt,
+  market: Store,
+  medal: Medal,
+  megaphone: Megaphone,
+  mobai: Bot,
+  planet: Globe,
+  question: CircleHelp,
+  sprout: Sprout,
+  systems: Layers,
+  ticket: Ticket,
+  tree: TreeDeciduous,
+  trophy: Trophy,
+  wish: Sparkles,
+};
+
+export function ToolIcon({ art, className }: { art: ToolLink["art"]; className?: string }) {
+  const Glyph = ICONS[art];
+  return <Glyph aria-hidden strokeWidth={1.75} className={className} />;
+}

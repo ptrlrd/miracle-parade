@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
 import { SectionArt } from "@/app/components/shell/SectionArt";
@@ -16,23 +17,23 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CommunitySectionsPage() {
   const [t, sections] = await Promise.all([getTranslations(), listCommunitySections()]);
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <PageData
         href={COMMUNITY_ROOT}
         titleKey="nav.wiki"
         descriptionKey="wiki.lead"
         kind="CollectionPage"
       />
-      <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-measure">
-            <h1>{t("nav.wiki")}</h1>
-            <p className="mt-3 text-lead">{t("wiki.lead")}</p>
-          </div>
+      <PageBand
+        title={t("nav.wiki")}
+        lead={t("wiki.lead")}
+        actions={
           <Link href="/contribute/new" className={buttonClasses()}>
             {t("wiki.add")}
           </Link>
-        </header>
+        }
+      />
+      <PageBody>
 
         {sections.length === 0 ? (
           <p className="mt-6 rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
@@ -68,7 +69,7 @@ export default async function CommunitySectionsPage() {
           <Tag>{t("guides.communityTag")}</Tag>
           {t("wiki.note")}
         </p>
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }

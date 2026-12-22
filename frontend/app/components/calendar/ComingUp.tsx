@@ -71,7 +71,7 @@ export function ComingUp({ banners, windows }: { banners: Banner[]; windows: Clo
   return (
     <>
       {heading}
-      <ul className="flex flex-col divide-y-2 divide-dotted divide-line rounded-ctl border-2 border-line bg-paper">
+      <ul className="flex flex-col divide-y divide-line rounded-ctl border border-line-strong bg-paper">
         {items.map((item) => (
           <li
             key={item.key}
@@ -85,7 +85,7 @@ export function ComingUp({ banners, windows }: { banners: Banner[]; windows: Clo
               {item.detail && <p className="text-fine break-words text-muted">{item.detail}</p>}
               <Link
                 href={KIND_HREF[item.kind]}
-                className="link inline-flex min-h-8 items-center gap-1 text-fine font-bold"
+                className="link inline-flex min-h-11 items-center gap-1 text-fine font-bold sm:min-h-8"
               >
                 {t(`more.${item.kind}`)}
                 <ArrowRight aria-hidden className="size-3.5" strokeWidth={2.6} />

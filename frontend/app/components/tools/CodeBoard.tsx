@@ -378,7 +378,6 @@ export function CodeBoard() {
         <LeafHeading
           id={`${uid}-board`}
           title={t(`kinds.${kind}`)}
-          tone="neighbors"
           count={shown?.length}
           className="mb-0"
           action={
@@ -415,7 +414,7 @@ export function CodeBoard() {
             <p role="alert" className="text-small">
               {fb("unreachable")}
             </p>
-            <Button variant="secondary" size="sm" className="min-h-11" onClick={reload}>
+            <Button variant="secondary" size="compact" onClick={reload}>
               {fb("retry")}
             </Button>
           </div>

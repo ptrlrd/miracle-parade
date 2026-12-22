@@ -5,7 +5,7 @@ import { getSiteFormatter } from "@/i18n/server-format";
 import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@/i18n/locales";
 import { resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import { getDataMentions } from "@/lib/data-tables";
-import { entityPath } from "@/lib/entity-links";
+import { entityPath, isDish as hasDishId } from "@/lib/entity-links";
 import { isInspoCard } from "@/lib/inspo";
 import { localize } from "@/lib/localize";
 import {
@@ -18,16 +18,28 @@ import {
   twitterCard,
 } from "@/lib/seo";
 import type { Entity, Recipe } from "@/types/game-data";
+import { baseToolOf } from "@/lib/tool-skins";
 import { dishMetaSentences } from "./dish-data";
 
 const SOURCE_LABELS = new Set(["How to get", "Obtained from"]);
 const DISH_LABELS = ["Ingredients", "Dish type", "Cooked in", "Base Strength"];
 
+export function neighborTitleKey(
+  entity: Entity,
+): "dish.neighborTitle" | "dish.neighborBirthdayTitle" | "dish.neighborGiftsTitle" | null {
+  if (entity.kind !== "neighbor") return null;
+  const birthday = Boolean(entity.birthday.value);
+  const gifts = entity.lovedGifts.length > 0;
+  if (birthday && gifts) return "dish.neighborTitle";
+  if (birthday) return "dish.neighborBirthdayTitle";
+  return gifts ? "dish.neighborGiftsTitle" : null;
+}
+
 export function isDish(entity: Entity): boolean {
   return (
     entity.kind === "recipe" &&
     entity.materials.length === 0 &&
-    (entity.extra ?? []).some((row) => row.label.eng === "Ingredients")
+    (hasDishId(entity) || (entity.extra ?? []).some((row) => row.label.eng === "Ingredients"))
   );
 }
 const PIECES_NAMED = 4;
@@ -113,6 +125,11 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
         sells(entity.sellPrice.value),
       ];
     case "item": {
+      const base = await baseToolOf(entity);
+      if (base) {
+        const tool = localize(base.name, locale);
+        return [t.markup("detail.lead.skin", { ...plain, name, tool: () => tool }), sells(entity.sellPrice.value)];
+      }
       return [
         t.markup(`detail.lead.item.${entity.category}`, { ...plain, name }),
         sells(entity.sellPrice.value),
@@ -380,8 +397,8 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
       ? await dishDescription(entity as Recipe, name, locale)
       : await entityDescription(entity, locale),
   );
-  const neighborFacts =
-    entity.kind === "neighbor" && (entity.birthday.value || entity.lovedGifts.length > 0);
+  const neighborKey = neighborTitleKey(entity);
+  const skinBase = await baseToolOf(entity);
   const ingredients =
     dish && locale === DEFAULT_LOCALE ? dishIngredients(entity as Recipe, locale) : "";
   const searchTitle = ingredients
@@ -398,10 +415,12 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
             ? t("dish.getCraftTitle", { name })
             : entity.kind === "furniture" || entity.kind === "clothing"
               ? t("dish.getTitle", { name })
-              : neighborFacts
-                ? t("dish.neighborTitle", { name })
-                : entity.kind === "forage"
-                  ? t("dish.findTitle", { name })
+              : neighborKey
+                ? t(neighborKey, { name })
+                : skinBase
+                  ? t("detail.skinTitle", { name, tool: localize(skinBase.name, locale) })
+                  : entity.kind === "forage"
+                    ? t("dish.findTitle", { name })
                   : `${name} (${kind})`,
       gameName(locale),
     );

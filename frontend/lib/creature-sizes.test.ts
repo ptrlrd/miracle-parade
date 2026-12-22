@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasRecordedSize, readSizeRows, sizeScale } from "./creature-sizes";
+import { hasRecordedSize, readSizeRows, sizeBand, sizeRank, sizeScale } from "./creature-sizes";
 
 const icon = (ref: string) => (ref === "known" ? "/known.webp" : null);
 
@@ -26,6 +26,17 @@ describe("creature sizes", () => {
       ["Eel", null],
       ["Trout", { min: 5, max: 9 }],
     ]);
+  });
+
+  it("finds a creature by its English name when the row has no link", () => {
+    const rows = readSizeRows(
+      [{ creature: [{ name: { eng: "Red Egg Crab" } }], min: 41, max: 50 }],
+      "eng",
+      icon,
+      (name) => (name === "Red Egg Crab" ? "known" : null),
+    );
+    expect(rows[0]).toMatchObject({ ref: "known", icon: "/known.webp" });
+    expect(readSizeRows([{ creature: [{ name: { eng: "Other" } }], min: 1, max: 2 }], "eng", icon)[0].ref).toBeNull();
   });
 
   it("treats a max below the min as not recorded", () => {
@@ -81,5 +92,85 @@ describe("malformed rows", () => {
       expect(row.icon).toBeNull();
     }
     expect(sizes[1].range).toBeNull();
+  });
+});
+
+describe("size rank", () => {
+  const rows = readSizeRows(
+    [
+      { creature: creature("Carp", "a"), min: 1, max: 40 },
+      { creature: creature("Eel", "b"), min: 1, max: 90 },
+      { creature: creature("Trout", "c"), min: 1, max: 40 },
+      { creature: creature("Minnow", "d"), min: 1 },
+    ],
+    "eng",
+    icon,
+  );
+
+  it("ranks by largest size and ties share a rank", () => {
+    expect(sizeRank(rows, "b")).toEqual({ rank: 1, count: 3 });
+    expect(sizeRank(rows, "a")).toEqual({ rank: 2, count: 3 });
+    expect(sizeRank(rows, "c")).toEqual({ rank: 2, count: 3 });
+  });
+
+  it("gives no rank for a creature without a recorded size or a lone creature", () => {
+    expect(sizeRank(rows, "d")).toBeNull();
+    expect(sizeRank(rows, "missing")).toBeNull();
+    expect(sizeRank(rows.slice(0, 1), "a")).toBeNull();
+    expect(sizeRank([], "a")).toBeNull();
+  });
+
+  it("splits a group into thirds by largest size", () => {
+    const rows = ["a", "b", "c", "d", "e", "f"].map((ref, at) => ({
+      key: ref,
+      ref,
+      label: ref,
+      icon: null,
+      range: { min: 1, max: 60 - at * 10 },
+    }));
+    expect(["a", "b", "c", "d", "e", "f"].map((ref) => sizeBand(rows, ref))).toEqual([
+      "largest",
+      "largest",
+      "average",
+      "average",
+      "smallest",
+      "smallest",
+    ]);
+  });
+
+  it("puts the middle of 140 creatures in the average band", () => {
+    const rows = Array.from({ length: 140 }, (_, at) => ({
+      key: `r${at}`,
+      ref: `r${at}`,
+      label: `r${at}`,
+      icon: null,
+      range: { min: 1, max: 200 - at },
+    }));
+    expect(sizeBand(rows, "r20")).toBe("largest");
+    expect(sizeBand(rows, "r69")).toBe("average");
+    expect(sizeBand(rows, "r139")).toBe("smallest");
+  });
+
+  it("bands ties by how many are strictly larger or smaller, and a group of all ties is average", () => {
+    const same = ["a", "b", "c"].map((ref) => ({ key: ref, ref, label: ref, icon: null, range: { min: 1, max: 10 } }));
+    expect(sizeBand(same, "a")).toBe("average");
+    const rows = [
+      { key: "x", ref: "x", label: "x", icon: null, range: { min: 1, max: 30 } },
+      { key: "y", ref: "y", label: "y", icon: null, range: { min: 1, max: 20 } },
+      { key: "z", ref: "z", label: "z", icon: null, range: { min: 1, max: 20 } },
+    ];
+    expect(sizeBand(rows, "x")).toBe("largest");
+    expect(sizeBand(rows, "y")).toBe("smallest");
+    expect(sizeBand(rows, "z")).toBe("smallest");
+  });
+
+  it("gives no band without a range, a lone creature or an unknown ref", () => {
+    const rows = [
+      { key: "a", ref: "a", label: "a", icon: null, range: { min: 1, max: 5 } },
+      { key: "b", ref: "b", label: "b", icon: null, range: null },
+    ];
+    expect(sizeBand(rows, "a")).toBeNull();
+    expect(sizeBand(rows, "b")).toBeNull();
+    expect(sizeBand(rows, "missing")).toBeNull();
   });
 });

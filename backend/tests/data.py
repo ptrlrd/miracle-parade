@@ -1,4 +1,23 @@
 import copy
+import re
+
+GUIDE_PICTURE_PREFIX = "https://cdn.miracleparade.com/icons/guides/"
+GUIDE_PICTURE_PATH = re.compile(r"[a-z0-9-]+(?:/[a-z0-9-]+)*\.(?:png|webp|jpg|svg)")
+GUIDE_PICTURE = re.compile(r"!\[[^\]]*\]\(([^)]*)\)")
+GUIDE_LINK_OUTSIDE = re.compile(r"(?<!!)\[[^\]]*\]\((?!/)")
+
+
+def pictures_are_ours(notes: str) -> bool:
+    paths = GUIDE_PICTURE.findall(notes)
+    return len(paths) == notes.count("![") and all(
+        path.startswith(GUIDE_PICTURE_PREFIX)
+        and GUIDE_PICTURE_PATH.fullmatch(path.removeprefix(GUIDE_PICTURE_PREFIX))
+        for path in paths
+    )
+
+
+def only_internal_links(notes: str) -> bool:
+    return not GUIDE_LINK_OUTSIDE.search(notes) and "http" not in GUIDE_PICTURE.sub("", notes)
 
 
 def ref(key: str) -> dict:

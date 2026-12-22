@@ -40,7 +40,7 @@ export function HairDyeChooser({
             type="button"
             aria-pressed={choice.key === picked}
             onClick={() => setPicked(choice.key)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-line bg-chip py-1 ps-1 pe-3 text-fine font-extrabold hover:border-line-strong aria-pressed:border-line-strong aria-pressed:bg-panel"
+            className="inline-flex min-h-11 items-center gap-2 rounded-ctl border-2 border-line bg-chip py-1 ps-1 pe-3 text-fine font-extrabold hover:border-line-strong aria-pressed:border-line-strong aria-pressed:bg-panel"
           >
             <DyeBadge dye={choice.key} icon={choice.icon} className="size-9" />
             {choice.label}
@@ -50,7 +50,7 @@ export function HairDyeChooser({
       {color && (
         <div className="flex flex-col gap-2 rounded-ctl border-2 border-line bg-paper p-3">
           <p className="text-fine font-extrabold">{t("pairWith", { color: color.label })}</p>
-          <ul className="flex flex-col divide-y-2 divide-dashed divide-line">
+          <ul className="flex flex-col divide-y divide-line">
             {rows.map((row) => (
               <li key={row.other.key} className="flex flex-wrap items-center gap-x-2 gap-y-1 py-2 text-small">
                 <span className="sr-only">

@@ -17,7 +17,7 @@ import { usePieceIndex } from "@/app/components/blueprints/BlueprintParts";
 import { readCharacter, setCharacter } from "@/app/components/character/character-store";
 import { useCharacterManifest } from "@/app/components/character/manifest-store";
 import { Notice } from "@/app/components/contribute/shared";
-import { Button, IconTile, LeafHeading, SectionMark, Status, TextInput, buttonClasses, inputClasses } from "@/app/components/ui";
+import { Button, IconTile, LeafHeading, Status, TextInput, buttonClasses, inputClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import {
   BLUEPRINTS_PATH,
@@ -127,7 +127,6 @@ function ShareView({ edit, look }: { edit: string | null; look: string }) {
         <LeafHeading
           id={`${uid}-form`}
           title={signedOut ? t("signInToShare") : edit ? t("editTitle") : t("detailsTitle")}
-          tone="furniture"
           className="mb-0"
         />
         {(account.status === "idle" || account.status === "loading" || (userId && !mine)) && (
@@ -173,7 +172,6 @@ function ShareView({ edit, look }: { edit: string | null; look: string }) {
       {userId && outfits.length > 0 && (
         <section aria-labelledby={`${uid}-yours`} className="flex flex-col gap-2.5">
           <div className="flex flex-wrap items-center gap-x-2.5">
-            <SectionMark tone="furniture" className="size-[1.375rem]" />
             <h2 id={`${uid}-yours`} className="text-headline">
               {t("yours")}
             </h2>
@@ -241,7 +239,7 @@ function LookCard({ code }: { code: string }) {
       height={630}
       loading="lazy"
       decoding="async"
-      className="w-full max-w-md rounded-ctl border-[3px] border-snow bg-panel-edge"
+      className="w-full max-w-md rounded-ctl border border-line bg-panel-edge"
     />
   );
 }
@@ -500,11 +498,11 @@ function OutfitForm({
                     <img
                       src={image.small}
                       alt={tb("picturePreview")}
-                      className="aspect-[16/10] w-full rounded-ctl border-[3px] border-snow bg-panel-edge object-cover"
+                      className="aspect-[16/10] w-full rounded-ctl border border-line bg-panel-edge object-cover"
                     />
                     <span className="flex flex-wrap items-center gap-1">
                       {index === 0 ? (
-                        <span className="rounded-full bg-tile-green px-2 text-fine font-extrabold text-ink">
+                        <span className="rounded-ctl bg-raise px-2 text-fine font-extrabold text-ink">
                           {ts("cover")}
                         </span>
                       ) : (

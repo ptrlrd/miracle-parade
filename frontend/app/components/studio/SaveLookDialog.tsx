@@ -136,7 +136,7 @@ export function SavedLooksDialog({
       )}
       <div role="status">
         {removed && (
-          <p className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-ctl border-2 border-line bg-chip px-3.5 py-2 text-small font-bold text-ink">
+          <p className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-ctl border border-line-strong bg-chip px-3.5 py-2 text-small font-bold text-ink">
             <span className="min-w-0 break-words">{t("savedLooks.removed", { name: removed.name })}</span>
             <button
               ref={undo}
@@ -145,7 +145,7 @@ export function SavedLooksDialog({
                 write(removed.before);
                 setRemoved(null);
               }}
-              className="inline-flex min-h-11 flex-none cursor-pointer items-center rounded-full border-2 border-line-strong bg-paper px-4 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:bg-raise"
+              className="inline-flex min-h-11 flex-none cursor-pointer items-center rounded-ctl border-2 border-line-strong bg-paper px-4 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:bg-raise"
             >
               {t("savedLooks.undoRemove")}
             </button>
@@ -161,7 +161,7 @@ export function SavedLooksDialog({
           {looks.map((entry) => (
             <li
               key={entry.id}
-              className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b-2 border-dashed border-line py-2.5 last:border-b-0"
+              className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line py-2.5 last:border-b-0"
             >
               {editing === entry.id ? (
                 <form
@@ -193,7 +193,7 @@ export function SavedLooksDialog({
                     type="submit"
                     aria-label={t("savedLooks.renameSubmit")}
                     title={t("savedLooks.renameSubmit")}
-                    className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full bg-action text-action-ink"
+                    className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl bg-action text-action-ink"
                   >
                     <Check aria-hidden className="size-5" strokeWidth={2.75} />
                   </button>
@@ -219,7 +219,7 @@ export function SavedLooksDialog({
                         setDraft(entry.name);
                         setEditing(entry.id);
                       }}
-                      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border-2 border-line bg-chip text-ink hover:border-line-strong"
+                      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink hover:border-line-strong"
                     >
                       <Pencil aria-hidden className="size-4" strokeWidth={2.5} />
                     </button>
@@ -228,7 +228,7 @@ export function SavedLooksDialog({
                       aria-label={t("savedLooks.removeNamed", { name: entry.name })}
                       title={t("savedLooks.remove")}
                       onClick={() => remove(entry)}
-                      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border-2 border-line bg-chip text-danger hover:border-line-strong"
+                      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-ctl border border-line-strong bg-chip text-danger hover:border-line-strong"
                     >
                       <Trash2 aria-hidden className="size-4" strokeWidth={2.5} />
                     </button>

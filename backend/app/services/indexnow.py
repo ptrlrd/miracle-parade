@@ -19,7 +19,7 @@ ENDPOINT = "https://api.indexnow.org/indexnow"
 DEFAULT_LOCALE = "eng"
 URLS_PER_REQUEST = 10_000
 
-UNINDEXED_SECTIONS = ("clothing", "items", "furniture-sets", "outfit-sets", "news")
+UNINDEXED_SECTIONS = ("clothing", "items", "furniture-sets", "outfit-sets")
 
 Sender = Callable[[dict[str, Any]], int]
 

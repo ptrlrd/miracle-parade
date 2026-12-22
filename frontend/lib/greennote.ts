@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/locales";
-import type { DataCell, DataItem, DataSection, DataTable } from "@/lib/data-tables";
+import { type DataCell, type DataItem, type DataSection, type DataTable } from "@/lib/data-tables";
+import { isRetiredTable, tableHref } from "@/lib/table-href";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef } from "@/types/game-data";
@@ -82,7 +83,7 @@ export const SECTION_PLANS: readonly SectionPlan[] = [
   {
     id: "selling",
     table: "greenmarket-crops",
-    tools: ["/tools/profit-calculator", "/market"],
+    tools: ["/market"],
     guides: ["how-to-make-dough-fast"],
     gallery: true,
   },
@@ -95,7 +96,6 @@ export const SECTION_PLANS: readonly SectionPlan[] = [
 ];
 
 export const TOOL_STRIP = [
-  "/tools/profit-calculator",
   "/tools/flower-breeding",
   "/tools/luca-arbor-planner",
   "/market",
@@ -113,7 +113,6 @@ export const FARMING_GUIDES = [
 export const CROP_GALLERY_HREF = "/gallery?type=crop";
 
 const TOP_GRADES = 3;
-const TOP_SELLERS = 2;
 
 function sectionOf(table: DataTable | null | undefined, id: string): DataSection | null {
   const found = table?.sections?.find((section) => section.id === id);
@@ -350,10 +349,10 @@ function sellingFacts(table: DataTable | null | undefined, locale: Locale, say: 
     return name && base !== null && min !== null && max !== null ? [{ name, base, min, max }] : [];
   });
   if (crops.length === 0) return [];
-  const best = [...crops].sort((a, b) => b.base - a.base).slice(0, TOP_SELLERS);
+  const ranked = [...crops].sort((a, b) => b.base - a.base);
   return [
     { label: say("marketLabel"), detail: say("market", { count: crops.length }) },
-    ...best.map((crop) => ({ label: crop.name, detail: say("price", crop) })),
+    ...ranked.map((crop) => ({ label: crop.name, detail: say("price", crop) })),
   ];
 }
 
@@ -391,5 +390,6 @@ export function summaryFacts(
 }
 
 export function sectionHref(plan: SectionPlan): string {
-  return `/data/${plan.table}${plan.anchor ? `#${plan.anchor}` : ""}`;
+  const href = tableHref(plan.table);
+  return plan.anchor && !isRetiredTable(plan.table) ? `${href}#${plan.anchor}` : href;
 }

@@ -10,8 +10,9 @@ import { shelfTitle } from "@/lib/shop-stock";
 import type { EntityKind, Localized } from "@/types/game-data";
 
 export const MARKET_PATH = "/market";
-export const MARKET_VIEWS = ["crops", "goods"] as const;
+export const MARKET_VIEWS = ["crops", "goods", "trading"] as const;
 export type MarketView = (typeof MARKET_VIEWS)[number];
+export type MarketItemView = Exclude<MarketView, "trading">;
 
 export const MAX_MARKET_CROPS = 60;
 export const MAX_MARKET_GOODS = 40;
@@ -459,7 +460,7 @@ export function readMarketAddress(params: URLSearchParams): MarketAddress {
   const item = params.get("item");
   const server = params.get("server");
   return {
-    view: view === "goods" ? "goods" : "crops",
+    view: view === "goods" || view === "trading" ? view : "crops",
     item: item && /^[A-Za-z0-9._-]{1,80}$/.test(item) ? item : null,
     share: params.get("share") === "1",
     server: isServer(server) ? server : null,
@@ -468,7 +469,7 @@ export function readMarketAddress(params: URLSearchParams): MarketAddress {
 }
 
 export function writeMarketAddress(params: URLSearchParams, address: MarketAddress): void {
-  if (address.view === "goods") params.set("view", "goods");
+  if (address.view !== "crops") params.set("view", address.view);
   else params.delete("view");
   if (address.item) params.set("item", address.item);
   else params.delete("item");
@@ -480,7 +481,7 @@ export function writeMarketAddress(params: URLSearchParams, address: MarketAddre
   else params.delete("q");
 }
 
-export function marketItemHref(view: MarketView, id: string, server: GameServer): string {
+export function marketItemHref(view: MarketItemView, id: string, server: GameServer): string {
   const params = new URLSearchParams();
   writeMarketAddress(params, { view, item: id, share: false, server, query: "" });
   return `${MARKET_PATH}?${params.toString()}`;
@@ -493,7 +494,7 @@ export function marketSearchHref(query: string, server: GameServer): string {
 }
 
 export interface MarketHit {
-  view: MarketView;
+  view: MarketItemView;
   id: string;
   name: string;
   art?: { id: string; kind: EntityKind; icon?: string };

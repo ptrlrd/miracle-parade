@@ -54,7 +54,7 @@ function Name({ thing, className }: { thing: PlannerThing; className?: string })
 function Level({ level }: { level: number }) {
   const t = useTranslations("neighborPlanner");
   return (
-    <span className="inline-flex min-w-11 flex-none items-center justify-center rounded-full bg-section-bright px-2 py-0.5 text-fine font-extrabold text-ink tabular-nums">
+    <span className="inline-flex min-w-11 flex-none items-center justify-center rounded-ctl bg-lantern-wash px-2 py-0.5 text-fine font-extrabold text-ink tabular-nums">
       {t("level", { level })}
     </span>
   );
@@ -75,11 +75,11 @@ function SkillPill({
   return (
     <li
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border-2 px-2 py-0.5 text-fine font-extrabold",
-        rating === "expert" && "border-section bg-section-bright text-ink",
+        "inline-flex items-center gap-1 rounded-ctl border-2 px-2 py-0.5 text-fine font-extrabold",
+        rating === "expert" && "border-line-strong bg-lantern-wash text-ink",
         rating === "enthusiast" && "border-line-strong bg-chip text-ink",
-        rating === "weak" && "border-dashed border-line bg-paper text-muted",
-        picked && "shadow-[0_3px_0_var(--color-section)]",
+        rating === "weak" && "border-line bg-paper text-muted",
+        picked && "ring-2 ring-ink",
       )}
     >
       {Glyph && <Glyph aria-hidden className="size-3.5" strokeWidth={2.4} />}
@@ -211,7 +211,7 @@ function PlannerView({
       {skill && (
         <section
           aria-live="polite"
-          className="grid gap-4 rounded-ctl border-2 border-section bg-paper p-3.5 sm:grid-cols-3 sm:p-4"
+          className="grid gap-4 rounded-ctl border border-line-strong bg-paper p-3.5 sm:grid-cols-3 sm:p-4"
         >
           <div className="flex flex-col gap-3 sm:col-span-2">
             <People
@@ -247,7 +247,7 @@ function PlannerView({
         </section>
       )}
 
-      <ul className="flex flex-col divide-y-2 divide-dashed divide-line rounded-ctl border-2 border-line bg-paper">
+      <ul className="flex flex-col divide-y divide-line rounded-ctl border border-line-strong bg-paper">
         {shown.map((person) => {
           const rated = ORDER.flatMap((rating) =>
             skills
@@ -308,7 +308,7 @@ function PlannerView({
       </ul>
 
       {without.length > 0 && (
-        <details className="group rounded-ctl border-2 border-line bg-paper">
+        <details className="group rounded-ctl border border-line-strong bg-paper">
           <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3.5 font-extrabold [&::-webkit-details-marker]:hidden">
             <ChevronDown
               aria-hidden
@@ -317,7 +317,7 @@ function PlannerView({
             />
             {t("without", { count: without.length, skill: picked })}
           </summary>
-          <ul className="flex flex-wrap gap-x-4 gap-y-2 border-t-2 border-dashed border-line p-3.5 text-small font-bold">
+          <ul className="flex flex-wrap gap-x-4 gap-y-2 border-t border-line p-3.5 text-small font-bold">
             {without.map((person) => (
               <li key={person.id} className="inline-flex items-center gap-1.5">
                 {person.art && <IconTile entity={person.art} size="xs" />}
@@ -330,7 +330,7 @@ function PlannerView({
 
       {shared.length > 0 && (
         <section aria-labelledby="planner-shared">
-          <LeafHeading id="planner-shared" title={t("everyone")} tone="neighbors" variant="article" />
+          <LeafHeading id="planner-shared" title={t("everyone")} variant="article" />
           <p className="mt-1 max-w-measure text-small text-muted">{t("everyoneLead")}</p>
           <ol className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {shared.map((talent) => (

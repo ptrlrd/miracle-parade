@@ -54,7 +54,7 @@ export function SetPicture({ set, className }: { set: CharacterSet; className?: 
     <span
       ref={setSpot}
       className={cn(
-        "relative block aspect-[4/5] w-full overflow-hidden rounded-[0.875rem] border-[3px] border-paper bg-tile-blue",
+        "relative block aspect-[4/5] w-full overflow-hidden rounded-[0.875rem] border border-line bg-raise",
         className,
       )}
     >

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
-import { TitleMark } from "@/app/components/icons/ArtMark";
 import { CopyText, LeafHeading, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
@@ -51,7 +51,7 @@ function CommandList({
       {commands.map(({ key, text }) => (
         <div
           key={key}
-          className="flex flex-col items-start gap-1 border-b-2 border-dashed border-rule py-2 sm:flex-row sm:items-center sm:gap-4"
+          className="flex flex-col items-start gap-1 border-b border-rule py-2 sm:flex-row sm:items-center sm:gap-4"
         >
           <dt className="shrink-0 sm:w-44">
             <CopyText text={text} label={copyLabel(text)} />
@@ -70,7 +70,7 @@ export default async function DiscordBotPage() {
   const copyLabel = (command: string) => t("discordBot.copyCommand", { command });
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
+    <>
       <PageData
         href="/tools/discord-bot"
         titleKey="discordBot.pageTitle"
@@ -78,51 +78,44 @@ export default async function DiscordBotPage() {
         kind="WebApplication"
         parent={{ href: "/tools", nameKey: "toolsPage.title" }}
       />
-      <div className="sheet section-starsea flex flex-col gap-4 p-3.5 sm:gap-5 sm:p-[1.625rem]">
-        <header>
-          <p className="text-fine">
-            <Link href="/tools" className="link">
-              {t("nav.tools")}
-            </Link>
-          </p>
-          <div className="mt-1 flex items-center gap-2.5">
-            <TitleMark name="mobai" />
-            <h1 className="min-w-0">{t("discordBot.title")}</h1>
-            <SharePage title={t("discordBot.title")} className="ms-auto shrink-0" />
-          </div>
-          <p className="mt-2 max-w-measure text-small sm:text-base">{t("discordBot.lead")}</p>
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            <a href={MOBAI_INVITE_URL} target="_blank" rel="noopener noreferrer" className={buttonClasses()}>
-              {t("discordBot.add")}
-            </a>
-            <a
-              href={DISCORD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClasses({ variant: "secondary" })}
-            >
-              {t("discordBot.join")}
-            </a>
-            <a
-              href={MOBAI_DASHBOARD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClasses({ variant: "secondary" })}
-            >
-              {t("discordBot.dashboard")}
-            </a>
-          </div>
-          <p className="mt-2 max-w-measure text-fine text-muted">{t("discordBot.addNote")}</p>
-        </header>
-
+      <PageBand
+        crumb={{ href: "/tools", label: t("nav.tools") }}
+        title={t("discordBot.title")}
+        lead={t("discordBot.lead")}
+        actions={<SharePage title={t("discordBot.title")} />}
+      >
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <a href={MOBAI_INVITE_URL} target="_blank" rel="noopener noreferrer" className={buttonClasses()}>
+            {t("discordBot.add")}
+          </a>
+          <a
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClasses({ variant: "secondary" })}
+          >
+            {t("discordBot.join")}
+          </a>
+          <a
+            href={MOBAI_DASHBOARD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClasses({ variant: "secondary" })}
+          >
+            {t("discordBot.dashboard")}
+          </a>
+        </div>
+        <p className="mt-2 max-w-measure text-fine text-muted">{t("discordBot.addNote")}</p>
+      </PageBand>
+      <PageBody>
         <section className="panel">
-          <LeafHeading title={t("discordBot.lookupsTitle")} tone="starsea" className="mb-1" />
+          <LeafHeading title={t("discordBot.lookupsTitle")} className="mb-1" />
           <p className="mt-1 max-w-measure text-small">{t("discordBot.lookupsLead")}</p>
           <CommandList commands={LOOKUPS} describe={describe} copyLabel={copyLabel} />
         </section>
 
         <section className="panel">
-          <LeafHeading title={t("discordBot.marketTitle")} tone="starsea" className="mb-1" />
+          <LeafHeading title={t("discordBot.marketTitle")} className="mb-1" />
           <p className="mt-1 max-w-measure text-small">
             {t.rich("discordBot.marketLead", {
               market: (chunks) => (
@@ -136,12 +129,12 @@ export default async function DiscordBotPage() {
         </section>
 
         <section className="panel">
-          <LeafHeading title={t("discordBot.timelyTitle")} tone="starsea" className="mb-1" />
+          <LeafHeading title={t("discordBot.timelyTitle")} className="mb-1" />
           <CommandList commands={TIMELY} describe={describe} copyLabel={copyLabel} />
         </section>
 
         <section className="panel">
-          <LeafHeading title={t("discordBot.extrasTitle")} tone="starsea" className="mb-1" />
+          <LeafHeading title={t("discordBot.extrasTitle")} className="mb-1" />
           <ul className="mt-2 flex max-w-measure list-disc flex-col gap-1.5 pl-5 text-small">
             {EXTRAS.map((key) => (
               <li key={key}>{t(`discordBot.extras.${key}`)}</li>
@@ -150,7 +143,7 @@ export default async function DiscordBotPage() {
         </section>
 
         <p className="max-w-measure text-fine text-muted">{t("discordBot.unofficial")}</p>
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }

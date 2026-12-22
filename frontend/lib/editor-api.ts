@@ -30,7 +30,7 @@ import type { PlayerProfile } from "@/lib/player-profile";
 import type { PhotoRecipe } from "@/lib/passport-recipe";
 import type { MarketEntity, MarketListingFields, MarketScan } from "@/lib/market-board";
 import type { PageKind } from "@/lib/entity-links";
-import type { TradeFields, TradeKind } from "@/lib/trade";
+import type { TradeFields, TradeKind, TradeReportReason } from "@/lib/trade";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
 
 export type Role = "member" | "editor" | "admin";
@@ -564,10 +564,17 @@ export interface TradeListing {
   starCode: string;
   note: string;
   postedOn: string;
+  expiresOn: string;
 }
 
 export interface OwnTradeListing extends TradeListing {
-  expiresOn: string;
+  hidden: boolean;
+}
+
+export interface ReportedTrade extends TradeListing {
+  listingId: string;
+  hidden: boolean;
+  reports: { reason: TradeReportReason; note: string; createdAt: string }[];
 }
 
 export interface CatchEntry {
@@ -575,6 +582,7 @@ export interface CatchEntry {
   sizeCm: number;
   name: string | null;
   caughtOn: string;
+  caughtAt: string;
 }
 
 export interface TopCatch extends CatchEntry {
@@ -593,6 +601,7 @@ export interface OwnCatch {
   sizeCm: number;
   anonymous: boolean;
   caughtOn: string;
+  caughtAt: string;
 }
 
 export interface CommunityPost extends PostFields {
@@ -885,6 +894,12 @@ export const editorApi = {
     call<{ deleted: string }>("POST", `/api/editor/trades/mine/${enc(listingId)}/delete`),
   removeTradeListing: (listingId: string) =>
     call<{ removed: string }>("POST", `/api/editor/trades/${enc(listingId)}/remove`),
+  reportTradeListing: (listingId: string, body: { reason: TradeReportReason; note: string }) =>
+    call<{ reported: string }>("POST", `/api/editor/trades/${enc(listingId)}/report`, body),
+  tradeReports: () =>
+    call<{ listings: ReportedTrade[]; hideAt: number }>("GET", "/api/editor/trades/reports"),
+  dismissTradeReports: (listingId: string) =>
+    call<{ dismissed: string }>("POST", `/api/editor/trades/${enc(listingId)}/dismiss-reports`),
   topCatches: (params: { category?: string } = {}) =>
     call<{ records: TopCatch[] }>("GET", `/api/editor/records/top${query(params)}`),
   creatureCatches: (creature: string) =>

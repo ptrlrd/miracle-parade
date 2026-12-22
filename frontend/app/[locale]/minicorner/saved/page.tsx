@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { SavedBlueprints } from "@/app/components/blueprints/SavedBlueprints";
-import { TitleMark } from "@/app/components/icons/ArtMark";
 import type { Locale } from "@/i18n/locales";
-import { Link } from "@/i18n/navigation";
 import { BLUEPRINTS_PATH } from "@/lib/blueprints";
 import { getBlueprintTags } from "@/lib/blueprints-server";
+import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,23 +20,12 @@ async function SavedPage() {
     getBlueprintTags(locale),
   ]);
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <div className="sheet section-furniture flex flex-col gap-5 p-3.5 sm:p-[1.625rem]">
-        <header>
-          <p className="text-fine">
-            <Link href={BLUEPRINTS_PATH} className="link">
-              {tb("title")}
-            </Link>
-          </p>
-          <div className="mt-1 flex items-center gap-2.5">
-            <TitleMark name="blueprint" />
-            <h1>{t("savedTitle")}</h1>
-          </div>
-          <p className="mt-2 max-w-measure text-small sm:text-base">{t("savedLead")}</p>
-        </header>
+    <>
+      <PageBand crumb={{ href: BLUEPRINTS_PATH, label: tb("title") }} title={t("savedTitle")} lead={t("savedLead")} />
+      <PageBody>
         <SavedBlueprints tags={tags} />
-      </div>
-    </div>
+      </PageBody>
+    </>
   );
 }
 

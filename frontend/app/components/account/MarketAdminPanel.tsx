@@ -64,7 +64,7 @@ function ChartFrame({
 }) {
   const t = useTranslations("account.market");
   return (
-    <section className="flex min-w-0 flex-col gap-2 rounded-ctl border-2 border-line bg-paper p-3 sm:p-4">
+    <section className="flex min-w-0 flex-col gap-2 rounded-ctl border border-line-strong bg-paper p-3 sm:p-4">
       <div>
         <h3 className="text-subhead">{title}</h3>
         {note && <p className="mt-0.5 max-w-measure text-fine text-muted">{note}</p>}
@@ -416,7 +416,7 @@ function DailyChart({ daily }: { daily: MarketDashboard["daily"] }) {
 
 function StatTile({ label, value, detail }: { label: string; value: string; detail?: string }) {
   return (
-    <div className="flex min-w-0 flex-col gap-0.5 rounded-ctl border-2 border-line bg-paper p-3">
+    <div className="flex min-w-0 flex-col gap-0.5 rounded-ctl border border-line-strong bg-paper p-3">
       <span className="text-fine font-bold text-muted">{label}</span>
       <span className="font-display text-title leading-none font-extrabold tabular-nums">{value}</span>
       {detail && <span className="text-fine text-muted tabular-nums">{detail}</span>}

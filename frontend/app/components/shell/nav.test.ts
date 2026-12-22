@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ROUTE_SEGMENTS, sectionTitleKey } from "@/lib/entity-links";
-import { DATABASE_NAV, isActive, isNew, NAV_GROUPS, NAV_ITEMS, PASSPORT_ITEM } from "./nav";
+import { COMMUNITY_NAV, DATABASE_NAV, isActive, isNew, MENU_ITEMS, NAV_GROUPS, OFF_MENU_KEYS, NAV_ITEMS, PASSPORT_ITEM } from "./nav";
 
 describe("isActive", () => {
   it("lights an entry up on its own list and pages only", () => {
@@ -40,6 +40,24 @@ describe("sections", () => {
     const grouped = NAV_GROUPS.flatMap((group) => [...group.items] as string[]);
     const entries = NAV_ITEMS.map((item) => item.key as string).filter((key) => key !== "home");
     expect([...grouped].sort()).toEqual([...entries].sort());
+  });
+
+  it("ends the first phone menu row with the guides tile and keeps every entry once", () => {
+    const keys = MENU_ITEMS.map((item) => item.key as string);
+    expect(keys[3]).toBe("guides");
+    expect(keys[0]).not.toBe("guides");
+    expect(new Set(keys).size).toBe(keys.length);
+    expect([...keys].sort()).toEqual(
+      NAV_ITEMS.map((item) => item.key as string).filter((key) => key !== "home" && !OFF_MENU_KEYS.includes(key as never)).sort(),
+    );
+    expect(keys).not.toContain("memos");
+  });
+
+  it("puts Vignettes in the menu next to the furniture sets, in a browse group and in the footer list", () => {
+    const keys = MENU_ITEMS.map((item) => item.key as string);
+    expect(keys.indexOf("vignettes")).toBe(keys.indexOf("furniture-sets") + 1);
+    expect(NAV_GROUPS.some((group) => (group.items as readonly string[]).includes("vignettes"))).toBe(true);
+    expect(COMMUNITY_NAV.map((item) => item.key as string)).toContain("vignettes");
   });
 
   it("titles every section with its navigation name", () => {

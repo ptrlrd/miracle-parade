@@ -151,7 +151,13 @@ def site_section(kind: str) -> str:
     return SITE_SEGMENT.get(section, section)
 
 
+SITE_OWN_PATHS = {("guide", "redeem-codes"): "/redeemable-codes"}
+
+
 def site_path(kind: str, slug: str, game: dict[str, Any] | None = None) -> str:
+    own = SITE_OWN_PATHS.get((kind, slug))
+    if own:
+        return own
     path = entity_path(kind, slug, game)
     if kind == COMMUNITY_PAGE:
         return path
@@ -173,6 +179,19 @@ def integer(minimum: int = 0, maximum: int = 1_000_000_000) -> Validator:
     def check(value: Any) -> int:
         if not _is_int(value) or not minimum <= value <= maximum:
             raise FieldError(f"expected a whole number from {minimum} to {maximum}")
+        return value
+
+    return check
+
+
+def number(minimum: float = 0, maximum: float = 1000) -> Validator:
+    def check(value: Any) -> int | float:
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, int | float)
+            or not minimum <= value <= maximum
+        ):
+            raise FieldError(f"expected a number from {minimum} to {maximum}")
         return value
 
     return check
@@ -308,6 +327,48 @@ def birthday(value: Any) -> dict[str, int]:
     return out
 
 
+TAG_ID = re.compile(r"^[a-z]+:[a-z0-9][a-z0-9.\-]{0,79}$")
+
+
+def tag_id(value: Any) -> str:
+    if not isinstance(value, str) or not TAG_ID.match(value):
+        raise FieldError("expected a tag id such as color:white")
+    return value
+
+
+tag_ids = list_of(tag_id)
+source_line = record(
+    {"type": string, "label": localized},
+    {"price": integer(0), "currency": localized},
+)
+sources = list_of(source_line)
+footprint = record({"w": number(0.5, 100), "h": number(0.5, 100)})
+GIFT_PROFILES = ("known", "none")
+house_request = record(
+    {
+        "questName": localized,
+        "buy": record({"entity": ref("furniture"), "price": integer(0)}),
+        "craft": record({"entity": ref("furniture")}),
+        "category": record(
+            {
+                "kind": one_of("potted", "table"),
+                "prepare": localized,
+                "qualifying": list_of(ref("furniture")),
+            }
+        ),
+        "confidence": one_of("data", "conflict"),
+    },
+    {"note": string},
+)
+used_line = record({"label": localized}, {"entity": ref()})
+season_end = record(
+    {
+        "convertsTo": ref("currency"),
+        "warningDays": integer(0, 366),
+        "warning": localized,
+        "message": localized,
+    }
+)
 seasons = list_of(one_of(*SEASONS))
 spawn_rule = record(
     {"biomes": list_of(ref("planetoid"))},
@@ -356,6 +417,10 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "unlock": fact(localized, text=True),
         "partner": plain(ref("neighbor")),
         "role": plain(one_of(*NEIGHBOR_ROLES), default="neighbor"),
+        "likedTags": fact(tag_ids),
+        "dislikedTags": fact(tag_ids),
+        "giftProfile": fact(one_of(*GIFT_PROFILES)),
+        "houseRequest": fact(house_request),
     },
     "critter": {
         "category": plain(one_of(*CRITTER_CATEGORIES)),
@@ -391,10 +456,26 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "sellPrice": fact(integer()),
         "recipe": plain(ref("recipe")),
         "subCategory": plain(string),
+        "slot": fact(tag_id),
+        "subType": fact(tag_id),
+        "leafType": fact(tag_id),
+        "colors": fact(tag_ids),
+        "materials": fact(tag_ids),
+        "sizeTag": fact(string),
+        "footprint": fact(footprint),
+        "flavor": fact(localized, text=True),
+        "sources": fact(sources),
     },
     "clothing": {
         "category": plain(one_of(*CLOTHING_CATEGORIES), default="other"),
         "sellPrice": fact(integer()),
+        "slot": fact(tag_id),
+        "subType": fact(tag_id),
+        "colors": fact(tag_ids),
+        "materials": fact(tag_ids),
+        "styles": fact(tag_ids),
+        "flavor": fact(localized, text=True),
+        "sources": fact(sources),
     },
     "recipe": {
         "output": plain(ref()),
@@ -407,7 +488,13 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "biome": plain(one_of(*BIOMES), default="unknown"),
         "unlock": fact(localized, text=True),
     },
-    "currency": {},
+    "currency": {
+        "gameDescription": fact(localized, text=True),
+        "gameHelp": fact(list_of(localized)),
+        "sources": fact(sources),
+        "usedFor": fact(list_of(used_line)),
+        "seasonEnd": fact(season_end),
+    },
     "shop": {
         "keeper": plain(ref("neighbor")),
         "currencies": plain(list_of(ref("currency")), default=[]),
@@ -421,6 +508,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
     },
     "furniture-set": {
         "pieces": plain(list_of(ref()), default=[]),
+        "sources": fact(sources),
     },
     "outfit-set": {
         "pieces": plain(list_of(ref()), default=[]),
@@ -449,6 +537,32 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
     COMMUNITY_PAGE: {
         "section": plain(section_name),
     },
+}
+
+INFO_FIELDS: dict[str, tuple[str, ...]] = {
+    "neighbor": (
+        "lovedGifts",
+        "likedGifts",
+        "dislikedGifts",
+        "likedTags",
+        "dislikedTags",
+        "giftProfile",
+        "houseRequest",
+    ),
+    "furniture": (
+        "slot",
+        "subType",
+        "leafType",
+        "colors",
+        "materials",
+        "sizeTag",
+        "footprint",
+        "flavor",
+        "sources",
+    ),
+    "clothing": ("slot", "subType", "colors", "materials", "styles", "flavor", "sources"),
+    "furniture-set": ("sources",),
+    "currency": ("gameDescription", "gameHelp", "sources", "usedFor", "seasonEnd"),
 }
 
 EXTRA = plain(

@@ -23,6 +23,9 @@ export interface DataSection {
   title: Localized;
   columns: DataColumn[];
   rows: Record<string, DataCell>[];
+  rules?: unknown;
+  ratesSource?: unknown;
+  outcomes?: unknown;
 }
 
 export interface DataTable {
@@ -45,6 +48,7 @@ export interface DataMention {
   title: Localized;
   section: { id: string; title: Localized; columns: DataColumn[] };
   rows: Record<string, DataCell>[];
+  intro?: Localized;
 }
 
 export async function getDataMentions(entityId: string): Promise<DataMention[]> {

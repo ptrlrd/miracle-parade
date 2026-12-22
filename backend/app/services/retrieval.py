@@ -49,7 +49,19 @@ SKIPPED_FIELDS = {
     "gameId",
     "notes",
     "classKey",
+    "slot",
+    "subType",
+    "leafType",
+    "colors",
+    "materials",
+    "styles",
+    "sizeTag",
+    "footprint",
+    "giftProfile",
+    "likedTags",
+    "dislikedTags",
 }
+TABLE_CELLS_HIDDEN = {"image", "image2x", "status"}
 WORD = re.compile(r"[^\W_]+")
 PLAIN_WORD = re.compile(r"[a-z]+")
 SPACELESS = re.compile(r"[฀-๿぀-ヿ㐀-鿿가-힯]")
@@ -97,7 +109,7 @@ INTENTS = (
             "best neighbors",
             "who should i take",
         ),
-        ("/data/neighbor-planner", "/tools/neighbor-planner", "/data/voyage-companions"),
+        ("/neighbors#planner", "/tools/neighbor-planner", "/starsea#companions"),
     ),
 )
 GUIDE_TIER = ("guide", "news", "calendar", "tool")
@@ -391,7 +403,7 @@ def _table_chunks(
     if table.key in SKIPPED_TABLES:
         return []
     title = _localize(table.data.get("title"), locale) or table.key
-    path = f"/data/{table.key}"
+    path = datatables.table_path(table.key)
     found = [
         (
             Chunk("table", title, path, _clip(_localize(table.data.get("intro"), locale) or title)),
@@ -414,6 +426,8 @@ def _table_chunks(
             lead = ""
             lead_named = False
             for key, value in row.items():
+                if key in TABLE_CELLS_HIDDEN:
+                    continue
                 text = _flat(value, locale, {})
                 if not text:
                     continue

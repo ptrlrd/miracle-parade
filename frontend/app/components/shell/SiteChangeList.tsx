@@ -44,7 +44,7 @@ export default function SiteChangeList({
               const lang = hasTranslation(change.title, locale) ? undefined : "en";
               const text = <span className={clamp ? "line-clamp-2" : undefined}>{title}</span>;
               return (
-                <li key={`${change.date}-${index}`} className="border-b-2 border-dashed border-line last:border-b-0">
+                <li key={`${change.date}-${index}`} className="border-b border-line last:border-b-0">
                   {change.href ? (
                     <Link
                       href={change.href}

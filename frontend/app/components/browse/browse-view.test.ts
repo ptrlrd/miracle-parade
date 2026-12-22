@@ -93,6 +93,16 @@ describe("listView", () => {
     expect(view.items.slice(0, 3).map((card) => card.name)).toEqual(["Creature 1", "Creature 3", "Creature 5"]);
   });
 
+  it("counts variants only when they are searched for, never in the total", () => {
+    const withVariant = [...ALL, { ...ALL[0], id: "critter.900", slug: "c900", name: "Skin 900", search: "skin 900", variant: true }];
+    const plain = listView(slim, withVariant, defaultState(config), config, "en");
+    expect(plain.total).toBe(100);
+    expect(plain.matches).toBe(100);
+    const named = listView(slim, withVariant, parseState("q=skin+900", config), config, "en");
+    expect(named.items.map((card) => card.id)).toEqual(["critter.900"]);
+    expect(named.total).toBe(100);
+  });
+
   it("searches the full list, not only the first page", () => {
     const view = listView(slim, ALL, parseState("q=creature+99", config), config, "en");
     expect(view.items.map((card) => card.id)).toEqual(["critter.99"]);

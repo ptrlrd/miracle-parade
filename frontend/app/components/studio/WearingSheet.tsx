@@ -9,7 +9,7 @@ import { StudioDialog } from "./StudioDialog";
 import { useStudio, useStudioNames } from "./studio-context";
 
 const ROW_BUTTON =
-  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border-2 border-line bg-chip px-3 text-fine font-extrabold text-ink transition-colors duration-150 hover:border-line-strong";
+  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-ctl border border-line-strong bg-chip px-3 text-fine font-extrabold text-ink transition-colors duration-150 hover:border-line-strong";
 
 export function WearingSheet({ onClose }: { onClose: () => void }) {
   const { manifest, wardrobe, worn, state, send, goTo, announce } = useStudio();
@@ -43,7 +43,7 @@ export function WearingSheet({ onClose }: { onClose: () => void }) {
           return (
             <li
               key={piece.id}
-              className="flex items-center gap-3 border-b-2 border-dashed border-line py-2.5 last:border-b-0"
+              className="flex items-center gap-3 border-b border-line py-2.5 last:border-b-0"
             >
               <IconTile entity={{ id: piece.ref, kind: "clothing", icon: wardrobe[piece.id]?.icon }} size="md" />
               <span className="min-w-0 flex-1">
@@ -58,7 +58,7 @@ export function WearingSheet({ onClose }: { onClose: () => void }) {
                 <span className="flex flex-wrap items-center gap-1.5 text-micro text-muted">
                   {slot}
                   {starter && (
-                    <span title={t("starterNote")} className="rounded-full border-2 border-line bg-chip px-1.5 font-extrabold text-ink">
+                    <span title={t("starterNote")} className="rounded-ctl border border-line-strong bg-chip px-1.5 font-extrabold text-ink">
                       {t("starterTag")}
                     </span>
                   )}
@@ -86,7 +86,7 @@ export function WearingSheet({ onClose }: { onClose: () => void }) {
                       send({ type: "takeOff", slot: piece.slot });
                       announce(t("a11y.tookOff", { name }));
                     }}
-                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border-2 border-line bg-chip text-ink transition-colors duration-150 hover:border-line-strong"
+                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong"
                   >
                     <X aria-hidden className="size-4" strokeWidth={2.75} />
                   </button>

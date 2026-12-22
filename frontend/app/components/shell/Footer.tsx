@@ -14,17 +14,17 @@ const FOOTER_SECTIONS = DATABASE_NAV.filter((item) =>
 );
 const POPULAR_GUIDES = [
   { href: "/guides/luca-arbor-levels", label: "footerArbor" },
-  { href: "/guides/vignettes", label: "footerVignettes" },
-  { href: "/guides/redeem-codes", label: "footerCodes" },
+  { href: "/redeemable-codes", label: "footerCodes" },
 ] as const;
 
 export default function Footer() {
   const t = useTranslations();
   const s = useShellStrings();
-  const linkLook = "link inline-flex min-h-11 items-center gap-1.5 sm:min-h-9";
-  const heading = "mb-1 font-display text-small font-extrabold text-ink";
+  const linkLook = "link inline-flex min-h-11 min-w-11 items-center gap-1.5 sm:min-h-9 sm:min-w-6";
+  const heading = "mb-1 text-small font-extrabold text-muted";
   return (
-    <footer className="container-page flex flex-col gap-6 pt-10 pb-24 text-fine text-muted">
+    <footer className="band-night mt-8 border-t border-lantern/60 pt-10 pb-24 text-fine text-muted">
+      <div className="container-page flex flex-col gap-6">
       <div className="grid grid-cols-2 gap-x-6 gap-y-6 px-1 sm:grid-cols-[2fr_1fr_1fr_1fr]">
         <nav aria-labelledby="footer-explore" className="col-span-2 sm:col-span-1">
           <h2 id="footer-explore" className={heading}>
@@ -100,7 +100,7 @@ export default function Footer() {
                     rel="noopener me"
                     aria-label={t("shell.footerSocialOn", { network: link.network })}
                     title={t("shell.footerSocialOn", { network: link.network })}
-                    className="flex size-11 items-center justify-center rounded-full border-2 border-rule-strong bg-raise text-ink transition-[background-color,border-color,color,translate] duration-150 ease-out hover:-translate-y-0.5 hover:border-action-press hover:bg-action hover:text-action-ink focus-visible:border-action-press focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:hover:translate-y-0"
+                    className="flex size-11 items-center justify-center rounded-ctl bg-raise text-ink transition-colors duration-150 ease-out hover:bg-action hover:text-action-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                   >
                     <Glyph className="size-5" />
                   </a>
@@ -110,9 +110,10 @@ export default function Footer() {
           </ul>
         </section>
       </div>
-      <div className="flex flex-col items-center gap-2 border-t-2 border-rule pt-5 text-center">
+      <div className="flex flex-col items-center gap-2 border-t border-night-line pt-5 text-center">
         <p className="max-w-measure" data-nosnippet>{t("site.disclaimer")}</p>
         {!backendUrl() && <Status kind="sample">{t("site.sampleDataNotice")}</Status>}
+      </div>
       </div>
     </footer>
   );

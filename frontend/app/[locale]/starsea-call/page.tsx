@@ -1,14 +1,14 @@
-import { BannerShowcase, showcasesEveryBanner } from "@/app/components/browse/BannerShowcase";
-import { BrowsePage, browseMetadata } from "@/app/components/browse/BrowsePage";
+import { browseMetadata } from "@/app/components/browse/BrowsePage";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
+import { StarseaCallContent, StarseaCallShell } from "@/app/components/starsea/StarseaCallPage";
+import { INLINE_BROWSE } from "@/lib/inline-content";
 
 export const generateMetadata = () => browseMetadata("starsea-call");
 
-export default async function StarseaCallPage() {
+export default function StarseaCallPage() {
   return (
-    <BrowsePage
-      segment="starsea-call"
-      showcase={<BannerShowcase />}
-      showcaseOnly={await showcasesEveryBanner()}
-    />
+    <ContentBoundary inline={INLINE_BROWSE} fallback={<StarseaCallShell />}>
+      <StarseaCallContent />
+    </ContentBoundary>
   );
 }

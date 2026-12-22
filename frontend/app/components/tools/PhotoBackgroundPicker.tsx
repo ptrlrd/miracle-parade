@@ -58,7 +58,7 @@ export function PhotoBackgroundPicker({
                 width={110}
                 className={cn(
                   "h-11 w-8 rounded-md border-2 md:h-[3.75rem] md:w-11",
-                  active ? "border-action ring-2 ring-action" : "border-line",
+                  active ? "border-pick ring-2 ring-pick" : "border-line",
                 )}
               />
               <span className={cn("line-clamp-2 w-full min-w-0 text-center text-micro leading-tight text-balance break-words hyphens-auto md:text-fine", active ? "font-extrabold" : "font-bold text-muted")}>

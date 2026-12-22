@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
+import { PACIFIC_ZONE } from "@/lib/pacific";
+import { Hyphenated } from "@/app/components/ui/Hyphenated";
+import { JumpRow } from "@/app/components/ui/JumpRow";
+import { JumpSpy } from "@/app/components/ui/JumpSpy";
 import type { ReactNode } from "react";
-import { ChevronDown, ListOrdered } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
-import { LeafHeading, Markdown, Tag, TONE_CLASS, type LeafTone } from "@/app/components/ui";
+import { Markdown, Tag, TONE_CLASS, type LeafTone } from "@/app/components/ui";
+import { cn } from "@/lib/cn";
 import { QaFilter } from "./QaFilter";
 import type { Locale } from "@/i18n/locales";
 import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { localize } from "@/lib/localize";
 import { faqPageData, plainText, splitFaq, splitQa, tableOfContents } from "@/lib/markdown";
-import type { FaqItem, FaqSection, QaSplit } from "@/lib/markdown";
+import type { FaqItem, FaqSection, QaSplit, TocEntry } from "@/lib/markdown";
 import {
   absoluteUrl,
   alternatesFor,
@@ -105,7 +110,7 @@ function FaqBlock({ faq }: { faq: FaqSection }) {
 function QaBlock({ qa, filter }: { qa: QaSplit; filter: ReactNode }) {
   return (
     <>
-      {qa.before && <Markdown className="mt-6">{qa.before}</Markdown>}
+      {qa.before && <Markdown className="prose-wide mt-6">{qa.before}</Markdown>}
       {filter}
       <div id="qa-list">
         {qa.sections.map((section) => (
@@ -130,6 +135,7 @@ export async function WrittenArticle({
   words,
   heading,
   lead,
+  appendix,
   tone = "starsea",
   trimBody,
 }: {
@@ -140,6 +146,7 @@ export async function WrittenArticle({
   words: { noBody: string; footer: string; edit: string };
   heading?: string;
   lead?: ReactNode;
+  appendix?: { toc: TocEntry[]; node: ReactNode } | null;
   tone?: LeafTone;
   trimBody?: (markdown: string) => string;
 }) {
@@ -152,14 +159,14 @@ export async function WrittenArticle({
   const summary = localize(page.description, locale);
   const written = localize(page.notes, locale);
   const body = trimBody ? trimBody(written) : written;
-  const toc = tableOfContents(body);
+  const toc = [...tableOfContents(body), ...(appendix?.toc ?? [])];
   const { before, faq, after } = splitFaq(body);
   const qa = faq ? null : splitQa(body);
   const qaTotal = qa?.sections.reduce((sum, section) => sum + section.items.length, 0) ?? 0;
   const faqItems = faq?.items ?? qa?.sections.flatMap((section) => section.items) ?? [];
   const showToc = toc.length > 2;
   const day = (iso: string) =>
-    format.dateTime(new Date(iso), { dateStyle: "long", timeZone: "UTC" });
+    format.dateTime(new Date(iso), { dateStyle: "long", timeZone: PACIFIC_ZONE });
   const data = [
     {
       "@context": "https://schema.org",
@@ -207,89 +214,113 @@ export async function WrittenArticle({
     />
   ) : faq ? (
     <>
-      {before && <Markdown className="mt-6">{before}</Markdown>}
+      {before && <Markdown className="prose-wide mt-6">{before}</Markdown>}
       <FaqBlock faq={faq} />
-      {after && <Markdown className="mt-8">{after}</Markdown>}
+      {after && <Markdown className="prose-wide mt-8">{after}</Markdown>}
     </>
   ) : body ? (
-    <Markdown className="mt-6">{body}</Markdown>
+    <Markdown className="prose-wide mt-6">{body}</Markdown>
   ) : (
     <p className="mt-6 text-muted">{words.noBody}</p>
   );
 
   return (
-    <article className={`sheet ${TONE_CLASS[tone]} p-4 sm:p-[1.625rem]`}>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
-      <p className="flex flex-wrap gap-x-2 text-small">
-        {trail.map((crumb, index) => (
-          <span key={crumb.path} className="flex gap-x-2">
-            {index > 0 && <span aria-hidden>›</span>}
-            <Link href={crumb.path} className="link">
-              {crumb.name}
-            </Link>
-          </span>
-        ))}
-      </p>
-      <header className="mt-2 max-w-[46rem]">
-        <h1 className="text-balance">{name}</h1>
-        {summary && <p className="mt-3 max-w-measure text-lead">{summary}</p>}
-        <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-small text-muted">
-          {tag && <Tag>{tag}</Tag>}
-          <span>{t("guides.updated", { date: day(page.updatedAt) })}</span>
-          {page.authors.length > 0 && <span>{t("guides.by", { names: page.authors.join(", ") })}</span>}
-          <SharePage title={name} />
-        </div>
-      </header>
-
-      {lead}
-      <div
-        className={
-          showToc
-            ? "lg:grid lg:grid-cols-[minmax(0,var(--measure))_16rem] lg:items-start lg:gap-12 lg:[--measure:36em]"
-            : undefined
-        }
-      >
-        {showToc && (
-          <nav
-            id="contents"
-            aria-labelledby="toc-heading"
-            className="panel mt-6 max-w-measure scroll-mt-20 lg:sticky lg:top-24 lg:order-last lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto"
-          >
-            <LeafHeading id="toc-heading" title={t("guides.contents")} tone={tone} className="mb-2" />
-            <ol className="flex list-decimal flex-col pl-5 text-small">
-              {toc.map((entry, index) => (
-                <li key={`${entry.id}-${index}`}>
-                  <a href={`#${entry.id}`} className="link inline-flex min-h-11 items-center lg:min-h-8">
-                    {entry.title}
-                  </a>
-                </li>
-              ))}
+      <div className={cn("band-night", TONE_CLASS[tone])}>
+        <div className="container-page pt-1 pb-6 sm:pb-7">
+          <nav aria-label={t("detail.breadcrumb")} className="text-small text-muted">
+            <ol className="flex flex-wrap items-center gap-x-2">
+              {trail.map((crumb, index) => {
+                const last = index === trail.length - 1;
+                return (
+                  <li key={crumb.path} className={cn("flex items-center gap-x-2", !last && "max-sm:hidden")}>
+                    {index > 0 && (
+                      <span aria-hidden className="max-sm:hidden">
+                        /
+                      </span>
+                    )}
+                    <Link
+                      href={crumb.path}
+                      className={cn(
+                        "inline-flex min-h-11 items-center font-semibold no-underline hover:underline",
+                        last && "max-sm:before:mr-2 max-sm:before:text-[1.5rem] max-sm:before:leading-none max-sm:before:content-['‹']",
+                      )}
+                    >
+                      {crumb.name}
+                    </Link>
+                  </li>
+                );
+              })}
             </ol>
           </nav>
-        )}
-        <div className="min-w-0">
-          {content}
-          {showToc && (
-            <a
-              href="#contents"
-              className="sticky bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+1.75rem)] z-20 mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-line-strong bg-paper px-4 font-display text-small font-extrabold text-ink shadow-[0_3px_0_var(--edge)] lg:hidden"
-            >
-              <ListOrdered aria-hidden className="size-4" strokeWidth={2.6} />
-              {t("guides.contents")}
-            </a>
-          )}
+          <header className="mt-1">
+            <h1 className="max-w-[60rem] text-balance md:text-[clamp(2rem,3.6vw,2.75rem)] md:leading-[1.12]"><Hyphenated>{name}</Hyphenated></h1>
+            <div className="mt-3 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+              {summary && <p className="max-w-[44rem] flex-1 basis-80 text-small text-muted sm:text-base">{summary}</p>}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-small text-muted">
+                {tag && <Tag>{tag}</Tag>}
+                <span>{t("guides.updated", { date: day(page.updatedAt) })}</span>
+                {page.authors.length > 0 && <span>{t("guides.by", { names: page.authors.join(", ") })}</span>}
+                <SharePage title={name} />
+              </div>
+            </div>
+          </header>
         </div>
       </div>
+      <div className={cn("container-page", TONE_CLASS[tone])}>
+        <article
+          className={cn(
+            "pb-10 lg:[--measure:45em]",
+            showToc
+              ? "xl:grid xl:grid-cols-[minmax(0,1fr)_clamp(16rem,24%,20rem)] xl:gap-x-16"
+              : "mx-auto max-w-[56rem]",
+          )}
+        >
+          {showToc && (
+            <>
+              <JumpRow
+                label={t("guides.contents")}
+                chips={toc.map((entry) => ({ id: entry.id, label: entry.title }))}
+                className="xl:hidden"
+              />
+              <nav
+                id="contents"
+                aria-labelledby="toc-heading"
+                className="guide-toc hidden xl:sticky xl:top-[calc(var(--spacing-header)+1rem)] xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mt-6 xl:block xl:max-h-[calc(100svh-var(--spacing-header)-2rem)] xl:self-start xl:overflow-y-auto"
+              >
+                <h2 id="toc-heading" className="mb-3 text-headline">
+                  {t("guides.contents")}
+                </h2>
+                <ol className="flex flex-col">
+                  {toc.map((entry, index) => (
+                    <li key={`${entry.id}-${index}`} className="shrink-0">
+                      <a href={`#${entry.id}`}>{entry.title}</a>
+                    </li>
+                  ))}
+                </ol>
+                <JumpSpy ids={toc.map((entry) => entry.id)} />
+              </nav>
+            </>
+          )}
 
-      <footer className="mt-10 flex flex-wrap gap-x-5 gap-y-1 border-t-[3px] border-panel-edge pt-4 text-small">
-        <span className="text-muted">{words.footer}</span>
-        <Link href={`/contribute/edit?entry=${encodeURIComponent(page.id)}`} rel="nofollow" prefetch={false} className="link">
-          {words.edit}
-        </Link>
-        <Link href={`/contribute/history?entry=${encodeURIComponent(page.id)}`} rel="nofollow" prefetch={false} className="link">
-          {t("guides.history")}
-        </Link>
-      </footer>
-    </article>
+          {lead && <div className="min-w-0 pt-6 xl:col-start-1 xl:row-start-1">{lead}</div>}
+          <div className="min-w-0 xl:col-start-1 xl:row-start-2">
+            {content}
+            {appendix?.node}
+          </div>
+
+          <footer className="mt-10 flex flex-wrap gap-x-5 gap-y-1 border-t border-line-strong pt-4 text-small xl:col-span-full xl:row-start-3">
+            <span className="text-muted">{words.footer}</span>
+            <Link href={`/contribute/edit?entry=${encodeURIComponent(page.id)}`} rel="nofollow" prefetch={false} className="link inline-flex min-h-11 items-center sm:min-h-0">
+              {words.edit}
+            </Link>
+            <Link href={`/contribute/history?entry=${encodeURIComponent(page.id)}`} rel="nofollow" prefetch={false} className="link inline-flex min-h-11 items-center sm:min-h-0">
+              {t("guides.history")}
+            </Link>
+          </footer>
+        </article>
+      </div>
+    </>
   );
 }

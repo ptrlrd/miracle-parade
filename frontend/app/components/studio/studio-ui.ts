@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 export function stageButton(active = false, extra?: string): string {
   return cn(
-    "relative inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-2 transition-[background-color,border-color,transform] duration-150 active:scale-95 disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100",
+    "relative inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl border-2 transition-[background-color,border-color,transform] duration-150 active:scale-95 disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100",
     active
       ? "border-action-press bg-action text-action-ink"
       : "border-line bg-chip text-ink hover:border-line-strong",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { faqPageData, guideImageSrc, headingId, splitFaq, splitQa, splitSections, tableOfContents } from "./markdown";
+import { faqPageData, isInternalHref, isSafeHref, splitIdMarker, guideImageSrc, headingId, plainText, splitFaq, splitQa, splitSections, tableOfContents } from "./markdown";
 
 describe("markdown helpers", () => {
   it("shows only guide pictures hosted on our own CDN", () => {
@@ -9,6 +9,22 @@ describe("markdown helpers", () => {
     expect(guideImageSrc("https://cdn.miracleparade.com/icons/currency/dough.webp")).toBeNull();
     expect(guideImageSrc("https://cdn.miracleparade.com/icons/guides/../x.png")).toBeNull();
     expect(guideImageSrc("https://cdn.miracleparade.com/icons/guides/a.gif")).toBeNull();
+    const base = "https://cdn.miracleparade.com/icons/guides/";
+    for (const bad of [
+      "%2e%2e/currency/dough.webp",
+      ".%2e/currency/dough.webp",
+      "/evil.example/x.webp",
+      "a//b.webp",
+      "a/./b.webp",
+      "a\\b.webp",
+      "a/b.webp?x=1",
+      "a/b.webp#x",
+      "A/b.webp",
+      "a/b_c.webp",
+    ]) {
+      expect(guideImageSrc(base + bad)).toBeNull();
+    }
+    expect(guideImageSrc(base + "season-of-snowfall/day-1.webp")).toBe(base + "season-of-snowfall/day-1.webp");
   });
 
   it("makes anchors from headings, Japanese included", () => {
@@ -57,7 +73,7 @@ describe("markdown helpers", () => {
       "",
       "### When does it **open**?",
       "",
-      "At [level 23](/data/luca-arbor).",
+      "At [level 23](/neighbors#planner).",
       "",
       "- One",
       "- Two",
@@ -86,7 +102,7 @@ describe("markdown helpers", () => {
         items: [
           {
             question: "When does it open?",
-            answer: "At [level 23](/data/luca-arbor).\n\n- One\n- Two",
+            answer: "At [level 23](/neighbors#planner).\n\n- One\n- Two",
           },
           { question: "Is it free?", answer: "Yes.\n\n#### Detail\n\nAlways." },
         ],
@@ -128,9 +144,16 @@ describe("markdown helpers", () => {
     expect(split.after).toBe("## Questions\n\n### Later?\n\nNo.");
   });
 
+  it("keeps picture syntax out of plain text and FAQ data", () => {
+    const picture = "![Plan](https://cdn.miracleparade.com/icons/guides/a/b.webp)";
+    expect(plainText(`Intro\n\n${picture}\n\nSee [the table](/gallery/x).`)).toBe("Intro See the table.");
+    const data = faqPageData([{ question: "How?", answer: `${picture}\n\nPlace it.` }]);
+    expect(data.mainEntity[0].acceptedAnswer.text).toBe("Place it.");
+  });
+
   it("builds FAQPage data with plain-text answers", () => {
     expect(
-      faqPageData([{ question: "When?", answer: "At **dawn**, see [the table](/data/x).\n\n- Daily" }]),
+      faqPageData([{ question: "When?", answer: "At **dawn**, see [the table](/gallery/x).\n\n- Daily" }]),
     ).toEqual({
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -155,5 +178,42 @@ describe("markdown helpers", () => {
     ]);
     expect(split?.sections[0].items[0]).toEqual({ question: "Question 1?", answer: "Answer 1." });
     expect(splitQa(questions.slice(0, 3).join("\n"))).toBeNull();
+  });
+});
+
+describe("custom heading ids", () => {
+  it("uses a trailing id as the anchor and drops it from the title", () => {
+    expect(tableOfContents("## Fishing tips {#fish-tips}\n\n## Plain heading")).toEqual([
+      { id: "fish-tips", title: "Fishing tips" },
+      { id: "plain-heading", title: "Plain heading" },
+    ]);
+    expect(splitSections("## Bugs {#insects}\n\nText").sections[0]).toMatchObject({ id: "insects", title: "Bugs" });
+  });
+
+  it("splits the marker off a heading text", () => {
+    expect(splitIdMarker("Bugs {#insects}")).toEqual({ text: "Bugs", id: "insects" });
+    expect(splitIdMarker("Questions {#faq}")).toEqual({ text: "Questions", id: null });
+    expect(splitIdMarker("No marker")).toEqual({ text: "No marker", id: null });
+    expect(splitIdMarker("Middle {#a} text")).toEqual({ text: "Middle {#a} text", id: null });
+  });
+
+  it("keeps the generated anchor for the faq marker", () => {
+    expect(splitFaq("## Questions {#faq}\n\n### Q?\n\nA.").faq?.id).toBe("questions");
+    expect(splitFaq("## FAQ {#help}\n\n### Q?\n\nA.").faq?.id).toBe("help");
+  });
+});
+
+describe("link safety", () => {
+  it("treats a backslash in an address as unsafe and never internal", () => {
+    for (const href of ["/\\evil.example", "\\\\evil.example", "/guides/a\\b"]) {
+      expect(isSafeHref(href)).toBe(false);
+      expect(isInternalHref(href)).toBe(false);
+    }
+  });
+
+  it("keeps ordinary addresses as they were", () => {
+    expect(isInternalHref("/guides/fishing")).toBe(true);
+    expect(isInternalHref("//evil.example")).toBe(false);
+    expect(isSafeHref("https://example.com/a")).toBe(true);
   });
 });

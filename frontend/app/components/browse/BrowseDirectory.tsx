@@ -1,9 +1,10 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { trapTab } from "@/lib/focus-trap";
+import { BROWSE_LIST_ANCHOR, KEPT_QUERY_KEYS } from "@/lib/gallery-rules";
+import { useUrlSearch } from "@/lib/use-url-search";
 import { useLocale, useTranslations } from "next-intl";
 import {
-  Suspense,
   useCallback,
   useEffect,
   useId,
@@ -12,13 +13,13 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import { FoundCount } from "@/app/components/found";
 import { useFoundMap, useFoundReady } from "@/app/components/found/found-store";
 import { useCanTrack } from "@/app/components/account/tracking";
 import { useVisitorClock } from "@/app/components/home/clock";
 import { hourLabel } from "@/app/components/home/today";
 import {
-  Badge,
   Button,
   buttonClasses,
   iconButtonClasses,
@@ -30,6 +31,11 @@ import { HTML_LANG } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { useBrowseIndex } from "./browse-index";
+import { useFinderData } from "./finder-index";
+import { CookPanel } from "./CookPanel";
+import { changeFinder, useFinder } from "@/app/components/tools/recipe-finder-store";
+import { clearHeld } from "@/app/components/tools/RecipePicker";
+import { hasHeld, narrowByHeld } from "@/lib/recipe-cook";
 import { createSearchReporter } from "./search-report";
 import { countSearch } from "@/lib/pulse";
 import { canShowMore, listPhase, listView, nextShownCount, needsFullList } from "./browse-view";
@@ -52,9 +58,10 @@ import {
   HOUR_NOW,
   parseState,
   pickCategory,
+  pickFacet,
   pickTab,
+  canonicalSearch,
   serializeState,
-  setGrouped,
   setHour,
   setView,
   toggleFacet,
@@ -67,7 +74,14 @@ import type {
   BrowseState,
   HourFilter,
 } from "./types";
-import { TitleMark } from "@/app/components/icons/ArtMark";
+
+const ECHOED_QUERY_MAX = 40;
+
+function echoedQuery(query: string): string {
+  const text = query.trim();
+  const letters = Array.from(text);
+  return letters.length > ECHOED_QUERY_MAX ? `${letters.slice(0, ECHOED_QUERY_MAX).join("")}…` : text;
+}
 
 export interface BrowseDirectoryProps {
   listing: BrowseListing;
@@ -75,29 +89,35 @@ export interface BrowseDirectoryProps {
   title: string;
   intro: string;
   showcase?: ReactNode;
+  jump?: ReactNode;
+  below?: ReactNode;
   showcaseOnly?: boolean;
+  cook?: { finderUrl: string; open: boolean };
 }
 
+const MODE_FACET = "type";
 const URL_WRITE_DELAY = 250;
-const LOAD_AHEAD = "1200px 0px";
+const LOAD_AHEAD = "3200px 0px";
+const SETTLE_MS = 120;
+const SETTLE_PX = 120;
 const FEW_ENTRIES = 8;
+const PHONE_FIRST = 24;
 
 export function BrowseDirectory(props: BrowseDirectoryProps) {
-  return (
-    <Suspense fallback={<BrowseView {...props} search="" />}>
-      <BrowseFromUrl {...props} />
-    </Suspense>
-  );
-}
-
-function BrowseFromUrl(props: BrowseDirectoryProps) {
-  const search = useSearchParams().toString();
+  const search = useUrlSearch();
   return <BrowseView {...props} search={search} />;
 }
 
 function writeUrl(query: string) {
-  const { pathname, hash } = window.location;
-  window.history.replaceState(null, "", `${pathname}${query ? `?${query}` : ""}${hash}`);
+  const { pathname, hash, search } = window.location;
+  const params = new URLSearchParams(query);
+  const current = new URLSearchParams(search);
+  for (const key of KEPT_QUERY_KEYS) {
+    const value = current.get(key);
+    if (value) params.set(key, value);
+  }
+  const kept = params.toString();
+  window.history.replaceState(null, "", `${pathname}${kept ? `?${kept}` : ""}${hash}`);
 }
 
 function BrowseView({
@@ -106,13 +126,17 @@ function BrowseView({
   title,
   intro,
   showcase,
+  jump,
+  below,
   showcaseOnly = false,
+  cook,
   search,
 }: BrowseDirectoryProps & { search: string }) {
   const { config } = listing;
   const bs = useTranslations("browse");
   const bh = useTranslations("browseHour");
   const plate = useTranslations("plate");
+  const rf = useTranslations("recipeFinder");
   const locale = useLocale();
   const lang = HTML_LANG[locale];
   const uid = useId();
@@ -130,6 +154,11 @@ function BrowseView({
       setState(parseState(search, config));
     }
   }
+
+  useEffect(() => {
+    const canonical = canonicalSearch(search, config);
+    if (canonical !== search) writeUrl(canonical);
+  }, [search, config]);
 
   const pendingWrite = useRef<{ timer: ReturnType<typeof setTimeout>; query: string } | null>(null);
   const flush = useCallback((): string | null => {
@@ -171,7 +200,17 @@ function BrowseView({
   const canTrack = useCanTrack();
   const tracking = canTrack && !UNFOUND_SEGMENTS.includes(config.segment);
   const { index, failed, request } = useBrowseIndex(indexUrl);
-  const needsIndex = needsFullList(listing, state, config, tracking);
+  const finder = useFinder();
+  const anyHeld = cook !== undefined && Object.values(finder.held).some((qty) => qty > 0);
+  const finderData = useFinderData(cook?.finderUrl ?? "");
+  const requestFinder = finderData.request;
+  const loadFinder = useCallback(() => {
+    if (cook) requestFinder();
+  }, [cook, requestFinder]);
+  useEffect(() => {
+    if (anyHeld) loadFinder();
+  }, [anyHeld, loadFinder]);
+  const needsIndex = needsFullList(listing, state, config, tracking || anyHeld);
   const view = useMemo(
     () =>
       listView(
@@ -185,7 +224,36 @@ function BrowseView({
       ),
     [listing, index, state, config, lang, foundMap, foundReady, clockHour],
   );
-  const { everything, items, counts, total, matches } = view;
+  const { everything, counts, total } = view;
+  const picking =
+    finderData.data !== null && hasHeld(finderData.data.ingredients, finder.held, finder.mode);
+  const cooked = useMemo(
+    () =>
+      picking && finderData.data && everything
+        ? narrowByHeld(view.items, finderData.data.recipes, finderData.data.ingredients, {
+            mode: finder.mode,
+            held: finder.held,
+            counting: true,
+          })
+        : null,
+    [picking, finderData.data, everything, view.items, finder.mode, finder.held],
+  );
+  const items = cooked ? cooked.items : view.items;
+  const matches = cooked ? cooked.items.length : view.matches;
+  const notes = useMemo(() => {
+    if (!cooked || !finderData.data) return undefined;
+    const names = new Map(finderData.data.ingredients.map((item) => [item.key, item.name]));
+    const notes = new Map<string, string[]>();
+    for (const [id, missing] of cooked.missing) {
+      notes.set(
+        id,
+        missing.map(({ need }) =>
+          rf("missing", { name: need.options.map((key) => names.get(key) ?? key).join(rf("either")) }),
+        ),
+      );
+    }
+    return notes;
+  }, [cooked, finderData.data, rf]);
   const phase = listPhase(needsIndex, everything, failed);
   const waiting = phase === "waiting";
   const reporter = useMemo(
@@ -215,14 +283,33 @@ function BrowseView({
   useEffect(() => {
     const node = sentinel.current;
     if (!node || !more) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let lastY = window.scrollY;
+    const settle = () => {
+      timer = undefined;
+      const y = window.scrollY;
+      const moving = Math.abs(y - lastY) > SETTLE_PX;
+      lastY = y;
+      if (moving) {
+        timer = setTimeout(settle, SETTLE_MS);
+        return;
+      }
+      if (node.getBoundingClientRect().top <= window.innerHeight) return;
+      flushSync(showMore);
+    };
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) showMore();
+        if (!entries.some((entry) => entry.isIntersecting) || timer !== undefined) return;
+        lastY = window.scrollY;
+        timer = setTimeout(settle, SETTLE_MS);
       },
       { rootMargin: LOAD_AHEAD },
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      clearTimeout(timer);
+    };
   }, [more, showMore]);
   const sort = config.sorts.find((s) => s.key === state.sort) ?? config.sorts[0];
   const compact = total < FEW_ENTRIES && !state.q.trim();
@@ -256,11 +343,23 @@ function BrowseView({
   const onHour = (hour: HourFilter) => commit(setHour(state, hour));
   const onClearFacet = (facet: string) => commit(clearFacet(state, facet));
   const onClearAll = () => commit(clearFilters(state));
+  const onClearCook = () =>
+    finderData.data
+      ? clearHeld(finderData.data.ingredients, finder.mode)
+      : changeFinder(() => ({ held: {} }));
   const bar = config.bar;
   const selection = barSelection(state, config);
+  const byTab = bar !== undefined && (state.grouped || state.sort === config.sorts[0]?.key);
   const groups = useMemo(
-    () => (bar && state.grouped ? groupByTab(visible, config, counts) : null),
-    [bar, state.grouped, visible, config, counts],
+    () => (byTab ? groupByTab(visible, config, counts) : null),
+    [byTab, visible, config, counts],
+  );
+  const [phoneOpen, setPhoneOpen] = useState<string | null>(null);
+  const phoneLimit = bar && phoneOpen !== stateKey ? PHONE_FIRST : null;
+  const phoneMore = phoneLimit !== null && visible.length > phoneLimit;
+  const groupStarts = useMemo(
+    () => (groups ?? []).map((_, at, all) => all.slice(0, at).reduce((sum, group) => sum + group.items.length, 0)),
+    [groups],
   );
   const onSortField = (field: string) => {
     const next = nextSortForField(config, state.sort, field);
@@ -285,27 +384,78 @@ function BrowseView({
   );
 
   return (
-    <div className="container-page pt-5 sm:pt-8">
-      <div className={cn("sheet flex flex-col gap-4 p-3.5 sm:p-[1.625rem]", SECTION_CLASS[config.segment])}>
-        <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2.5">
-              <TitleMark name={config.segment} />
-              <h1>{title}</h1>
-            </div>
-            <p className="mt-2 max-w-measure text-small sm:text-base">{intro}</p>
-          </div>
-          <p role="status" className="flex shrink-0 flex-wrap items-center gap-1.5 text-small">
-            <Badge className="px-2.5 py-0.5 text-small">{countText}</Badge>
-            {tracking && (
-              <Badge className="px-2.5 py-0.5 text-small">
-                <FoundCount ids={shownIds} /> {plate("foundLabel")}
-              </Badge>
+    <>
+      <div className={cn("band-night", SECTION_CLASS[config.segment])}>
+        <div className="container-page pb-6 pt-4 sm:pt-6 sm:pb-8">
+          <div className="grid gap-x-10 gap-y-3 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,32.5rem)] lg:items-end">
+            <header className="min-w-0">
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h1>{title}</h1>
+                <p role="status" className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-small font-semibold text-muted">
+                  <span>{countText}</span>
+                  {tracking && (
+                    <span>
+                      <FoundCount ids={shownIds} /> {plate("foundLabel")}
+                    </span>
+                  )}
+                </p>
+              </div>
+              <p className="mt-2 max-w-measure text-small text-muted max-sm:sr-only sm:text-base">{intro}</p>
+            </header>
+            {!showcaseOnly && !compact && (
+              <div onFocusCapture={intent} onPointerDownCapture={intent} className="on-sheet relative min-w-0 rounded-ctl">
+                <SearchIcon className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
+                <input
+                  ref={searchInput}
+                  type="search"
+                  value={state.q}
+                  onChange={(event) => commit({ ...state, q: event.target.value }, { defer: true })}
+                  placeholder={config.searchPlaceholder}
+                  aria-label={bs("searchLabel")}
+                  autoComplete="off"
+                  spellCheck={false}
+                  enterKeyHint="search"
+                  className={cn(
+                    inputClasses(),
+                    state.q ? "pr-11" : "pr-3",
+                    "pl-10 [&::-webkit-search-cancel-button]:appearance-none",
+                  )}
+                />
+                {state.q && (
+                  <button
+                    type="button"
+                    aria-label={bs("clearSearch")}
+                    onClick={() => {
+                      commit({ ...state, q: "" });
+                      searchInput.current?.focus();
+                    }}
+                    className="absolute top-1/2 right-0 inline-flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-ctl text-ink hover:bg-peach"
+                  >
+                    <CloseIcon />
+                  </button>
+                )}
+              </div>
             )}
-          </p>
-        </header>
-
+          </div>
+        </div>
+      </div>
+      {jump}
+      <div className={cn("container-page flex flex-col gap-4 py-5 sm:py-6", SECTION_CLASS[config.segment])}>
         {showcase}
+
+        {cook && !showcaseOnly && !compact && (
+          <CookPanel
+            data={finderData.data}
+            failed={finderData.failed}
+            openByDefault={cook.open}
+            picked={picking || (anyHeld && finderData.data === null)}
+            summary={cooked ? { ready: cooked.ready, almost: cooked.almost } : null}
+            onMode={(mode) => commit(pickFacet(state, MODE_FACET, mode))}
+            onClear={onClearCook}
+            onRetry={finderData.request}
+            onOpen={loadFinder}
+          />
+        )}
 
         {showcaseOnly ? null : compact ? (
           <div className="flex justify-end">
@@ -319,65 +469,26 @@ function BrowseView({
         <div
           onFocusCapture={intent}
           onPointerDownCapture={intent}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex"
+          className="flex items-center gap-2 lg:justify-end"
         >
-          <div className="relative min-w-0 sm:flex-1">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
-            <input
-              ref={searchInput}
-              type="search"
-              value={state.q}
-              onChange={(event) => commit({ ...state, q: event.target.value }, { defer: true })}
-              placeholder={config.searchPlaceholder}
-              aria-label={bs("searchLabel")}
-              autoComplete="off"
-              spellCheck={false}
-              enterKeyHint="search"
-              className={cn(
-                inputClasses(),
-                state.q ? "pr-11" : "pr-3",
-                "pl-10 [&::-webkit-search-cancel-button]:appearance-none",
-              )}
-            />
-            {state.q && (
-              <button
-                type="button"
-                aria-label={bs("clearSearch")}
-                onClick={() => {
-                  commit({ ...state, q: "" });
-                  searchInput.current?.focus();
-                }}
-                className="absolute top-1/2 right-1 inline-flex size-9 -translate-y-1/2 before:absolute before:-inset-1 before:content-[''] cursor-pointer items-center justify-center rounded-full text-ink hover:bg-raise"
-              >
-                <CloseIcon />
-              </button>
-            )}
-          </div>
-
-          <ViewToggle
-            view={state.view}
-            line={config.layout === "line"}
-            onChange={(view) => commit(setView(state, view))}
-          />
-
-          <div className="col-span-2 flex items-center gap-2 sm:contents">
+          <div className="contents">
             {canFilter && (
             <button
               type="button"
               onClick={() => sheet.current?.showModal()}
-              className={cn(buttonClasses({ variant: "secondary" }), "lg:hidden")}
+              className={cn(buttonClasses({ variant: "secondary" }), "min-w-0 flex-1 lg:hidden")}
             >
               <FilterIcon />
               {bs("filters")}
               {filterCount > 0 && (
-                <span className="inline-flex min-w-5 justify-center rounded-full bg-action px-1.5 text-fine leading-5 font-extrabold text-action-ink tabular-nums">
+                <span className="inline-flex min-w-5 justify-center rounded-tag bg-action px-1.5 text-fine leading-5 font-extrabold text-action-ink tabular-nums">
                   {filterCount}
                 </span>
               )}
             </button>
             )}
 
-            <label className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
+            <label className="flex min-w-0 items-center gap-2 max-lg:hidden">
               <span className="sr-only text-small text-muted lg:not-sr-only">{bs("sortLabel")}</span>
               <Select
                 value={state.sort}
@@ -392,6 +503,11 @@ function BrowseView({
               </Select>
             </label>
           </div>
+          <ViewToggle
+            view={state.view}
+            line={config.layout === "line"}
+            onChange={(view) => commit(setView(state, view))}
+          />
         </div>
         )}
 
@@ -403,11 +519,8 @@ function BrowseView({
               category={selection.category}
               tabs={selection.tabs}
               counts={counts}
-              grouped={state.grouped}
-              canGroup
               onCategory={(category) => commit(pickCategory(state, config, category))}
               onTab={(tab) => commit(pickTab(state, config, tab))}
-              onGrouped={(grouped) => commit(setGrouped(state, grouped))}
             />
           </div>
         )}
@@ -488,33 +601,44 @@ function BrowseView({
         {showcaseOnly ? null : empty ? (
           <div className="panel flex flex-col items-start gap-2 py-6">
             <h2 className="text-subhead">{bs("emptyTitle")}</h2>
-            <p>{bs("emptyBody")}</p>
+            <p>{cooked ? rf("cook.noneBody") : bs("emptyBody")}</p>
             <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
               {filtered && (
                 <Button variant="primary" onClick={onClearAll}>
                   {bs("clearAll")}
                 </Button>
               )}
+              {cooked && (
+                <Button variant={filtered ? "secondary" : "primary"} onClick={onClearCook}>
+                  {rf("clearIngredients")}
+                </Button>
+              )}
               {state.q.trim() && (
                 <button
                   type="button"
                   onClick={() => openSearch({ seed: state.q.trim() })}
-                  className="link inline-flex min-h-11 cursor-pointer items-center font-extrabold"
+                  className="link inline-flex min-h-11 min-w-0 max-w-full cursor-pointer items-center text-left font-extrabold [overflow-wrap:anywhere]"
                 >
-                  {bs("searchWiki", { q: state.q.trim() })}
+                  {bs("searchWiki", { q: echoedQuery(state.q) })}
                 </button>
               )}
             </div>
           </div>
         ) : (
           <div
+            id={BROWSE_LIST_ANCHOR}
             aria-busy={waiting}
-            className={cn("flex flex-col gap-4 transition-opacity", waiting && "opacity-60")}
+            className={cn("flex scroll-mt-20 flex-col gap-4 transition-opacity", waiting && "opacity-60")}
           >
             <LinkPreviewContext value={linkHandlersFor}>
               {groups ? (
-                groups.map((group) => (
-                  <section key={group.tab} aria-labelledby={`${uid}-group-${group.tab}`} className="flex flex-col gap-2.5">
+                groups.map((group, at) => (
+                  <section
+                    key={group.tab}
+                    aria-labelledby={`${uid}-group-${group.tab}`}
+                    {...(phoneLimit !== null && groupStarts[at] >= phoneLimit ? { "data-phone-hidden": "" } : {})}
+                    className="flex flex-col gap-2.5"
+                  >
                     <h2 id={`${uid}-group-${group.tab}`} className="flex items-baseline gap-2 text-subhead">
                       {group.label}
                       <span className="text-small font-bold text-muted tabular-nums">{group.count}</span>
@@ -526,9 +650,17 @@ function BrowseView({
                         handlersFor={handlersFor}
                         sort={sort}
                         onSort={onSortField}
+                        notes={notes}
+                        phoneFrom={phoneLimit === null ? undefined : phoneLimit - groupStarts[at]}
                       />
                     ) : (
-                      <BrowseGrid items={group.items} config={config} handlersFor={handlersFor} />
+                      <BrowseGrid
+                        items={group.items}
+                        config={config}
+                        handlersFor={handlersFor}
+                        notes={notes}
+                        phoneFrom={phoneLimit === null ? undefined : phoneLimit - groupStarts[at]}
+                      />
                     )}
                   </section>
                 ))
@@ -539,14 +671,34 @@ function BrowseView({
                   handlersFor={handlersFor}
                   sort={sort}
                   onSort={onSortField}
+                  notes={notes}
+                  phoneFrom={phoneLimit ?? undefined}
                 />
               ) : config.layout === "line" ? (
                 <StarseaLine items={visible} config={config} handlersFor={handlersFor} />
               ) : (
-                <BrowseGrid items={visible} config={config} handlersFor={handlersFor} />
+                <BrowseGrid
+                  items={visible}
+                  config={config}
+                  handlersFor={handlersFor}
+                  notes={notes}
+                  phoneFrom={phoneLimit ?? undefined}
+                />
+              )}
+              {phoneMore && (
+                <div data-phone-more className="flex justify-center pt-1 sm:hidden">
+                  <Button variant="secondary" onClick={() => setPhoneOpen(stateKey)}>
+                    {bs("showPhoneMore", { count: visible.length - PHONE_FIRST })}
+                  </Button>
+                </div>
+              )}
+              {phoneMore && (
+                <noscript>
+                  <style>{"[data-phone-hidden]{display:revert!important}[data-phone-more]{display:none!important}"}</style>
+                </noscript>
               )}
               {more && (
-                <div ref={sentinel} className="flex justify-center pt-1">
+                <div ref={sentinel} className={cn("flex justify-center pt-1", phoneMore && "max-sm:hidden")}>
                   <Button variant="secondary" onClick={showMore}>
                     {bs("showMore", { count: matches - count })}
                   </Button>
@@ -555,11 +707,14 @@ function BrowseView({
             </LinkPreviewContext>
           </div>
         )}
+
+        {below}
       </div>
 
       <dialog
         ref={sheet}
         aria-labelledby={`${uid}sheet-title`}
+        onKeyDown={(event) => trapTab(event, sheet.current)}
         onFocusCapture={intent}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
@@ -580,6 +735,16 @@ function BrowseView({
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
+          <label className="mb-4 flex items-center justify-between gap-3 text-small font-bold">
+            {bs("sortLabel")}
+            <Select value={state.sort} onChange={(event) => commit({ ...state, sort: event.target.value })}>
+              {config.sorts.map((option) => (
+                <option key={option.key} value={option.key}>
+                  {option.label}
+                </option>
+              ))}
+            </Select>
+          </label>
           {facetPanel("sheet")}
         </div>
         <div className="flex items-center gap-2 border-t-2 border-panel px-4 pt-3 pb-4">
@@ -594,7 +759,7 @@ function BrowseView({
       </dialog>
 
       <HoverPreview active={active} config={config} />
-    </div>
+    </>
   );
 }
 
@@ -604,7 +769,7 @@ function ActiveChip({ label, onRemove }: { label: string; onRemove: () => void }
     <button
       type="button"
       onClick={onRemove}
-      className="inline-flex min-h-8 max-w-60 cursor-pointer items-center gap-1.5 rounded-full border-2 border-action-press bg-action py-0.5 pr-2 pl-2.5 text-fine font-extrabold text-action-ink transition-[filter] duration-150 hover:brightness-105"
+      className="inline-flex min-h-8 max-w-60 cursor-pointer items-center gap-1.5 rounded-ctl bg-pick py-0.5 pr-2 pl-2.5 text-fine font-bold text-pick-ink transition-colors duration-150 hover:bg-muted"
     >
       <span className="truncate">{label}</span>
       <CloseIcon width="12" height="12" />

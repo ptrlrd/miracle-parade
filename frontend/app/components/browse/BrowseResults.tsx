@@ -2,11 +2,13 @@
 
 import { Fragment, useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { keepClosingQuote } from "@/lib/closing-quote";
 import { FoundToggle } from "@/app/components/found";
 import {
   IconTile,
   MarkGlyph,
   Rarity,
+  Tag,
   type MarkGlyphName,
 } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -21,6 +23,21 @@ interface ResultsProps {
   items: BrowseCard[];
   config: BrowseConfig;
   handlersFor: (item: BrowseCard) => PreviewHandlers;
+  notes?: ReadonlyMap<string, readonly string[]>;
+  phoneFrom?: number;
+}
+
+function Notes({ notes, className }: { notes: readonly string[] | undefined; className?: string }) {
+  if (!notes || notes.length === 0) return null;
+  return (
+    <span className={cn("flex flex-col items-start gap-1", className)}>
+      {notes.map((note) => (
+        <Tag key={note} wrap className="bg-tag-warning text-tag-warning-ink">
+          {note}
+        </Tag>
+      ))}
+    </span>
+  );
 }
 
 export function TileFacts({ item, config }: { item: BrowseCard; config: BrowseConfig }) {
@@ -112,12 +129,14 @@ export function EntityTile({
   handlers,
   labels = new Set(),
   eager = false,
+  notes,
 }: {
   item: BrowseCard;
   config: BrowseConfig;
   handlers: PreviewHandlers;
   labels?: ReadonlySet<string>;
   eager?: boolean;
+  notes?: readonly string[];
 }) {
   const bs = useTranslations("browse");
   const { label, rest } = splitName(item.name, labels);
@@ -129,13 +148,13 @@ export function EntityTile({
       eager={eager}
       size="fill"
       round={false}
-      className="aspect-[16/11]! [&>svg]:size-auto! [&>svg]:h-[82%]!"
+      className="aspect-[16/11]! border-transparent! bg-transparent! [&>svg]:size-auto! [&>svg]:h-[82%]!"
     />
   );
   return (
-    <div className="tile tile-lift relative flex h-full min-w-0 flex-col p-2 sm:p-2.5">
-      {icon}
-      <div className="flex flex-1 flex-col gap-0.5 px-1 pt-2 pb-0.5">
+    <div className="relative flex h-full min-w-0 flex-col">
+      <div className="border-b-[7px] border-peach-deep pb-1">{icon}</div>
+      <div className="flex flex-1 flex-col gap-0.5 px-1 pt-3 pb-0.5">
         {entryNumber !== null && (
           <span className="text-micro font-bold text-muted tabular-nums">
             {bs("entryNumber", { number: entryNumber })}
@@ -151,14 +170,15 @@ export function EntityTile({
           {...mainLinkProps(handlers)}
           aria-label={label ? item.name : undefined}
           title={label ? item.name : undefined}
-          className="tile-name line-clamp-2 rounded-[4px] font-display text-lead leading-[1.15] font-extrabold text-ink outline-offset-4 after:absolute after:inset-0 after:rounded-panel"
+          className="tile-name line-clamp-2 h-[2lh] overflow-hidden rounded-[4px] font-display text-lead leading-[1.15] font-semibold text-ink no-underline outline-offset-4 after:absolute after:inset-0 after:rounded-panel hover:underline"
         >
-          {rest}
+          {keepClosingQuote(rest)}
         </Link>
         {item.rarity !== undefined && <Rarity rarity={item.rarity} className="my-0.5 self-start" />}
         <div className="text-fine text-muted">
           <TileFacts item={item} config={config} />
         </div>
+        <Notes notes={notes} className="mt-1" />
       </div>
       <FoundToggle
         id={item.id}
@@ -172,18 +192,23 @@ export function EntityTile({
 
 const FIRST_ROW = 6;
 
-export function BrowseGrid({ items, config, handlersFor }: ResultsProps) {
+function phoneMark(index: number, phoneFrom: number | undefined) {
+  return phoneFrom !== undefined && index >= phoneFrom ? { "data-phone-hidden": "" } : {};
+}
+
+export function BrowseGrid({ items, config, handlersFor, notes, phoneFrom }: ResultsProps) {
   const labels = useMemo(() => commonLabels(items), [items]);
   return (
     <ul className="tile-grid">
       {items.map((item, index) => (
-        <li key={item.id} data-preview-anchor className="min-w-0">
+        <li key={item.id} data-preview-anchor {...phoneMark(index, phoneFrom)} className="min-w-0">
           <EntityTile
             item={item}
             config={config}
             handlers={handlersFor(item)}
             labels={labels}
             eager={index < FIRST_ROW}
+            notes={notes?.get(item.id)}
           />
         </li>
       ))}
@@ -240,6 +265,8 @@ export function BrowseTable({
   handlersFor,
   sort,
   onSort,
+  notes,
+  phoneFrom,
 }: ResultsProps & { sort: BrowseSort | undefined; onSort: (field: string) => void }) {
   const bs = useTranslations("browse");
   const ariaSort = (field: string | undefined) =>
@@ -293,12 +320,12 @@ export function BrowseTable({
           </tr>
         </thead>
         <tbody>
-          {items.map((item) => {
+          {items.map((item, index) => {
             const second = stacked.filter((column) => applies(item.fields[column.field]));
             const inline = second.filter((column) => !ownLine(item.fields[column.field]));
             const long = second.filter((column) => ownLine(item.fields[column.field]));
             return (
-              <tr key={item.id} {...handlersFor(item)}>
+              <tr key={item.id} {...handlersFor(item)} {...phoneMark(index, phoneFrom)}>
                 <td className="p-0! align-top md:align-middle">
                   <FoundToggle id={item.id} kind={item.kind} name={item.name} />
                 </td>
@@ -332,6 +359,7 @@ export function BrowseTable({
                       ))}
                     </div>
                   )}
+                  <Notes notes={notes?.get(item.id)} className="relative pb-1.5 pl-[2.875rem]" />
                   {long.map((column) => (
                     <div
                       key={column.field}

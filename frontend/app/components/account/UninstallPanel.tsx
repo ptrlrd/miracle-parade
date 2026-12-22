@@ -87,7 +87,7 @@ export function UninstallPanel() {
                 {REASONS.map((reason) => (
                   <li
                     key={reason}
-                    className="flex justify-between gap-3 border-b-2 border-dashed border-rule py-1"
+                    className="flex justify-between gap-3 border-b border-rule py-1"
                   >
                     <span>{u(`reasons.${reason}`)}</span>
                     <span className="font-bold tabular-nums">
@@ -103,7 +103,7 @@ export function UninstallPanel() {
                 {RETURNS.map((answer) => (
                   <li
                     key={answer}
-                    className="flex justify-between gap-3 border-b-2 border-dashed border-rule py-1"
+                    className="flex justify-between gap-3 border-b border-rule py-1"
                   >
                     <span>{u(`return.${answer}`)}</span>
                     <span className="font-bold tabular-nums">
@@ -120,7 +120,7 @@ export function UninstallPanel() {
               {data.recent.map((row) => (
                 <li
                   key={row.id}
-                  className="flex flex-col gap-1 border-b-2 border-dashed border-rule py-2.5 text-small"
+                  className="flex flex-col gap-1 border-b border-rule py-2.5 text-small"
                 >
                   <p className="text-fine text-muted">
                     {format.dateTime(new Date(row.createdAt), {

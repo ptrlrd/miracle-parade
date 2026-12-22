@@ -13,7 +13,7 @@ import { localize } from "@/lib/localize";
 import type { Localized } from "@/types/game-data";
 
 export const textareaClasses =
-  "block w-full min-w-0 rounded-ctl border-2 border-line bg-paper px-4 py-2.5 text-base text-ink transition-colors duration-150 placeholder:text-muted hover:border-line-strong sm:text-small";
+  "block w-full min-w-0 rounded-ctl border border-line-strong bg-paper px-4 py-2.5 text-base text-ink transition-colors duration-150 placeholder:text-muted hover:border-line-strong sm:text-small";
 
 export function Notice({
   tone = "info",
@@ -103,7 +103,7 @@ export function StatusChip({ status }: { status: RevisionStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2 py-px text-micro leading-[1.125rem] font-extrabold whitespace-nowrap",
+        "inline-flex items-center rounded-ctl px-2 py-px text-micro leading-[1.125rem] font-extrabold whitespace-nowrap",
         STATUS_TONE[status],
       )}
     >

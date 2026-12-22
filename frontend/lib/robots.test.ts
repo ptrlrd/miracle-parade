@@ -15,7 +15,7 @@ describe("robots", () => {
     expect(paths).toContain("/contribute");
     expect(paths).toContain("/jpn/contribute");
     expect(paths).toContain("/kor/account");
-    expect(paths).toContain("/tur/tools/questions/");
+    expect(paths).toContain("/tur/minicorner/questions/");
     expect(paths).not.toContain("/eng/contribute");
     expect(paths.some((path) => path.includes("*"))).toBe(false);
   });

@@ -74,7 +74,7 @@ export function NoticeChip({ voice, className }: { voice: StudioVoice; className
   return (
     <div role="status" className={className}>
       {notice && (
-        <p className="w-fit max-w-full rounded-ctl border-2 border-line bg-chip px-3.5 py-2 text-center text-fine font-bold text-ink lg:text-left">
+        <p className="w-fit max-w-full rounded-ctl border border-line-strong bg-chip px-3.5 py-2 text-center text-fine font-bold text-ink lg:text-left">
           {notice.message}
         </p>
       )}

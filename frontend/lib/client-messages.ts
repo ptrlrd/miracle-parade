@@ -30,6 +30,7 @@ export const SHELL_MESSAGES = [
   "pronouns",
   "recipeType",
   "season",
+  "serverError",
   "server",
   "sharePage",
   "shell",

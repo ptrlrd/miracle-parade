@@ -5,6 +5,8 @@ vi.mock("@/lib/api", () => ({}));
 vi.mock("@/lib/data-tables", () => ({}));
 
 import {
+  isDish,
+  neighborTitleKey,
   shopSentence,
   sourceSentences,
   tableSentences,
@@ -140,5 +142,36 @@ describe("repeated sources in page summaries", () => {
     const sources = ["Obtained from: Neighbor Keepsakes"];
     expect(withoutStatedSources(sources, ["Season of Snowfall: Neighbor Keepsakes"])).toEqual([]);
     expect(withoutStatedSources(sources, ["Floradise"])).toEqual(sources);
+  });
+});
+
+describe("neighbor page titles", () => {
+  const neighbor = (birthday: boolean, gifts: number) =>
+    ({
+      kind: "neighbor",
+      birthday: { value: birthday ? { day: 1, month: 5 } : null },
+      lovedGifts: Array.from({ length: gifts }, (_, at) => ({ kind: "forage", id: `forage.${at}` })),
+    }) as never;
+
+  it("only promises what the page has", () => {
+    expect(neighborTitleKey(neighbor(true, 3))).toBe("dish.neighborTitle");
+    expect(neighborTitleKey(neighbor(true, 0))).toBe("dish.neighborBirthdayTitle");
+    expect(neighborTitleKey(neighbor(false, 2))).toBe("dish.neighborGiftsTitle");
+    expect(neighborTitleKey(neighbor(false, 0))).toBeNull();
+  });
+});
+
+describe("dish detection", () => {
+  const recipe = (id: string, extra: unknown[], materials: unknown[] = []) =>
+    ({ kind: "recipe", id, materials, extra }) as unknown as Parameters<typeof isDish>[0];
+
+  it("counts a Miracle Feast with no ingredient row as a dish", () => {
+    expect(isDish(recipe("recipe.2040020", []))).toBe(true);
+  });
+
+  it("counts a recipe with an ingredient row as a dish and a crafting recipe as one that is not", () => {
+    expect(isDish(recipe("recipe.1", [{ label: { eng: "Ingredients" }, value: { eng: "Fish" } }]))).toBe(true);
+    expect(isDish(recipe("recipe.3010001", [], [{}]))).toBe(false);
+    expect(isDish(recipe("recipe.3010001", []))).toBe(false);
   });
 });

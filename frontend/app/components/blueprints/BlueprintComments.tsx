@@ -152,7 +152,7 @@ export function BlueprintComments({ blueprintId, ownerHandle }: { blueprintId: s
             <span className="font-extrabold">{t("someone")}</span>
           )}
           {comment.by && comment.by.handle === ownerHandle && (
-            <span className="rounded-full bg-tile-green px-2 text-fine font-extrabold text-ink">{t("maker")}</span>
+            <span className="rounded-ctl bg-raise px-2 text-fine font-extrabold text-ink">{t("maker")}</span>
           )}
           <time dateTime={comment.at} className="text-muted">
             {when(comment.at)}
@@ -189,7 +189,6 @@ export function BlueprintComments({ blueprintId, ownerHandle }: { blueprintId: s
       <LeafHeading
         id={`${uid}-comments`}
         title={t("comments")}
-        tone="furniture"
         variant="article"
         count={comments?.length}
       />

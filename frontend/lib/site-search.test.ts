@@ -83,7 +83,7 @@ describe("site page list", () => {
     const listed = SITE_PAGE_SOURCES.map((source) => source.href);
     expect(new Set(listed).size).toBe(listed.length);
     for (const tool of TOOL_LINKS) expect(listed).toContain(tool.href);
-    const known = new Set<string>([...STATIC_PATHS, "/account", "/contribute", "/guides/redeem-codes"]);
+    const known = new Set<string>([...STATIC_PATHS, "/account", "/contribute"]);
     for (const href of listed) expect(known.has(href), href).toBe(true);
   });
 

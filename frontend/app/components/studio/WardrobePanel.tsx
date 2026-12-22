@@ -45,8 +45,8 @@ interface Entry extends SearchEntry {
 
 function categoryTab(selected: boolean): string {
   return cn(
-    "inline-flex h-11 min-w-11 flex-1 cursor-pointer items-center justify-center rounded-full transition-colors duration-150",
-    selected ? "bg-action text-action-ink" : "text-ink hover:bg-paper",
+    "inline-flex h-11 min-w-11 flex-1 cursor-pointer items-center justify-center rounded-ctl transition-colors duration-150",
+    selected ? "bg-pick text-pick-ink" : "text-ink hover:bg-paper",
   );
 }
 
@@ -59,18 +59,18 @@ const RAIL =
 
 function railTab(selected: boolean): string {
   return cn(
-    "inline-flex min-h-11 flex-none cursor-pointer items-center gap-2 rounded-full border-2 px-3.5 text-small font-extrabold whitespace-nowrap transition-colors duration-150 focus-visible:outline-offset-1 lg:w-full lg:rounded-ctl lg:px-3 lg:py-1.5 lg:text-left",
+    "inline-flex min-h-11 flex-none cursor-pointer items-center gap-2 rounded-ctl border-2 px-3.5 text-small font-extrabold whitespace-nowrap transition-colors duration-150 focus-visible:outline-offset-1 lg:w-full lg:rounded-ctl lg:px-3 lg:py-1.5 lg:text-left",
     selected
-      ? "border-action-press bg-action text-action-ink"
+      ? "border-pick bg-pick text-pick-ink"
       : "border-line bg-chip text-ink hover:border-line-strong",
   );
 }
 
 function subTab(selected: boolean): string {
   return cn(
-    "inline-flex min-h-11 flex-none cursor-pointer items-center rounded-full border-2 px-4 text-small font-extrabold whitespace-nowrap transition-colors duration-150 focus-visible:outline-offset-1",
+    "inline-flex min-h-11 flex-none cursor-pointer items-center rounded-ctl border-2 px-4 text-small font-extrabold whitespace-nowrap transition-colors duration-150 focus-visible:outline-offset-1",
     selected
-      ? "border-action-press bg-action text-action-ink"
+      ? "border-pick bg-pick text-pick-ink"
       : "border-line bg-chip text-ink hover:border-line-strong",
   );
 }
@@ -108,7 +108,7 @@ function Paged<T>({
         <button
           type="button"
           onClick={() => setState({ key: resetKey, limit: limit + PAGE * 2 })}
-          className="mx-auto mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-full border-2 border-line bg-chip px-5 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong"
+          className="mx-auto mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-ctl border border-line-strong bg-chip px-5 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong"
         >
           {t("showMore", { count: Math.min(rest, PAGE * 2) })}
         </button>
@@ -384,7 +384,7 @@ export function WardrobePanel({
       label={t("categories.label")}
       idPrefix={ids.tab}
       panelId={ids.wardrobe}
-      className="flex gap-0.5 max-sm:gap-0 overflow-x-auto rounded-full border-2 border-line bg-panel p-0.5 [scrollbar-width:none] max-sm:-mx-3.5 max-sm:rounded-none max-sm:border-x-0 max-sm:px-0 [&::-webkit-scrollbar]:hidden"
+      className="flex gap-0.5 max-sm:gap-0 overflow-x-auto rounded-ctl border-2 border-line bg-panel p-0.5 [scrollbar-width:none] max-sm:-mx-3.5 max-sm:rounded-none max-sm:border-x-0 max-sm:px-0 [&::-webkit-scrollbar]:hidden"
       tabClassName={categoryTab}
       labelClassName="flex items-center justify-center"
     />
@@ -411,14 +411,14 @@ export function WardrobePanel({
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t("search.placeholder")}
           enterKeyHint="search"
-          className="h-11 w-full min-w-0 rounded-full border-2 border-line bg-paper pr-11 pl-10 text-base text-ink transition-colors duration-150 placeholder:text-muted hover:border-line-strong sm:h-10 sm:text-small [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full min-w-0 rounded-ctl border border-line-strong bg-paper pr-11 pl-10 text-base text-ink transition-colors duration-150 placeholder:text-muted hover:border-line-strong sm:h-10 sm:text-small [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button
             type="button"
             aria-label={t("search.clear")}
             onClick={() => setQuery("")}
-            className="absolute top-1/2 right-0.5 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-muted hover:text-ink"
+            className="absolute top-1/2 right-0.5 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-ctl text-muted hover:text-ink"
           >
             <X aria-hidden className="size-4" strokeWidth={2.75} />
           </button>
@@ -428,17 +428,17 @@ export function WardrobePanel({
         (row ? (
           <label
             title={t("sort.label")}
-            className="relative grid size-11 flex-none cursor-pointer place-items-center rounded-full border-2 border-line bg-chip text-ink transition-colors duration-150 hover:border-line-strong has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus"
+            className="relative grid size-11 flex-none cursor-pointer place-items-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus"
           >
             <ArrowDownUp aria-hidden className="size-5" strokeWidth={2.25} />
             {sort !== "game" && (
-              <span aria-hidden className="absolute -top-0.5 -right-0.5 size-3 rounded-full border-2 border-chip bg-action" />
+              <span aria-hidden className="absolute -top-0.5 -right-0.5 size-3 rounded-ctl border-2 border-chip bg-action" />
             )}
             <select
               aria-label={t("sort.label")}
               value={sort}
               onChange={(event) => setSort(event.target.value as StudioSort)}
-              className="absolute inset-0 size-full cursor-pointer appearance-none rounded-full opacity-0"
+              className="absolute -inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] cursor-pointer appearance-none rounded-ctl opacity-0"
             >
               {sortOptions}
             </select>

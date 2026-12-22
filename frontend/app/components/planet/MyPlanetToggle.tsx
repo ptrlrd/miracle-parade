@@ -15,8 +15,8 @@ export function MyPlanetToggle({ id, className }: { id: string; className?: stri
       aria-pressed={mine}
       onClick={() => track(() => setMyPlanet(mine ? "" : id))}
       className={cn(
-        "inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border-2 px-3.5 text-small font-extrabold whitespace-nowrap",
-        mine ? "border-action bg-action text-action-ink" : "border-line-strong bg-paper text-ink",
+        "inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-ctl border-2 px-3.5 text-small font-extrabold whitespace-nowrap",
+        mine ? "border-pick bg-pick text-pick-ink" : "border-line-strong bg-paper text-ink",
         className,
       )}
     >

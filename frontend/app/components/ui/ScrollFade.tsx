@@ -38,7 +38,15 @@ export function ScrollFade({ children, className }: { children: ReactNode; class
   const box = useRef<HTMLDivElement>(null);
   const edges = useScrollEdges(box);
   return (
-    <div ref={box} {...edges} className={cn("scroll-fade", className)}>
+    <div
+      ref={box}
+      {...edges}
+      onFocus={(event) => {
+        if (event.target !== event.currentTarget) event.target.scrollIntoView({ inline: "nearest", block: "nearest" });
+      }}
+      tabIndex={edges["data-fade-start"] || edges["data-fade-end"] ? 0 : undefined}
+      className={cn("scroll-fade", className)}
+    >
       {children}
     </div>
   );

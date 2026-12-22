@@ -14,7 +14,7 @@ export type RecipeMode = (typeof RECIPE_MODES)[number];
 export const RECIPE_SORTS = ["match", "price", "strength", "name"] as const;
 export type RecipeSort = (typeof RECIPE_SORTS)[number];
 
-export const MAX_HELD_QTY = 999;
+export const MAX_HELD_QTY = 99;
 export const MAX_HELD_KINDS = 400;
 const MAX_MATCH_WORK = 60000;
 export const COOKING_TABLE = "cooking";
@@ -420,7 +420,11 @@ export function parseFinderState(raw: string | null): FinderState {
     const data = JSON.parse(raw) as Partial<Record<keyof FinderState, unknown>> | null;
     if (!data || typeof data !== "object") return EMPTY_FINDER;
     const held: Record<string, number> = {};
-    if (data.held && typeof data.held === "object") {
+    if (Array.isArray(data.held)) {
+      for (const key of data.held.slice(0, MAX_HELD_KINDS)) {
+        if (typeof key === "string" && key) held[key] = 1;
+      }
+    } else if (data.held && typeof data.held === "object") {
       for (const [key, value] of Object.entries(data.held).slice(0, MAX_HELD_KINDS)) {
         const qty = heldQty(value);
         if (qty > 0) held[key] = qty;
@@ -444,6 +448,11 @@ export function toggleHeld(held: Readonly<Record<string, number>>, key: string):
   if (next[key]) delete next[key];
   else if (Object.keys(next).length < MAX_HELD_KINDS) next[key] = 1;
   return next;
+}
+
+export function addHeld(held: Readonly<Record<string, number>>, key: string): Record<string, number> {
+  if (key in held || Object.keys(held).length >= MAX_HELD_KINDS) return { ...held };
+  return { ...held, [key]: 1 };
 }
 
 export function setHeldQty(
@@ -551,7 +560,11 @@ export function findRecipes(recipes: readonly FinderRecipe[], query: FinderQuery
     if (query.mode === "cooking" && query.chef !== null && (recipe.chef ?? 0) > query.chef) continue;
     const match = matchRecipe(recipe, query.held, query.counting, query.groups);
     if (match.missing.length === 0) ready.push(match);
-    else if (match.missing.length === 1 && match.met > 0) almost.push(match);
+    else if (query.counting) {
+      const units = recipe.needs.reduce((sum, need) => sum + need.qty, 0);
+      const short = match.missing.reduce((sum, each) => sum + each.short, 0);
+      if (short === 1 && units > 1) almost.push(match);
+    } else if (match.missing.length === 1 && match.met > 0) almost.push(match);
   }
   const order = (a: RecipeMatch, b: RecipeMatch) =>
     (query.sort === "name" ? 0 : sortValue(b.recipe, query.sort) - sortValue(a.recipe, query.sort)) ||
