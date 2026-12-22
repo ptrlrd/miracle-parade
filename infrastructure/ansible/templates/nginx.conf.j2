@@ -30,7 +30,7 @@ http {
     map $http_user_agent $crawler_key {
         default "";
         "~*(googlebot|google-inspectiontool|storebot-google|googleother|bingbot|bingpreview|yandexbot|duckduckbot|kagibot|applebot|naver|yeti|baiduspider)" "";
-        "~*(bot|crawl|spider|slurp|scrape)" $http_user_agent;
+        "~*(bot|crawl|spider|slurp|scrape|ai-search)" $http_user_agent;
     }
 
     map $upstream_http_cache_control $page_uncacheable {
