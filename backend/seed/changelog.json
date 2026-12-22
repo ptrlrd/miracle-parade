@@ -6,6 +6,13 @@
       {
         "date": "2026-12-22",
         "title": {
+          "eng": "Craftable furniture shows what its materials sell for, and more item pages now list the shop and table rows that name them"
+        },
+        "href": "/furniture"
+      },
+      {
+        "date": "2026-12-22",
+        "title": {
           "eng": "Menus, buttons and page text are now translated in all fourteen other languages, with the names the game itself uses"
         },
         "href": "/"

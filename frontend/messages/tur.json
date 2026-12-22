@@ -1176,6 +1176,7 @@
     "cookedIn": "Pişirildiği yer",
     "makes": "Ürettiği",
     "noMaterials": "Henüz kayıtlı bir malzeme yok.",
+    "materialsWorth": "Malzemelerin toplam satış değeri",
     "notCraftable": "Bu eşya için henüz kayıtlı bir üretim tarifi yok.",
     "growIn": "Ekim mevsimi",
     "lovedGifts": "Favori hediyeler",
