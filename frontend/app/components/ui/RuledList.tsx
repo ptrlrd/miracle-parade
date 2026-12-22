@@ -19,7 +19,7 @@ export function RuledRow({ label, children, className }: RuledRowProps) {
         className,
       )}
     >
-      <dt className="shrink-0 text-muted">{label}</dt>
+      <dt className="max-w-2/3 shrink-0 text-muted">{label}</dt>
       <dd className="min-w-0 text-right font-bold text-ink tabular-nums">{children}</dd>
     </div>
   );

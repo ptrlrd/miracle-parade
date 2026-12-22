@@ -30,7 +30,7 @@ http {
     map $http_user_agent $crawler_key {
         default "";
         "~*(googlebot|google-inspectiontool|storebot-google|googleother|bingbot|bingpreview|yandexbot|duckduckbot|kagibot|applebot|naver|yeti|baiduspider)" "";
-        "~*(bot|crawl|spider|slurp|scrape)" $http_user_agent;
+        "~*(bot|crawl|spider|slurp|scrape|ai-search)" $http_user_agent;
     }
 
     map $upstream_http_cache_control $page_uncacheable {
@@ -54,6 +54,17 @@ http {
     }
 
     limit_req_zone $card_crawler_key zone=crawler_cards:2m rate=6r/m;
+    map $uri $language_uri {
+        default 0;
+        "~^/(chs|cht|deu|fra|ind|ita|jpn|kor|por|rus|spa|tha|tur|vie)(/|$)" 1;
+    }
+
+    map "$language_uri:$crawler_key" $language_crawler_key {
+        default "";
+        "~^1:.+$" "languages";
+    }
+
+    limit_req_zone $language_crawler_key zone=crawler_languages:1m rate=6r/m;
     limit_req_zone $crawler_key zone=crawlers:2m rate=30r/m;
     limit_req_status 429;
     limit_req_log_level warn;
@@ -162,6 +173,7 @@ http {
 
         location / {
             limit_req zone=crawlers burst=10 nodelay;
+            limit_req zone=crawler_languages burst=5 nodelay;
             limit_req zone=crawler_cards burst=3 nodelay;
             proxy_pass $mp_frontend;
             proxy_cache pages;

@@ -30,7 +30,7 @@ import { cn } from "@/lib/cn";
 import { artSource } from "@/lib/placeholder-art";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
 import { entityPart, FactStrip, Formula, type Fact, type FormulaPart } from "./lead-blocks";
-import { getBacklinks, getEntity, getGuide, listEntities, refOf, resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
+import { getBacklinks, getEntity, getGuide, getSiblings, listEntities, refOf, resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import type { BacklinkRelation } from "@/lib/api";
 import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -40,7 +40,7 @@ import { scheduleEnd } from "@/lib/banners";
 import { isletsWithoutRow, rowsWithoutPage, withRowRefs, zoneCell, zoneRow, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { hostedMentions, withoutPlannerRepeats } from "@/lib/hosted-sections";
-import { entityHref, entitySegment, inSegment, KIND_SEGMENT, UNFOUND_SEGMENTS } from "@/lib/entity-links";
+import { entityHref, entitySegment, KIND_SEGMENT, UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { classHref, creatureClassName, groupByClass, ingredientClasses } from "@/lib/creature-class";
 import { rarityTier } from "@/lib/rarity";
 const COOKING_TABLE = "cooking";
@@ -130,14 +130,6 @@ async function resolveMaterials(list: readonly RecipeMaterial[]): Promise<Materi
     qty[item.id] = material.qty;
   });
   return { items, qty };
-}
-
-async function getSiblings(entity: Entity): Promise<{ prev: Entity | null; next: Entity | null }> {
-  const segment = entitySegment(entity);
-  const all: Entity[] = (await listEntities(entity.kind)).filter((other) => inSegment(segment, other));
-  const index = all.findIndex((e) => e.id === entity.id);
-  if (index < 0) return { prev: null, next: null };
-  return { prev: all[index - 1] ?? null, next: all[index + 1] ?? null };
 }
 
 interface SpawnAnswer {

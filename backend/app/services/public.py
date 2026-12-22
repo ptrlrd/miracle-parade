@@ -142,6 +142,40 @@ def entities_by_keys(session: Session, keys: list[str]) -> list[dict[str, Any]]:
     return [by_key[key] for key in dict.fromkeys(keys) if key in by_key]
 
 
+def siblings(session: Session, kind: str, key: str) -> dict[str, dict[str, Any] | None]:
+    target = session.scalar(
+        select(Entity).where(Entity.key == key, Entity.kind == kind, public_condition())
+    )
+    if target is None:
+        return {"prev": None, "next": None}
+    same = [Entity.kind == kind, public_condition()]
+    if kind == "neighbor":
+        role = Entity.game["role"].astext
+        same.append(
+            role == "npc"
+            if target.game.get("role") == "npc"
+            else or_(role.is_(None), role != "npc")
+        )
+    before = session.scalar(
+        select(Entity)
+        .where(*same, Entity.catalog_no < target.catalog_no)
+        .order_by(Entity.catalog_no.desc())
+        .limit(1)
+    )
+    after = session.scalar(
+        select(Entity)
+        .where(*same, Entity.catalog_no > target.catalog_no)
+        .order_by(Entity.catalog_no)
+        .limit(1)
+    )
+    rows = [row for row in (before, after) if row is not None]
+    by_key = {payload["id"]: payload for payload in public_payloads(session, rows)}
+    return {
+        "prev": by_key.get(before.key) if before else None,
+        "next": by_key.get(after.key) if after else None,
+    }
+
+
 def _indexed_slug(section: str, slug: str, typed_section: str | None) -> str:
     return f"{slugify(typed_section or '')}/{slug}" if section == COMMUNITY_ROOT else slug
 

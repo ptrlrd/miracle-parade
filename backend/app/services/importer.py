@@ -236,7 +236,7 @@ def import_data(
         if row is None:
             session.add(Dataset(key=key, data=blob))
             report.datasets += 1
-        elif row.data != blob:
+        elif not create_only and row.data != blob:
             row.data = blob
             report.datasets += 1
     session.flush()
