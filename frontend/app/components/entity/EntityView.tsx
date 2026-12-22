@@ -103,6 +103,7 @@ import { dishCookingSections } from "./DishCooking";
 import { dishCooking } from "@/lib/dish-cooking";
 import { mergeSlots } from "@/lib/dish-slots";
 import { CRAFT_SECTION_ID, isInspoCard } from "@/lib/inspo";
+import { materialsWorth } from "@/lib/crafting-cost";
 import { loadSkinRewards, loadToolSkinGroups } from "@/lib/tool-skins";
 import { detailStrings } from "./strings";
 import { currencyFacts, gameInfo } from "./game-info";
@@ -117,6 +118,7 @@ import { SharePage } from "@/app/components/share/SharePage";
 interface Materials {
   items: Entity[];
   qty: Record<string, number>;
+  worth: number | null;
 }
 
 async function resolveMaterials(list: readonly RecipeMaterial[]): Promise<Materials> {
@@ -129,7 +131,7 @@ async function resolveMaterials(list: readonly RecipeMaterial[]): Promise<Materi
     items.push(item);
     qty[item.id] = material.qty;
   });
-  return { items, qty };
+  return { items, qty, worth: materialsWorth(list, resolved) };
 }
 
 interface SpawnAnswer {
@@ -1912,6 +1914,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   ) : (
                     quiet(s.noMaterials)
                   )}
+                  {materials.worth !== null && (
+                    <p className="mt-2.5 text-small">
+                      <span className="font-extrabold">{s.materialsWorth}:</span>{" "}
+                      {format.number(materials.worth)} {t("profit.dough")}
+                    </p>
+                  )}
                   {recipe.outputQty > 1 && (
                     <p className="mt-2.5 text-small">
                       <span className="font-extrabold">{s.makes}:</span> ×{recipe.outputQty}
@@ -1948,6 +1956,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
                     <MaterialsTable materials={materials} head={[s.material, s.quantity]} />
                   ) : (
                     quiet(s.noMaterials)
+                  )}
+                  {materials.worth !== null && (
+                    <p className="mt-2.5 text-small">
+                      <span className="font-extrabold">{s.materialsWorth}:</span>{" "}
+                      {format.number(materials.worth)} {t("profit.dough")}
+                    </p>
                   )}
                   <p className="mt-2.5 text-small">
                     <span className="font-extrabold">{s.learnedFrom}:</span>{" "}
@@ -2084,6 +2098,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
               : []),
             ...(materials.items.length > 0 || output
               ? [{ label: s.materialCount, value: materials.items.length }]
+              : []),
+            ...(materials.worth !== null
+              ? [{ label: s.materialsWorth, value: `${format.number(materials.worth)} ${t("profit.dough")}` }]
               : []),
             ...added,
             ...dishPriceRows(dish, s.sellPrice, (values) => t("dish.topPrice", values), (value) =>

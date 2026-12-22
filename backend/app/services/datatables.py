@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import Dataset, Entity
+from app.serialize import public_condition
 from app.services import dishes
 from app.services import news as news_service
 from app.services.code_feed import MEMORY as CODE_FEED_MEMORY
@@ -228,6 +229,33 @@ def _served(session: Session, key: str, data: dict[str, Any]) -> dict[str, Any]:
     return dishes.priced_table(session, data) if key == dishes.COOKING_TABLE else data
 
 
+def _named(cell: Any) -> list[str]:
+    if not isinstance(cell, list):
+        return []
+    return [
+        name
+        for item in cell
+        if isinstance(item, dict) and not item.get("ref")
+        for name in [str((item.get("name") or {}).get(DEFAULT_LOCALE, "")).strip().lower()]
+        if name
+    ]
+
+
+def _item_ids_by_name(session: Session) -> dict[str, str]:
+    found: dict[str, list[tuple[str, str]]] = {}
+    for key, kind, name in session.execute(
+        select(Entity.key, Entity.kind, Entity.name).where(public_condition())
+    ):
+        english = str((name or {}).get(DEFAULT_LOCALE, "")).strip().lower()
+        if english:
+            found.setdefault(english, []).append((key, kind))
+    return {
+        english: owners[0][0]
+        for english, owners in found.items()
+        if len(owners) == 1 and owners[0][1] == "item"
+    }
+
+
 def _build(session: Session, version: tuple[Any, ...]) -> Snapshot:
     rows = session.scalars(select(Dataset).order_by(Dataset.key)).all()
     found = [
@@ -236,10 +264,17 @@ def _build(session: Session, version: tuple[Any, ...]) -> Snapshot:
         if is_table(row.data) and row.key not in PRIVATE_DATASETS
     ]
     mentions: dict[str, dict[tuple[int, int], list[dict[str, Any]]]] = {}
+    item_ids = _item_ids_by_name(session)
     for table_at, table in enumerate(found):
         for section_at, section in enumerate(table.data["sections"]):
             for row in section.get("rows", []):
                 named = {ref for cell in row.values() for ref in _refs(cell)}
+                named |= {
+                    item_ids[name]
+                    for cell in row.values()
+                    for name in _named(cell)
+                    if name in item_ids
+                }
                 for ref in named:
                     mentions.setdefault(ref, {}).setdefault((table_at, section_at), []).append(row)
     return Snapshot(version, found, mentions)

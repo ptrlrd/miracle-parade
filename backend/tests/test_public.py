@@ -1009,6 +1009,51 @@ def test_data_tables_are_searchable_and_linked_from_entries(db, anon, seeded):
     assert anon.get("/api/search", params={"q": "stalls"}).json()["data"][0]["href"] == "/systems"
 
 
+def test_an_item_page_gets_the_rows_that_name_it_exactly(db, anon, seeded):
+    clash = {
+        "key": "critter.lamp-crate",
+        "kind": "critter",
+        "visibility": "public",
+        "slug": "lamp-crate-bug",
+        "name": {"eng": "Lamp Crate"},
+        "description": {"eng": "A bug that shares a name."},
+        "game": {"category": "bug"},
+    }
+    table = {
+        "title": {"eng": "Shelves"},
+        "sections": [
+            {
+                "id": "stock",
+                "title": {"eng": "Stock"},
+                "columns": [
+                    {"key": "item", "label": {"eng": "Item"}, "type": "items"},
+                    {"key": "price", "label": {"eng": "Price"}, "type": "number"},
+                ],
+                "rows": [
+                    {"item": [{"name": {"eng": " tin SHOVEL "}}], "price": 1},
+                    {
+                        "item": [{"name": {"eng": "Tin Shovel"}, "ref": "item.tin-shovel"}],
+                        "price": 2,
+                    },
+                    {"item": [{"name": {"eng": "Sealed Crate"}}], "price": 3},
+                    {"item": [{"name": {"eng": "Lamp Crate"}}], "price": 4},
+                    {"item": [{"name": {"eng": "Tin Shovels"}}], "price": 5},
+                ],
+            }
+        ],
+    }
+    import_data(
+        db,
+        {"format": 1, "entities": [*ITEM_ROWS, clash], "datasets": {"shelves": table}},
+    )
+    db.commit()
+    shovel = anon.get("/api/datasets/mentions/item.tin-shovel").json()
+    assert [row["price"] for group in shovel for row in group["rows"]] == [1, 2]
+    assert anon.get("/api/datasets/mentions/item.lamp-crate").json() == []
+    assert anon.get("/api/datasets/mentions/item.sealed-crate").json() == []
+    assert anon.get("/api/datasets/mentions/critter.lamp-crate").json() == []
+
+
 def test_retired_tables_point_search_hits_at_their_new_home():
     assert datatables.table_path("outfit-sets", "sets") == "/outfit-sets"
     assert datatables.table_path("greenmarket-crops") == "/greennote#gn-selling"
