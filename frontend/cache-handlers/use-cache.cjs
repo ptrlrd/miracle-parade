@@ -5,7 +5,7 @@ const DEFAULT_MEGABYTES = 160;
 
 function megabytes() {
   const wanted = Number(process.env.MP_USE_CACHE_MB);
-  return Number.isFinite(wanted) && wanted >= 0 ? wanted : DEFAULT_MEGABYTES;
+  return Number.isFinite(wanted) && wanted > 0 ? wanted : DEFAULT_MEGABYTES;
 }
 
 module.exports = createDefaultCacheHandler(megabytes() * 1024 * 1024);
