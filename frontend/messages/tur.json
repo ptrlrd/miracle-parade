@@ -41,10 +41,67 @@
     "isMine": "Gezegenim",
     "showMine": "Yalnızca {name} gezegeninde bulunanları göster",
     "pick": "{planets} ana gezegenlerdir ve bazı canlılar yalnızca birinde yaşar. Seninki hangisi?",
-    "hideNote": "Bu notu gizle",
-    "ask": "Hangi gezegen seninki?"
+    "ask": "Hangi gezegen seninki?",
+    "hideNote": "Bu notu gizle"
   },
   "account": {
+    "market": {
+      "title": "Pazar",
+      "lead": "Yalnızca yöneticiler bu sekmeyi görür. Fiyatlar ve sayılar, Yıldız Kodu ya da ad tutmayan ilan geçmişinden gelir.",
+      "crop": "Mahsul",
+      "range": "Aralık",
+      "ranges": {
+        "days": "{count} gün",
+        "all": "Tümü"
+      },
+      "tiles": {
+        "live": "Açık ilanlar",
+        "lastDay": "Son 24 saatte ilan veren gezegenler",
+        "openReports": "Açık bildirimi olan ilanlar",
+        "hidden": "Gizli ilanlar"
+      },
+      "priceTitle": "{server} sunucusunda {crop} fiyatı ({coin})",
+      "priceNote": "Her fiyat penceresi için bir nokta: sunucu saatiyle 12:00 ve 20:00. Çizgi ortancayı gösterir, bant en düşük ile en yüksek verilen fiyat arasını gösterir, aşağıdaki çubuklar ise fiyat veren gezegenleri sayar.",
+      "chartLabel": "Fiyat penceresi başına",
+      "readout": "{when} · ortanca {median} · {min}–{max} · {planets, plural, one {# gezegen} other {# gezegen}}",
+      "wantedTitle": "Bu haftanın aranan mahsulleri",
+      "dailyTitle": "Güne göre ilan veren gezegenler",
+      "dailyNote": "Her gün ilan veren ayrı gezegenler (UTC), sunuculara göre üst üste yığılmış. İlanların kendisi 24 saat sonra silinir, bu yüzden sayılar geçmişten hesaplanır.",
+      "planetsCount": "{count, plural, one {# gezegen} other {# gezegen}}",
+      "goodsTitle": "{server} sunucusunda en çok ilan edilen Glenn'in Dükkanı eşyaları",
+      "goodsNote": "Her gezegen için günde bir kez sayılır. Ortalama, fiyat veren ilanlar üzerinden alınır.",
+      "goodsCount": "{count, plural, one {# ilan} other {# ilan}}",
+      "goodsAverage": "ortalama {average} {coin}",
+      "goodsUsual": "olağan {usual} {coin}",
+      "goodsNoPrice": "verilmiş fiyat yok",
+      "passports": {
+        "title": "Ziyaretçi pasaportları",
+        "empty": "Şu anda ziyaretçi pasaportu yok.",
+        "hidden": "Gizli",
+        "cols": {
+          "name": "Ad",
+          "starCode": "Yıldız Kodu",
+          "server": "Sunucu",
+          "created": "Oluşturulma",
+          "saved": "Son kayıt",
+          "reports": "Bildirimler"
+        }
+      },
+      "showData": "Veriyi göster",
+      "cols": {
+        "window": "Pencere (sunucu saati)",
+        "min": "En düşük",
+        "median": "Ortanca",
+        "max": "En yüksek",
+        "planets": "Gezegen",
+        "day": "Gün (UTC)",
+        "total": "Toplam"
+      },
+      "empty": "Bu aralıkta bu mahsul için henüz fiyat kaydedilmedi.",
+      "sparse": "Şimdilik yalnızca bir fiyat penceresi var. Çizgi iki tane olunca görünür.",
+      "emptyDaily": "Bu aralıkta henüz ilan kaydedilmedi.",
+      "emptyGoods": "Bu aralıkta henüz mağaza eşyası kaydedilmedi."
+    },
     "title": "Hesabın",
     "signIn": "Oturum aç",
     "yours": "Hesabın, {name} olarak oturum açıldı",
@@ -77,7 +134,12 @@
       "profile": "Profil",
       "collection": "Koleksiyon",
       "settings": "Ayarlar",
-      "code-reports": "Kod bildirimleri"
+      "admin": "Site istatistikleri",
+      "market": "Pazar",
+      "trixie-log": "Trixie",
+      "mobai-log": "Mobai",
+      "code-reports": "Kod bildirimleri",
+      "uninstall": "Kaldırma anketi"
     },
     "collectionLead": "Sitede listelenen her şeyin içinden bulundu olarak işaretlediklerin. Bir bölümde neler bulduğunu görmek için ona dokun.",
     "collectionFilter": "Ada göre filtrele",
@@ -88,15 +150,162 @@
     "collectionShow": "Göster",
     "collectionHide": "Gizle",
     "characterTitle": "Karakterim",
+    "characterLead": "Bu, kıyafet seti sayfalarında, pasaport fotoğrafında ve herkese açık profilinde görünen karakterin. Değiştirmek için Kombinlerim'i kullan.",
     "player": {
       "title": "Oyundaki bilgilerin",
+      "lead": "Buradaki her şey isteğe bağlı. Gezegenini Pazar'da listelediğinde ya da bir arkadaş kartı eklediğinde sunucun ve Yıldız Kodun senin için doldurulur.",
+      "name": "Oyun içi ad",
       "uid": "UID",
       "uidHint": "Yalnızca rakam, 6 ila 12 hane.",
       "server": "Sunucu",
       "serverNone": "Ayarlanmadı",
       "starCode": "Yıldız Kodu",
+      "starCodeHint": "USA, EUR, ASIA ya da THM ile başlar, ardından 6 ila 10 harf ya da rakam gelir. Örnek: USA-1234567908.",
       "save": "Kaydet",
-      "saved": "Kaydedildi."
+      "saved": "Kaydedildi.",
+      "savingFriends": "En iyi arkadaşların kaydediliyor…",
+      "planetStaged": "Kaydettiğinde gezegen adın {name} olarak ayarlanır.",
+      "friendsFailed": "Bilgilerin kaydedildi. En iyi arkadaşların henüz kaydedilmedi.",
+      "lookUpdate": "{count, plural, =1 {Kıyafetimi de güncelle (# parça giyili)} other {Kıyafetimi de güncelle (# parça giyili)}}",
+      "lookStaged": "Kaydettiğinde kayıtlı kıyafetin, karakterinin şu an giydiği hale ayarlanır.",
+      "lookCard": "Pasaport fotoğrafın, güncelleyene kadar eski görünümünü gösterir.",
+      "lookSaved": "Kıyafetin kaydedildi. Pasaport fotoğrafın hâlâ eski görünümü gösteriyor.",
+      "lookSavedPlain": "Kıyafetin kaydedildi.",
+      "lookTake": "Pasaport fotoğrafımı çek",
+      "lookRetake": "Pasaport fotoğrafımı güncelle",
+      "lookOneTap": "Tek dokunuşla yeni görünümüne günceller.",
+      "lookReplaces": "Kaydettiğinde kayıtlı kıyafetin yerine geçer. Ten, saç ve göz renkleri aynı kalır.",
+      "lookKept": "Mevcut görünümün olduğu gibi kalır.",
+      "friendsRetry": "Tekrar dene"
+    },
+    "askStats": {
+      "title": "Siteye sor: en çok sorulanlar",
+      "lead": "Sorular, soranı belirtmeden normalleştirilmiş bir biçimde saklanır. Karşılandı, sitede eşleşen sayfalar olduğu anlamına gelir.",
+      "loading": "Sorular yükleniyor…",
+      "failed": "Sorular yüklenemedi.",
+      "off": "Soru kutusu kapalı (MP_ASK_URL ayarlı değil).",
+      "empty": "Henüz kimse bir şey sormadı.",
+      "yes": "Evet",
+      "no": "Hayır",
+      "cols": {
+        "question": "Soru",
+        "locale": "Dil",
+        "hits": "Sorulma",
+        "via": "Notlar / kayıtlı / model",
+        "covered": "Karşılandı",
+        "last": "Son sorulma"
+      },
+      "split": "Yanıtlar sitenin kendi verilerinden {notes} kez, kayıtlı yanıtlardan {cache} kez, modelden {model} kez verildi."
+    },
+    "askLog": {
+      "title": "Trixie'ye sor: soru günlüğü",
+      "byEntry": "Nasıl sorulduğuna göre:",
+      "charts": {
+        "byDay": "Günlere göre sorular",
+        "byModel": "Modelin yanıtladığı",
+        "outcomes": "Sorular nasıl sonuçlandı",
+        "via": "Yanıtlar nereden bulundu",
+        "entries": "Kişiler nasıl sordu",
+        "speed": "Hız ve maliyet"
+      },
+      "entry": {
+        "command": "/ask",
+        "dm": "DM",
+        "mention": "Etiketleme"
+      },
+      "mobaiTitle": "Mobai: Discord'dan sorular",
+      "mobaiLead": "Discord'da Mobai'ye /ask ile, DM ile ya da onu etiketleyerek sorulan her soru, verilen yanıtla birlikte. Yardım istekleri destek dokunuşu sayılır. Soranı hiçbir şey belirlemez. Kayıtlar bir yıl sonra silinir.",
+      "lead": "Yazıldığı haliyle her soru, verilen yanıtla birlikte. Soranı hiçbir şey belirlemez; bir sohbetin turları rastgele bir kimlik paylaşır. Kayıtlar bir yıl sonra silinir.",
+      "stickers": "Gönderilen emojiler",
+      "stickersTotal": "Bu dönemde {count} gönderildi",
+      "stickersFailed": "Emoji sayıları yüklenemedi.",
+      "range": "Dönem",
+      "ranges": {
+        "0": "Tüm zamanlar",
+        "1": "Bugün",
+        "7": "7 gün",
+        "30": "30 gün"
+      },
+      "loading": "Günlük yükleniyor…",
+      "failed": "Günlük yüklenemedi.",
+      "empty": "Bu dönemde bir şey yok.",
+      "none": "yok",
+      "ms": "{ms} ms",
+      "totals": {
+        "questions": "Sorular",
+        "chats": "Sohbetler",
+        "modelCalls": "Model çağrıları (tahmini)",
+        "support": "Destek kutusuna dokunuşlar",
+        "median": "Ortanca yanıt süresi",
+        "slowest": "En yavaş yanıt",
+        "medianModel": "Ortanca yardımcı çağrısı",
+        "medianUpstream": "Ortanca model süresi",
+        "medianOwn": "Model yanıtlarında kendi süresinin ortancası",
+        "reasoning": "Akıl yürütme belirteçleri"
+      },
+      "byVia": "Yanıtlayan:",
+      "byKind": "Sonuç:",
+      "via": {
+        "notes": "notlar",
+        "cache": "kayıtlı",
+        "model": "model",
+        "none": "hiçbiri"
+      },
+      "kind": {
+        "answer": "yanıtlandı",
+        "uncovered": "karşılanmadı",
+        "declined": "reddedildi",
+        "resting": "model kapalı",
+        "error": "hata",
+        "support": "destek"
+      },
+      "gaps": "Boşluklar",
+      "gapsLead": "Sitenin karşılamadığı, reddettiği ya da yanıtlayamadığı sorular ve en iyi sayfası {score} puanının altında kalan model yanıtları. En yeniden eskiye.",
+      "gapsEmpty": "Bu dönemde boşluk yok.",
+      "mostAsked": "En çok sorulanlar",
+      "recent": "Son sorular",
+      "search": "Soruları ara",
+      "any": "Hepsi",
+      "apply": "Uygula",
+      "csv": "CSV indir",
+      "supportTap": "(destek kutusuna dokunuldu)",
+      "wholeChat": "Tüm sohbeti göster",
+      "newer": "Daha yeni",
+      "older": "Daha eski",
+      "score": "puan {score}",
+      "total": "toplam {time}",
+      "model": "yardımcı {time}",
+      "upstream": "model {time}",
+      "reasoning": "{count} akıl yürütme belirteci",
+      "cols": {
+        "time": "Zaman",
+        "question": "Soru",
+        "locale": "Dil",
+        "count": "Sorulma",
+        "what": "Ne oldu",
+        "last": "Son sorulma",
+        "kind": "Sonuç",
+        "via": "Yanıtlayan",
+        "entry": "Nasıl soruldu",
+        "ms": "Yanıt"
+      },
+      "reported": "Bildirilen yanıtlar",
+      "reportedLead": "Ziyaretçilerin işaretlediği yanıtlar. Bildirilen bir yanıt, sen çözüldü olarak işaretleyene kadar önbellekten sunulmaz.",
+      "reportedEmpty": "Açık bildirim yok.",
+      "handle": "Çözüldü olarak işaretle",
+      "reopen": "Yeniden aç",
+      "showHandled": "Çözülenleri göster ({count})",
+      "hideHandled": "Çözülenleri gizle",
+      "reportedOnly": "Yalnızca bildirilenler",
+      "noReason": "Sebep verilmedi",
+      "reason": {
+        "wrong": "Yanlış",
+        "missing": "Eksik bilgi",
+        "off-topic": "Konu dışı",
+        "other": "Diğer"
+      },
+      "reportedAt": "{time} bildirildi",
+      "handledAt": "{time} çözüldü"
     },
     "codeReports": {
       "title": "Kod bildirimleri",
@@ -116,6 +325,20 @@
       "count": "{count, plural, =0 {Oturum açmış overlay yok.} one {Bir overlay oturum açmış.} other {# overlay oturum açmış.}}",
       "revoke": "Tüm overlay'lerin oturumunu kapat",
       "failed": "Olmadı. Tekrar dene."
+    },
+    "uninstall": {
+      "title": "Kaldırma anketi",
+      "lead": "Kaplamayı kaldıran kişilerden gelen yanıtlar. Hiçbiri kimin gönderdiğini belirlemez.",
+      "loading": "Yanıtlar yükleniyor…",
+      "failed": "Yanıtlar yüklenemedi.",
+      "empty": "Henüz yanıt yok.",
+      "total": "{count, plural, one {# yanıt} other {# yanıt}}",
+      "average": "Ortalama puan 10 üzerinden {rating}",
+      "reasons": "Başlıca nedenler",
+      "wouldReturn": "Yeniden denemek ister mi",
+      "recent": "Son yanıtlar",
+      "rating": "{rating}/10",
+      "version": "sürüm {version}"
     },
     "trackPromptTitle": "Takip etmek için giriş yap",
     "trackPromptBody": "Bulundu işaretlerin ve gezegenin hesabına kaydedilir, her cihazda seninle olur.",
@@ -142,6 +365,11 @@
       "back": "Hesabına dön"
     },
     "skip": "Hesap olmadan siteyi kullanmaya devam et"
+  },
+  "avatar": {
+    "stageLabel": "Avatarın",
+    "empty": "Avatarını henüz yapmadın.",
+    "open": "Değişiklik yapmak için düzenleyicide aç"
   },
   "news": {
     "jump": "Bu sayfada",
@@ -180,13 +408,15 @@
     "metaFallback": "{title}. {date} tarihli resmi Petit Planet duyurusu."
   },
   "nav": {
-    "vignettes": "Vinyetler",
+    "vignettes": "Peyzajlar",
     "news": "Haberler",
-    "calendar": "Event Center",
+    "calendar": "Etkinlik Merkezi",
     "home": "Ana sayfa",
     "neighbors": "Komşular",
     "npcs": "NPC'ler",
-    "gallery": "Omnidex",
+    "memos": "Notlar",
+    "beat-boogie": "Ritim Kapışması",
+    "gallery": "Keşif Günlüğü",
     "furniture": "Mobilya",
     "furniture-sets": "Mobilya setleri",
     "clothing": "Giysi",
@@ -218,7 +448,7 @@
       "community": "Topluluk"
     },
     "tab": {
-      "gallery": "Omnidex",
+      "gallery": "Günlük",
       "starsea": "Deniz",
       "furniture": "Mobilya"
     },
@@ -269,6 +499,28 @@
   },
   "omnidexType": {
     "dish": "Yemek"
+  },
+  "omnidex": {
+    "categories": {
+      "fauna": "Hayvanlar",
+      "plants": "Bitkiler",
+      "food": "Yiyecekler"
+    },
+    "tabs": {
+      "aquatic": "Su canlıları",
+      "land": "Kara canlıları",
+      "shore": "Kıyı sakinleri",
+      "crops": "Mahsuller",
+      "flowers": "Çiçekler",
+      "wild": "Yabani bitkiler",
+      "forageables": "Toplanabilirler",
+      "materials": "Malzemeler",
+      "dishes": "Yemekler"
+    },
+    "links": {
+      "furniture": "Mobilya",
+      "clothing": "Kıyafet"
+    }
   },
   "season": {
     "spring": "İlkbahar",
@@ -362,7 +614,10 @@
     "copyCode": "Kopyala",
     "codeCopied": "Kopyalandı",
     "showAllRows": "{count} satırın tümünü göster",
-    "showFewerRows": "Daha az satır göster"
+    "showFewerRows": "Daha az satır göster",
+    "enlargePicture": "Resmi büyüt",
+    "enlargedPicture": "Büyütülmüş resim",
+    "closePicture": "Resmi kapat"
   },
   "theme": {
     "label": "Tema",
@@ -401,7 +656,7 @@
   "itemCategory": {
     "tool": "Alet",
     "consumable": "Sarf malzemesi",
-    "farming": "Tarım malzemesi",
+    "farming": "Çiftçilik malzemesi",
     "gift-box": "Hediye kutusu",
     "blueprint": "Plan",
     "story": "Hikâye eşyası",
@@ -422,6 +677,7 @@
   },
   "shell": {
     "skipToContent": "İçeriğe geç",
+    "backToTop": "Başa dön",
     "mainNav": "Ana gezinme",
     "quickNav": "Hızlı gezinme",
     "database": "Veritabanı",
@@ -446,6 +702,8 @@
     "searchNoResults": "Eşleşme bulunamadı:",
     "searchNoResultsHint": "Daha kısa bir sözcük dene veya bir kategoriye göz at.",
     "searchMore": "{count} tane daha göster",
+    "searchMatchId": "ID {value}",
+    "searchMatchNo": "No. {value}",
     "searchMatches": "{count} eşleşme",
     "searchError": "Arama şu anda kullanılamıyor. Lütfen tekrar dene.",
     "searchLoading": "Aranıyor",
@@ -484,10 +742,11 @@
     "footerCodes": "Kodlar",
     "searchSeeAll": "“{query}” için tüm sonuçlar",
     "searchSubmit": "Ara",
-    "searchPageLead": "Vikideki tüm komşuları, canlıları, mobilyaları, tarifleri ve veri tablolarını ara.",
+    "searchPageLead": "Vikideki her komşuyu, canlıyı, mobilyayı, tarifi ve referans sayfasını ara.",
     "searchPageEmpty": "Tüm vikide aramak için bir ad yaz.",
     "searchPageCount": "“{query}” için {count} sonuç",
-    "searchMoreIn": "{section} içindeki tüm eşleşmeleri gör"
+    "searchMoreIn": "{section} içindeki tüm eşleşmeleri gör",
+    "searchFacts": "Bilgiler ve kurallar"
   },
   "serverError": {
     "metaTitle": "Bir şeyler ters gitti",
@@ -583,6 +842,7 @@
     "tileBlurb": {
       "neighbors": "hediyeler, doğum günleri",
       "npcs": "Pazar, hikâyeler",
+      "memos": "hikâyeye ve komşuya göre görevler",
       "gallery": "balıklar, böcekler, mahsuller, yemekler",
       "furniture": "setler, boyutlar",
       "clothing": "üst giyim, şapka, ayakkabı",
@@ -649,10 +909,40 @@
     "codesAll": "{count} kodun tümü",
     "codesCount": "{count, plural, other {# kod}}"
   },
+  "homeIntro": {
+    "heroName": "Miracle Parade, Petit Planet vikisi ve veritabanı",
+    "heroLine": "Petit Planet oyuncuları için <gold>Yıldız Denizi</gold>'nde rahat bir köşe",
+    "heroLede": "Tüm Komşular, tarifler, canlılar ve mobilyalar tek bir yerde toplandı; gezegenin çiçek açması için rehberler ve araçlar da var. <link>Miracle Parade hakkında daha fazlası</link>",
+    "oneLine": "Petit Planet oyuncuları için Yıldız Denizi'nde rahat bir köşe; tüm Komşular, tarifler, canlılar ve mobilyalar tek bir yerde toplandı, gezegenin çiçek açması için rehberler ve araçlar da var. <link>Miracle Parade hakkında daha fazlası</link>",
+    "resetPending": "Sunucunun günlük sıfırlama saati ve geri sayımı. <link>Takvimi aç</link>",
+    "birthdayPending": "Sıradaki doğum gününü hangi komşunun kutlayacağını gör. <link>Takvimi aç</link>",
+    "bannersPending": "Hangi sınırlı Yıldız Denizi Çağrısı havuzlarının açık olduğunu gör. <link>Nasıl çalışır</link>",
+    "todayPending": "Gezegeninde hangi canlıların dolaştığını gör. <link>Yakalama aracını aç</link>",
+    "marketPending": "Oyuncuların sunucun için paylaştığı mahsul fiyatları ve mağaza fırsatları. <link>Pazarı aç</link>",
+    "birthdayLine": "Sıradaki komşu doğum günü",
+    "bannersLine": "Sınırlı Yıldız Denizi Çağrısı havuzları",
+    "marketLine": "Mahsul fiyatları ve mağaza fırsatları"
+  },
   "browse": {
+    "paging": {
+      "label": "Sayfalar",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "goTo": "Sayfa {page}",
+      "title": "{name}, sayfa {page}",
+      "heading": "{name}, sayfa {page}",
+      "lead": "Tam listenin {pages} sayfasından {page}. sayfa, varsayılan sırada.",
+      "back": "{name} listesinin tamamını süz ve ara"
+    },
     "searchLabel": "Ada göre filtrele",
     "clearSearch": "Aramayı temizle",
     "sortLabel": "Sırala",
+    "categoryLabel": "Kategori",
+    "tabLabel": "Sekme",
+    "allTab": "Tümü",
+    "showPhoneMore": "{count} tane daha göster",
+    "entryNumber": "No. {number}",
+    "numberColumn": "No.",
     "viewLabel": "Görünüm",
     "viewGrid": "Izgara",
     "viewList": "Liste",
@@ -703,7 +993,9 @@
         "searchPlaceholder": "NPC ara"
       },
       "gallery": {
-        "noun": "kayıt"
+        "noun": "kayıt",
+        "intro": "Oyunun kendi kitabı gibi düzenlenmiş Hayvanlar, Bitkiler ve Yiyecekler. Su canlıları balıklar, kara canlıları böcekler, kıyı sakinleri ise su kenarında yakaladığın yengeçler, karidesler, kabuklular ve diğer hayvanlar. Kayıtlar oyundaki sırayla numaralandırılmış.",
+        "searchPlaceholder": "Keşif Günlüğü'nde ara"
       },
       "furniture": {
         "noun": "parça",
@@ -712,7 +1004,7 @@
       },
       "clothing": {
         "noun": "ürün",
-        "intro": "Türe göre tüm giysiler; resimleri, ait olduğu set, nereden alınacağı ve satış fiyatıyla.",
+        "intro": "Her kıyafet, türüne göre; resimleriyle, ait olduğu set, nereden alınacağı ve satış fiyatıyla. Parçalar adlı setlere ayrılmış, bazıları saç modelleri ve göz stilleriyle birlikte gelir. Kombinlerim ile onları 3B olarak deneyebilirsin.",
         "searchPlaceholder": "Giysi ara"
       },
       "recipes": {
@@ -727,7 +1019,7 @@
       },
       "currencies": {
         "noun": "para birimi",
-        "intro": "Petit Planet'teki tüm para birimleri: ne olduğu, nerede harcandığı ve neyle takas edildiği.",
+        "intro": "Petit Planet'teki her para birimi: ne olduğu, nerede harcandığı ve neyle takas edildiği. Archiboo'lar komşulara Yadigar karşılığında verilir: Beyaz Archiboo'lar en yaygın olanlardır, Karlı Pınar Archiboo'ları ise Kar Sezonu'ndan gelir.",
         "searchPlaceholder": "Para birimi ara"
       },
       "shops": {
@@ -737,7 +1029,7 @@
       },
       "starsea-call": {
         "noun": "havuz",
-        "intro": "Bir havuz seç, çağrılarını say ve neler alabileceğini ve takas noktasındaki fiyatını gör. Sayıların bu tarayıcıda kalır.",
+        "intro": "Bir havuz seç, çağrılarını say ve ne alabileceğini ile takas noktasında ne kadara mal olduğunu gör. Sayıların bu tarayıcıda kalır.",
         "searchPlaceholder": "Yıldız Denizi Çağrısı havuzu ara"
       },
       "furniture-sets": {
@@ -763,6 +1055,7 @@
     },
     "labels": {
       "sortCatalog": "Varsayılan sıra",
+      "sortOmnidex": "Keşif Günlüğü sırası",
       "sortName": "Ad (A'dan Z'ye)",
       "sortNameDesc": "Ad (Z'den A'ya)",
       "found": "Bulundu",
@@ -806,6 +1099,7 @@
       "critters": "Canlılar",
       "forage": "Toplanan Malzemeler",
       "keeper": "Dükkân sahibi",
+      "stock": "Ürünler",
       "currencies": "Para birimi",
       "status": "Durum",
       "cost": "Maliyet",
@@ -819,12 +1113,14 @@
       "material": "Malzeme",
       "style": "Stil",
       "kind": "Oyun kategorisi",
-      "request": "Ev düzenleme isteği",
-      "sortOmnidex": "Omnidex sırası"
+      "request": "Ev düzenleme isteği"
     },
     "showMore": "Daha fazla göster ({count} kaldı)",
     "metaTitles": {
       "recipes": "Tüm Tarifler ve Malzemeler"
+    },
+    "metaDescriptions": {
+      "gallery": "Petit Planet'teki her balık, böcek, hayvan, mahsul, çiçek, toplanabilir ve pişmiş yemek; Keşif Günlüğü'ndeki oyun sırasıyla, mevsimleri, konumları ve fiyatlarıyla."
     },
     "andMore": "ve {count} yer daha",
     "searchWiki": "Tüm vikide “{q}” ara",
@@ -834,10 +1130,12 @@
     "requestOption": {
       "potted": "Saksı bitkisi istekleri",
       "table": "Masa istekleri"
-    },
-    "showPhoneMore": "{count} tane daha göster"
+    }
   },
   "detail": {
+    "itemId": "ID {value}",
+    "collectionNo": "No. {value}",
+    "copyItemId": "Eşya ID {value} kopyala",
     "breadcrumb": "Sayfa yolu",
     "details": "Ayrıntılar",
     "notes": "Notlar",
@@ -937,6 +1235,7 @@
       "neighbor": "<b>{name}</b> adlı komşunun doğum günü {date}.",
       "neighborPlain": "<b>{name}</b>, gezegenine taşınabilen komşulardan biridir.",
       "furniture": "<b>{name}</b>, evin için {category} kategorisinde bir mobilyadır.",
+      "furnitureKind": "<b>{name}</b>, evin için {kind, select, basic {temel bir mobilya parçası} functional {işlevsel bir parça} fixtures {bir iç mekân donanımı} decor {bir dekor parçası} greenery {bir yeşillik parçası} outdoor {bir dış mekân parçası} facilities {bir tesis parçası} plants {bir bitki} other {çeşitli bir parça}}.",
       "clothing": "<b>{name}</b>, gardırobun için {noun}.",
       "recipe": "<b>{name}</b> ile şunu üretirsin: <output></output>.",
       "recipePlain": "<b>{name}</b> bir üretim tarifidir.",
@@ -996,7 +1295,7 @@
     "expandModel": "Genişlet",
     "viewPicture": "Resme dön",
     "tryOn": "Üzerinde dene",
-    "openStudio": "My Look'ta aç",
+    "openStudio": "Kombinlerim'de aç",
     "countsAs": "Malzeme türü",
     "taste": "Tat",
     "tastes": {
@@ -1008,12 +1307,34 @@
     "seeAllLiving": "{place} üzerindeki {count} {group, select, fish {balığın} bug {böceğin} critter {hayvanın} other {toplanan malzemenin}} tümünü gör",
     "poolPulls": "Çekebileceklerin",
     "poolExchange": "Takas tezgâhı",
-    "everyPool": "Veri tablosundaki tüm havuzlar",
+    "everyPool": "Tüm havuzlar ve takas noktaları",
     "forageKind": "Toplanan malzeme türü",
     "shopOffer": "<shop></shop>: {price} {currency}",
+    "setPartialTotal": "Mağazalarda satılan {covered, plural, one {# parça} other {# parça}} için {price} {currency}",
+    "setUnsold": "{count, plural, one {# parça} other {# parça}} mağazalarda satılmıyor.",
+    "shopListing": "{shop} mağazasında {price} {currency}",
+    "shopListingLinked": "<shop></shop> mağazasında {price} {currency}",
+    "shopListingLimited": "(sınırlı süreli teklif)",
+    "soldAt": "<shop></shop> mağazasında {price} {currency} karşılığında satılır{terms}.",
+    "soldAtTerms": " ({terms})",
+    "limitedTime": "sınırlı süreli teklif",
+    "shopLevelFrom": "mağaza seviyesi {level} ve üzeri",
+    "purchaseLimit": "satın alma başına en fazla {limit}",
+    "obtainedFrom": "Kaynağı: {source}.",
+    "craftedWith": "<recipe></recipe> ile yapılır.",
+    "grownFrom": "<seed></seed> tohumundan yetişir",
+    "seedRotating": "günlük döngü ya da sınırlı teklif",
+    "seedSource": "<shop></shop>, {price} {currency}",
+    "seedShopLevel": "mağaza seviyesi {level}",
+    "seedLimit": "sınır {limit}",
+    "canBeDyed": "Boyanabilir",
     "growsInto": "Şuna dönüşür",
     "whereToSpend": "Nereye harcanır",
+    "whereToEarn": "Nereden kazanılır",
     "setSection": "{set} seti",
+    "hairDyeTitle": "Bu saçın boyanması",
+    "hairDyeBody": "Saç, Sihirli Kuaför'de çiçeklerle boyanır: her çiçek renk çifti bir saç rengi verir.",
+    "hairDyeLink": "Hangi çiçeklerin hangi rengi verdiğini gör",
     "extraLabel": {
       "role": "Rol",
       "kind": "Tür",
@@ -1040,10 +1361,12 @@
       "other": "bir giysi"
     },
     "onThisPage": "Bu sayfada",
+    "dyeCost": "Boyama maliyeti",
+    "seasonOfSnowfall": "Kar Sezonu",
     "skins": "Kılıflar",
     "skinOf": "Kılıf sahibi",
     "otherSkins": "Diğer {tool} kılıfları",
-    "skinReward": "Omnidex ödülü: {category} {count}",
+    "skinReward": "Keşif Günlüğü ödülü: {category} {count}",
     "skinTitle": "{name} ({tool} kılıfı)",
     "gameInfo": {
       "color": "Renk",
@@ -1056,7 +1379,7 @@
       "loves": "Favorileri",
       "likes": "Sevdikleri",
       "dislikes": "Sevmedikleri",
-      "houseBuy": "Glenn'den satın al · {price} Hamur",
+      "houseBuy": "Glenn'den satın al · {price} Jeton",
       "houseCraft": "Zanaat Tezgahı'nda yap",
       "houseHandedOver": "Eşyalar komşuya verilir ve tükenir.",
       "houseSeeAll": "Uygun olan {count} eşyanın tümünü gör",
@@ -1363,8 +1686,8 @@
       "body": "Vikide yaptığın değişiklikler herkese açıktır ve Discord kullanıcı adını gösterir."
     },
     "friendCard": {
-      "title": "Yoohoo",
-      "body": "Arkadaş kartı, üzerine yazdıklarını saklar ve süresi dolana ya da sen silene kadar herkese açıktır."
+      "title": "HuuHuu",
+      "body": "Arkadaş kartı, üzerine yazdığın Yıldız Kodunu, sunucuyu, galaksiyi, dilleri, aradıklarını, olağan oynama süresini ve 18 yaşını doldurup doldurmadığını saklar; süresi dolana ya da sen silene kadar herkese açıktır. Bir Minik Köşe profilin varsa kart ona bağlanır."
     },
     "codeBoard": {
       "title": "Kodlar ve gruplar",
@@ -1372,7 +1695,7 @@
     },
     "tradeBoard": {
       "title": "Pazarda takas",
-      "body": "Pazarın Takas sekmesindeki bir ilan, paylaştığın eşyayı, adedi, fiyatı, sunucuyu, Yıldız Kodunu ve notu saklar ve 7 gün sonra süresi dolana ya da sen silene kadar herkese açıktır. Discord adın ilanda gösterilmez. Bir bildirim, gönderenin adı değil karıştırılmış bir biçimiyle saklanır."
+      "body": "Pazar'ın Takas sekmesindeki bir ilan; paylaştığın eşyayı, adedi, fiyatı, sunucuyu, Yıldız Kodunu ve notu saklar. Sen silene ya da 7 gün sonra süresi dolana kadar herkese açıktır. Discord adın ilanda gösterilmez. İlan hakkındaki bir bildirim, kimin gönderdiğini adıyla değil karıştırılmış bir biçimde saklar."
     },
     "questions": {
       "title": "Sorular",
@@ -1407,17 +1730,26 @@
       "body": "Miracle Parade Discord sunucusunda bir yöneticiye söyle, hesabın silinsin."
     },
     "blueprints": {
-      "title": "Minik Köşe"
+      "title": "Minik Köşe",
+      "body": "Paylaştığın bir plan, üzerine yazdığın şeyi ve eklediğin resmi saklar ve sen silene kadar herkese açıktır. Herkese açık profilin, kendin yazdığın ya da seçtiğin bilgileri saklar: görünen ad, kullanıcı adı, selamlama, hakkında metni, sunucu, galaksi, gezegen adı, ev seviyesi, diller, aradıkların, genellikle ne kadar oynadığın, 18 yaşını doldurup doldurmadığın, en yakın komşuların ve Kombinlerim'de yaptığın avatar. Herkese açık profil bu avatarı gösterir: saçını, gözlerini, renklerini ve kıyafetlerini. Sen değiştirene ya da kaldırana kadar profil sayfanda görünür; içindeki hiçbir şey oyundan okunmaz. Beğenilerin ve bildirimlerin hesabınla birlikte saklanır ve kimseye gösterilmez."
     },
     "overlay": {
       "title": "Overlay",
       "body": "Miracle Parade overlay'i ayarlarını, sabitlediklerini ve bulundu işaretlerini bilgisayarında tutar. Oturum açarsan, yalnızca bulundu işaretlerini okuyup değiştirebilen kendi anahtarını alır; tüm overlay'lerin oturumunu hesap sayfandan kapatabilirsin. Kaldırırsan kısa bir anket açılır; yanıtlar seni tanımlayan hiçbir şey olmadan saklanır."
+    },
+    "passport": {
+      "title": "Hesap açmadan yapılan pasaportlar",
+      "body": "Hesapsız yapılan bir pasaport; girdiğin oyun içi adı, gezegen adını, sunucuyu, Yıldız Kodunu, UID'ni, favori komşunu, en iyi arkadaşlarını, teması ve şekli saklar. UID'nden içe aktarırsan karakterinin varsayılan bir pozdaki resmini de saklar. Pasaport resmine bağlantısı olan herkes üzerindekini görebilir; UID'n resimde yalnızca sen göstermeyi seçersen yer alır. Tarayıcın bunun için özel bir anahtar tutar; biz yalnızca bu anahtarın karıştırılmış bir kopyasını saklarız. Son kaydettiğin tarihten 30 gün sonra ya da sen silersen silinir; resmi de onunla birlikte gider. Sonradan oturum açarsan hesabına taşıyabilirsin."
     }
   },
   "about": {
     "title": "Miracle Parade Hakkında",
     "description": "Miracle Parade nedir, neden var, sayıları nereden gelir ve nasıl yardım edilir. Petit Planet için resmi olmayan bir topluluk vikisi, veritabanı ve herkese açık API.",
     "lead": "Miracle Parade, Petit Planet için resmi olmayan bir topluluk vikisi, veritabanı ve herkese açık API'dir. Okuması da üzerine bir şeyler geliştirmesi de ücretsizdir.",
+    "introTitle": "Bu site nedir",
+    "introGame": "Petit Planet, kendi küçük gezegenine bakmak üzerine bir oyun: arkadaş olacağın komşular, yetiştireceğin mahsuller, pişireceğin tarifler ve toplayacağın mobilyalar var.",
+    "introCounts": "Miracle Parade bunların her biri için bir sayfa tutar: şimdiye kadar {neighbors, number} komşu, {furniture, number} mobilya parçası ve {recipes, number} tarif, ayrıca Yıldız Denizi'ndeki canlılar.",
+    "introTools": "Ayrıca rehberleri, <market>pazar panosu</market> ve <passport>gezegen pasaportu</passport> gibi araçları da bulacaksın.",
     "whyTitle": "Neden var",
     "whyBody": "Bu site, bu oyunu çok seven eşime yazılmış dijital bir aşk mektubu. Onu eşim için yaptım; oyunu seven herkes de kullanabilsin diye açık tutuyorum.",
     "insideTitle": "Sitede neler var",
@@ -1435,7 +1767,7 @@
         "body": "Günlük sıfırlamada kendiliğinden temizlenen bir kontrol listesi."
       },
       "calendar": {
-        "title": "Event Center",
+        "title": "Etkinlik Merkezi",
         "body": "Etkinlikler, geri sayımlar, doğum günleri, mevsimler ve pazar dönemleri."
       },
       "news": {
@@ -1475,6 +1807,7 @@
     "readMinutes": "{minutes} dk okuma",
     "by": "Yazan: {names}",
     "contents": "İçindekiler",
+    "jumpTo": "Bir bölüme git",
     "noBody": "Bu rehberin henüz hiçbir dilde metni yok.",
     "footer": "Rehberleri topluluk yazar.",
     "edit": "Bu rehberi düzenle",
@@ -1495,7 +1828,9 @@
     "qaFilter": "Soruları filtrele",
     "qaPlaceholder": "Soruları filtrele, örneğin “balık”",
     "qaNone": "Eşleşen soru yok.",
-    "qaCount": "{total} sorudan {shown} tanesi"
+    "qaCount": "{total} sorudan {shown} tanesi",
+    "dataHeading": "{name} verisi",
+    "fullTable": "Tam tablo"
   },
   "data": {
     "filter": "Bu tabloyu filtrele",
@@ -1508,8 +1843,16 @@
     "showMore": "Daha fazla göster ({count} kaldı)",
     "seeTable": "Tablonun tamamını gör",
     "anyTime": "Günün her saati",
+    "favoredBy": "{color} bitkilerin yakınında daha olası",
+    "greenmarket": "Organik Pazar",
+    "range": "{low} ile {high}",
     "chapter": "Bölüm {n}",
+    "everyActivity": "Her etkinlik, hava durumu ve arkadaşlık aşamasıyla",
+    "memoCount": "{count, plural, one {Notu göster} other {Tüm # notu göster}}",
+    "showAnswer": "Yanıtı göster",
     "entryTitle": {
+      "quests": "Notlar",
+      "neighbor-services": "Hizmetler",
       "neighbor-routines": "Günlük rutin",
       "neighbor-homes": "Komşu Dizayn",
       "neighbor-stories": "Hikaye",
@@ -1517,21 +1860,38 @@
       "creature-sizes": "Boyut",
       "islets": "Adacıklar",
       "furniture-sets": "Setin geri kalanı",
-      "outfit-sets": "Setin geri kalanı"
+      "outfit-sets": "Setin geri kalanı",
+      "farming": "Yetiştirme"
     },
     "tableTitle": {
       "farming": "Mahsul kalitesi olasılıkları"
     },
     "dishPriceLow": "En düşük satış fiyatı",
     "dishPriceHigh": "En yüksek satış fiyatı",
-    "dishPriceNote": "Pişmiş bir yemek kabaca malzemelerinin satış fiyatlarının toplamı kadar eder. Bu yüzden her yemekte, normal ile Dolgun arası malzemelerle en düşük ve en yüksek toplam, ustalık bonusu hariç gösterilir. Mucizevi Şölenlerin fiyatı sabittir.",
-    "favoredBy": "{color} bitkilerin yakınında daha olası",
-    "greenmarket": "Organik Pazar",
-    "range": "{low} ile {high}"
+    "dishPriceNote": "Pişmiş bir yemek kabaca malzemelerinin satış fiyatlarının toplamı kadar eder. Bu yüzden her yemekte, normal ile Dolgun arası malzemelerle en düşük ve en yüksek toplam, ustalık bonusu hariç gösterilir. Mucizevi Şölenlerin fiyatı sabittir."
+  },
+  "hairDye": {
+    "caption": "Her çiçek renk çifti için saç boyası rengi",
+    "region": "Saç boyası renk tablosu",
+    "corner": "Çiçek renkleri",
+    "same": "Aynı renk, çift yok",
+    "none": "Kayıtlı çift yok",
+    "pickColor": "Bir çiçek rengi seç",
+    "pairWith": "{color} çiçekler, diğer her renkle",
+    "pairSentence": "{color} ve {other} {result} boyar"
   },
   "creatureSizes": {
+    "scale": "Bir bölümdeki her çubuk aynı ölçeği paylaşır: 0 ile {max} arası.",
+    "range": "Boy {min}–{max}",
+    "missing": "Boy kaydedilmedi",
     "title": "Ortak ölçekte boyut",
-    "chartLink": "Tam boyut tablosunu gör"
+    "compared": "{kind, select, fish {Diğer balıklarla} insect {Diğer böceklerle} critter {Diğer kıyı canlılarıyla} other {Diğer {group}}} karşılaştırıldığında boyu",
+    "chartLink": "Tam boyut tablosunu gör",
+    "rank": {
+      "largest": "{kind, select, fish {Balıklar} insect {Böcekler} critter {Kıyı canlıları} other {{group}}} arasında en büyüklerden biri: boyuna göre {count} içinde {rank}. sırada.",
+      "average": "{kind, select, fish {Ortalama boyda bir balık} insect {Ortalama boyda bir böcek} critter {Ortalama boyda bir kıyı canlısı} other {Ortalama boyda bir canlı}}: boyuna göre {count} içinde {rank}. sırada.",
+      "smallest": "{kind, select, fish {Balıklar} insect {Böcekler} critter {Kıyı canlıları} other {{group}}} arasında en küçüklerden biri: boyuna göre {count} içinde {rank}. sırada."
+    }
   },
   "install": {
     "title": "Miracle Parade ana ekranında dursun",
@@ -1547,20 +1907,37 @@
     "link": "Ana ekrana ekle"
   },
   "vignettes": {
-    "pageLink": "Vinyet ızgarasını aç",
-    "jumpTo": "Gruba git",
-    "pieces": "{count} parça",
-    "title": "Vinyetler",
-    "pageTitle": "Vinyetler: her düzen, neye ihtiyaç duyduğu ve nereye konduğu",
-    "lead": "Vinyetler, Vinyet uygulamasındaki küçük açık hava sahneleridir: gezegeninde düzen alanına uyan bir yer seç, listelenen eşyaları yerleştir ve yerleştirme kurallarına uy. Her biri Ayak İzi kazandırır ve Dekorasyon Becerini yükseltir, bazıları da yeni bir canlı çeker. Neye ihtiyaç duyduğunu görmek için bir karoyu aç.",
-    "guideLink": "Vinyet rehberini oku",
+    "title": "Peyzajlar",
+    "pageTitle": "Peyzajlar: her düzen, neye ihtiyaç duyduğu ve nereye konduğu",
+    "lead": "Peyzajlar, Peyzaj uygulamasındaki küçük açık hava sahneleridir: gezegeninde düzen alanına uyan bir yer seç, listelenen eşyaları yerleştir ve yerleştirme kurallarına uy. Her biri Ayak İzi kazandırır ve Dekorasyon Yeteneğini yükseltir, bazıları da yeni bir canlı çeker. Neye ihtiyaç duyduğunu görmek için bir karoyu aç.",
+    "guideLink": "Peyzajlar rehberini oku",
+    "pageLink": "Peyzaj ızgarasını aç",
+    "unavailable": "Peyzaj listesi şu anda kullanılamıyor. Birazdan tekrar dene.",
+    "skillTitle": "Dekorasyon Yeteneği seviyeleri",
+    "level": "Seviye {level}",
+    "blueprints": "Planlar",
     "stars": "{count, plural, other {# yıldız}}",
-    "starsShort": "{count, plural, other {# yıldız}}"
+    "starsShort": "{count, plural, other {# yıldız}}",
+    "allStars": "Tümü",
+    "filterStars": "Yıldıza göre göster",
+    "number": "No. {number}",
+    "pieces": "{count} parça",
+    "jumpTo": "Gruba git",
+    "special": "Özel",
+    "close": "Kapat",
+    "size": "Kurulum alanı",
+    "items": "Eşyalar",
+    "needs": "Ayrıca gerekenler",
+    "rules": "Yerleştirme",
+    "neighbor": "Komşu",
+    "attracts": "Çeker",
+    "reward": "Ödül"
   },
   "daily": {
     "pageTitle": "Günlük Takipçi",
     "title": "Günlük takipçi",
     "lead": "Bugün yaptıklarını işaretle. Liste günlük sıfırlamada kendiliğinden temizlenir.",
+    "intro": "Günlük takipçi, gezegenini kontrol altında tutmana ve her şeyi bitirmene yardım eder. Liste her günlük sıfırlamada yenilenir ve eklediğin görevleri korur.",
     "progress": "Bugünkü ilerleme",
     "allDone": "Bugünlük her şey tamam",
     "resetsIn": "Sıfırlanmasına kalan",
@@ -1622,6 +1999,17 @@
         "hint": "Galaktik Çarşı'da."
       }
     },
+    "footprints": {
+      "title": "Günlük Ayak İzleri nasıl çalışır",
+      "intro": "Günlük Ayak İzleri, Ayak İzi Güncesi'ndeki bir görev listesidir. Her gün {perSet} görevlik bir set verir ve bitirdiğin her görev {reward} kazandırır.",
+      "introPlain": "Günlük Ayak İzleri, Ayak İzi Güncesi'ndeki bir görev listesidir. Her gün {perSet} görevlik bir set verir.",
+      "starter": "Başlangıç olan {count} set, <examples></examples> gibi temel işlerle sınırlıdır.",
+      "sets": "Tam olan {count} set daha geniş kapsar, örneğin <examples></examples>.",
+      "mingle": "Galaktik Çarşı'nın kendi Günlük Kaynaşması var: <examples></examples> gibi {count} görev, bunlar {reward} gibi ödüller verir.",
+      "minglePlain": "Galaktik Çarşı'nın kendi Günlük Kaynaşması var: <examples></examples> gibi {count} görev.",
+      "quote": "“{text}”",
+      "fullListBelow": "Oyunun listelediği her set ve görev aşağıda, Ayak İzi Güncesi'ndeki gibi gruplanmış. Okumak için bir grubu aç."
+    },
     "taskListsJump": "Bir görev listesine geç"
   },
   "toolsPage": {
@@ -1642,12 +2030,16 @@
         "body": "Her komşunun favorileri, sevdikleri ve sevmedikleri."
       },
       "calendar": {
-        "title": "Event Center",
+        "title": "Etkinlik Merkezi",
         "body": "Etkinlikler, geri sayımlar, doğum günleri, mevsimler ve pazar dönemleri."
       },
       "systems": {
         "title": "Oyun sistemleri",
         "body": "Oyunun her bölümü; rehberleri, araçları ve tablolarıyla."
+      },
+      "greennote": {
+        "title": "Filizolog",
+        "body": "Çiftçilik Yeteneği seviyeleri, mahsul dereceleri, gübreler, çiçekler ve satış tek bir yerde."
       },
       "codes": {
         "title": "Hediye kodları",
@@ -1663,7 +2055,7 @@
         "label": "Etkileşimli harita"
       },
       "studio": {
-        "title": "My Look",
+        "title": "Kombinlerim",
         "body": "Giysileri ve bütün giysi setlerini 3D olarak dene."
       },
       "catch": {
@@ -1687,7 +2079,7 @@
         "body": "Mobilya, bütün bir set veya yemek seç; gereken tüm malzemeleri tek bir listede gör."
       },
       "friends": {
-        "title": "Yoohoo",
+        "title": "HuuHuu",
         "body": "Yıldız Kodunu paylaş ve sunucunda ekleyebileceğin oyuncuları bul."
       },
       "codeBoard": {
@@ -1700,7 +2092,7 @@
       },
       "market": {
         "title": "Pazar",
-        "body": "Mahsullere en çok ödeyen ve aradığın Glenn'in Dükkanı eşyalarını satan gezegenleri bul, kendi gezegenini listele ve oyuncularla eşya takas et."
+        "body": "Mahsullere en çok ödeyen gezegenleri ve aradığın Glenn'in Dükkanı eşyalarını satanları bul, kendi gezegenini listele ve oyuncularla eşya takas et."
       },
       "discord": {
         "title": "Discord botu",
@@ -1714,6 +2106,10 @@
         "title": "Luca Ağacı planlayıcı",
         "body": "Sıradaki kilidi açmak için ne kadar Luca gerektiğini ve yoldaki her seviyeyi gör."
       },
+      "vignettes": {
+        "title": "Peyzajlar",
+        "body": "Her Peyzaj kurulumu tablo halinde: neye ihtiyacı olduğu, yerleştirme kuralı ve ödülü, ayrıca Dekorasyon Yeteneği seviyeleri."
+      },
       "neighborPlanner": {
         "title": "Komşu Planlayıcı",
         "body": "Her beceri için hangi komşuların götürüleceği ve her birinin açtığı yakınlık yetenekleri."
@@ -1725,6 +2121,10 @@
       "passport": {
         "title": "Gezegen Pasaportu",
         "body": "Adın, Yıldız Kodun ve en iyi arkadaşlarınla her yerde paylaşabileceğin bir görsel kart."
+      },
+      "achievements": {
+        "title": "Başarımlar",
+        "body": "Her başarım, hedefi, kademeleri ve puanlarıyla; her unvan ve nasıl kazanılacağı."
       }
     },
     "groups": {
@@ -1736,9 +2136,10 @@
     }
   },
   "systems": {
+    "lead": "Oyunun her bölümü için tek sayfa: nasıl çalıştığı, onu öğreten rehberler, hesap makineleri ve takipçiler ve sitedeki ayrıntıların bulunduğu yer.",
     "guides": "Rehberler",
     "tools": "Hesaplayıcılar ve takipçiler",
-    "sections": "Veritabanında",
+    "sections": "Sitede",
     "items": {
       "neighbors": {
         "name": "Komşular",
@@ -1747,7 +2148,7 @@
       },
       "home": {
         "name": "Ev",
-        "blurb": "Ev yükseltmeleri, Ev Puanlama, peyzaj ve mobilya boyama.",
+        "blurb": "Ev yükseltmeleri, Ev Puanlama, Peyzajlar ve mobilya boyama.",
         "body": "Daha büyük evler Loomix Mağazası'ndaki Konaklama Hizmetleri'nden sipariş edilir ve her biri Deponun kapasitesini de artırır. Evin Küçük Ev olduktan sonra Ev Puanlama isteyebilirsin; puanlama içerideki mobilyalara bakar: kaç tane olduğuna, renklerin, stillerin ve malzemelerin ne kadar uyduğuna, ne kadar nadir olduklarına ve hangi setlerden geldiklerine. Daha büyük evleri sipariş etmek için daha yüksek yıldız seviyeleri gerekir; sahip olduğun mobilyaları Zanaat Tezgahı'nda Boya Kutularıyla yeniden renklendirebilirsin."
       },
       "starsea-voyage": {
@@ -1765,9 +2166,107 @@
         "blurb": "Görevler, günlük görevler, başarımlar, unvanlar, dereceler ve tepkiler.",
         "body": "Görevlere Notlar denir; her komşunun hikâyesi ve gezegenin hikâyesi boyunca ilerlerler. Ayak İzi Güncesi'ndeki Günlük Ayak İzleri günde dört görevlik bir set verir ve bir oyun günü 06:00'dan 05:59'a kadar sürer. Başarımlar, unvanlar, yetenek dereceleri ve Tepkiler daha uzun vadeli hedeflerdir; her biri nasıl kazanıldığıyla birlikte listelenir."
       }
+    },
+    "topics": "Sayfalardaki ayrıntılar",
+    "openHub": "Genel bakışı aç"
+  },
+  "greennote": {
+    "title": "Filizolog",
+    "pageTitle": "Filizolog: Çiftçilik Yeteneği seviyeleri, mahsul dereceleri, gübreler ve çiçekler",
+    "description": "Çiftçilikle ilgili her şey tek yerde: her Çiftçilik Yeteneği seviyesi ve ödülleri, mahsul kalitesini neyin yükselttiği, gelişim aşamaları, gübreler, zararlılar, çiçek yetiştiriciliği ve satış.",
+    "lead": "Filizolog, Petit Planet'teki çiftçilik uygulamasıdır. Bu sayfa, vikinin çiftçilik hakkında bildiği her şeyi tek yerde toplar: her Çiftçilik Yeteneği seviyesi, mahsul kalitesinin nasıl çalıştığı, gübreler, zararlılar, çiçekler ve satış; araçlara ve rehberlere bağlantılarla. Seviyelerle başla ya da ihtiyacın olan konuya atla.",
+    "jump": "Bu sayfada",
+    "fullTable": "Tam tabloyu gör",
+    "cropsLink": "Keşif Günlüğü'ndeki mahsuller",
+    "crops": {
+      "title": "Mahsuller ve tohumlar",
+      "lead": "Her mahsul, tohumu, tohum fiyatı, kaç tane ekebileceğin, kaç gelişim aşaması olduğu ve kaç dereceyle geldiği. Derece tablosunu ve satış fiyatlarını görmek için bir mahsule dokun."
+    },
+    "rules": {
+      "title": "Kalite, verim ve gübre kuralları tam olarak",
+      "lead": "Mahsul derecelerinin arkasındaki sayılar: her derecenin ne gerektirdiği, kaliteyi ve verimi neyin yükselttiği, her puan toplamındaki olasılıklar, zararlı şansları, gübreler, kompost malzemeleri ve Işıldayan Taç renkleri."
+    },
+    "stagesFull": {
+      "title": "Ağaçların, çalıların ve çiçeklerin gelişim aşamaları",
+      "lead": "Tohum, sırayla her aşama ve tam büyümüş bitki; ayrıca bir ağacın ne verdiği ve kesildiğinde ne düşürdüğü. Her bitkinin kendi sayfası kendi satırını gösterir."
+    },
+    "tools": "Çiftçilik araçları",
+    "guides": "Çiftçilik rehberleri",
+    "levels": {
+      "title": "Çiftçilik Yeteneği seviyeleri",
+      "lead": "Her seviye için neyi tamamlaman gerektiği ve ne kazandırdığı.",
+      "level": "Seviye {level}",
+      "short": "Sv.",
+      "unlocked": "Açılan tohumlar ve gübre"
+    },
+    "sections": {
+      "grades": {
+        "title": "Mahsul kaliteleri",
+        "lead": "Her hasat bir dereceyle çıkar. Daha nadir dereceler daha yüksek bir Çiftçilik Yeteneği seviyesi ve doğru bakım ister."
+      },
+      "stages": {
+        "title": "Gelişim aşamaları",
+        "lead": "Her mahsulün kaç aşamadan geçtiği ve aşamaları listelenmiş bitkiler."
+      },
+      "fertilizers": {
+        "title": "Gübreler ve kompost",
+        "lead": "Kompost, malzemeleri gübreye dönüştürür. Her gübreyi karıştırmak için bir Çiftçilik Yeteneği seviyesi gerekir."
+      },
+      "pests": {
+        "title": "Zararlılar",
+        "lead": "Bakım ve komşular, bir bitkide zararlının çıkma olasılığını değiştirir."
+      },
+      "rare": {
+        "title": "Dolgun, Tuhaf, Rüyatacı ve Işıldayan Taç",
+        "lead": "Nadir derecelerin olasılıkları ve wikinin takip ettiği Işıldayan Taç renklerinin sayısı."
+      },
+      "flowers": {
+        "title": "Çiçek yetiştiriciliği",
+        "lead": "Aynı türden hangi iki çiçeğin hangi yeni rengi verdiği. Bir çaprazlamayı planlamak için aracı, hazır bir düzen için hazır düzen özetini kullan."
+      },
+      "selling": {
+        "title": "Mahsul satışı",
+        "lead": "Organik Pazar fiyatları, her mahsulün temel fiyatı etrafında bir düşük ile yüksek arasında hareket eder."
+      },
+      "arbor": {
+        "title": "Luca Ağacı",
+        "lead": "Çiftçilik kilitlerinin arkasındaki ağaç, ilerleme düğümleri ve gezegenini yeniden biçimlendiren meyveler."
+      }
+    },
+    "facts": {
+      "skillLevel": "Seviye {level}'i bitir",
+      "stageCount": "{stages, plural, one {# gelişim aşaması} other {# gelişim aşaması}}",
+      "plantsLabel": "Ağaçlar, çalılar ve çiçekler",
+      "plants": "{trees} ağaç, {shrubs} çalı ve {flowers} çiçeğin her aşaması listelenmiş.",
+      "pestLow": "Listelenen en düşük zararlı şansı",
+      "pestHigh": "Listelenen en yüksek zararlı şansı",
+      "pestDetail": "{points} zararlı puanında %{chance} şans",
+      "oddsOne": "En iyi durumda tek aşamalı mahsuller",
+      "oddsTwo": "En iyi durumda iki aşamalı mahsuller",
+      "odds": "{points} kalite puanında: Dolgun ya da Tuhaf %{rare}, Rüyatacı %{top} (koşulu sağlanırsa).",
+      "radiantLabel": "Işıldayan Taç renkleri",
+      "radiant": "{crops} mahsulde {variants} çeşit; her biri yakındaki bir bitki renginden yararlanır.",
+      "pairsLabel": "Yetiştirme çiftleri",
+      "pairs": "{count} çift listelenmiş.",
+      "colorsLabel": "Çiçek renkleri",
+      "colors": "{count} renk; nadirlikleri ve nasıl elde edileceğiyle.",
+      "exampleLabel": "Örnek",
+      "example": "{a} + {b}, {result} verir.",
+      "marketLabel": "Organik Pazar",
+      "market": "{count} mahsul satın alır.",
+      "price": "Temel fiyat {base}, pazar {min} ile {max} arası.",
+      "nodesLabel": "İlerleme düğümleri",
+      "nodes": "{count} düğüm, her birinin açtığı şeyle.",
+      "rewardsLabel": "Seviye ödülleri",
+      "rewards": "{count} seviye, ödülleriyle.",
+      "fruitsLabel": "Luca Meyveleri",
+      "fruits": "{count} meyve; çimenini, nehirlerini, plajlarını, uçurumlarını, resiflerini ya da gökyüzünü değiştirir."
     }
   },
   "flowers": {
+    "jump": "Bu sayfada",
+    "breederTitle": "Çiçek yetiştiricisi",
+    "hairDyeTitle": "Saç boyası",
     "title": "Çiçek melezleme",
     "pageTitle": "Çiçek melezleme hesaplayıcısı",
     "lead": "Bir çiçek ve istediğin rengi seç; hangi tohumları alacağını ve neyi neyin yanına ekeceğini gör. Ya da elindeki iki rengi seç ve ne verdiklerine bak.",
@@ -1804,6 +2303,11 @@
       "revert": "Nadir renkler, tekrar tekrar hasat edildikten sonra bir ebeveyn rengine dönebilir."
     },
     "credit": "Çiftler topluluk rehberlerinden derlenmiştir.",
+    "chartsTitle": "Yetiştirme tabloları",
+    "chartsLead": "Her çiçek, tohum olarak satılan temel renklerle başlar. Aynı çiçeğin iki rengini çaprazlamak yeni bir renk verir. Soldan sağa oku: her kart, onu oluşturan iki rengi adlandırır.",
+    "jumpLabel": "Bir çiçeğe git",
+    "cheatSheetTitle": "Hazır özet: ekim düzenleri ve üç adımlı çaprazlamalar",
+    "cheatSheetLink": "Hazır özeti kendi rehberi olarak aç",
     "faq": {
       "random": {
         "q": "Çiçek melezleme rastgele mi?",
@@ -1821,7 +2325,12 @@
         "q": "Yeni bir renk çıkma şansı nedir?",
         "a": "Resmi bir sayı yayınlanmadı. Çiçeklerini bir ziyaretçinin veya komşunun sulaması, yeni bir renk çıkma şansını artırır."
       }
-    }
+    },
+    "seedColumn": "Tohum olarak satılır",
+    "unroutedColumn": "Henüz bilinen çaprazlama yok",
+    "noCrosses": "Henüz bilinen çaprazlama yok.",
+    "flowerColumn": "Çiçek",
+    "chartCaption": "Her çiçek için yetiştirme tablosu. Her satır bir çiçek: tohum olarak satılan temel renkleri, ardından adım adım çaprazlamalar; her kart, geldiği iki ebeveyn rengini adlandırır."
   },
   "gifts": {
     "title": "Hediye bulucu",
@@ -1899,7 +2408,9 @@
     "officialNotice": "Resmî duyuru",
     "eventsNote": "Tarihler oyunun saatine göredir, UTC+8. Geri sayımlar senin saatini kullanır.",
     "timelineAbout": "HoYoverse'ün resmî duyurularındaki etkinlikler, Yıldız Denizi Çağrısı afişleri, mevsimler, mahsul pazarı dönemleri ve komşuların doğum günleri, kendi saat diliminde.",
-    "scrollHint": "Daha fazlası için yana kaydır."
+    "scrollHint": "Daha fazlası için yana kaydır.",
+    "endedEvents": "Bitmiş etkinlikler ({count})",
+    "seasonGuide": "Yadigar, Seyahat Kartı, hikâye ve ödüller"
   },
   "consent": {
     "label": "Analiz tercihi",
@@ -1930,7 +2441,7 @@
     }
   },
   "changes": {
-    "lead": "Petit Planet vikisi Miracle Parade'e eklenenler ve değişenler, en yenisi en üstte: yeni sayfalar, araçlar, veri tabloları ve düzeltmeler.",
+    "lead": "Petit Planet vikisi Miracle Parade'e eklenenler ve değişenler, en yenisi en üstte: yeni sayfalar, araçlar ve düzeltmeler.",
     "siteTitle": "Sitede",
     "entriesTitle": "Kayıt değişiklikleri",
     "englishOnly": "Site değişiklikleri İngilizce yazılır."
@@ -1960,13 +2471,17 @@
     "chartNote": "Bölgenin bir yıldız haritası, gerçek bir harita değil: oyun adacıkları her yolculukta rastgele yerleştirir. Üzerinde ne olduğunu görmek için bir adacığa dokun.",
     "schematic": "Şematik konumlar: adacıklar, oyunun koyduğu yerlere değil, bölge içinde İstasyonunun çevresine aralıklı olarak yerleştirilmiştir.",
     "measuredNote": "Adacıklar, oyundaki bölge haritasında göründükleri yerlere yerleştirilmiştir. Konumlar oyuncular tarafından ölçüldü ve biraz kayık olabilir. Üzerinde ne olduğunu görmek için bir adacığa dokun.",
+    "chooser": {
+      "title": "Hangi adacık?",
+      "open": "{islets} arasından seç"
+    },
     "kinds": "Adacık türleri",
     "viewLabel": "Görünüm",
     "sameCreatures": "Aynı canlılar {islets} üzerinde de görülür.",
     "tierGuide": {
       "summary": "Kademeler nasıl işler",
-      "intro": "Bir adacık en fazla üç sürümle karşına çıkabilir; burada bunlara kademe diyoruz ve hangisini alacağına şans karar verir. Çoğu adacıkta Kademe 1 %55, Kademe 2 %35, Kademe 3 %10 ihtimalle gelir. Kademe 1 sade sürümdür, yüksek kademeler ise daha nadirdir.",
-      "fourth": "Bir adacığın dördüncü bir kademesi vardır ve zamanın %2'sinde çıkar. Her adacığın kendi ihtimalleri, o adacığın kademe olasılıkları bölümünde gösterilir.",
+      "intro": "Bir adacık en fazla üç sürümle karşına çıkabilir; burada bunlara kademe diyoruz ve hangisinin geleceğine şans karar verir. Çoğu adacıkta Kademe 1 %55, Kademe 2 %35, Kademe 3 %10 olasılıkla gelir. Kademe 1 sade sürümdür; yüksek kademeler daha nadirdir.",
+      "fourth": "Bir adacığın dördüncü bir kademesi vardır ve %2 olasılıkla çıkar. Her adacık kendi olasılıklarını Kademe olasılıkları bölümünde gösterir.",
       "creatures": {
         "label": "Balık, böcek ve kıyı canlısı adacıkları:",
         "text": "Bu adacıkların çoğunda daha yüksek kademe, nadir canlıların çıkma ihtimalini artırır. Dördüncü kademesi olan adacık farklı çalışıyor olabilir."
@@ -1985,6 +2500,7 @@
       },
       "note": "Kademe numaraları bu sitenin kendi adlandırmasıdır, ihtimaller bir oyun güncellemesiyle değişebilir ve canlılar, çiçekler ve madenle ilgili ayrıntıların hepsi oyunda doğrulanmış değildir."
     },
+    "backToStarsea": "Yıldız Denizi'ne dön",
     "leadShort": "Yıldız Denizi'ndeki her adacık: türü, kademe olasılıkları, canlıları ve en iyi yol arkadaşları."
   },
   "model": {
@@ -1997,7 +2513,7 @@
     "scan": {
       "title": "Görünümümü tara",
       "howTitle": "Nasıl taranır",
-      "step1": "Oyunda My Look uygulamasını (Dress Up ekranı) aç.",
+      "step1": "Oyunda Kombinlerim uygulamasını (Giysi Değiştir ekranı) aç.",
       "step2": "Kıyafetler sekmesine git ve ekran görüntüsü al.",
       "step3": "Saç, göz, kaş ve ten rengi için Görünüm altındaki her sekmeyi aç ve her birinin ekran görüntüsünü al.",
       "step4": "Aşağıya en fazla {max} ekran görüntüsü ekle, sonra Tara'ya bas.",
@@ -2007,20 +2523,35 @@
       "hint": "Ekran görüntülerini seç, bırak veya yapıştır. Uygula'ya basana kadar karakterinde hiçbir şey değişmez.",
       "choose": "Ekran görüntüsü ekle",
       "pictures": "{count} / {max} ekran görüntüsü",
+      "pictureName": "Ekran görüntüsü {number}",
       "remove": "{number}. ekran görüntüsünü kaldır",
       "scan": "Tara ({count})",
       "scanning": "Taranıyor...",
       "wait": "Ekran görüntülerin okunuyor. Bu bir dakikaya kadar sürebilir.",
-      "nothing": "Hiçbir şey tanınmadı. Dress Up ekranını, her seferinde bir sekme olacak şekilde dene.",
+      "signInSave": "Karakterini kaydetmek için oturum aç.",
+      "notPicture": "Bu dosya bir resim değil.",
+      "tooMany": "En fazla {max} ekran görüntüsü ekleyebilirsin.",
+      "tooBig": "Bu resim taramak için çok büyük.",
+      "unreadablePicture": "Bu resim okunamadı. PNG ya da JPG dene.",
+      "checking": "Hesabın kontrol ediliyor...",
+      "off": "Tarama şu anda kullanılamıyor. Bunun yerine parçaları elle seç.",
+      "slow": "Aynı anda çok fazla tarama var. Bir dakika sonra tekrar dene.",
+      "slowVisitor": "Zaten birkaç kez taradın. Birkaç dakika sonra tekrar dene ya da daha fazla tarama için oturum aç.",
+      "unreadable": "Bu resimler okunamadı. Daha net ekran görüntüleri dene.",
+      "failed": "Ekran görüntüleri taranamadı. Tekrar dene ya da parçaları elle seç.",
+      "nothing": "Hiçbir şey tanınmadı. Giysi Değiştir ekranını, her seferinde bir sekme olacak şekilde dene.",
       "found": "{count, plural, one {# öğe bulundu. Uygulamadan önce kontrol et.} other {# öğe bulundu. Uygulamadan önce kontrol et.}}",
       "howName": "Addan okundu",
       "howNameClose": "Addan okundu, yazım tam değil",
       "howIcon": "Vurgulanan simgeden tanındı",
       "howVisual": "En iyi görsel eşleşme, kontrol et",
       "howColor": "Yaklaşık renk",
+      "colorNearest": "En yakın renk",
+      "colorUnknown": "Renk kullanılamıyor",
       "skinTone": "Ten rengi",
       "outfitSet": "Kıyafet seti: {name}",
       "pickByHand": "Wiki'de bulunamadı: {name}. Elle seç.",
+      "unmatched": "Tanınmadı: {names}.",
       "keeps": "Taranmayan yerler olduğu gibi kalır.",
       "apply": "Uygula",
       "startOver": "Baştan başla",
@@ -2032,12 +2563,12 @@
       "outerLayer": "Üstlüğün üzerine giyilir. Soyunma odası aynı anda tek üst giysi giyer; bunu veya gömleği seç.",
       "alternatives": "Diğer tahminler",
       "partialSet": "Bu setin {total} parçasından yalnızca {found} tanesi soyunma odasında var.",
-      "pictureOther": "{number}. ekran görüntüsü Dress Up ekranı değil, bu yüzden daha az doğru okundu.",
+      "pictureOther": "{number}. ekran görüntüsü Giysi Değiştir ekranı değil, bu yüzden daha az doğru okundu.",
       "pictureSkipped": "{number}. ekran görüntüsü taramaları kısa tutmak için atlandı.",
       "pictureFailed": "{number}. ekran görüntüsü okunamadı."
     },
-    "title": "My Look",
-    "pageTitle": "My Look: karakterini 3D olarak giydir",
+    "title": "Kombinlerim",
+    "pageTitle": "Kombinlerim: karakterini 3D olarak giydir",
     "lead": "Vikideki her giysi seti ve her giysiyle bir karakteri 3D olarak giydir, bir poz seç, sonra görünümü kaydet ya da resim olarak paylaş.",
     "stageLabel": "Seçilen kombinle karakterin",
     "none": "Yok",
@@ -2049,7 +2580,7 @@
     "tryOn": "Üzerinde dene",
     "tryOnSaved": "Kayıtlı karakterinde gösteriliyor.",
     "tryOnDefault": "Oyunun başlangıç karakterinde gösteriliyor.",
-    "openStudio": "My Look'ta aç",
+    "openStudio": "Kombinlerim'de aç",
     "slots": {
       "hair": "Saç Stilleri",
       "eyes": "Gözler",
@@ -2072,7 +2603,8 @@
       "brows": "Kaşlar",
       "skin": "Ten Rengi",
       "hairColor": "Saç rengi",
-      "eyeColor": "Göz rengi"
+      "eyeColor": "Göz rengi",
+      "hairstyle": "Saç modeli"
     },
     "search": {
       "label": "Setlerde ve giysilerde ara",
@@ -2117,7 +2649,9 @@
       "undo": "Geri al",
       "redo": "Yinele",
       "reset": "Kıyafeti sıfırla",
-      "saved": "{count, plural, =0 {Kayıtlı görünümler} other {# kayıtlı görünüm}}"
+      "scan": "Ekran görüntüsü tara",
+      "saved": "{count, plural, =0 {Kayıtlı görünümler} other {# kayıtlı görünüm}}",
+      "uid": "UID'den içe aktar"
     },
     "actions": {
       "label": "Poz",
@@ -2165,11 +2699,18 @@
     "wearingTitle": "Üzerindekiler",
     "change": "Değiştir: {slot}",
     "changeShort": "Değiştir",
+    "starterTag": "Başlangıç",
+    "starterNote": "Başlangıç kıyafeti",
     "resetOutfit": "Kıyafeti sıfırla",
     "draft": {
       "discard": "Değişiklikleri at",
       "apply": "Bunu karakterim yap",
-      "applyShort": "Uygula"
+      "applyShort": "Uygula",
+      "applied": "Artık bu karakterin.",
+      "appliedSignedIn": "Hesabına kaydedildi; set sayfalarında, pasaport fotoğrafında ve herkese açık profilinde görünür.",
+      "appliedLocal": "Bu tarayıcıda tutulur ve set sayfalarında görünür. Hesabında tutmak için oturum aç.",
+      "signIn": "Oturum aç",
+      "seeAccount": "Hesabında gör"
     },
     "save": {
       "button": "Görünümü kaydet",
@@ -2210,8 +2751,8 @@
       "copyLink": "Bağlantıyı kopyala",
       "apps": "Uygulamalarla paylaş",
       "postLabel": "Gönderi önizlemesi",
-      "post": "Miracle Parade My Lookndaki “{name}” kombinime ({count, plural, other {# parça}}) bir bakın! #PetitPlanet {url}",
-      "redditTitle": "Petit Planet My Lookndaki “{name}” kombinim",
+      "post": "Kombinlerim'deki “{name}” kombinime ({count, plural, one {# parça} other {# parça}}) bir bakın! #PetitPlanet {url}",
+      "redditTitle": "Petit Planet Kombinlerim'deki “{name}” kombinim",
       "includesCharacter": "Bağlantı, karakterinin saçı, gözleri ve renkleri dahil tüm görünümü taşır.",
       "cardPieces": "{count, plural, other {# parça}}",
       "postTo": "Paylaş",
@@ -2219,7 +2760,8 @@
       "linkFailed": "Bağlantı kopyalanamadı. Adres çubuğunda aynı bağlantı var.",
       "imageFailed": "Görsel kopyalanamadı. Bunun yerine PNG indir'i kullan.",
       "appsFailed": "Paylaşım açılmadı. Bunun yerine bağlantıyı kopyala.",
-      "metaDescription": "My Looknda hazırlanmış bir görünüm ({pieces}). 3D görmek ve denemek için bağlantıyı aç."
+      "metaDescription": "Kombinlerim'de hazırlanmış bir görünüm ({pieces}). 3D görmek ve denemek için bağlantıyı aç.",
+      "minicorner": "Minik Köşe'ye gönder"
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2243,7 +2785,46 @@
       "q3": "Bir görünümü nasıl paylaşırım?",
       "a3": "Görünümün, adı ve parçalarıyla resimli bir kart oluşturmak için Paylaş'a bas. Resmi ya da bağlantıyı kopyala veya doğrudan X, Facebook, Reddit ya da Bluesky'da paylaş. Bağlantı herkese aynı kıyafeti, renkleri ve pozu açar."
     },
-    "badLink": "Bu bağlantının bir kısmı stüdyoda yok, o yüzden atlandı."
+    "badLink": "Bu bağlantının bir kısmı stüdyoda yok, o yüzden atlandı.",
+    "return": {
+      "account": "Hesabına dön",
+      "passport": "Pasaport fotoğrafına dön",
+      "profile": "Minik Köşe profiline dön",
+      "post": "Kıyafet gönderine dön",
+      "set": "Kıyafet setine dön",
+      "clothing": "Kıyafet sayfasına dön",
+      "call": "Yıldız Denizi Çağrısı sayfasına dön",
+      "creator": "Herkese açık sayfana dön"
+    },
+    "categories": {
+      "label": "Giysi Değiştir kategorileri",
+      "sets": "Giysi setleri",
+      "dress": "Tek parça",
+      "top": "Üst Giyim",
+      "bottom": "Alt Giyim",
+      "socks": "Çorap",
+      "shoes": "Ayakkabı",
+      "accessories": "Aksesuar",
+      "appearance": "Görünüm"
+    },
+    "dressUp": "Giysi Değiştir",
+    "swatch": {
+      "skin": "Ten tonu #{n}",
+      "hair": "Saç rengi {n}",
+      "eye": "Göz rengi {n}",
+      "number": "#{n}",
+      "defaultHair": "Varsayılan saç rengi",
+      "defaultEye": "Varsayılan göz rengi"
+    },
+    "colorPanel": "Renk",
+    "emptyCategory": "Bu kategoride henüz bir şey yok.",
+    "uid": {
+      "title": "UID'den içe aktar",
+      "lead": "Karakterinin oyunda giydiği kıyafeti karakterine koyar. Mevcut görünüşün değişir. Araç çubuğundaki geri al, onu geri getirir.",
+      "close": "Kapat",
+      "worn": "{count, plural, =1 {# parça içe aktarıldı} other {# parça içe aktarıldı}}",
+      "colors": "Ten, saç ve göz renkleri aynı kalır."
+    }
   },
   "look": {
     "skin": "Ten Rengi",
@@ -2272,6 +2853,7 @@
     "remove": "Kaldır",
     "pieces": "{count, plural, other {# parça}}",
     "cost": "Mağaza fiyatı: {price} Jeton",
+    "noneSold": "{count, plural, one {Bu parça mağazalarda satılmıyor} other {Bu parçaların hiçbiri mağazalarda satılmıyor}}",
     "unpriced": "({count, plural, other {# parçanın}} mağaza fiyatı yok)",
     "overlap": "{count, plural, other {# parça üst üste biniyor}}",
     "clearRoom": "Odayı boşalt",
@@ -2334,7 +2916,7 @@
     "onlyOn": "Yalnızca {place}",
     "ends": "Bitiş",
     "none": "Kayıtlı olanlardan bu koşullarda ortada olan bir şey yok. Başka bir saat, mevsim veya hava dene.",
-    "note": "En erken biten, önce gidecek olanları üste koyar: önce kapanmak üzere olan saat aralığı, sonra hava, sonra mevsim. Bilinen bir sınır yoksa kayıt her zaman olarak gösterilir.",
+    "note": "En erken biten, ilk gidecek olanı en üste koyar: önce kapanmak üzere olan saat aralığı, sonra hava, sonra mevsim. Bilinen bir sınır yoksa kayıt her zaman olarak listelenir.",
     "showGroup": "{count} sonucun hepsini göster",
     "jumpLabel": "Bir yere atla",
     "sellsFor": "Satış fiyatı: {price} Jeton",
@@ -2368,7 +2950,7 @@
     "showMore": "{count} tane daha göster",
     "materials": "Malzemeler",
     "find": "{name} ara",
-    "note": "Bu sitedeki kayıtlardan ve veri tablolarından derlendi. Veriler bir eşya hakkında bir şey söylemiyorsa hiçbir şey gösterilmez; yani boş bir liste, eşyanın kaynağı veya kullanımı olmadığı anlamına gelmez.",
+    "note": "Bu sitedeki kayıtlardan ve referans sayfalarından derlendi. Veriler bir eşya hakkında bir şey söylemiyorsa hiçbir şey gösterilmez; bu yüzden boş bir liste, eşyanın kaynağı ya da kullanımı olmadığı anlamına gelmez.",
     "types": {
       "shop": "Satıldığı yer",
       "craft": "Şunlardan üretilir",
@@ -2393,7 +2975,7 @@
   },
   "bondQuests": {
     "title": "Yakınlık Notları ve istekler",
-    "intro": "Her Yakınlık seviyesi bir Yakınlık Notu tamamlanınca açılır; bunlar da {name} adlı komşunun yol boyunca senden getirmeni veya yapmanı istediği şeyler. Hangi isteğin hangi seviyeye ait olduğu bilinmiyor.",
+    "intro": "Her Yakınlık seviyesi bir Yakınlık Notu hikâye görevi tamamlanınca açılır; {name}'in yol boyunca senden getirmeni ya da yapmanı istediği şeyler bunlar. Hangi isteğin hangi seviyeye ait olduğu bilinmiyor.",
     "homes": "Komşu Dizayn istekleri için gereken mobilyalar aşağıda listelenir."
   },
   "profit": {
@@ -2407,7 +2989,7 @@
   "crafting": {
     "title": "Üretim hesaplayıcı",
     "pageTitle": "Üretim hesaplayıcı: mobilyaların ve yemeklerin için gereken tüm malzemeler",
-    "lead": "Yapmak istediğin mobilyaları ve yemekleri seç, adetlerini gir ve gereken tüm malzemeleri tek bir listede gör. Bütün bir mobilya setini tek seferde ekleyebilirsin. Adres çubuğundaki bağlantı her zaman listeni taşır, böylece paylaşabilirsin.",
+    "lead": "Yapmak istediğin mobilyaları ve yemekleri seç, adetlerini gir ve ihtiyacın olan her malzemenin tek listesini al. Bütün bir mobilya setini tek seferde ekleyebilirsin. Adres çubuğundaki bağlantı her zaman listeni taşır, böylece paylaşabilirsin. Her İlham Kartı bir mobilya parçasının tarifini tutar ve onu Zanaat Tezgahı'nda yaparsın.",
     "dough": "Jeton",
     "amount": "{amount} {currency}",
     "yourList": "Listen",
@@ -2449,7 +3031,7 @@
     "setInList": "{count} parçanın hepsi listende"
   },
   "friendBoard": {
-    "title": "Yoohoo",
+    "title": "HuuHuu",
     "pageTitle": "Petit Planet arkadaş kodları: Yıldız Kodunu paylaş ve ekleyebileceğin oyuncuları bul",
     "lead": "Diğer oyuncuların seni ekleyebilmesi veya gezegenini ziyaret edebilmesi için Yıldız Kodunu paylaş ve sunucundaki oyuncuları bul. Panoyu okumak için hesap gerekmez.",
     "rulesTitle": "Pano kuralları",
@@ -2484,10 +3066,15 @@
     "deleted": "Kartın silindi.",
     "expires": "{date} tarihine kadar panoda. Daha uzun kalması için tekrar kaydet.",
     "errors": {
+      "code": "Yıldız Kodu USA, EUR, ASIA ya da THM ile başlar, bir tire gelir, ardından 6 ila 10 harf ya da rakam gelir. Örnek: USA-1234567908. UID bir Yıldız Kodu değildir.",
+      "codeServer": "Bu Yıldız Kodu, seçtiğin sunucudan farklı bir sunucuya ait.",
       "server": "Sunucunu seç.",
       "galaxy": "Galaksini seç.",
       "nameLong": "Ad en fazla 20 karakter olabilir.",
       "noteLong": "Not en fazla 120 karakter olabilir.",
+      "languages": "Listeden en fazla 3 dil seç.",
+      "lookingFor": "Listeden en fazla 4 şey seç.",
+      "playTime": "Listeden olağan bir oynama süresi seç.",
       "characters": "Adlarda ve notlarda gizli karakterler veya kontrol karakterleri olamaz.",
       "mention": "Adlarda ve notlarda @ ile bahsetme olamaz.",
       "link": "Adlarda ve notlarda bağlantı veya web adresi olamaz.",
@@ -2517,6 +3104,17 @@
     "removeYes": "Evet, kaldır",
     "removeFailed": "Kart kaldırılamadı. Tekrar dene.",
     "showAll": "Tümünü göster",
+    "filterLanguage": "Dil",
+    "allLanguages": "Herhangi bir dil",
+    "filterLooking": "Arananlar",
+    "anyLooking": "Herhangi biri",
+    "filterTime": "Oynama",
+    "anyTime": "Herhangi bir zaman",
+    "filterAudience": "Oyuncular",
+    "everyone": "Herkes",
+    "adultsOnly": "Yalnızca 18+",
+    "fullProfile": "Tam profil",
+    "fromProfile": "Diller, aradıkların, oynama süresi ve 18+ bilgisi profilinden gelir. Burada yalnızca bu kart için değiştir.",
     "makePassport": "Pasaportunu yap"
   },
   "codeBoard": {
@@ -2568,7 +3166,7 @@
     "ends": "{date} tarihinde bitiyor",
     "copy": "{code} kodunu kopyala",
     "removeFailed": "Gönderi kaldırılamadı. Tekrar dene.",
-    "toFriends": "Eklenecek oyuncu mu arıyorsun? Yoohoo'ya bak.",
+    "toFriends": "Eklenecek oyuncu mu arıyorsun? HuuHuu'ya bak.",
     "fromFriends": "Etkinlik davetleri ve takım arama gönderileri Kodlar ve gruplar panosunda.",
     "toLibrary": "Plan kodu mu arıyorsun? Artık görselleri ve her birinin gerektirdiği tüm parçalarla kendi kütüphaneleri var."
   },
@@ -2728,6 +3326,14 @@
     "submit": "Kaydet",
     "saved": "Kaydedildi: {name}, {size} cm.",
     "kept": "{name} için en iyi avın hâlâ {size} cm.",
+    "addSize": "Boyut ekle",
+    "editSize": "Boyutu düzenle",
+    "yourBest": "En iyin: {size}",
+    "panelTitle": "{name} boyutunu kaydet",
+    "save": "Kaydet",
+    "skip": "Geç",
+    "removeRecord": "Rekoru kaldır",
+    "keptBigger": "En iyin {size} cm. Yalnızca daha büyük bir av onu değiştirir; düşürmek için önce rekoru kaldır.",
     "errors": {
       "creature": "Önce bir canlı seç.",
       "size": "Boyutu santimetre olarak gir.",
@@ -2755,15 +3361,7 @@
       "fish": "Balıklar",
       "bug": "Böcekler",
       "critter": "Hayvanlar"
-    },
-    "addSize": "Boyut ekle",
-    "editSize": "Boyutu düzenle",
-    "yourBest": "En iyin: {size}",
-    "panelTitle": "{name} boyutunu kaydet",
-    "save": "Kaydet",
-    "skip": "Geç",
-    "removeRecord": "Rekoru kaldır",
-    "keptBigger": "En iyin {size} cm. Yalnızca daha büyük bir av onu değiştirir; düşürmek için önce rekoru kaldır."
+    }
   },
   "marketBoard": {
     "title": "Pazar panosu",
@@ -2787,15 +3385,26 @@
       "everything": "Tüm pazarda ara"
     },
     "share": {
+      "makePassport": "Pasaportunu yap",
       "title": "Gezegenini listele",
       "open": "Gezegenini listele",
       "cropsTitle": "Organik Pazar fiyatları",
+      "cropsHint": "Organik Pazar'ın bugün her mahsul için ne ödediğini yaz.",
       "cropsSearch": "Mahsul ara",
       "whichGroup": "Pazarın hangi üçünü arıyor?",
       "required": "Zorunlu",
       "missing": "{crops} fiyatını ekle: her ilanda bu haftanın pazar fiyatları gerekir.",
       "noCatalog": "Mahsul ve eşya listelerine şu anda ulaşılamıyor.",
       "goodsTitle": "Bugün Glenn'in Dükkanı",
+      "goodsHint": "Glenn'in Dükkanı'nın bugün sattığı şeylere dokun.",
+      "goodsPicked": "Bugün seçilenler",
+      "goodsFull": "En fazla {max} eşya listeleyebilirsin. Başka birini seçmek için birini kaldır.",
+      "showAllPicked": "Seçilen {count} tümünü göster",
+      "showFewerPicked": "Daha az göster",
+      "priceFixed": "{price} Jeton",
+      "shelfPerDay": "Günde {count} tane gösterir",
+      "differentPrice": "Bugün farklı fiyat mı?",
+      "usualPrice": "Olağan fiyatı kullan",
       "goodPrice": "{name} fiyatı",
       "goodsCount": "{count}/{max}",
       "goodsSearch": "Glenn'in Dükkanı eşyalarında ara",
@@ -2807,6 +3416,7 @@
       "post": "Gezegenimi listele",
       "update": "İlanımı güncelle",
       "cancel": "Vazgeç",
+      "saved": "Gezegenin 24 saat listelenir.",
       "deleted": "İlanın kaldırıldı.",
       "remembered": "Yıldız Kodun, sunucun ve ilanının düzenleme anahtarı bu cihazda kalır; böylece bir sonraki güncelleme hızlı olur.",
       "errors": {
@@ -2818,12 +3428,25 @@
         "refused": "İlan kabul edilmedi. Kontrol edip yeniden dene."
       }
     },
+    "import": {
+      "title": "Gezegenini listele",
+      "lead": "UID'ni ve Yıldız Kodunu yaz. Sunucun, adın, gezegenin ve fiyatların UID'nden dolar.",
+      "uid": "UID",
+      "button": "UID'den içe aktar",
+      "importing": "İçe aktarılıyor",
+      "checking": "İçe aktarmanın kullanılabilir olup olmadığı kontrol ediliyor.",
+      "otherWays": "Ya da UID olmadan",
+      "byHand": "Fiyatları elle gir",
+      "picture": "Bir resimden listele"
+    },
     "own": {
       "title": "İlanın",
       "cropsExpired": "Sen paylaştıktan sonra Organik Pazar fiyatları değişti.",
       "shopExpired": "Sen paylaştıktan sonra Glenn'in Dükkanı'nın stoğu yenilendi.",
       "remove": "İlanımı kaldır",
-      "hidden": "Bir moderatör bildirimleri incelerken ilanın gizlendi."
+      "hidden": "Bir moderatör bildirimleri incelerken ilanın gizlendi.",
+      "removing": "İlanın kaldırılıyor...",
+      "share": "İlanımın resmini paylaş"
     },
     "board": {
       "title": "Bugünün pazarı",
@@ -2872,6 +3495,7 @@
     },
     "form": {
       "step": "Adım {step}/{total}",
+      "planet": "Bilgilerin",
       "back": "Geri",
       "next": "İleri",
       "lower": "{name} fiyatını düşür",
@@ -2879,12 +3503,159 @@
       "otherCrops": "Başka mahsul ekle"
     },
     "picture": {
+      "title": "Bir resimden listele",
+      "lead": "Organik Pazar panonun üç mahsulünü ve fiyatlarını içeren bir resmini çek; fiyatlar senin için dolacak.",
+      "drop": "Resmi buraya bırak, yapıştır ya da bir dosya seç",
+      "dropHint": "Panonun yakın ve düz çekilmiş bir fotoğrafı ya da ekran görüntüsü en iyi sonucu verir.",
+      "choose": "Bir resim seç",
+      "another": "Başka bir resim kullan",
+      "scanning": "Panon okunuyor. Bu yaklaşık 2 ila 5 saniye sürer.",
+      "unreadable": "Bu resimden üç fiyat okunamadı. Panonun daha yakın ve düz çekilmiş bir fotoğrafını dene.",
+      "notPicture": "Bu dosya bir resim değil. PNG, JPEG ya da WebP bir resim seç.",
+      "tooBig": "Bu resim çok büyük. Daha küçük bir resim ya da ekran görüntüsü dene.",
+      "off": "Resim okuma şu anda kullanılamıyor. Bunun yerine fiyatları elle yaz.",
+      "slow": "Az önce çok fazla resim okundu. Birkaç dakika bekle ya da fiyatları elle yaz.",
+      "failed": "Resim okunamadı. Tekrar dene ya da fiyatları elle yaz.",
+      "found": "Aşağıdaki üç fiyatı kontrol et, sonra gezegenini listele.",
+      "rising": "Fiyat yükseliyor",
+      "falling": "Fiyat düşüyor",
+      "priceOf": "{name} fiyatı",
+      "pickCrop": "Bu hangi mahsul?",
+      "pickCropFor": "{name} olarak okunan satır için mahsul",
+      "check": "Bu fiyat yanlış görünüyor. Panonla karşılaştır.",
+      "needCrop": "Listelemeden önce her satır için mahsulü seç.",
+      "duplicateCrop": "Her mahsul yalnızca bir satırda olabilir. Satırlardan birini değiştir.",
+      "readTwice": "Tarama iki satırı aynı mahsul olarak okudu. Bu satır için doğru mahsulü seç.",
       "boardTip": "Oyunda pazar panon görünecek şekilde bir ekran görüntüsü al.",
       "boardTipDetail": "Organik Pazar tezgâhının önünde dur; fiyat panosu net görünsün ve önünü hiçbir şey kapatmasın.",
-      "mistakes": "Tarama bazen bir fiyatı yanlış okur. Paylaşmadan önce sayıları kontrol et ve elle düzelt."
+      "mistakes": "Tarama bazen bir fiyatı yanlış okur. Paylaşmadan önce sayıları kontrol et ve elle düzelt.",
+      "byHand": "Fiyatları elle gir"
     },
     "card": {
+      "kicker": "miracleparade.com · Gezegen Pasaportu",
+      "heading": "Petit Planet Pasaportu",
+      "stampTop": "Petit Planet",
+      "stampBottom": "Hayran yapımı",
+      "name": "Ad",
+      "uid": "UID",
+      "starCode": "Yıldız Kodu",
+      "issued": "Düzenlenme",
+      "prices": "Pazar fiyatları",
+      "note": "Bugün Organik Pazar'da",
+      "friends": "En iyi arkadaşlar",
+      "favorite": "Favori komşu",
+      "anonymous": "Bir oyuncu",
+      "domain": "miracleparade.com",
+      "title": "Gezegen Pasaportun",
+      "lead": "Discord'da ya da başka bir yerde paylaşmak için pasaportunun bir resmi.",
+      "alt": "Gezegen Pasaportun kartı",
+      "formatLegend": "Kart şekli",
+      "wide": "Geniş",
+      "tall": "Uzun",
+      "shapeHint": "Discord'un ve paylaştığın bağlantıların kullandığı şekil bu.",
+      "shapeFailed": "Bu seçim kaydedilemedi.",
+      "theme": {
+        "legend": "Kart görünümü",
+        "names": {
+          "classic": "Klasik",
+          "sunset": "Gün batımı",
+          "night": "Yıldızlı gece",
+          "starsea": "Yıldız Denizi",
+          "paper": "Kâğıt"
+        }
+      },
+      "copy": "Resmi kopyala",
+      "copied": "Resim kopyalandı",
+      "copyFailed": "Resim kopyalanamadı. Bunun yerine indir.",
+      "download": "PNG indir",
+      "copyLink": "Resmin bağlantısını kopyala",
+      "linkCopied": "Bağlantı kopyalandı",
+      "linkFailed": "Bağlantı kopyalanamadı.",
+      "showUid": "UID'mi pasaportumda göster",
+      "showUidHint": "Pasaportu gören herkes bunu okuyabilir. Tüm pasaportlarına uygulanır ve sen açmadıkça kapalı kalır.",
+      "uidMissing": "Bunu kullanmak için UID'ni oyuncu profiline ekle.",
+      "uidFailed": "Bu seçim kaydedilemedi.",
+      "loading": "Kartın çiziliyor",
+      "failed": "Kart şu anda çizilemedi.",
+      "signInLead": "Tam bir pasaport yapmak için adını, en iyi arkadaşlarını ve karakterini ekle.",
+      "signInLink": "Pasaport yap",
+      "photo": {
+        "title": "Pasaport fotoğrafı",
+        "lead": "Pasaportundaki portreyi dolduran 3B karakterinin bir resmi. Hesabında tutulur; bu yüzden yaptığın her ilan, Discord'dan yapılanlar dahil, bunu kullanır.",
+        "use": "3B karakterimi kullan",
+        "change": "Fotoğrafı değiştir",
+        "remove": "Fotoğrafı kaldır",
+        "alt": "Pasaport fotoğrafın",
+        "none": "Fotoğraf olmadan pasaportunda ilk en iyi arkadaşın görünür; hiç seçmediysen sade kalır.",
+        "removeFailed": "Fotoğraf kaldırılamadı.",
+        "removed": "Fotoğraf kaldırıldı",
+        "update": "Pasaport fotoğrafımı güncelle",
+        "updating": "Pasaport fotoğrafın güncelleniyor",
+        "updated": "Pasaport fotoğrafın güncellendi.",
+        "updateHint": "Kayıtlı görünümün ve aynı poz, kadraj ve arka planla fotoğrafı yeniden çeker.",
+        "retakeOnce": "Fotoğraf kabininde pasaport fotoğrafını bir kez yeniden çek. Bundan sonra güncellemek tek dokunuş.",
+        "updateProblem": {
+          "load": "Karakterin yüklenemedi, bu yüzden fotoğrafın değişmedi. Tekrar dene.",
+          "pose": "Bu fotoğraftaki poz artık kullanılamıyor. Yeniden çekmek için Fotoğrafı değiştir'i kullan.",
+          "pieces": "Bazı parçaların yüklenemedi, bu yüzden fotoğrafın değişmedi. Tekrar dene.",
+          "blank": "Resim boş çıktı, bu yüzden fotoğrafın değişmedi. Tekrar dene.",
+          "off": "Fotoğraf yüklemeleri şu anda kullanılamıyor.",
+          "limit": "Az önce fotoğrafını çok kez güncelledin. Biraz sonra tekrar dene.",
+          "failed": "Fotoğraf güncellenemedi. Tekrar dene."
+        }
+      },
+      "booth": {
+        "title": "Fotoğraf kabini",
+        "lead": "Poz doğru görünene kadar karakterini çevir, yakınlaştır ve taşı. Çerçevenin içinde kalan her şey fotoğrafın olur.",
+        "frame": "Çerçeve, kaydedilenin tam olarak neyse onu gösterir",
+        "freeze": "Dondur",
+        "unfreeze": "Çöz",
+        "freezeHint": "Dondur, kadrajı ayarlayabilmen için animasyonu ve dönmeyi durdurur.",
+        "move": "Görünümü taşı",
+        "up": "Yukarı taşı",
+        "down": "Aşağı taşı",
+        "left": "Sola taşı",
+        "right": "Sağa taşı",
+        "turnLeft": "Sola dön",
+        "turnRight": "Sağa dön",
+        "keys": "Tuşlar: oklar karakteri çevirir, Shift ile oklar görünümü taşır, artı ve eksi yakınlaştırır, 0 sıfırlar.",
+        "use": "Bu fotoğrafı kullan",
+        "saving": "Fotoğrafın kaydediliyor",
+        "cancel": "İptal",
+        "failed": "Fotoğraf kaydedilemedi. Tekrar dene.",
+        "captureFailed": "Bu cihazda resim çekilemedi.",
+        "off": "Fotoğraf yüklemeleri şu anda kullanılamıyor.",
+        "studio": "Kombinlerim'i aç",
+        "starterHint": "Başlangıç kıyafeti giyiyorsun.",
+        "starterChange": "Bunu Kombinlerim'de değiştir.",
+        "unavailable": "3B karakter bu cihazda gösterilemedi.",
+        "backgrounds": "Arka plan",
+        "background": {
+          "sky": "Gökyüzü",
+          "dawn": "Şafak",
+          "sunset": "Gün batımı",
+          "night": "Yıldızlı gece",
+          "starsea": "Yıldız Denizi",
+          "meadow": "Çayır",
+          "snowfall": "Kar yağışı",
+          "paper": "Soluk kâğıt"
+        }
+      },
       "passport": {
+        "title": "Pasaportun",
+        "lead": "Gezegen Pasaportun yukarıdaki bilgilerden yapılır: oyun içi adın, Yıldız Kodun ve en iyi arkadaşların (ilki büyük resimdir), ayrıca isteğe bağlı 3B karakterinin bir fotoğrafı. Bunları düzenlediğinde güncellenir ve Pazar'da ilanın varken pazar fiyatlarını gösterir.",
+        "market": "Pazar'da ilan ver",
+        "friends": {
+          "title": "En iyi arkadaşlar",
+          "hint": "En fazla 3. İlki pasaportundaki büyük resimdir. Değişiklikler yaptıkça kaydedilir.",
+          "find": "En iyi arkadaş bul",
+          "placeholder": "Komşu ara",
+          "needName": "En iyi arkadaşlarını seçmeden önce oyun içi adını kaydet. Minik Köşe profilin ondan oluşur.",
+          "saving": "Kaydediliyor...",
+          "failed": "En iyi arkadaşların kaydedilemedi. Tekrar dene.",
+          "staged": "Profilinden içe aktarıldı. Bilgilerini kaydettiğinde kaydedilirler.",
+          "unsaved": "Bu en iyi arkadaşlar henüz kaydedilmedi."
+        },
         "emptyLead": "Yukarıya oyun içi adını ve Yıldız Kodunu ekle, pasaportun burada görünsün.",
         "emptyAction": "Pasaportumu yap"
       }
@@ -2898,6 +3669,7 @@
         "wrong_items": "Dükkan eşyaları yanlış",
         "bad_code": "Yıldız Kodu çalışmıyor",
         "offensive_name": "Ad uygunsuz",
+        "bad_photo": "Pasaport fotoğrafı uygun değil",
         "other": "Başka bir şey"
       },
       "note": "Not (isteğe bağlı)",
@@ -2911,7 +3683,9 @@
         "empty": "Açık bildirim yok.",
         "dismiss": "Bildirimleri kapat",
         "hidden": "Gizli",
-        "count": "{count, plural, other {# bildirim}}"
+        "count": "{count, plural, other {# bildirim}}",
+        "openLink": "{count, plural, one {# ilanın açık bildirimi var} other {# ilanın açık bildirimi var}}",
+        "removePhoto": "Fotoğrafı kaldır"
       }
     },
     "trading": {
@@ -3025,6 +3799,13 @@
     "unpricedNote": "{count, plural, other {# eksik parçanın}} kayıtlı takas fiyatı yok ve hesaba katılmadı.",
     "complete": "Bu havuzdaki her parçaya sahipsin. Bundan sonraki her çekiliş şuna dönüşür: {currency}.",
     "guideLink": "Yıldız Denizi Çağrısı nasıl çalışır",
+    "question": "Hangi havuz?",
+    "openPool": "{pool} aç",
+    "alsoAtExchange": "Takas noktasında ayrıca: {items}.",
+    "jumpPick": "Havuzlar",
+    "jumpTracker": "Çekiliş takipçisi",
+    "jumpPieces": "Parçalar",
+    "jumpOdds": "Oranlar",
     "poolsInfo": "Havuzlar nasıl çalışır",
     "showAllPieces": "{count} parçanın hepsini göster",
     "showFewerPieces": "Daha az parça göster",
@@ -3056,19 +3837,12 @@
         "Rare": "Nadir",
         "Uncommon": "Kaliteli"
       }
-    },
-    "jumpTracker": "Çekiliş takipçisi",
-    "question": "Hangi havuz?",
-    "openPool": "{pool} aç",
-    "alsoAtExchange": "Takas noktasında ayrıca: {items}.",
-    "jumpPick": "Havuzlar",
-    "jumpPieces": "Parçalar",
-    "jumpOdds": "Oranlar"
+    }
   },
   "lucaArbor": {
     "title": "Luca Ağacı planlayıcı",
     "pageTitle": "Luca Ağacı planlayıcı: sıradaki kilidi açmak için ne kadar Luca gerekiyor",
-    "lead": "Luca Ağacının ulaştığı seviyeyi işaretle, hedeflediğin kilidi seç; ne kadar Luca gerektiğini ve yoldaki her seviyeyi gör. İlerlemen bu tarayıcıda kalır.",
+    "lead": "Ulaştığın Luca Ağacı seviyesini işaretle, hedeflediğin kilidi seç; ne kadar Luca gerektiğini ve yoldaki her seviyeyi gör. İlerlemen bu tarayıcıda kalır. Luca Ağacı, her biri Luca ile satın alınan 43 ilerleme düğümünden oluşur; yuvalarına yerleştirdiğin Luca Meyveleri gezegeninin bir kısmını yeniden biçimlendirir.",
     "unavailable": "Luca Ağacı verileri şu anda yüklenemiyor. Biraz sonra tekrar dene.",
     "luca": "Luca",
     "amount": "{amount} {currency}",
@@ -3108,13 +3882,15 @@
     "glanceFarmPlots": "tarla parseli",
     "glanceNeighbors": "komşu yeri",
     "glanceFruitSlots": "Luca Meyvesi yuvası",
-    "glanceLucasprouts": "geri gelen Lucasprout",
+    "glanceLucasprouts": "geri gelen Luca Filizi",
     "byKind": "Türe göre açılanlar",
     "byKindNote": "Seviye numaraları oyuncuların sayışına göredir. Bir seviyede iki ad varsa gezegenin kendi galaksisine ait olanı büyütür. Yükseltme başına parsel sayısı ve ücretsiz meyve yuvaları oyuncu bildirimlerinden gelir.",
     "kindFruits": "Luca Meyveleri",
     "kindEcology": "Çiçekli ağaçlar",
     "levelShort": "Sv. {level}",
     "treePlanNote": "Hedefine kadar büyütmen gereken seviyeler renkli gösterilir, biriken toplamla birlikte.",
+    "nodesTitle": "Her düğüm, maliyeti ve ödülü",
+    "nodesLead": "Büyüme ağacının her adımı, oyunun listelediği sırayla; doldurduğu seviye ve o seviyenin verdiği Luca Filizleri. Galaksi sürümlerinin çiftleri aynı seviyeyi paylaşır.",
     "jump": "Sonraki seviyeme git",
     "fit": "Sığdır",
     "expand": "Tam ekran",
@@ -3133,7 +3909,7 @@
     "showAll": "Tüm {count} öğeyi göster",
     "showLess": "Daha az göster",
     "infoOpen": "Bu planlayıcı hakkında",
-    "infoTitle": "Luca Arbor planlayıcısı hakkında",
+    "infoTitle": "Luca Ağacı planlayıcısı hakkında",
     "infoClose": "Kapat"
   },
   "recipeFinder": {
@@ -3153,17 +3929,21 @@
       "cooking": "Yemek malzemesi ara",
       "crafting": "Üretim malzemesi ara"
     },
+    "noIngredient": "\"{query}\" ile eşleşen bir malzeme yok. Daha kısa bir kelime dene.",
+    "clearSearch": "Aramayı temizle",
     "showMore": "{count} tane daha göster",
     "picked": "{count, plural, =0 {Henüz bir şey seçilmedi} other {# seçildi}}",
     "counting": "Miktarları say",
     "countingNote": "Her birinden kaç tane olduğunu ayarla. Bir tarif ancak her yuva için yeterince malzemen olduğunda hazır sayılır. Yalnızca bu tarayıcıda saklanır.",
     "private": "Yalnızca bu tarayıcıda saklanır.",
     "clear": "Temizle",
+    "clearIngredients": "Malzemeleri temizle",
     "less": "{name}: bir azalt",
     "more": "{name}: bir artır",
     "quantity": "{name} adedi",
     "remove": "{name}: kaldır",
     "either": " veya ",
+    "times": "×{count}",
     "missing": "Eksik: {name}",
     "missingQty": "Eksik: {count} tane daha {name}",
     "chef": "Aşçı Seviyen",
@@ -3197,12 +3977,57 @@
       "crafting": "Bir malzeme eksik ({count})"
     },
     "noReady": "Yalnızca seçtiklerinle henüz yapılabilecek bir şey yok.",
+    "noReadyHint": {
+      "cooking": "Yemekleri görmek için daha fazla malzeme ekle. Bir malzeme eksik olan yemekler aşağıda listelenir.",
+      "crafting": "Eşyaları görmek için daha fazla materyal ekle. Bir materyal eksik olan eşyalar aşağıda listelenir."
+    },
     "noAlmost": "Tam olarak bir eksiği olan yok.",
+    "index": {
+      "label": "Tarif bulucudaki her tarif",
+      "cooking": "Tüm yemekler ve malzemeleri",
+      "unrecorded": "Malzemeler henüz kaydedilmedi."
+    },
+    "groups": "Birlikte sayılan gruplar",
+    "groupsNote": "Bazı tarifler herhangi bir meyve ya da herhangi bir balık ister. Bu gruptaki herhangi bir eşyayı saymak için birine dokun.",
+    "sections": {
+      "fish": "Balıklar",
+      "seafood": "Kabuklular ve deniz ürünleri",
+      "grains": "Tahıllar",
+      "fruitFlowers": "Meyve ve çiçekler",
+      "vegetables": "Sebzeler",
+      "dairy": "Süt ürünleri",
+      "eggs": "Yumurtalar",
+      "meat": "Et",
+      "bugs": "Böcekler",
+      "other": "Diğer malzemeler"
+    },
+    "craftingSections": {
+      "fruitFlowers": "Çiçekler",
+      "other": "Diğer materyaller"
+    },
     "barSummary": "{ready} hazır · {almost} bir eksik",
     "seeResults": {
       "cooking": "Yemekleri gör",
       "crafting": "Eşyaları gör"
-    }
+    },
+    "cook": {
+      "title": "Ne pişirebilirim?",
+      "toggle": "Malzemeler",
+      "loading": "Malzemeler yükleniyor...",
+      "failed": "Malzemeler yüklenemedi.",
+      "retry": "Tekrar dene",
+      "noneBody": "Seçtiklerinle yapılabilecek bir şey yok. Daha fazla malzeme ekle ya da diğer süzgeçleri gevşet.",
+      "seeAll": "Tüm tarifleri gez",
+      "add": "Sahip olduğun bir malzeme ekle",
+      "addMaterial": "Sahip olduğun bir materyal ekle",
+      "suggestions": "Eşleşen malzemeler",
+      "group": "Bu türden herhangi biri",
+      "hint": {
+        "cooking": "Sahip olduğunu seçmek için Malzemeler satırını aç ve hangi yemekleri pişirebileceğini gör.",
+        "crafting": "Sahip olduğunu seçmek için Materyaller satırını aç ve neyi üretebileceğini gör."
+      }
+    },
+    "added": "{name} eklendi"
   },
   "chefLevels": {
     "title": "Aşçı Seviyesine göre tarifler",
@@ -3219,6 +4044,8 @@
     "otherNote": "Aşçı Seviyesi kayıtlı olmayan yemekler; örneğin gizli tarifler ve komşulardan öğrenilen tarifler.",
     "dishes": "{count, plural, other {# yemek}}",
     "reach": "Ulaşmak için: {requirement}",
+    "unlocks": "Açılanlar: {unlocks}",
+    "overviewLink": "Aşçı Seviyeleri, yeterlilik ve Mucizevi Şölenlerin nasıl çalıştığı",
     "ingredients": "Malzemeler",
     "needTimes": "{name} ×{count}",
     "share": "Bu seviyeyi paylaş",
@@ -3307,6 +4134,7 @@
   },
   "dish": {
     "metaTitle": "{name} Tarifi ve Satış Fiyatı",
+    "searchTitle": "{game} {name} Tarifi: {ingredients}",
     "metaLead": "{name} tarifi: {ingredients}.",
     "craftTitle": "{name} (Nereden Alınır ve Malzemeler)",
     "getTitle": "{name}: Nasıl Alınır",
@@ -3325,14 +4153,30 @@
     "priceFrom": "Kabaca malzemelerinin satış fiyatlarının toplamı kadar eder: vikinin listelediği malzemelerle {min} {currency} veya daha fazla.",
     "priceOpen": "Kabaca malzemelerinin satış fiyatlarının toplamı kadar eder, yani fiyat neyle pişirdiğine bağlıdır.",
     "lovedBy": "Hediye olarak bayılanlar: {neighbors}.",
+    "ingredientsTitle": "Malzemeler",
     "needsGrade": "Bu yuva {grade} kalite ister.",
     "unknownSlot": "Viki, {name} yerine neyin sayıldığını henüz listelemiyor.",
     "seeAll": "Tümünü gör ({count})",
+    "relatedTitle": "Benzer yemekler",
     "atLeast": "Bunlar kesin sayılır. Viki geri kalanını henüz listelemiyor.",
     "metaPrice": "Satış fiyatı: {min}–{max} {currency}.",
     "metaPriceOne": "Satış fiyatı: {price} {currency}.",
     "neighborTitle": "{name}: Doğum Günü ve Sevdiği Hediyeler",
-    "findTitle": "{name}: Nerede Bulunur"
+    "neighborBirthdayTitle": "{name}: Doğum günü",
+    "neighborGiftsTitle": "{name}: Sevilen Hediyeler",
+    "findTitle": "{name}: Nerede Bulunur",
+    "canIMake": "Bunu yapabilir miyim? Ne pişirebilirim? bölümünü aç.",
+    "effectTitle": "Etki",
+    "eatChance": "Yediğinde %{chance} şans.",
+    "giftChance": "Hediye olarak verdiğinde %{chance} şans.",
+    "giftOnly": "Hediye olarak verildiğinde işe yarar.",
+    "effectLasts": "{length} sürer.",
+    "feastTitle": "Mucizevi Şölen",
+    "feastLead": "Bir {type} Pişirilirken <feast>şölene</feast> dönüşebilir.",
+    "feastIs": "Bu, {type} yemekleri için Mucizevi Şölen. Sabit bir fiyata satılır.",
+    "feastChanceGrows": "Şansı Aşçı Seviyenle ve yemeği kaç kez pişirdiğinle birlikte artar.",
+    "feastChanceLink": "Yemek türüne göre şans değerleri",
+    "feastAll": "Her yemek türünün Mucizevi Şöleni"
   },
   "codes": {
     "title": "Tüm kodlar",
@@ -3364,8 +4208,44 @@
     "reportNo": "Vazgeç"
   },
   "galleryRules": {
+    "jump": "Bu sayfada",
+    "about": "{title} hakkında",
+    "jumpBrowse": "Keşif Günlüğü",
+    "jumpCatching": "Yakalama nasıl çalışır",
+    "jumpSizes": "Boyutlar",
+    "jumpOmni": "Omni Gallery",
+    "jumpRanks": "Dereceler",
+    "jumpDrops": "Düşürmeler",
+    "catchLegend": "Canlı grubu",
+    "sizesLegend": "Canlı grubu",
+    "ranksLegend": "Keşif Günlüğü tablosu",
+    "dropsLegend": "Düşürme kaynağı",
+    "rankRanks": "Dereceler",
+    "rankMilestones": "Kilometre taşları",
+    "rankBadges": "Rozetler",
+    "rankScores": "Puanlar",
+    "rankTabs": "Sekmeler",
+    "dropDeposits": "Birikintiler",
+    "dropGround": "Yer",
+    "dropTrees": "Ağaçlar",
+    "browse": "Her canlıya göz at",
+    "catching": "Yakalama nasıl çalışır",
+    "sizes": "Canlı boyutları, sıralı",
+    "sizesLead": "Her canlı, en büyükten en küçüğe. Her çubuk, o canlının sahip olabileceği en küçük boyuttan en büyüğe kadar santimetre cinsinden uzanır.",
+    "omni": "Omni Gallery sergileri",
+    "omnidex": "Keşif Günlüğü dereceleri ve ödülleri",
+    "drops": "Birikintiler, ağaçlar ve yer ne verir",
+    "dropsNote": "Düşme sayısı, tek bir birikintinin o eşyayı kaç kez verebileceğidir. Bir düşürme için her sayfa, onu veren birikintileri ve ağaçları listeler.",
     "trivia": {
-      "more": "Canlılar hakkında daha fazla bilgi"
+      "title": "Canlılar hakkında ilginç bilgiler",
+      "pageTitle": "Petit Planet canlılar hakkında ilginç bilgiler: her balık, böcek ve kıyı canlısı için bir satır",
+      "description": "Oyundaki her canlının ilginç bilgi satırı; balıklar, böcekler ve kıyı canlıları olarak gruplanmış, her birinin ait olduğu canlıyla.",
+      "lead": "Oyunda her canlının adını söylemeden onu tarif eden kısa bir ilginç bilgi satırı vardır. İşte hepsi, {count} tane, her biri ait olduğu canlıyla birlikte.",
+      "mors": "{name}, bağışladığın canlıların sergilendiği Omni Gallery'yi işletir. <link>{name}'i ziyaret et</link>.",
+      "jump": "Gruplar",
+      "more": "Canlılar hakkında daha fazla bilgi",
+      "fromMors": "Her canlının oyunda bir ilginç bilgi satırı vardır. Hepsi tek bir sayfada.",
+      "all": "Tüm canlı ilginç bilgilerini oku"
     }
   },
   "images": {
@@ -3377,7 +4257,8 @@
       "stickers": "Komşu çıkartmaları",
       "reactions": "Tepkiler",
       "banners": "Yıldız Denizi Çağrısı görselleri",
-      "icons": "Simgeler"
+      "icons": "Simgeler",
+      "interface": "Arayüz"
     },
     "notes": {
       "emojis": "Sohbette gönderebileceğin sarı emojiler, oyundaki adlarıyla.",
@@ -3395,6 +4276,97 @@
     "search": "Ada göre filtrele",
     "more": "Daha fazla göster ({count} kaldı)",
     "empty": "Şu anda gösterilecek bir şey yok."
+  },
+  "memosPage": {
+    "metaTitle": "Notlar: hikâyeye ve komşuya göre her görev",
+    "title": "Notlar",
+    "lead": "Petit Planet'teki görevlere Notlar denir. Bazıları gezegenin kendi hikâyesini izler, bazıları bir komşuya aittir ve her biri, bir sonrakinin açılmasından önce bir şey yapmanı ister. Bunlar, oyunun not ettiği gereksinimle birlikte Not başlıklarıdır, oyundaki sırayla.",
+    "intro": "Oyundaki sırayla {count} gezegen hikâyesi notu. Nerede olduğuna geldiğinde çift onay işaretine dokun.",
+    "count": "{count, plural, one {# Not} other {# Not}}",
+    "jump": "Bir gruba git",
+    "jumpOpen": "Git",
+    "jumpTitle": "Bir Nota git",
+    "showMemos": "Notları göster",
+    "close": "Kapat",
+    "planet": "Gezegen hikâyesi",
+    "neighborsTitle": "Komşu Notları",
+    "neighborsLead": "Her komşunun kendi notları o komşunun sayfasındadır. Tam listeyi görmek için birini aç.",
+    "features": "Özellik açılışları",
+    "featuresLead": "Bir notu bitirdiğinde ya da bir seviyeye ulaştığında açılan özellikler.",
+    "memoLink": "Not {number}: {title}",
+    "seeNeighbor": "{name} sayfası",
+    "allOnPage": "{name} adlı komşunun tüm notları Notlar sayfasında",
+    "allPlanet": "Gezegen hikâyesi notları Notlar sayfasında",
+    "unlocksWhen": "Şu zaman açılır",
+    "progressTitle": "Hikâyedeki yerin",
+    "progressCount": "{total} içinden {done} tamam",
+    "nextUp": "Sırada",
+    "nextShort": "Sonraki: Not {number}, {title}",
+    "nextMeta": "Sırada · Not {number}",
+    "upToHereShort": "Burada",
+    "goInvalid": "1 ile {total} arasında bir Not numarası gir.",
+    "skipToStory": "Gezegen hikâyesine atla",
+    "jumpFiltered": "Git · süzgeç açık",
+    "neighborOwn": "{name} adlı komşunun gezegen hikâyesi notu yok. Kendi notları kendi sayfasındadır.",
+    "movedBack": "Yerin artık Not {number}. Ondan sonraki işaretler temizlendi.",
+    "progressAll": "Her gezegen notu tamamlandı olarak işaretli.",
+    "clearMarks": "İşaretleri temizle",
+    "cleared": "Tüm işaretler temizlendi.",
+    "undo": "Geri al",
+    "markDone": "Tamamlandı işaretle",
+    "markedDone": "Bitti",
+    "markDoneFor": "Tamamlandı işaretle: {title}",
+    "upToHere": "Buradayım",
+    "upToHereFor": "Buradayım: {title}",
+    "upToNumber": "Şu Not numarasındayım",
+    "go": "Git",
+    "markedUpTo": "Not 1 ile {number} arası tamamlandı olarak işaretlendi.",
+    "nextTag": "Sonraki",
+    "gateBefore": "Not {number}'den önce: {note}",
+    "gates": {
+      "8": "Gezegenine geri dön.",
+      "16": "Eve dön ve gezegeninden başlat.",
+      "18": "Bu görevi almak için gezegenini ziyaret et.",
+      "29": "Devam etmek için gezegenine dön.",
+      "237": "Msafiri seferinden dönmüş olmalı."
+    },
+    "opensFeature": "{feature} açılır",
+    "blockHeading": "Notlar {from}–{to}",
+    "filterLabel": "Bir Not bul",
+    "filterPlaceholder": "Başlık, numara ya da komşu",
+    "filterCount": "{total} içinden {count} gösteriliyor",
+    "filterEmpty": "Bununla eşleşen bir Not yok.",
+    "clearFilter": "Süzgeci temizle",
+    "search": "Notlarda ara",
+    "openNeighbor": "{name} adlı komşunun Notlarını aç"
+  },
+  "neighborRules": {
+    "jump": "Bu sayfada",
+    "jumpLetters": "Mektuplar",
+    "bond": "Yakınlık seviyeleri",
+    "memosLink": "Her not, hikâyeye ve komşuya göre",
+    "homeRequests": "Ev düzenleme istekleri",
+    "houseRequestsLead": "Her komşu evi için bir eşya ister. Glenn'den satın al, Zanaat Tezgahı'nda yap ve teslim et.",
+    "houseColNeighbor": "Komşu",
+    "houseColBuy": "Glenn'den satın al",
+    "houseColCraft": "Zanaat Tezgahı'nda yap",
+    "services": "Hizmetler",
+    "haggleLegend": "Pazarlık yönü",
+    "haggleBuying": "Satın alma",
+    "haggleSelling": "Satış",
+    "keepsakesReactions": "Yadigarlar ve tepkiler",
+    "reactions": "Tepkiler",
+    "letters": "Şirketten ve diğerlerinden mektuplar",
+    "showAll": "{count} sonucun hepsini göster",
+    "showFewer": "Daha az göster",
+    "picker": {
+      "prompt": "Ne yapacaksın?",
+      "idle": "Kimi götüreceğini görmek için bir etkinlik seç",
+      "empty": "{skill} için henüz puanlanmış komşu yok.",
+      "compare": "Tüm komşuları ve galaksileri karşılaştır: Komşu Planlayıcı",
+      "giftLead": "Hediye mi arıyorsun? Aç: Hediye bulucu"
+    },
+    "starCount": "{count, plural, other {# yıldız}}"
   },
   "neighborPlanner": {
     "pageTitle": "Komşu Planlayıcı: yolculuk becerileri ve yakınlık yetenekleri",
@@ -3557,7 +4529,61 @@
     "rulesTitle": "Paylaşım kuralları",
     "signInToShare": "Paylaşmak için giriş yap",
     "detailsTitle": "Plan bilgileri",
-    "remixOf": "<title></title> planının remiksi"
+    "remixOf": "<title></title> planının remiksi",
+    "ranksTitle": "Minik Köşe yaratıcı dereceleri",
+    "ranksLead": "Yaratıcı derecen, Minik Köşe gönderilerinin kazandığı puanlarla yükselir. Her derece Bulut Albüm kapasitesini artırır ve bazıları bir unvan, bir avatar ya da bir profil arka planı verir. Fotoğraf yarışması katkıları da belirli Beğeni sayılarında Övgü Jölesi verir."
+  },
+  "profile": {
+    "editorTitle": "Profilin",
+    "editorLead": "Arkadaş kartın, Minik Köşe gönderilerin ve karakterinin giydikleri için tek bir herkese açık profil. Her şeyi sen yazar ya da seçersin; site oyunu hiçbir zaman okumaz.",
+    "displayName": "Görünen ad",
+    "greeting": "Selamlama (isteğe bağlı)",
+    "greetingHint": "Kısa bir merhaba, en fazla {max} karakter.",
+    "greetingLong": "Selamlama en fazla {max} karakter olabilir.",
+    "planetName": "Gezegen adı",
+    "planetLong": "Gezegen adı en fazla {max} karakter olabilir.",
+    "homeLevel": "Ev seviyesi",
+    "homeLevelOption": "Seviye {level}",
+    "notSet": "Ayarlanmadı",
+    "languages": "Diller",
+    "lookingFor": "Arananlar",
+    "pickUpTo": "En fazla {max} seç.",
+    "playTime": "Olağan oynama süresi",
+    "adult": "18 yaşından büyüğüm",
+    "adultHint": "Yetişkin oyuncu arayanların seni bulabilmesi için 18+ rozeti gösterir.",
+    "adultBadge": "18+",
+    "neighbors": "En yakın komşular",
+    "neighborsHint": "En fazla {max} komşu seç.",
+    "findNeighbor": "Bir komşu bul",
+    "public": "Bu profildeki her şey herkese açıktır. Discord adın hiçbir zaman gösterilmez.",
+    "saved": "Profil kaydedildi.",
+    "looking": {
+      "trade": "Takas",
+      "visit": "Ziyaret",
+      "shop": "Alışveriş",
+      "water": "Sulama değişimi",
+      "quiet": "Sessiz arkadaşlık",
+      "chat": "Sohbet",
+      "collect": "Koleksiyon",
+      "quests": "Görevler",
+      "together": "Birlikte oynamak"
+    },
+    "times": {
+      "mornings": "Sabahları",
+      "afternoons": "Öğleden sonraları",
+      "evenings": "Akşamları",
+      "nights": "Geceleri",
+      "varies": "Değişir"
+    },
+    "wearing": "Giydikleri",
+    "removePiece": "{name} parçasını kaldır",
+    "unknownPiece": "Bilinmeyen parça",
+    "detailsTitle": "Oyuncu bilgileri",
+    "characterLabel": "{name} adlı karakter",
+    "viewPlace": "Galaksi ve sunucu",
+    "avatar": "Avatarın",
+    "avatarLead": "Herkese açık profilin Kombinlerim'de yaptığın avatarı gösterir: saçını, gözlerini, renklerini ve kıyafetlerini. Orada değiştir, profilin takip eder.",
+    "avatarNeedsProfile": "Önce profilini kaydet. Var olduğunda avatarın burada görünür."
   },
   "blueprintSocial": {
     "by": "<name></name> tarafından",
@@ -3660,6 +4686,8 @@
     "viewProfile": "Herkese açık sayfanı gör",
     "unreachable": "Bu şu anda yüklenemiyor.",
     "scanTitle": "Ekran görüntüsü tara",
+    "scanDropHint": "Bir ekran görüntüsünü buraya sürükleyebilir ya da panodan yapıştırabilirsin.",
+    "picturesDropHint": "Resimleri buraya sürükleyebilir ya da panodan yapıştırabilirsin.",
     "scanHint": "Planın parça listesinin ekran görüntüsünü ya da kurulmuş oda veya bahçenin bir resmini yükle, tanıdığımız parçaları biz dolduralım. Paylaşmadan önce listeyi kontrol et.",
     "scanButton": "Ekran görüntüsü seç",
     "scanning": "Taranıyor…",
@@ -3675,7 +4703,80 @@
     "scanCheck": "bunu kontrol et",
     "scanUnmatched": "Tanınmadı: {names}. Bunları aşağıdan adıyla ekle.",
     "scanAdd": "{count, plural, one {# parça ekle} other {# parça ekle}}",
-    "scanUsePicture": "Bu resmi de kullan"
+    "scanUsePicture": "Bu resmi de kullan",
+    "outfitResults": "Kıyafetler",
+    "postCount": "{count, plural, one {# gönderi} other {# gönderi}}",
+    "shareOutfit": "Bir kıyafet paylaş",
+    "emptyOutfits": "Henüz kıyafet paylaşılmadı. Kendininkini paylaş ve ilk sen ol.",
+    "searchOutfits": "Kıyafetlerde ara"
+  },
+  "outfitPosts": {
+    "title": "Kıyafetler",
+    "pageTitle": "Petit Planet Minik Köşe kıyafetleri: oyuncuların paylaştığı OOTD görünümleri",
+    "lead": "Petit Planet oyuncularından günün kıyafetleri. Ne giydiklerine bak, bir görünümü Kombinlerim'de aç ve kendininkini paylaş.",
+    "tabsLabel": "Minik Köşe bölümleri",
+    "tabBlueprints": "Planlar",
+    "tabOutfits": "Kıyafetler",
+    "tabQuestions": "Sorular",
+    "share": "Bir kıyafet paylaş",
+    "shareLead": "Karakterinin bir ekran görüntüsünü ya da Kombinlerim'de yaptığın bir görünümü gönder ve ne giydiğini yaz.",
+    "heading": "Bu kıyafet",
+    "metaHeading": "Petit Planet kıyafeti",
+    "metaDescription": "{count, plural, =0 {Kombinlerim'de 3B olarak açabileceğin bir görünümle} one {# giysi parçalı} other {# giysi parçalı}} bir Petit Planet kıyafeti. Ne giydiklerine bak ve Kombinlerim'de dene.",
+    "openInStudio": "Kombinlerim'de aç",
+    "openInStudioHint": "Bu görünümü 3B bir karakterde açar; böylece çevirebilir ve parçaları değiştirebilirsin.",
+    "noLook": "Bu gönderinin Kombinlerim'den bir görünümü yok. Kıyafetler aşağıda listelenmiş.",
+    "wearing": "Giydikleri",
+    "noPieces": "Listelenmiş kıyafet yok. Her parçayı görmek için görünümü Kombinlerim'de aç.",
+    "signInToShare": "Bir kıyafet paylaşmak için oturum aç",
+    "signInLead": "Kıyafet göndermek için Discord ile oturum aç. Gönderinde seçtiğin yaratıcı adı görünür, Discord adın asla.",
+    "detailsTitle": "Kıyafetin",
+    "editTitle": "Kıyafetini düzenle",
+    "notYours": "Bu kıyafet senin değil.",
+    "full": "En fazla {max} Minik Köşe gönderin olabilir; bir hesabın alabileceği en fazla sayı bu. Başka birini paylaşmak için birini kaldır.",
+    "yours": "Kıyafetlerin",
+    "rules": {
+      "own": "Kendi kıyafetlerini paylaş: karakterinin bir ekran görüntüsü, Kombinlerim'den bir görünüm ya da ikisi birden.",
+      "kind": "Nazik ol. Nazik olmayan gönderiler kaldırılır.",
+      "reports": "Birden çok oyuncunun bildirdiği bir gönderi, kontrol edilene kadar gizlenir."
+    },
+    "titleLabel": "Kıyafet adı",
+    "titlePlaceholder": "Pazarda yağmurlu bir gün",
+    "noteLabel": "Not (isteğe bağlı)",
+    "lookLabel": "Kombinlerim'den görünüm (isteğe bağlı)",
+    "lookHint": "Kombinlerim'den bir görünümün paylaşım bağlantısını ya da kodunu yapıştır. Ziyaretçiler onu 3B olarak açabilir.",
+    "lookPlaceholder": "https://miracleparade.com/tools/outfit-studio?l=...",
+    "lookNoCard": "Bu görünümün henüz bir paylaşım resmi yok. Bir tane yapmak için Kombinlerim'den bir kez paylaş ya da aşağıya bir ekran görüntüsü ekle.",
+    "lookCardAlt": "Kombinlerim'den bu görünümün paylaşım resmi",
+    "makeLook": "Kombinlerim'de bir görünüm yap (yeni sekmede açılır)",
+    "picturesHint": "Karakterinin oyun içi ekran görüntüleri. İlki kapak olur.",
+    "dropHint": "Resimleri buraya sürükleyebilir ya da panodan yapıştırabilirsin.",
+    "pictureTooBig": "Kıyafet kaydedildi, ama küçültmeye rağmen bir resim çok büyük. Daha küçük bir tane dene ve yeniden kaydet.",
+    "pictureUploadFailed": "Kıyafet kaydedildi, ama bir resim yüklenemedi. Yeniden denemek için tekrar kaydet.",
+    "uploadsOff": "Kıyafet kaydedildi, ama resim yüklemeleri şu anda kullanılamıyor.",
+    "tooManyPictures": "Bir kıyafetin en fazla {max} resmi olabilir.",
+    "piecesLabel": "Giydiklerin ({count}/{max})",
+    "piecesHint": "Diğerlerinin her parçayı bulabilmesi için kıyafetleri listele. Kombinlerim'den bir görünüm eklediğinde isteğe bağlı.",
+    "scanHint": "Karakterinin ya da dolabının bir ekran görüntüsünü yükle; tanıdığımız kıyafetleri doldururuz. Göndermeden önce listeyi kontrol et.",
+    "addPiece": "Kıyafet ekle",
+    "removePiece": "{name} parçasını kaldır",
+    "asCharacter": "Bunu ayrıca karakterim olarak kaydet",
+    "asCharacterHint": "Bu kıyafeti Kombinlerim'deki kayıtlı karakterine ve sitedeki her yere giydirir. Görünüm değiştirmediği sürece saçın, gözlerin ve renklerin aynı kalır.",
+    "post": "Kıyafeti gönder",
+    "posted": "Kıyafetin gönderildi.",
+    "characterSaved": "Kayıtlı karakterin artık bu kıyafeti giyiyor.",
+    "characterSkipped": "Kayıtlı karakterin değiştirilmedi. Bu parçaların henüz 3B modeli yok ya da dolap yüklenemedi.",
+    "viewPost": "Gönderini gör",
+    "openStudio": "Kombinlerim'i aç",
+    "keepEditing": "Düzenlemeye devam et",
+    "errors": {
+      "title": "Kıyafetine bir ad ver.",
+      "titleLong": "Bu ad çok uzun.",
+      "noteLong": "Bu not çok uzun.",
+      "empty": "Kombinlerim'den bir görünüm ya da en az bir giysi parçası ekle.",
+      "look": "Bu bir Kombinlerim bağlantısı ya da kodu gibi görünmüyor.",
+      "piecesMany": "Bir kıyafet en fazla {max} parça listeleyebilir."
+    }
   },
   "overlayLink": {
     "title": "Miracle Parade overlay'ini bağla",
@@ -3729,22 +4830,25 @@
   },
   "siteSearch": {
     "dailies": "günlükler, günlük görevler, kontrol listesi, sıfırlama",
+    "creatureTrivia": "ilginç bilgi, canlı bilgisi, ipuçları, balık bilgileri, böcek bilgileri, mors",
     "catch": "şimdi yakala, balık tutma, böcekler, canlılar, saat, hava",
     "catchRecords": "en büyük balıklar, rekorlar, boyut, sıralama",
     "finder": "nerede bulunur, nasıl alınır, kaynaklar, malzemeler",
     "crafting": "üretim, malzemeler, içerikler, maliyet, alışveriş listesi",
-    "flowers": "çiçekler, melezleme, hibritler, renkler",
+    "flowers": "çiçekler, yetiştirme, melezler, renkler, çapraz tozlaşma, saç boyası, boya, salon",
     "gifts": "hediyeler, sevdikleri, favoriler, dostluk",
     "friends": "arkadaşlar, arkadaş kodu, oyuncular",
     "blueprints": "planlar, tasarımlar, ev kodları, paylaş",
     "codeBoard": "gruplar, kulüpler, kodlar, topluluk",
     "questions": "sorular, yardım, cevaplar",
-    "market": "pazar, ürün fiyatları, sat, stok, takas, ticaret, al, sat",
+    "market": "pazar, organik pazar, glenn, mahsul fiyatları, sat, stok, pazar fiyatları, takas, ticaret, değiş tokuş, al, sat, takas noktası",
     "discord": "Discord, bot, komutlar",
     "voyage": "yolculuk, keşif, tekne, harita, bölgeler",
     "neighborPlanner": "komşular, sakinler, taşınma, dostluk",
     "calls": "gacha, çekilişler, bannerlar, pity, geçmiş",
     "arbor": "Luca ağacı, ağaç, seviyeler, büyüme",
+    "greennote": "çiftçilik, çiftçilik yeteneği, mahsuller, dolgun, tuhaf, rüyatacı, işıldayan taç, gübre, kompost, zararlılar, organik pazar, filizolog, çiftlik, gelişim aşamaları, mahsul kaliteleri, kalite şansları, verim, tohumlar",
+    "vignettes": "peyzaj, sahneler, dekorasyon, dekorasyon yeteneği, kurulumlar, ayak izleri, yerleştirme, ilham kartları",
     "studio": "giydirme, deneme, 3D, gardırop, kıyafetler, kombin, moda",
     "planner": "ev, yerleşim, oda, kat planı, mobilya, dekorasyon",
     "calendar": "etkinlikler, doğum günleri, zaman çizelgesi, etkinlik saati, takvim",
@@ -3757,8 +4861,10 @@
     "guides": "rehberler, ipuçları, yeni başlayanlar",
     "images": "görseller, resimler, simgeler, duvar kâğıtları",
     "starsea-call": "gacha, bannerlar, çekilişler, oranlar",
-    "gallery": "koleksiyon, ansiklopedi, balıklar, böcekler, canlılar",
+    "gallery": "keşif günlüğü, koleksiyon, ansiklopedi, balıklar, böcekler, canlılar, yemekler, yiyecek, katalog, galeri, omni gallery, canlı boyutları, yıldız derecesi, gölge boyutu, yakalama zorluğu, keşif derecesi, arşivci, düşürmeler",
     "neighbors": "sakinler, karakterler, doğum günleri",
+    "memos": "notlar, görevler, misyonlar, hikâye görevleri, hedefler",
+    "beat-boogie": "ritim oyunu, şarkılar, dereceler, çarşı jölesi, sahne, aleo, dans",
     "shops": "dükkânlar, satın al, tüccarlar",
     "currencies": "para, jeton, para birimi, premium para",
     "about": "hakkında, iletişim, ekip, hayran sitesi",
@@ -3766,7 +4872,8 @@
     "iconIndex": "simgeler, spritelar, varlıklar, simge listesi",
     "contribute": "katkı, düzenle, yardım et, viki düzenleme",
     "privacy": "gizlilik, çerezler, izleme",
-    "passport": "pasaport, gezegen pasaportu, profil kartı, kimlik kartı, yıldız kodu paylaş, arkadaş kodu, profil paylaş"
+    "passport": "pasaport, gezegen pasaportu, profil kartı, kimlik kartı, yıldız kodu paylaş, arkadaş kodu, profil paylaş",
+    "achievements": "başarımlar, unvanlar, hedefler, kademeler, puanlar, kupalar"
   },
   "shareCard": {
     "tagline": "{game} Wiki",
@@ -3798,12 +4905,18 @@
     "action": {
       "make": "Pasaportumu yap",
       "edit": "Pasaportumu düzenle",
+      "makeHint": "Hesap gerekmez. Adını ve Yıldız Kodunu ekle; paylaşmaya hazır olur.",
       "editHint": "Bilgilerini, fotoğrafını ya da şeklini değiştir, görseli ve bağlantıyı kopyala."
     },
     "stepsTitle": "Nasıl çalışır",
     "steps": {
       "details": {
-        "title": "Bilgilerini ekle"
+        "title": "Bilgilerini ekle",
+        "body": "Oyun içi adını ve Yıldız Kodunu yaz ya da UID'nden içe aktar. En fazla üç en iyi arkadaş seç."
+      },
+      "portrait": {
+        "title": "Bir portre seç",
+        "body": "Karakterini karta koymak için UID'nden içe aktar ya da sevdiğin bir komşuyu seç. Karakterini <look>Kombinlerim</look> ve fotoğraf kabininde poz verdirmek için oturum aç."
       },
       "share": {
         "title": "Paylaş",
@@ -3816,75 +4929,280 @@
         "q": "Pasaportumda neler var?",
         "a": "Oyun içi adın, Yıldız Kodun, üç en iyi arkadaşına kadar ve bir portre. Pazar'da fiyat paylaşırsan onlar da görünür."
       },
+      "account": {
+        "q": "Hesaba ihtiyacım var mı?",
+        "a": "Hayır. Herkes pasaport yapabilir. Discord ile oturum açmak, onu her cihazda tutar ve karakterinin pozunu, açısını ve arka planını seçtiğin fotoğraf kabinini açar."
+      },
       "uid": {
-        "q": "UID'm gösteriliyor mu?"
+        "q": "UID'm gösteriliyor mu?",
+        "a": "Hayır. “Pasaportumda UID'mi göster” seçeneğini açmadıkça kartta görünmez."
       },
       "shape": {
-        "q": "Şekli değiştirebilir miyim?"
+        "q": "Şekli değiştirebilir miyim?",
+        "a": "Evet. Kartının altından geniş ya da uzun seç; bağlantı ve indirme o şekli kullanır."
       },
       "remove": {
-        "q": "Bilgilerimi nasıl kaldırırım?"
+        "q": "Bilgilerimi nasıl kaldırırım?",
+        "a": "Kartının altındaki “Pasaportumu sil” tuşuna bas. Oturum açtıysan oyuncu bilgilerini temizle ve fotoğrafı hesabının pasaport bölümünden kaldır."
       }
     }
   },
+  "uidImport": {
+    "title": "UID'den içe aktar",
+    "hints": {
+      "player": "UID'ni yaz ve İçe aktar'a bas. Neyin dolduğunu kontrol et, sonra Kaydet'e bas."
+    },
+    "uid": "UID",
+    "codeServer": "Yıldız Kodun {typed} için, ama bu gezegen {server} sunucusunda. {server} Yıldız Kodunu gir.",
+    "button": "İçe aktar",
+    "loading": "İçe aktarılıyor",
+    "waiting": "Bilgilerin alınıyor.",
+    "filled": "Doldurulanlar: {fields}.",
+    "onlyServer": "Bu profilde yalnızca sunucun bulundu.",
+    "missing": "Profilde bulunamadı: {fields}.",
+    "left": {
+      "other": "{count, plural, =1 {# eşya gösterilemedi, bu yüzden dışarıda bırakıldı.} other {# eşya gösterilemedi, bu yüzden dışarıda bırakıldı.}}",
+      "pieces": "{count, plural, =1 {# kıyafet parçası gösterilemedi, bu yüzden dışarıda bırakıldı.} other {# kıyafet parçası gösterilemedi, bu yüzden dışarıda bırakıldı.}}",
+      "neighbors": "{count, plural, =1 {# en iyi arkadaş eşleştirilemedi.} other {# en iyi arkadaş eşleştirilemedi.}}",
+      "crops": "{count, plural, =1 {# mahsul fiyatı Organik Pazar listesine uymadı.} other {# mahsul fiyatı Organik Pazar listesine uymadı.}}",
+      "shop": "{count, plural, =1 {# Glenn'in Dükkanı eşyası eşleştirilemedi.} other {# Glenn'in Dükkanı eşyası eşleştirilemedi.}}"
+    },
+    "lookUnread": "Kıyafetin okunamadığı için değiştirilmedi. Birazdan İçe aktar'a tekrar bas.",
+    "overlap": "{count, plural, =1 {# kıyafet parçası başka biriyle çakışıyor, bu yüzden yalnızca biri tutuldu.} other {# kıyafet parçası başkalarıyla çakışıyor, bu yüzden yalnızca biri tutuldu.}}",
+    "listing": "{server} sunucusunda {name} adıyla listeleniyor.",
+    "listingName": "{name} adıyla listeleniyor.",
+    "listingServer": "{server} sunucusunda listeleniyor.",
+    "undo": "İçe aktarmayı geri al",
+    "undone": "İçe aktarma geri alındı.",
+    "fields": {
+      "name": "oyun içi ad",
+      "planet": "gezegen adı",
+      "server": "sunucu",
+      "neighbors": "en iyi arkadaşlar",
+      "prices": "pazar fiyatları",
+      "look": "kıyafet"
+    },
+    "problems": {
+      "badUid": "UID 6 ila 12 rakamdır.",
+      "notFound": "Bu UID'ye sahip bir oyuncu yok. Rakamları kontrol et.",
+      "slow": "Bu çok uzun sürdü. Bir dakika sonra İçe aktar'a tekrar bas.",
+      "unavailable": "İçe aktarma şu anda kullanılamıyor. Bilgilerini yine de elle girebilirsin.",
+      "limited": "Lütfen bir dakika bekle, sonra İçe aktar'a tekrar bas.",
+      "off": "UID'den içe aktarma şu anda kullanılamıyor.",
+      "nothing": "Bu UID için bir şey bulunamadı. Bilgilerini yine de elle girebilirsin."
+    }
+  },
+  "passportMaker": {
+    "title": "Pasaportunu yap",
+    "lead": "Hesap gerekmez. Bilgilerini ekle ya da UID'nden içe aktar; pasaportun kopyalanmaya, indirilmeye ve paylaşılmaya hazır olur.",
+    "hidden": "Hakkında gelen bildirimleri inceleyene kadar pasaportun gizli. Bir moderatör bakana kadar kimse göremez.",
+    "keep": "Bu tarayıcıda tutulan özel bir anahtarla kaydedilir ve en son kaydettiğinden {days} gün sonra silinir. İstediğin zaman Discord ile oturum aç, hesabında tut.",
+    "fields": {
+      "uid": "UID",
+      "uidHint": "İsteğe bağlı. İçe aktarma adını, sunucunu, en iyi arkadaşlarını ve kıyafetini doldurur.",
+      "name": "Oyun içi ad",
+      "planetName": "Gezegen adı",
+      "server": "Sunucu",
+      "serverNone": "Bir sunucu seç",
+      "starCode": "Yıldız Kodu",
+      "starCodeHint": "İsteğe bağlı. USA-1234567908 gibi görünür.",
+      "favorite": "Favori komşu",
+      "favoriteHint": "En iyi arkadaşın yoksa portre olarak gösterilir.",
+      "friends": "En iyi arkadaşlar",
+      "friendsHint": "En fazla üç komşu. İlki senin portrendir.",
+      "find": "Bir komşu bul",
+      "placeholder": "Bir komşunun adını yaz"
+    },
+    "errors": {
+      "name": "Oyun içi adını ekle.",
+      "uid": "UID 6 ila 12 rakamdır.",
+      "starCode": "Yıldız Kodunu ve sunucuyu kontrol et.",
+      "failed": "Pasaport kaydedilemedi. Birazdan tekrar dene.",
+      "limited": "Çok fazla kayıt yaptın. Bir dakika bekleyip tekrar dene.",
+      "limitedDay": "Bugünlük sınıra ulaştın. Yarın tekrar dene."
+    },
+    "save": "Pasaportumu kaydet",
+    "saving": "Kaydediliyor",
+    "saved": "Kaydedildi. Pasaportun aşağıda.",
+    "yourCard": "Pasaportun",
+    "expires": "{count, plural, =0 {Son kaydından sonra bir günden az tutulur.} one {Son kaydından sonra 1 gün daha tutulur.} other {Son kaydından sonra # gün daha tutulur.}}",
+    "expiresFull": "Son kaydından sonra {days} gün tutulur.",
+    "character": {
+      "title": "Karakterin",
+      "loading": "Karakterin çiziliyor",
+      "failed": "Karakterin şu anda çizilemedi. Tekrar denemek için sayfayı yenile.",
+      "alt": "Varsayılan pozda karakterin",
+      "none": "Karakterini burada görmek için oyuncunu UID'nden içe aktar.",
+      "uidMissing": "Bunu kullanmak için yukarıya UID'ni ekle ve kaydet.",
+      "linkNote": "Bağlantı ve resim, favori komşunu ya da ilk en iyi arkadaşını portren olarak gösterir. Karakterin bu sayfada çizilir.",
+      "linkNoteBare": "Bağlantı ve resim oyun içi adını ve Yıldız Kodunu gösterir. Portre için bir favori komşu ya da en iyi arkadaş ekle. Karakterin bu sayfada çizilir."
+    },
+    "signIn": {
+      "pose": "Poz, açı ya da arka plan seçmek ister misin? Oturum açmak fotoğraf kabinini açar.",
+      "more": "Ayrıca pasaportunu her cihazda tutar.",
+      "button": "Discord ile oturum aç"
+    },
+    "delete": {
+      "button": "Pasaportumu sil",
+      "confirm": "Kalıcı olarak sil",
+      "cancel": "Kalsın",
+      "done": "Silindi. Bu cihazda da sunucumuzda da hiçbir şey tutulmuyor.",
+      "failed": "Silinemedi. Tekrar dene."
+    },
+    "claim": {
+      "title": "Yaptığın pasaportu koru",
+      "body": "Oturum açmadan önce bu cihazda {name} için bir pasaport yaptın. Hesabına taşıyalım mı?",
+      "bodyPlain": "Oturum açmadan önce bu cihazda bir pasaport yaptın. Hesabına taşıyalım mı?",
+      "move": "Hesabıma taşı",
+      "moving": "Taşınıyor",
+      "conflict": "Hesabında zaten pasaport bilgileri var. Bu cihazdaki pasaportla değiştirilsin mi?",
+      "conflictOutfit": "Hesabında zaten pasaport bilgileri ve kayıtlı bir kıyafet var. Bu cihazdaki pasaportla, kıyafetle birlikte değiştirilsin mi?",
+      "replace": "Hesabımdakinin yerine koy",
+      "keep": "Şimdi değil",
+      "done": "Taşındı. Artık hesabında.",
+      "friends": "Hesabında henüz oyun içi ad olmadığı için en iyi arkadaşların taşınmadı.",
+      "failed": "Taşınamadı. Tekrar dene."
+    }
+  },
+  "flowerPage": {
+    "sold": "Tohum olarak satılır. Tohumları satın al ve ek; yetiştirmeye gerek yok.",
+    "neverBred": "Bu renk için henüz kayıtlı bir çaprazlama yok.",
+    "howTitle": "Nasıl elde edilir",
+    "makesTitle": "Diğer renklerle ne yapar",
+    "chartLink": "Tüm yetiştirme tablosunu gör",
+    "step": "Adım {number}"
+  },
   "shopStock": {
+    "overview": "{count, plural, one {# eşya} other {# eşya}}, {shelves, plural, one {# rafta} other {# rafta}}.",
+    "itemCount": "{count, plural, one {# eşya} other {# eşya}}",
+    "overviewPrices": "Fiyatlar {range} arasında.",
+    "jump": "Bu mağazadaki raflar",
+    "prices": "Fiyatlar: {range}",
+    "priceRange": "{min} ile {max} {currency}",
+    "singlePrice": "{price} {currency}",
+    "keeperSummary": "{name} {range} arasında {count, plural, one {# eşya} other {# eşya}} satar.",
+    "seeShop": "{name} eşyaları",
+    "searchLabel": "Bu mağazanın stoğunda ara",
     "searchPlaceholder": "Eşya ara",
     "shelfLabel": "Raf",
     "allShelves": "Tüm raflar",
     "sortLabel": "Sırala",
+    "sortShelf": "Raf sırası",
+    "sortLow": "Fiyat, düşükten yükseğe",
+    "sortHigh": "Fiyat, yüksekten düşüğe",
+    "sortName": "Ad, A'dan Z'ye",
     "currencyLabel": "Para birimi",
     "allCurrencies": "Tüm para birimleri",
     "limitedOnly": "Yalnızca süreli teklifler",
+    "limitedTag": "Sınırlı süre",
+    "fromLevel": "Mağaza seviyesi {level} ve üzeri",
     "viewLabel": "Görünüm",
     "viewGrid": "Izgara",
     "viewList": "Liste",
-    "clear": "Filtreleri temizle"
+    "results": "{total} eşyadan {shown} tanesi",
+    "pricesIn": "Fiyatlar {currency} cinsinden",
+    "clear": "Filtreleri temizle",
+    "noMatches": "Bu süzgeçlere uyan eşya yok.",
+    "showMore": "{count} tane daha göster"
   },
   "beatBoogie": {
-    "guideLink": "Beat Boogie rehberi: hangi şarkı seçilmeli",
+    "metaTitle": "Ritim Kapışması: Şarkılar, Derece Puanları ve Çarşı Jölesi Ödülleri",
+    "metaDescription": "Her Ritim Kapışması şarkısı; temposu ve her zorluk derecesindeki notlar, her derecenin gerektirdiği puan, Çarşı Jölesi her adımının takım puanı ve günlük sınır.",
+    "title": "Ritim Kapışması",
+    "parent": "Galaktik Çarşı",
+    "guideLink": "Ritim Kapışması rehberi: hangi şarkı seçilmeli",
+    "hostLink": "Sunucu Aleo",
+    "jellyLink": "Çarşı Jölesi",
+    "kioskLink": "Ödül Noktası",
+    "jump": "Sayfanın bir bölümüne git",
+    "songs": "Şarkılar",
+    "ranks": "Her derece için gereken puan",
+    "notesAt": "{difficulty} notları",
+    "unavailable": "Ritim Kapışması sayıları şu anda kullanılamıyor.",
     "pickerTitle": "Bir şarkı ve zorluk seç",
     "songLabel": "Şarkı",
     "difficultyLabel": "Zorluk",
-    "jellyTitle": "Bazaar Jelly'nin her adımı için takım puanı",
-    "tablesTitle": "Tüm tablolar"
+    "jellyTitle": "Çarşı Jölesi'nin her adımı için takım puanı",
+    "tablesTitle": "Tüm tablolar",
+    "related": "Ritim Kapışması hakkında daha fazlası",
+    "earnsLink": "Ritim Kapışması, takım puanına göre Çarşı Jölesi verir",
+    "fromDailies": "Ritim Kapışması: şarkılar, derece puanları ve Çarşı Jölesi adımları"
   },
-  "neighborRules": {
-    "picker": {
-      "prompt": "Ne yapacaksın?",
-      "idle": "Kimi götüreceğini görmek için bir etkinlik seç",
-      "empty": "{skill} için henüz puanlanmış komşu yok.",
-      "compare": "Tüm komşuları ve galaksileri karşılaştır: Komşu Planlayıcı",
-      "giftLead": "Hediye mi arıyorsun? Aç: Hediye bulucu"
-    },
-    "bond": "Yakınlık seviyeleri",
-    "services": "Hizmetler",
-    "haggleLegend": "Pazarlık yönü",
-    "haggleBuying": "Satın alma",
-    "haggleSelling": "Satış",
-    "keepsakesReactions": "Yadigarlar ve tepkiler",
-    "jumpLetters": "Mektuplar",
-    "homeRequests": "Ev düzenleme istekleri",
-    "houseRequestsLead": "Her komşu evi için bir eşya ister. Glenn'den satın al, Zanaat Tezgahı'nda yap ve teslim et.",
-    "houseColNeighbor": "Komşu",
-    "houseColBuy": "Glenn'den satın al",
-    "houseColCraft": "Zanaat Tezgahı'nda yap",
-    "showAll": "{count} sonucun hepsini göster",
-    "showFewer": "Daha az göster",
-    "starCount": "{count, plural, other {# yıldız}}"
+  "rulesJump": {
+    "dyeing": "Mobilya boyamasının nasıl çalıştığı",
+    "groundDecals": "Zemin süsleri",
+    "archiboos": "Archiboo'lar nasıl çalışır",
+    "chefLevels": "Aşçı seviyeleri ve neyin açtığı",
+    "proficiency": "Yemek yeterliliği",
+    "cookware": "Mutfak gereçleri",
+    "miracleFeasts": "Mucizevi Şölenler",
+    "mealEffects": "Yemek etkileri"
+  },
+  "cookingRules": {
+    "levelsLead": "Aşçı Seviyen, yemekleri keşfedip pişirdikçe yükselir ve her seviye keşfedecek daha fazla yemek açar.",
+    "levelsLink": "Her yemeği Aşçı Seviyesine göre gör",
+    "proficiencyLead": "Her yemeğin kendi yeterliliği vardır. O yemeği pişirdikçe artar; satış fiyatını ve 2 yıldızlı bir yemeğin şansını yükseltir, başarısız olma şansını düşürür.",
+    "cookwareLead": "Her mutfak gereci kendi yemek türlerini pişirir.",
+    "categoriesTitle": "Yemek kategorileri",
+    "categoriesLead": "Kategoriye göre gruplanmış {count} yemeğin tamamı.",
+    "categoryColumn": "Kategori",
+    "dishesColumn": "Yemekler",
+    "feastsLead": "Her yemek türünün bir Mucizevi Şöleni vardır; Aşçı Seviye 4 ya da üzerindeyken o türü pişirmenin nadir bir sonucu. Sabit bir fiyata satılır.",
+    "chanceTitle": "Aşçı Seviyesine göre Mucizevi Şölen şansı ({count} satır)",
+    "chanceLead": "Bunlar oyunun ham sayılarıdır; yüzde gibi okumak yerine birbirleriyle karşılaştır.",
+    "effectsLead": "Bazı yemekler yendiğinde bir etki verir. Her yemek sayfası kendi etkisini ve şansını listeler."
+  },
+  "furnitureDyeing": {
+    "title": "Mobilya boyamasının nasıl çalıştığı",
+    "setsTitle": "Boyanabilen her parça, sete göre ({count} parça)"
+  },
+  "archiboos": {
+    "title": "Archiboo renkleri ve günlük durum",
+    "lead": "Archiboo'nun her rengi belirli etkinlikleri yaparken ortaya çıkar; bir günün Archiboo'ları, belirli sayıda çıktıktan sonra biter."
+  },
+  "groundDecals": {
+    "title": "Zemin süsleri ({count})",
+    "lead": "Her zemin süsü, açmak için satın aldığın mobilyayla birlikte, sete göre. Bazıları varsayılan olarak gelir."
+  },
+  "achievements": {
+    "title": "Başarımlar",
+    "pageTitle": "Başarımlar: her hedef, kademe ve puan ödülü",
+    "lead": "Petit Planet'teki her başarım, gruplarına göre; hedefi, her kademe için gereken miktar ve verdiği puanla birlikte. Bir de her unvan ve nasıl kazanıldığı.",
+    "sections": "Gruplar",
+    "tiers": "Kademeler",
+    "tierLine": "Kademe {tier}: {points} puan için {count}",
+    "unavailable": "Başarım listesi şu anda kullanılamıyor. Birazdan tekrar dene.",
+    "titlesTitle": "Unvanlar",
+    "titlesLead": "Oyuncu unvanları ve oyunun her birinin nasıl kazanıldığını nasıl anlattığı. Bazı unvanlar Luca Ağacı gibi başka sayfalardaki ödüller de.",
+    "titlesSummary": "{count} unvanın tamamını göster",
+    "totalPoints": "Toplam puan"
   },
   "starsea": {
     "jump": "Bu sayfada",
+    "pageTitle": "Yıldız Denizi: yolculuk haritası, her adacık, gezegenler ve yoldaşlar",
+    "lead": "Yıldız Denizi yolculuğunu tek yerde planla: bölge haritaları, her adacık ve orada neler toplayabileceğin, karşılaşma adacıklarında tanışabileceğin komşular, Hexia ile Taffeh'in farkı ve yanına hangi komşuları alman gerektiği.",
+    "sections": "Bu sayfadaki bölümler",
+    "mapTitle": "Yolculuk haritası",
+    "fullScreen": "Haritayı tam ekran aç",
+    "planetsTitle": "Gezegenler",
+    "planetsLead": "Bir gezegeni açarak biyomunu, oraya nasıl ulaşılacağını ve orada neyin yaşadığını gör.",
+    "zonesTitle": "Bölgelere göre adacıklar",
+    "encountersChip": "Karşılaşmalar",
+    "encountersLead": "Yolculukta bir komşuyla karşılaşabileceğin küçük adacıklar.",
+    "kindsTitle": "Her adacık türü neyi verir",
+    "kindsChip": "Ödüller",
+    "kindsLead": "Her adacık bir tür yerdir. Her tür için: adacıklarında öne çıkan yöresel ürünler (çiçekler, ağaçlar, cevherler ve mahsuller) ve hangi adacıklar olduğu.",
+    "kindColumn": "Tür",
+    "kindIslets": "Adacıklar",
+    "kindSpecialties": "Yöresel Ürünler",
+    "kindCreatures": "Öne çıkan farklı canlılar",
+    "comparisonChip": "Hexia ile Taffeh",
+    "companionsChip": "Beceriye göre yoldaşlar",
+    "skillColumn": "Beceri",
+    "companionsNote": "Bir komşunun kendi sayfası, yolculuk becerilerini ve seçtiğinde söylediği satırı listeler.",
+    "comparisonLead": "Hexia ile Taffeh başlangıç galaksileri arasındaki fark: gezegen seçim ekranı, her birinde hangi komşu yıldızların göründüğü ve yalnızca bir gezegene ya da onun Yıldız Denizi adacık bölgesine özgü canlılar. Tüm Bölgeler olarak etiketlenen canlılar ile yalnızca Kar Sezonu adacıklarında bulunanlar iki galaksi tarafından paylaşılır.",
     "leadShort": "Bir bölge seç, bir adacığa dokun ve orada neler toplayabileceğini ve kimi götüreceğini gör.",
     "jumpIslets": "Adacıklar",
     "jumpKinds": "Adacık türleri"
-  },
-  "homeIntro": {
-    "heroName": "Miracle Parade, Petit Planet vikisi ve veritabanı",
-    "heroLine": "Petit Planet oyuncuları için <gold>Yıldız Denizi</gold>'nde rahat bir köşe",
-    "heroLede": "Tüm Komşular, tarifler, canlılar ve mobilyalar tek bir yerde toplandı; gezegenin çiçek açması için rehberler ve araçlar da var. <link>Miracle Parade hakkında daha fazlası</link>",
-    "oneLine": "Petit Planet oyuncuları için Yıldız Denizi'nde rahat bir köşe; tüm Komşular, tarifler, canlılar ve mobilyalar tek bir yerde toplandı, gezegenin çiçek açması için rehberler ve araçlar da var. <link>Miracle Parade hakkında daha fazlası</link>"
-  },
-  "rulesJump": {
-    "archiboos": "Archiboo'lar nasıl çalışır"
   }
 }

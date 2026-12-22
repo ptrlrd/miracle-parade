@@ -33,7 +33,7 @@
     "showFewer": "Mostra meno",
     "birthdayToday": "Oggi",
     "nextBirthday": "Il prossimo",
-    "pageTitle": "Event Center di Petit Planet: eventi, compleanni, stagioni e conti alla rovescia",
+    "pageTitle": "Centro eventi di Petit Planet: eventi, compleanni, stagioni e conti alla rovescia",
     "jump": "In questa pagina"
   },
   "planet": {
@@ -41,10 +41,67 @@
     "isMine": "Il mio pianeta",
     "showMine": "Mostra solo ciò che si trova su {name}",
     "pick": "{planets} sono pianeti d'origine, e alcune creature vivono solo su uno dei due. Qual è il tuo?",
-    "hideNote": "Nascondi questo avviso",
-    "ask": "Qual è il tuo pianeta?"
+    "ask": "Qual è il tuo pianeta?",
+    "hideNote": "Nascondi questo avviso"
   },
   "account": {
+    "market": {
+      "title": "Mercato",
+      "lead": "Solo gli amministratori vedono questa scheda. Prezzi e conteggi arrivano dalla cronologia privata delle inserzioni, che non conserva Codici stellari né nomi.",
+      "crop": "Coltura",
+      "range": "Intervallo",
+      "ranges": {
+        "days": "{count} giorni",
+        "all": "Tutto"
+      },
+      "tiles": {
+        "live": "Inserzioni attive",
+        "lastDay": "Pianeti inseriti nelle ultime 24 ore",
+        "openReports": "Inserzioni con segnalazioni aperte",
+        "hidden": "Inserzioni nascoste"
+      },
+      "priceTitle": "Prezzo di {crop} su {server} ({coin})",
+      "priceNote": "Un punto per ogni fascia di prezzo, alle 12:00 e alle 20:00 ora del server. La linea è la mediana, la fascia va dal prezzo più basso a quello più alto pubblicato, e le barre sotto contano i pianeti che hanno pubblicato.",
+      "chartLabel": "Prezzo per fascia",
+      "readout": "{when} · mediana {median} · {min}–{max} · {planets, plural, one {# pianeta} other {# pianeti}}",
+      "wantedTitle": "Colture più richieste questa settimana",
+      "dailyTitle": "Pianeti che inseriscono ogni giorno",
+      "dailyNote": "Pianeti distinti che hanno pubblicato in ogni giornata (UTC), divisi per server. Le inserzioni vengono eliminate dopo 24 ore, quindi questo conteggio arriva dalla cronologia.",
+      "planetsCount": "{count, plural, one {# pianeta} other {# pianeti}}",
+      "goodsTitle": "Oggetti più inseriti del Negozio di Glenn su {server}",
+      "goodsNote": "Contato una volta per pianeta al giorno. La media considera solo le inserzioni con un prezzo.",
+      "goodsCount": "{count, plural, one {# inserzione} other {# inserzioni}}",
+      "goodsAverage": "media {average} {coin}",
+      "goodsUsual": "di solito {usual} {coin}",
+      "goodsNoPrice": "nessun prezzo pubblicato",
+      "passports": {
+        "title": "Passaporti dei visitatori",
+        "empty": "Al momento non ci sono passaporti dei visitatori.",
+        "hidden": "Nascosto",
+        "cols": {
+          "name": "Nome",
+          "starCode": "Codice stellare",
+          "server": "Server",
+          "created": "Creato",
+          "saved": "Ultimo salvataggio",
+          "reports": "Segnalazioni"
+        }
+      },
+      "showData": "Mostra i dati",
+      "cols": {
+        "window": "Fascia (ora del server)",
+        "min": "Più basso",
+        "median": "Mediana",
+        "max": "Più alto",
+        "planets": "Pianeti",
+        "day": "Giorno (UTC)",
+        "total": "Totale"
+      },
+      "empty": "Nessun prezzo registrato per questa coltura in questo intervallo.",
+      "sparse": "Finora c'è una sola fascia di prezzo. La linea compare quando ce ne sono due.",
+      "emptyDaily": "Nessuna inserzione registrata in questo intervallo.",
+      "emptyGoods": "Nessun oggetto di negozio registrato in questo intervallo."
+    },
     "title": "Il tuo account",
     "signIn": "Accedi",
     "yours": "Il tuo account, accesso come {name}",
@@ -77,7 +134,12 @@
       "profile": "Profilo",
       "collection": "Collezione",
       "settings": "Impostazioni",
-      "code-reports": "Codici segnalati"
+      "admin": "Statistiche del sito",
+      "market": "Mercato",
+      "trixie-log": "Trixie",
+      "mobai-log": "Mobai",
+      "code-reports": "Codici segnalati",
+      "uninstall": "Sondaggio di disinstallazione"
     },
     "collectionLead": "Tutto ciò che hai segnato come trovato, sul totale di ciò che è elencato nel sito. Tocca una sezione per vedere cosa hai trovato lì.",
     "collectionFilter": "Filtra per nome",
@@ -88,15 +150,162 @@
     "collectionShow": "Mostra",
     "collectionHide": "Nascondi",
     "characterTitle": "Il mio personaggio",
+    "characterLead": "Questo è il personaggio che mostrano le tue pagine dei set, la foto del passaporto e il profilo pubblico. Per cambiarlo vai su Abbigliamento.",
     "player": {
       "title": "Su di te nel gioco",
+      "lead": "Tutto qui è facoltativo. Il tuo server e il Codice stellare vengono compilati per te quando inserisci il tuo pianeta nel Mercato o aggiungi una scheda amico.",
+      "name": "Nome nel gioco",
       "uid": "UID",
       "uidHint": "Solo cifre, da 6 a 12.",
       "server": "Server",
       "serverNone": "Non impostato",
       "starCode": "Codice stellare",
+      "starCodeHint": "Inizia con USA, EUR, ASIA o THM, seguito da 6 a 10 lettere o cifre, per esempio USA-1234567908.",
       "save": "Salva",
-      "saved": "Salvato."
+      "saved": "Salvato.",
+      "savingFriends": "Salvataggio dei tuoi migliori amici…",
+      "planetStaged": "Il nome del tuo pianeta sarà impostato su {name} quando salvi.",
+      "friendsFailed": "I tuoi dati sono salvati. I tuoi migliori amici non sono ancora stati salvati.",
+      "lookUpdate": "{count, plural, =1 {Aggiorna anche il mio outfit (# capo indossato)} other {Aggiorna anche il mio outfit (# capi indossati)}}",
+      "lookStaged": "Il tuo outfit salvato sarà impostato su quello che indossa il tuo personaggio quando salvi.",
+      "lookCard": "La tua foto del passaporto mostra ancora il look vecchio finché non la aggiorni.",
+      "lookSaved": "Il tuo outfit è salvato. La tua foto del passaporto mostra ancora il look vecchio.",
+      "lookSavedPlain": "Il tuo outfit è salvato.",
+      "lookTake": "Scatta la mia foto del passaporto",
+      "lookRetake": "Aggiorna la mia foto del passaporto",
+      "lookOneTap": "Con un tocco la aggiorni al tuo nuovo look.",
+      "lookReplaces": "Il tuo outfit salvato verrà sostituito al salvataggio. I colori di pelle, capelli e occhi restano.",
+      "lookKept": "Il tuo look attuale resta com'è.",
+      "friendsRetry": "Riprova"
+    },
+    "askStats": {
+      "title": "Chiedi al sito: le più richieste",
+      "lead": "Le domande sono salvate in forma normalizzata, senza chi le ha fatte. Coperta significa che il sito aveva pagine corrispondenti.",
+      "loading": "Caricamento delle domande…",
+      "failed": "Non è stato possibile caricare le domande.",
+      "off": "La casella delle domande è disattivata (MP_ASK_URL non è impostato).",
+      "empty": "Nessuno ha ancora chiesto niente.",
+      "yes": "Sì",
+      "no": "No",
+      "cols": {
+        "question": "Domanda",
+        "locale": "Lingua",
+        "hits": "Richieste",
+        "via": "Note / salvate / modello",
+        "covered": "Coperta",
+        "last": "Ultima richiesta"
+      },
+      "split": "Risposte dai dati del sito {notes} volte, da risposte salvate {cache} volte, dal modello {model} volte."
+    },
+    "askLog": {
+      "title": "Chiedi a Trixie: registro delle domande",
+      "byEntry": "Per modalità di richiesta:",
+      "charts": {
+        "byDay": "Domande per giorno",
+        "byModel": "Risposte del modello",
+        "outcomes": "Esito delle domande",
+        "via": "Come sono state trovate le risposte",
+        "entries": "Come hanno chiesto le persone",
+        "speed": "Velocità e costo"
+      },
+      "entry": {
+        "command": "/ask",
+        "dm": "DM",
+        "mention": "Menzione"
+      },
+      "mobaiTitle": "Mobai: domande da Discord",
+      "mobaiLead": "Ogni domanda posta a Mobai su Discord, con /ask, in un DM o menzionandolo, con la risposta data. Le richieste di aiuto contano come tocchi del supporto. Niente identifica chi chiede. Le righe vengono eliminate dopo un anno.",
+      "lead": "Ogni domanda come è stata scritta, con la risposta data. Niente identifica chi chiede; i turni di una stessa chat condividono un id casuale. Le righe vengono eliminate dopo un anno.",
+      "stickers": "Emoji inviate",
+      "stickersTotal": "{count} inviate in questo periodo",
+      "stickersFailed": "Non è stato possibile caricare il conteggio delle emoji.",
+      "range": "Periodo",
+      "ranges": {
+        "0": "Sempre",
+        "1": "Oggi",
+        "7": "7 giorni",
+        "30": "30 giorni"
+      },
+      "loading": "Caricamento del registro…",
+      "failed": "Non è stato possibile caricare il registro.",
+      "empty": "Niente in questo periodo.",
+      "none": "nessuno",
+      "ms": "{ms} ms",
+      "totals": {
+        "questions": "Domande",
+        "chats": "Chat",
+        "modelCalls": "Chiamate al modello (stima)",
+        "support": "Tocchi della casella di supporto",
+        "median": "Risposta mediana",
+        "slowest": "Risposta più lenta",
+        "medianModel": "Chiamata mediana all'helper",
+        "medianUpstream": "Tempo mediano del modello",
+        "medianOwn": "Tempo mediano proprio sulle risposte del modello",
+        "reasoning": "Token di ragionamento"
+      },
+      "byVia": "Risposto da:",
+      "byKind": "Esito:",
+      "via": {
+        "notes": "note",
+        "cache": "salvata",
+        "model": "modello",
+        "none": "nulla"
+      },
+      "kind": {
+        "answer": "risposta",
+        "uncovered": "non coperta",
+        "declined": "rifiutata",
+        "resting": "modello non disponibile",
+        "error": "errore",
+        "support": "supporto"
+      },
+      "gaps": "Lacune",
+      "gapsLead": "Domande che il sito non ha coperto, rifiutate o fallite, e risposte del modello la cui pagina migliore ha un punteggio sotto {score}. Le più recenti per prime.",
+      "gapsEmpty": "Nessuna lacuna in questo periodo.",
+      "mostAsked": "Le più richieste",
+      "recent": "Domande recenti",
+      "search": "Cerca nelle domande",
+      "any": "Qualsiasi",
+      "apply": "Applica",
+      "csv": "Scarica CSV",
+      "supportTap": "(tocco sulla casella di supporto)",
+      "wholeChat": "Mostra l'intera chat",
+      "newer": "Più recenti",
+      "older": "Più vecchie",
+      "score": "punteggio {score}",
+      "total": "totale {time}",
+      "model": "helper {time}",
+      "upstream": "modello {time}",
+      "reasoning": "{count} token di ragionamento",
+      "cols": {
+        "time": "Ora",
+        "question": "Domanda",
+        "locale": "Lingua",
+        "count": "Richieste",
+        "what": "Cosa è successo",
+        "last": "Ultima richiesta",
+        "kind": "Esito",
+        "via": "Risposto da",
+        "entry": "Modalità",
+        "ms": "Risposta"
+      },
+      "reported": "Risposte segnalate",
+      "reportedLead": "Risposte segnalate dai visitatori. Una risposta segnalata non viene servita dalla cache finché non la contrassegni come gestita.",
+      "reportedEmpty": "Nessuna segnalazione aperta.",
+      "handle": "Segna come gestita",
+      "reopen": "Riapri",
+      "showHandled": "Mostra le gestite ({count})",
+      "hideHandled": "Nascondi le gestite",
+      "reportedOnly": "Solo le segnalate",
+      "noReason": "Nessun motivo indicato",
+      "reason": {
+        "wrong": "Sbagliata",
+        "missing": "Informazioni mancanti",
+        "off-topic": "Fuori tema",
+        "other": "Altro"
+      },
+      "reportedAt": "Segnalata {time}",
+      "handledAt": "Gestita {time}"
     },
     "codeReports": {
       "title": "Codici segnalati",
@@ -116,6 +325,20 @@
       "count": "{count, plural, =0 {Nessun overlay ha effettuato l'accesso.} one {Un overlay ha effettuato l'accesso.} other {# overlay hanno effettuato l'accesso.}}",
       "revoke": "Disconnetti tutti gli overlay",
       "failed": "Non ha funzionato. Riprova."
+    },
+    "uninstall": {
+      "title": "Sondaggio di disinstallazione",
+      "lead": "Risposte di chi ha disinstallato l'overlay. Niente qui identifica chi le ha inviate.",
+      "loading": "Caricamento delle risposte…",
+      "failed": "Non è stato possibile caricare le risposte.",
+      "empty": "Ancora nessuna risposta.",
+      "total": "{count, plural, one {# risposta} other {# risposte}}",
+      "average": "Valutazione media {rating} su 10",
+      "reasons": "Motivi principali",
+      "wouldReturn": "Lo riproverebbe",
+      "recent": "Ultime risposte",
+      "rating": "{rating}/10",
+      "version": "versione {version}"
     },
     "trackPromptTitle": "Accedi per tenerne traccia",
     "trackPromptBody": "I segni di trovato e il tuo pianeta vengono salvati nel tuo account e ti seguono su ogni dispositivo.",
@@ -142,6 +365,11 @@
       "back": "Torna al tuo account"
     },
     "skip": "Continua a usare il sito senza account"
+  },
+  "avatar": {
+    "stageLabel": "Il tuo avatar",
+    "empty": "Non hai ancora creato il tuo avatar.",
+    "open": "Apri nell'editor per modificarlo"
   },
   "news": {
     "jump": "In questa pagina",
@@ -180,12 +408,14 @@
     "metaFallback": "{title}. Annuncio ufficiale di Petit Planet del {date}."
   },
   "nav": {
-    "vignettes": "Vignette",
+    "vignettes": "Ambientazioni",
     "news": "Notizie",
-    "calendar": "Event Center",
+    "calendar": "Centro eventi",
     "home": "Home",
     "neighbors": "Vicini",
     "npcs": "PNG",
+    "memos": "Promemoria",
+    "beat-boogie": "Sfida a tutto ritmo",
     "gallery": "Omnidex",
     "furniture": "Arredamento",
     "furniture-sets": "Set arredamento",
@@ -269,6 +499,28 @@
   },
   "omnidexType": {
     "dish": "Piatto"
+  },
+  "omnidex": {
+    "categories": {
+      "fauna": "Fauna",
+      "plants": "Piante",
+      "food": "Cibo"
+    },
+    "tabs": {
+      "aquatic": "Creature acquatiche",
+      "land": "Creature terrestri",
+      "shore": "Abitanti della riva",
+      "crops": "Colture",
+      "flowers": "Fiori",
+      "wild": "Piante selvatiche",
+      "forageables": "Raccoglibili",
+      "materials": "Materiali",
+      "dishes": "Piatti"
+    },
+    "links": {
+      "furniture": "Mobili",
+      "clothing": "Abbigliamento"
+    }
   },
   "season": {
     "spring": "Primavera",
@@ -362,7 +614,10 @@
     "copyCode": "Copia",
     "codeCopied": "Copiato",
     "showAllRows": "Mostra tutte le {count} righe",
-    "showFewerRows": "Mostra meno righe"
+    "showFewerRows": "Mostra meno righe",
+    "enlargePicture": "Ingrandisci l'immagine",
+    "enlargedPicture": "Immagine ingrandita",
+    "closePicture": "Chiudi l'immagine"
   },
   "theme": {
     "label": "Tema",
@@ -401,7 +656,7 @@
   "itemCategory": {
     "tool": "Attrezzo",
     "consumable": "Consumabile",
-    "farming": "Articolo agricolo",
+    "farming": "Articolo di coltivazione",
     "gift-box": "Scatola regalo",
     "blueprint": "Progetto",
     "story": "Oggetto della storia",
@@ -422,6 +677,7 @@
   },
   "shell": {
     "skipToContent": "Vai al contenuto",
+    "backToTop": "Torna su",
     "mainNav": "Navigazione principale",
     "quickNav": "Navigazione rapida",
     "database": "Database",
@@ -446,6 +702,8 @@
     "searchNoResults": "Nessun risultato per",
     "searchNoResultsHint": "Prova con una parola più corta, oppure sfoglia una categoria.",
     "searchMore": "Mostra altri {count}",
+    "searchMatchId": "ID {value}",
+    "searchMatchNo": "N. {value}",
     "searchMatches": "{count, plural, one {# corrispondenza} other {# corrispondenze}}",
     "searchError": "La ricerca non è disponibile in questo momento. Riprova.",
     "searchLoading": "Ricerca in corso",
@@ -484,10 +742,11 @@
     "footerCodes": "Codici riscattabili",
     "searchSeeAll": "Vedi tutti i risultati per «{query}»",
     "searchSubmit": "Cerca",
-    "searchPageLead": "Cerca tra tutti i vicini, le creature, i mobili, le ricette e le tabelle dei dati della wiki.",
+    "searchPageLead": "Cerca tra tutti i vicini, le creature, i mobili, le ricette e le pagine di riferimento della wiki.",
     "searchPageEmpty": "Scrivi un nome per cercare in tutta la wiki.",
     "searchPageCount": "{count, plural, one {# risultato} other {# risultati}} per «{query}»",
-    "searchMoreIn": "Vedi tutte le corrispondenze in {section}"
+    "searchMoreIn": "Vedi tutte le corrispondenze in {section}",
+    "searchFacts": "Fatti e regole"
   },
   "serverError": {
     "metaTitle": "Qualcosa è andato storto",
@@ -583,6 +842,7 @@
     "tileBlurb": {
       "neighbors": "regali, compleanni",
       "npcs": "Bazar, storie",
+      "memos": "missioni per storia e per Vicino",
       "gallery": "pesci, insetti, colture, piatti",
       "furniture": "set, dimensioni",
       "clothing": "maglie, cappelli, scarpe",
@@ -649,10 +909,40 @@
     "codesAll": "Tutti i {count} codici",
     "codesCount": "{count, plural, one {# codice} other {# codici}}"
   },
+  "homeIntro": {
+    "heroName": "Miracle Parade, wiki e database di Petit Planet",
+    "heroLine": "Un angolo accogliente del <gold>Mare Stellare</gold> per i giocatori di Petit Planet",
+    "heroLede": "Tutti i Vicini, le ricette, le creature e i mobili sono raccolti in un unico posto, con guide e strumenti per far fiorire il tuo pianeta. <link>Scopri di più su Miracle Parade</link>",
+    "oneLine": "Un angolo accogliente del Mare Stellare per i giocatori di Petit Planet, dove tutti i Vicini, le ricette, le creature e i mobili sono raccolti in un unico posto, con guide e strumenti per far fiorire il tuo pianeta. <link>Scopri di più su Miracle Parade</link>",
+    "resetPending": "L'ora del reset giornaliero del tuo server e il conto alla rovescia. <link>Apri il calendario</link>",
+    "birthdayPending": "Scopri quale Vicino compie gli anni per primo. <link>Apri il calendario</link>",
+    "bannersPending": "Scopri quali selezioni del Richiamo del Mare Stellare a tempo limitato sono attive. <link>Come funziona</link>",
+    "todayPending": "Scopri quali creature sono in giro sul tuo pianeta. <link>Apri lo strumento di cattura</link>",
+    "marketPending": "Prezzi delle colture e oggetti di negozio pubblicati dai giocatori per il tuo server. <link>Apri il Mercato</link>",
+    "birthdayLine": "Prossimo compleanno di un Vicino",
+    "bannersLine": "Selezioni del Richiamo del Mare Stellare a tempo limitato",
+    "marketLine": "Prezzi delle colture e oggetti di negozio"
+  },
   "browse": {
+    "paging": {
+      "label": "Pagine",
+      "previous": "Precedente",
+      "next": "Successiva",
+      "goTo": "Pagina {page}",
+      "title": "{name}, pagina {page}",
+      "heading": "{name}, pagina {page}",
+      "lead": "Pagina {page} di {pages} dell'elenco completo, nell'ordine predefinito.",
+      "back": "Filtra e cerca in tutti i {name}"
+    },
     "searchLabel": "Filtra per nome",
     "clearSearch": "Cancella la ricerca",
     "sortLabel": "Ordina",
+    "categoryLabel": "Categoria",
+    "tabLabel": "Scheda",
+    "allTab": "Tutte",
+    "showPhoneMore": "Mostra altri {count}",
+    "entryNumber": "N. {number}",
+    "numberColumn": "N.",
     "viewLabel": "Vista",
     "viewGrid": "Griglia",
     "viewList": "Elenco",
@@ -703,7 +993,9 @@
         "searchPlaceholder": "Cerca PNG"
       },
       "gallery": {
-        "noun": "voci"
+        "noun": "voci",
+        "intro": "Fauna, Piante e Cibo, disposti come il libro del gioco. Le Creature acquatiche sono pesci, le Creature terrestri sono insetti, e gli Abitanti della riva sono granchi, gamberi, molluschi e altri animali che catturi lungo l'acqua. Le voci sono numerate nell'ordine di gioco.",
+        "searchPlaceholder": "Cerca nell'Omnidex"
       },
       "furniture": {
         "noun": "elementi",
@@ -712,7 +1004,7 @@
       },
       "clothing": {
         "noun": "capi",
-        "intro": "Tutti i capi di abbigliamento per tipo, con immagini, set di appartenenza, dove ottenerli e a quanto si vendono.",
+        "intro": "Ogni capo d'abbigliamento per tipo, con immagini, il set di appartenenza, dove ottenerlo e a quanto si vende. I capi sono raggruppati in set con nome, alcuni con acconciature e stili degli occhi, e Abbigliamento ti permette di provarli in 3D.",
         "searchPlaceholder": "Cerca nell'abbigliamento"
       },
       "recipes": {
@@ -727,7 +1019,7 @@
       },
       "currencies": {
         "noun": "valute",
-        "intro": "Tutte le valute di Petit Planet: cosa sono, dove si spendono e con cosa si scambiano.",
+        "intro": "Ogni valuta di Petit Planet: cos'è, dove si spende e con cosa si scambia. Gli Archibù vengono dati ai vicini in cambio di Regali commemorativi: gli Archibù bianchi sono i più comuni, e gli Archibù Fonteneve arrivano dalla Stagione della neve.",
         "searchPlaceholder": "Cerca tra le valute"
       },
       "shops": {
@@ -763,6 +1055,7 @@
     },
     "labels": {
       "sortCatalog": "Ordine predefinito",
+      "sortOmnidex": "Ordine Omnidex",
       "sortName": "Nome (dalla A alla Z)",
       "sortNameDesc": "Nome (dalla Z alla A)",
       "found": "Trovati",
@@ -806,6 +1099,7 @@
       "critters": "Creature",
       "forage": "Materiali raccoglibili",
       "keeper": "Gestito da",
+      "stock": "Scorta",
       "currencies": "Valuta",
       "status": "Stato",
       "cost": "Costo",
@@ -819,12 +1113,14 @@
       "material": "Materiale",
       "style": "Stile",
       "kind": "Categoria nel gioco",
-      "request": "Richiesta di arredo",
-      "sortOmnidex": "Ordine Omnidex"
+      "request": "Richiesta di arredo"
     },
     "showMore": "Mostra altri ({count} rimasti)",
     "metaTitles": {
       "recipes": "Tutte le ricette e gli ingredienti"
+    },
+    "metaDescriptions": {
+      "gallery": "Ogni pesce, insetto, animale, coltura, fiore, raccolto e piatto cucinato di Petit Planet, nell'ordine di gioco dell'Omnidex, con stagioni, luoghi e prezzi."
     },
     "andMore": "e altri {count}",
     "searchWiki": "Cerca «{q}» in tutta la wiki",
@@ -834,10 +1130,12 @@
     "requestOption": {
       "potted": "Richieste di piante in vaso",
       "table": "Richieste di tavoli"
-    },
-    "showPhoneMore": "Mostra altri {count}"
+    }
   },
   "detail": {
+    "itemId": "ID {value}",
+    "collectionNo": "N. {value}",
+    "copyItemId": "Copia ID oggetto {value}",
     "breadcrumb": "Percorso di navigazione",
     "details": "Dettagli",
     "notes": "Note",
@@ -937,6 +1235,7 @@
       "neighbor": "Il compleanno di <b>{name}</b> è il {date}.",
       "neighborPlain": "<b>{name}</b> è uno dei vicini che possono trasferirsi sul tuo pianeta.",
       "furniture": "<b>{name}</b> è un mobile della categoria {category} per la tua casa.",
+      "furnitureKind": "<b>{name}</b> è {kind, select, basic {un mobile base} functional {un pezzo funzionale} fixtures {un elemento d'arredo fisso} decor {un pezzo decorativo} greenery {un pezzo di verde} outdoor {un pezzo per l'esterno} facilities {un pezzo di servizio} plants {una pianta} other {un pezzo vario}} per la tua casa.",
       "clothing": "<b>{name}</b> è {noun} per il tuo guardaroba.",
       "recipe": "<b>{name}</b> ti permette di creare <output></output>.",
       "recipePlain": "<b>{name}</b> è una ricetta di creazione.",
@@ -996,7 +1295,7 @@
     "expandModel": "Ingrandisci",
     "viewPicture": "Torna all'immagine",
     "tryOn": "Provalo",
-    "openStudio": "Apri nello My Look",
+    "openStudio": "Apri in Abbigliamento",
     "countsAs": "Conta come",
     "taste": "Gusto",
     "tastes": {
@@ -1008,12 +1307,34 @@
     "seeAllLiving": "Vedi tutti i {count} {group, select, fish {pesci} bug {insetti} critter {animali} other {materiali raccoglibili}} di {place}",
     "poolPulls": "Cosa puoi ottenere",
     "poolExchange": "Banco degli scambi",
-    "everyPool": "Tutti i gruppi nella tabella dati",
+    "everyPool": "Ogni selezione e ogni banco di scambio",
     "forageKind": "Tipo di materiale raccoglibile",
     "shopOffer": "<shop></shop>: {price} {currency}",
+    "setPartialTotal": "{price} {currency} per {covered, plural, one {# pezzo} other {# pezzi}} venduti nei negozi",
+    "setUnsold": "{count, plural, one {# pezzo non è} other {# pezzi non sono}} venduti nei negozi",
+    "shopListing": "{price} {currency} da {shop}",
+    "shopListingLinked": "{price} {currency} da <shop></shop>",
+    "shopListingLimited": "(offerta a tempo limitato)",
+    "soldAt": "Venduto da <shop></shop> per {price} {currency}{terms}.",
+    "soldAtTerms": " ({terms})",
+    "limitedTime": "offerta a tempo limitato",
+    "shopLevelFrom": "dal livello negozio {level}",
+    "purchaseLimit": "fino a {limit} per acquisto",
+    "obtainedFrom": "Ottenuto da {source}.",
+    "craftedWith": "Creato con <recipe></recipe>.",
+    "grownFrom": "Coltivato da <seed></seed>",
+    "seedRotating": "rotazione giornaliera o offerta a tempo limitato",
+    "seedSource": "<shop></shop>, {price} {currency}",
+    "seedShopLevel": "livello negozio {level}",
+    "seedLimit": "limite {limit}",
+    "canBeDyed": "Può essere tinto",
     "growsInto": "Diventa",
     "whereToSpend": "Dove spenderlo",
+    "whereToEarn": "Dove ottenerlo",
     "setSection": "Set {set}",
+    "hairDyeTitle": "Tingere questi capelli",
+    "hairDyeBody": "I capelli si tingono con i fiori al Salone Incantato: ogni coppia di colori di fiori dà un colore di capelli.",
+    "hairDyeLink": "Scopri quali fiori creano quale colore",
     "extraLabel": {
       "role": "Ruolo",
       "kind": "Tipo",
@@ -1040,6 +1361,8 @@
       "other": "un capo"
     },
     "onThisPage": "In questa pagina",
+    "dyeCost": "Costo della tintura",
+    "seasonOfSnowfall": "Stagione della neve",
     "skins": "Skin",
     "skinOf": "Skin di",
     "otherSkins": "Altre skin di {tool}",
@@ -1056,7 +1379,7 @@
       "loves": "Adora",
       "likes": "Apprezza",
       "dislikes": "Detesta",
-      "houseBuy": "Compra da Glenn · {price} Pasta",
+      "houseBuy": "Compra da Glenn · {price} Moneta",
       "houseCraft": "Crea al banco da lavoro",
       "houseHandedOver": "Gli oggetti vengono consegnati al vicino e consumati.",
       "houseSeeAll": "Vedi tutti i {count} idonei",
@@ -1363,8 +1686,8 @@
       "body": "Le modifiche che fai alla wiki sono pubbliche e mostrano il tuo nome utente Discord."
     },
     "friendCard": {
-      "title": "Yoohoo",
-      "body": "Una scheda amico conserva ciò che ci scrivi ed è pubblica finché non scade o non la elimini."
+      "title": "Yuhuu",
+      "body": "Una scheda amico conserva ciò che ci scrivi, compresi il Codice stellare, il server, la galassia, le lingue, cosa cerchi, l'orario di gioco abituale e se hai 18 anni o più. È pubblica finché non scade o non la elimini. Se hai anche un profilo Posticino, la scheda rimanda a quello."
     },
     "codeBoard": {
       "title": "Codici e gruppi",
@@ -1407,17 +1730,26 @@
       "body": "Chiedi a un admin nel server Discord di Miracle Parade e il tuo account verrà eliminato."
     },
     "blueprints": {
-      "title": "Posticino"
+      "title": "Posticino",
+      "body": "Un progetto che condividi salva ciò che scrivi su di esso e l'immagine che aggiungi, ed è pubblico finché non lo elimini. Il tuo profilo pubblico salva i dettagli che scrivi o scegli tu: nome visualizzato, nome utente, saluto, testo di presentazione, server, galassia, nome del pianeta, livello della casa, lingue, cosa cerchi, orario di gioco abituale, se hai 18 anni o più, i Vicini più cari e l'avatar creato in Abbigliamento. Il profilo pubblico mostra quell'avatar: capelli, occhi, colori e vestiti. Resta sulla tua pagina del profilo finché non lo cambi o lo rimuovi, e niente di esso viene letto dal gioco. I tuoi mi piace e le tue segnalazioni sono salvati con il tuo account e non vengono mostrati a nessuno."
     },
     "overlay": {
       "title": "L'overlay",
       "body": "L'overlay di Miracle Parade conserva impostazioni, elementi fissati e segni di trovato sul tuo computer. Se accedi, riceve una sua chiave che può solo leggere e modificare i tuoi segni di trovato, e puoi disconnettere tutti gli overlay dalla pagina del tuo account. Se lo disinstalli, si apre un breve sondaggio; le risposte vengono salvate senza nulla che ti identifichi."
+    },
+    "passport": {
+      "title": "Passaporti creati senza accedere",
+      "body": "Un passaporto creato senza account salva il nome nel gioco, il nome del pianeta, il server, il Codice stellare, l'UID, il Vicino preferito, i migliori amici, il tema e la forma che inserisci e, se importi dal tuo UID, un'immagine del tuo personaggio in una posa predefinita. Chiunque abbia il link all'immagine del passaporto può vedere ciò che c'è sopra; il tuo UID compare sull'immagine solo se scegli di mostrarlo. Il tuo browser conserva una chiave privata per il passaporto, e noi conserviamo solo una copia offuscata di quella chiave. Il passaporto viene eliminato 30 giorni dopo l'ultimo salvataggio o quando lo elimini, e con lui l'immagine. Se accedi più tardi, puoi spostarlo nel tuo account."
     }
   },
   "about": {
     "title": "Informazioni su Miracle Parade",
     "description": "Che cos'è Miracle Parade, perché esiste, da dove vengono i suoi numeri e come aiutare. Una wiki, un database e un'API pubblica non ufficiali della community per Petit Planet.",
     "lead": "Miracle Parade è una wiki, un database e un'API pubblica non ufficiali della community per Petit Planet. Si legge gratis e ci si può costruire sopra gratis.",
+    "introTitle": "Cos'è questo sito",
+    "introGame": "Petit Planet è un gioco in cui ti prendi cura del tuo piccolo pianeta, con Vicini da conquistare, colture da coltivare, ricette da cucinare e mobili da collezionare.",
+    "introCounts": "Miracle Parade ha una pagina per ciascuno: finora {neighbors, number} Vicini, {furniture, number} pezzi di arredamento e {recipes, number} ricette, oltre alle creature del Mare Stellare.",
+    "introTools": "Troverai anche guide e strumenti come il <market>tabellone del Mercato</market> e il <passport>passaporto del pianeta</passport>.",
     "whyTitle": "Perché esiste",
     "whyBody": "Questo sito è una lettera d'amore digitale a mia moglie, che adora questo gioco. L'ho costruito per lei e lo tengo aperto perché possa usarlo anche chiunque altro ami il gioco.",
     "insideTitle": "Cosa c'è nel sito",
@@ -1435,7 +1767,7 @@
         "body": "Una lista di controllo che si azzera da sola al reset giornaliero."
       },
       "calendar": {
-        "title": "Event Center",
+        "title": "Centro eventi",
         "body": "Eventi, conti alla rovescia, compleanni, stagioni e finestre di mercato."
       },
       "news": {
@@ -1475,6 +1807,7 @@
     "readMinutes": "{minutes} min di lettura",
     "by": "Di {names}",
     "contents": "Indice",
+    "jumpTo": "Vai a una sezione",
     "noBody": "Questa guida non ha ancora testo in nessuna lingua.",
     "footer": "Le guide sono scritte dalla community.",
     "edit": "Modifica questa guida",
@@ -1495,7 +1828,9 @@
     "qaFilter": "Filtra le domande",
     "qaPlaceholder": "Filtra le domande, ad es. «pesca»",
     "qaNone": "Nessuna domanda corrisponde.",
-    "qaCount": "{shown} di {total} domande"
+    "qaCount": "{shown} di {total} domande",
+    "dataHeading": "Dati di {name}",
+    "fullTable": "Tabella completa"
   },
   "data": {
     "filter": "Filtra questa tabella",
@@ -1508,8 +1843,16 @@
     "showMore": "Mostra altre ({count} rimaste)",
     "seeTable": "Vedi la tabella completa",
     "anyTime": "Qualsiasi ora del giorno",
+    "favoredBy": "Più probabile vicino a piante {color}",
+    "greenmarket": "Mercato giornaliero",
+    "range": "da {low} a {high}",
     "chapter": "Capitolo {n}",
+    "everyActivity": "Ogni attività con il suo meteo e il suo stadio di amicizia",
+    "memoCount": "{count, plural, one {Mostra il promemoria} other {Mostra tutti i # promemoria}}",
+    "showAnswer": "Mostra la risposta",
     "entryTitle": {
+      "quests": "Promemoria",
+      "neighbor-services": "Servizi",
       "neighbor-routines": "Abitudini",
       "neighbor-homes": "Deco Casa",
       "neighbor-stories": "Storia",
@@ -1517,21 +1860,38 @@
       "creature-sizes": "Dimensioni",
       "islets": "Isolette",
       "furniture-sets": "Resto del set",
-      "outfit-sets": "Resto del set"
+      "outfit-sets": "Resto del set",
+      "farming": "Coltivazione"
     },
     "tableTitle": {
       "farming": "Probabilità dei gradi delle colture"
     },
     "dishPriceLow": "Prezzo di vendita minimo",
     "dishPriceHigh": "Prezzo di vendita massimo",
-    "dishPriceNote": "Un piatto cucinato si vende più o meno alla somma dei prezzi di vendita dei suoi ingredienti, quindi ogni piatto mostra la somma più bassa e più alta, dagli ingredienti normali a quelli rigogliosi, senza il bonus di padronanza. I Banchetti miracolosi hanno un prezzo fisso.",
-    "favoredBy": "Più probabile vicino a piante {color}",
-    "greenmarket": "Mercato giornaliero",
-    "range": "da {low} a {high}"
+    "dishPriceNote": "Un piatto cucinato si vende più o meno alla somma dei prezzi di vendita dei suoi ingredienti, quindi ogni piatto mostra la somma più bassa e più alta, dagli ingredienti normali a quelli rigogliosi, senza il bonus di padronanza. I Banchetti miracolosi hanno un prezzo fisso."
+  },
+  "hairDye": {
+    "caption": "Tinta per capelli: colore per ogni coppia di colori di fiori",
+    "region": "Griglia dei colori della tintura per capelli",
+    "corner": "Colori dei fiori",
+    "same": "Stesso colore, nessuna coppia",
+    "none": "Nessuna coppia registrata",
+    "pickColor": "Scegli un colore di fiore",
+    "pairWith": "Fiori {color} con ogni altro colore",
+    "pairSentence": "{color} e {other} danno {result}"
   },
   "creatureSizes": {
+    "scale": "Ogni barra in una sezione ha la stessa scala, da 0 a {max}.",
+    "range": "Taglia da {min} a {max}",
+    "missing": "Taglia non registrata",
     "title": "Dimensioni sulla scala comune",
-    "chartLink": "Vedi la tabella completa delle dimensioni"
+    "compared": "Taglia confrontata con altri {kind, select, fish {pesci} insect {insetti} critter {abitanti della riva} other {{group}}}",
+    "chartLink": "Vedi la tabella completa delle dimensioni",
+    "rank": {
+      "largest": "Tra i più grandi {kind, select, fish {pesci} insect {insetti} critter {abitanti della riva} other {{group}}}: posto {rank} su {count} per taglia.",
+      "average": "{kind, select, fish {Un pesce di taglia media} insect {Un insetto di taglia media} critter {Un abitante della riva di taglia media} other {Una creatura di taglia media}}: posto {rank} su {count} per taglia.",
+      "smallest": "Tra i più piccoli {kind, select, fish {pesci} insect {insetti} critter {abitanti della riva} other {{group}}}: posto {rank} su {count} per taglia."
+    }
   },
   "install": {
     "title": "Tieni Miracle Parade nella schermata Home",
@@ -1547,20 +1907,37 @@
     "link": "Aggiungi alla schermata Home"
   },
   "vignettes": {
-    "pageLink": "Apri la griglia delle Vignette",
-    "jumpTo": "Vai a un gruppo",
-    "pieces": "{count, plural, one {# pezzo} other {# pezzi}}",
-    "title": "Vignette",
-    "pageTitle": "Vignette: ogni allestimento, cosa serve e dove va",
-    "lead": "Le Vignette sono piccole scene all'aperto dell'app Vignette: scegli sul tuo pianeta un punto adatto all'area di allestimento, posiziona gli oggetti elencati e segui le regole di posizionamento. Ognuna dà Impronte e fa salire la tua abilità di arredamento, e alcune attirano una nuova creatura. Apri una scheda per vedere cosa richiede.",
-    "guideLink": "Leggi la guida alle Vignette",
+    "title": "Ambientazioni",
+    "pageTitle": "Ambientazioni: ogni allestimento, cosa serve e dove va",
+    "lead": "Le Ambientazioni sono piccole scene all'aperto dell'app Ambientazioni: scegli sul tuo pianeta un punto adatto all'area di allestimento, posiziona gli oggetti elencati e segui le regole di posizionamento. Ognuna dà Impronte e fa salire la tua abilità di decorazione, e alcune attirano una nuova creatura. Apri una scheda per vedere cosa richiede.",
+    "guideLink": "Leggi la guida alle Ambientazioni",
+    "pageLink": "Apri la griglia delle Ambientazioni",
+    "unavailable": "L'elenco delle Ambientazioni non è disponibile in questo momento. Riprova tra poco.",
+    "skillTitle": "Livelli dell'abilità di decorazione",
+    "level": "Livello {level}",
+    "blueprints": "Progetti",
     "stars": "{count, plural, one {# stella} other {# stelle}}",
-    "starsShort": "{count, plural, one {# stella} other {# stelle}}"
+    "starsShort": "{count, plural, one {# stella} other {# stelle}}",
+    "allStars": "Tutte",
+    "filterStars": "Mostra per valutazione a stelle",
+    "number": "N. {number}",
+    "pieces": "{count, plural, one {# pezzo} other {# pezzi}}",
+    "jumpTo": "Vai a un gruppo",
+    "special": "Speciale",
+    "close": "Chiudi",
+    "size": "Area di allestimento",
+    "items": "Oggetti",
+    "needs": "Richiede anche",
+    "rules": "Collocazione",
+    "neighbor": "Vicino",
+    "attracts": "Attira",
+    "reward": "Ricompensa"
   },
   "daily": {
     "pageTitle": "Tracker giornaliero",
     "title": "Tracker giornaliero",
     "lead": "Spunta ciò che hai fatto oggi. La lista si azzera da sola al reset giornaliero.",
+    "intro": "Il tracker delle attività quotidiane ti aiuta a tenere sotto controllo il tuo pianeta e a completare tutto. La lista si azzera a ogni reset giornaliero e conserva le attività che aggiungi.",
     "progress": "Progressi di oggi",
     "allDone": "Tutto fatto per oggi",
     "resetsIn": "Si azzera tra",
@@ -1622,6 +1999,17 @@
         "hint": "Al Bazar Galattico."
       }
     },
+    "footprints": {
+      "title": "Come funzionano le Impronte giornaliere",
+      "intro": "Le Impronte giornaliere sono un elenco di attività nel Diario delle Impronte. Ogni giorno assegna un set di {perSet} attività, e ogni attività completata paga {reward}.",
+      "introPlain": "Le Impronte giornaliere sono un elenco di attività nel Diario delle Impronte. Ogni giorno assegna un set di {perSet} attività.",
+      "starter": "I {count} set iniziali restano sulle basi, come <examples></examples>.",
+      "sets": "I {count} set completi coprono più terreno, come <examples></examples>.",
+      "mingle": "Il Bazar Galattico ha le sue Attività giornaliere: {count} attività, come <examples></examples>, che pagano ricompense come {reward}.",
+      "minglePlain": "Il Bazar Galattico ha le sue Attività giornaliere: {count} attività, come <examples></examples>.",
+      "quote": "«{text}»",
+      "fullListBelow": "Qui sotto sono elencati tutti i set e le attività indicati dal gioco, raggruppati come nel Diario delle Impronte. Apri un gruppo per leggerlo."
+    },
     "taskListsJump": "Vai a un elenco di attività"
   },
   "toolsPage": {
@@ -1642,12 +2030,16 @@
         "body": "Cosa adora, gradisce e non gradisce ogni vicino."
       },
       "calendar": {
-        "title": "Event Center",
+        "title": "Centro eventi",
         "body": "Eventi, conti alla rovescia, compleanni, stagioni e finestre di mercato."
       },
       "systems": {
         "title": "Sistemi di gioco",
-        "body": "Ogni parte del gioco con le sue guide, i suoi strumenti e le sue tabelle."
+        "body": "Ogni parte del gioco con le sue guide, i suoi strumenti e le sue pagine."
+      },
+      "greennote": {
+        "title": "OrtoSaggio",
+        "body": "Livelli dell'abilità di coltivazione, gradi delle colture, fertilizzanti, fiori e vendita in un solo posto."
       },
       "codes": {
         "title": "Codici di riscatto",
@@ -1663,7 +2055,7 @@
         "label": "Mappa interattiva"
       },
       "studio": {
-        "title": "My Look",
+        "title": "Abbigliamento",
         "body": "Prova capi e interi completi in 3D."
       },
       "catch": {
@@ -1687,7 +2079,7 @@
         "body": "Scegli mobili, un set intero o piatti e ottieni un'unica lista di tutti i materiali che ti servono."
       },
       "friends": {
-        "title": "Yoohoo",
+        "title": "Yuhuu",
         "body": "Condividi il tuo Codice stellare e trova giocatori da aggiungere sul tuo server."
       },
       "codeBoard": {
@@ -1700,7 +2092,7 @@
       },
       "market": {
         "title": "Mercato",
-        "body": "Trova i pianeti che pagano di più le colture e quelli che vendono gli oggetti del Negozio di Glenn che cerchi, inserisci il tuo e scambia oggetti con altri giocatori."
+        "body": "Trova i pianeti che pagano di più le colture e vendono gli oggetti del Negozio di Glenn che cerchi, inserisci il tuo e scambia oggetti con altri giocatori."
       },
       "discord": {
         "title": "Bot di Discord",
@@ -1714,6 +2106,10 @@
         "title": "Pianifica l'Albero di Lua",
         "body": "Quanta Lua serve per il tuo prossimo sblocco, e ogni livello lungo il percorso."
       },
+      "vignettes": {
+        "title": "Ambientazioni",
+        "body": "Ogni allestimento di Ambientazione in una griglia: cosa richiede, la regola di collocazione e la ricompensa, oltre ai livelli dell'abilità di decorazione."
+      },
       "neighborPlanner": {
         "title": "Pianificatore di vicini",
         "body": "Quali vicini portare per ogni abilità e i talenti di legame che ognuno sblocca."
@@ -1725,6 +2121,10 @@
       "passport": {
         "title": "Passaporto del pianeta",
         "body": "Una carta illustrata con il tuo nome, il Codice stellare e i migliori amici da pubblicare ovunque."
+      },
+      "achievements": {
+        "title": "Obiettivi",
+        "body": "Ogni obiettivo con il suo traguardo, i livelli e i punti, e ogni titolo con il modo per ottenerlo."
       }
     },
     "groups": {
@@ -1736,9 +2136,10 @@
     }
   },
   "systems": {
+    "lead": "Una pagina per ogni parte del gioco: come funziona, le guide che la spiegano, i calcolatori e i tracker che la riguardano e dove si trovano i suoi dettagli sul sito.",
     "guides": "Guide",
     "tools": "Calcolatori e tracker",
-    "sections": "Nel database",
+    "sections": "Sul sito",
     "items": {
       "neighbors": {
         "name": "Vicini",
@@ -1765,9 +2166,107 @@
         "blurb": "Missioni, compiti giornalieri, obiettivi, titoli, gradi e reazioni.",
         "body": "Le missioni si chiamano Promemoria e seguono la storia di ogni vicino e quella del pianeta. Le Impronte giornaliere nel Diario delle Impronte assegnano una serie di quattro compiti al giorno, e una giornata di gioco va dalle 06:00 alle 05:59. Obiettivi, titoli, gradi delle abilità e Reazioni sono i traguardi a lungo termine, ciascuno con l'indicazione di come si ottiene."
       }
+    },
+    "topics": "Dettagli nelle pagine",
+    "openHub": "Apri la panoramica"
+  },
+  "greennote": {
+    "title": "OrtoSaggio",
+    "pageTitle": "OrtoSaggio: livelli dell'abilità di coltivazione, gradi delle colture, fertilizzanti e fiori",
+    "description": "Tutto sulla coltivazione in un solo posto: ogni livello dell'abilità di coltivazione e le sue ricompense, cosa alza la qualità delle colture, le fasi di crescita, i fertilizzanti, i parassiti, la coltivazione dei fiori e la vendita.",
+    "lead": "OrtoSaggio è l'app di coltivazione di Petit Planet. Questa pagina raccoglie in un solo posto tutto ciò che la wiki sa sulla coltivazione: ogni livello dell'abilità di coltivazione, come funziona la qualità delle colture, i fertilizzanti, i parassiti, i fiori e la vendita, con i link agli strumenti e alle guide. Inizia dai livelli dell'abilità, o vai direttamente all'argomento che ti serve.",
+    "jump": "In questa pagina",
+    "fullTable": "Vedi la tabella completa",
+    "cropsLink": "Colture nell'Omnidex",
+    "crops": {
+      "title": "Colture e semi",
+      "lead": "Ogni coltura con il suo seme, il prezzo del seme, quante se ne possono piantare, quante fasi di crescita ha e in quanti gradi esce. Apri una coltura per la tabella dei gradi e i prezzi di vendita."
+    },
+    "rules": {
+      "title": "Regole di qualità, resa e fertilizzanti nel dettaglio",
+      "lead": "I numeri dietro i gradi delle colture: cosa richiede ciascun grado, cosa alza qualità e resa, le probabilità a ogni punteggio totale, le probabilità dei parassiti, i fertilizzanti, i materiali della compostiera e i colori della Coronairidescente."
+    },
+    "stagesFull": {
+      "title": "Fasi di crescita di alberi, arbusti e fiori",
+      "lead": "Il seme, ogni fase in ordine e la pianta adulta, oltre a ciò che dà un albero e cosa lascia cadere quando viene abbattuto. La riga di ogni pianta si trova nella sua pagina."
+    },
+    "tools": "Strumenti di coltivazione",
+    "guides": "Guide alla coltivazione",
+    "levels": {
+      "title": "Livelli dell'abilità di coltivazione",
+      "lead": "Cosa completare per ogni livello e cosa ti dà.",
+      "level": "Livello {level}",
+      "short": "Liv.",
+      "unlocked": "Semi e fertilizzanti sbloccati"
+    },
+    "sections": {
+      "grades": {
+        "title": "Gradi delle colture",
+        "lead": "Ogni raccolto esce con un grado. I gradi più rari richiedono un livello più alto dell'abilità di coltivazione e la cura giusta."
+      },
+      "stages": {
+        "title": "Fasi di crescita",
+        "lead": "Quante fasi attraversa ogni coltura e le piante di cui sono elencate le fasi."
+      },
+      "fertilizers": {
+        "title": "Fertilizzanti e compostiera",
+        "lead": "La compostiera trasforma i materiali in fertilizzanti. Per mescolare ciascuno serve un certo livello dell'abilità di coltivazione."
+      },
+      "pests": {
+        "title": "Parassiti",
+        "lead": "La cura e i vicini cambiano le probabilità che compaiano parassiti su una pianta."
+      },
+      "rare": {
+        "title": "Rigogliosa, Insolita, Coronasogno e Coronairidescente",
+        "lead": "Le probabilità dei gradi rari e quanti colori della Coronairidescente tiene traccia la wiki."
+      },
+      "flowers": {
+        "title": "Coltivazione dei fiori",
+        "lead": "Quali due fiori della stessa specie creano quale nuovo colore. Usa lo strumento per pianificare un incrocio, o la scheda rapida per avere uno schema pronto."
+      },
+      "selling": {
+        "title": "Vendita delle colture",
+        "lead": "I prezzi del Mercato giornaliero oscillano tra un minimo e un massimo intorno al prezzo base di ogni coltura."
+      },
+      "arbor": {
+        "title": "Albero di Lua",
+        "lead": "L'albero dietro i tuoi sblocchi di coltivazione, i suoi nodi di progressione e i frutti che cambiano l'aspetto del tuo pianeta."
+      }
+    },
+    "facts": {
+      "skillLevel": "Completa il livello {level}",
+      "stageCount": "{stages, plural, one {# fase di crescita} other {# fasi di crescita}}",
+      "plantsLabel": "Alberi, arbusti e fiori",
+      "plants": "Per {trees} alberi, {shrubs} arbusti e {flowers} fiori sono elencate tutte le fasi.",
+      "pestLow": "Probabilità di parassiti più bassa elencata",
+      "pestHigh": "Probabilità di parassiti più alta elencata",
+      "pestDetail": "{chance}% di probabilità con {points} punti parassiti",
+      "oddsOne": "Colture a una fase al massimo",
+      "oddsTwo": "Colture a due fasi al massimo",
+      "odds": "Con {points} punti qualità: Rigogliosa o Insolita {rare}%, Coronasogno {top}% se è soddisfatta la sua condizione.",
+      "radiantLabel": "Colori della Coronairidescente",
+      "radiant": "{variants} varianti su {crops} colture, ciascuna favorita da un colore di pianta vicino.",
+      "pairsLabel": "Coppie per l'incrocio",
+      "pairs": "{count} coppie elencate.",
+      "colorsLabel": "Colori dei fiori",
+      "colors": "{count} colori con la loro rarità e come ottenerli.",
+      "exampleLabel": "Esempio",
+      "example": "{a} + {b} dà {result}.",
+      "marketLabel": "Mercato giornaliero",
+      "market": "Compra {count} colture.",
+      "price": "Prezzo base {base}, mercato da {min} a {max}.",
+      "nodesLabel": "Nodi di progressione",
+      "nodes": "{count} nodi con ciò che sblocca ciascuno.",
+      "rewardsLabel": "Ricompense dei livelli",
+      "rewards": "{count} livelli con le loro ricompense.",
+      "fruitsLabel": "Frutti di Lua",
+      "fruits": "{count} frutti che cambiano prato, fiumi, spiagge, scogliere, barriere coralline o cielo."
     }
   },
   "flowers": {
+    "jump": "In questa pagina",
+    "breederTitle": "Strumento per gli incroci",
+    "hairDyeTitle": "Tinta per capelli",
     "title": "Incroci dei fiori",
     "pageTitle": "Calcolatore per gli incroci dei fiori",
     "lead": "Scegli un fiore e il colore che vuoi, e scopri quali semi comprare e cosa piantare accanto a cosa. Oppure scegli due colori che hai già e scopri cosa producono.",
@@ -1804,6 +2303,11 @@
       "revert": "Dopo ripetute raccolte, i colori rari possono tornare al colore di un genitore."
     },
     "credit": "Le coppie sono raccolte dalle guide della community.",
+    "chartsTitle": "Tabelle degli incroci",
+    "chartsLead": "Ogni fiore parte da colori base venduti come seme. Incrociando due colori dello stesso fiore se ne ottiene uno nuovo. Leggi da sinistra a destra: ogni scheda indica i due colori che lo creano.",
+    "jumpLabel": "Vai a un fiore",
+    "cheatSheetTitle": "Scheda rapida: disposizioni di semina e incroci in tre passi",
+    "cheatSheetLink": "Apri la scheda rapida come guida a sé",
     "faq": {
       "random": {
         "q": "Gli incroci dei fiori sono casuali?",
@@ -1821,7 +2325,12 @@
         "q": "Che probabilità c'è di ottenere un nuovo colore?",
         "a": "Non sono stati pubblicati numeri ufficiali. Far innaffiare i tuoi fiori da un visitatore o da un vicino aumenta la probabilità di ottenere un nuovo colore."
       }
-    }
+    },
+    "seedColumn": "Venduto come seme",
+    "unroutedColumn": "Nessun incrocio noto finora",
+    "noCrosses": "Nessun incrocio noto finora.",
+    "flowerColumn": "Fiore",
+    "chartCaption": "Tabella degli incroci per ogni fiore. Ogni riga è un fiore: i suoi colori base venduti come seme, poi gli incroci per passo, dove ogni scheda indica i due colori genitori da cui deriva."
   },
   "gifts": {
     "title": "Cerca-regali",
@@ -1899,7 +2408,9 @@
     "officialNotice": "Avviso ufficiale",
     "eventsNote": "Le date sono quelle del gioco, in UTC+8. I conti alla rovescia usano il tuo orologio.",
     "timelineAbout": "Eventi dagli avvisi ufficiali di HoYoverse, banner del Richiamo del Mare Stellare, stagioni, finestre del mercato delle colture e compleanni dei vicini, nel tuo fuso orario.",
-    "scrollHint": "Scorri di lato per vedere altro."
+    "scrollHint": "Scorri di lato per vedere altro.",
+    "endedEvents": "Eventi conclusi ({count})",
+    "seasonGuide": "Regali commemorativi, Pass di viaggio, storia e ricompense"
   },
   "consent": {
     "label": "Scelta sulle statistiche",
@@ -1930,7 +2441,7 @@
     }
   },
   "changes": {
-    "lead": "Cosa è stato aggiunto e modificato su Miracle Parade, la wiki di Petit Planet, dal più recente: nuove pagine, strumenti, tabelle di dati e correzioni.",
+    "lead": "Cosa è stato aggiunto e modificato su Miracle Parade, la wiki di Petit Planet, dal più recente: nuove pagine, strumenti e correzioni.",
     "siteTitle": "Nel sito",
     "entriesTitle": "Modifiche alle voci",
     "englishOnly": "Le novità del sito sono scritte in inglese."
@@ -1960,13 +2471,17 @@
     "chartNote": "Una carta stellare della zona, non una vera mappa: a ogni viaggio il gioco dispone le Isolette a caso. Tocca un'Isoletta per vedere cosa c'è.",
     "schematic": "Posizioni schematiche: le Isolette sono distribuite nella zona intorno alla tua Stazione, non dove le colloca il gioco.",
     "measuredNote": "Le Isolette sono collocate dove compaiono sulla mappa della zona nel gioco. Le posizioni sono state misurate dai giocatori e possono essere leggermente imprecise. Tocca un'Isoletta per vedere cosa c'è.",
+    "chooser": {
+      "title": "Quale Isoletta?",
+      "open": "Scegli tra {islets}"
+    },
     "kinds": "Tipi di isoletta",
     "viewLabel": "Mostra come",
     "sameCreatures": "Le stesse creature compaiono anche su {islets}.",
     "tierGuide": {
       "summary": "Come funzionano i livelli",
-      "intro": "Un'Isoletta può comparire in un massimo di tre versioni, qui chiamate livelli, e a decidere quale ottieni è il caso. Sulla maggior parte delle Isolette il livello 1 ha il 55%, il livello 2 il 35% e il livello 3 il 10%. Il livello 1 è la versione semplice, mentre i livelli più alti sono più rari.",
-      "fourth": "Un'Isoletta ha un quarto livello, che compare il 2% delle volte. Le probabilità di ogni Isoletta sono mostrate sotto le sue probabilità dei livelli.",
+      "intro": "Un'Isoletta può comparire in un massimo di tre versioni, qui chiamate livelli, e a decidere quale ottieni è il caso. Sulla maggior parte delle Isolette il livello 1 ha il 55%, il livello 2 il 35% e il livello 3 il 10%. Il livello 1 è la versione semplice; i livelli più alti sono più rari.",
+      "fourth": "Un'Isoletta ha un quarto livello, che compare il 2% delle volte. Ogni Isoletta elenca le proprie probabilità sotto «Probabilità dei livelli».",
       "creatures": {
         "label": "Isolette di pesci, insetti e creature della riva:",
         "text": "Sulla maggior parte di queste Isolette, un livello più alto rende più probabili le creature rare. L'Isoletta con un quarto livello potrebbe funzionare in modo diverso."
@@ -1985,6 +2500,7 @@
       },
       "note": "I numeri dei livelli sono le etichette di questo sito, le probabilità possono cambiare con un aggiornamento del gioco e non tutti i dettagli su creature, fiori e minerali sono stati confermati nel gioco."
     },
+    "backToStarsea": "Torna al Mare Stellare",
     "leadShort": "Ogni isoletta del Mare Stellare: tipo, probabilità dei livelli, creature e migliori compagni."
   },
   "model": {
@@ -1997,7 +2513,7 @@
     "scan": {
       "title": "Scansiona il mio look",
       "howTitle": "Come scansionare",
-      "step1": "Nel gioco, apri l'app My Look (la schermata Dress Up).",
+      "step1": "Nel gioco, apri l'app Abbigliamento (la schermata Guardaroba).",
       "step2": "Vai alla scheda Completi e fai uno screenshot.",
       "step3": "Per capelli, occhi, sopracciglia e carnagione, apri ogni scheda Aspetto e fai uno screenshot di ognuna.",
       "step4": "Aggiungi fino a {max} screenshot qui sotto, poi premi Scansiona.",
@@ -2007,20 +2523,35 @@
       "hint": "Scegli, trascina o incolla gli screenshot. Il personaggio non cambia finché non premi Applica.",
       "choose": "Aggiungi screenshot",
       "pictures": "{count} di {max} screenshot",
+      "pictureName": "Screenshot {number}",
       "remove": "Rimuovi lo screenshot {number}",
       "scan": "Scansiona ({count})",
       "scanning": "Scansione in corso...",
       "wait": "Lettura degli screenshot. Può volerci fino a un minuto.",
-      "nothing": "Non è stato riconosciuto nulla. Prova con la schermata Dress Up, una scheda alla volta.",
+      "signInSave": "Accedi per salvare il tuo personaggio.",
+      "notPicture": "Quel file non è un'immagine.",
+      "tooMany": "Puoi aggiungere fino a {max} screenshot.",
+      "tooBig": "Quell'immagine è troppo grande per essere analizzata.",
+      "unreadablePicture": "Quell'immagine non si può leggere. Prova con un PNG o un JPG.",
+      "checking": "Controllo del tuo account…",
+      "off": "L'analisi non è disponibile in questo momento. Scegli i pezzi a mano.",
+      "slow": "Troppe analisi insieme. Riprova tra un minuto.",
+      "slowVisitor": "Hai già fatto diverse analisi. Riprova tra qualche minuto, o accedi per averne di più.",
+      "unreadable": "Quelle immagini non si possono leggere. Prova con screenshot più nitidi.",
+      "failed": "Non è stato possibile analizzare gli screenshot. Riprova o scegli i pezzi a mano.",
+      "nothing": "Non è stato riconosciuto nulla. Prova con la schermata Guardaroba, una scheda alla volta.",
       "found": "{count, plural, one {Trovato # elemento. Controllalo prima di applicare.} other {Trovati # elementi. Controllali prima di applicare.}}",
       "howName": "Letto dal nome",
       "howNameClose": "Letto dal nome, ortografia non esatta",
       "howIcon": "Riconosciuto dall'icona evidenziata",
       "howVisual": "Miglior corrispondenza visiva, controlla",
       "howColor": "Colore approssimativo",
+      "colorNearest": "Colore più vicino",
+      "colorUnknown": "Colore non disponibile",
       "skinTone": "Carnagione",
       "outfitSet": "Completo: {name}",
       "pickByHand": "Non trovato nella wiki: {name}. Sceglilo a mano.",
+      "unmatched": "Non riconosciuto: {names}.",
       "keeps": "Gli spazi non scansionati restano invariati.",
       "apply": "Applica",
       "startOver": "Ricomincia",
@@ -2032,12 +2563,12 @@
       "outerLayer": "Indossato sopra la parte superiore. Il camerino indossa una sola parte superiore alla volta: scegli questa o la camicia.",
       "alternatives": "Altre ipotesi",
       "partialSet": "Solo {found} pezzi su {total} di questo completo sono nel camerino.",
-      "pictureOther": "Lo screenshot {number} non è la schermata Dress Up, quindi è stato letto con meno precisione.",
+      "pictureOther": "Lo screenshot {number} non è la schermata Guardaroba, quindi è stato letto con meno precisione.",
       "pictureSkipped": "Lo screenshot {number} è stato saltato per mantenere brevi le scansioni.",
       "pictureFailed": "Non è stato possibile leggere lo screenshot {number}."
     },
-    "title": "My Look",
-    "pageTitle": "My Look: vesti il tuo personaggio in 3D",
+    "title": "Abbigliamento",
+    "pageTitle": "Abbigliamento: vesti il tuo personaggio in 3D",
     "lead": "Vesti un personaggio in 3D con ogni set di abiti e ogni capo della wiki, scegli una posa, poi salva il look o condividilo come immagine.",
     "stageLabel": "Il tuo personaggio con il completo scelto",
     "none": "Nessuno",
@@ -2049,7 +2580,7 @@
     "tryOn": "Provalo",
     "tryOnSaved": "Mostrato sul tuo personaggio salvato.",
     "tryOnDefault": "Mostrato sul personaggio iniziale del gioco.",
-    "openStudio": "Apri in My Look",
+    "openStudio": "Apri in Abbigliamento",
     "slots": {
       "hair": "Acconciature",
       "eyes": "Occhi",
@@ -2072,7 +2603,8 @@
       "brows": "Forma sopracciglia",
       "skin": "Tonalità della pelle",
       "hairColor": "Colore dei capelli",
-      "eyeColor": "Colore degli occhi"
+      "eyeColor": "Colore degli occhi",
+      "hairstyle": "Acconciatura"
     },
     "search": {
       "label": "Cerca set e capi",
@@ -2117,7 +2649,9 @@
       "undo": "Annulla",
       "redo": "Ripeti",
       "reset": "Reimposta completo",
-      "saved": "{count, plural, =0 {Look salvati} one {# look salvato} other {# look salvati}}"
+      "scan": "Analizza uno screenshot",
+      "saved": "{count, plural, =0 {Look salvati} one {# look salvato} other {# look salvati}}",
+      "uid": "Importa da UID"
     },
     "actions": {
       "label": "Posa",
@@ -2165,11 +2699,18 @@
     "wearingTitle": "Cosa indossi",
     "change": "Cambia {slot}",
     "changeShort": "Cambia",
+    "starterTag": "Iniziale",
+    "starterNote": "Outfit iniziale",
     "resetOutfit": "Reimposta completo",
     "draft": {
       "discard": "Scarta modifiche",
       "apply": "Rendilo il mio personaggio",
-      "applyShort": "Applica"
+      "applyShort": "Applica",
+      "applied": "Ora questo è il tuo personaggio.",
+      "appliedSignedIn": "È salvato sul tuo account e compare nelle pagine dei set, nella foto del passaporto e nel profilo pubblico.",
+      "appliedLocal": "È conservato in questo browser e compare nelle pagine dei set. Accedi per conservarlo sul tuo account.",
+      "signIn": "Accedi",
+      "seeAccount": "Vedilo nel tuo account"
     },
     "save": {
       "button": "Salva look",
@@ -2210,8 +2751,8 @@
       "copyLink": "Copia link",
       "apps": "Condividi con le app",
       "postLabel": "Anteprima del post",
-      "post": "Guardate il mio completo “{name}” ({count, plural, one {# capo} other {# capi}}) nello My Look di Miracle Parade! #PetitPlanet {url}",
-      "redditTitle": "Il mio completo “{name}” nello My Look di Petit Planet",
+      "post": "Guardate il mio completo “{name}” ({count, plural, one {# capo} other {# capi}}) in Abbigliamento di Miracle Parade! #PetitPlanet {url}",
+      "redditTitle": "Il mio completo “{name}” in Abbigliamento di Petit Planet",
       "includesCharacter": "Il link contiene tutto il look, compresi capelli, occhi e colori del tuo personaggio.",
       "cardPieces": "{count, plural, one {# capo} other {# capi}}",
       "postTo": "Pubblica",
@@ -2219,7 +2760,8 @@
       "linkFailed": "Impossibile copiare il link. Nella barra degli indirizzi c'è lo stesso link.",
       "imageFailed": "Impossibile copiare l'immagine. Usa invece «Scarica PNG».",
       "appsFailed": "La condivisione non si è aperta. Copia invece il link.",
-      "metaDescription": "Un look creato nello My Look ({pieces}). Apri il link per vederlo in 3D e provarlo."
+      "metaDescription": "Un look creato in Abbigliamento ({pieces}). Apri il link per vederlo in 3D e provarlo.",
+      "minicorner": "Pubblica su Posticino"
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2243,7 +2785,46 @@
       "q3": "Come condivido un look?",
       "a3": "Premi Condividi per creare una scheda illustrata con il tuo look, il suo nome e i suoi capi. Copia l'immagine o il link, oppure pubblicalo direttamente su X, Facebook, Reddit o Bluesky. Il link apre per chiunque lo stesso completo, con gli stessi colori e la stessa posa."
     },
-    "badLink": "Una parte di quel link non è nello studio, quindi è stata tralasciata."
+    "badLink": "Una parte di quel link non è nello studio, quindi è stata tralasciata.",
+    "return": {
+      "account": "Torna al tuo account",
+      "passport": "Torna alla tua foto del passaporto",
+      "profile": "Torna al tuo profilo Posticino",
+      "post": "Torna al tuo post dell'outfit",
+      "set": "Torna al set di outfit",
+      "clothing": "Torna alla pagina dell'abbigliamento",
+      "call": "Torna alla pagina del Richiamo del Mare Stellare",
+      "creator": "Torna alla tua pagina pubblica"
+    },
+    "categories": {
+      "label": "Categorie di Guardaroba",
+      "sets": "Set di outfit",
+      "dress": "Un pezzo",
+      "top": "Parte superiore",
+      "bottom": "Parte inferiore",
+      "socks": "Calzini",
+      "shoes": "Scarpe",
+      "accessories": "Accessori",
+      "appearance": "Aspetto"
+    },
+    "dressUp": "Guardaroba",
+    "swatch": {
+      "skin": "Tonalità della pelle n. {n}",
+      "hair": "Colore dei capelli {n}",
+      "eye": "Colore degli occhi {n}",
+      "number": "n. {n}",
+      "defaultHair": "Colore predefinito dei capelli",
+      "defaultEye": "Colore predefinito degli occhi"
+    },
+    "colorPanel": "Colore",
+    "emptyCategory": "Ancora niente in questa categoria.",
+    "uid": {
+      "title": "Importa da UID",
+      "lead": "Mette sul tuo personaggio l'outfit che indossa il tuo personaggio nel gioco. Il look attuale viene sostituito. Annulla nella barra degli strumenti lo riporta.",
+      "close": "Chiudi",
+      "worn": "{count, plural, =1 {Importato # pezzo} other {Importati # pezzi}}",
+      "colors": "I colori della pelle, dei capelli e degli occhi restano gli stessi."
+    }
   },
   "look": {
     "skin": "Tonalità della pelle",
@@ -2272,6 +2853,7 @@
     "remove": "Rimuovi",
     "pieces": "{count, plural, one {# mobile} other {# mobili}}",
     "cost": "Prezzo in negozio: {price} Monete",
+    "noneSold": "{count, plural, one {Questo pezzo non è venduto nei negozi} other {Nessuno di questi pezzi è venduto nei negozi}}",
     "unpriced": "({count, plural, one {# mobile non ha} other {# mobili non hanno}} un prezzo in negozio)",
     "overlap": "{count, plural, one {# mobile si sovrappone} other {# mobili si sovrappongono}}",
     "clearRoom": "Svuota la stanza",
@@ -2334,7 +2916,7 @@
     "onlyOn": "Solo su {place}",
     "ends": "Fine",
     "none": "Tra le voci registrate non c'è nulla in giro con queste condizioni. Prova un'altra ora, un'altra stagione o un altro meteo.",
-    "note": "«Finisce prima» mette in cima ciò che se ne va per primo: una fascia oraria che sta per chiudersi, poi il meteo, poi la stagione. Dove non è noto alcun limite, la voce è segnata come a qualsiasi ora.",
+    "note": "«Finisce prima» mette in cima ciò che se ne va per primo: una fascia oraria che sta per chiudersi, poi il meteo, poi la stagione. Dove non c'è un limite noto, la voce è indicata come a qualsiasi ora.",
     "showGroup": "Mostra tutti i {count}",
     "jumpLabel": "Vai a un luogo",
     "sellsFor": "Si vende a {price} Monete",
@@ -2368,7 +2950,7 @@
     "showMore": "Mostra altri {count}",
     "materials": "Materiali",
     "find": "Cerca {name}",
-    "note": "Ricavato dalle schede e dalle tabelle di dati di questo sito. Dove i dati non dicono nulla su un oggetto non viene mostrato nulla, quindi un elenco vuoto non significa che l'oggetto non abbia provenienza o uso.",
+    "note": "Ricavato dalle schede e dalle pagine di riferimento di questo sito. Dove i dati non dicono nulla su un oggetto, non viene mostrato niente, quindi un elenco vuoto non significa che l'oggetto non abbia provenienza o uso.",
     "types": {
       "shop": "In vendita da",
       "craft": "Creato con",
@@ -2393,7 +2975,7 @@
   },
   "bondQuests": {
     "title": "Missioni Legame e richieste",
-    "intro": "Ogni livello di Legame si apre dopo una Missione Legame, e queste sono le cose che {name} ti chiede di portare o di fare lungo il percorso. Non si sa quale richiesta appartenga a quale livello.",
+    "intro": "Ogni Livello di Legame si apre dopo un compito della storia della Missione Legame, e queste sono le cose che {name} ti chiede di portare o fare lungo il percorso. Non si sa quale richiesta appartenga a quale livello.",
     "homes": "I mobili per le sue richieste di Deco Casa sono elencati più in basso."
   },
   "profit": {
@@ -2407,7 +2989,7 @@
   "crafting": {
     "title": "Calcolatore di creazione",
     "pageTitle": "Calcolatore di creazione: tutti i materiali per i tuoi mobili e piatti",
-    "lead": "Scegli i mobili e i piatti che vuoi creare, imposta la quantità e ottieni un'unica lista di tutti i materiali che ti servono. Puoi aggiungere un intero set di mobili in una volta. Il link nella barra degli indirizzi contiene sempre la tua lista, così puoi condividerlo.",
+    "lead": "Scegli i mobili e i piatti che vuoi creare, imposta le quantità e ottieni un'unica lista di tutti i materiali che ti servono. Puoi aggiungere un intero set di mobili in una volta. Il link nella barra degli indirizzi contiene sempre la tua lista, così puoi condividerla. Ogni Carta ispirazione contiene la ricetta per un mobile, e lo crei al Banco bricolage.",
     "dough": "Monete",
     "amount": "{amount} {currency}",
     "yourList": "La tua lista",
@@ -2449,7 +3031,7 @@
     "setInList": "{count, plural, one {Il pezzo è nella tua lista} other {Tutti i # pezzi sono nella tua lista}}"
   },
   "friendBoard": {
-    "title": "Yoohoo",
+    "title": "Yuhuu",
     "pageTitle": "Codici amico di Petit Planet: condividi il tuo Codice stellare e trova giocatori da aggiungere",
     "lead": "Pubblica il tuo Codice stellare perché gli altri giocatori possano aggiungerti o visitare il tuo pianeta, e trova giocatori sul tuo server. Per leggere la bacheca non serve un account.",
     "rulesTitle": "Regole della bacheca",
@@ -2484,10 +3066,15 @@
     "deleted": "La tua scheda è stata eliminata.",
     "expires": "In bacheca fino al {date}. Salvala di nuovo per tenerla più a lungo.",
     "errors": {
+      "code": "Un Codice stellare inizia con USA, EUR, ASIA o THM, poi un trattino, poi da 6 a 10 lettere o cifre, per esempio USA-1234567908. Un UID non è un Codice stellare.",
+      "codeServer": "Questo Codice stellare appartiene a un server diverso da quello che hai scelto.",
       "server": "Scegli il tuo server.",
       "galaxy": "Scegli la tua galassia.",
       "nameLong": "Il nome può avere al massimo 20 caratteri.",
       "noteLong": "La nota può avere al massimo 120 caratteri.",
+      "languages": "Scegli fino a 3 lingue dalla lista.",
+      "lookingFor": "Scegli fino a 4 cose dalla lista.",
+      "playTime": "Scegli un orario di gioco abituale dalla lista.",
       "characters": "Nomi e note non possono contenere caratteri nascosti o di controllo.",
       "mention": "Nomi e note non possono contenere menzioni con @.",
       "link": "Nomi e note non possono contenere link o indirizzi web.",
@@ -2517,6 +3104,17 @@
     "removeYes": "Sì, rimuovila",
     "removeFailed": "Non è stato possibile rimuovere la scheda. Riprova.",
     "showAll": "Mostra tutto",
+    "filterLanguage": "Lingua",
+    "allLanguages": "Qualsiasi lingua",
+    "filterLooking": "Cerca",
+    "anyLooking": "Qualsiasi cosa",
+    "filterTime": "Gioca",
+    "anyTime": "Qualsiasi orario",
+    "filterAudience": "Giocatori",
+    "everyone": "Tutti",
+    "adultsOnly": "Solo 18+",
+    "fullProfile": "Profilo completo",
+    "fromProfile": "Lingue, cosa cerchi, orario di gioco e 18+ arrivano dal tuo profilo. Cambiali qui solo per questa scheda.",
     "makePassport": "Crea il tuo passaporto"
   },
   "codeBoard": {
@@ -2568,7 +3166,7 @@
     "ends": "Termina il {date}",
     "copy": "Copia il codice {code}",
     "removeFailed": "Non è stato possibile rimuovere il post. Riprova.",
-    "toFriends": "Cerchi giocatori da aggiungere? Vai alla Yoohoo.",
+    "toFriends": "Cerchi giocatori da aggiungere? Vai alla Yuhuu.",
     "fromFriends": "Inviti e ricerche di gruppo sono nella bacheca Codici e gruppi.",
     "toLibrary": "Cerchi codici progetto? Ora hanno una biblioteca tutta loro, con immagini e tutti i pezzi che servono."
   },
@@ -2728,6 +3326,14 @@
     "submit": "Registra",
     "saved": "Registrato: {name}, {size} cm.",
     "kept": "La tua cattura migliore di {name} resta {size} cm.",
+    "addSize": "Aggiungi dimensione",
+    "editSize": "Modifica dimensione",
+    "yourBest": "Il tuo record: {size}",
+    "panelTitle": "Registra la dimensione del tuo {name}",
+    "save": "Salva",
+    "skip": "Salta",
+    "removeRecord": "Rimuovi record",
+    "keptBigger": "Il tuo record è {size} cm. Solo una cattura più grande lo sostituisce; rimuovi prima il record per abbassarlo.",
     "errors": {
       "creature": "Scegli prima una creatura.",
       "size": "Inserisci la dimensione in centimetri.",
@@ -2755,15 +3361,7 @@
       "fish": "Pesci",
       "bug": "Insetti",
       "critter": "Animali"
-    },
-    "addSize": "Aggiungi dimensione",
-    "editSize": "Modifica dimensione",
-    "yourBest": "Il tuo record: {size}",
-    "panelTitle": "Registra la dimensione del tuo {name}",
-    "save": "Salva",
-    "skip": "Salta",
-    "removeRecord": "Rimuovi record",
-    "keptBigger": "Il tuo record è {size} cm. Solo una cattura più grande lo sostituisce; rimuovi prima il record per abbassarlo."
+    }
   },
   "marketBoard": {
     "title": "Bacheca del mercato",
@@ -2787,15 +3385,26 @@
       "everything": "Cerca in tutto il mercato"
     },
     "share": {
+      "makePassport": "Crea il tuo passaporto",
       "title": "Inserisci il tuo pianeta",
       "open": "Inserisci il tuo pianeta",
       "cropsTitle": "Prezzi del Mercato giornaliero",
+      "cropsHint": "Scrivi quanto paga oggi il Mercato giornaliero per ogni coltura.",
       "cropsSearch": "Cerca colture",
       "whichGroup": "Quali tre cerca il tuo mercato?",
       "required": "Obbligatorio",
       "missing": "Aggiungi il prezzo di {crops}: ogni annuncio deve avere i prezzi del mercato di questa settimana.",
       "noCatalog": "Gli elenchi di colture e oggetti non sono raggiungibili in questo momento.",
       "goodsTitle": "Il Negozio di Glenn oggi",
+      "goodsHint": "Tocca ciò che oggi vende il Negozio di Glenn.",
+      "goodsPicked": "Scelti oggi",
+      "goodsFull": "Puoi inserire fino a {max} oggetti. Rimuovine uno per sceglierne un altro.",
+      "showAllPicked": "Mostra tutti i {count} scelti",
+      "showFewerPicked": "Mostra meno",
+      "priceFixed": "{price} Moneta",
+      "shelfPerDay": "Mostra {count} al giorno",
+      "differentPrice": "Prezzo diverso oggi?",
+      "usualPrice": "Usa il prezzo abituale",
       "goodPrice": "Prezzo di {name}",
       "goodsCount": "{count}/{max}",
       "goodsSearch": "Cerca oggetti del Negozio di Glenn",
@@ -2807,6 +3416,7 @@
       "post": "Inserisci il mio pianeta",
       "update": "Aggiorna il mio annuncio",
       "cancel": "Annulla",
+      "saved": "Il tuo pianeta è inserito per 24 ore.",
       "deleted": "Il tuo annuncio è stato rimosso.",
       "remembered": "Il tuo Codice stellare, il server e una chiave di modifica del tuo annuncio restano su questo dispositivo, così il prossimo aggiornamento è veloce.",
       "errors": {
@@ -2818,12 +3428,25 @@
         "refused": "L'annuncio non è stato accettato. Controllalo e riprova."
       }
     },
+    "import": {
+      "title": "Inserisci il tuo pianeta",
+      "lead": "Scrivi il tuo UID e il Codice stellare. Server, nome, pianeta e prezzi si compilano a partire dal tuo UID.",
+      "uid": "UID",
+      "button": "Importa da UID",
+      "importing": "Importazione in corso",
+      "checking": "Controllo se l'importazione è disponibile.",
+      "otherWays": "Oppure senza UID",
+      "byHand": "Inserisci i prezzi a mano",
+      "picture": "Inserisci da un'immagine"
+    },
     "own": {
       "title": "Il tuo annuncio",
       "cropsExpired": "I prezzi del Mercato giornaliero sono cambiati da quando hai pubblicato.",
       "shopExpired": "Il Negozio di Glenn si è rifornito da quando hai pubblicato.",
       "remove": "Rimuovi il mio annuncio",
-      "hidden": "Il tuo annuncio è nascosto mentre un moderatore esamina le segnalazioni."
+      "hidden": "Il tuo annuncio è nascosto mentre un moderatore esamina le segnalazioni.",
+      "removing": "Rimozione della tua inserzione…",
+      "share": "Condividi l'immagine della mia inserzione"
     },
     "board": {
       "title": "Il mercato di oggi",
@@ -2872,6 +3495,7 @@
     },
     "form": {
       "step": "Passo {step} di {total}",
+      "planet": "I tuoi dati",
       "back": "Indietro",
       "next": "Avanti",
       "lower": "Abbassa il prezzo di {name}",
@@ -2879,12 +3503,159 @@
       "otherCrops": "Aggiungi un'altra coltura"
     },
     "picture": {
+      "title": "Inserisci da un'immagine",
+      "lead": "Fai una foto della tua bacheca del Mercato giornaliero, con le tre colture e i loro prezzi, e i prezzi si compilano da soli.",
+      "drop": "Trascina qui un'immagine, incollala o scegli un file",
+      "dropHint": "Funziona meglio una foto nitida e dritta della bacheca, o uno screenshot.",
+      "choose": "Scegli un'immagine",
+      "another": "Usa un'altra immagine",
+      "scanning": "Lettura della bacheca in corso. Ci vogliono da 2 a 5 secondi.",
+      "unreadable": "Non è stato possibile leggere i tre prezzi da quell'immagine. Prova con una foto più vicina e dritta della bacheca.",
+      "notPicture": "Quel file non è un'immagine. Scegli un'immagine PNG, JPEG o WebP.",
+      "tooBig": "Quell'immagine è troppo grande. Prova con una più piccola o con uno screenshot.",
+      "off": "La lettura delle immagini non è disponibile in questo momento. Scrivi invece i prezzi a mano.",
+      "slow": "Sono state lette troppe immagini in questo momento. Aspetta qualche minuto o scrivi i prezzi a mano.",
+      "failed": "Non è stato possibile leggere l'immagine. Riprova o scrivi i prezzi a mano.",
+      "found": "Controlla i tre prezzi qui sotto, poi inserisci il tuo pianeta.",
+      "rising": "Prezzo in aumento",
+      "falling": "Prezzo in calo",
+      "priceOf": "Prezzo di {name}",
+      "pickCrop": "Quale coltura è?",
+      "pickCropFor": "Coltura per la riga letta come {name}",
+      "check": "Questo prezzo sembra sbagliato. Controllalo sulla tua bacheca.",
+      "needCrop": "Scegli la coltura per ogni riga prima di inserire.",
+      "duplicateCrop": "Ogni coltura può comparire in una sola riga. Cambia una delle righe.",
+      "readTwice": "La lettura ha riconosciuto due righe come la stessa coltura. Scegli la coltura giusta per questa riga.",
       "boardTip": "Fai uno screenshot nel gioco con la bacheca del mercato ben visibile.",
       "boardTipDetail": "Mettiti davanti alla bancarella del Mercato giornaliero, così la lavagna dei prezzi è nitida e nulla la copre.",
-      "mistakes": "La scansione a volte sbaglia un prezzo. Controlla i numeri e correggili a mano prima di pubblicare."
+      "mistakes": "La scansione a volte sbaglia un prezzo. Controlla i numeri e correggili a mano prima di pubblicare.",
+      "byHand": "Inserisci i prezzi a mano"
     },
     "card": {
+      "kicker": "miracleparade.com · Passaporto del pianeta",
+      "heading": "Passaporto di Petit Planet",
+      "stampTop": "Petit Planet",
+      "stampBottom": "Creato dai fan",
+      "name": "Nome",
+      "uid": "UID",
+      "starCode": "Codice stellare",
+      "issued": "Emesso",
+      "prices": "Prezzi del Mercato",
+      "note": "Oggi al Mercato giornaliero",
+      "friends": "Migliori amici",
+      "favorite": "Vicino preferito",
+      "anonymous": "Un giocatore",
+      "domain": "miracleparade.com",
+      "title": "Il tuo Passaporto del pianeta",
+      "lead": "Un'immagine del tuo passaporto da pubblicare su Discord o altrove.",
+      "alt": "La tua carta Passaporto del pianeta",
+      "formatLegend": "Forma della carta",
+      "wide": "Orizzontale",
+      "tall": "Verticale",
+      "shapeHint": "È la forma che usano Discord e i tuoi link condivisi.",
+      "shapeFailed": "Non è stato possibile salvare questa scelta.",
+      "theme": {
+        "legend": "Aspetto della carta",
+        "names": {
+          "classic": "Classico",
+          "sunset": "Tramonto",
+          "night": "Notte stellata",
+          "starsea": "Mare Stellare",
+          "paper": "Carta"
+        }
+      },
+      "copy": "Copia l'immagine",
+      "copied": "Immagine copiata",
+      "copyFailed": "Non è stato possibile copiare l'immagine. Scaricala invece.",
+      "download": "Scarica PNG",
+      "copyLink": "Copia il link all'immagine",
+      "linkCopied": "Link copiato",
+      "linkFailed": "Non è stato possibile copiare il link.",
+      "showUid": "Mostra il mio UID sul mio passaporto",
+      "showUidHint": "Chiunque veda un passaporto può leggerlo. Vale per tutti i tuoi passaporti ed è disattivato finché non lo attivi.",
+      "uidMissing": "Aggiungi il tuo UID al profilo giocatore per usare questa opzione.",
+      "uidFailed": "Non è stato possibile salvare questa scelta.",
+      "loading": "Disegno della tua carta",
+      "failed": "In questo momento non è possibile disegnare la carta.",
+      "signInLead": "Aggiungi il tuo nome, i migliori amici e il personaggio per creare un passaporto completo.",
+      "signInLink": "Crea un passaporto",
+      "photo": {
+        "title": "Foto del passaporto",
+        "lead": "Un'immagine del tuo personaggio 3D che riempie il ritratto del passaporto. È conservata sul tuo account, quindi ogni inserzione che pubblichi la usa, comprese quelle pubblicate da Discord.",
+        "use": "Usa il mio personaggio 3D",
+        "change": "Cambia foto",
+        "remove": "Rimuovi foto",
+        "alt": "La tua foto del passaporto",
+        "none": "Senza foto il tuo passaporto mostra il primo migliore amico, o resta semplice se non ne hai scelti.",
+        "removeFailed": "Non è stato possibile rimuovere la foto.",
+        "removed": "Foto rimossa",
+        "update": "Aggiorna la mia foto del passaporto",
+        "updating": "Aggiornamento della foto del passaporto",
+        "updated": "La tua foto del passaporto è aggiornata.",
+        "updateHint": "Rifà la foto con il tuo look salvato e la stessa posa, inquadratura e sfondo.",
+        "retakeOnce": "Rifai la foto del passaporto una volta con il photo booth. Da quel momento, aggiornarla è un tocco.",
+        "updateProblem": {
+          "load": "Non è stato possibile caricare il tuo personaggio, quindi la foto non è cambiata. Riprova.",
+          "pose": "La posa in questa foto non è più disponibile. Usa Cambia foto per rifarla.",
+          "pieces": "Alcuni dei tuoi pezzi non sono stati caricati, quindi la foto non è cambiata. Riprova.",
+          "blank": "L'immagine è venuta vuota, quindi la foto non è cambiata. Riprova.",
+          "off": "Il caricamento delle foto non è disponibile in questo momento.",
+          "limit": "Hai aggiornato la foto molte volte di recente. Riprova tra un po'.",
+          "failed": "Non è stato possibile aggiornare la foto. Riprova."
+        }
+      },
+      "booth": {
+        "title": "Photo booth",
+        "lead": "Ruota, ingrandisci e sposta il tuo personaggio finché la posa non sembra giusta. Tutto ciò che sta dentro la cornice diventa la tua foto.",
+        "frame": "La cornice mostra esattamente ciò che viene salvato",
+        "freeze": "Blocca",
+        "unfreeze": "Sblocca",
+        "freezeHint": "Bloccare ferma l'animazione e la rotazione, così puoi inquadrare lo scatto.",
+        "move": "Sposta la vista",
+        "up": "Sposta su",
+        "down": "Sposta giù",
+        "left": "Sposta a sinistra",
+        "right": "Sposta a destra",
+        "turnLeft": "Ruota a sinistra",
+        "turnRight": "Ruota a destra",
+        "keys": "Tasti: le frecce ruotano il personaggio, Maiusc con le frecce sposta la vista, più e meno ingrandiscono, 0 ripristina.",
+        "use": "Usa questa foto",
+        "saving": "Salvataggio della foto",
+        "cancel": "Annulla",
+        "failed": "Non è stato possibile salvare la foto. Riprova.",
+        "captureFailed": "Su questo dispositivo non è stato possibile scattare la foto.",
+        "off": "Il caricamento delle foto non è disponibile in questo momento.",
+        "studio": "Apri Abbigliamento",
+        "starterHint": "Stai indossando l'outfit iniziale.",
+        "starterChange": "Cambialo in Abbigliamento.",
+        "unavailable": "Su questo dispositivo non è possibile mostrare il personaggio 3D.",
+        "backgrounds": "Sfondo",
+        "background": {
+          "sky": "Cielo",
+          "dawn": "Alba",
+          "sunset": "Tramonto",
+          "night": "Notte stellata",
+          "starsea": "Mare Stellare",
+          "meadow": "Prato",
+          "snowfall": "Neve",
+          "paper": "Carta chiara"
+        }
+      },
       "passport": {
+        "title": "Il tuo passaporto",
+        "lead": "Il tuo Passaporto del pianeta è creato dai dettagli qui sopra: il nome nel gioco, il Codice stellare e i migliori amici (il primo è l'immagine grande), più una foto facoltativa del tuo personaggio 3D. Si aggiorna quando li modifichi e mostra i tuoi prezzi finché hai un'inserzione nel Mercato.",
+        "market": "Pubblica nel Mercato",
+        "friends": {
+          "title": "Migliori amici",
+          "hint": "Fino a 3. Il primo è l'immagine grande del tuo passaporto. Le modifiche si salvano man mano che le fai.",
+          "find": "Trova un migliore amico",
+          "placeholder": "Cerca tra i Vicini",
+          "needName": "Salva prima il tuo nome nel gioco per scegliere i migliori amici. Il tuo profilo Posticino si crea da lì.",
+          "saving": "Salvataggio…",
+          "failed": "Non è stato possibile salvare i tuoi migliori amici. Riprova.",
+          "staged": "Importati dal tuo profilo. Vengono salvati quando salvi i tuoi dati.",
+          "unsaved": "Questi migliori amici non sono ancora salvati."
+        },
         "emptyLead": "Aggiungi qui sopra il nome nel gioco e il Codice stellare, e il tuo passaporto comparirà qui.",
         "emptyAction": "Crea il mio passaporto"
       }
@@ -2898,6 +3669,7 @@
         "wrong_items": "Gli oggetti del negozio sono sbagliati",
         "bad_code": "Il Codice stellare non funziona",
         "offensive_name": "Il nome è offensivo",
+        "bad_photo": "La foto del passaporto non è appropriata",
         "other": "Altro"
       },
       "note": "Nota (facoltativa)",
@@ -2911,7 +3683,9 @@
         "empty": "Nessuna segnalazione aperta.",
         "dismiss": "Archivia le segnalazioni",
         "hidden": "Nascosto",
-        "count": "{count, plural, one {# segnalazione} other {# segnalazioni}}"
+        "count": "{count, plural, one {# segnalazione} other {# segnalazioni}}",
+        "openLink": "{count, plural, one {# inserzione ha segnalazioni aperte} other {# inserzioni hanno segnalazioni aperte}}",
+        "removePhoto": "Rimuovi foto"
       }
     },
     "trading": {
@@ -3025,6 +3799,13 @@
     "unpricedNote": "{count, plural, one {# pezzo mancante non ha un prezzo di scambio registrato ed è escluso} other {# pezzi mancanti non hanno un prezzo di scambio registrato e sono esclusi}}.",
     "complete": "Possiedi tutti i pezzi di questa selezione. Ogni altra estrazione si trasforma in {currency}.",
     "guideLink": "Come funziona il Richiamo del Mare Stellare",
+    "question": "Quale selezione?",
+    "openPool": "Apri {pool}",
+    "alsoAtExchange": "Anche al banco di scambio: {items}.",
+    "jumpPick": "Selezioni",
+    "jumpTracker": "Tracker delle estrazioni",
+    "jumpPieces": "Pezzi",
+    "jumpOdds": "Probabilità",
     "poolsInfo": "Come funzionano le selezioni",
     "showAllPieces": "Mostra tutti i {count} pezzi",
     "showFewerPieces": "Mostra meno pezzi",
@@ -3056,19 +3837,12 @@
         "Rare": "Raro",
         "Uncommon": "Superiore"
       }
-    },
-    "jumpTracker": "Tracker delle estrazioni",
-    "question": "Quale selezione?",
-    "openPool": "Apri {pool}",
-    "alsoAtExchange": "Anche al banco di scambio: {items}.",
-    "jumpPick": "Selezioni",
-    "jumpPieces": "Pezzi",
-    "jumpOdds": "Probabilità"
+    }
   },
   "lucaArbor": {
     "title": "Pianifica l'Albero di Lua",
     "pageTitle": "Pianifica l'Albero di Lua: quanta Lua serve per il tuo prossimo sblocco",
-    "lead": "Segna il livello raggiunto dal tuo Albero di Lua, scegli lo sblocco a cui punti e guarda quanta Lua serve e ogni livello lungo il percorso. I tuoi progressi restano in questo browser.",
+    "lead": "Segna il livello raggiunto dal tuo Albero di Lua, scegli lo sblocco a cui punti e guarda quanta Lua serve e ogni livello lungo il percorso. L'Albero di Lua cresce attraverso 43 nodi di progressione, ciascuno acquistato con la Lua, e i Frutti di Lua messi nei suoi slot cambiano l'aspetto di una parte del tuo pianeta. I tuoi progressi restano in questo browser.",
     "unavailable": "In questo momento non è possibile caricare i dati dell'Albero di Lua. Riprova tra poco.",
     "luca": "Lua",
     "amount": "{amount} {currency}",
@@ -3087,7 +3861,7 @@
     "perDayPlaceholder": "Il tuo numero",
     "perDayHint": "Scrivi quanto guadagni di solito in un giorno per vedere quanto tempo serve.",
     "days": "{count, plural, =0 {Hai già abbastanza} one {Circa # giorno} other {Circa # giorni}}",
-    "daysNote": "Alcuni livelli aspettano anche una missione della storia o il prossimo reset giornaliero, quindi può volerci di più.",
+    "daysNote": "Alcuni livelli aspettano anche un Promemoria della storia o il prossimo reset giornaliero, quindi può volerci di più.",
     "spent": "Speso finora",
     "wholeTree": "L'albero intero",
     "complete": "Il tuo Albero di Lua è cresciuto del tutto. Non resta niente da pianificare.",
@@ -3115,6 +3889,8 @@
     "kindEcology": "Alberi in fiore",
     "levelShort": "Liv. {level}",
     "treePlanNote": "I livelli che mancano al tuo obiettivo sono evidenziati, con il totale progressivo.",
+    "nodesTitle": "Ogni nodo, il suo costo e la sua ricompensa",
+    "nodesLead": "Ogni passo dell'albero di crescita nell'ordine in cui lo elenca il gioco, con il livello che completa e i Germogli di Lua che quel livello paga. Le coppie di versioni galattiche condividono un livello.",
     "jump": "Vai al mio prossimo livello",
     "fit": "Adatta",
     "expand": "Schermo intero",
@@ -3133,7 +3909,7 @@
     "showAll": "Mostra tutti ({count})",
     "showLess": "Mostra meno",
     "infoOpen": "Informazioni su questo pianificatore",
-    "infoTitle": "Informazioni sul pianificatore dell'Arbor Luca",
+    "infoTitle": "Informazioni sul pianificatore dell'Albero di Lua",
     "infoClose": "Chiudi"
   },
   "recipeFinder": {
@@ -3153,17 +3929,21 @@
       "cooking": "Cerca ingredienti",
       "crafting": "Cerca materiali"
     },
+    "noIngredient": "Nessun ingrediente corrisponde a «{query}». Prova con una parola più corta.",
+    "clearSearch": "Cancella la ricerca",
     "showMore": "Mostra altri {count}",
     "picked": "{count, plural, =0 {Ancora niente di scelto} one {# scelto} other {# scelti}}",
     "counting": "Conta le quantità",
     "countingNote": "Imposta quanti ne hai di ciascuno. Una ricetta conta come pronta solo quando ne hai abbastanza per ogni spazio. Salvato solo in questo browser.",
     "private": "Salvato solo in questo browser.",
     "clear": "Svuota",
+    "clearIngredients": "Cancella gli ingredienti",
     "less": "Uno in meno: {name}",
     "more": "Uno in più: {name}",
     "quantity": "Quantità di {name}",
     "remove": "Rimuovi {name}",
     "either": " o ",
+    "times": "×{count}",
     "missing": "Manca: {name}",
     "missingQty": "Manca: altri {count} di {name}",
     "chef": "Il tuo Livello di Cucina",
@@ -3197,12 +3977,57 @@
       "crafting": "Manca un materiale ({count})"
     },
     "noReady": "Ancora niente con solo ciò che hai scelto.",
+    "noReadyHint": {
+      "cooking": "Aggiungi altri ingredienti per vedere i piatti. Qui sotto sono elencati i piatti a cui manca un solo ingrediente.",
+      "crafting": "Aggiungi altri materiali per vedere gli oggetti. Qui sotto sono elencati gli oggetti a cui manca un solo materiale."
+    },
     "noAlmost": "A niente manca esattamente un elemento.",
+    "index": {
+      "label": "Ogni ricetta nel cercatore",
+      "cooking": "Tutti i piatti e i loro ingredienti",
+      "unrecorded": "Ingredienti non ancora registrati."
+    },
+    "groups": "Gruppi che contiamo insieme",
+    "groupsNote": "Alcune ricette chiedono un frutto qualsiasi o un pesce qualsiasi. Tocca uno di questi per contare qualsiasi oggetto di quel gruppo.",
+    "sections": {
+      "fish": "Pesce",
+      "seafood": "Molluschi e frutti di mare",
+      "grains": "Cereali",
+      "fruitFlowers": "Frutta e fiori",
+      "vegetables": "Verdure",
+      "dairy": "Latticini",
+      "eggs": "Uova",
+      "meat": "Carne",
+      "bugs": "Insetti",
+      "other": "Altri ingredienti"
+    },
+    "craftingSections": {
+      "fruitFlowers": "Fiori",
+      "other": "Altri materiali"
+    },
     "barSummary": "{ready} pronte · {almost} a uno",
     "seeResults": {
       "cooking": "Vedi piatti",
       "crafting": "Vedi oggetti"
-    }
+    },
+    "cook": {
+      "title": "Cosa posso cucinare?",
+      "toggle": "Ingredienti",
+      "loading": "Caricamento degli ingredienti…",
+      "failed": "Non è stato possibile caricare gli ingredienti.",
+      "retry": "Riprova",
+      "noneBody": "Con quello che hai scelto non si può preparare nulla qui. Aggiungi altri ingredienti o allenta gli altri filtri.",
+      "seeAll": "Sfoglia tutte le ricette",
+      "add": "Aggiungi un ingrediente che hai",
+      "addMaterial": "Aggiungi un materiale che hai",
+      "suggestions": "Ingredienti corrispondenti",
+      "group": "Qualsiasi di questo tipo",
+      "hint": {
+        "cooking": "Apri la riga degli ingredienti per scegliere quello che hai, e vedere quali piatti puoi cucinare.",
+        "crafting": "Apri la riga dei materiali per scegliere quello che hai, e vedere cosa puoi creare."
+      }
+    },
+    "added": "Aggiunto {name}"
   },
   "chefLevels": {
     "title": "Ricette per livello di cucina",
@@ -3219,6 +4044,8 @@
     "otherNote": "Piatti senza livello di cucina noto, come le ricette segrete e quelle imparate dai vicini.",
     "dishes": "{count, plural, one {# piatto} other {# piatti}}",
     "reach": "Per raggiungerlo: {requirement}",
+    "unlocks": "Sblocca: {unlocks}",
+    "overviewLink": "Come funzionano i Livelli di cucina, la competenza e i Banchetti miracolosi",
     "ingredients": "Ingredienti",
     "needTimes": "{name} ×{count}",
     "share": "Condividi questo livello",
@@ -3307,6 +4134,7 @@
   },
   "dish": {
     "metaTitle": "Ricetta {name} e prezzo di vendita",
+    "searchTitle": "Ricetta di {game} {name}: {ingredients}",
     "metaLead": "Ricetta di {name}: {ingredients}.",
     "craftTitle": "{name} (dove trovarla e materiali)",
     "getTitle": "{name}: come ottenerlo",
@@ -3325,14 +4153,30 @@
     "priceFrom": "Si vende a più o meno la somma dei prezzi di vendita dei suoi ingredienti: {min} {currency} o più con gli ingredienti elencati nella wiki.",
     "priceOpen": "Si vende a più o meno la somma dei prezzi di vendita dei suoi ingredienti, quindi il prezzo dipende da cosa usi per cucinarlo.",
     "lovedBy": "Regalo adorato da {neighbors}.",
+    "ingredientsTitle": "Ingredienti",
     "needsGrade": "Questo spazio richiede qualità {grade}.",
     "unknownSlot": "La wiki non elenca ancora che cosa conta come {name}.",
     "seeAll": "Vedi tutti e {count}",
+    "relatedTitle": "Piatti simili",
     "atLeast": "Questi contano di sicuro. La wiki non elenca ancora gli altri.",
     "metaPrice": "Si vende a {min}–{max} {currency}.",
     "metaPriceOne": "Si vende a {price} {currency}.",
     "neighborTitle": "{name}: compleanno e regali preferiti",
-    "findTitle": "{name}: dove trovarlo"
+    "neighborBirthdayTitle": "{name}: compleanno",
+    "neighborGiftsTitle": "{name}: regali preferiti",
+    "findTitle": "{name}: dove trovarlo",
+    "canIMake": "Posso prepararlo? Apri Cosa posso cucinare?",
+    "effectTitle": "Effetto",
+    "eatChance": "{chance}% di probabilità quando lo mangi.",
+    "giftChance": "{chance}% di probabilità quando lo regali.",
+    "giftOnly": "Funziona quando lo regali.",
+    "effectLasts": "Dura {length}.",
+    "feastTitle": "Banchetto miracoloso",
+    "feastLead": "Cucinare un {type} può trasformarsi in un <feast>banchetto</feast>.",
+    "feastIs": "Questo è il Banchetto miracoloso per i piatti di tipo {type}. Si vende a un prezzo fisso.",
+    "feastChanceGrows": "La probabilità cresce con il tuo Livello di cucina e con quante volte hai cucinato il piatto.",
+    "feastChanceLink": "Probabilità per tipo di piatto",
+    "feastAll": "Il Banchetto miracoloso di ogni tipo di piatto"
   },
   "codes": {
     "title": "Tutti i codici",
@@ -3364,8 +4208,44 @@
     "reportNo": "Annulla"
   },
   "galleryRules": {
+    "jump": "In questa pagina",
+    "about": "Informazioni su {title}",
+    "jumpBrowse": "Omnidex",
+    "jumpCatching": "Come funziona la cattura",
+    "jumpSizes": "Dimensioni",
+    "jumpOmni": "Omnigalleria",
+    "jumpRanks": "Gradi",
+    "jumpDrops": "Drop",
+    "catchLegend": "Gruppo di creature",
+    "sizesLegend": "Gruppo di creature",
+    "ranksLegend": "Tabella dell'Omnidex",
+    "dropsLegend": "Fonte del drop",
+    "rankRanks": "Gradi",
+    "rankMilestones": "Traguardi",
+    "rankBadges": "Distintivi",
+    "rankScores": "Punteggi",
+    "rankTabs": "Schede",
+    "dropDeposits": "Depositi",
+    "dropGround": "Terreno",
+    "dropTrees": "Alberi",
+    "browse": "Sfoglia ogni creatura",
+    "catching": "Come funziona la cattura",
+    "sizes": "Dimensioni delle creature, in classifica",
+    "sizesLead": "Ogni creatura dalla più grande alla più piccola. Ogni barra va dalla taglia minima alla massima che quella creatura può avere, in centimetri.",
+    "omni": "Esposizioni dell'Omnigalleria",
+    "omnidex": "Gradi e ricompense dell'Omnidex",
+    "drops": "Cosa danno depositi, alberi e terreno",
+    "dropsNote": "Volte di drop è quante volte un singolo deposito può dare quell'oggetto. Ogni pagina di un drop elenca i depositi e gli alberi che lo danno.",
     "trivia": {
-      "more": "Altre curiosità sulle creature"
+      "title": "Curiosità sulle creature",
+      "pageTitle": "Curiosità sulle creature di Petit Planet: una riga per ogni pesce, insetto e abitante della riva",
+      "description": "La riga di curiosità di ogni creatura dal gioco, raggruppata in pesci, insetti e abitanti della riva, con la creatura a cui appartiene ciascuna.",
+      "lead": "Ogni creatura ha nel gioco una breve riga di curiosità: un fatto che la descrive senza dirne il nome. Ecco tutte le {count} insieme, ciascuna con la creatura a cui appartiene.",
+      "mors": "{name} gestisce l'Omnigalleria, dove le creature che doni vengono esposte. <link>Visita {name}</link>.",
+      "jump": "Gruppi",
+      "more": "Altre curiosità sulle creature",
+      "fromMors": "Ogni creatura ha una riga di curiosità nel gioco. Sono tutte in un'unica pagina.",
+      "all": "Leggi tutte le curiosità sulle creature"
     }
   },
   "images": {
@@ -3377,13 +4257,14 @@
       "stickers": "Sticker dei vicini",
       "reactions": "Reazioni",
       "banners": "Immagini del Richiamo del Mare Stellare",
-      "icons": "Icone"
+      "icons": "Icone",
+      "interface": "Interfaccia"
     },
     "notes": {
       "emojis": "Le emoji gialle che puoi inviare in chat, con i nomi che usa il gioco.",
       "stickers": "Sticker dei vicini dalla versione cinese, quindi le didascalie sono in cinese.",
       "reactions": "Le {count} icone di reazione della tua ruota delle reazioni.",
-      "banners": "L'immagine di ogni banner. Apri un banner per vedere cosa offre.",
+      "banners": "L'immagine di ogni selezione del Richiamo del Mare Stellare. Apri una selezione per vedere cosa offre.",
       "icons": "L'icona di ogni pagina del sito, raggruppate per tipo. Apri un gruppo per vederne le icone; ognuna porta alla sua pagina."
     },
     "download": "Scarica",
@@ -3395,6 +4276,97 @@
     "search": "Filtra per nome",
     "more": "Mostra altre ({count} rimanenti)",
     "empty": "Al momento non c'è niente da mostrare."
+  },
+  "memosPage": {
+    "metaTitle": "Promemoria: ogni missione per storia e per Vicino",
+    "title": "Promemoria",
+    "lead": "Le missioni di Petit Planet si chiamano Promemoria. Alcune seguono la storia del pianeta e altre appartengono a un Vicino, e ciascuna chiede di fare qualcosa prima che si apra la successiva. Ecco i titoli dei Promemoria con il requisito indicato dal gioco, nell'ordine del gioco.",
+    "intro": "{count} Promemoria della storia del pianeta in ordine di gioco. Tocca il doppio segno di spunta dove sei arrivato.",
+    "count": "{count, plural, one {# Promemoria} other {# Promemoria}}",
+    "jump": "Vai a un gruppo",
+    "jumpOpen": "Vai",
+    "jumpTitle": "Vai a un Promemoria",
+    "showMemos": "Mostra i Promemoria",
+    "close": "Chiudi",
+    "planet": "Storia del pianeta",
+    "neighborsTitle": "Promemoria dei Vicini",
+    "neighborsLead": "I Promemoria di ogni Vicino si trovano nella sua pagina. Aprine uno per vedere l'elenco completo.",
+    "features": "Funzioni sbloccate",
+    "featuresLead": "Funzioni che si aprono quando completi un Promemoria o raggiungi un livello.",
+    "memoLink": "Promemoria {number}: {title}",
+    "seeNeighbor": "Pagina di {name}",
+    "allOnPage": "Tutti i Promemoria di {name} nella pagina dei Promemoria",
+    "allPlanet": "I Promemoria della storia del pianeta nella pagina dei Promemoria",
+    "unlocksWhen": "Si sblocca quando",
+    "progressTitle": "Il tuo punto nella storia",
+    "progressCount": "{done} su {total} completati",
+    "nextUp": "Prossimo",
+    "nextShort": "Prossimo: Promemoria {number}, {title}",
+    "nextMeta": "Prossimo · Promemoria {number}",
+    "upToHereShort": "Sei qui",
+    "goInvalid": "Inserisci un numero di Promemoria da 1 a {total}.",
+    "skipToStory": "Vai alla storia del pianeta",
+    "jumpFiltered": "Vai · filtro attivo",
+    "neighborOwn": "{name} non ha Promemoria della storia del pianeta. I suoi Promemoria si trovano nella sua pagina.",
+    "movedBack": "Ora il tuo punto è il Promemoria {number}. I segni successivi sono stati cancellati.",
+    "progressAll": "Tutti i Promemoria del pianeta sono segnati come completati.",
+    "clearMarks": "Cancella i segni",
+    "cleared": "Tutti i segni sono stati cancellati.",
+    "undo": "Annulla",
+    "markDone": "Segna come completato",
+    "markedDone": "Fatto",
+    "markDoneFor": "Segna come completato: {title}",
+    "upToHere": "Sono arrivato qui",
+    "upToHereFor": "Sono arrivato qui: {title}",
+    "upToNumber": "Sono arrivato al Promemoria numero",
+    "go": "Vai",
+    "markedUpTo": "Promemoria da 1 a {number} segnati come completati.",
+    "nextTag": "Prossimo",
+    "gateBefore": "Prima del Promemoria {number}: {note}",
+    "gates": {
+      "8": "Torna sul tuo pianeta.",
+      "16": "Torna a casa e inizia da lì, dal tuo pianeta.",
+      "18": "Visita il tuo pianeta per prendere questo compito.",
+      "29": "Torna sul tuo pianeta per proseguire.",
+      "237": "Msafiri deve essere tornato dalla sua spedizione."
+    },
+    "opensFeature": "Apre {feature}",
+    "blockHeading": "Promemoria da {from} a {to}",
+    "filterLabel": "Trova un Promemoria",
+    "filterPlaceholder": "Titolo, numero o Vicino",
+    "filterCount": "{count} su {total} mostrati",
+    "filterEmpty": "Nessun Promemoria corrisponde.",
+    "clearFilter": "Cancella il filtro",
+    "search": "Cerca Promemoria",
+    "openNeighbor": "Apri i Promemoria di {name}"
+  },
+  "neighborRules": {
+    "jump": "In questa pagina",
+    "jumpLetters": "Lettere",
+    "bond": "Livelli di Legame",
+    "memosLink": "Ogni Promemoria, per storia e per Vicino",
+    "homeRequests": "Richieste di arredo della casa",
+    "houseRequestsLead": "Ogni vicino chiede un pezzo per arredare la sua casa. Compralo da Glenn, crealo al banco da lavoro e consegnalo.",
+    "houseColNeighbor": "Vicino",
+    "houseColBuy": "Compra da Glenn",
+    "houseColCraft": "Crea al banco da lavoro",
+    "services": "Servizi",
+    "haggleLegend": "Direzione della trattativa",
+    "haggleBuying": "Acquisto",
+    "haggleSelling": "Vendita",
+    "keepsakesReactions": "Regali commemorativi e reazioni",
+    "reactions": "Reazioni",
+    "letters": "Lettere dalla compagnia e da altri",
+    "showAll": "Mostra tutti i {count}",
+    "showFewer": "Mostra meno",
+    "picker": {
+      "prompt": "Cosa stai per fare?",
+      "idle": "Scegli un'attività per vedere chi portare",
+      "empty": "Nessun vicino ha ancora una valutazione per {skill}.",
+      "compare": "Confronta tutti i vicini e le galassie: Pianificatore di vicini",
+      "giftLead": "Cerchi un regalo? Apri Cerca-regali"
+    },
+    "starCount": "{count, plural, one {# stella} other {# stelle}}"
   },
   "neighborPlanner": {
     "pageTitle": "Pianificatore di vicini: abilità di viaggio e talenti di legame",
@@ -3557,7 +4529,61 @@
     "rulesTitle": "Regole di condivisione",
     "signInToShare": "Accedi per condividere",
     "detailsTitle": "Dettagli del progetto",
-    "remixOf": "Un remix di <title></title>"
+    "remixOf": "Un remix di <title></title>",
+    "ranksTitle": "Gradi dei creatori Posticino",
+    "ranksLead": "Il grado del creatore cresce con i punti che guadagnano i tuoi post Posticino. Ogni grado aumenta la capienza dell'album cloud e alcuni pagano un titolo, un avatar o uno sfondo del profilo. Le partecipazioni ai concorsi fotografici pagano anche Gelatina Lode a determinati numeri di Mi piace."
+  },
+  "profile": {
+    "editorTitle": "Il tuo profilo",
+    "editorLead": "Un solo profilo pubblico per la tua scheda amico, i tuoi post Posticino e ciò che indossa il tuo personaggio. Scrivi o scegli tutto da solo: il sito non legge mai il gioco.",
+    "displayName": "Nome visualizzato",
+    "greeting": "Saluto (facoltativo)",
+    "greetingHint": "Un breve saluto, fino a {max} caratteri.",
+    "greetingLong": "Il saluto può avere fino a {max} caratteri.",
+    "planetName": "Nome del pianeta",
+    "planetLong": "Il nome del pianeta può avere fino a {max} caratteri.",
+    "homeLevel": "Livello della casa",
+    "homeLevelOption": "Livello {level}",
+    "notSet": "Non impostato",
+    "languages": "Lingue",
+    "lookingFor": "Cerca",
+    "pickUpTo": "Scegli fino a {max}.",
+    "playTime": "Orario di gioco abituale",
+    "adult": "Ho 18 anni o più",
+    "adultHint": "Mostra un distintivo 18+ perché chi cerca adulti possa trovarti.",
+    "adultBadge": "18+",
+    "neighbors": "Vicini più cari",
+    "neighborsHint": "Scegli fino a {max} Vicini.",
+    "findNeighbor": "Trova un Vicino",
+    "public": "Tutto ciò che c'è in questo profilo è pubblico. Il tuo nome Discord non viene mai mostrato.",
+    "saved": "Profilo salvato.",
+    "looking": {
+      "trade": "Scambi",
+      "visit": "Visite",
+      "shop": "Acquisti",
+      "water": "Scambi di annaffiature",
+      "quiet": "Compagnia tranquilla",
+      "chat": "Chiacchiere",
+      "collect": "Collezionare",
+      "quests": "Missioni",
+      "together": "Giocare insieme"
+    },
+    "times": {
+      "mornings": "Mattine",
+      "afternoons": "Pomeriggi",
+      "evenings": "Sere",
+      "nights": "Notti",
+      "varies": "Varia"
+    },
+    "wearing": "Indossa",
+    "removePiece": "Rimuovi {name}",
+    "unknownPiece": "Pezzo sconosciuto",
+    "detailsTitle": "Dettagli del giocatore",
+    "characterLabel": "Personaggio di {name}",
+    "viewPlace": "Galassia e server",
+    "avatar": "Il tuo avatar",
+    "avatarLead": "Il tuo profilo pubblico mostra l'avatar che crei in Abbigliamento: capelli, occhi, colori e vestiti. Cambialo lì e il tuo profilo segue.",
+    "avatarNeedsProfile": "Salva prima il tuo profilo. L'avatar compare quando il profilo esiste."
   },
   "blueprintSocial": {
     "by": "di <name></name>",
@@ -3660,6 +4686,8 @@
     "viewProfile": "Vedi la tua pagina pubblica",
     "unreachable": "Al momento non è possibile caricarlo.",
     "scanTitle": "Scansiona uno screenshot",
+    "scanDropHint": "Puoi anche trascinare qui uno screenshot o incollarne uno dagli appunti.",
+    "picturesDropHint": "Puoi anche trascinare qui delle immagini o incollarne una dagli appunti.",
     "scanHint": "Carica uno screenshot dell'elenco dei pezzi del progetto, o un'immagine della stanza o del giardino costruito, e inseriremo i pezzi che riconosciamo. Controlla l'elenco prima di condividere.",
     "scanButton": "Scegli uno screenshot",
     "scanning": "Scansione in corso…",
@@ -3675,7 +4703,80 @@
     "scanCheck": "da controllare",
     "scanUnmatched": "Non riconosciuti: {names}. Aggiungili per nome qui sotto.",
     "scanAdd": "{count, plural, one {Aggiungi # pezzo} other {Aggiungi # pezzi}}",
-    "scanUsePicture": "Usa anche questa immagine"
+    "scanUsePicture": "Usa anche questa immagine",
+    "outfitResults": "Outfit",
+    "postCount": "{count, plural, one {# post} other {# post}}",
+    "shareOutfit": "Condividi un outfit",
+    "emptyOutfits": "Nessun outfit ancora condiviso. Pubblica il tuo e sii il primo.",
+    "searchOutfits": "Cerca outfit"
+  },
+  "outfitPosts": {
+    "title": "Outfit",
+    "pageTitle": "Outfit Posticino di Petit Planet: look OOTD condivisi dai giocatori",
+    "lead": "Outfit del giorno dei giocatori di Petit Planet. Vedi cosa indossano, apri un look in Abbigliamento e condividi il tuo.",
+    "tabsLabel": "Sezioni Posticino",
+    "tabBlueprints": "Progetti",
+    "tabOutfits": "Outfit",
+    "tabQuestions": "Domande",
+    "share": "Condividi un outfit",
+    "shareLead": "Pubblica uno screenshot del tuo personaggio o un look creato in Abbigliamento, ed elenca ciò che indossi.",
+    "heading": "Questo outfit",
+    "metaHeading": "Outfit di Petit Planet",
+    "metaDescription": "{count, plural, =0 {Un outfit di Petit Planet con un look che puoi aprire in 3D} one {Un outfit di Petit Planet con # capo d'abbigliamento} other {Un outfit di Petit Planet con # capi d'abbigliamento}}. Vedi cosa indossano e provalo in Abbigliamento.",
+    "openInStudio": "Apri in Abbigliamento",
+    "openInStudioHint": "Apre questo look su un personaggio 3D, così puoi girarlo e cambiare pezzi.",
+    "noLook": "Questo post non ha un look di Abbigliamento. Il vestiario è elencato qui sotto.",
+    "wearing": "Cosa indossano",
+    "noPieces": "Nessun capo elencato. Apri il look in Abbigliamento per vedere ogni pezzo.",
+    "signInToShare": "Accedi per condividere un outfit",
+    "signInLead": "Accedi con Discord per pubblicare outfit. Il tuo post mostra il nome creatore che scegli, mai il tuo nome Discord.",
+    "detailsTitle": "Il tuo outfit",
+    "editTitle": "Modifica il tuo outfit",
+    "notYours": "Quell'outfit non è tuo.",
+    "full": "Hai {max} post Posticino, che è il massimo per un account. Rimuovine uno per condividerne un altro.",
+    "yours": "I tuoi outfit",
+    "rules": {
+      "own": "Condividi i tuoi outfit: uno screenshot del tuo personaggio, un look di Abbigliamento, o entrambi.",
+      "kind": "Sii gentile. I post scortesi vengono rimossi.",
+      "reports": "Un post segnalato da più giocatori viene nascosto finché non viene controllato."
+    },
+    "titleLabel": "Nome dell'outfit",
+    "titlePlaceholder": "Giornata di pioggia al mercato",
+    "noteLabel": "Nota (facoltativa)",
+    "lookLabel": "Look di Abbigliamento (facoltativo)",
+    "lookHint": "Incolla il link di condivisione o il codice di un look di Abbigliamento. I visitatori possono aprirlo in 3D.",
+    "lookPlaceholder": "https://miracleparade.com/tools/outfit-studio?l=...",
+    "lookNoCard": "Questo look non ha ancora un'immagine di condivisione. Condividilo una volta da Abbigliamento per crearla, o aggiungi uno screenshot qui sotto.",
+    "lookCardAlt": "Immagine di condivisione di questo look da Abbigliamento",
+    "makeLook": "Crea un look in Abbigliamento (si apre in una nuova scheda)",
+    "picturesHint": "Screenshot del tuo personaggio dal gioco. Il primo è la copertina.",
+    "dropHint": "Puoi anche trascinare qui delle immagini o incollarne una dagli appunti.",
+    "pictureTooBig": "L'outfit è stato salvato, ma un'immagine è troppo grande anche dopo averla rimpicciolita. Prova con una più piccola e salva di nuovo.",
+    "pictureUploadFailed": "L'outfit è stato salvato, ma non è stato possibile caricare un'immagine. Salva di nuovo per riprovare.",
+    "uploadsOff": "L'outfit è stato salvato, ma il caricamento delle immagini non è disponibile in questo momento.",
+    "tooManyPictures": "Un outfit può avere fino a {max} immagini.",
+    "piecesLabel": "Cosa indossi ({count}/{max})",
+    "piecesHint": "Elenca i vestiti perché altri possano trovare ogni pezzo. Facoltativo quando aggiungi un look di Abbigliamento.",
+    "scanHint": "Carica uno screenshot del tuo personaggio o del guardaroba e compileremo i vestiti che riconosciamo. Controlla l'elenco prima di pubblicare.",
+    "addPiece": "Aggiungi un capo",
+    "removePiece": "Rimuovi {name}",
+    "asCharacter": "Salva anche questo come mio personaggio",
+    "asCharacterHint": "Mette questo outfit sul tuo personaggio salvato in Abbigliamento e nel resto del sito. Capelli, occhi e colori restano, a meno che il look non li cambi.",
+    "post": "Pubblica outfit",
+    "posted": "Il tuo outfit è pubblicato.",
+    "characterSaved": "Il tuo personaggio salvato ora indossa questo outfit.",
+    "characterSkipped": "Il tuo personaggio salvato non è stato cambiato. Questi pezzi non hanno ancora un modello 3D, oppure il guardaroba non si è caricato.",
+    "viewPost": "Vedi il tuo post",
+    "openStudio": "Apri Abbigliamento",
+    "keepEditing": "Continua a modificare",
+    "errors": {
+      "title": "Dai un nome al tuo outfit.",
+      "titleLong": "Questo nome è troppo lungo.",
+      "noteLong": "Questa nota è troppo lunga.",
+      "empty": "Aggiungi un look di Abbigliamento o almeno un capo d'abbigliamento.",
+      "look": "Non sembra un link o un codice di Abbigliamento.",
+      "piecesMany": "Un outfit può elencare fino a {max} capi."
+    }
   },
   "overlayLink": {
     "title": "Collega l'overlay di Miracle Parade",
@@ -3729,22 +4830,25 @@
   },
   "siteSearch": {
     "dailies": "giornaliere, attività quotidiane, lista, reset",
+    "creatureTrivia": "curiosità, curiosità sulle creature, indizi, fatti sui pesci, fatti sugli insetti, mors",
     "catch": "pescare ora, pesca, insetti, creature, orario, meteo",
     "catchRecords": "pesci più grandi, record, dimensioni, classifica",
     "finder": "dove trovare, come ottenere, fonti, materiali",
     "crafting": "creare, materiali, ingredienti, costo, lista della spesa",
-    "flowers": "fiori, incroci, ibridi, colori",
+    "flowers": "fiori, incroci, ibridi, colori, impollinazione incrociata, tinta per capelli, tinta, salone",
     "gifts": "regali, ama, preferiti, amicizia",
     "friends": "amici, codici amico, giocatori",
     "blueprints": "progetti, design, codici casa, condividere",
     "codeBoard": "gruppi, club, codici, community",
     "questions": "domande, aiuto, risposte",
-    "market": "mercato, prezzi dei raccolti, vendere, scorte, scambi, commercio, comprare, vendere",
+    "market": "mercato, mercato giornaliero, glenn, prezzi delle colture, prezzi dei raccolti, vendere, scorta, scorte, prezzi di mercato, scambi, scambiare, barattare, comprare, cambio",
     "discord": "Discord, bot, comandi",
     "voyage": "viaggio, spedizione, barca, mappa, zone",
     "neighborPlanner": "vicini, abitanti, trasloco, amicizia",
     "calls": "gacha, evocazioni, banner, pity, cronologia",
     "arbor": "albero di Luca, albero, livelli, crescita",
+    "greennote": "coltivazione, abilità di coltivazione, colture, rigogliosa, insolita, coronasogno, coronairidescente, fertilizzante, compostiera, parassiti, mercato giornaliero, ortosaggio, fasi di crescita, gradi delle colture, probabilità dei gradi, resa, semi",
+    "vignettes": "ambientazioni, scene, decorazione, abilità di decorazione, allestimenti, impronte, collocazione, carte ispirazione",
     "studio": "vestire, provare, 3D, guardaroba, vestiti, outfit, moda",
     "planner": "casa, disposizione, stanza, planimetria, mobili, arredare",
     "calendar": "eventi, compleanni, cronologia, orologio eventi, programma",
@@ -3757,8 +4861,10 @@
     "guides": "guide, consigli, trucchi, principianti",
     "images": "immagini, icone, illustrazioni, sfondi",
     "starsea-call": "gacha, banner, evocazioni, probabilità",
-    "gallery": "collezione, enciclopedia, pesci, insetti, creature",
+    "gallery": "collezione, enciclopedia, pesci, insetti, creature, cibi, omnidex, catalogo, galleria, omnigalleria, dimensioni delle creature, valutazione a stelle, dimensione dell'ombra, difficoltà di cattura, grado nell'omnidex, archivista, drop",
     "neighbors": "abitanti, personaggi, compleanni",
+    "memos": "promemoria, missioni, compiti della storia, obiettivi",
+    "beat-boogie": "gioco ritmico, canzoni, gradi, gelatina del bazar, fase, aleo, ballo",
     "shops": "negozi, comprare, mercanti",
     "currencies": "soldi, monete, valuta, valuta premium",
     "about": "chi siamo, contatti, team, sito di fan",
@@ -3766,7 +4872,8 @@
     "iconIndex": "icone, sprite, risorse, elenco icone",
     "contribute": "contribuire, modificare, aiutare, modificare la wiki",
     "privacy": "privacy, cookie, tracciamento",
-    "passport": "passaporto, passaporto del pianeta, carta profilo, carta d'identità, condividi codice stellare, codice amico, condividi profilo"
+    "passport": "passaporto, passaporto del pianeta, carta profilo, carta d'identità, condividi codice stellare, codice amico, condividi profilo",
+    "achievements": "obiettivi, titoli, traguardi, livelli, punti, trofei"
   },
   "shareCard": {
     "tagline": "Wiki di {game}",
@@ -3798,12 +4905,18 @@
     "action": {
       "make": "Crea il mio passaporto",
       "edit": "Modifica il mio passaporto",
+      "makeHint": "Non serve un account. Aggiungi il tuo nome e il Codice stellare, ed è pronto da condividere.",
       "editHint": "Cambia i tuoi dati, la foto o la forma, oppure copia l'immagine e il link."
     },
     "stepsTitle": "Come funziona",
     "steps": {
       "details": {
-        "title": "Aggiungi i tuoi dati"
+        "title": "Aggiungi i tuoi dati",
+        "body": "Scrivi il tuo nome nel gioco e il Codice stellare, oppure importali dal tuo UID. Scegli fino a tre migliori amici."
+      },
+      "portrait": {
+        "title": "Scegli un ritratto",
+        "body": "Importa dal tuo UID per mettere il tuo personaggio sulla carta, oppure scegli un Vicino preferito. Accedi per posare il tuo personaggio in <look>Abbigliamento</look> e nel photo booth."
       },
       "share": {
         "title": "Condividilo",
@@ -3816,75 +4929,280 @@
         "q": "Cosa c'è sul mio passaporto?",
         "a": "Il tuo nome nel gioco, il Codice stellare, fino a tre migliori amici e un ritratto. Se pubblichi i prezzi sul Mercato, compaiono anche quelli."
       },
+      "account": {
+        "q": "Mi serve un account?",
+        "a": "No. Chiunque può creare un passaporto. Accedere con Discord lo conserva su tutti i dispositivi e sblocca il photo booth, dove scegli la posa, l'angolazione e lo sfondo del tuo personaggio."
+      },
       "uid": {
-        "q": "Il mio UID viene mostrato?"
+        "q": "Il mio UID viene mostrato?",
+        "a": "No. Resta fuori dalla carta finché non attivi «Mostra il mio UID sul mio passaporto»."
       },
       "shape": {
-        "q": "Posso cambiare la forma?"
+        "q": "Posso cambiare la forma?",
+        "a": "Sì. Scegli orizzontale o verticale sotto la tua carta, e il link e il download usano quella forma."
       },
       "remove": {
-        "q": "Come rimuovo i miei dati?"
+        "q": "Come rimuovo i miei dati?",
+        "a": "Premi «Elimina il mio passaporto» sotto la tua carta. Se hai effettuato l'accesso, cancella i dettagli del giocatore e rimuovi la foto dalla sezione passaporto del tuo account."
       }
     }
   },
+  "uidImport": {
+    "title": "Importa da UID",
+    "hints": {
+      "player": "Scrivi il tuo UID e premi Importa. Controlla cosa si è compilato, poi premi Salva."
+    },
+    "uid": "UID",
+    "codeServer": "Il tuo Codice stellare è per {typed}, ma questo pianeta è su {server}. Inserisci il Codice stellare di {server}.",
+    "button": "Importa",
+    "loading": "Importazione in corso",
+    "waiting": "Recupero dei tuoi dati.",
+    "filled": "Compilati: {fields}.",
+    "onlyServer": "In quel profilo è stato trovato solo il tuo server.",
+    "missing": "Non trovati nel profilo: {fields}.",
+    "left": {
+      "other": "{count, plural, =1 {# elemento non è stato mostrato, quindi è stato lasciato fuori.} other {# elementi non sono stati mostrati, quindi sono stati lasciati fuori.}}",
+      "pieces": "{count, plural, =1 {# pezzo d'abbigliamento non è stato mostrato, quindi è stato lasciato fuori.} other {# pezzi d'abbigliamento non sono stati mostrati, quindi sono stati lasciati fuori.}}",
+      "neighbors": "{count, plural, =1 {# migliore amico non è stato abbinato.} other {# migliori amici non sono stati abbinati.}}",
+      "crops": "{count, plural, =1 {# prezzo di coltura non corrispondeva alla lista del Mercato giornaliero.} other {# prezzi di colture non corrispondevano alla lista del Mercato giornaliero.}}",
+      "shop": "{count, plural, =1 {# oggetto del Negozio di Glenn non è stato abbinato.} other {# oggetti del Negozio di Glenn non sono stati abbinati.}}"
+    },
+    "lookUnread": "Il tuo outfit non è stato letto, quindi non è stato cambiato. Premi di nuovo Importa tra un momento.",
+    "overlap": "{count, plural, =1 {# pezzo d'abbigliamento entra in conflitto con un altro, quindi ne è stato tenuto solo uno.} other {# pezzi d'abbigliamento entrano in conflitto con un altro, quindi ne è stato tenuto solo uno.}}",
+    "listing": "Inserito come {name} su {server}.",
+    "listingName": "Inserito come {name}.",
+    "listingServer": "Inserito su {server}.",
+    "undo": "Annulla l'importazione",
+    "undone": "Importazione annullata.",
+    "fields": {
+      "name": "nome nel gioco",
+      "planet": "nome del pianeta",
+      "server": "server",
+      "neighbors": "migliori amici",
+      "prices": "prezzi del Mercato",
+      "look": "outfit"
+    },
+    "problems": {
+      "badUid": "Un UID è composto da 6 a 12 cifre.",
+      "notFound": "Nessun giocatore ha quell'UID. Controlla le cifre.",
+      "slow": "Ci è voluto troppo tempo. Premi di nuovo Importa tra un minuto.",
+      "unavailable": "L'importazione non è disponibile in questo momento. Puoi comunque inserire i tuoi dati a mano.",
+      "limited": "Attendi un minuto, poi premi di nuovo Importa.",
+      "off": "L'importazione da un UID non è disponibile in questo momento.",
+      "nothing": "Non è stato trovato nulla per quell'UID. Puoi comunque inserire i tuoi dati a mano."
+    }
+  },
+  "passportMaker": {
+    "title": "Crea il tuo passaporto",
+    "lead": "Non serve un account. Aggiungi i tuoi dati, o importali dal tuo UID, e il tuo passaporto è pronto da copiare, scaricare e condividere.",
+    "hidden": "Il tuo passaporto è nascosto mentre esaminiamo le segnalazioni che lo riguardano. Nessuno può vederlo finché un moderatore non l'ha controllato.",
+    "keep": "È salvato sotto una chiave privata conservata in questo browser, ed è eliminato {days} giorni dopo il tuo ultimo salvataggio. Accedi con Discord in qualsiasi momento per conservarlo sul tuo account.",
+    "fields": {
+      "uid": "UID",
+      "uidHint": "Facoltativo. L'importazione compila nome, server, migliori amici e outfit.",
+      "name": "Nome nel gioco",
+      "planetName": "Nome del pianeta",
+      "server": "Server",
+      "serverNone": "Scegli un server",
+      "starCode": "Codice stellare",
+      "starCodeHint": "Facoltativo. Ha questa forma: USA-1234567908.",
+      "favorite": "Vicino preferito",
+      "favoriteHint": "Mostrato come ritratto quando non hai migliori amici.",
+      "friends": "Migliori amici",
+      "friendsHint": "Fino a tre Vicini. Il primo è il tuo ritratto.",
+      "find": "Trova un Vicino",
+      "placeholder": "Scrivi il nome di un Vicino"
+    },
+    "errors": {
+      "name": "Aggiungi il tuo nome nel gioco.",
+      "uid": "Un UID è composto da 6 a 12 cifre.",
+      "starCode": "Controlla il Codice stellare e il server.",
+      "failed": "Non è stato possibile salvare il tuo passaporto. Riprova tra un momento.",
+      "limited": "Sono troppi salvataggi. Attendi un minuto e riprova.",
+      "limitedDay": "Hai raggiunto il limite di oggi. Riprova domani."
+    },
+    "save": "Salva il mio passaporto",
+    "saving": "Salvataggio",
+    "saved": "Salvato. Il tuo passaporto è qui sotto.",
+    "yourCard": "Il tuo passaporto",
+    "expires": "{count, plural, =0 {Conservato per meno di un giorno dopo il tuo ultimo salvataggio.} one {Conservato per altri 1 giorno dopo il tuo ultimo salvataggio.} other {Conservato per altri # giorni dopo il tuo ultimo salvataggio.}}",
+    "expiresFull": "Conservato per {days} giorni dopo il tuo ultimo salvataggio.",
+    "character": {
+      "title": "Il tuo personaggio",
+      "loading": "Disegno del tuo personaggio",
+      "failed": "Non è stato possibile disegnare il tuo personaggio in questo momento. Ricarica la pagina per riprovare.",
+      "alt": "Il tuo personaggio nella posa predefinita",
+      "none": "Importa il tuo giocatore dal tuo UID per vedere qui il tuo personaggio.",
+      "uidMissing": "Aggiungi il tuo UID qui sopra e salva per usare questa funzione.",
+      "linkNote": "Il link e l'immagine mostrano il tuo Vicino preferito o il primo migliore amico come ritratto. Il tuo personaggio viene disegnato in questa pagina.",
+      "linkNoteBare": "Il link e l'immagine mostrano il tuo nome e il Codice stellare. Aggiungi un Vicino preferito o un migliore amico per dare loro un ritratto. Il tuo personaggio viene disegnato in questa pagina."
+    },
+    "signIn": {
+      "pose": "Vuoi scegliere una posa, un'angolazione o uno sfondo? Accedere sblocca il photo booth.",
+      "more": "Mantiene inoltre il tuo passaporto su tutti i dispositivi.",
+      "button": "Accedi con Discord"
+    },
+    "delete": {
+      "button": "Elimina il mio passaporto",
+      "confirm": "Eliminalo per sempre",
+      "cancel": "Tienilo",
+      "done": "Eliminato. Non viene conservato nulla su questo dispositivo né sul nostro server.",
+      "failed": "Non è stato possibile eliminarlo. Riprova."
+    },
+    "claim": {
+      "title": "Conserva il passaporto che hai creato",
+      "body": "Prima di accedere hai creato un passaporto per {name} su questo dispositivo. Lo sposti sul tuo account?",
+      "bodyPlain": "Prima di accedere hai creato un passaporto su questo dispositivo. Lo sposti sul tuo account?",
+      "move": "Spostalo sul mio account",
+      "moving": "Spostamento in corso",
+      "conflict": "Il tuo account ha già dei dettagli del passaporto. Li sostituisci con il passaporto di questo dispositivo?",
+      "conflictOutfit": "Il tuo account ha già dei dettagli del passaporto e un outfit salvato. Li sostituisci, e sostituisci anche l'outfit, con il passaporto di questo dispositivo?",
+      "replace": "Sostituisci ciò che c'è sul mio account",
+      "keep": "Non ora",
+      "done": "Spostato. Ora è sul tuo account.",
+      "friends": "I tuoi migliori amici non sono stati spostati perché il tuo account non ha ancora un nome nel gioco.",
+      "failed": "Non è stato possibile spostarlo. Riprova."
+    }
+  },
+  "flowerPage": {
+    "sold": "Venduto come seme. Compra i semi e piantali; non serve nessun incrocio.",
+    "neverBred": "Per questo colore non è ancora registrato alcun incrocio.",
+    "howTitle": "Come ottenerlo",
+    "makesTitle": "Cosa crea con gli altri colori",
+    "chartLink": "Vedi la tabella completa degli incroci",
+    "step": "Passo {number}"
+  },
   "shopStock": {
+    "overview": "{count, plural, one {# oggetto} other {# oggetti}} su {shelves, plural, one {# scaffale} other {# scaffali}}.",
+    "itemCount": "{count, plural, one {# oggetto} other {# oggetti}}",
+    "overviewPrices": "I prezzi vanno da {range}.",
+    "jump": "Scaffali di questo negozio",
+    "prices": "Prezzi: {range}",
+    "priceRange": "Da {min} a {max} {currency}",
+    "singlePrice": "{price} {currency}",
+    "keeperSummary": "{name} vende {count, plural, one {# oggetto} other {# oggetti}} da {range}.",
+    "seeShop": "Vedi tutto ciò che vende {name}",
+    "searchLabel": "Cerca nelle scorte di questo negozio",
     "searchPlaceholder": "Cerca oggetti",
     "shelfLabel": "Scaffale",
     "allShelves": "Tutti gli scaffali",
     "sortLabel": "Ordina",
+    "sortShelf": "Ordine degli scaffali",
+    "sortLow": "Prezzo, dal più basso al più alto",
+    "sortHigh": "Prezzo, dal più alto al più basso",
+    "sortName": "Nome, dalla A alla Z",
     "currencyLabel": "Valuta",
     "allCurrencies": "Tutte le valute",
     "limitedOnly": "Solo offerte a tempo",
+    "limitedTag": "Tempo limitato",
+    "fromLevel": "Dal livello negozio {level}",
     "viewLabel": "Visualizzazione",
     "viewGrid": "Griglia",
     "viewList": "Elenco",
-    "clear": "Cancella filtri"
+    "results": "{shown} su {total} oggetti",
+    "pricesIn": "Prezzi in {currency}",
+    "clear": "Cancella filtri",
+    "noMatches": "Nessun oggetto corrisponde a questi filtri.",
+    "showMore": "Mostra altri {count}"
   },
   "beatBoogie": {
-    "guideLink": "Guida a Beat Boogie: quale canzone scegliere",
+    "metaTitle": "Sfida a tutto ritmo: canzoni, punteggi dei gradi e ricompense della Gelatina del Bazar",
+    "metaDescription": "Ogni canzone di Sfida a tutto ritmo con il suo tempo e le note per ogni difficoltà, il punteggio necessario per ogni grado, il punteggio di squadra per ogni passo della Gelatina del Bazar e il limite giornaliero.",
+    "title": "Sfida a tutto ritmo",
+    "parent": "Bazar Galattico",
+    "guideLink": "Guida a Sfida a tutto ritmo: quale canzone scegliere",
+    "hostLink": "Aleo, il presentatore",
+    "jellyLink": "Gelatina del Bazar",
+    "kioskLink": "Chiosco dei Premi",
+    "jump": "Vai a una parte della pagina",
+    "songs": "Canzoni",
+    "ranks": "Punteggio necessario per ogni grado",
+    "notesAt": "Note {difficulty}",
+    "unavailable": "I numeri di Sfida a tutto ritmo non sono disponibili in questo momento.",
     "pickerTitle": "Scegli una canzone e una difficoltà",
     "songLabel": "Brano",
     "difficultyLabel": "Difficoltà",
-    "jellyTitle": "Punteggio di squadra per ogni passo del Bazaar Jelly",
-    "tablesTitle": "Tutte le tabelle"
+    "jellyTitle": "Punteggio di squadra per ogni passo del Gelatina del Bazar",
+    "tablesTitle": "Tutte le tabelle",
+    "related": "Altro su Sfida a tutto ritmo",
+    "earnsLink": "Sfida a tutto ritmo paga la Gelatina del Bazar in base al punteggio di squadra",
+    "fromDailies": "Sfida a tutto ritmo: canzoni, punteggi dei gradi e passi della Gelatina del Bazar"
   },
-  "neighborRules": {
-    "picker": {
-      "prompt": "Cosa stai per fare?",
-      "idle": "Scegli un'attività per vedere chi portare",
-      "empty": "Nessun vicino ha ancora una valutazione per {skill}.",
-      "compare": "Confronta tutti i vicini e le galassie: Pianificatore di vicini",
-      "giftLead": "Cerchi un regalo? Apri Cerca-regali"
-    },
-    "bond": "Livelli di Legame",
-    "services": "Servizi",
-    "haggleLegend": "Direzione della trattativa",
-    "haggleBuying": "Acquisto",
-    "haggleSelling": "Vendita",
-    "keepsakesReactions": "Regali commemorativi e reazioni",
-    "jumpLetters": "Lettere",
-    "homeRequests": "Richieste di arredo della casa",
-    "houseRequestsLead": "Ogni vicino chiede un pezzo per arredare la sua casa. Compralo da Glenn, crealo al banco da lavoro e consegnalo.",
-    "houseColNeighbor": "Vicino",
-    "houseColBuy": "Compra da Glenn",
-    "houseColCraft": "Crea al banco da lavoro",
-    "showAll": "Mostra tutti i {count}",
-    "showFewer": "Mostra meno",
-    "starCount": "{count, plural, one {# stella} other {# stelle}}"
+  "rulesJump": {
+    "dyeing": "Come funziona la tintura dei mobili",
+    "groundDecals": "Decorazioni a terra",
+    "archiboos": "Come funzionano gli Archiboo",
+    "chefLevels": "Livelli di cucina e cosa sbloccano",
+    "proficiency": "Competenza sui piatti",
+    "cookware": "Utensili da cucina",
+    "miracleFeasts": "Banchetti miracolosi",
+    "mealEffects": "Effetti dei pasti"
+  },
+  "cookingRules": {
+    "levelsLead": "Il tuo Livello di Cucina sale man mano che scopri e cucini piatti, e ogni livello sblocca altri piatti da scoprire.",
+    "levelsLink": "Vedi ogni piatto per Livello di Cucina",
+    "proficiencyLead": "Ogni piatto ha una sua competenza. Cresce mentre cucini quel piatto, alza il prezzo di vendita e la probabilità di un piatto da 2 stelle, e abbassa la probabilità di un piatto fallito.",
+    "cookwareLead": "Ogni utensile da cucina prepara i propri tipi di piatto.",
+    "categoriesTitle": "Categorie dei piatti",
+    "categoriesLead": "Tutti i {count} piatti, raggruppati per categoria.",
+    "categoryColumn": "Categoria",
+    "dishesColumn": "Piatti",
+    "feastsLead": "Ogni tipo di piatto ha un Banchetto miracoloso, un risultato raro della cottura di quel tipo a Livello di Cucina 4 o superiore. Si vende a un prezzo fisso.",
+    "chanceTitle": "Probabilità del Banchetto miracoloso per Livello di Cucina ({count} righe)",
+    "chanceLead": "Sono i numeri grezzi del gioco, quindi confrontali tra loro invece di leggerli come percentuali.",
+    "effectsLead": "Alcuni pasti danno un effetto quando li mangi. Ogni pagina di piatto elenca il proprio effetto e la propria probabilità."
+  },
+  "furnitureDyeing": {
+    "title": "Come funziona la tintura dei mobili",
+    "setsTitle": "Ogni pezzo tingibile, per set ({count} pezzi)"
+  },
+  "archiboos": {
+    "title": "Colori degli Archibù e stato giornaliero",
+    "lead": "Ogni colore di Archibù compare mentre fai certe attività, e gli Archibù di una giornata si esauriscono dopo che ne è comparso un numero stabilito."
+  },
+  "groundDecals": {
+    "title": "Decorazioni a terra ({count})",
+    "lead": "Ogni decorazione a terra per set, con i mobili che compri per sbloccarla. Alcune sono disponibili di default."
+  },
+  "achievements": {
+    "title": "Obiettivi",
+    "pageTitle": "Obiettivi: ogni traguardo, livello e ricompensa in punti",
+    "lead": "Ogni obiettivo di Petit Planet per gruppo, con il traguardo, quanto serve per ogni livello e i punti che paga, oltre a ogni titolo e a come si ottiene.",
+    "sections": "Gruppi",
+    "tiers": "Livelli",
+    "tierLine": "Livello {tier}: {count} per {points} punti",
+    "unavailable": "L'elenco degli obiettivi non è disponibile in questo momento. Riprova tra un momento.",
+    "titlesTitle": "Titoli",
+    "titlesLead": "I titoli dei giocatori e il modo in cui il gioco dice di ottenerli. Alcuni titoli sono anche ricompense in altre pagine, come l'Albero di Lua.",
+    "titlesSummary": "Mostra tutti i {count} titoli",
+    "totalPoints": "Punti totali"
   },
   "starsea": {
     "jump": "In questa pagina",
+    "pageTitle": "Mare Stellare: mappa del viaggio, ogni isoletta, pianeti e compagni",
+    "lead": "Pianifica un Viaggio nel Mare Stellare in un solo posto: le mappe delle zone, ogni isoletta e ciò che puoi raccogliere, i Vicini che puoi incontrare sulle isolette di incontro, in cosa differiscono Hexia e Taffeh e quali Vicini portare con te.",
+    "sections": "Sezioni di questa pagina",
+    "mapTitle": "Mappa del viaggio",
+    "fullScreen": "Apri la mappa a schermo intero",
+    "planetsTitle": "Pianeti",
+    "planetsLead": "Apri un pianeta per il suo bioma, come raggiungerlo e cosa ci vive.",
+    "zonesTitle": "Isolette per zona",
+    "encountersChip": "Incontri",
+    "encountersLead": "Piccole isolette dove puoi incontrare un Vicino durante il viaggio.",
+    "kindsTitle": "Cosa dà ciascun tipo di isoletta",
+    "kindsChip": "Ricompense",
+    "kindsLead": "Ogni isoletta è un tipo di luogo. Per ogni tipo: le specialità locali (fiori, alberi, minerali e colture) delle sue isolette e quali isolette sono.",
+    "kindColumn": "Tipo",
+    "kindIslets": "Isolette",
+    "kindSpecialties": "Specialità locali",
+    "kindCreatures": "Creature in evidenza diverse",
+    "comparisonChip": "Hexia e Taffeh",
+    "companionsChip": "Compagni per abilità",
+    "skillColumn": "Abilità",
+    "companionsNote": "La pagina di ogni Vicino elenca le sue abilità di viaggio e la frase che dice quando lo scegli.",
+    "comparisonLead": "Cosa differisce tra le due galassie di partenza, Hexia e Taffeh: la schermata di scelta del pianeta, quali stelle dei Vicini compaiono in ciascuna e le creature native di un pianeta o della sua zona di isolette del Mare Stellare. Le creature indicate come Tutte le regioni, e quelle che si trovano solo sulle isolette della Stagione della neve, sono comuni alle due galassie.",
     "leadShort": "Scegli una zona, tocca un'isoletta e scopri cosa puoi raccogliere lì e chi portare con te.",
     "jumpIslets": "Isolette",
     "jumpKinds": "Tipi di isoletta"
-  },
-  "homeIntro": {
-    "heroName": "Miracle Parade, wiki e database di Petit Planet",
-    "heroLine": "Un angolo accogliente del <gold>Mare Stellare</gold> per i giocatori di Petit Planet",
-    "heroLede": "Tutti i Vicini, le ricette, le creature e i mobili sono raccolti in un unico posto, con guide e strumenti per far fiorire il tuo pianeta. <link>Scopri di più su Miracle Parade</link>",
-    "oneLine": "Un angolo accogliente del Mare Stellare per i giocatori di Petit Planet, dove tutti i Vicini, le ricette, le creature e i mobili sono raccolti in un unico posto, con guide e strumenti per far fiorire il tuo pianeta. <link>Scopri di più su Miracle Parade</link>"
-  },
-  "rulesJump": {
-    "archiboos": "Come funzionano gli Archiboo"
   }
 }
