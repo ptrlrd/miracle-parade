@@ -64,10 +64,8 @@ export default function SearchTrigger({
         type="button"
         onClick={openHere}
         onKeyDown={typeHere}
-        aria-label={s.searchTriggerLong}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K"
-        data-hero-search=""
         className={cn(
           "group/search flex w-full max-w-[35rem] cursor-text items-stretch gap-2 text-left text-base",
           className,

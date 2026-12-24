@@ -104,7 +104,7 @@ describe("readManifest", () => {
   it("fills in every optional key", () => {
     const bare = readManifest({ body: { file: "body.glb" } });
     expect(bare).toEqual({
-      body: { file: "body.glb", segments: {}, always: [], skinMaterials: [], pose: [], handheldPose: [] },
+      body: { file: "body.glb", segments: {}, always: [], skinMaterials: [], pose: [], handheldPose: [], retarget: null },
       slots: [],
       pieces: {},
       sets: [],
@@ -115,6 +115,7 @@ describe("readManifest", () => {
       defaultHairColor: null,
       eyeColors: [],
       defaultEyeColor: null,
+      poses: [],
     });
     expect(resolveOutfit(bare as CharacterManifest, { pieces: { hair: 10 } })).toEqual({
       worn: [],

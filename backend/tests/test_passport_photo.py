@@ -323,3 +323,63 @@ def test_a_malformed_recipe_is_refused_and_nothing_is_stored(login, storage, bro
     assert with_recipe(member, broken).status_code == 422
     assert storage == []
     assert member.get(f"{BASE}/passport").json()["recipe"] is None
+
+
+NEIGHBOR_LOOK = {"pieces": {"top": 60372, "hair": 60386}, "skin": "1", "hair_color": "4"}
+NEIGHBOR_RECIPE = {**RECIPE, "who": "yunguo", "look": NEIGHBOR_LOOK}
+
+
+def test_a_neighbor_recipe_remembers_who_and_what_they_wear(login, storage, db):
+    member = login("member")
+    saved = with_recipe(member, NEIGHBOR_RECIPE)
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["recipe"] == NEIGHBOR_RECIPE
+    assert member.get(f"{BASE}/passport").json()["recipe"] == NEIGHBOR_RECIPE
+    stored = db.scalars(select(User).where(User.username == "member")).one()
+    assert stored.passport_recipe["who"] == "yunguo"
+    assert stored.passport_recipe["look"]["pieces"] == NEIGHBOR_LOOK["pieces"]
+
+
+def test_a_character_recipe_has_no_neighbor_keys(login, storage):
+    member = login("member")
+    recipe = with_recipe(member, RECIPE).json()["recipe"]
+    assert "who" not in recipe and "look" not in recipe
+
+
+def test_a_new_character_photo_replaces_a_neighbor_one(login, storage):
+    member = login("member")
+    with_recipe(member, NEIGHBOR_RECIPE)
+    assert with_recipe(member, RECIPE).json()["recipe"] == RECIPE
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        {**RECIPE, "who": "yunguo"},
+        {**RECIPE, "look": NEIGHBOR_LOOK},
+        {**NEIGHBOR_RECIPE, "who": "Yun Guo"},
+        {**NEIGHBOR_RECIPE, "who": "x"},
+        {**NEIGHBOR_RECIPE, "look": {"pieces": {"top": 0}}},
+        {**NEIGHBOR_RECIPE, "look": {"pieces": {"top; drop": 5}}},
+        {**NEIGHBOR_RECIPE, "look": {"pieces": {f"s{n}": 5 for n in range(200)}}},
+    ],
+)
+def test_a_malformed_neighbor_recipe_is_refused(login, storage, broken):
+    member = login("member")
+    assert with_recipe(member, broken).status_code == 422
+    assert storage == []
+
+
+def test_saving_details_or_a_character_keeps_the_neighbor_photo(login, storage, db, neighbors):
+    member = login("member")
+    with_recipe(member, NEIGHBOR_RECIPE)
+    before = member.get(f"{BASE}/passport").json()
+    set_player(member, name="Changed Name", server="asia")
+    saved = member.post("/api/auth/planet", json={"character": {"pieces": {"top": 60372}}})
+    assert saved.status_code == 200, saved.text
+    after = member.get(f"{BASE}/passport").json()
+    assert after["photo"] == before["photo"] != ""
+    assert after["recipe"] == NEIGHBOR_RECIPE
+    stored = db.scalars(select(User).where(User.username == "member")).one()
+    assert stored.planet["character"]["pieces"] == {"top": 60372}
+    assert stored.passport_recipe["who"] == "yunguo"

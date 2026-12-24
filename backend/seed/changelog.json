@@ -4,6 +4,209 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Undoing a UID import on the planet passport puts the UID box back too"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "The note about unsaved changes now says what happened: still trying, signed out before the save, or part of it refused"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Signing in on a browser someone else used now always loads your own planet, found marks and player details"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Pages of dishes with a Produce or Meat slot, such as Rare Claypot Medley, now say what the slot takes and the quality it needs"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Search ignores quotes around what you type, so \"calico koi\" finds the same as calico koi"
+        },
+        "href": "/search"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "The Type filter on Recipes lists Cooking first, then Crafting, in the same order as the switch above it"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "The home page has the search field in the top bar too, like every other page"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Recipes has a cooking list: add dishes or crafting items with Add to list, then see everything you still need to gather, with the amounts you already hold taken off, and copy it as text"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Dishes with a Produce/Meat slot, such as the Claypot Medley, Blend and Mixed Grill families and Carapulcra Stew, now accept vegetables, meat, fish, dairy, eggs and sea urchin as the slot allows, and Rare and Stellar ingredients show their quality in the Recipes picker"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "In the Recipes ingredient picker, a held Shrimp, Lobster, Crab, Shellfish or Sea Urchin now counts for Seafood dishes, and Freshwater or Saltwater Fish count for Fish dishes, grades included"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "When the ingredients you picked are used by recipes but you do not have enough of them yet, Recipes now says so instead of claiming nothing uses them"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Dressing your picture in My Look before you have a passport now shows your character on a preview card right away, with a prompt to add your name and save"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "On Recipes, pressing Cooking or Crafting in the ingredients panel filters the list at once, picking a Type moves the panel to the same side, and the panel title and button follow it"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Importing from your UID on the passport page now saves the passport and refreshes the card right away, with Undo to bring the old one back, and the unsaved notice also shows beside Save"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Best friends and a favorite Neighbor no longer drop off the passport card when their picture is missing, and Neighbors with no picture are not offered in the pickers"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Change outfit or pose on the passport page is a proper button everywhere, and the gap beside the card actions on mid-width screens is gone"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Search forgives small typos in names, so \"mosqito fish\" still finds Mosquitofish"
+        },
+        "href": "/search"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Search finds names whatever the spaces, hyphens, apostrophes and accents, so \"mosquito fish\" finds Mosquitofish and \"stirfry\" finds Veggie Stir-Fry"
+        },
+        "href": "/search"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "The Ingredients picker on Recipes now offers every fish and creature a dish accepts, and shrimp, lobster, crab, shellfish and sea urchin count as Seafood"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "Pressing Ctrl+F on a long list now loads every entry first, so your browser can find them all"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-23",
+        "title": {
+          "eng": "The passport page has a My Look button beside the card, and a neighbor or your character keeps its pose, camera angle and moment when you use it as the portrait"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-22",
+        "title": {
+          "eng": "Every islet on the Taffeh Zone T31 and Hexia Zone H83 maps is now where the game shows it, and so is the Taffeh Station"
+        },
+        "href": "/tools/starsea-voyage"
+      },
+      {
+        "date": "2026-12-22",
+        "title": {
+          "eng": "Dress a neighbor in My Look and use them as the portrait on your passport, with or without an account"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-22",
+        "title": {
+          "eng": "Passports made without an account now show your own character, and the downloaded picture always matches what you see"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-22",
+        "title": {
+          "eng": "Mark the star level and Radiant on each creature you have caught, see them on the Omnidex, and filter for the ones not at 3 stars yet"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-22",
+        "title": {
+          "eng": "Passports can show up to three hobbies, picked in order, in a strip at the bottom of the card"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-22",
+        "title": {
+          "eng": "Importing from your UID now brings in your crop market prices too, and they show on your passport until the next price change"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-22",
+        "title": {
+          "eng": "A page address that is a little off now takes you to the right page, and a page that cannot be found suggests close matches"
+        },
+        "href": "/guides"
+      },
+      {
+        "date": "2026-12-22",
+        "title": {
+          "eng": "The Outfit studio can now dress up and pose Neighbors and NPCs, and each of their pages links straight to it"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
         "date": "2026-12-22",
         "title": {
           "eng": "Craftable furniture shows what its materials sell for, and more item pages now list the shop and table rows that name them"

@@ -68,8 +68,8 @@ const card = (key: string, type: string, index: number): BrowseItem => ({
 
 const listed = recipes.map((each, at) => card(each.key, each.mode, at));
 const ids = (list: { id: string }[]) => list.map((each) => each.id.slice("recipe.".length));
-const cook = (held: Record<string, number>, items = listed, counting = false) =>
-  narrowByHeld(items, recipes, ingredients, { mode: "cooking", held, counting });
+const cook = (held: Record<string, number>, items = listed) =>
+  narrowByHeld(items, recipes, ingredients, { mode: "cooking", held });
 
 describe("narrowing the dish list by what is held", () => {
   it("lists dishes ready now before dishes one ingredient short", () => {
@@ -102,7 +102,7 @@ describe("narrowing the dish list by what is held", () => {
   it("combines with a filter already on the page", () => {
     const type = toggleFacet(defaultState(config), "type", "crafting");
     const filtered = applyState(listed, type, config).items;
-    expect(ids(narrowByHeld(filtered, recipes, ingredients, { mode: "crafting", held: { "crop.wood": 1 }, counting: false }).items)).toEqual(["chair"]);
+    expect(ids(narrowByHeld(filtered, recipes, ingredients, { mode: "crafting", held: { "crop.wood": 1 } }).items)).toEqual(["chair"]);
     expect(ids(cook({ "crop.flour": 1 }, filtered).items)).toEqual([]);
     const cooking = toggleFacet(defaultState(config), "type", "cooking");
     const narrowed = cook({ "crop.flour": 1, "crop.egg": 1 }, applyState(listed, cooking, config).items);
@@ -116,7 +116,7 @@ describe("narrowing the dish list by what is held", () => {
     const one = narrowByHeld([card("twin", "cooking", 9)], [twin], ingredients, {
       mode: "cooking",
       held: { "crop.flour": 1, "crop.egg": 1 },
-      counting: true,
+
     });
     expect(one.ready).toBe(0);
     expect(one.almost).toBe(1);
@@ -130,7 +130,7 @@ describe("quantities in the dish list", () => {
     needs: [{ options: ["crop.egg"], qty: 2 }, { options: ["crop.flour"], qty: 1 }],
   };
   const run = (held: Record<string, number>) =>
-    narrowByHeld([card("twin", "cooking", 9)], [twin], ingredients, { mode: "cooking", held, counting: true });
+    narrowByHeld([card("twin", "cooking", 9)], [twin], ingredients, { mode: "cooking", held });
 
   it("is ready only with enough of the ingredient", () => {
     expect(run({ "crop.egg": 2, "crop.flour": 1 }).ready).toBe(1);

@@ -35,6 +35,7 @@ export const SHELL_MESSAGES = [
   "sharePage",
   "shell",
   "site",
+  "stars",
   "theme",
   "weather",
   "wiki",

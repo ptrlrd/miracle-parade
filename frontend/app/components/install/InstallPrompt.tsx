@@ -44,7 +44,7 @@ export function InstallPrompt() {
   return (
     <aside
       aria-labelledby="install-title"
-      className="on-sheet fixed inset-x-3 bottom-[calc(var(--spacing-tabbar,4rem)+env(safe-area-inset-bottom)+0.75rem)] z-40 mx-auto max-w-md rounded-[1.5rem] border-4 border-sheet-border bg-sheet p-4 text-ink shadow-[0_8px_0_var(--edge)] lg:bottom-3 xl:hidden"
+      className="on-sheet fixed inset-x-3 bottom-[calc(var(--spacing-tabbar,4rem)+env(safe-area-inset-bottom)+0.75rem)] z-40 mx-auto max-w-md rounded-[1.5rem] border-4 border-sheet-border bg-sheet p-4 text-ink shadow-[0_8px_0_var(--edge)] lg:bottom-3 cook-lift-notice xl:hidden"
     >
       <div className="flex items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}

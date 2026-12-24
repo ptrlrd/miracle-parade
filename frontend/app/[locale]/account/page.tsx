@@ -32,4 +32,4 @@ async function Page() {
   );
 }
 
-export default withMessages(["biome", "browse", "catchRecords", "daily", "detail", "marketBoard", "passportMaker", "privacy", "profit", "shareCard", "studio", "tradeBoard", "uidImport"], Page);
+export default withMessages(["biome", "browse", "catchRecords", "daily", "detail", "marketBoard", "passportHobbies", "passportMaker", "passportPrices", "privacy", "profit", "shareCard", "studio", "tradeBoard", "uidImport"], Page);

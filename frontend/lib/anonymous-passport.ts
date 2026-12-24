@@ -7,6 +7,8 @@ import { PLANET_NAME_LIMIT, friendsFromPreview, planetFromPreview, playerFromPre
 import type { ImportField, UidPreview } from "@/lib/uid-import";
 import { cardThemeId, type CardThemeId } from "@/lib/share-card/card-themes";
 import { tidyText } from "@/lib/friend-card";
+import { pickableRefs } from "@/lib/neighbor-picture";
+import type { IndexEntry } from "@/lib/search-index";
 import { NEIGHBORS_MAX } from "@/lib/profile-details";
 
 export const PASSPORT_KEEP_DAYS = 30;
@@ -34,6 +36,7 @@ export interface PassportDraft {
   showUid: boolean;
   shape: "wide" | "tall";
   theme: CardThemeId;
+  activities: string[];
 }
 
 export const EMPTY_DRAFT: PassportDraft = {
@@ -47,6 +50,7 @@ export const EMPTY_DRAFT: PassportDraft = {
   showUid: false,
   shape: "wide",
   theme: "classic",
+  activities: [],
 };
 
 export type DraftCheck =
@@ -65,7 +69,22 @@ export function draftFromState(state: AnonymousPassportState): PassportDraft {
     showUid: state.showUid,
     shape: state.shape,
     theme: cardThemeId(state.theme),
+    activities: state.activities,
   };
+}
+
+export function draftChanged(state: AnonymousPassportState, draft: PassportDraft): boolean {
+  const saved = draftFromState(state);
+  return (
+    saved.name !== draft.name ||
+    saved.planetName !== draft.planetName ||
+    saved.uid !== draft.uid ||
+    saved.server !== draft.server ||
+    saved.starCode !== draft.starCode ||
+    saved.neighbor !== draft.neighbor ||
+    saved.friends.join() !== draft.friends.join() ||
+    saved.activities.join() !== draft.activities.join()
+  );
 }
 
 export function checkDraft(draft: PassportDraft, stored?: string | null): DraftCheck {
@@ -90,6 +109,7 @@ export function checkDraft(draft: PassportDraft, stored?: string | null): DraftC
       showUid: draft.showUid && checked.player.uid !== "",
       shape: draft.shape,
       theme: draft.theme,
+      activities: draft.activities,
     },
   };
 }
@@ -105,7 +125,20 @@ export function bodyFromState(
     showUid: state.showUid,
     shape: state.shape,
     theme: cardThemeId(state.theme),
+    activities: state.activities,
     ...changes,
+  };
+}
+
+export function withoutPictureless(
+  body: AnonymousPassportBody,
+  index: ReadonlyMap<string, IndexEntry> | null,
+): AnonymousPassportBody {
+  const [favorite = ""] = pickableRefs(body.player.neighbor ? [body.player.neighbor] : [], index);
+  return {
+    ...body,
+    player: { ...body.player, neighbor: favorite },
+    friends: pickableRefs(body.friends, index),
   };
 }
 
@@ -135,6 +168,10 @@ export function draftFromPreview(draft: PassportDraft, preview: UidPreview): Pas
     planetName: planetFromPreview(preview, draft.planetName, PLANET_NAME_LIMIT),
     friends: friends.length > 0 ? friends : draft.friends,
   };
+}
+
+export function draftBeforeImport(typed: PassportDraft, savedUid: string | undefined): PassportDraft {
+  return { ...typed, uid: savedUid ?? "" };
 }
 
 export function daysLeft(expiresAt: string, now: number): number {

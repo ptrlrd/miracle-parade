@@ -115,7 +115,7 @@ describe("listView", () => {
     expect(yes.items.map((card) => card.id)).toEqual(["critter.1", "critter.2", "critter.80"]);
     const no = listView(slim, ALL, parseState("found=no", config), config, "en", isFound);
     expect(no.matches).toBe(97);
-    expect(no.counts.found).toEqual({ yes: 3, no: 97 });
+    expect(no.counts.found).toEqual({ yes: 3, no: 97, notThree: 3 });
   });
 
   it("uses a small list straight from the page", () => {

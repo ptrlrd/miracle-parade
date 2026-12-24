@@ -18,6 +18,7 @@ export function Segmented<T extends string>({
   options,
   value,
   onChange,
+  onRepeat,
   disabled,
   className,
 }: {
@@ -26,6 +27,7 @@ export function Segmented<T extends string>({
   options: readonly SegmentOption<T>[];
   value: T;
   onChange: (value: T) => void;
+  onRepeat?: (value: T) => void;
   disabled?: boolean;
   className?: string;
 }) {
@@ -63,6 +65,9 @@ export function Segmented<T extends string>({
               value={option.value}
               checked={value === option.value}
               onChange={() => onChange(option.value)}
+              onClick={() => {
+                if (value === option.value) onRepeat?.(option.value);
+              }}
               aria-label={option.name}
               autoComplete="off"
               className="sr-only"

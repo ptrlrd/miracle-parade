@@ -9,15 +9,18 @@ import {
   echoQuery,
   dishFacts,
   findRecipes,
+  heldIsUsed,
   inMode,
   ingredientSection,
   sectionIngredients,
   matchRecipe,
   parseFinderState,
   setHeldQty,
+  typedAmount,
   toggleHeld,
   type FinderQuery,
   type FinderRecipe,
+  type RecipeNeed,
 } from "./recipe-finder";
 import type { Crop, Critter, Forage, Furniture, Recipe } from "@/types/game-data";
 
@@ -131,7 +134,7 @@ const byName = (name: string) => DATA.recipes.find((each) => each.name === name)
 const query = (patch: Partial<FinderQuery>): FinderQuery => ({
   mode: "cooking",
   held: {},
-  counting: false,
+
   chef: null,
   sort: "match",
   ...patch,
@@ -207,35 +210,34 @@ describe("building the finder", () => {
 });
 
 describe("matching", () => {
-  it("only asks whether an ingredient is held by default", () => {
-    expect(matchRecipe(byName("Plain Bread"), { [WHEAT.id]: 1 }, false).missing).toEqual([]);
-    const pie = matchRecipe(byName("Garden Pie"), { [WHEAT.id]: 1 }, false);
+  it("reports which slots are filled and which are missing", () => {
+    const pie = matchRecipe(byName("Garden Pie"), { [WHEAT.id]: 1 });
     expect(pie.met).toBe(1);
     expect(pie.missing).toEqual([{ need: byName("Garden Pie").needs[1], short: 1 }]);
-    expect(matchRecipe(byName("Garden Pie"), { [WHEAT.id]: 1, "name:flower": 1 }, false).missing).toEqual([]);
+    expect(matchRecipe(byName("Garden Pie"), { [WHEAT.id]: 1, "name:flower": 1 }).missing).toEqual([]);
   });
 
-  it("counts quantities when asked to", () => {
-    expect(matchRecipe(byName("Plain Bread"), { [WHEAT.id]: 1 }, true).missing).toEqual([
+  it("counts quantities", () => {
+    expect(matchRecipe(byName("Plain Bread"), { [WHEAT.id]: 1 }).missing).toEqual([
       { need: byName("Plain Bread").needs[0], short: 1 },
     ]);
-    expect(matchRecipe(byName("Plain Bread"), { [WHEAT.id]: 2 }, true).missing).toEqual([]);
-    expect(matchRecipe(byName("Harvest Chair"), { [WOOD.id]: 3, [STONE.id]: 2 }, true).missing).toEqual([
+    expect(matchRecipe(byName("Plain Bread"), { [WHEAT.id]: 2 }).missing).toEqual([]);
+    expect(matchRecipe(byName("Harvest Chair"), { [WOOD.id]: 3, [STONE.id]: 2 }).missing).toEqual([
       { need: byName("Harvest Chair").needs[0], short: 2 },
     ]);
   });
 
   it("does not spend one item on two slots", () => {
     const salad = byName("Petal Salad");
-    expect(matchRecipe(salad, { "name:flower": 1 }, true).missing).toHaveLength(1);
-    expect(matchRecipe(salad, { "name:flower": 2 }, true).missing).toEqual([]);
-    expect(matchRecipe(salad, { "name:flower": 1, "name:fruit": 1 }, true).missing).toEqual([]);
+    expect(matchRecipe(salad, { "name:flower": 1 }).missing).toHaveLength(1);
+    expect(matchRecipe(salad, { "name:flower": 2 }).missing).toEqual([]);
+    expect(matchRecipe(salad, { "name:flower": 1, "name:fruit": 1 }).missing).toEqual([]);
   });
 });
 
 describe("finding recipes", () => {
   it("splits what can be made now from what is one ingredient short", () => {
-    const found = findRecipes(DATA.recipes, query({ held: { [WHEAT.id]: 1 } }));
+    const found = findRecipes(DATA.recipes, query({ held: { [WHEAT.id]: 2 } }));
     expect(names(found.ready)).toEqual(["Plain Bread"]);
     expect(names(found.almost)).toEqual(["Garden Pie"]);
   });
@@ -248,14 +250,14 @@ describe("finding recipes", () => {
   it("keeps to the chosen kind of recipe", () => {
     const found = findRecipes(
       DATA.recipes,
-      query({ mode: "crafting", held: { [WOOD.id]: 1, [WHEAT.id]: 1 } }),
+      query({ mode: "crafting", held: { [WOOD.id]: 8, [STONE.id]: 1, [WHEAT.id]: 1 } }),
     );
     expect(names(found.ready)).toEqual(["Harvest Table"]);
     expect(names(found.almost)).toEqual(["Harvest Chair"]);
   });
 
   it("filters by chef level but keeps dishes with no level on record", () => {
-    const held = { [WHEAT.id]: 1, "name:flower": 1 };
+    const held = { [WHEAT.id]: 2, "name:flower": 2 };
     expect(names(findRecipes(DATA.recipes, query({ held })).ready)).toEqual([
       "Garden Pie",
       "Petal Salad",
@@ -268,7 +270,7 @@ describe("finding recipes", () => {
   });
 
   it("sorts by sell price, Strength or name", () => {
-    const held = { [WHEAT.id]: 1, "name:flower": 1 };
+    const held = { [WHEAT.id]: 2, "name:flower": 2 };
     const sorted = (sort: FinderQuery["sort"]) => names(findRecipes(DATA.recipes, query({ held, sort })).ready);
     expect(sorted("price")).toEqual(["Petal Salad", "Garden Pie", "Plain Bread"]);
     expect(sorted("strength")).toEqual(["Garden Pie", "Petal Salad", "Plain Bread"]);
@@ -286,7 +288,7 @@ describe("finding recipes with quantities", () => {
     needs: needs.map((need) => ({ options: [need.id], qty: need.qty })),
   });
   const run = (needs: { id: string; qty: number }[], held: Record<string, number>) =>
-    findRecipes([recipe(needs)], query({ held, counting: true }));
+    findRecipes([recipe(needs)], query({ held }));
 
   it("is ready only with at least the quantity every slot asks for", () => {
     expect(run([{ id: "a", qty: 2 }], { a: 1 }).ready).toHaveLength(0);
@@ -343,7 +345,7 @@ describe("what the visitor holds", () => {
   it("reads saved state and ignores anything broken", () => {
     expect(
       parseFinderState('{"held":{"a":2,"b":0,"c":"x"},"counting":true,"mode":"crafting","chef":5,"sort":"price"}'),
-    ).toEqual({ held: { a: 2 }, counting: true, mode: "crafting", chef: 5, sort: "price" });
+    ).toEqual({ held: { a: 2 }, mode: "crafting", chef: 5, sort: "price" });
     expect(parseFinderState('{"mode":"baking","sort":"luck","chef":-1}')).toEqual(EMPTY_FINDER);
     expect(parseFinderState("nope")).toEqual(EMPTY_FINDER);
     expect(parseFinderState(null)).toEqual(EMPTY_FINDER);
@@ -404,10 +406,10 @@ describe("held items against categories", () => {
     locale: "eng",
   });
   const groups = new Map(data.ingredients.map((each) => [each.key, each]));
-  const ready = (held: Record<string, number>, counting = false) =>
-    names(findRecipes(data.recipes, query({ held, counting, groups })).ready).sort();
-  const almost = (held: Record<string, number>, counting = false) =>
-    names(findRecipes(data.recipes, query({ held, counting, groups })).almost).sort();
+  const ready = (held: Record<string, number>) =>
+    names(findRecipes(data.recipes, query({ held, groups })).ready).sort();
+  const almost = (held: Record<string, number>) =>
+    names(findRecipes(data.recipes, query({ held, groups })).almost).sort();
 
   it("offers every item of a used category to pick", () => {
     expect(data.ingredients.map((each) => each.key)).toEqual(
@@ -416,36 +418,36 @@ describe("held items against categories", () => {
   });
 
   it("lets a held item fill a category slot it belongs to", () => {
-    expect(ready({ [APPLE.id]: 1 })).toEqual(["Fruit Duo", "Fruit Juice"]);
-    expect(ready({ [PEAR.id]: 1 })).toEqual(["Fruit Duo", "Fruit Juice"]);
+    expect(ready({ [APPLE.id]: 2 })).toEqual(["Fruit Duo", "Fruit Juice"]);
+    expect(ready({ [PEAR.id]: 2 })).toEqual(["Fruit Duo", "Fruit Juice"]);
     expect(ready({ [CARP.id]: 1, [GRAIN.id]: 1 })).toEqual(["Grilled Fish"]);
   });
 
   it("lets a held item fill a slot that names it, and its category too", () => {
-    expect(ready({ [APPLE.id]: 1, [GRAIN.id]: 1 })).toEqual(["Apple Tart", "Fruit Duo", "Fruit Juice"]);
-    expect(ready({ [PEAR.id]: 1, [GRAIN.id]: 1 })).toEqual(["Fruit Duo", "Fruit Juice"]);
+    expect(ready({ [APPLE.id]: 2, [GRAIN.id]: 1 })).toEqual(["Apple Tart", "Fruit Duo", "Fruit Juice"]);
+    expect(ready({ [PEAR.id]: 2, [GRAIN.id]: 1 })).toEqual(["Fruit Duo", "Fruit Juice"]);
   });
 
   it("does not let an item outside the category fill it", () => {
     expect(ready({ [ROSE.id]: 1 })).toEqual([]);
   });
 
-  it("needs two fruit items for two fruit slots when counting, and never spends one twice", () => {
-    expect(ready({ [APPLE.id]: 1 }, true)).toEqual(["Fruit Juice"]);
-    const duo = matchRecipe(data.recipes.find((each) => each.name === "Fruit Duo")!, { [APPLE.id]: 1 }, true, groups);
+  it("needs two fruit items for two fruit slots and never spends one twice", () => {
+    expect(ready({ [APPLE.id]: 1 })).toEqual(["Fruit Juice"]);
+    const duo = matchRecipe(data.recipes.find((each) => each.name === "Fruit Duo")!, { [APPLE.id]: 1 }, groups);
     expect(duo.missing.map((each) => each.short)).toEqual([1]);
-    expect(ready({ [APPLE.id]: 1, [PEAR.id]: 1 }, true)).toEqual(["Fruit Duo", "Fruit Juice"]);
-    expect(ready({ [APPLE.id]: 2 }, true)).toEqual(["Fruit Duo", "Fruit Juice"]);
+    expect(ready({ [APPLE.id]: 1, [PEAR.id]: 1 })).toEqual(["Fruit Duo", "Fruit Juice"]);
+    expect(ready({ [APPLE.id]: 2 })).toEqual(["Fruit Duo", "Fruit Juice"]);
   });
 
   it("reassigns items so a named slot and a category slot can share what is held", () => {
     const tart = dish("305", "Apple Fruit Tart", "Apple + Fruit");
     const both = buildRecipeFinder({ recipes: [tart], entities: [APPLE, PEAR], cooking: null, locale: "eng" });
     const held = { [APPLE.id]: 1, [PEAR.id]: 1 };
-    expect(findRecipes(both.recipes, query({ held, counting: true })).ready).toHaveLength(0);
+    expect(findRecipes(both.recipes, query({ held })).ready).toHaveLength(0);
     const lookup = new Map(both.ingredients.map((each) => [each.key, each]));
-    expect(findRecipes(both.recipes, query({ held, counting: true, groups: lookup })).ready).toHaveLength(1);
-    expect(findRecipes(both.recipes, query({ held: { [APPLE.id]: 1 }, counting: true, groups: lookup })).ready).toHaveLength(0);
+    expect(findRecipes(both.recipes, query({ held, groups: lookup })).ready).toHaveLength(1);
+    expect(findRecipes(both.recipes, query({ held: { [APPLE.id]: 1 }, groups: lookup })).ready).toHaveLength(0);
   });
 
   it("counts a rare slot only for an item known to be rare", () => {
@@ -576,7 +578,7 @@ describe("matching cost", () => {
       })),
     };
     const started = performance.now();
-    const match = matchRecipe(recipe, held, true);
+    const match = matchRecipe(recipe, held);
     expect(performance.now() - started).toBeLessThan(100);
     expect(match.missing.length).toBeGreaterThan(0);
   });
@@ -593,7 +595,7 @@ describe("matching cost", () => {
         { options: ["b"], accepts: ["b"], qty: 1 },
       ],
     };
-    expect(matchRecipe(recipe, { a: 1, b: 1 }, true).missing).toEqual([]);
+    expect(matchRecipe(recipe, { a: 1, b: 1 }).missing).toEqual([]);
   });
 });
 
@@ -655,5 +657,196 @@ describe("echoQuery", () => {
 
   it("leaves text of exactly the limit alone", () => {
     expect(echoQuery("a".repeat(40))).toBe("a".repeat(40));
+  });
+});
+
+describe("ingredients a dish accepts through a group", () => {
+  const CARP = carp();
+  const GRILL = dish("304", "Grilled Fish", "Fish + Wheat");
+  const CARP_CARD = recipe("120", "Inspo Card: Carp Statue", {
+    output: { kind: "furniture", id: CHAIR.id },
+    materials: [material(CARP as unknown as Forage, 2), material(WOOD, 1)],
+  });
+  const build = (recipes: Recipe[]) =>
+    buildRecipeFinder({ recipes, entities: [CARP, WOOD, WHEAT, CHAIR], cooking: null, locale: "eng" });
+
+  it("offers a fish a crafting recipe also uses when picking cooking ingredients, in either recipe order", () => {
+    for (const order of [[CARP_CARD, GRILL], [GRILL, CARP_CARD]]) {
+      const found = build(order).ingredients.find((each) => each.key === CARP.id)!;
+      expect(inMode(found, "cooking")).toBe(true);
+      expect(inMode(found, "crafting")).toBe(true);
+    }
+  });
+
+  it("never hides an ingredient a dish accepts by key or by group", () => {
+    for (const order of [[CARP_CARD, GRILL], [GRILL, CARP_CARD]]) {
+      const data = build(order);
+      const accepted = new Set(
+        data.recipes.filter((each) => each.mode === "cooking").flatMap((each) => each.needs.flatMap((need) => need.accepts ?? need.options)),
+      );
+      for (const item of data.ingredients) {
+        const taken = accepted.has(item.key) || (item.groups ?? []).some((group) => accepted.has(group));
+        if (taken) expect(inMode(item, "cooking"), item.name).toBe(true);
+      }
+    }
+  });
+
+  it("keeps a plain crafting material out of the cooking picker", () => {
+    const found = build([CARP_CARD, GRILL]).ingredients.find((each) => each.key === WOOD.id)!;
+    expect(inMode(found, "cooking")).toBe(false);
+  });
+
+  it("still lists an ingredient with no modes as a cooking ingredient", () => {
+    expect(inMode({}, "cooking")).toBe(true);
+    expect(inMode({}, "crafting")).toBe(false);
+  });
+});
+
+describe("seafood", () => {
+  const critter = (id: string, name: string, kind: string, rarity: 1 | 2 | 3 | 4 | 5 = 1): Critter => ({
+    ...carp(),
+    id: `critter.${id}`,
+    slug: name.toLowerCase().replace(/ /g, "-"),
+    catalogNo: Number(id),
+    name: { eng: name },
+    creatureClass: { eng: kind },
+    rarity: { value: rarity },
+  });
+  const CLAM = critter("40", "Clam", "Seafood");
+  const SHRIMP = critter("41", "Pink Shrimp", "Shrimp");
+  const RARE_CRAB = critter("42", "Gold Crab", "Crab", 2);
+  const URCHIN = critter("43", "Purple Urchin", "Sea Urchin");
+  const TUNA = critter("44", "Bluefin Tuna", "Saltwater Fish");
+  const STEAM = dish("320", "Steamed Seafood", "Seafood + Seafood");
+  const FEAST = dish("321", "Rare Seafood Plate", "Seafood (Rare)");
+  const SOUP = dish("322", "Fish Soup", "Fish");
+  const data = buildRecipeFinder({
+    recipes: [STEAM, FEAST, SOUP],
+    entities: [CLAM, SHRIMP, RARE_CRAB, URCHIN, TUNA],
+    cooking: null,
+    locale: "eng",
+  });
+  const groups = new Map(data.ingredients.map((each) => [each.key, each]));
+  const ready = (held: Record<string, number>) =>
+    names(findRecipes(data.recipes, query({ held, groups })).ready).sort();
+
+  it("lets shrimp, lobster, crab, shellfish and urchin fill a seafood slot", () => {
+    expect(ready({ [SHRIMP.id]: 2 })).toEqual(["Steamed Seafood"]);
+    expect(ready({ [URCHIN.id]: 2 })).toEqual(["Steamed Seafood"]);
+    expect(ready({ [CLAM.id]: 2 })).toEqual(["Steamed Seafood"]);
+  });
+
+  it("keeps the grade logic for a Rare seafood slot", () => {
+    expect(ready({ [RARE_CRAB.id]: 2 })).toEqual(["Rare Seafood Plate", "Steamed Seafood"]);
+    expect(ready({ [SHRIMP.id]: 1 })).not.toContain("Rare Seafood Plate");
+  });
+
+  it("counts two seafood items for two seafood slots", () => {
+    expect(ready({ [SHRIMP.id]: 1 })).toEqual([]);
+    expect(ready({ [SHRIMP.id]: 1, [URCHIN.id]: 1 })).toEqual(["Steamed Seafood"]);
+  });
+
+  it("does not count fish as seafood, and fish still count as fish", () => {
+    expect(ready({ [TUNA.id]: 1 })).toEqual(["Fish Soup"]);
+  });
+
+  it("offers every seafood creature in the picker", () => {
+    expect(data.ingredients.map((each) => each.key)).toEqual(
+      expect.arrayContaining([CLAM.id, SHRIMP.id, RARE_CRAB.id, URCHIN.id]),
+    );
+  });
+});
+
+
+describe("a held group counts for the wider groups it belongs to", () => {
+  const need = (name: string, grade?: string): RecipeNeed => {
+    const label = grade ? `${name} (${grade})` : name;
+    const level = grade === "rare" ? "#2" : grade === "stellar" ? "#3" : "";
+    return { options: [`name:${label}`], qty: 1, accepts: [`name:${label}`, `class:${name}${level}`] };
+  };
+  const dishFor = (id: string, needs: RecipeNeed[]): FinderRecipe => ({
+    key: id,
+    name: id,
+    mode: "cooking",
+    href: `/recipes/${id}`,
+    kind: "recipe",
+    needs,
+  });
+  const steamed = dishFor("Steamed Seafood", [need("seafood")]);
+  const poached = dishFor("Poached Fish", [need("fish")]);
+  const rareSeafood = dishFor("Rare Seafood Feast", [need("seafood", "rare")]);
+  const readyFor = (recipe: FinderRecipe, key: string) =>
+    matchRecipe(recipe, { [key]: 1 }).missing.length === 0;
+
+  it.each(["shrimp", "lobster", "crab", "shellfish", "sea urchin"])("%s counts for Seafood", (name) => {
+    expect(readyFor(steamed, `name:${name}`)).toBe(true);
+  });
+
+  it.each(["freshwater fish", "saltwater fish"])("%s counts for Fish", (name) => {
+    expect(readyFor(poached, `name:${name}`)).toBe(true);
+  });
+
+  it("keeps grades: Shrimp (Rare) fills Seafood (Rare) and Seafood, plain Shrimp does not fill Seafood (Rare)", () => {
+    expect(readyFor(rareSeafood, "name:shrimp (rare)")).toBe(true);
+    expect(readyFor(steamed, "name:shrimp (rare)")).toBe(true);
+    expect(readyFor(rareSeafood, "name:shrimp")).toBe(false);
+    expect(readyFor(rareSeafood, "class:shrimp#2")).toBe(true);
+  });
+
+  it("never works the other way round", () => {
+    const shrimpDish = dishFor("Shrimp Cocktail", [need("shrimp")]);
+    expect(readyFor(shrimpDish, "name:seafood")).toBe(false);
+    expect(readyFor(shrimpDish, "name:fish")).toBe(false);
+    expect(readyFor(poached, "name:shrimp")).toBe(false);
+    expect(readyFor(steamed, "name:fish")).toBe(false);
+  });
+
+  it("lists the dish when a held group is the only thing picked", () => {
+    const found = findRecipes([steamed, poached], query({ held: { "name:crab": 1 } }));
+    expect(names(found.ready)).toEqual(["Steamed Seafood"]);
+  });
+});
+
+describe("every ingredient offered in a mode is used by a recipe of that mode", () => {
+  it("is used by at least one recipe, and a recipe needing more than held is not a match", () => {
+    const data = build();
+    const groups = new Map(data.ingredients.map((each) => [each.key, each]));
+    for (const mode of ["cooking", "crafting"] as const) {
+      for (const item of data.ingredients.filter((each) => inMode(each, mode))) {
+        expect(heldIsUsed(data.recipes, { [item.key]: 1 }, mode, groups), `${mode}: ${item.name}`).toBe(true);
+      }
+    }
+  });
+
+  it("tells a recipe that needs more of a held item apart from one that does not use it", () => {
+    const daisy: FinderRecipe = {
+      key: "daisy",
+      name: "Potted Daisy",
+      mode: "crafting",
+      href: "/daisy",
+      kind: "recipe",
+      needs: [{ options: ["forage.1"], qty: 5 }],
+    };
+    expect(heldIsUsed([daisy], { "forage.1": 1 }, "crafting")).toBe(true);
+    expect(findRecipes([daisy], query({ mode: "crafting", held: { "forage.1": 1 } })).ready).toEqual([]);
+    expect(findRecipes([daisy], query({ mode: "crafting", held: { "forage.1": 5 } })).ready).toHaveLength(1);
+    expect(heldIsUsed([daisy], { "forage.2": 1 }, "crafting")).toBe(false);
+    expect(heldIsUsed([daisy], { "forage.1": 1 }, "cooking")).toBe(false);
+  });
+});
+
+describe("typing an amount", () => {
+  it("clamps to the largest amount instead of dropping digits", () => {
+    expect(typedAmount("100", 99)).toEqual({ text: "99", amount: 99 });
+    expect(typedAmount("250", 99)).toEqual({ text: "99", amount: 99 });
+    expect(typedAmount("1000", 999)).toEqual({ text: "999", amount: 999 });
+    expect(typedAmount("99", 99)).toEqual({ text: "99", amount: 99 });
+  });
+
+  it("keeps an empty box and a lone zero open while typing", () => {
+    expect(typedAmount("", 99)).toEqual({ text: "", amount: null });
+    expect(typedAmount("0", 99)).toEqual({ text: "0", amount: null });
+    expect(typedAmount("007", 99)).toEqual({ text: "7", amount: 7 });
+    expect(typedAmount("1a2", 99)).toEqual({ text: "12", amount: 12 });
   });
 });

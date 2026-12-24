@@ -2,6 +2,8 @@
 
 import { Suspense, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useUrlSearch } from "@/lib/use-url-search";
+import { useActualPath } from "@/lib/use-actual-path";
+import { switcherPath } from "@/lib/visible-path";
 import { useLocale, useTranslations } from "next-intl";
 import { HTML_LANG, LOCALE_NAMES, LOCALES, type Locale } from "@/i18n/locales";
 import { getPathname, usePathname } from "@/i18n/navigation";
@@ -118,9 +120,10 @@ function LocaleMenu({ pathname, className }: SwitcherProps & { pathname: string 
 }
 
 function CurrentPathMenu(props: SwitcherProps) {
-  const pathname = usePathname();
+  const actual = useActualPath();
+  const pathname = switcherPath(usePathname(), actual);
   const query = useUrlSearch();
-  return <LocaleMenu pathname={query ? `${pathname}?${query}` : pathname} {...props} />;
+  return <LocaleMenu key={actual} pathname={query ? `${pathname}?${query}` : pathname} {...props} />;
 }
 
 export default function LocaleSwitcher({ className = "inline-flex" }: SwitcherProps) {

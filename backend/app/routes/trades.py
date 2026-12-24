@@ -1,5 +1,5 @@
 import uuid
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
@@ -19,6 +19,7 @@ from app.deps import (
 )
 from app.services import market, notify, trades
 from app.services.editing import Actor, Forbidden
+from app.services.search_text import TypedQuery
 
 router = APIRouter(prefix="/api/editor/trades", tags=["trades"])
 
@@ -55,7 +56,7 @@ def listing(
     request: Request,
     kind: Kind | None = None,
     server: Server | None = None,
-    q: str | None = Query(None, max_length=80),
+    q: Annotated[TypedQuery | None, Query(max_length=80)] = None,
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     peer = request.client.host if request.client else "?"

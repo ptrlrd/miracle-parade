@@ -5,7 +5,7 @@ import { ArrowDownUp, Search, X } from "lucide-react";
 import { Select } from "@/app/components/ui";
 import { isOptional, knownPicks, type CharacterPiece, type CharacterSet } from "@/lib/character";
 import { cn } from "@/lib/cn";
-import { STUDIO_CATEGORIES, slotsOfCategory, type StudioCategory } from "@/lib/studio-categories";
+import { slotsOfCategory, visibleCategories, type StudioCategory } from "@/lib/studio-categories";
 import { wearsExactly } from "@/lib/studio-state";
 import {
   searchEntries,
@@ -122,7 +122,7 @@ function CountLabel({ children, hidden = false }: { children: ReactNode; hidden?
 }
 
 export function WardrobePanel({
-  tab,
+  tab: requestedTab,
   onTab,
   slot,
   onSlot,
@@ -140,7 +140,7 @@ export function WardrobePanel({
   panelRef?: RefObject<HTMLDivElement | null>;
   className?: string;
 }) {
-  const { manifest, wardrobe, sets, state } = useStudio();
+  const { manifest, wardrobe, sets, state, policy } = useStudio();
   const uid = useId();
   const ids = {
     tab: `${uid}tab`,
@@ -160,6 +160,7 @@ export function WardrobePanel({
   const bySlot = useMemo(() => {
     const groups = new Map<string, CharacterPiece[]>();
     for (const piece of Object.values(manifest.pieces)) {
+      if (piece.starter) continue;
       groups.set(piece.slot, [...(groups.get(piece.slot) ?? []), piece]);
     }
     return groups;
@@ -200,6 +201,12 @@ export function WardrobePanel({
   const isWorn = (entry: Entry) =>
     entry.set ? wearsExactly(manifest, state.look, entry.set) : entry.piece ? wornIds.has(entry.piece.id) : false;
   const sorted = (list: Entry[]) => sortEntries(list, sort, locale, isWorn);
+
+  const categories = useMemo(
+    () => visibleCategories(manifest, { appearance: policy.appearance, hideEmpty: policy.hideEmptyCategories }),
+    [manifest, policy],
+  );
+  const tab = categories.includes(requestedTab) ? requestedTab : (categories[0] ?? "sets");
 
   const categorySlots = tab === "sets" || tab === "appearance"
     ? []
@@ -366,7 +373,7 @@ export function WardrobePanel({
 
   const tabs = (
     <RovingTabs
-      items={STUDIO_CATEGORIES.map((id) => ({
+      items={categories.map((id) => ({
         id,
         label: (
           <>

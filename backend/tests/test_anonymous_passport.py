@@ -5,9 +5,11 @@ import pytest
 from sqlalchemy import select
 
 from app.config import get_settings
+from app.deps import write_limiter
 from app.models import AnonymousPassport, BlueprintCreator, User
 from app.services import anonymous_passport, uid_import
-from tests.test_market import BASE, TOKEN, open_market, post, stocked  # noqa: F401
+from app.services.importer import import_data
+from tests.test_market import BASE, TOKEN, grown, open_market, post, stocked  # noqa: F401
 from tests.test_market_passport import CROPS, neighbors  # noqa: F401
 from tests.test_passport_photo import portrait, storage  # noqa: F401
 from tests.test_uid_import import UID, Upstream, market, player, switched_on  # noqa: F401
@@ -253,6 +255,31 @@ def test_a_claim_keeps_the_account_photo_when_the_visitor_has_none(
     assert done.json()["photo"] == kept
 
 
+def test_a_photo_alone_does_not_stop_a_claim_and_survives_it(anon, login, db, neighbors, storage):
+    member = login("member")
+    kept = member.post(f"{BASE}/passport/photo", json={"data": portrait()}).json()["photo"]
+    token = make(anon).json()["token"]
+    done = member.post(f"{ANON}/claim", json={}, headers={TOKEN: token})
+    assert done.status_code == 200, done.text
+    assert done.json()["photo"] == kept
+    user = db.scalars(select(User).where(User.username == "member")).one()
+    assert user.planet["player"]["name"] == "Pip"
+
+
+def test_an_empty_account_claims_without_asking(anon, login, db, neighbors):
+    token = make(anon).json()["token"]
+    member = login("member")
+    assert member.post(f"{ANON}/claim", json={}, headers={TOKEN: token}).status_code == 200
+
+
+def test_a_photo_with_real_details_still_asks_before_a_claim(anon, login, db, neighbors, storage):
+    member = login("member")
+    member.post(f"{BASE}/passport/photo", json={"data": portrait()})
+    member.post("/api/auth/planet", json={"player": {"name": "Old Name"}})
+    token = make(anon).json()["token"]
+    assert member.post(f"{ANON}/claim", json={}, headers={TOKEN: token}).status_code == 409
+
+
 def test_a_claim_needs_an_account_and_a_passport(anon, login, neighbors):
     token = make(anon).json()["token"]
     assert anon.post(f"{ANON}/claim", json={}, headers={TOKEN: token}).status_code == 401
@@ -284,6 +311,27 @@ def test_visitors_may_import_a_player_with_stricter_limits(anon, market, monkeyp
     assert uid_import.ANONYMOUS_LOOKUPS_PER_MINUTE < uid_import.LOOKUPS_PER_MINUTE
 
 
+def test_a_refused_visitor_import_reports_the_longest_wait_and_is_not_counted(
+    anon, market, monkeypatch
+):
+    Upstream(monkeypatch, player())
+    monkeypatch.setattr(
+        uid_import, "ANONYMOUS_LOOKUPS_PER_HOUR", uid_import.ANONYMOUS_LOOKUPS_PER_MINUTE
+    )
+    base = "/api/editor/uid-import/anonymous"
+    sent = [anon.post(f"{base}/preview", json={"uid": UID}) for _ in range(3)]
+    assert [each.status_code for each in sent] == [200, 200, 200]
+    refused = [anon.post(f"{base}/preview", json={"uid": UID}) for _ in range(3)]
+    assert [each.status_code for each in refused] == [429, 429, 429]
+    assert all(int(each.headers["Retry-After"]) > 60 for each in refused)
+    counted = {
+        key: len(hits)
+        for key, hits in write_limiter._hits.items()
+        if key.startswith("uid-import-anon") and not key.endswith("total")
+    }
+    assert set(counted.values()) == {3}
+
+
 def test_visitor_imports_can_be_switched_off_alone(anon, login, market, monkeypatch):
     upstream = Upstream(monkeypatch, player())
     monkeypatch.setattr(get_settings(), "uid_import_anonymous_enabled", False)
@@ -306,3 +354,72 @@ def test_visitor_imports_are_checked(anon, market, monkeypatch):
     assert upstream.calls == []
     monkeypatch.setattr(get_settings(), "uid_import_enabled", False)
     assert anon.post(f"{base}/preview", json={"uid": UID}).status_code == 503
+
+
+def test_a_frame_is_kept_without_any_picture_or_look(anon, db, neighbors):
+    first = make(anon, frame=True)
+    assert first.status_code == 200, first.text
+    passport = first.json()["passport"]
+    assert passport["frame"] is True and passport["look"] is None
+    row = db.scalars(select(AnonymousPassport)).one()
+    assert row.frame is True and row.look is None and row.photo == ""
+    assert card(anon, passport["token"])["frame"] is True
+
+
+def test_a_frame_stays_until_it_is_turned_off(anon, db, neighbors):
+    token = make(anon, frame=True).json()["token"]
+    kept = make(anon, token, theme="night")
+    assert kept.json()["passport"]["frame"] is True
+    off = make(anon, token, frame=False)
+    assert off.json()["passport"]["frame"] is False
+    assert card(anon, off.json()["passport"]["token"])["frame"] is False
+
+
+def test_a_frame_never_moves_to_the_account_on_a_claim(login, anon, db, neighbors):
+    made = make(anon, frame=True)
+    member = login("member")
+    claimed = member.post(f"{ANON}/claim", json={}, headers={TOKEN: made.json()["token"]})
+    assert claimed.status_code == 200, claimed.text
+    user = db.scalars(select(User).where(User.username == "member")).one()
+    assert user.passport_photo == "" and user.passport_recipe is None
+
+
+def test_a_neighbor_without_a_picture_stays_off_the_card(anon, db, neighbors):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [{**grown("neighbor.kookoo", "Kookoo"), "icon": "/art/kookoo.svg"}],
+            "datasets": {},
+        },
+    )
+    db.commit()
+    made = make(
+        anon,
+        player={**PLAYER, "neighbor": "neighbor.kookoo"},
+        friends=["neighbor.kookoo", "neighbor.mochi", "neighbor.heyu"],
+    )
+    assert made.status_code == 200, made.text
+    assert made.json()["passport"]["friends"] == [
+        "neighbor.kookoo",
+        "neighbor.mochi",
+        "neighbor.heyu",
+    ]
+    shown = card(anon, made.json()["passport"]["token"])
+    assert [friend["id"] for friend in shown["friends"]] == ["neighbor.mochi", "neighbor.heyu"]
+    assert shown["favorite"]["id"] == "neighbor.mochi"
+
+
+def test_clearing_the_look_keeps_everything_else(anon, db, neighbors):
+    first = make(anon).json()
+    row = db.scalars(select(AnonymousPassport)).one()
+    row.look = {"pieces": {"hair": "clothing.1"}}
+    db.commit()
+    kept = make(anon, first["token"], theme="night")
+    assert kept.status_code == 200, kept.text
+    db.expire_all()
+    assert db.scalars(select(AnonymousPassport)).one().look is not None
+    cleared = make(anon, first["token"], theme="night", clearLook=True)
+    assert cleared.status_code == 200, cleared.text
+    assert cleared.json()["passport"]["look"] is None
+    assert cleared.json()["passport"]["theme"] == "night"

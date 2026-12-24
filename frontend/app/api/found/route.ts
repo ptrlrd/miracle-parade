@@ -12,6 +12,7 @@ import {
 
 const MOST = 4000;
 const BATCH = 150;
+const CONTROL = /\p{Cc}/u;
 
 export interface FoundItem {
   id: string;
@@ -22,7 +23,7 @@ export interface FoundItem {
 }
 
 function refOf(id: unknown): EntityRef | null {
-  if (typeof id !== "string" || id.length > 80) return null;
+  if (typeof id !== "string" || id.length > 80 || CONTROL.test(id)) return null;
   const kind = id.split(".")[0] as EntityKind;
   return ENTITY_KINDS.includes(kind) ? { kind, id } : null;
 }

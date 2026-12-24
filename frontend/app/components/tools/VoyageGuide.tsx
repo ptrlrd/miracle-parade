@@ -36,7 +36,8 @@ import { TierInfoButton, TierInfoProvider } from "@/app/components/tools/VoyageT
 import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
 import { VOYAGE_ART_URL } from "@/lib/site";
-import { clipPath, hitAreas, placeLabels, squareAround } from "@/lib/voyage-hit";
+import { clipPath, fitLabels, hitAreas, measuredClashes, squareAround } from "@/lib/voyage-hit";
+import { labelNames } from "@/lib/voyage-names";
 import { hasMeasuredSpots } from "@/lib/voyage-spots";
 
 export interface VoyageThing {
@@ -396,6 +397,7 @@ function textMeasurer(face: string | null, fontPx: number): (text: string) => nu
   return (text) => context.measureText(text).width;
 }
 
+const MEASURE_SLACK = 1.07;
 const ZONE_BOX = "relative mx-auto w-full max-w-[46rem]";
 const ROOMY = "(min-width: 40rem)";
 const DEFAULT_WIDTH = 320;
@@ -459,31 +461,70 @@ function ZoneMap({
     document.fonts.ready.then(read);
   }, [box, zone.id]);
 
-  const placed = useMemo(() => {
+  const shown = useMemo(() => labelNames(zone.islets.map((islet) => islet.name)), [zone]);
+  const fit = useMemo(() => {
     const fontPx = roomy ? 15 : 13.5;
-    const metrics = {
+    const spots = zone.islets.flatMap((islet) =>
+      islet.spot
+        ? [{ id: islet.name, text: shown.get(islet.name) ?? islet.name, x: islet.spot[0], y: islet.spot[1] }]
+        : [],
+    );
+    return fitLabels(spots, width, height, {
       fontPx,
       iconPx: roomy ? 44 : 36,
+      stationPx: roomy ? 36 : 32,
       maxWidth: width * (roomy ? 0.2 : 0.26),
-      measure: textMeasurer(face, fontPx),
-    };
-    const spots = zone.islets.map((islet, at) => {
-      const fallback = SPOTS[at % SPOTS.length];
-      const [x, y] = islet.spot ?? [fallback[0] / 100, fallback[1] / 100];
-      return { id: islet.name, text: shortName(islet.name), x, y };
+      station: { x: zone.map.station[0] * width, y: zone.map.station[1] * height },
+      measureFor: (size) => {
+        const measure = textMeasurer(face, size);
+        return (text) => measure(text) * MEASURE_SLACK;
+      },
     });
-    const station = squareAround(
-      { x: zone.map.station[0] * width, y: zone.map.station[1] * height },
-      roomy ? 36 : 32,
+  }, [zone, shown, width, height, roomy, face]);
+  const placed = fit.placed;
+  const [crowded, setCrowded] = useState<{ fit: typeof fit; ids: ReadonlySet<string> } | null>(null);
+  const crowdedIds = crowded?.fit === fit ? crowded.ids : null;
+  useLayoutEffect(() => {
+    const element = box.current;
+    if (!element) return;
+    const origin = element.getBoundingClientRect();
+    const items = [...element.querySelectorAll<HTMLElement>("[data-label]")].flatMap((label) => {
+      const text = label.firstElementChild;
+      const id = label.dataset.label;
+      if (!text || !id || getComputedStyle(label).display === "none") return [];
+      const rect = text.getBoundingClientRect();
+      return [
+        {
+          id,
+          rect: {
+            left: rect.left - origin.left,
+            top: rect.top - origin.top,
+            right: rect.right - origin.left,
+            bottom: rect.bottom - origin.top,
+          },
+        },
+      ];
+    });
+    const ids = measuredClashes(
+      items,
+      fit.placed.map((item) => item.center),
+      fit.metrics.iconPx,
+      origin.width,
+      origin.height,
+      squareAround(
+        { x: zone.map.station[0] * origin.width, y: zone.map.station[1] * origin.height },
+        fit.stationPx,
+      ),
     );
-    return placeLabels(spots, width, height, metrics, [station]);
-  }, [zone, width, height, roomy, face]);
+    setCrowded({ fit, ids });
+  }, [fit, box, zone.map.station]);
   const areas = useMemo(() => hitAreas(placed), [placed]);
   const isletsByName = useMemo(
     () => new Map(zone.islets.map((islet) => [islet.name, islet])),
     [zone],
   );
-  const iconSize = roomy ? 44 : 36;
+  const unplaced = useMemo(() => zone.islets.filter((islet) => !islet.spot), [zone]);
+  const iconSize = fit.metrics.iconPx;
   const open = areas.find((area) => area.key === choosing) ?? null;
 
   useEffect(() => {
@@ -518,8 +559,10 @@ function ZoneMap({
           style={{
             left: `${zone.map.station[0] * 100}%`,
             top: `${zone.map.station[1] * 100}%`,
+            width: fit.stationPx,
+            height: fit.stationPx,
           }}
-          className="absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-highlight text-highlight-ink ring-[3px] ring-night-sea-ink/80 sm:size-9"
+          className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-highlight text-highlight-ink ring-[3px] ring-night-sea-ink/80"
         >
           <Anchor className="size-[60%]" strokeWidth={2.4} />
         </span>
@@ -528,7 +571,8 @@ function ZoneMap({
           if (!islet) return null;
           const active = picked === islet.name;
           const lit = [hot, focused].some((key) => key?.split("|").includes(spot.id));
-          const wraps = spot.label.bottom - spot.label.top > (roomy ? 15 : 13.5) * 1.6;
+          const wraps = spot.label.bottom - spot.label.top > fit.metrics.fontPx * 1.6;
+          const labelShown = !fit.hidden.has(spot.id) && !crowdedIds?.has(spot.id);
           return (
             <div
               key={islet.name}
@@ -563,15 +607,17 @@ function ZoneMap({
                 ) : null}
               </span>
               <span
-                data-label
+                data-label={spot.id}
                 style={{
                   left: spot.label.left,
                   top: spot.label.top,
                   width: spot.label.right - spot.label.left,
                   height: spot.label.bottom - spot.label.top,
+                  fontSize: fit.metrics.fontPx,
                 }}
                 className={cn(
-                  "absolute flex justify-center text-center font-display text-fine leading-[1.1] font-extrabold text-night-sea-ink [text-shadow:0_1px_3px_var(--night-sea),0_0_8px_var(--night-sea)] sm:text-small",
+                  "absolute flex justify-center text-center font-display leading-[1.1] font-extrabold text-night-sea-ink [text-shadow:0_1px_3px_var(--night-sea),0_0_8px_var(--night-sea)]",
+                  !labelShown && "hidden",
                   spot.side.startsWith("above")
                     ? "items-end"
                     : spot.side.startsWith("below")
@@ -580,7 +626,7 @@ function ZoneMap({
                   !wraps && "whitespace-nowrap",
                 )}
               >
-                <span className={cn("px-0.5", wraps && "line-clamp-2")}>{shortName(islet.name)}</span>
+                <span className={cn("px-0.5", wraps && "line-clamp-2")}>{shown.get(islet.name) ?? islet.name}</span>
               </span>
             </div>
           );
@@ -672,6 +718,37 @@ function ZoneMap({
           </div>
         )}
       </div>
+      {unplaced.length > 0 && (
+        <div className="relative mt-3 flex flex-col gap-1.5">
+          <p className="text-fine font-bold text-night-sea-muted">{t("unplaced")}</p>
+          <ul className="flex flex-wrap gap-1.5">
+            {unplaced.map((islet) => (
+              <li key={islet.name}>
+                <button
+                  type="button"
+                  aria-pressed={picked === islet.name}
+                  onClick={() => onPick(islet.name)}
+                  className={cn(
+                    "flex min-h-11 cursor-pointer items-center gap-1.5 rounded-tag px-2.5 text-small font-bold text-night-sea-ink ring-1 ring-night-sea-ink/40 transition-opacity duration-150",
+                    picked === islet.name && "bg-highlight text-highlight-ink ring-0",
+                    dimmed(islet) && "opacity-30",
+                  )}
+                >
+                  {islet.icon ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={`${VOYAGE_ART_URL}/${islet.icon}.png`}
+                      alt=""
+                      className="size-6 object-contain"
+                    />
+                  ) : null}
+                  {shortName(islet.name)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p className="relative mt-2 text-fine font-bold text-night-sea-muted">{note}</p>
     </div>
   );
@@ -741,7 +818,7 @@ export function VoyageGuide({
         )),
   );
   const chosen = shown.find((islet) => islet.name === picked) ?? shown[0] ?? null;
-  const hasMap = Boolean(VOYAGE_ART_URL && zone.map);
+  const hasMap = Boolean(VOYAGE_ART_URL && zone.map && hasMeasuredSpots(zone.id));
 
   function clearFilters() {
     setQuery("");
@@ -872,7 +949,7 @@ export function VoyageGuide({
     hasMap && zone.map ? (
       <ZoneMap
         zone={{ ...zone, map: zone.map }}
-        note={t(hasMeasuredSpots(zone.id) ? "measuredNote" : "schematic")}
+        note={t("measuredNote")}
         dimmed={(islet) => !shown.includes(islet)}
         picked={chosen?.name ?? null}
         onPick={pick}

@@ -187,6 +187,12 @@
     },
     "title": "Your account",
     "signIn": "Sign in",
+    "unsaved": "Your latest changes are not saved yet. We will send them when you are back online.",
+    "unsavedStopped": "Your latest changes are not saved. Reload the page to try again.",
+    "unsavedSignedOut": "You were signed out before your latest changes were saved. Sign in again on this browser to save them.",
+    "unsavedRefused": "Part of your latest changes could not be saved, so it was taken back.",
+    "unsavedProfile": "Your last profile change was not saved.",
+    "unsavedClose": "Close",
     "yours": "Your account, signed in as {name}",
     "open": "Sign in or open your account",
     "lead": "One account, through Discord. There is no separate registration: the first time you sign in, your account is made. You need one to track your planet, your neighbors and what you have found.",
@@ -845,6 +851,7 @@
     "home": "Back to home",
     "search": "Search the wiki",
     "waysOut": "Or try one of these",
+    "didYouMean": "Did you mean one of these?",
     "blueprints": "Back to MiniCorner"
   },
   "stubs": {
@@ -1060,6 +1067,7 @@
     "viewLine": "By planetoid",
     "foundYes": "Found",
     "foundNo": "Not found",
+    "foundNotThree": "Not 3 stars yet",
     "moreOptions": "{count} more",
     "fewerOptions": "Show fewer",
     "stationEmpty": "Nothing recorded here yet",
@@ -1213,7 +1221,8 @@
     "requestOption": {
       "potted": "Potted plant requests",
       "table": "Table requests"
-    }
+    },
+    "findLoading": "Loading every entry so your browser can search them all."
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1479,7 +1488,15 @@
     "markFound": "Mark {name} as found",
     "unmarkFound": "{name} is marked found. Remove the mark",
     "foundLabel": "found",
+    "threeStarsTally": "{count} of {found} at 3 stars",
     "planned": "Planned"
+  },
+  "stars": {
+    "group": "Star size and Radiant for {name}",
+    "level": "{count, plural, one {# star} other {# stars}}",
+    "radiant": "Radiant",
+    "none": "No stars",
+    "cycle": "{name}: {current}. Tap to change to {next}"
   },
   "editor": {
     "title": "Contribute",
@@ -2553,8 +2570,8 @@
       "map": "Map"
     },
     "chartNote": "A star chart of the zone, not a real map: the game places islets at random on every voyage. Tap an islet to see what is on it.",
-    "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them.",
     "measuredNote": "Islets are placed where they appear on the in-game zone map. Positions were measured by players and may be slightly off. Tap an islet to see what is on it.",
+    "unplaced": "Not pinned yet: we have not confirmed where these sit on the map.",
     "chooser": {
       "title": "Which islet?",
       "open": "Choose between {islets}"
@@ -2908,6 +2925,36 @@
       "close": "Close",
       "worn": "{count, plural, =1 {Imported # piece} other {Imported # pieces}}",
       "colors": "Skin, hair and eye colors stay the same."
+    },
+    "dress": {
+      "title": "Who are you dressing?",
+      "rowLabel": "Dressing",
+      "you": "You",
+      "lookFor": "Look for {name}",
+      "pieceFailed": "That piece did not load, so the previous look is still showing.",
+      "link": "Dress up {name} in My Look",
+      "shareIncludes": "The link holds the whole look for {name}. The clothes {name} starts out in are not counted.",
+      "sharePost": "Check out {name}’s outfit in My Look! #PetitPlanet {url}",
+      "sharePostCount": "Check out {name}’s outfit ({count, plural, one {# piece} other {# pieces}}) in My Look! #PetitPlanet {url}",
+      "shareReddit": "{name}’s outfit in My Look for Petit Planet"
+    },
+    "passport": {
+      "button": "Use on my passport",
+      "open": "Open my passport",
+      "done": "Done",
+      "saved": {
+        "title": "On your passport",
+        "body": "{name} is now the portrait on your passport."
+      },
+      "kept": {
+        "title": "Kept for your passport",
+        "body": "{name}, dressed like this, is your passport portrait in this browser. Nothing is uploaded: your card is drawn on this device."
+      },
+      "failed": {
+        "title": "Could not keep it",
+        "body": "This browser would not save the look, so your passport did not change."
+      },
+      "savedMine": "Your character is now the portrait on your passport."
     }
   },
   "look": {
@@ -3628,6 +3675,21 @@
       "note": "Today at the Greenmarket",
       "friends": "Best friends",
       "favorite": "Favorite neighbor",
+      "activities": {
+        "label": "Hobbies",
+        "decorating": "Decorating",
+        "blueprints": "Blueprints",
+        "farming": "Farming",
+        "flowerBreeding": "Flower breeding",
+        "bugCatching": "Bug catching",
+        "fishing": "Fishing",
+        "beachcombing": "Beachcombing",
+        "cooking": "Cooking",
+        "outfits": "Outfits",
+        "photography": "Photography",
+        "visitingFriends": "Visiting friends",
+        "bazaarGames": "Bazaar games"
+      },
       "anonymous": "A player",
       "domain": "miracleparade.com",
       "title": "Your Planet Passport",
@@ -3686,7 +3748,10 @@
           "off": "Photo uploads are not available right now.",
           "limit": "You have updated your photo a lot just now. Try again in a little while.",
           "failed": "Could not update the photo. Try again."
-        }
+        },
+        "leadNeighbor": "A picture of {name} that fills the portrait on your passport. It is kept on your account, so every listing you post uses it, including ones posted from Discord.",
+        "altNeighbor": "Passport photo of {name}",
+        "updateHintNeighbor": "Retakes the photo of {name} with the same outfit, pose, framing and background."
       },
       "booth": {
         "title": "Photo booth",
@@ -3723,11 +3788,17 @@
           "meadow": "Meadow",
           "snowfall": "Snowfall",
           "paper": "Pale paper"
-        }
+        },
+        "replaces": "This replaces your current passport photo.",
+        "whoLegend": "Who is in the photo",
+        "whoMe": "My character",
+        "leadNeighbor": "Turn, zoom and move {name} until the pose looks right. Everything inside the frame becomes your photo.",
+        "changeOutfit": "Change {name}'s outfit in My Look",
+        "limit": "You have updated your photo a lot just now. Try again in a little while."
       },
       "passport": {
         "title": "Your passport",
-        "lead": "Your Planet Passport is made from the details above: your in-game name, Star Code and best friends (the first one is the big picture), plus an optional photo of your 3D character. It updates when you edit them, and it shows your prices while you have a listing on the Market.",
+        "lead": "Your Planet Passport is made from the details above: your in-game name, Star Code and best friends (the first one is the big picture), plus an optional photo of your 3D character. It updates when you edit them, and it shows the market prices you import or list on the Market until the next price change.",
         "market": "Post on the Market",
         "friends": {
           "title": "Best friends",
@@ -3742,6 +3813,12 @@
         },
         "emptyLead": "Add your in-game name and Star Code above, and your passport shows up here.",
         "emptyAction": "Make my passport"
+      },
+      "dress": {
+        "button": "Dress your picture in My Look",
+        "change": "Change outfit or pose",
+        "note": "Use your own character or a neighbor as the portrait.",
+        "changeNote": "Opens the same outfit, pose and view in My Look."
       }
     },
     "report": {
@@ -4017,8 +4094,6 @@
     "clearSearch": "Clear search",
     "showMore": "Show {count} more",
     "picked": "{count, plural, =0 {Nothing picked yet} one {# picked} other {# picked}}",
-    "counting": "Count quantities",
-    "countingNote": "Set how many of each you hold. A recipe counts as ready only when you have enough for every slot. Saved in this browser only.",
     "private": "Saved in this browser only.",
     "clear": "Clear",
     "clearIngredients": "Clear ingredients",
@@ -4109,9 +4184,89 @@
       "hint": {
         "cooking": "Open the ingredients line to pick what you have, and see which dishes you can cook.",
         "crafting": "Open the materials line to pick what you have, and see what you can craft."
-      }
+      },
+      "titleCrafting": "What can I craft?",
+      "toggleCrafting": "Materials",
+      "noneAmount": "Recipes use what you picked, but you do not have enough of it yet. Raise the amount of an ingredient, or add more, to see what you can make."
     },
-    "added": "Added {name}"
+    "added": "Added {name}",
+    "gradeRare": "Rare",
+    "gradeStellar": "Stellar",
+    "needsGrade": "Needs a {grade} {name}. Your {held} is not {grade}.",
+    "gradeHigher": "Your {grade} {held} fills the {slot} slot. A higher quality ingredient can change which dish you cook."
+  },
+  "cookList": {
+    "add": "Add to list",
+    "inList": "In list",
+    "addLabel": "Add to list: {name}",
+    "inListLabel": "In list: {name}",
+    "columnList": "List",
+    "picked": "{count, plural, one {# recipe picked} other {# recipes picked}}",
+    "open": "See what you need",
+    "barLabel": "Your list",
+    "addAll": "{count, plural, one {Add # shown} other {Add all # shown}}",
+    "addAllFound": "{count, plural, one {Add # found recipe} other {Add all # found recipes}}",
+    "addAllUnfound": "{count, plural, one {Add # not found recipe} other {Add all # not found recipes}}",
+    "addedMany": "{count, plural, one {Added # recipe} other {Added # recipes}}",
+    "addedSome": "{added, plural, one {Added # recipe.} other {Added # recipes.}} {already, plural, one {# was already in your list.} other {# were already in your list.}}",
+    "cleared": "{count, plural, one {Cleared # recipe} other {Cleared # recipes}}",
+    "removed": "Removed {name}",
+    "undo": "Undo",
+    "announceAdded": "{name} added to your list. {count, plural, one {# picked.} other {# picked.}}",
+    "announceRemoved": "{name} removed from your list. {count, plural, one {# picked.} other {# picked.}}",
+    "titleCooking": "Your cooking list",
+    "titleCrafting": "Your crafting list",
+    "titleMixed": "Your list",
+    "close": "Close",
+    "summary": "{recipes, plural, one {# recipe.} other {# recipes.}} {things, plural, =0 {Nothing left to get.} one {# thing still to get.} other {# things still to get.}}",
+    "makingTotal": "Making {count} in all.",
+    "heldTaken": "{count, plural, one {Taken off: what you have of # ingredient.} other {Taken off: what you have of # ingredients.}}",
+    "heldChange": "Change",
+    "copy": "Copy list",
+    "copied": "Copied",
+    "copiedStatus": "List copied.",
+    "copyManual": "Select and copy this text.",
+    "clear": "Clear list",
+    "stillToGet": "Still to get",
+    "covered": "Already covered",
+    "coveredWord": "Covered",
+    "kindExact": "Specific items",
+    "kindAny": "Any of a kind",
+    "kindEither": "Either one",
+    "kindWide": "Your choice",
+    "sectionIngredients": "Ingredients",
+    "sectionMaterials": "Materials",
+    "any": "Any {name}",
+    "youHave": "You have {count}.",
+    "alsoCounts": "Also counts toward \"{line}\".",
+    "overlapNote": "Some items count toward more than one line, so you may need fewer than the lines add up to.",
+    "wideNote": "Almost anything works here. Use what you have.",
+    "wideNoteGraded": "Any {grade} one works.",
+    "recipes": "Your recipes ({count})",
+    "servingsLess": "Make {name} one time fewer",
+    "servingsMore": "Make {name} one time more",
+    "servingsInput": "Times to make {name}",
+    "remove": "Remove {name} from your list",
+    "showAll": "Show all {count}",
+    "unknownIngredients": "Ingredients not known yet",
+    "unknownMaterials": "Materials not known yet",
+    "notCounted": "{count, plural, one {Not counted: {names}. We do not know its ingredients yet.} other {Not counted: {names}. We do not know their ingredients yet.}}",
+    "gone": "{name} is no longer on the site",
+    "goneSummary": "{count, plural, one {# pick is no longer on the site.} other {# picks are no longer on the site.}}",
+    "loading": "Adding up what you need...",
+    "failed": "We could not load the ingredients. Your list is safe.",
+    "retry": "Try again",
+    "notSaved": "This browser is not saving your list. It will be gone when you close this page.",
+    "copyTitle": "{title} ({count, plural, one {# recipe} other {# recipes}})",
+    "copyRecipes": "Recipes",
+    "copyGrade": "{name} ({grade})"
+  },
+  "produceMeat": {
+    "produceMeat": "Produce or Meat",
+    "produceMeatRare": "Produce or Meat (Rare)",
+    "produceMeatStellar": "Produce or Meat (Stellar)",
+    "meatRare": "Meat (Rare)",
+    "meatStellar": "Meat (Stellar)"
   },
   "chefLevels": {
     "title": "Recipes by Chef Level",
@@ -4240,6 +4395,9 @@
     "ingredientsTitle": "Ingredients",
     "needsGrade": "This slot needs {grade} quality.",
     "unknownSlot": "The wiki does not list yet what counts as {name}.",
+    "takesProduceMeat": "Vegetables work here, and so do meat, eggs, milk, fish and sea urchin.",
+    "takesMeat": "Meat, eggs, milk, fish and sea urchin all work here.",
+    "takesGrade": "The ingredient must be {grade} quality.",
     "seeAll": "See all {count}",
     "relatedTitle": "Similar dishes",
     "atLeast": "These count for certain. The wiki does not list the rest yet.",
@@ -5000,7 +5158,7 @@
       },
       "portrait": {
         "title": "Pick a portrait",
-        "body": "Import from your UID to put your character on the card, or choose a favorite Neighbor. Sign in to pose your character in <look>My Look</look> and the photo booth."
+        "body": "Import from your UID to put your character on the card, or choose a favorite Neighbor. Sign in to pose your character in <look>My Look</look> and the photo booth. Or dress a Neighbor there and use them as your portrait."
       },
       "share": {
         "title": "Share it",
@@ -5011,7 +5169,7 @@
     "faq": {
       "shown": {
         "q": "What is on my passport?",
-        "a": "Your in-game name, Star Code, up to three best friends and a portrait. If you post prices on the Market, those show too."
+        "a": "Your in-game name, Star Code, up to three best friends and a portrait. If you post prices on the Market, those show too. The portrait can be your character or a Neighbor you dressed in My Look."
       },
       "account": {
         "q": "Do I need an account?",
@@ -5071,19 +5229,24 @@
       "notFound": "No player has that UID. Check the digits.",
       "slow": "That took too long. Press Import again in a minute.",
       "unavailable": "Import is not available right now. You can still enter your details by hand.",
-      "limited": "Please wait a minute, then press Import again.",
+      "limited": "Too many imports for now. Try again later, or enter your details by hand.",
+      "limitedMinute": "Please wait about a minute, then press Import again. You can also enter your details by hand.",
+      "limitedMinutes": "Please wait about {minutes, plural, one {# minute} other {# minutes}}, then press Import again. You can also enter your details by hand.",
+      "limitedDay": "You have reached today's import limit. Try again tomorrow, or enter your details by hand.",
       "off": "Importing from a UID is not available right now.",
       "nothing": "Nothing was found for that UID. You can still enter your details by hand."
-    }
+    },
+    "marketClosed": "Your crop market is closed, so there are no prices to import.",
+    "marketEmpty": "Your crop market has no crops right now, so there are no prices to import.",
+    "cardUpdated": "The card was updated.",
+    "cardNotUpdated": "The card was not updated. The imported values are still in the form; press Save to try again."
   },
   "passportMaker": {
     "title": "Make your passport",
-    "lead": "No account needed. Add your details, or import them from your UID, and your passport is ready to copy, download and share.",
     "hidden": "Your passport is hidden while we review reports about it. Nobody can see it until a moderator has looked at it.",
-    "keep": "It is saved under a private key kept in this browser and deleted {days} days after you last save it. Sign in with Discord any time to keep it on your account.",
     "fields": {
       "uid": "UID",
-      "uidHint": "Optional. Import fills in your name, server, best friends and your outfit.",
+      "uidHint": "Optional. Import fills in your name, server, best friends, market prices and your outfit.",
       "name": "In-game name",
       "planetName": "Planet name",
       "server": "Server",
@@ -5100,30 +5263,18 @@
     "errors": {
       "name": "Add your in-game name.",
       "uid": "A UID is 6 to 12 digits.",
-      "starCode": "Check the Star Code and the server.",
+      "starCode": "Check the Star Code and the server. It looks like USA-1234567908 and must start with your server's code.",
       "failed": "Could not save your passport. Try again in a moment.",
       "limited": "That is a lot of saves. Wait a minute and try again.",
       "limitedDay": "You have reached the limit for today. Try again tomorrow."
     },
     "save": "Save my passport",
     "saving": "Saving",
-    "saved": "Saved. Your passport is below.",
+    "saved": "Saved. Your passport is at the top of the page.",
     "yourCard": "Your passport",
     "expires": "{count, plural, =0 {Kept for less than a day after your last save.} one {Kept for 1 more day after your last save.} other {Kept for # more days after your last save.}}",
     "expiresFull": "Kept for {days} days after your last save.",
-    "character": {
-      "title": "Your character",
-      "loading": "Drawing your character",
-      "failed": "Could not draw your character just now. Reload the page to try again.",
-      "alt": "Your character in the default pose",
-      "none": "Import your player from your UID to see your character here.",
-      "uidMissing": "Add your UID above and save to use this.",
-      "linkNote": "The link and the image show your favorite Neighbor or first best friend as your portrait. Your character is drawn on this page.",
-      "linkNoteBare": "The link and the image show your name and Star Code. Add a favorite Neighbor or a best friend to give them a portrait. Your character is drawn on this page."
-    },
     "signIn": {
-      "pose": "Want to choose a pose, angle or background? Signing in unlocks the photo booth.",
-      "more": "It also keeps your passport on every device.",
       "button": "Sign in with Discord"
     },
     "delete": {
@@ -5145,8 +5296,56 @@
       "keep": "Not now",
       "done": "Moved. It is on your account now.",
       "friends": "Your best friends were not moved because your account has no in-game name yet.",
-      "failed": "Could not move it. Try again."
+      "failed": "Could not move it. Try again.",
+      "portrait": {
+        "title": "Neighbor portrait",
+        "body": "You dressed {name} for your passport on this device. Use them as your passport photo?",
+        "use": "Choose the framing",
+        "keep": "No thanks",
+        "done": "{name} is now your passport photo."
+      }
     }
+  },
+  "passportPrices": {
+    "title": "Market prices on your passport",
+    "lead": "These show on your passport until the next price change on your server. Edit or remove any before you save.",
+    "range": "{min} to {max}",
+    "removeShort": "Remove",
+    "remove": "Remove {crop}",
+    "badPrice": "{crop} sells for {min} to {max}. Fix the price, then save.",
+    "alsoList": "Also list these in the Market",
+    "listHint": "A Market listing is public and shows your Star Code. Leave this off to keep the prices on your passport only.",
+    "updateListing": "Also update my Market listing",
+    "updateHint": "You already have a Market listing. This replaces its crop prices with these and keeps the rest.",
+    "needsCode": "Add your Star Code and server to list these in the Market.",
+    "needServer": "Choose your server so the market prices can be saved.",
+    "saving": "Saving your market prices",
+    "saveFailed": "Your details were saved, but the market prices were not. Press Save to try again.",
+    "restoreFailed": "Your earlier market prices could not be put back. Check them, then press Save.",
+    "listFailed": "Your passport was saved, but the Market listing was not.",
+    "listed": "Listed in the Market.",
+    "cardShowsFirst": "The card shows the first {count} prices. Remove any to change which ones show.",
+    "listBlocked": "No Market listing was made. It needs a server, a Star Code and at least one valid price."
+  },
+  "passportStage": {
+    "actions": "Passport actions",
+    "uidNote": "Anyone with the image can read your UID.",
+    "unsaved": "You have unsaved changes. The picture updates when you save.",
+    "exampleCaption": "A made-up example. Your own passport replaces it when you save.",
+    "empty": "Fill in the form below and save. Your passport appears here and is kept in this browser for {days} days.",
+    "signInReason": "Sign in with Discord to pick a pose and keep your passport on every device.",
+    "formLead": "No account needed. Add your details, or import them from your UID.",
+    "linkNote": "The link opens the card without your character.",
+    "preparing": "Preparing your picture…",
+    "portrait": {
+      "title": "Card portrait",
+      "legend": "Who is on the card",
+      "me": "My character",
+      "note": "{name} is kept in this browser. The card picture is drawn here and never uploaded.",
+      "noteNew": "{name} is chosen. Save your passport below and your card shows them. The picture is drawn in this browser and never uploaded.",
+      "remove": "Remove {name}"
+    },
+    "previewUnsaved": "Preview only: this is the example card with your character on it. Add your name below and save to make it yours. Nothing is stored until you save."
   },
   "flowerPage": {
     "sold": "Sold as seed. Buy the seeds and plant them; no breeding needed.",
@@ -5288,5 +5487,12 @@
     "leadShort": "Pick a zone, tap an islet, and see what you can gather there and who to bring.",
     "jumpIslets": "Islets",
     "jumpKinds": "Islet kinds"
+  },
+  "passportHobbies": {
+    "count": "{count} of {max} picked.",
+    "full": "{count} of {max} picked. Remove one to pick another.",
+    "hint": "Pick up to {max}, in the order you want them on your card.",
+    "pickedAs": "{name}, number {position}",
+    "saveFailed": "Your details were saved, but your hobbies were not. Press Save to try again."
   }
 }

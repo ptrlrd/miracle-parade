@@ -79,7 +79,7 @@ async function BrowseContent({ segment, showcase, jump, below, showcaseOnly = fa
     },
   };
   return (
-    <PageMessages names={["browse", "recipeFinder"]}>
+    <PageMessages names={["browse", "recipeFinder", "cookList"]}>
       {!heading && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listed) }} />}
       <BrowseDirectory
         listing={listing}

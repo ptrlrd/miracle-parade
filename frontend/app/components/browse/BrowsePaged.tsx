@@ -42,7 +42,7 @@ async function PagedContent({ segment, params }: { segment: RouteSegment; params
   if (page > pages) notFound();
   const name = t(sectionTitleKey(segment));
   return (
-    <PageMessages names={["browse", "recipeFinder"]}>
+    <PageMessages names={["browse", "recipeFinder", "cookList"]}>
       <PageBand
         tone={SECTION_CLASS[segment]}
         title={t("browse.paging.heading", { name, page })}

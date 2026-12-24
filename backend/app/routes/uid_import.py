@@ -66,17 +66,23 @@ def anonymous_preview(
     if not uid_import.enabled() or not get_settings().uid_import_anonymous_enabled:
         raise uid_import.UidImportOff("Importing from a UID is switched off.")
     who = client_address(request)
-    write_limiter.check(f"uid-import-anon:{who}", uid_import.ANONYMOUS_LOOKUPS_PER_MINUTE)
-    write_limiter.check(
-        f"uid-import-anon-hour:{who}",
-        uid_import.ANONYMOUS_LOOKUPS_PER_HOUR,
-        window=uid_import.HOUR_SECONDS,
+    windows = (
+        (
+            f"uid-import-anon-day:{who}",
+            uid_import.ANONYMOUS_LOOKUPS_PER_DAY,
+            uid_import.DAY_SECONDS,
+        ),
+        (
+            f"uid-import-anon-hour:{who}",
+            uid_import.ANONYMOUS_LOOKUPS_PER_HOUR,
+            uid_import.HOUR_SECONDS,
+        ),
+        (f"uid-import-anon:{who}", uid_import.ANONYMOUS_LOOKUPS_PER_MINUTE, 60),
     )
-    write_limiter.check(
-        f"uid-import-anon-day:{who}",
-        uid_import.ANONYMOUS_LOOKUPS_PER_DAY,
-        window=uid_import.DAY_SECONDS,
-    )
+    for key, limit, window in windows:
+        write_limiter.check(key, limit, window=window, record=False)
+    for key, limit, window in windows:
+        write_limiter.check(key, limit, window=window)
 
     def count_lookup() -> None:
         write_limiter.check(

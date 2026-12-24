@@ -194,14 +194,16 @@ async function draw(input: CardInput, palette: Palette, icons: (HTMLImageElement
   const shift = (lines.length - 1) * layout.title.lineHeight - layout.title.lineHeight;
   const badgeY = layout.badge.y + shift;
   context.font = `800 27px ${palette.display}`;
-  const badgeWidth = context.measureText(input.countLabel).width + 40;
-  context.fillStyle = palette.action;
-  context.beginPath();
-  context.roundRect(layout.badge.x, badgeY, badgeWidth, layout.badge.height, layout.badge.height / 2);
-  context.fill();
-  context.fillStyle = palette.actionInk;
-  context.textBaseline = "middle";
-  context.fillText(input.countLabel, layout.badge.x + 20, badgeY + layout.badge.height / 2 + 1);
+  if (input.countLabel) {
+    const badgeWidth = context.measureText(input.countLabel).width + 40;
+    context.fillStyle = palette.action;
+    context.beginPath();
+    context.roundRect(layout.badge.x, badgeY, badgeWidth, layout.badge.height, layout.badge.height / 2);
+    context.fill();
+    context.fillStyle = palette.actionInk;
+    context.textBaseline = "middle";
+    context.fillText(input.countLabel, layout.badge.x + 20, badgeY + layout.badge.height / 2 + 1);
+  }
 
   const gridShift = shift;
   if (icons) {

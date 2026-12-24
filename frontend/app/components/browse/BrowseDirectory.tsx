@@ -16,6 +16,7 @@ import {
 import { flushSync } from "react-dom";
 import { FoundCount } from "@/app/components/found";
 import { useFoundMap, useFoundReady } from "@/app/components/found/found-store";
+import { useStarMap, useStarTally } from "@/app/components/found/stars-store";
 import { useCanTrack } from "@/app/components/account/tracking";
 import { useVisitorClock } from "@/app/components/home/clock";
 import { hourLabel } from "@/app/components/home/today";
@@ -33,9 +34,14 @@ import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { useBrowseIndex } from "./browse-index";
 import { useFinderData } from "./finder-index";
 import { CookPanel } from "./CookPanel";
+import { CookListAddAll } from "./CookListAddAll";
+import { CookListBar } from "./CookListBar";
 import { changeFinder, useFinder } from "@/app/components/tools/recipe-finder-store";
 import { clearHeld } from "@/app/components/tools/RecipePicker";
 import { hasHeld, narrowByHeld } from "@/lib/recipe-cook";
+import { gradeShortfall, gradeWarning } from "@/lib/finder-quality";
+import { shortKey } from "@/lib/profit";
+import { RECIPE_MODES, heldIsUsed } from "@/lib/recipe-finder";
 import { createSearchReporter } from "./search-report";
 import { countSearch } from "@/lib/pulse";
 import { canShowMore, listPhase, listView, nextShownCount, needsFullList } from "./browse-view";
@@ -58,14 +64,15 @@ import {
   HOUR_NOW,
   parseState,
   pickCategory,
-  pickFacet,
   pickTab,
+  switchSide,
   canonicalSearch,
   serializeState,
   setHour,
   setView,
   toggleFacet,
   toggleFound,
+  FOUND_LABEL,
 } from "./state";
 import type {
   BrowseCard,
@@ -197,10 +204,16 @@ function BrowseView({
 
   const foundMap = useFoundMap();
   const foundReady = useFoundReady();
+  const starMap = useStarMap();
   const canTrack = useCanTrack();
   const tracking = canTrack && !UNFOUND_SEGMENTS.includes(config.segment);
   const { index, failed, request } = useBrowseIndex(indexUrl);
   const finder = useFinder();
+  const side = cook ? state.facets[MODE_FACET] : undefined;
+  const chipSide = side?.length === 1 ? RECIPE_MODES.find((mode) => mode === side[0]) : undefined;
+  useEffect(() => {
+    if (chipSide && chipSide !== finder.mode) changeFinder(() => ({ mode: chipSide }));
+  }, [chipSide, finder.mode]);
   const anyHeld = cook !== undefined && Object.values(finder.held).some((qty) => qty > 0);
   const finderData = useFinderData(cook?.finderUrl ?? "");
   const requestFinder = finderData.request;
@@ -210,7 +223,7 @@ function BrowseView({
   useEffect(() => {
     if (anyHeld) loadFinder();
   }, [anyHeld, loadFinder]);
-  const needsIndex = needsFullList(listing, state, config, tracking || anyHeld);
+  const needsIndex = needsFullList(listing, state, config, tracking || anyHeld || cook !== undefined);
   const view = useMemo(
     () =>
       listView(
@@ -221,8 +234,9 @@ function BrowseView({
         lang,
         foundReady ? (id) => id in foundMap : undefined,
         clockHour,
+        (id) => starMap[id]?.level ?? 0,
       ),
-    [listing, index, state, config, lang, foundMap, foundReady, clockHour],
+    [listing, index, state, config, lang, foundMap, foundReady, clockHour, starMap],
   );
   const { everything, counts, total } = view;
   const picking =
@@ -233,27 +247,55 @@ function BrowseView({
         ? narrowByHeld(view.items, finderData.data.recipes, finderData.data.ingredients, {
             mode: finder.mode,
             held: finder.held,
-            counting: true,
           })
         : null,
     [picking, finderData.data, everything, view.items, finder.mode, finder.held],
   );
+  const onlyAmounts =
+    cooked !== null &&
+    cooked.items.length === 0 &&
+    finderData.data !== null &&
+    heldIsUsed(finderData.data.recipes, finder.held, finder.mode, new Map(finderData.data.ingredients.map((item) => [item.key, item])));
   const items = cooked ? cooked.items : view.items;
   const matches = cooked ? cooked.items.length : view.matches;
   const notes = useMemo(() => {
     if (!cooked || !finderData.data) return undefined;
+    const known = new Map(finderData.data.ingredients.map((item) => [item.key, item]));
     const names = new Map(finderData.data.ingredients.map((item) => [item.key, item.name]));
+    const recipes = new Map(finderData.data.recipes.map((recipe) => [recipe.key, recipe]));
+    const gradeWord = (grade: number) => rf(grade === 3 ? "gradeStellar" : "gradeRare");
     const notes = new Map<string, string[]>();
     for (const [id, missing] of cooked.missing) {
       notes.set(
         id,
-        missing.map(({ need }) =>
-          rf("missing", { name: need.options.map((key) => names.get(key) ?? key).join(rf("either")) }),
-        ),
+        missing.map(({ need }) => {
+          const shortfall = gradeShortfall(need, finder.held, known);
+          if (shortfall) {
+            return rf("needsGrade", {
+              grade: gradeWord(shortfall.grade),
+              name: shortfall.slots.join(rf("either")),
+              held: shortfall.held,
+            });
+          }
+          return rf("missing", { name: need.options.map((key) => names.get(key) ?? key).join(rf("either")) });
+        }),
       );
     }
+    for (const item of cooked.items) {
+      const recipe = recipes.get(shortKey(item.id));
+      const warning = recipe && !notes.has(item.id) ? gradeWarning(recipe, finder.held, known) : null;
+      if (warning) {
+        notes.set(item.id, [
+          rf("gradeHigher", {
+            grade: gradeWord(warning.grade),
+            held: warning.held,
+            slot: warning.slots.join(rf("either")),
+          }),
+        ]);
+      }
+    }
     return notes;
-  }, [cooked, finderData.data, rf]);
+  }, [cooked, finderData.data, finder.held, rf]);
   const phase = listPhase(needsIndex, everything, failed);
   const waiting = phase === "waiting";
   const reporter = useMemo(
@@ -265,20 +307,47 @@ function BrowseView({
     return reporter.cancel;
   }, [reporter, state.q, matches, phase]);
   const shownIds = useMemo(() => items.map((item) => item.id), [items]);
+  const allIds = useMemo(
+    () => (everything ?? []).filter((item) => !item.variant).map((item) => item.id),
+    [everything],
+  );
+  const starTally = useStarTally(allIds, foundMap);
+  const showStarTally = tracking && config.segment === "gallery" && foundReady && starTally.found > 0;
   const stateKey = serializeState(state, config);
   useEffect(() => {
     if (needsIndex) request();
   }, [needsIndex, request, stateKey]);
   const [loaded, setLoaded] = useState({ key: stateKey, count: CHUNK });
-  const count = loaded.key === stateKey ? loaded.count : CHUNK;
+  const [findAll, setFindAll] = useState(false);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const find = (event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "f";
+      if (!find && event.key !== "F3") return;
+      setFindAll(true);
+      if (!everything) request();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [everything, request]);
+  const count = findAll ? items.length : loaded.key === stateKey ? loaded.count : CHUNK;
   const visible = useMemo<BrowseCard[]>(() => items.slice(0, count), [items, count]);
   const available = items.length;
   const more = canShowMore(phase, count < matches);
+  const findLoading = findAll && phase === "waiting";
   const showMore = useCallback(() => {
     if (!everything) request();
     const next = nextShownCount(everything !== null, count, available);
     if (next !== null) setLoaded({ key: stateKey, count: next });
   }, [everything, request, available, stateKey, count, setLoaded]);
+  const listButton = cook !== undefined;
+  const siteKeys = useMemo(
+    () => (listButton && everything ? new Set(everything.map((item) => shortKey(item.id))) : null),
+    [listButton, everything],
+  );
+  const needCookList = useCallback(() => {
+    loadFinder();
+    request();
+  }, [loadFinder, request]);
   const sentinel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = sentinel.current;
@@ -339,7 +408,7 @@ function BrowseView({
   const searchInput = useRef<HTMLInputElement>(null);
 
   const onToggle = (facet: string, value: string) => commit(toggleFacet(state, facet, value));
-  const onFound = (value: "yes" | "no") => commit(toggleFound(state, value));
+  const onFound = (value: "yes" | "no" | "notThree") => commit(toggleFound(state, value));
   const onHour = (hour: HourFilter) => commit(setHour(state, hour));
   const onClearFacet = (facet: string) => commit(clearFacet(state, facet));
   const onClearAll = () => commit(clearFilters(state));
@@ -393,9 +462,15 @@ function BrowseView({
                 <h1>{title}</h1>
                 <p role="status" className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-small font-semibold text-muted">
                   <span>{countText}</span>
+                  {findLoading && <span className="sr-only">{bs("findLoading")}</span>}
                   {tracking && (
                     <span>
                       <FoundCount ids={shownIds} /> {plate("foundLabel")}
+                    </span>
+                  )}
+                  {showStarTally && (
+                    <span className="tabular-nums">
+                      {plate("threeStarsTally", { count: starTally.threeStars, found: starTally.found })}
                     </span>
                   )}
                 </p>
@@ -450,7 +525,7 @@ function BrowseView({
             openByDefault={cook.open}
             picked={picking || (anyHeld && finderData.data === null)}
             summary={cooked ? { ready: cooked.ready, almost: cooked.almost } : null}
-            onMode={(mode) => commit(pickFacet(state, MODE_FACET, mode))}
+            onMode={(mode) => commit(switchSide(state, MODE_FACET, mode, everything))}
             onClear={onClearCook}
             onRetry={finderData.request}
             onOpen={loadFinder}
@@ -574,8 +649,8 @@ function BrowseView({
             {state.found !== "all" && (
               <li className="lg:hidden">
                 <ActiveChip
-                  label={bs(state.found === "yes" ? "foundYes" : "foundNo")}
-                  onRemove={() => onFound(state.found as "yes" | "no")}
+                  label={bs(FOUND_LABEL[state.found])}
+                  onRemove={() => onFound(state.found as "yes" | "no" | "notThree")}
                 />
               </li>
             )}
@@ -601,7 +676,7 @@ function BrowseView({
         {showcaseOnly ? null : empty ? (
           <div className="panel flex flex-col items-start gap-2 py-6">
             <h2 className="text-subhead">{bs("emptyTitle")}</h2>
-            <p>{cooked ? rf("cook.noneBody") : bs("emptyBody")}</p>
+            <p>{cooked ? rf(onlyAmounts ? "cook.noneAmount" : "cook.noneBody") : bs("emptyBody")}</p>
             <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
               {filtered && (
                 <Button variant="primary" onClick={onClearAll}>
@@ -630,6 +705,7 @@ function BrowseView({
             aria-busy={waiting}
             className={cn("flex scroll-mt-20 flex-col gap-4 transition-opacity", waiting && "opacity-60")}
           >
+            {listButton && <CookListAddAll items={items} count={matches} ready={everything !== null} found={state.found} />}
             <LinkPreviewContext value={linkHandlersFor}>
               {groups ? (
                 groups.map((group, at) => (
@@ -652,6 +728,7 @@ function BrowseView({
                         onSort={onSortField}
                         notes={notes}
                         phoneFrom={phoneLimit === null ? undefined : phoneLimit - groupStarts[at]}
+                        listButton={listButton}
                       />
                     ) : (
                       <BrowseGrid
@@ -660,6 +737,7 @@ function BrowseView({
                         handlersFor={handlersFor}
                         notes={notes}
                         phoneFrom={phoneLimit === null ? undefined : phoneLimit - groupStarts[at]}
+                        listButton={listButton}
                       />
                     )}
                   </section>
@@ -673,6 +751,7 @@ function BrowseView({
                   onSort={onSortField}
                   notes={notes}
                   phoneFrom={phoneLimit ?? undefined}
+                  listButton={listButton}
                 />
               ) : config.layout === "line" ? (
                 <StarseaLine items={visible} config={config} handlersFor={handlersFor} />
@@ -683,6 +762,7 @@ function BrowseView({
                   handlersFor={handlersFor}
                   notes={notes}
                   phoneFrom={phoneLimit ?? undefined}
+                  listButton={listButton}
                 />
               )}
               {phoneMore && (
@@ -759,6 +839,15 @@ function BrowseView({
       </dialog>
 
       <HoverPreview active={active} config={config} />
+      {listButton && (
+        <CookListBar
+          data={finderData.data}
+          siteKeys={siteKeys}
+          failed={finderData.failed}
+          onRetry={finderData.request}
+          onNeed={needCookList}
+        />
+      )}
     </>
   );
 }

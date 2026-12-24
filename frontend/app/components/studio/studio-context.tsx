@@ -7,7 +7,9 @@ import type { StudioPrefs } from "@/app/components/character/studio-prefs-store"
 import type { Locale } from "@/i18n/locales";
 import type { CharacterManifest, CharacterPiece, CharacterSet, Look } from "@/lib/character";
 import type { AnimIndex } from "@/lib/character-actions";
+import type { DressPerson } from "@/lib/dress-characters";
 import { localize } from "@/lib/localize";
+import type { StudioPolicy } from "@/lib/studio-policy";
 import type { StudioEvent, StudioState } from "@/lib/studio-state";
 import type { SetNames } from "@/lib/wardrobe";
 
@@ -37,6 +39,8 @@ export interface StudioValue {
   openDialog: (dialog: StudioDialogName) => void;
   goTo: (slot: string) => void;
   announce: (message: string) => void;
+  policy: StudioPolicy;
+  person: DressPerson | null;
 }
 
 export const StudioContext = createContext<StudioValue | null>(null);

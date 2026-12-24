@@ -11,7 +11,7 @@ from app.services.editing import Actor
 
 router = APIRouter(prefix="/api/editor/studio-cards", tags=["studio-cards"])
 
-CODE = Path(pattern=r"^[A-Za-z0-9_-]{1,512}$")
+CODE = Path(pattern=r"^(?:n[0-9]{1,6}\.)?[A-Za-z0-9_-]{1,512}$")
 IMAGE_TYPES = {"image/png", "image/webp", "image/jpeg"}
 
 

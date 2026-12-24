@@ -448,3 +448,39 @@ def test_the_favorite_is_not_repeated_as_a_best_friend(anon, neighbors):
     )
     again = card(anon, with_friend.json()["passport"]["token"])
     assert [friend["id"] for friend in again["friends"]] == ["neighbor.heyu"]
+
+
+BARE = {"name": "Pip", "uid": "800712398", "server": "asia", "starCode": "", "neighbor": ""}
+
+
+def test_a_visitor_look_asks_the_card_for_an_empty_portrait_frame(anon, neighbors, studio):
+    token = make(anon, player=BARE, look={"pieces": {"hat": 10}}).json()
+    shown = card(anon, token["passport"]["token"])
+    assert shown["kind"] == "passport" and shown["frame"] is True
+    assert shown["favorite"] is None and "look" not in shown and "photo" in shown
+    assert token["passport"]["kind"] == "passport"
+
+
+def test_without_a_look_there_is_no_frame_and_the_card_is_as_before(anon, neighbors, studio):
+    plain = make(anon, player=BARE).json()["passport"]
+    shown = card(anon, plain["token"])
+    assert shown["frame"] is False and shown["kind"] == "minimal"
+    friend = make(anon, ip="9.9.9.9").json()["passport"]
+    assert card(anon, friend["token"])["frame"] is False
+
+
+def test_the_frame_follows_the_look_and_never_the_request(anon, neighbors, studio):
+    made = make(anon, player=BARE, look={"pieces": {"hat": 10}}).json()
+    public = made["passport"]["token"]
+    assert (
+        anon.get(f"{BASE}/passports/{public}/card", params={"frame": "1"}).json()["frame"] is True
+    )
+    other = make(anon, ip="8.8.8.8", player=BARE).json()["passport"]["token"]
+    forced = anon.get(f"{BASE}/passports/{other}/card", params={"frame": "1"}).json()
+    assert forced["frame"] is False and forced["kind"] == "minimal"
+
+
+def test_a_member_card_has_no_frame(login, anon, neighbors):
+    member = login("member")
+    token = member.get(f"{BASE}/passport").json()["token"]
+    assert passport_card(anon, token).json()["frame"] is False

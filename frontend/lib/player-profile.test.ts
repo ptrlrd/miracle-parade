@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   EMPTY_PLAYER,
   checkPlayerDraft,
-  mergePlayer,
   playerIsEmpty,
   readPlayerProfile,
   samePlayer,
@@ -61,14 +60,5 @@ describe("player profile", () => {
     expect(playerIsEmpty({ ...EMPTY_PLAYER, server: "tw" })).toBe(false);
     expect(samePlayer(EMPTY_PLAYER, { ...EMPTY_PLAYER })).toBe(true);
     expect(samePlayer(EMPTY_PLAYER, { ...EMPTY_PLAYER, uid: "123456" })).toBe(false);
-  });
-
-  it("fills gaps on this device from the account", () => {
-    expect(
-      mergePlayer(
-        { name: "Kiki", uid: "", server: "", starCode: "EUR-MINE0001", neighbor: "" },
-        { name: "Old", uid: "123456", server: "asia", starCode: "ASIA-ACCT0001", neighbor: "neighbor.12" },
-      ),
-    ).toEqual({ name: "Kiki", uid: "123456", server: "asia", starCode: "EUR-MINE0001", neighbor: "neighbor.12" });
   });
 });

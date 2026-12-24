@@ -69,7 +69,7 @@ export default function BackToTop() {
         document.getElementById("main-content")?.focus({ preventScroll: true });
         setShown(false);
       }}
-      className="fixed right-0 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+0.5rem)] z-20 grid size-11 cursor-pointer place-items-center text-ink lg:hidden"
+      className="fixed right-0 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+0.5rem)] z-20 cook-lift-back grid size-11 cursor-pointer place-items-center text-ink lg:hidden"
     >
       <span className="grid size-9 place-items-center rounded-full border-2 border-line-strong bg-sheet">
         <ArrowUp aria-hidden className="size-4" strokeWidth={2.6} />

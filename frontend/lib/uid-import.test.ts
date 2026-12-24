@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { readManifest, resolveOutfit, type CharacterManifest, type Look } from "./character";
 import {
   cleanUid,
@@ -7,6 +7,7 @@ import {
   friendsFromPreview,
   importOutcome,
   importProblem,
+  importWait,
   lookFromPreview,
   marketFromPreview,
   planetFromPreview,
@@ -18,6 +19,7 @@ import {
   previewIsEmpty,
   type UidPreview,
 } from "./uid-import";
+import { ApiError, editorApi } from "./editor-api";
 import { hasCharacter } from "./passport-photo";
 import {
   EMPTY_DRAFT,
@@ -245,10 +247,76 @@ describe("importProblem", () => {
     expect(importProblem(404)).toBe("notFound");
     expect(importProblem(504)).toBe("slow");
     expect(importProblem(429)).toBe("limited");
+    expect(importProblem(429, 40)).toBe("limitedMinute");
     expect(importProblem(503)).toBe("off");
     expect(importProblem(422)).toBe("badUid");
     expect(importProblem(502)).toBe("unavailable");
     expect(importProblem(null)).toBe("unavailable");
+  });
+});
+
+describe("importWait", () => {
+  it("says about a minute for the minute limit", () => {
+    expect(importWait(1)).toEqual({ problem: "limitedMinute", minutes: 1 });
+    expect(importWait(60)).toEqual({ problem: "limitedMinute", minutes: 1 });
+    expect(importWait(90)).toEqual({ problem: "limitedMinute", minutes: 1 });
+  });
+
+  it("counts minutes for the hour limit, rounding up", () => {
+    expect(importWait(91)).toEqual({ problem: "limitedMinutes", minutes: 2 });
+    expect(importWait(1500)).toEqual({ problem: "limitedMinutes", minutes: 25 });
+    expect(importWait(3600)).toEqual({ problem: "limitedMinutes", minutes: 60 });
+  });
+
+  it("says try again tomorrow for the day limit", () => {
+    expect(importWait(3601)).toEqual({ problem: "limitedDay", minutes: 0 });
+    expect(importWait(86400)).toEqual({ problem: "limitedDay", minutes: 0 });
+  });
+
+  it("stays neutral when the wait is missing or unusable", () => {
+    for (const wait of [undefined, null, 0, -5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(importWait(wait)).toEqual({ problem: "limited", minutes: 0 });
+    }
+    expect(importProblem(429, undefined)).toBe("limited");
+  });
+
+  it("only changes the answer for rate limits", () => {
+    expect(importProblem(404, 5000)).toBe("notFound");
+    expect(importProblem(null, 5000)).toBe("unavailable");
+  });
+});
+
+describe("the wait from the server", () => {
+  async function failWith(headers: Record<string, string>) {
+    vi.stubGlobal(
+      "fetch",
+      async () => new Response(JSON.stringify({ detail: "Too many requests. Slow down." }), { status: 429, headers }),
+    );
+    try {
+      await editorApi.importPlayerAnonymous("123456789");
+    } catch (failure) {
+      return failure as ApiError;
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    throw new Error("The import should have failed.");
+  }
+
+  it("is kept on the error and turned into the matching message", async () => {
+    const minute = await failWith({ "Retry-After": "45" });
+    expect([minute.status, minute.retryAfter, importProblem(minute.status, minute.retryAfter)]).toEqual([429, 45, "limitedMinute"]);
+    const hour = await failWith({ "Retry-After": "1800" });
+    expect(importWait(hour.retryAfter)).toEqual({ problem: "limitedMinutes", minutes: 30 });
+    const day = await failWith({ "Retry-After": "70000" });
+    expect(importProblem(day.status, day.retryAfter)).toBe("limitedDay");
+  });
+
+  it("falls back to the neutral message when the header is missing or not a number", async () => {
+    const none = await failWith({});
+    expect(none.retryAfter).toBeUndefined();
+    expect(importProblem(none.status, none.retryAfter)).toBe("limited");
+    const date = await failWith({ "Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT" });
+    expect(date.retryAfter).toBeUndefined();
   });
 });
 

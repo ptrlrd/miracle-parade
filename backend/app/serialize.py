@@ -80,7 +80,9 @@ def field_object(entity: Entity, name: str) -> dict[str, Any]:
     return out
 
 
-def entity_payload(entity: Entity, public_keys: set[str] | None) -> dict[str, Any]:
+def entity_payload(
+    entity: Entity, public_keys: set[str] | None, only: frozenset[str] | None = None
+) -> dict[str, Any]:
     out: dict[str, Any] = {
         "id": entity.key,
         "slug": entity.slug or "",
@@ -102,6 +104,8 @@ def entity_payload(entity: Entity, public_keys: set[str] | None) -> dict[str, An
         out["notes"] = entity.notes
 
     for name, spec in KIND_FIELDS[entity.kind].items():
+        if only is not None and name not in only:
+            continue
         if spec.provenance:
             out[name] = field_object(entity, name)
             continue
@@ -125,6 +129,18 @@ def public_keys_among(session: Session, keys: set[str]) -> set[str]:
         return set()
     rows = session.scalars(select(Entity.key).where(Entity.key.in_(keys), public_condition()))
     return set(rows)
+
+
+SEARCH_FIELDS = frozenset({"category", "biome", "output", "section"})
+
+
+def search_payloads(session: Session, entities: list[Entity]) -> list[dict[str, Any]]:
+    refs: set[str] = set()
+    for entity in entities:
+        for name in SEARCH_FIELDS & KIND_FIELDS[entity.kind].keys():
+            collect_refs(entity.game.get(name), refs)
+    keys = public_keys_among(session, refs)
+    return [entity_payload(entity, keys, SEARCH_FIELDS) for entity in entities]
 
 
 def public_payloads(session: Session, entities: list[Entity]) -> list[dict[str, Any]]:

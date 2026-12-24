@@ -940,8 +940,8 @@ const recipes: DirectoryDef<Recipe> = {
       key: "type",
       label: "type",
       options: (ctx) => [
-        { value: "crafting", label: ctx.t("recipeType.crafting") },
         { value: "cooking", label: ctx.t("recipeType.cooking") },
+        { value: "crafting", label: ctx.t("recipeType.crafting") },
       ],
       values: (recipe) => [recipeType(recipe)],
     },

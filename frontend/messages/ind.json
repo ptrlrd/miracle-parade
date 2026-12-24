@@ -104,6 +104,12 @@
     },
     "title": "Akunmu",
     "signIn": "Masuk",
+    "unsaved": "Perubahan terbaru belum tersimpan. Kami akan mengirimnya saat kamu kembali online.",
+    "unsavedStopped": "Perubahan terbaru tidak tersimpan. Muat ulang halaman untuk mencoba lagi.",
+    "unsavedSignedOut": "Kamu keluar dari akun sebelum perubahan terbaru tersimpan. Masuk lagi di browser ini untuk menyimpannya.",
+    "unsavedRefused": "Sebagian perubahan terbaru tidak dapat disimpan, jadi dibatalkan.",
+    "unsavedProfile": "Perubahan profil terakhirmu tidak tersimpan.",
+    "unsavedClose": "Tutup",
     "yours": "Akunmu, masuk sebagai {name}",
     "open": "Masuk atau buka akunmu",
     "lead": "Satu akun, lewat Discord. Tidak ada pendaftaran terpisah: akunmu dibuat saat kamu pertama kali masuk. Kamu butuh akun untuk mencatat planetmu, Tetanggamu, dan apa saja yang sudah kamu temukan.",
@@ -762,6 +768,7 @@
     "home": "Kembali ke beranda",
     "search": "Cari di wiki",
     "waysOut": "Atau coba salah satu ini",
+    "didYouMean": "Apakah maksud Anda salah satu halaman ini?",
     "blueprints": "Kembali ke MiniCorner"
   },
   "stubs": {
@@ -977,6 +984,7 @@
     "viewLine": "Per planetoid",
     "foundYes": "Ditemukan",
     "foundNo": "Belum ditemukan",
+    "foundNotThree": "Belum bintang 3",
     "moreOptions": "{count} lagi",
     "fewerOptions": "Tampilkan lebih sedikit",
     "stationEmpty": "Belum ada yang tercatat di sini",
@@ -1130,7 +1138,8 @@
     "requestOption": {
       "potted": "Permintaan tanaman pot",
       "table": "Permintaan meja"
-    }
+    },
+    "findLoading": "Memuat semua entri agar peramban bisa mencarinya semua."
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1396,7 +1405,15 @@
     "markFound": "Tandai {name} sebagai ditemukan",
     "unmarkFound": "{name} ditandai ditemukan. Hapus tandanya",
     "foundLabel": "ditemukan",
+    "threeStarsTally": "{count} dari {found} berbintang 3",
     "planned": "Direncanakan"
+  },
+  "stars": {
+    "group": "Bintang dan Radiant untuk {name}",
+    "level": "{count} bintang",
+    "radiant": "Radiant",
+    "none": "Tanpa bintang",
+    "cycle": "{name}: {current}. Ketuk untuk mengubah ke {next}"
   },
   "editor": {
     "title": "Berkontribusi",
@@ -2470,7 +2487,6 @@
       "map": "Peta"
     },
     "chartNote": "Peta bintang zona ini, bukan peta sungguhan: game menempatkan Islet secara acak di setiap pelayaran. Ketuk sebuah Islet untuk melihat isinya.",
-    "schematic": "Posisi skematis: Islet disebar di dalam zona di sekitar Stasiun-mu, bukan diletakkan di tempat game menaruhnya.",
     "measuredNote": "Islet ditempatkan di posisi tampilnya pada peta zona di dalam game. Posisinya diukur oleh para pemain dan bisa sedikit meleset. Ketuk sebuah Islet untuk melihat isinya.",
     "chooser": {
       "title": "Islet yang mana?",
@@ -2825,6 +2841,36 @@
       "close": "Tutup",
       "worn": "{count, plural, =1 {Mengimpor # potong} other {Mengimpor # potong}}",
       "colors": "Warna kulit, rambut, dan mata tetap sama."
+    },
+    "dress": {
+      "title": "Siapa yang mau didandani?",
+      "rowLabel": "Mendandani",
+      "you": "Kamu",
+      "lookFor": "Tampilan untuk {name}",
+      "pieceFailed": "Item itu gagal dimuat, jadi tampilan sebelumnya tetap ditampilkan.",
+      "link": "Dandani {name} di My Look",
+      "shareIncludes": "Tautan ini memuat seluruh tampilan untuk {name}. Pakaian awal {name} tidak dihitung.",
+      "sharePost": "Lihat outfit {name} di My Look! #PetitPlanet {url}",
+      "sharePostCount": "Lihat outfit {name} ({count} item) di My Look! #PetitPlanet {url}",
+      "shareReddit": "Outfit {name} di My Look untuk Petit Planet"
+    },
+    "passport": {
+      "button": "Pakai untuk paspor saya",
+      "open": "Buka paspor saya",
+      "done": "Selesai",
+      "saved": {
+        "title": "Ada di paspormu",
+        "body": "{name} sekarang jadi potret di paspormu."
+      },
+      "kept": {
+        "title": "Disimpan untuk paspormu",
+        "body": "{name} dengan pakaian ini jadi potret paspormu di peramban ini. Tidak ada yang diunggah: kartumu digambar di perangkat ini."
+      },
+      "failed": {
+        "title": "Tidak bisa disimpan",
+        "body": "Peramban ini tidak bisa menyimpan tampilan, jadi paspormu tidak berubah."
+      },
+      "savedMine": "Karaktermu sekarang jadi potret di paspormu."
     }
   },
   "look": {
@@ -3545,6 +3591,21 @@
       "note": "Hari ini di Greenmarket",
       "friends": "Teman terbaik",
       "favorite": "Tetangga favorit",
+      "activities": {
+        "label": "Hobi",
+        "decorating": "Dekorasi",
+        "blueprints": "Cetak biru",
+        "farming": "Bertani",
+        "flowerBreeding": "Budidaya bunga",
+        "bugCatching": "Menangkap serangga",
+        "fishing": "Memancing",
+        "beachcombing": "Mencari barang di pantai",
+        "cooking": "Memasak",
+        "outfits": "Pakaian",
+        "photography": "Fotografi",
+        "visitingFriends": "Mengunjungi teman",
+        "bazaarGames": "Permainan Bazaar"
+      },
       "anonymous": "Seorang pemain",
       "domain": "miracleparade.com",
       "title": "Paspor Planetmu",
@@ -3603,7 +3664,10 @@
           "off": "Unggah foto tidak tersedia sekarang.",
           "limit": "Kamu sudah memperbarui foto cukup sering barusan. Coba lagi sebentar lagi.",
           "failed": "Foto tidak bisa diperbarui. Coba lagi."
-        }
+        },
+        "leadNeighbor": "Foto {name} yang mengisi potret di paspormu. Foto ini disimpan di akunmu, jadi semua iklan yang kamu pasang memakainya, termasuk yang dipasang dari Discord.",
+        "altNeighbor": "Foto paspor {name}",
+        "updateHintNeighbor": "Memotret ulang foto {name} dengan pakaian, pose, bingkai, dan latar yang sama."
       },
       "booth": {
         "title": "Photo booth",
@@ -3640,11 +3704,17 @@
           "meadow": "Padang rumput",
           "snowfall": "Salju turun",
           "paper": "Kertas pucat"
-        }
+        },
+        "replaces": "Ini akan mengganti foto paspormu saat ini.",
+        "whoLegend": "Siapa yang ada di foto",
+        "whoMe": "Karakterku",
+        "leadNeighbor": "Putar, perbesar, dan geser {name} sampai posenya pas. Semua yang ada di dalam bingkai menjadi fotomu.",
+        "changeOutfit": "Ganti pakaian {name} di My Look",
+        "limit": "Kamu sudah memperbarui foto cukup sering barusan. Coba lagi sebentar lagi."
       },
       "passport": {
         "title": "Paspormu",
-        "lead": "Paspor Planetmu dibuat dari detail di atas: nama dalam game, Star Code, dan teman terbaikmu (yang pertama menjadi gambar besar), ditambah foto opsional karakter 3D-mu. Paspor diperbarui saat kamu mengubahnya, dan menampilkan hargamu selama kamu punya daftar di Pasar.",
+        "lead": "Paspor Planetmu dibuat dari detail di atas: nama dalam game, Star Code, dan teman terbaikmu (yang pertama menjadi gambar besar), ditambah foto opsional karakter 3D-mu. Paspor diperbarui saat kamu mengubahnya, dan menampilkan harga pasar yang kamu impor atau cantumkan di Pasar sampai perubahan harga berikutnya.",
         "market": "Pasang di Pasar",
         "friends": {
           "title": "Teman terbaik",
@@ -3659,6 +3729,12 @@
         },
         "emptyLead": "Isi nama dalam game dan Star Code di atas, lalu paspormu muncul di sini.",
         "emptyAction": "Buat pasporku"
+      },
+      "dress": {
+        "button": "Dandani potretmu di My Look",
+        "change": "Ganti pakaian atau pose",
+        "note": "Pakai karaktermu sendiri atau tetangga sebagai potret.",
+        "changeNote": "Membuka pakaian, pose, dan sudut pandang yang sama di My Look."
       }
     },
     "report": {
@@ -3934,8 +4010,6 @@
     "clearSearch": "Hapus pencarian",
     "showMore": "Tampilkan {count} lagi",
     "picked": "{count, plural, =0 {Belum ada yang dipilih} other {# dipilih}}",
-    "counting": "Hitung jumlah",
-    "countingNote": "Atur berapa banyak yang kamu punya untuk masing-masing. Resep baru dianggap siap kalau kamu punya cukup untuk setiap slot. Hanya disimpan di browser ini.",
     "private": "Hanya disimpan di browser ini.",
     "clear": "Kosongkan",
     "clearIngredients": "Hapus bahan",
@@ -4026,9 +4100,89 @@
       "hint": {
         "cooking": "Buka baris bahan untuk memilih apa yang kamu punya, dan lihat hidangan apa yang bisa kamu masak.",
         "crafting": "Buka baris material untuk memilih apa yang kamu punya, dan lihat apa yang bisa kamu buat."
-      }
+      },
+      "titleCrafting": "Apa yang bisa dibuat?",
+      "toggleCrafting": "Material",
+      "noneAmount": "Ada resep yang memakai pilihanmu, tetapi jumlahnya belum cukup. Naikkan jumlahnya atau tambahkan lagi untuk melihat apa yang bisa dibuat."
     },
-    "added": "{name} ditambahkan"
+    "added": "{name} ditambahkan",
+    "gradeRare": "Langka",
+    "gradeStellar": "Stellar",
+    "needsGrade": "Butuh: {name} ({grade}). {held} milikmu bukan {grade}.",
+    "gradeHigher": "{held} ({grade}) milikmu mengisi slot {slot}. Bahan berkualitas lebih tinggi bisa mengubah hidangan yang kamu masak."
+  },
+  "cookList": {
+    "add": "Tambah ke daftar",
+    "inList": "Di daftar",
+    "addLabel": "Tambah ke daftar: {name}",
+    "inListLabel": "Di daftar: {name}",
+    "columnList": "Daftar",
+    "picked": "{count, plural, other {# resep dipilih}}",
+    "open": "Lihat yang kamu butuhkan",
+    "barLabel": "Daftarmu",
+    "addAll": "{count, plural, other {Tambahkan semua # yang tampil}}",
+    "addAllFound": "{count, plural, other {Tambahkan semua # resep yang ditemukan}}",
+    "addAllUnfound": "{count, plural, other {Tambahkan semua # resep yang belum ditemukan}}",
+    "addedMany": "{count, plural, other {# resep ditambahkan}}",
+    "addedSome": "{added, plural, other {# resep ditambahkan.}} {already, plural, other {# sudah ada di daftarmu.}}",
+    "cleared": "{count, plural, other {# resep dihapus}}",
+    "removed": "Dihapus: {name}",
+    "undo": "Urungkan",
+    "announceAdded": "{name} ditambahkan ke daftarmu. {count} dipilih.",
+    "announceRemoved": "{name} dihapus dari daftarmu. {count} dipilih.",
+    "titleCooking": "Daftar masakmu",
+    "titleCrafting": "Daftar kerajinanmu",
+    "titleMixed": "Daftarmu",
+    "close": "Tutup",
+    "summary": "{recipes, plural, other {# resep.}} {things, plural, =0 {Tidak ada lagi yang perlu dicari.} other {# hal lagi yang perlu dicari.}}",
+    "makingTotal": "Total dibuat {count} kali.",
+    "heldTaken": "{count, plural, other {Sudah dikurangi: yang kamu punya dari # bahan.}}",
+    "heldChange": "Ubah",
+    "copy": "Salin daftar",
+    "copied": "Tersalin",
+    "copiedStatus": "Daftar disalin.",
+    "copyManual": "Pilih dan salin teks ini.",
+    "clear": "Kosongkan daftar",
+    "stillToGet": "Masih perlu dicari",
+    "covered": "Sudah tercukupi",
+    "coveredWord": "Cukup",
+    "kindExact": "Item tertentu",
+    "kindAny": "Salah satu dari satu jenis",
+    "kindEither": "Salah satu dari dua",
+    "kindWide": "Pilihanmu",
+    "sectionIngredients": "Bahan",
+    "sectionMaterials": "Material",
+    "any": "Salah satu {name}",
+    "youHave": "Kamu punya {count}.",
+    "alsoCounts": "Juga dihitung untuk \"{line}\".",
+    "overlapNote": "Beberapa item dihitung untuk lebih dari satu baris, jadi kamu mungkin butuh lebih sedikit dari jumlah baris.",
+    "wideNote": "Hampir semuanya bisa dipakai di sini. Pakai yang kamu punya.",
+    "wideNoteGraded": "Semua yang berkualitas {grade} bisa dipakai.",
+    "recipes": "Resepmu ({count})",
+    "servingsLess": "Buat {name} satu kali lebih sedikit",
+    "servingsMore": "Buat {name} satu kali lebih banyak",
+    "servingsInput": "Berapa kali membuat {name}",
+    "remove": "Hapus {name} dari daftarmu",
+    "showAll": "Tampilkan semua {count}",
+    "unknownIngredients": "Bahan belum diketahui",
+    "unknownMaterials": "Material belum diketahui",
+    "notCounted": "{count, plural, other {Tidak dihitung: {names}. Bahan-bahannya belum kami ketahui.}}",
+    "gone": "{name} sudah tidak ada di situs",
+    "goneSummary": "{count, plural, other {# pilihan sudah tidak ada di situs.}}",
+    "loading": "Menghitung yang kamu butuhkan...",
+    "failed": "Kami tidak bisa memuat bahan. Daftarmu aman.",
+    "retry": "Coba lagi",
+    "notSaved": "Peramban ini tidak menyimpan daftarmu. Daftar hilang saat halaman ditutup.",
+    "copyTitle": "{title} ({count, plural, other {# resep}})",
+    "copyRecipes": "Resep",
+    "copyGrade": "{name} ({grade})"
+  },
+  "produceMeat": {
+    "produceMeat": "Sayuran atau Hidangan Daging",
+    "produceMeatRare": "Sayuran atau Hidangan Daging (Langka)",
+    "produceMeatStellar": "Sayuran atau Hidangan Daging (Stellar)",
+    "meatRare": "Hidangan Daging (Langka)",
+    "meatStellar": "Hidangan Daging (Stellar)"
   },
   "chefLevels": {
     "title": "Resep per Level Chef",
@@ -4157,6 +4311,9 @@
     "ingredientsTitle": "Bahan",
     "needsGrade": "Slot ini butuh kualitas {grade}.",
     "unknownSlot": "Wiki belum mencantumkan apa saja yang terhitung sebagai {name}.",
+    "takesProduceMeat": "Sayuran bisa dipakai di sini, begitu juga daging, telur, susu, ikan, atau bulu babi.",
+    "takesMeat": "Daging, telur, susu, ikan, atau bulu babi bisa dipakai di sini.",
+    "takesGrade": "Bahannya harus berkualitas {grade}.",
     "seeAll": "Lihat semua ({count})",
     "relatedTitle": "Hidangan serupa",
     "atLeast": "Yang ini pasti terhitung. Wiki belum mencantumkan sisanya.",
@@ -4917,7 +5074,7 @@
       },
       "portrait": {
         "title": "Pilih potret",
-        "body": "Impor dari UID-mu untuk menaruh karaktermu di kartu, atau pilih Tetangga favorit. Masuk untuk mengatur pose karaktermu di <look>My Look</look> dan photo booth."
+        "body": "Impor dari UID-mu untuk menaruh karaktermu di kartu, atau pilih Tetangga favorit. Masuk untuk mengatur pose karaktermu di <look>My Look</look> dan photo booth. Atau dandani tetangga di sana dan pakai sebagai potret."
       },
       "share": {
         "title": "Bagikan",
@@ -4928,7 +5085,7 @@
     "faq": {
       "shown": {
         "q": "Apa isi pasporku?",
-        "a": "Nama dalam game, Star Code, hingga tiga sahabat terbaik, dan sebuah potret. Jika kamu memasang harga di Pasar, harga itu juga tampil."
+        "a": "Nama dalam game, Star Code, hingga tiga sahabat terbaik, dan sebuah potret. Jika kamu memasang harga di Pasar, harga itu juga tampil. Potret bisa berupa karaktermu atau tetangga yang didandani di My Look."
       },
       "account": {
         "q": "Perlukah aku punya akun?",
@@ -4988,19 +5145,24 @@
       "notFound": "Tidak ada pemain dengan UID itu. Periksa digitnya.",
       "slow": "Prosesnya terlalu lama. Tekan Impor lagi dalam satu menit.",
       "unavailable": "Impor tidak tersedia sekarang. Kamu tetap bisa memasukkan detailmu secara manual.",
-      "limited": "Tunggu sebentar, lalu tekan Impor lagi.",
+      "limited": "Impor sedang terlalu sering. Coba lagi nanti atau isi data secara manual.",
+      "limitedMinute": "Tunggu sekitar satu menit, lalu tekan Impor lagi. Kamu juga bisa mengisi data secara manual.",
+      "limitedMinutes": "Tunggu sekitar {minutes, plural, other {# menit}}, lalu tekan Impor lagi. Kamu juga bisa mengisi data secara manual.",
+      "limitedDay": "Batas impor hari ini sudah tercapai. Coba lagi besok atau isi data secara manual.",
       "off": "Impor dari UID tidak tersedia sekarang.",
       "nothing": "Tidak ada yang ditemukan untuk UID itu. Kamu tetap bisa memasukkan detailmu secara manual."
-    }
+    },
+    "marketClosed": "Pasar tanamanmu sedang tutup, jadi tidak ada harga untuk diimpor.",
+    "marketEmpty": "Pasar tanamanmu sedang tidak punya tanaman, jadi tidak ada harga untuk diimpor.",
+    "cardUpdated": "Kartu sudah diperbarui.",
+    "cardNotUpdated": "Kartu belum diperbarui. Nilai yang diimpor masih ada di formulir; tekan Simpan untuk mencoba lagi."
   },
   "passportMaker": {
     "title": "Buat paspormu",
-    "lead": "Tidak perlu akun. Tambahkan detailmu, atau impor dari UID-mu, dan paspormu siap disalin, diunduh, dan dibagikan.",
     "hidden": "Paspormu disembunyikan selama laporan tentangnya kami periksa. Tidak ada yang bisa melihatnya sampai moderator memeriksanya.",
-    "keep": "Paspor disimpan dengan kunci pribadi di peramban ini dan dihapus {days} hari setelah terakhir kamu simpan. Masuk dengan Discord kapan saja untuk menyimpannya di akunmu.",
     "fields": {
       "uid": "UID",
-      "uidHint": "Opsional. Impor mengisi nama, server, teman terbaik, dan pakaianmu.",
+      "uidHint": "Opsional. Impor mengisi namamu, server, teman terbaik, harga pasar, dan pakaianmu.",
       "name": "Nama dalam game",
       "planetName": "Nama planet",
       "server": "Server",
@@ -5017,30 +5179,18 @@
     "errors": {
       "name": "Tambahkan nama dalam game-mu.",
       "uid": "UID terdiri dari 6 sampai 12 digit.",
-      "starCode": "Periksa Star Code dan servernya.",
+      "starCode": "Periksa Star Code dan servernya. Bentuknya seperti USA-1234567908 dan harus diawali kode servermu.",
       "failed": "Paspormu tidak bisa disimpan. Coba lagi sebentar lagi.",
       "limited": "Penyimpanan sudah terlalu sering. Tunggu satu menit lalu coba lagi.",
       "limitedDay": "Kamu sudah mencapai batas untuk hari ini. Coba lagi besok."
     },
     "save": "Simpan pasporku",
     "saving": "Menyimpan",
-    "saved": "Tersimpan. Paspormu ada di bawah.",
+    "saved": "Tersimpan. Paspormu ada di bagian atas halaman.",
     "yourCard": "Paspormu",
     "expires": "{count, plural, =0 {Disimpan kurang dari sehari setelah terakhir kamu simpan.} one {Disimpan 1 hari lagi setelah terakhir kamu simpan.} other {Disimpan # hari lagi setelah terakhir kamu simpan.}}",
     "expiresFull": "Disimpan {days} hari setelah terakhir kamu simpan.",
-    "character": {
-      "title": "Karaktermu",
-      "loading": "Menggambar karaktermu",
-      "failed": "Karaktermu tidak bisa digambar sekarang. Muat ulang halaman untuk mencoba lagi.",
-      "alt": "Karaktermu dalam pose bawaan",
-      "none": "Impor pemainmu dari UID-mu untuk melihat karaktermu di sini.",
-      "uidMissing": "Tambahkan UID-mu di atas dan simpan untuk memakai ini.",
-      "linkNote": "Tautan dan gambar menampilkan Tetangga favorit atau teman terbaik pertamamu sebagai potretmu. Karaktermu digambar di halaman ini.",
-      "linkNoteBare": "Tautan dan gambar menampilkan nama dan Star Code-mu. Tambahkan Tetangga favorit atau teman terbaik untuk memberi mereka potret. Karaktermu digambar di halaman ini."
-    },
     "signIn": {
-      "pose": "Mau memilih pose, sudut, atau latar? Masuk membuka photo booth.",
-      "more": "Masuk juga menyimpan paspormu di setiap perangkat.",
       "button": "Masuk dengan Discord"
     },
     "delete": {
@@ -5062,8 +5212,56 @@
       "keep": "Nanti saja",
       "done": "Sudah dipindahkan. Paspor itu sekarang ada di akunmu.",
       "friends": "Teman terbaikmu tidak dipindahkan karena akunmu belum punya nama dalam game.",
-      "failed": "Tidak bisa dipindahkan. Coba lagi."
+      "failed": "Tidak bisa dipindahkan. Coba lagi.",
+      "portrait": {
+        "title": "Potret tetangga",
+        "body": "Kamu mendandani {name} untuk paspormu di perangkat ini. Pakai sebagai foto paspor?",
+        "use": "Pilih bingkai",
+        "keep": "Tidak, terima kasih",
+        "done": "{name} sekarang jadi foto paspormu."
+      }
     }
+  },
+  "passportPrices": {
+    "title": "Harga pasar di paspormu",
+    "lead": "Harga ini tampil di paspormu sampai perubahan harga berikutnya di servermu. Ubah atau hapus sebelum menyimpan.",
+    "range": "{min} sampai {max}",
+    "removeShort": "Hapus",
+    "remove": "Hapus {crop}",
+    "badPrice": "{crop} dibeli seharga {min} sampai {max}. Perbaiki harganya, lalu simpan.",
+    "alsoList": "Cantumkan juga di Pasar",
+    "listHint": "Listing di Pasar bersifat publik dan menampilkan Star Code-mu. Biarkan mati agar harga hanya tampil di paspormu.",
+    "updateListing": "Perbarui juga listing Pasar-ku",
+    "updateHint": "Kamu sudah punya listing di Pasar. Harga tanaman di dalamnya diganti dengan harga ini, sisanya tetap.",
+    "needsCode": "Isi Star Code dan servermu untuk mencantumkannya di Pasar.",
+    "needServer": "Pilih servermu agar harga pasar bisa disimpan.",
+    "saving": "Menyimpan harga pasar",
+    "saveFailed": "Detailmu tersimpan, tetapi harga pasar belum. Tekan Simpan untuk mencoba lagi.",
+    "restoreFailed": "Harga pasarmu yang sebelumnya tidak bisa dikembalikan. Periksa harganya, lalu tekan Simpan.",
+    "listFailed": "Paspormu tersimpan, tetapi listing di Pasar belum.",
+    "listed": "Tercantum di Pasar.",
+    "cardShowsFirst": "Kartu menampilkan {count} harga pertama. Hapus beberapa untuk mengubah harga yang tampil.",
+    "listBlocked": "Listing Pasar tidak dibuat. Diperlukan server, Star Code, dan minimal satu harga yang valid."
+  },
+  "passportStage": {
+    "actions": "Tindakan paspor",
+    "uidNote": "Siapa pun yang memegang gambar ini bisa membaca UID-mu.",
+    "unsaved": "Ada perubahan yang belum disimpan. Gambar diperbarui saat kamu menyimpan.",
+    "exampleCaption": "Contoh rekaan. Paspormu sendiri menggantikannya saat kamu menyimpan.",
+    "empty": "Isi formulir di bawah lalu simpan. Paspormu muncul di sini dan disimpan di browser ini selama {days} hari.",
+    "signInReason": "Masuk dengan Discord untuk memilih pose dan menyimpan paspormu di semua perangkat.",
+    "formLead": "Tanpa akun. Isi detailmu, atau impor dari UID-mu.",
+    "linkNote": "Tautan membuka kartu tanpa karaktermu.",
+    "preparing": "Menyiapkan gambarmu…",
+    "portrait": {
+      "title": "Potret di kartu",
+      "legend": "Siapa yang ada di kartu",
+      "me": "Karakterku",
+      "note": "{name} disimpan di peramban ini. Gambar kartu digambar di sini dan tidak pernah diunggah.",
+      "noteNew": "{name} sudah dipilih. Simpan paspormu di bawah dan kartumu akan menampilkannya. Gambar digambar di peramban ini dan tidak pernah diunggah.",
+      "remove": "Hapus {name}"
+    },
+    "previewUnsaved": "Hanya pratinjau: ini kartu contoh dengan karaktermu. Tambahkan namamu di bawah lalu simpan agar jadi milikmu. Tidak ada yang disimpan sebelum kamu menyimpan."
   },
   "flowerPage": {
     "sold": "Dijual sebagai benih. Beli benihnya dan tanam; tidak perlu budidaya.",
@@ -5205,5 +5403,12 @@
     "leadShort": "Pilih zona, ketuk Islet, lalu lihat apa yang bisa dikumpulkan di sana dan siapa yang diajak.",
     "jumpIslets": "Islet",
     "jumpKinds": "Jenis Islet"
+  },
+  "passportHobbies": {
+    "count": "{count} dari {max} dipilih.",
+    "full": "{count} dari {max} dipilih. Hapus satu untuk memilih yang lain.",
+    "hint": "Pilih hingga {max}, sesuai urutan yang kamu mau di kartumu.",
+    "pickedAs": "{name}, nomor {position}",
+    "saveFailed": "Detailmu tersimpan, tetapi hobinya belum. Tekan Simpan untuk mencoba lagi."
   }
 }

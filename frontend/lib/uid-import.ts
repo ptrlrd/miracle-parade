@@ -35,7 +35,9 @@ export interface ImportOutcome {
   missing: ImportField[];
   overlap?: number;
   lookUnread?: boolean;
+  market?: "closed" | "empty" | null;
   undo?: () => void;
+  card?: "updated" | "failed";
 }
 
 export interface UidPreview {
@@ -53,7 +55,30 @@ export interface UidPreview {
   dropped: { pieces: number; neighbors: number; crops: number; shop: number };
 }
 
-export type ImportProblem = "notFound" | "slow" | "unavailable" | "limited" | "off" | "badUid";
+export type ImportProblem =
+  | "notFound"
+  | "slow"
+  | "unavailable"
+  | "limited"
+  | "limitedMinute"
+  | "limitedMinutes"
+  | "limitedDay"
+  | "off"
+  | "badUid";
+
+const ABOUT_A_MINUTE_SECONDS = 90;
+const WITHIN_THE_HOUR_SECONDS = 3600;
+
+export function importWait(retryAfter: number | null | undefined): { problem: ImportProblem; minutes: number } {
+  if (typeof retryAfter !== "number" || !Number.isFinite(retryAfter) || retryAfter <= 0) {
+    return { problem: "limited", minutes: 0 };
+  }
+  if (retryAfter <= ABOUT_A_MINUTE_SECONDS) return { problem: "limitedMinute", minutes: 1 };
+  if (retryAfter <= WITHIN_THE_HOUR_SECONDS) {
+    return { problem: "limitedMinutes", minutes: Math.ceil(retryAfter / 60) };
+  }
+  return { problem: "limitedDay", minutes: 0 };
+}
 
 export const UID_PATTERN = /^[0-9]{6,12}$/;
 
@@ -90,7 +115,9 @@ export function importOutcome(
     listing?: { name: string; server: GameServer | "" };
     overlap?: number;
     lookUnread?: boolean;
+    market?: "closed" | "empty" | null;
     undo?: () => void;
+    card?: "updated" | "failed";
   },
 ): ImportOutcome {
   const found = foundFields(preview);
@@ -105,10 +132,10 @@ export function friendsFromPreview(preview: UidPreview): string[] {
   return preview.neighbors.slice(0, NEIGHBORS_MAX);
 }
 
-export function importProblem(status: number | null): ImportProblem {
+export function importProblem(status: number | null, retryAfter?: number | null): ImportProblem {
   if (status === 404) return "notFound";
   if (status === 504) return "slow";
-  if (status === 429) return "limited";
+  if (status === 429) return importWait(retryAfter).problem;
   if (status === 503) return "off";
   if (status === 422) return "badUid";
   return "unavailable";

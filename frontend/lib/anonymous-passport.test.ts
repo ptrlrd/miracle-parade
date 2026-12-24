@@ -6,9 +6,12 @@ import {
   bodyFromState,
   checkDraft,
   daysLeft,
+  draftBeforeImport,
   draftFromPreview,
+  draftChanged,
   draftFromState,
   withLook,
+  withoutPictureless,
 } from "@/lib/anonymous-passport";
 import type { AnonymousPassportState } from "@/lib/editor-api";
 import { readRecipe } from "@/lib/passport-recipe";
@@ -26,6 +29,9 @@ const STATE: AnonymousPassportState = {
   kind: "passport",
   expiresAt: "2026-12-30T00:00:00+00:00",
   look: null,
+  frame: false,
+  prices: { server: null, crops: [] },
+  activities: ["fishing", "cooking"],
 };
 
 const PREVIEW: UidPreview = {
@@ -88,6 +94,12 @@ describe("state and drafts", () => {
     });
   });
 
+  it("never resends the stored prices when only a choice changes", () => {
+    expect(bodyFromState({ ...STATE, prices: { server: "asia", crops: [{ id: "wheat", price: 9 }] } }, { shape: "wide" })).not.toHaveProperty("prices");
+    const made = checkDraft(draftFromState(STATE));
+    expect(made.ok && made.body).not.toHaveProperty("prices");
+  });
+
   it("fills a draft from an import and keeps what the import lacks", () => {
     const filled = draftFromPreview({ ...EMPTY_DRAFT, starCode: "", theme: "sunset" }, PREVIEW);
     expect(filled).toMatchObject({
@@ -104,6 +116,19 @@ describe("state and drafts", () => {
       { ...PREVIEW, name: "", planet: "", neighbors: [], server: null },
     );
     expect(kept).toMatchObject({ name: "Mine", planetName: "", friends: ["neighbor.9"], uid: "700123456" });
+  });
+});
+
+describe("draftBeforeImport", () => {
+  it("puts the saved UID back over the one typed for the import, and keeps the rest", () => {
+    const typed = { ...draftFromState(STATE), uid: "100200301", name: "Unsaved" };
+    const undone = draftBeforeImport(typed, STATE.player.uid);
+    expect(undone).toEqual({ ...typed, uid: STATE.player.uid });
+    expect(draftChanged(STATE, { ...undone, name: STATE.player.name })).toBe(false);
+  });
+
+  it("empties the UID when nothing was saved before", () => {
+    expect(draftBeforeImport({ ...EMPTY_DRAFT, uid: "100200301" }, undefined)).toEqual(EMPTY_DRAFT);
   });
 });
 
@@ -132,5 +157,34 @@ describe("visitor import fields", () => {
   it("lists only what the visitor form shows", () => {
     expect(PASSPORT_IMPORT_FIELDS).not.toContain("planet");
     expect(PASSPORT_IMPORT_FIELDS).toEqual(["name", "server", "neighbors"]);
+  });
+});
+
+
+describe("the unsaved check", () => {
+  it("is quiet for the saved draft and notices a changed name, favorite, friend or hobby", () => {
+    const saved = draftFromState(STATE);
+    expect(draftChanged(STATE, saved)).toBe(false);
+    expect(draftChanged(STATE, { ...saved, name: "Pip2" })).toBe(true);
+    expect(draftChanged(STATE, { ...saved, neighbor: "neighbor.mors" })).toBe(true);
+    expect(draftChanged(STATE, { ...saved, friends: [...saved.friends, "neighbor.mors"] })).toBe(true);
+    expect(draftChanged(STATE, { ...saved, activities: ["fishing"] })).toBe(true);
+  });
+});
+
+describe("saving drops Neighbors without a picture", () => {
+  it("removes them from the favorite and the best friends and leaves the rest alone", () => {
+    const body = bodyFromState(
+      { ...STATE, player: { ...STATE.player, neighbor: "neighbor.9" }, friends: ["neighbor.9", "neighbor.1"] },
+      {},
+    );
+    const index = new Map([
+      ["neighbor.9", { id: "neighbor.9", kind: "neighbor", slug: "kookoo", name: "Kookoo", catalogNo: 1, icon: "/art/kookoo.svg" }],
+      ["neighbor.1", { id: "neighbor.1", kind: "neighbor", slug: "glenn", name: "Glenn", catalogNo: 2, icon: "https://cdn.miracleparade.com/icons/a.webp" }],
+    ] as const);
+    const kept = withoutPictureless(body, index);
+    expect(kept.friends).toEqual(["neighbor.1"]);
+    expect(kept.player.neighbor).toBe("");
+    expect(kept.player.name).toBe(body.player.name);
   });
 });

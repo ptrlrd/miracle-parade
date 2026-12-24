@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { AccountIconLink, SignInButton } from "@/app/components/account/AccountButton";
 import { NotificationBell } from "@/app/components/blueprints/NotificationBell";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
-import HeaderSearch from "./HeaderSearch";
 import { backendUrl } from "@/lib/backend";
 import Brand from "./Brand";
 import HeaderNav from "./HeaderNav";
@@ -16,7 +15,9 @@ export default function Header() {
         <div className="group/bar relative flex min-h-header items-center gap-1 py-1.5 sm:gap-1.5 lg:min-h-16">
           <Brand className="xl:mr-4 max-sm:pr-0" />
           <HeaderNav />
-          <HeaderSearch />
+          <div className="flex min-w-0 flex-1 justify-center px-2 max-md:hidden">
+            <SearchTrigger variant="bar" large className="flex w-full max-w-[34rem]" />
+          </div>
           <span className="flex-1 md:hidden" />
           <SearchTrigger variant="icon" className="md:hidden" />
           {backendUrl() && <AccountIconLink className="sm:hidden" />}

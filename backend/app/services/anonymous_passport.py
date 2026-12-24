@@ -19,6 +19,7 @@ from app.models import (
 )
 from app.security import new_token
 from app.services import market, players, studio_look, uploads
+from app.services.activities import checked_activities
 from app.services.blueprint_social import (
     NEEDS_IN_GAME_NAME,
     NeedsInGameName,
@@ -52,6 +53,11 @@ class Details:
     shape: str
     theme: str
     look: dict[str, Any] | None = None
+    prices: dict[str, Any] | None = None
+    prices_given: bool = False
+    activities: list[str] | None = None
+    frame: bool | None = None
+    clear_look: bool = False
 
 
 def checked_look(raw: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -85,6 +91,10 @@ def check_details(
     shape: str,
     theme: str,
     look: dict[str, Any] | None = None,
+    prices: tuple[str, list[tuple[str, int]]] | None = None,
+    activities: list[str] | None = None,
+    frame: bool | None = None,
+    clear_look: bool = False,
     stored: AnonymousPassport | None = None,
 ) -> Details:
     if not (player.get("name") or "").strip():
@@ -106,6 +116,11 @@ def check_details(
         shape=shape,
         theme=theme,
         look=checked_look(look),
+        prices=market.checked_passport_prices(session, *prices) if prices else None,
+        prices_given=prices is not None,
+        activities=checked_activities(activities) if activities is not None else None,
+        frame=frame,
+        clear_look=clear_look,
     )
 
 
@@ -142,11 +157,15 @@ def appearance_only(
     planet_name: str,
     friends: list[str],
     look: dict[str, Any] | None,
+    prices_given: bool = False,
+    activities: list[str] | None = None,
 ) -> bool:
     return (
         row is not None
         and row.expires_at > datetime.now(UTC)
         and look is None
+        and not prices_given
+        and (activities is None or activities == list(row.activities or []))
         and row.name == (player.get("name") or "").strip()
         and row.uid == (player.get("uid") or "").strip()
         and row.server == (player.get("server") or "")
@@ -197,8 +216,16 @@ def store(session: Session, token_hash: str, details: Details) -> tuple[Anonymou
     )
     if details.look is not None:
         row.look = details.look
-    elif changed_uid:
+    elif changed_uid or details.clear_look:
         row.look = None
+    if details.activities is not None:
+        row.activities = details.activities
+    if details.frame is not None:
+        row.frame = details.frame
+    if details.prices_given:
+        row.prices = details.prices
+    elif changed_uid:
+        row.prices = None
     session.flush()
     return row, created
 
@@ -237,6 +264,9 @@ def state(session: Session, row: AnonymousPassport) -> dict[str, Any]:
         "planetName": row.planet_name,
         "friends": list(row.friends),
         "look": row.look,
+        "frame": row.frame,
+        "prices": market.passport_prices_state(session, row.prices),
+        "activities": list(row.activities or []),
         "showUid": row.show_uid,
         "shape": "wide" if owner.kind == "minimal" else row.shape,
         "theme": market.shown_anonymous_theme(row),
@@ -249,11 +279,7 @@ def state(session: Session, row: AnonymousPassport) -> dict[str, Any]:
 
 def account_has_passport(session: Session, user: User) -> bool:
     creator = session.get(BlueprintCreator, user.id)
-    return bool(
-        players.stored_player(user.planet)
-        or user.passport_photo
-        or (creator is not None and creator.neighbors)
-    )
+    return bool(players.stored_player(user.planet) or (creator is not None and creator.neighbors))
 
 
 def claim(
@@ -261,6 +287,8 @@ def claim(
 ) -> dict[str, Any]:
     if actor.is_bot:
         raise Forbidden("Only a signed-in member claims a passport.")
+    if market.anonymous_hidden(session, row):
+        raise Forbidden("This passport is hidden after reports and cannot be claimed.")
     session.refresh(user, with_for_update=True)
     if not overwrite and account_has_passport(session, user):
         raise Conflict("Your account already has a passport.")
@@ -286,6 +314,10 @@ def claim(
     user.passport_show_uid = row.show_uid and bool(row.uid)
     user.passport_shape = row.shape
     user.passport_theme = row.theme
+    if row.activities and (overwrite or not user.passport_activities):
+        user.passport_activities = list(row.activities)
+    if row.prices and (overwrite or not user.passport_prices):
+        user.passport_prices = row.prices
     token = row.public_token
     kept_friends = list(row.friends)
     session.delete(row)

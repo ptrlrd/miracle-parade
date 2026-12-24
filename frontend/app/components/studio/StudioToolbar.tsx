@@ -20,7 +20,7 @@ export function StudioToolbar({
   className?: string;
 }) {
   const t = useTranslations("studio.toolbar");
-  const { index, state, send, openDialog, manifest, announce } = useStudio();
+  const { index, state, send, openDialog, manifest, announce, policy } = useStudio();
   const a11y = useTranslations("studio.a11y");
   const canImport = useImportAvailable();
   return (
@@ -34,16 +34,18 @@ export function StudioToolbar({
           className="w-[8.5rem] max-sm:basis-full sm:w-44"
         />
       )}
-      <button
-        type="button"
-        aria-label={t("random")}
-        title={t("random")}
-        disabled={manifest.sets.length < 2}
-        onClick={onRandom}
-        className={stageButton()}
-      >
-        <Shuffle aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
-      </button>
+      {policy.random && (
+        <button
+          type="button"
+          aria-label={t("random")}
+          title={t("random")}
+          disabled={manifest.sets.length < 2}
+          onClick={onRandom}
+          className={stageButton()}
+        >
+          <Shuffle aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
+        </button>
+      )}
       <button
         type="button"
         aria-label={t("undo")}
@@ -81,16 +83,18 @@ export function StudioToolbar({
       >
         <RotateCcw aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
       </button>
-      <button
-        type="button"
-        aria-label={t("scan")}
-        title={t("scan")}
-        onClick={() => openDialog({ name: "scan" })}
-        className={stageButton()}
-      >
-        <ImageUp aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
-      </button>
-      {canImport && (
+      {policy.imports && (
+        <button
+          type="button"
+          aria-label={t("scan")}
+          title={t("scan")}
+          onClick={() => openDialog({ name: "scan" })}
+          className={stageButton()}
+        >
+          <ImageUp aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
+        </button>
+      )}
+      {policy.imports && canImport && (
         <button
           type="button"
           aria-label={t("uid")}

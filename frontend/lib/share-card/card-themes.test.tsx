@@ -17,10 +17,11 @@ const PICTURE =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAHnOcQAAAAABJRU5ErkJggg==";
 
 function pictures(): Map<string, string> {
+  const model = marketCardModel(SAMPLE_PASSPORT_WITH_PRICES, (key) => key, (value) => String(value));
   const urls = [
-    ...SAMPLE_PASSPORT_WITH_PRICES.crops.map((crop) => crop.icon!),
-    ...SAMPLE_PASSPORT_WITH_PRICES.friends!.map((friend) => friend.icon!),
-    SAMPLE_PASSPORT_WITH_PRICES.favorite!.icon!,
+    ...model.crops.flatMap((crop) => crop.icon ?? []),
+    ...model.friends.flatMap((friend) => friend.icon ?? []),
+    ...(model.favorite?.icon ? [model.favorite.icon] : []),
   ];
   return new Map(urls.map((url) => [url, PICTURE]));
 }

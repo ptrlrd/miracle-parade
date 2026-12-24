@@ -64,18 +64,21 @@ export function replaceFound(next: FoundMap): void {
   write({ ...next });
 }
 
+export function asFoundPending(data: unknown): FoundPending {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return {};
+  const out: Record<string, { op: FoundOp; kind: EntityKind }> = {};
+  for (const [id, change] of Object.entries(data as Record<string, unknown>)) {
+    const { op, kind } = (change ?? {}) as { op?: unknown; kind?: unknown };
+    if ((op === "add" || op === "remove") && typeof kind === "string") {
+      out[id] = { op, kind: kind as EntityKind };
+    }
+  }
+  return out;
+}
+
 export function readFoundPending(): FoundPending {
   try {
-    const data: unknown = JSON.parse(window.localStorage.getItem(FOUND_PENDING_KEY) ?? "null");
-    if (!data || typeof data !== "object" || Array.isArray(data)) return {};
-    const out: Record<string, { op: FoundOp; kind: EntityKind }> = {};
-    for (const [id, change] of Object.entries(data as Record<string, unknown>)) {
-      const { op, kind } = (change ?? {}) as { op?: unknown; kind?: unknown };
-      if ((op === "add" || op === "remove") && typeof kind === "string") {
-        out[id] = { op, kind: kind as EntityKind };
-      }
-    }
-    return out;
+    return asFoundPending(JSON.parse(window.localStorage.getItem(FOUND_PENDING_KEY) ?? "null"));
   } catch {
     return {};
   }
@@ -95,6 +98,10 @@ export function clearFoundPending(sent: FoundPending): void {
     if (left[id]?.op === change.op) delete left[id];
   }
   writePending(left);
+}
+
+export function restoreFoundPending(kept: FoundPending): void {
+  writePending({ ...kept, ...readFoundPending() });
 }
 
 export function forgetFoundPending(): void {

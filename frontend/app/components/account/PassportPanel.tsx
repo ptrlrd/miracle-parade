@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { ClaimOffer } from "@/app/components/passport/ClaimOffer";
 import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
@@ -11,22 +11,43 @@ import { passportPanelView } from "@/lib/passport-gate";
 import { playerIsEmpty } from "@/lib/player-profile";
 import { PLAYER_NAME_FIELD } from "@/app/components/account/PlayerForm";
 import { Button, EmptyState } from "@/app/components/ui";
+import { buttonClasses } from "@/app/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { ApiError, editorApi, type PassportState } from "@/lib/editor-api";
 import type { SaveOutcome } from "@/lib/latest-saver";
 import { PHOTO_CHANGED_EVENT } from "@/lib/passport-photo";
+import { PASSPORT_PRICES_EVENT } from "@/lib/passport-prices";
 import { readRecipe } from "@/lib/passport-recipe";
+import { serialQueue } from "@/lib/passport-queue";
+import { PassportDress } from "@/app/components/passport/PassportDress";
+import type { DressSource } from "@/app/components/passport/use-dress-href";
+import { recipeNeighbor, type PhotoRecipe } from "@/lib/passport-recipe";
 import { passportStamp } from "@/lib/passport-stamp";
 import { cardThemeId, type CardThemeId } from "@/lib/share-card/card-themes";
 import { passportCardPath, type MarketCardFormat } from "@/lib/share-card/market";
 
-export function PassportPanel() {
+function dressOf(photo: string, recipe: PhotoRecipe | null): DressSource {
+  const neighbor = photo ? recipeNeighbor(recipe) : null;
+  if (neighbor) return { kind: "neighbor", portrait: neighbor };
+  return photo && recipe ? { kind: "own", pose: recipe.pose, view: recipe.view } : null;
+}
+
+export function PassportPanel({
+  standalone = false,
+  whenEmpty,
+  editLabel,
+}: {
+  standalone?: boolean;
+  whenEmpty?: ReactNode;
+  editLabel?: string;
+}) {
   const t = useTranslations("marketBoard.card.passport");
   const heading = useId();
   const player = usePlayer();
   const saves = usePlanetSaves();
   const [state, setState] = useState<PassportState | null>(null);
   const [stateTried, setStateTried] = useState(false);
+  const queue = useRef(serialQueue());
   const synced = useProfileSynced();
 
   useEffect(() => {
@@ -50,34 +71,44 @@ export function PassportPanel() {
 
   useEffect(() => {
     window.addEventListener(PHOTO_CHANGED_EVENT, reload);
-    return () => window.removeEventListener(PHOTO_CHANGED_EVENT, reload);
+    window.addEventListener(PASSPORT_PRICES_EVENT, reload);
+    return () => {
+      window.removeEventListener(PHOTO_CHANGED_EVENT, reload);
+      window.removeEventListener(PASSPORT_PRICES_EVENT, reload);
+    };
   }, [reload]);
 
-  async function changeUid(shown: boolean): Promise<boolean> {
-    try {
-      setState(await editorApi.setPassportUid(shown));
-      return true;
-    } catch {
-      return false;
-    }
+  function changeUid(shown: boolean): Promise<boolean> {
+    return queue.current(async () => {
+      try {
+        setState(await editorApi.setPassportUid(shown));
+        return true;
+      } catch {
+        return false;
+      }
+    });
   }
 
-  async function changeShape(shape: MarketCardFormat): Promise<boolean> {
-    try {
-      setState(await editorApi.setPassportShape(shape));
-      return true;
-    } catch {
-      return false;
-    }
+  function changeShape(shape: MarketCardFormat): Promise<boolean> {
+    return queue.current(async () => {
+      try {
+        setState(await editorApi.setPassportShape(shape));
+        return true;
+      } catch {
+        return false;
+      }
+    });
   }
 
-  async function changeTheme(theme: CardThemeId): Promise<SaveOutcome> {
-    try {
-      setState(await editorApi.setPassportTheme(theme));
-      return "saved";
-    } catch (error) {
-      return error instanceof ApiError && error.status !== 429 ? "failed" : "retry";
-    }
+  function changeTheme(theme: CardThemeId): Promise<SaveOutcome> {
+    return queue.current(async (): Promise<SaveOutcome> => {
+      try {
+        setState(await editorApi.setPassportTheme(theme));
+        return "saved";
+      } catch (error) {
+        return error instanceof ApiError && error.status !== 429 ? "failed" : "retry";
+      }
+    });
   }
 
   const view = passportPanelView({
@@ -97,15 +128,22 @@ export function PassportPanel() {
     <section
       id="passport"
       aria-labelledby={heading}
-      className="mt-8 flex scroll-mt-24 flex-col gap-3 border-t border-line-strong pt-7"
+      className={standalone ? "flex scroll-mt-24 flex-col gap-3" : "mt-8 flex scroll-mt-24 flex-col gap-3 border-t border-line-strong pt-7"}
     >
-      <div>
-        <h2 id={heading}>{t("title")}</h2>
-        <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
-      </div>
-      <ClaimOffer />
+      {standalone ? (
+        <h2 id={heading} className="sr-only">
+          {t("title")}
+        </h2>
+      ) : (
+        <div>
+          <h2 id={heading}>{t("title")}</h2>
+          <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
+        </div>
+      )}
+      {(view !== "empty" || !whenEmpty) && <ClaimOffer />}
       {view === "loading" && <div aria-hidden className="h-[4.5rem] max-w-[34rem] rounded-ctl bg-raise" />}
-      {view === "empty" && (
+      {view === "empty" && whenEmpty}
+      {view === "empty" && !whenEmpty && (
         <EmptyState
           mark="planet"
           className="max-w-[34rem]"
@@ -119,23 +157,31 @@ export function PassportPanel() {
         </EmptyState>
       )}
       {view === "card" && state && (
-        <div className="max-w-[34rem]">
+        <div className={standalone ? "" : "max-w-[34rem]"}>
           <MarketShareCard
             name={state.token}
             cardPath={(format) => passportCardPath(state.token, format)}
-            stamp={passportStamp([saves, state.showUid, state.photo, state.kind, state.shape, state.theme])}
+            stamp={passportStamp([saves, state.showUid, state.photo, state.kind, state.shape, state.theme, JSON.stringify(state.prices)])}
             kind={state.kind}
             heading={false}
+            stage={standalone}
             photo={state.photo}
             shape={{ value: state.shape ?? "wide", onChange: changeShape }}
             theme={{ value: cardThemeId(state.theme), onChange: changeTheme }}
             onPhotoChange={reload}
             recipe={readRecipe(state.recipe)}
+            dress={<PassportDress source={dressOf(state.photo, readRecipe(state.recipe))} />}
             uid={{ available: player.uid !== "", shown: state.showUid, onChange: changeUid }}
           />
-          <Link href="/market" className="link mt-3 inline-flex min-h-11 items-center text-small font-bold">
-            {t("market")}
-          </Link>
+          {standalone ? (
+            <Link href="/account#passport" className={`${buttonClasses({ variant: "secondary" })} mt-3 w-fit`}>
+              {editLabel}
+            </Link>
+          ) : (
+            <Link href="/market" className="link mt-3 inline-flex min-h-11 items-center text-small font-bold">
+              {t("market")}
+            </Link>
+          )}
         </div>
       )}
     </section>

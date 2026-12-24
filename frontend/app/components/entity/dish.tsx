@@ -8,6 +8,7 @@ import { classHref } from "@/lib/creature-class";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
+import { slotContents } from "@/lib/produce-meat";
 import { DOUGH_ICON } from "@/lib/site";
 import type { DishDetails, DishOption, DishSlot, EntryLink } from "@/types/game-data";
 
@@ -34,6 +35,15 @@ function LinkList({ children }: { children: ReactNode }) {
 export async function DishIngredients({ dish, locale }: { dish: DishDetails; locale: Locale }) {
   const [t, format] = await Promise.all([getTranslations(), getSiteFormatter()]);
   const body = (slot: DishSlot, option: DishOption) => {
+    const takes = option.expandable ? null : slotContents(option.name.eng ?? "");
+    if (takes) {
+      return (
+        <p className="text-muted">
+          {t(takes.half === "both" ? "dish.takesProduceMeat" : "dish.takesMeat")}
+          {takes.grade && ` ${t("dish.takesGrade", { grade: t(`common.tiers.${takes.grade}`) })}`}
+        </p>
+      );
+    }
     if (!option.expandable) {
       return <p className="text-muted">{t("dish.unknownSlot", { name: localize(option.name, locale) })}</p>;
     }

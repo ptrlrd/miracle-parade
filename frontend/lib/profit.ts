@@ -1,5 +1,5 @@
 import type { DataCell, DataItem, DataTable } from "@/lib/data-tables";
-import { normalizeQuery } from "@/lib/search-index";
+import { compactText, compactWords, normalizeQuery } from "@/lib/search-index";
 
 const STAR_GRADES = [1, 2, 3] as const;
 const MAX_QTY = 9999;
@@ -71,10 +71,11 @@ export function clampQty(value: number, most: number = MAX_QTY): number {
 export interface NamedEntry<T> {
   item: T;
   name: string;
+  compact: string;
 }
 
 export function prepareNames<T extends { name: string }>(items: readonly T[]): NamedEntry<T>[] {
-  return items.map((item) => ({ item, name: normalizeQuery(item.name) }));
+  return items.map((item) => ({ item, name: normalizeQuery(item.name), compact: compactText(item.name) }));
 }
 
 export function matchNames<T>(
@@ -84,11 +85,21 @@ export function matchNames<T>(
 ): T[] {
   const q = normalizeQuery(query);
   const parts = q.split(" ").filter(Boolean);
+  const words = compactWords(query);
   const hits = index.filter(
-    (entry) => keep(entry.item) && parts.every((part) => entry.name.includes(part)),
+    (entry) =>
+      keep(entry.item) &&
+      (parts.every((part) => entry.name.includes(part)) ||
+        (words.length > 0 && words.every((word) => entry.compact.includes(word)))),
   );
   if (!q) return hits.map((entry) => entry.item);
-  const rank = (entry: NamedEntry<T>) => (entry.name === q ? 0 : entry.name.startsWith(q) ? 1 : 2);
+  const joined = words.join("");
+  const rank = (entry: NamedEntry<T>) =>
+    entry.name === q || (joined !== "" && entry.compact === joined)
+      ? 0
+      : entry.name.startsWith(q) || (joined !== "" && entry.compact.startsWith(joined))
+        ? 1
+        : 2;
   return hits
     .map((entry, at) => ({ entry, at }))
     .sort((a, b) => rank(a.entry) - rank(b.entry) || a.at - b.at)

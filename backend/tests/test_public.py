@@ -1,13 +1,20 @@
 import json
+import threading
+import time
+import uuid
 from datetime import timedelta
 from pathlib import Path
 
+import anyio
 import pytest
 from sqlalchemy import select, update
+from starlette.requests import Request
+from starlette.responses import Response
 
 from app.config import Settings
-from app.kinds import ENTITY_KINDS
+from app.kinds import ENTITY_KINDS, KIND_SECTION, slugify
 from app.models import Entity
+from app.request_text import ReadableRequests
 from app.services import datatables
 from app.services import public as public_service
 from app.services.importer import ImportError_, import_data
@@ -28,7 +35,7 @@ ALL_KEYS = (
 
 
 def crawl(client) -> dict[str, object]:
-    urls = ["/api/slugs", "/api/updates", f"/api/entities?ids={ALL_KEYS}"]
+    urls = ["/api/slugs", "/api/name-index", "/api/updates", f"/api/entities?ids={ALL_KEYS}"]
     for kind in ENTITY_KINDS:
         urls += [f"/api/{kind}", f"/api/{kind}?sort=name", f"/api/{kind}?q=a"]
     for kind, key, slug in HIDDEN:
@@ -748,6 +755,138 @@ def test_entities_by_ids_keeps_order(anon, seeded):
     ]
 
 
+CONTROL_ONLY = ["\x00", "\x00\x00", "\x01\x1f", "\x7f\x9f", " \x00 ", "\t\r\n"]
+
+
+@pytest.mark.parametrize("typed", ["", *CONTROL_ONLY])
+def test_search_for_nothing_readable_finds_nothing(anon, seeded, typed):
+    for base in ("/api", "/v1"):
+        found = anon.get(f"{base}/search", params={"q": typed})
+        assert found.status_code == 200
+        assert found.json()["total"] == 0
+        assert found.json()["groups"] == []
+        assert found.json()["data"] == []
+        passages = anon.get(f"{base}/retrieve", params={"q": typed})
+        assert passages.status_code == 200
+        assert passages.json()["chunks"] == []
+
+
+def test_control_characters_do_not_change_what_a_search_finds(anon, seeded):
+    plain = anon.get("/api/search", params={"q": "moon lamp"}).json()
+    assert plain["total"] > 0
+    for typed in ("moon\x00 lamp", "\x00moon lamp\x01", "moon\tlamp", "moon\r\nlamp"):
+        found = anon.get("/api/search", params={"q": typed}).json()
+        assert found["groups"] == plain["groups"]
+        assert found["query"] == "moon lamp"
+
+
+@pytest.mark.parametrize("typed", CONTROL_ONLY)
+def test_every_other_list_with_a_query_survives_control_characters(anon, login, seeded, typed):
+    admin = login("admin")
+    for path in (
+        "/api/critter",
+        "/v1/critter",
+        "/api/editor/blueprints/list",
+        "/api/editor/questions/list",
+        "/api/editor/trades/list",
+        "/api/editor/ask/log",
+        "/api/editor/ask/log.csv",
+    ):
+        for wanted in (typed, f"zz{typed}zz"):
+            assert admin.get(path, params={"q": wanted}).status_code == 200, (path, wanted)
+
+
+@pytest.mark.parametrize("typed", ["%00", "a%00b", "%01", "%1f", "%7f", "%C2%85"])
+@pytest.mark.parametrize("base", ["/api", "/v1"])
+def test_control_characters_in_a_path_are_not_found(anon, seeded, base, typed):
+    for path in ("critter", "datasets", "datasets/mentions", "page", "news", "nothing-here"):
+        answer = anon.get(f"{base}/{path}/{typed}")
+        assert answer.status_code == 404, path
+        assert answer.json()["detail"]
+
+
+@pytest.mark.parametrize("typed", ["%00", "a%00b", "%01", "%7f", "%C2%85"])
+@pytest.mark.parametrize("base", ["/api", "/v1"])
+def test_control_characters_in_a_parameter_are_refused(anon, seeded, base, typed):
+    for query in (
+        f"critter?category={typed}",
+        f"critter?locale={typed}",
+        f"entities?ids=critter.koi,{typed}",
+        f"news?since={typed}",
+        f"icons?group={typed}",
+        f"critter?{typed}=1",
+        f"critter?q=koi&category={typed}",
+    ):
+        answer = anon.get(f"{base}/{query}")
+        assert answer.status_code == 400, query
+        assert "control character" in answer.json()["detail"]
+
+
+def test_control_characters_are_refused_on_the_editor_routes(anon, seeded):
+    for query in ("creator", "piece"):
+        assert anon.get(f"/api/editor/blueprints/list?{query}=%00").status_code == 400
+    assert anon.get("/api/editor/blueprints/%00").status_code == 404
+    assert anon.post("/api/editor/%00", json={}).status_code == 404
+
+
+def test_a_refused_v1_request_can_be_read_by_any_site(anon, seeded):
+    answer = anon.get("/v1/critter?category=%00", headers={"Origin": "https://example.org"})
+    assert answer.status_code == 400
+    assert answer.headers["access-control-allow-origin"] == "*"
+    assert "cache-control" not in answer.headers
+
+
+def test_readable_requests_are_left_alone(anon, seeded):
+    everything = anon.get("/api/critter").json()
+    assert anon.get("/api/critter?category=").json() == everything
+    assert anon.get("/api/critter?unknown=%E3%83%A2%E3%83%81+%25").json() == everything
+    assert anon.get("/api/critter?category=a%0Ab").json() == []
+    named = everything[0]["slug"]
+    assert anon.get(f"/api/critter/{named}").status_code == 200
+    assert anon.get("/api/search", params={"q": "モチ"}).json()["groups"]
+
+
+def _raw_query(query: bytes) -> tuple[int, dict[str, str]]:
+    seen: dict[str, str] = {}
+    statuses: list[int] = []
+
+    async def route(scope, receive, send):
+        seen.update(Request(scope).query_params)
+        await Response()(scope, receive, send)
+
+    async def receive():
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    async def send(message):
+        if message["type"] == "http.response.start":
+            statuses.append(message["status"])
+
+    scope = {
+        "type": "http",
+        "method": "GET",
+        "path": "/v1/critter",
+        "headers": [],
+        "query_string": query,
+    }
+    anyio.run(ReadableRequests(route), scope, receive, send)
+    return statuses[0], seen
+
+
+@pytest.mark.parametrize("typed", ["星", "モチ", "Звезда", "café", "🌟", "👩\u200d🚀"])
+def test_text_sent_without_percent_encoding_reaches_the_route_as_typed(typed):
+    assert _raw_query(f"name={typed}&q={typed}".encode()) == (200, {"name": typed, "q": typed})
+
+
+@pytest.mark.parametrize("typed", [b"\xc2\x85", b"a\xc2\x9fb", "星".encode() + b"%C2%80", b"%00"])
+def test_control_characters_are_refused_however_they_are_sent(typed):
+    assert _raw_query(b"name=" + typed) == (400, {})
+
+
+def test_bytes_that_are_not_text_are_not_an_error():
+    status, seen = _raw_query(b"name=a\xff")
+    assert status == 200 and seen == {"name": "a\ufffd"}
+
+
 def test_search_shape_and_ranking(anon, seeded):
     body = anon.get("/api/search?q=moon&lang=eng").json()
     assert body["query"] == "moon" and body["locale"] == "eng"
@@ -1007,6 +1146,7 @@ def test_data_tables_are_searchable_and_linked_from_entries(db, anon, seeded):
         }
     ]
     assert anon.get("/api/search", params={"q": "stalls"}).json()["data"][0]["href"] == "/systems"
+    assert anon.get("/api/search", params={"q": "“glow lamp”"}).json()["data"] == hits
 
 
 def test_an_item_page_gets_the_rows_that_name_it_exactly(db, anon, seeded):
@@ -1199,6 +1339,43 @@ def test_search_index_keeps_each_language_apart(anon, db, seeded):
     assert {entry["slug"]: entry for entry in index_of(anon)} == english
 
 
+def name_rows(anon):
+    response = anon.get("/v1/name-index")
+    assert response.status_code == 200 and response.headers["content-type"] == "application/json"
+    return {(kind, slug): names for kind, slug, names in response.json()}
+
+
+def test_name_index_gives_every_language_for_each_public_entry(anon, db, seeded):
+    koi = db.scalars(select(Entity).where(Entity.slug == "starlit-koi")).one()
+    koi.name = {**koi.name, "chs": "星光锦鲤"}
+    db.commit()
+    rows = name_rows(anon)
+    assert rows[("critter", "starlit-koi")]["chs"] == "星光锦鲤"
+    assert rows[("critter", "starlit-koi")]["eng"] == koi.name["eng"]
+    assert anon.get("/api/name-index").json() == anon.get("/v1/name-index").json()
+
+
+def test_name_index_leaves_out_names_that_repeat_the_english_one(anon, db, seeded):
+    koi = db.scalars(select(Entity).where(Entity.slug == "starlit-koi")).one()
+    koi.name = {**koi.name, "fra": koi.name["eng"], "jpn": "ほしあかりのコイ"}
+    db.commit()
+    names = name_rows(anon)[("critter", "starlit-koi")]
+    assert "fra" not in names
+    assert names["jpn"] == "ほしあかりのコイ" and names["eng"] == koi.name["eng"]
+
+
+def test_name_index_never_lists_held_or_unnamed_entries(anon, db, seeded):
+    slugs = {slug for _, slug in name_rows(anon)}
+    assert "starlit-koi" in slugs and not {"hidden-moon", "void-ray"} & slugs
+    koi = db.scalars(select(Entity).where(Entity.slug == "starlit-koi")).one()
+    koi.visibility = "held"
+    db.commit()
+    assert "starlit-koi" not in {slug for _, slug in name_rows(anon)}
+    body = anon.get("/v1/name-index").text
+    for marker in HIDDEN_MARKERS:
+        assert marker not in body
+
+
 def test_search_index_drops_an_entry_as_soon_as_it_is_held(anon, db, seeded):
     assert "starlit-koi" in {entry["slug"] for entry in index_of(anon)}
     assert "starlit-koi" in {entry["slug"] for entry in index_of(anon, "jpn")}
@@ -1289,3 +1466,253 @@ def test_search_finds_entries_by_item_id_and_catalog_number(db, anon, seeded):
     assert by_number and all(r["catalogNo"] == number for r in by_number)
     assert all(r["matchedBy"] == "catalog" for r in by_number)
     assert "secret-lamp" not in [r["slug"] for r in results("#1")]
+
+
+def _search_names(anon, query, lang="eng"):
+    body = anon.get(f"/api/search?q={query}&lang={lang}").json()
+    return [r["name"] for g in body["groups"] for r in g["results"]]
+
+
+@pytest.fixture
+def named(db):
+    def add(kind, number, name, description=""):
+        db.add(
+            Entity(
+                id=uuid.uuid4(),
+                key=f"{kind}.{number}",
+                kind=kind,
+                section=KIND_SECTION[kind],
+                slug=slugify(name),
+                catalog_no=number,
+                name={"eng": name},
+                description={"eng": description} if description else {},
+                game={},
+                visibility="public",
+            )
+        )
+
+    add("critter", 41006, "Mosquitofish")
+    add("recipe", 52001, "Veggie Stir-Fry")
+    add("recipe", 52002, "Granny's Veggie Fried Rice")
+    add("critter", 41007, "Channel Catfish")
+    add("recipe", 52003, "Crème Brûlée")
+    add("furniture", 63001, "Mosquito Net", "Keeps the mosquito fish away.")
+    db.commit()
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("mosquito fish", "Mosquitofish"),
+        ("mosquito-fish", "Mosquitofish"),
+        ("mosquitofish", "Mosquitofish"),
+        ("stirfry", "Veggie Stir-Fry"),
+        ("stir fry", "Veggie Stir-Fry"),
+        ("grannys", "Granny's Veggie Fried Rice"),
+        ("granny s", "Granny's Veggie Fried Rice"),
+        ("rice veggie", "Granny's Veggie Fried Rice"),
+        ("cat fish", "Channel Catfish"),
+        ("creme brulee", "Crème Brûlée"),
+        ("crème-brûlée", "Crème Brûlée"),
+    ],
+)
+def test_names_match_whatever_the_spaces_hyphens_apostrophes_and_accents(
+    anon, seeded, named, query, expected
+):
+    assert expected in _search_names(anon, query)
+
+
+def test_a_name_match_ranks_before_a_description_match(anon, seeded, named):
+    names = _search_names(anon, "mosquito fish")
+    assert names.index("Mosquitofish") < names.index("Mosquito Net")
+
+
+def test_exact_and_prefix_matches_still_come_first(anon, seeded, named):
+    kinds = anon.get("/api/search?q=mosquitofish&lang=eng").json()["groups"]
+    assert kinds[0]["results"][0]["name"] == "Mosquitofish"
+
+
+def test_the_list_filter_uses_the_same_matching(anon, seeded, named):
+    found = anon.get("/api/critter?q=mosquito%20fish").json()
+    assert [entry["name"]["eng"] for entry in found] == ["Mosquitofish"]
+
+
+def test_short_and_wildcard_queries_do_not_match_everything(anon, seeded, named):
+    assert _search_names(anon, "%25") == []
+    assert _search_names(anon, "_") == []
+    assert "Mosquitofish" not in _search_names(anon, "qz")
+
+
+def test_japanese_voicing_marks_are_not_folded_away(anon, seeded, db):
+    for number, name in ((71001, "ぼうし"), (71002, "ほうし")):
+        db.add(
+            Entity(
+                id=uuid.uuid4(),
+                key=f"furniture.{number}",
+                kind="furniture",
+                section=KIND_SECTION["furniture"],
+                slug=f"hat-{number}",
+                catalog_no=number,
+                name={"eng": f"Hat {number}", "jpn": name},
+                description={},
+                game={},
+                visibility="public",
+            )
+        )
+    db.commit()
+    assert _search_names(anon, "ぼうし", "jpn") == ["ぼうし"]
+    assert _search_names(anon, "ほうし", "jpn") == ["ほうし"]
+
+
+def _add_entity(db, kind, number, name, description="", visibility="public"):
+    entity = Entity(
+        id=uuid.uuid4(),
+        key=f"{kind}.{number}",
+        kind=kind,
+        section=KIND_SECTION[kind],
+        slug=slugify(name) if visibility == "public" else None,
+        catalog_no=number,
+        name={"eng": name},
+        description={"eng": description} if description else {},
+        game={},
+        visibility=visibility,
+    )
+    db.add(entity)
+    db.commit()
+    return entity
+
+
+def test_the_name_cache_holds_public_rows_only(db, seeded, named):
+    hidden = _add_entity(db, "critter", 41900, "Mosquito Phantom", visibility="unnamed")
+    snapshot = public_service.name_cache.current(db)
+    assert hidden.id not in snapshot.by_id
+    assert all(row.entity_id != hidden.id for row in snapshot.rows)
+    assert any("mosquitofish" in row.names for row in snapshot.rows)
+    assert public_service._compact_matches(db, ["mosquito", "phantom"], "mosquito phantom") == []
+
+
+def test_the_match_cap_keeps_name_matches_over_description_matches_in_catalog_order(
+    db, seeded, monkeypatch
+):
+    for number in (61001, 61002, 61003):
+        _add_entity(db, "furniture", number, f"Plain Lamp {number}", "A sea shell glows here.")
+    wanted = [
+        _add_entity(db, "furniture", 62002, "Seashell Small").id,
+        _add_entity(db, "furniture", 62001, "Seashell Big").id,
+    ]
+    monkeypatch.setattr(public_service, "COMPACT_MATCH_LIMIT", 2)
+    found = public_service._compact_matches(db, ["sea", "shell"], "sea shell")
+    assert found == [wanted[1], wanted[0]]
+    assert found == public_service._compact_matches(db, ["sea", "shell"], "sea shell")
+
+
+def test_rows_the_plain_match_already_finds_take_no_cap_slot(db, seeded, named):
+    found = public_service._compact_matches(db, ["mosquito"], "mosquito")
+    assert found == []
+
+
+def test_a_rebuild_runs_beside_requests_and_serves_the_old_rows(db, seeded, named, monkeypatch):
+    monkeypatch.setattr(public_service, "SIGNATURE_CHECK_SECONDS", 0)
+    builds = []
+    started = threading.Event()
+    release = threading.Event()
+    real = public_service._build_snapshot
+
+    def gated(session, signature):
+        builds.append(signature)
+        if len(builds) > 1:
+            started.set()
+            release.wait(10)
+        return real(session, signature)
+
+    monkeypatch.setattr(public_service, "_build_snapshot", gated)
+    cache = public_service.name_cache
+    first = cache.current(db)
+    assert len(builds) == 1
+    assert cache.current(db) is first
+    assert len(builds) == 1
+
+    entity = db.scalar(select(Entity).where(Entity.key == "critter.41006"))
+    entity.name = {"eng": "Moonfish Prime"}
+    db.commit()
+
+    begun = time.monotonic()
+    assert cache.current(db) is first
+    assert cache.current(db) is first
+    assert time.monotonic() - begun < 2
+    assert started.wait(5)
+    assert len(builds) == 2
+    assert public_service._compact_matches(db, ["moon", "fish", "prime"], "moon fish prime") == []
+    assert public_service._compact_matches(db, ["mosquito", "fish"], "mosquito fish") != []
+
+    release.set()
+    cache.worker.join(10)
+    assert public_service._compact_matches(db, ["moon", "fish", "prime"], "moon fish prime") == [
+        entity.id
+    ]
+    assert len(builds) == 2
+
+
+def test_an_unchanged_table_is_never_rebuilt(db, seeded, named, monkeypatch):
+    monkeypatch.setattr(public_service, "SIGNATURE_CHECK_SECONDS", 0)
+    builds = []
+    real = public_service._build_snapshot
+    monkeypatch.setattr(
+        public_service,
+        "_build_snapshot",
+        lambda session, signature: builds.append(1) or real(session, signature),
+    )
+    for _ in range(5):
+        public_service.name_cache.current(db)
+    assert builds == [1]
+
+
+def test_requests_do_not_wait_for_the_first_build(db, seeded, named):
+    cache = public_service.name_cache
+    assert cache.rebuild_lock.acquire(blocking=False)
+    try:
+        begun = time.monotonic()
+        snapshot = cache.current(db)
+        assert time.monotonic() - begun < 1
+        assert snapshot.rows == ()
+        assert "mosquitofish" in _search_names_for(db, "mosquitofish")
+    finally:
+        cache.rebuild_lock.release()
+
+
+def _search_names_for(db, query):
+    found = public_service.search(db, query, "eng")
+    return [result["name"].lower() for group in found["groups"] for result in group["results"]]
+
+
+def _reference_compact(text):
+    import re as _re
+    import unicodedata as _ud
+
+    kept = []
+    for char in _ud.normalize("NFKD", text):
+        if _ud.combining(char) and kept and ord(kept[-1]) <= 0x24F:
+            continue
+        kept.append(char)
+    folded = "".join(kept).lower().translate(public_service._ACCENT_TABLE)
+    return _re.sub(f"[{public_service.PUNCTUATION}]+", "", folded)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Mosquito Fish",
+        "Granny's Veggie Fried Rice",
+        "Crème Brûlée",
+        "Cre\u0301me",
+        "ぼうし",
+        "が゛",
+        "月亮灯",
+        "달램프",
+        "โคมไฟดวงจันทร์",
+        "Straße Œuvre",
+        "",
+    ],
+)
+def test_compacting_text_is_unchanged_by_the_fast_paths(text):
+    assert public_service._compact(text) == _reference_compact(text)

@@ -1,5 +1,5 @@
 import { isServer, type GameServer } from "@/lib/daily-reset";
-import { readStarCode, starCodeError, tidyText } from "@/lib/friend-card";
+import { STAR_CODE_PREFIXES, STAR_CODE_TAIL_MAX, STAR_CODE_TAIL_MIN, readStarCode, starCodeError, tidyText } from "@/lib/friend-card";
 
 export const PLAYER_NAME_MAX = 24;
 const UID = /^[0-9]{6,12}$/;
@@ -40,7 +40,9 @@ export function checkPlayerDraft(
 ): PlayerCheck {
   const uid = draft.uid.trim();
   if (uid && !UID.test(uid)) return { ok: false, field: "uid" };
-  const starCode = draft.starCode.trim().toUpperCase();
+  const typedCode = draft.starCode.trim().toUpperCase();
+  const bare = new RegExp(`^[A-Z0-9]{${STAR_CODE_TAIL_MIN},${STAR_CODE_TAIL_MAX}}$`).test(typedCode);
+  const starCode = bare && isServer(draft.server) ? `${STAR_CODE_PREFIXES[draft.server]}-${typedCode}` : typedCode;
   if (starCode && starCodeError(starCode, draft.server, stored)) return { ok: false, field: "starCode" };
   return {
     ok: true,
@@ -66,14 +68,4 @@ export function samePlayer(a: PlayerProfile, b: PlayerProfile): boolean {
     a.starCode === b.starCode &&
     a.neighbor === b.neighbor
   );
-}
-
-export function mergePlayer(mine: PlayerProfile, theirs: PlayerProfile): PlayerProfile {
-  return {
-    name: mine.name || theirs.name,
-    uid: mine.uid || theirs.uid,
-    server: mine.server || theirs.server,
-    starCode: mine.starCode || theirs.starCode,
-    neighbor: mine.neighbor || theirs.neighbor,
-  };
 }

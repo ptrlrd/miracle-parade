@@ -147,6 +147,19 @@ describe("recipes directory", () => {
       .sort();
   };
 
+  it("lists Cooking before Crafting whichever type has more recipes", () => {
+    const boards = [1, 2, 3, 4].map((n) => ({ ...BOARD, id: `recipe.90${n}`, slug: `board-${n}` }));
+    const dishes = recipes.filter((recipe) => recipe.id !== BOARD.id);
+    for (const pool of [[...boards, dishes[0]], [BOARD, ...dishes]]) {
+      const built = buildBrowseData(DIRECTORIES.recipes as DirectoryDef<Recipe>, pool, ctx);
+      const type = built.config.facets.find((each) => each.key === "type")!;
+      for (const picked of [[], ["cooking"], ["crafting"]]) {
+        const { counts } = applyState(built.items, { ...defaultState(built.config), facets: { type: picked } }, built.config);
+        expect(offeredOptions(type.options, counts.type, picked).map((option) => option.value)).toEqual(["cooking", "crafting"]);
+      }
+    }
+  });
+
   it("offers ingredients for dishes and materials for crafting in one facet", () => {
     expect(facet.options.map((option) => option.value)).toEqual(
       expect.arrayContaining(["tomato", "vegetable", "fruit", "flower", "apple", "egg"]),

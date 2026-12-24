@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import { packLook } from "@/lib/character";
 import {
   cardCodeFromSearch,
+  cardCodeFor,
   cardCodeFromUrl,
   lookClothing,
   matchingSetName,
   searchFrom,
+  splitCardCode,
 } from "@/lib/studio-share";
 
 const SHARED = "AR0Hq9YDaQAAANcBX6oEDAhjaGVlci11cERl";
@@ -76,5 +78,39 @@ describe("studio share cards", () => {
     expect(matchingSetName(worn, clothing, sets)).toBe("Stroll");
     expect(matchingSetName([1001, 1002, 1009], clothing, sets)).toBeNull();
     expect(matchingSetName([], clothing, sets)).toBeNull();
+  });
+});
+
+describe("studio share cards for Neighbors", () => {
+  it("gives each character its own code for the same outfit", () => {
+    const manna = cardCodeFromSearch(`who=manna&l=${SHARED}`);
+    const heyu = cardCodeFromSearch(`who=heyu&l=${SHARED}`);
+    expect(manna).toBe(`n11.${SHARED}`);
+    expect(heyu).toBe(`n1019.${SHARED}`);
+    expect(new Set([manna, heyu, cardCodeFromSearch(`l=${SHARED}`)]).size).toBe(3);
+    expect(cardCodeFromSearch(`wear=42&hair=12&who=glenn`)).toBe("n3.AQQBKRhp2w");
+  });
+
+  it("keeps the player's code unchanged, also for an unknown or empty who", () => {
+    for (const who of ["", "nobody", "__proto__", "MANNA", "n11"]) {
+      expect(cardCodeFromSearch(`who=${who}&l=${SHARED}`)).toBe(SHARED);
+    }
+    expect(cardCodeFor(SHARED, null)).toBe(SHARED);
+    expect(cardCodeFor(SHARED, undefined)).toBe(SHARED);
+  });
+
+  it("uses the same code on the upload side and the page side", () => {
+    expect(cardCodeFromUrl(`https://miracleparade.com/tools/outfit-studio?who=heyu&l=${SHARED}`)).toBe(
+      cardCodeFromSearch(`who=heyu&l=${SHARED}`),
+    );
+    expect(cardCodeFromUrl(`https://miracleparade.com/tools/outfit-studio?l=${SHARED}`)).toBe(SHARED);
+    expect(cardCodeFromUrl(`https://miracleparade.com/tools/outfit-studio?who=heyu&l=bad`)).toBeNull();
+  });
+
+  it("splits a code back into the character and the look", () => {
+    expect(splitCardCode(`n1019.${SHARED}`)).toEqual({ look: SHARED, characterId: 1019 });
+    expect(splitCardCode(SHARED)).toEqual({ look: SHARED, characterId: null });
+    expect(splitCardCode(`n999999.${SHARED}`)).toEqual({ look: `n999999.${SHARED}`, characterId: null });
+    expect(splitCardCode("n11.")).toEqual({ look: "n11.", characterId: null });
   });
 });

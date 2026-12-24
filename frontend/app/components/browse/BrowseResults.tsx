@@ -3,7 +3,7 @@
 import { Fragment, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { keepClosingQuote } from "@/lib/closing-quote";
-import { FoundToggle } from "@/app/components/found";
+import { FoundToggle, StarsCycle, StarsLine } from "@/app/components/found";
 import {
   IconTile,
   MarkGlyph,
@@ -15,6 +15,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { omnidexNumber } from "@/lib/omnidex-tabs";
 import { applies, BrowseValueView } from "./BrowseValueView";
+import { CookListButton } from "./CookListButton";
 import type { PreviewHandlers } from "./HoverPreview";
 import { SortArrow } from "./icons";
 import type { BrowseConfig, BrowseCard, BrowseLink, BrowseSort, BrowseValue } from "./types";
@@ -25,6 +26,7 @@ interface ResultsProps {
   handlersFor: (item: BrowseCard) => PreviewHandlers;
   notes?: ReadonlyMap<string, readonly string[]>;
   phoneFrom?: number;
+  listButton?: boolean;
 }
 
 function Notes({ notes, className }: { notes: readonly string[] | undefined; className?: string }) {
@@ -130,6 +132,7 @@ export function EntityTile({
   labels = new Set(),
   eager = false,
   notes,
+  listButton = false,
 }: {
   item: BrowseCard;
   config: BrowseConfig;
@@ -137,6 +140,7 @@ export function EntityTile({
   labels?: ReadonlySet<string>;
   eager?: boolean;
   notes?: readonly string[];
+  listButton?: boolean;
 }) {
   const bs = useTranslations("browse");
   const { label, rest } = splitName(item.name, labels);
@@ -186,6 +190,14 @@ export function EntityTile({
         name={item.name}
         className="absolute top-1.5 right-1.5 z-10"
       />
+      {item.kind === "critter" && (
+        <StarsCycle id={item.id} name={item.name} className="absolute top-1.5 left-1.5 z-10" />
+      )}
+      {listButton && (
+        <div className="px-1 pt-1 pb-1">
+          <CookListButton id={item.id} name={item.name} />
+        </div>
+      )}
     </div>
   );
 }
@@ -196,7 +208,7 @@ function phoneMark(index: number, phoneFrom: number | undefined) {
   return phoneFrom !== undefined && index >= phoneFrom ? { "data-phone-hidden": "" } : {};
 }
 
-export function BrowseGrid({ items, config, handlersFor, notes, phoneFrom }: ResultsProps) {
+export function BrowseGrid({ items, config, handlersFor, notes, phoneFrom, listButton }: ResultsProps) {
   const labels = useMemo(() => commonLabels(items), [items]);
   return (
     <ul className="tile-grid">
@@ -209,6 +221,7 @@ export function BrowseGrid({ items, config, handlersFor, notes, phoneFrom }: Res
             labels={labels}
             eager={index < FIRST_ROW}
             notes={notes?.get(item.id)}
+            listButton={listButton}
           />
         </li>
       ))}
@@ -259,6 +272,11 @@ function SortHeader({
   );
 }
 
+function ListColumnTitle() {
+  const cl = useTranslations("cookList");
+  return <>{cl("columnList")}</>;
+}
+
 export function BrowseTable({
   items,
   config,
@@ -267,6 +285,7 @@ export function BrowseTable({
   onSort,
   notes,
   phoneFrom,
+  listButton,
 }: ResultsProps & { sort: BrowseSort | undefined; onSort: (field: string) => void }) {
   const bs = useTranslations("browse");
   const ariaSort = (field: string | undefined) =>
@@ -293,6 +312,11 @@ export function BrowseTable({
             <th scope="col" aria-sort={ariaSort("name")} className="py-0.5! pl-1!">
               <SortHeader label={bs("nameColumn")} field="name" sort={sort} onSort={onSort} />
             </th>
+            {listButton && (
+              <th scope="col" className="hidden py-0.5! whitespace-nowrap md:table-cell">
+                <ListColumnTitle />
+              </th>
+            )}
             {columns.map((column) => (
               <th
                 key={column.field}
@@ -339,10 +363,17 @@ export function BrowseTable({
                     className="group/row flex min-h-9 items-center gap-2.5 rounded-[4px]"
                   >
                     <IconTile entity={item.art} size="sm" />
-                    <span className="link min-w-0 truncate group-hover/row:underline md:whitespace-nowrap">
+                    <span
+                      title={item.name}
+                      className={cn(
+                        "link min-w-0 truncate group-hover/row:underline md:whitespace-nowrap",
+                        listButton && "md:max-w-[15rem]",
+                      )}
+                    >
                       {item.name}
                     </span>
                   </Link>
+                  {item.kind === "critter" && <StarsLine id={item.id} className="pl-[2.875rem]" />}
                   {inline.length > 0 && (
                     <div className="relative -mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pb-1.5 pl-[2.875rem] text-fine text-muted md:hidden">
                       {inline.map((column, index) => (
@@ -369,7 +400,17 @@ export function BrowseTable({
                       <BrowseValueView value={item.fields[column.field]} variant="stack" />
                     </div>
                   ))}
+                  {listButton && (
+                    <div className="relative pb-1.5 pl-[2.875rem] md:hidden">
+                      <CookListButton id={item.id} name={item.name} />
+                    </div>
+                  )}
                 </th>
+                {listButton && (
+                  <td className="hidden px-2! py-1! align-middle whitespace-nowrap md:table-cell">
+                    <CookListButton id={item.id} name={item.name} compact />
+                  </td>
+                )}
                 {columns.map((column) => (
                   <td
                     key={column.field}

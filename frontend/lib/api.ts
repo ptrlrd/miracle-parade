@@ -1,3 +1,4 @@
+import { relabelRecipes } from "@/lib/produce-meat-labels";
 import { ALL_ENTITIES, FIXTURES, updates as UPDATE_FIXTURES } from "@/fixtures";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
 import {
@@ -21,6 +22,7 @@ import {
 import { inspoCardPath } from "@/lib/inspo";
 import { localize } from "@/lib/localize";
 import { currentPath } from "@/lib/moved-routes";
+import { buildLookup, type NameLookup, type NameRow } from "@/lib/name-lookup";
 import { getDataTable } from "@/lib/data-tables";
 import { isletKey, isletPictures, withoutEncounterPrefix } from "@/lib/islets";
 import { isBlueprintId, isHandle } from "@/lib/blueprints";
@@ -394,6 +396,47 @@ export async function movedEntitySlug(segment: DetailSegment, slug: string): Pro
   return (await getSlugIndex()).data.redirects[segment]?.[slug] ?? null;
 }
 
+const NAME_LOOKUP_TTL_MS = 600_000;
+const NAME_LOOKUP_RETRY_MS = 15_000;
+const NAME_LOOKUP_WAIT_MS = 2_000;
+let nameLookup: { at: number; value: NameLookup } | null = null;
+let nameLookupLoading: Promise<void> | null = null;
+let nameLookupFailedAt = 0;
+
+async function fetchNameRows(): Promise<NameRow[] | null> {
+  if (!remote()) {
+    return ENTITY_KINDS.flatMap((kind) =>
+      (PUBLIC[kind] as Entity[]).map((entity): NameRow => [kind, entity.slug, entity.name]),
+    );
+  }
+  const response = await fetch(`${backendUrl()}/api/name-index`, {
+    cache: "no-store",
+    headers: { accept: "application/json" },
+    signal: AbortSignal.timeout(NAME_LOOKUP_WAIT_MS),
+  });
+  if (!response.ok) return null;
+  const rows: unknown = await response.json();
+  return Array.isArray(rows) ? (rows as NameRow[]) : null;
+}
+
+export async function getNameLookup(): Promise<NameLookup | null> {
+  const fresh = nameLookup !== null && Date.now() - nameLookup.at < NAME_LOOKUP_TTL_MS;
+  if (fresh || Date.now() - nameLookupFailedAt < NAME_LOOKUP_RETRY_MS) return nameLookup?.value ?? null;
+  nameLookupLoading ??= fetchNameRows()
+    .then((rows) => {
+      if (rows) nameLookup = { at: Date.now(), value: buildLookup(rows) };
+      else nameLookupFailedAt = Date.now();
+    })
+    .catch(() => {
+      nameLookupFailedAt = Date.now();
+    })
+    .finally(() => {
+      nameLookupLoading = null;
+    });
+  await nameLookupLoading;
+  return nameLookup?.value ?? null;
+}
+
 export async function hasCommunitySection(slug: string): Promise<boolean> {
   if (!remote()) return false;
   return sectionSlugsIn((await getSlugIndex()).data.slugs.wiki ?? []).includes(slug);
@@ -415,7 +458,7 @@ async function withCompleteSets<T extends Entity>(list: T[]): Promise<T[]> {
 }
 
 async function withDerivedFields<T extends Entity>(source: T[]): Promise<T[]> {
-  const list = await withCompleteSets(source);
+  const list = await relabelRecipes(await withCompleteSets(source));
   if (!list.some((entity) => entity.kind === "islet" || entity.id in MISSING_NAMES)) return list;
   const pictures = list.some((entity) => entity.kind === "islet")
     ? isletPictures(await getDataTable("islets"), VOYAGE_ART_URL)

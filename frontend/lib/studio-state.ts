@@ -51,7 +51,8 @@ export type StudioEvent =
   | { type: "rebase"; base: Look; source: LookSource }
   | { type: "undo" }
   | { type: "redo" }
-  | { type: "action"; id: string | null };
+  | { type: "action"; id: string | null }
+  | { type: "revert"; look: Look };
 
 const CUSTOM: LookSource = { kind: "custom" };
 const PARTNERS: Record<string, string> = { top: "bottom", bottom: "top" };
@@ -183,7 +184,7 @@ export function partnerPiece(manifest: CharacterManifest, slot: string, id: numb
   const found = inSlot(own) ?? inSlot(featuredSet(manifest) ?? undefined);
   if (found !== null) return found;
   const first = Object.values(manifest.pieces)
-    .filter((piece) => piece.slot === slot)
+    .filter((piece) => piece.slot === slot && !piece.starter)
     .sort((a, b) => a.id - b.id)[0];
   return first?.id ?? null;
 }
@@ -298,6 +299,8 @@ export function reduceStudio(
         displaced: {},
       };
     }
+    case "revert":
+      return revertTo(manifest, state, event.look);
     case "action":
       return state.action === event.id ? state : { ...state, action: event.id };
   }
@@ -325,4 +328,14 @@ export function shortcutOf(event: {
   if (key === "z") return event.shiftKey ? "redo" : "undo";
   if (key === "y" && event.ctrlKey && !event.shiftKey) return "redo";
   return null;
+}
+
+export function revertTo(manifest: CharacterManifest, state: StudioState, shown: Look): StudioState {
+  if (sameLook(manifest, state.look, shown)) return state;
+  for (let at = state.past.length - 1; at >= 0; at -= 1) {
+    const entry = state.past[at];
+    if (!sameLook(manifest, entry.look, shown)) continue;
+    return { ...state, look: entry.look, source: entry.source, past: state.past.slice(0, at), future: [], displaced: {} };
+  }
+  return { ...state, look: shown, source: CUSTOM, future: [], displaced: {} };
 }

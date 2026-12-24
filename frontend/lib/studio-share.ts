@@ -1,4 +1,5 @@
 import { clothingNumber, decodeStudioParams, LOOK_PARAM, packLook, unpackLook } from "@/lib/character";
+import { DRESS_CHARACTERS, DRESS_PARAM, dressCharacterBySlug } from "@/lib/dress-characters";
 import type { EntityRef } from "@/types/game-data";
 
 export const STUDIO_CARDS_PATH = "/api/editor/studio-cards";
@@ -26,21 +27,39 @@ export function searchFrom(values: SearchValues): string {
   return params.toString();
 }
 
+const CHARACTER_CODE = /^n([0-9]{1,6})\.(.+)$/;
+
+export function cardCodeFor(look: string, who: string | null | undefined): string {
+  const character = dressCharacterBySlug(who);
+  return character ? `n${character.id}.${look}` : look;
+}
+
+export function splitCardCode(code: string): { look: string; characterId: number | null } {
+  const found = CHARACTER_CODE.exec(code);
+  const id = found ? Number(found[1]) : null;
+  return found && DRESS_CHARACTERS.some((character) => character.id === id)
+    ? { look: found[2], characterId: id }
+    : { look: code, characterId: null };
+}
+
 export function cardCodeFromSearch(search: string): string | null {
   const params = new URLSearchParams(search);
+  const who = params.get(DRESS_PARAM);
   if (params.has(LOOK_PARAM)) {
     const code = params.get(LOOK_PARAM);
-    return code && unpackLook(code) ? code : null;
+    return code && unpackLook(code) ? cardCodeFor(code, who) : null;
   }
   const look = decodeStudioParams(search);
   if (!look.present) return null;
-  return packLook(look);
+  const packed = packLook(look);
+  return packed ? cardCodeFor(packed, who) : null;
 }
 
 export function cardCodeFromUrl(url: string): string | null {
   try {
-    const code = new URL(url).searchParams.get(LOOK_PARAM);
-    return code && unpackLook(code) ? code : null;
+    const params = new URL(url).searchParams;
+    const code = params.get(LOOK_PARAM);
+    return code && unpackLook(code) ? cardCodeFor(code, params.get(DRESS_PARAM)) : null;
   } catch {
     return null;
   }

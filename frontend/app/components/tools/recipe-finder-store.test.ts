@@ -41,20 +41,19 @@ describe("recipe finder store", () => {
     stubWindow(memory().storage);
     const store = await load();
     expect(store.readFinder().held).toEqual({});
-    expect(store.readFinder().counting).toBe(false);
   });
 
   it("saves picks, tells listeners, and reads them back after a reload", async () => {
     const saved = memory();
     const events = stubWindow(saved.storage);
     const first = await load();
-    first.changeFinder((current) => ({ held: { ...current.held, "crop.1": 3 }, counting: true }));
+    first.changeFinder((current) => ({ held: { ...current.held, "crop.1": 3 } }));
     expect(events).toEqual(["mp-recipe-finder-change"]);
-    expect(JSON.parse(saved.data.get(FINDER_STORAGE_KEY)!)).toMatchObject({ held: { "crop.1": 3 }, counting: true });
+    expect(JSON.parse(saved.data.get(FINDER_STORAGE_KEY)!)).toMatchObject({ held: { "crop.1": 3 } });
 
     stubWindow(saved.storage);
     const reloaded = await load();
-    expect(reloaded.readFinder()).toMatchObject({ held: { "crop.1": 3 }, counting: true });
+    expect(reloaded.readFinder()).toMatchObject({ held: { "crop.1": 3 } });
   });
 
   it("falls back to an empty state when the saved text is corrupted", async () => {

@@ -146,7 +146,7 @@ export function wrapLabel(
     }
   }
   widest = Math.max(widest, metrics.measure(current));
-  return { lines: Math.min(2, lines), width: Math.min(metrics.maxWidth, widest + LABEL_PAD) };
+  return { lines: Math.min(2, lines), width: widest + LABEL_PAD };
 }
 
 export function labelSize(text: string, metrics: LabelMetrics): { width: number; height: number } {
@@ -435,4 +435,144 @@ export function clipPath(area: HitArea): string {
     (point) => `${(point.x - area.rect.left).toFixed(1)}px ${(point.y - area.rect.top).toFixed(1)}px`,
   );
   return `polygon(${points.join(", ")})`;
+}
+
+export interface FitBase {
+  fontPx: number;
+  iconPx: number;
+  stationPx: number;
+  maxWidth: number;
+  station: Point;
+  measureFor: (fontPx: number) => (text: string) => number;
+}
+
+export interface Fit {
+  placed: Placed[];
+  metrics: LabelMetrics;
+  stationPx: number;
+  hidden: ReadonlySet<string>;
+}
+
+const FONT_STEPS = [1, 0.93, 0.86, 0.8];
+const ICON_STEPS = [1, 0.92, 0.84, 0.76, 0.68, 0.62, 0.56, 0.5, 0.45, 0.4];
+const PIN_GAP = 2;
+
+export function pinClashes(placed: Placed[], iconPx: number, station: Rect): number {
+  const size = iconPx + PIN_GAP;
+  let count = 0;
+  for (let a = 0; a < placed.length; a += 1) {
+    const pin = squareAround(placed[a].center, size);
+    if (rectsOverlap(pin, station)) count += 1;
+    for (let b = a + 1; b < placed.length; b += 1) {
+      if (rectsOverlap(pin, squareAround(placed[b].center, size))) count += 1;
+    }
+  }
+  return count;
+}
+
+export function labelClashes(
+  placed: Placed[],
+  iconPx: number,
+  width: number,
+  height: number,
+  station: Rect,
+  hidden: ReadonlySet<string> = new Set(),
+): Map<string, number> {
+  const counts = new Map<string, number>();
+  const bump = (id: string) => counts.set(id, (counts.get(id) ?? 0) + 1);
+  const shown = placed.filter((item) => !hidden.has(item.id));
+  for (const item of shown) {
+    if (outsideArea(item.label, width, height, 0) > 0) bump(item.id);
+    if (rectsOverlap(item.label, station)) bump(item.id);
+    for (const other of placed) {
+      if (rectsOverlap(item.label, squareAround(other.center, iconPx))) bump(item.id);
+    }
+  }
+  for (let a = 0; a < shown.length; a += 1) {
+    for (let b = a + 1; b < shown.length; b += 1) {
+      if (rectsOverlap(shown[a].label, shown[b].label)) {
+        bump(shown[a].id);
+        bump(shown[b].id);
+      }
+    }
+  }
+  return counts;
+}
+
+export interface Measured {
+  id: string;
+  rect: Rect;
+}
+
+export function measuredClashes(
+  items: Measured[],
+  pins: Point[],
+  iconPx: number,
+  width: number,
+  height: number,
+  station: Rect,
+): Set<string> {
+  const hidden = new Set<string>();
+  for (;;) {
+    const counts = new Map<string, number>();
+    const bump = (id: string) => counts.set(id, (counts.get(id) ?? 0) + 1);
+    const shown = items.filter((item) => !hidden.has(item.id));
+    for (const item of shown) {
+      if (outsideArea(item.rect, width, height, 0) > 0.5) bump(item.id);
+      if (overlapArea(item.rect, station) > 0.5) bump(item.id);
+      for (const pin of pins) {
+        if (overlapArea(item.rect, squareAround(pin, iconPx)) > 0.5) bump(item.id);
+      }
+    }
+    for (let a = 0; a < shown.length; a += 1) {
+      for (let b = a + 1; b < shown.length; b += 1) {
+        if (overlapArea(shown[a].rect, shown[b].rect) > 0.5) {
+          bump(shown[a].id);
+          bump(shown[b].id);
+        }
+      }
+    }
+    if (counts.size === 0) return hidden;
+    const [worst] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+    hidden.add(worst);
+  }
+}
+
+export function fitLabels(spots: Spot[], width: number, height: number, base: FitBase): Fit {
+  let best: Fit | null = null;
+  let bestClashes = Number.POSITIVE_INFINITY;
+  for (const fontFactor of FONT_STEPS) {
+    const fontPx = base.fontPx * fontFactor;
+    const measure = base.measureFor(fontPx);
+    for (const iconFactor of ICON_STEPS) {
+      const metrics: LabelMetrics = {
+        fontPx,
+        iconPx: base.iconPx * iconFactor,
+        maxWidth: base.maxWidth,
+        measure,
+      };
+      const stationPx = base.stationPx * iconFactor;
+      const station = squareAround(base.station, stationPx);
+      const placed = placeLabels(spots, width, height, metrics, [station]);
+      const candidate = { placed, metrics, stationPx, hidden: new Set<string>() };
+      const pins = pinClashes(placed, metrics.iconPx, station);
+      if (pins === 0 && labelClashes(placed, metrics.iconPx, width, height, station).size === 0) {
+        return candidate;
+      }
+      if (pins < bestClashes) {
+        best = candidate;
+        bestClashes = pins;
+      }
+    }
+  }
+  const fit = best as Fit;
+  const station = squareAround(base.station, fit.stationPx);
+  const hidden = new Set<string>();
+  for (;;) {
+    const counts = labelClashes(fit.placed, fit.metrics.iconPx, width, height, station, hidden);
+    if (counts.size === 0) break;
+    const [worst] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+    hidden.add(worst);
+  }
+  return { ...fit, hidden };
 }

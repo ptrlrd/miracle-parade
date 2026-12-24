@@ -1,6 +1,7 @@
 import { isTrustedPictureUrl } from "./hosts";
 import { withoutSymbols } from "./symbols";
 import { cardPictureUrl } from "./model";
+import { cardActivity, MAX_CARD_ACTIVITIES } from "./activities";
 import type { Translate } from "./model";
 
 export type MarketCardFormat = "wide" | "tall";
@@ -26,12 +27,19 @@ export interface MarketCardSource {
   uid?: string | null;
   friends?: MarketCardNeighbor[];
   favorite?: MarketCardNeighbor | null;
+  activities?: string[];
+  frame?: boolean;
   theme?: string | null;
   crops: { id: string; name: Record<string, string>; icon?: string | null; price: number }[];
   shop: { id: string; name: Record<string, string>; icon?: string | null; price?: number | null }[];
 }
 
 export interface MarketCardFriend {
+  name: string;
+  icon: string | null;
+}
+
+export interface MarketCardActivity {
   name: string;
   icon: string | null;
 }
@@ -51,6 +59,7 @@ export interface MarketCardModel {
     prices: string;
     friends: string;
     favorite: string;
+    activities: string;
   };
   note: string;
   player: string;
@@ -60,6 +69,8 @@ export interface MarketCardModel {
   crops: { name: string; price: string; icon: string | null }[];
   friends: MarketCardFriend[];
   favorite: MarketCardFriend | null;
+  activities: MarketCardActivity[];
+  frame: boolean;
   domain: string;
 }
 
@@ -67,6 +78,7 @@ export const MAX_CARD_CROPS = 4;
 export const MAX_CARD_FRIENDS = 3;
 const PLAYER_ROOM = 24;
 const NEIGHBOR_ROOM = 12;
+const ACTIVITY_ROOM = 20;
 const UID = /^[0-9]{6,12}$/;
 
 function shorten(text: string, room: number): string {
@@ -85,6 +97,14 @@ function friendOf(neighbor: MarketCardNeighbor): MarketCardFriend {
   };
 }
 
+function activitiesOf(ids: string[] | undefined, t: Translate): MarketCardActivity[] {
+  const known = [...new Set(ids ?? [])].flatMap((id) => cardActivity(id) ?? []);
+  return known.slice(0, MAX_CARD_ACTIVITIES).map((activity) => ({
+    name: shorten(t(`marketBoard.card.activities.${activity.id}`), ACTIVITY_ROOM),
+    icon: activity.icon,
+  }));
+}
+
 const PHOTO_URL = /^https:\/\/[^\s?#]+\.(?:jpe?g|png)$/i;
 
 export function cardPhotoUrl(url: string | null | undefined): string | null {
@@ -96,7 +116,13 @@ export function withoutNameSymbols(model: MarketCardModel): MarketCardModel {
 }
 
 export function minimalCard(model: MarketCardModel): MarketCardModel {
-  return { ...model, kind: "minimal", photo: null, uid: null, friends: [], favorite: null };
+  return { ...model, kind: "minimal", photo: null, uid: null, friends: [], favorite: null, frame: false };
+}
+
+export function withLoadedPhoto(model: MarketCardModel, loaded: (url: string) => boolean): MarketCardModel {
+  if (model.kind === "minimal") return model;
+  const kept = { ...model, photo: model.photo && loaded(model.photo) ? model.photo : null };
+  return kept.photo || kept.favorite || kept.frame ? kept : minimalCard(kept);
 }
 
 export function marketCardModel(
@@ -114,9 +140,10 @@ export function marketCardModel(
   const uid = (source.uid ?? "").trim();
   const photo = cardPhotoUrl(source.photo);
   const favorite = source.favorite ? friendOf(source.favorite) : null;
-  const wanted = source.kind ?? (photo || favorite ? "passport" : "minimal");
+  const frame = source.frame === true;
+  const wanted = source.kind ?? (photo || favorite || frame ? "passport" : "minimal");
   const model: MarketCardModel = {
-    kind: wanted === "passport" && (photo || favorite) ? "passport" : "minimal",
+    kind: wanted === "passport" && (photo || favorite || frame) ? "passport" : "minimal",
     photo,
     typedName: shorten(source.name, PLAYER_ROOM),
     kicker: t("marketBoard.card.kicker"),
@@ -130,6 +157,7 @@ export function marketCardModel(
       prices: t("marketBoard.card.prices"),
       friends: t("marketBoard.card.friends"),
       favorite: t("marketBoard.card.favorite"),
+      activities: t("marketBoard.card.activities.label"),
     },
     note: t("marketBoard.card.note"),
     player: shorten(source.name.trim() || t("marketBoard.card.anonymous"), PLAYER_ROOM),
@@ -143,6 +171,8 @@ export function marketCardModel(
     })),
     friends: (source.friends ?? []).slice(0, MAX_CARD_FRIENDS).map(friendOf),
     favorite,
+    activities: activitiesOf(source.activities, t),
+    frame,
     domain: t("marketBoard.card.domain"),
   };
   return model.kind === "minimal" ? minimalCard(model) : model;
@@ -164,6 +194,7 @@ export function marketCardText(model: MarketCardModel): string {
     ...model.crops.map((crop) => crop.name + crop.price),
     ...model.friends.map((friend) => friend.name),
     model.favorite?.name ?? "",
+    ...model.activities.map((activity) => activity.name),
     model.domain,
   ].join("");
 }

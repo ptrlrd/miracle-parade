@@ -172,7 +172,7 @@ export function AccountPage({
                 ]}
               />
             </div>
-            <div>
+            <div key={me.user.id}>
               {tab === "profile" && <Profile neighbors={neighbors} planets={planets} />}
               {tab === "collection" && <CollectionList totals={totals} />}
               {tab === "settings" && <AccountSettings me={me} />}

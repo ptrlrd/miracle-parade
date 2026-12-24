@@ -11,7 +11,6 @@ import { shortKey } from "@/lib/profit";
 export interface CookQuery {
   mode: RecipeMode;
   held: Readonly<Record<string, number>>;
-  counting: boolean;
 }
 
 export interface Narrowed<T> {

@@ -5,7 +5,7 @@ import re
 import secrets
 import threading
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -28,7 +28,7 @@ from app.models import (
 )
 from app.security import new_token, sha256
 from app.serialize import public_condition
-from app.services import datatables, uploads
+from app.services import activities, datatables, uploads
 from app.services.editing import (
     SCOPE_MARKET,
     Actor,
@@ -766,16 +766,58 @@ def _shop_is_current(listing: MarketListing, now: datetime) -> bool:
     return listing.saved_at >= last_reset(listing.server, now)
 
 
-def _current_crops(
-    listing: MarketListing, known: dict[str, Crop], now: datetime
+def _fresh_crops(
+    crops: list[Any], server: str, saved_at: datetime, known: dict[str, Crop], now: datetime
 ) -> list[dict[str, Any]]:
-    if listing.saved_at < last_price_change(listing.server, now):
+    if server not in SERVER_UTC_OFFSET or saved_at < last_price_change(server, now):
         return []
     return [
         {"id": crop["id"], "price": crop["price"]}
-        for crop in listing.crops
+        for crop in crops
         if isinstance(crop, dict) and crop.get("id") in known and _whole(crop.get("price"))
     ]
+
+
+def _current_crops(
+    listing: MarketListing, known: dict[str, Crop], now: datetime
+) -> list[dict[str, Any]]:
+    return _fresh_crops(listing.crops, listing.server, listing.saved_at, known, now)
+
+
+def checked_passport_prices(
+    session: Session, server: str, crops: list[tuple[str, int]]
+) -> dict[str, Any] | None:
+    if server not in SERVERS:
+        raise Invalid("Pick a server.")
+    checked = _checked_crops(session, crops)
+    if not checked:
+        return None
+    return {"server": server, "crops": checked, "savedAt": _stamp(datetime.now(UTC))}
+
+
+def _saved_moment(prices: dict[str, Any] | None) -> datetime | None:
+    raw = (prices or {}).get("savedAt")
+    try:
+        moment = datetime.fromisoformat(raw) if isinstance(raw, str) else None
+    except ValueError:
+        return None
+    return moment if moment is not None and moment.tzinfo is not None else None
+
+
+def passport_prices_now(
+    prices: dict[str, Any] | None, known: dict[str, Crop], now: datetime
+) -> list[dict[str, Any]]:
+    saved = _saved_moment(prices)
+    if prices is None or saved is None or not isinstance(prices.get("crops"), list):
+        return []
+    return _fresh_crops(prices["crops"], str(prices.get("server")), saved, known, now)
+
+
+def passport_prices_state(
+    session: Session, prices: dict[str, Any] | None, now: datetime | None = None
+) -> dict[str, Any]:
+    shown = passport_prices_now(prices, market_data(session).crops, now or datetime.now(UTC))
+    return {"server": (prices or {}).get("server") if shown else None, "crops": shown}
 
 
 def listing_payload(
@@ -805,6 +847,8 @@ class PassportOwner:
     uid: str | None = None
     friends: tuple[dict[str, Any], ...] = ()
     favorite: dict[str, Any] | None = None
+    activities: tuple[str, ...] = ()
+    frame: bool = False
 
 
 def player_uid(user: User | None) -> str | None:
@@ -812,12 +856,19 @@ def player_uid(user: User | None) -> str | None:
     return player.get("uid") or None
 
 
+CARD_PICTURE = re.compile(r"^https://.+\.(?:webp|png|jpe?g)$", re.IGNORECASE)
+
+
+def has_card_picture(icon: str | None) -> bool:
+    return bool(icon) and CARD_PICTURE.match(icon or "") is not None
+
+
 def _neighbor_cards(session: Session, keys: list[str]) -> list[dict[str, Any]]:
     found = _public_entities(session, set(keys))
     return [
         {"id": key, "name": found[key].name or {}, "icon": found[key].icon}
         for key in dict.fromkeys(keys)
-        if key in found and found[key].kind == "neighbor" and found[key].icon
+        if key in found and found[key].kind == "neighbor" and has_card_picture(found[key].icon)
     ]
 
 
@@ -841,18 +892,23 @@ def _owner_from(
     friend_keys: list[str],
     photo: str,
     uid: str | None,
+    activities: list[str] | None = None,
+    frame: bool = False,
     repeat_favorite: bool = True,
 ) -> PassportOwner:
     keys = friend_keys[: PASSPORT_FRIENDS * 2]
     friends = _neighbor_cards(session, keys)[:PASSPORT_FRIENDS]
     chosen = _neighbor_cards(session, [favorite_key])[0:1] if favorite_key else []
     portrait = friends[0] if friends else (chosen[0] if chosen else None)
-    if not photo and portrait is None:
-        return PassportOwner(**identity)
+    shown = tuple(activities or [])
+    if not photo and portrait is None and not frame:
+        return PassportOwner(**identity, activities=shown)
     return PassportOwner(
         kind="passport",
         photo=photo,
         uid=uid,
+        activities=shown,
+        frame=frame,
         friends=tuple(friends or (chosen if repeat_favorite else [])),
         favorite=portrait,
         **identity,
@@ -871,6 +927,7 @@ def _passport_owner(session: Session, user: User | None) -> PassportOwner:
         friend_keys=[*(creator.neighbors if creator else [])],
         photo=photo_url(user),
         uid=player_uid(user) if user.passport_show_uid else None,
+        activities=list(user.passport_activities or []),
     )
 
 
@@ -897,6 +954,8 @@ def anonymous_owner(session: Session, row: AnonymousPassport) -> PassportOwner:
         friend_keys=list(row.friends),
         photo="",
         uid=row.uid if row.show_uid and row.uid else None,
+        activities=list(row.activities or []),
+        frame=bool(row.look) or row.frame,
         repeat_favorite=False,
     )
 
@@ -994,7 +1053,27 @@ def passport_state(session: Session, user: User) -> dict[str, Any]:
         "theme": shown_theme(user),
         "hasUid": bool(player_uid(user)),
         "kind": _passport_owner(session, user).kind,
+        "prices": passport_prices_state(session, user.passport_prices),
+        "activities": list(user.passport_activities or []),
     }
+
+
+def set_passport_activities(session: Session, user: User, ids: list[str]) -> User:
+    checked = activities.checked_activities(ids)
+    session.refresh(user, with_for_update=True)
+    user.passport_activities = checked
+    session.flush()
+    return user
+
+
+def set_passport_prices(
+    session: Session, user: User, server: str, crops: list[tuple[str, int]]
+) -> User:
+    checked = checked_passport_prices(session, server, crops)
+    session.refresh(user, with_for_update=True)
+    user.passport_prices = checked
+    session.flush()
+    return user
 
 
 def linked_passport(session: Session, owner_ref: str) -> dict[str, Any]:
@@ -1077,12 +1156,12 @@ def card_payload(session: Session, listing_id: uuid.UUID) -> dict[str, Any]:
     return _listing_card(session, listing, now)
 
 
-def _listing_card(session: Session, listing: MarketListing, now: datetime) -> dict[str, Any]:
-    data = market_data(session)
-    payload = listing_payload(listing, data.crops, now)
-    entities = _crop_entities(session, [data.crops[crop["id"]] for crop in payload["crops"]])
+def _card_crops(
+    session: Session, data: MarketData, priced: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    entities = _crop_entities(session, [data.crops[crop["id"]] for crop in priced])
     crops = []
-    for chosen in payload["crops"]:
+    for chosen in priced:
         shown = _crop_payload(entities, data.crops[chosen["id"]])
         crops.append(
             {
@@ -1092,6 +1171,27 @@ def _listing_card(session: Session, listing: MarketListing, now: datetime) -> di
                 "price": chosen["price"],
             }
         )
+    return crops
+
+
+def _listing_card(
+    session: Session,
+    listing: MarketListing,
+    now: datetime,
+    prices: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    data = market_data(session)
+    payload = listing_payload(listing, data.crops, now)
+    priced = payload["crops"]
+    newer = _saved_moment(prices)
+    if (
+        prices is not None
+        and newer is not None
+        and newer > listing.saved_at
+        and prices.get("server") == listing.server
+    ):
+        priced = passport_prices_now(prices, data.crops, now) or priced
+    crops = _card_crops(session, data, priced)
     sold = _public_entities(session, set(payload["shop"]))
     shop = [
         {
@@ -1118,6 +1218,8 @@ def _listing_card(session: Session, listing: MarketListing, now: datetime) -> di
         "uid": owner.uid,
         "friends": owner.friends,
         "favorite": owner.favorite,
+        "activities": list(owner.activities),
+        "frame": owner.frame,
         "theme": theme,
         "crops": crops,
         "shop": shop,
@@ -1125,9 +1227,20 @@ def _listing_card(session: Session, listing: MarketListing, now: datetime) -> di
 
 
 def _profile_payload(
-    owner: PassportOwner, token: str | None, server: str | None, theme: str, now: datetime
+    session: Session,
+    owner: PassportOwner,
+    token: str | None,
+    server: str | None,
+    theme: str,
+    now: datetime,
+    prices: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    data = market_data(session)
+    priced = passport_prices_now(prices, data.crops, now)
+    if priced and prices:
+        server = prices["server"]
     zone = server if server in SERVER_UTC_OFFSET else "america"
+    saved = (_saved_moment(prices) if priced else None) or now
     return {
         "id": token,
         "kind": owner.kind,
@@ -1135,26 +1248,33 @@ def _profile_payload(
         "name": owner.name,
         "server": server if server in SERVER_UTC_OFFSET else "",
         "starCode": owner.star_code,
-        "savedAt": now.isoformat(),
+        "savedAt": saved.isoformat(),
         "expiresAt": now.isoformat(),
         "utcOffset": SERVER_UTC_OFFSET[zone],
         "priceChangeHours": list(PRICE_CHANGE_LOCAL_HOURS),
         "uid": owner.uid,
         "friends": owner.friends,
         "favorite": owner.favorite,
+        "activities": list(owner.activities),
+        "frame": owner.frame,
         "theme": theme,
-        "crops": [],
+        "crops": _card_crops(session, data, priced),
         "shop": [],
     }
 
 
-def _profile_card(session: Session, user: User, now: datetime) -> dict[str, Any]:
+def _profile_card(
+    session: Session, user: User, now: datetime, withheld: bool = False
+) -> dict[str, Any]:
+    owner = _passport_owner(session, user)
     return _profile_payload(
-        _passport_owner(session, user),
+        session,
+        replace(owner, activities=()) if withheld else owner,
         user.passport_token,
         _player(user).get("server"),
         shown_theme(user),
         now,
+        None if withheld else user.passport_prices,
     )
 
 
@@ -1169,9 +1289,15 @@ def anonymous_card_payload(session: Session, token: str) -> dict[str, Any]:
         raise NotFound("No such passport.")
     listing = live_listing(session, [Owner(token_hash=row.token_hash)])
     if listing is not None and _visible(session, listing, now):
-        return {**_listing_card(session, listing, now), "id": token}
+        return {**_listing_card(session, listing, now, row.prices), "id": token}
     return _profile_payload(
-        anonymous_owner(session, row), token, row.server, shown_anonymous_theme(row), now
+        session,
+        anonymous_owner(session, row),
+        token,
+        row.server,
+        shown_anonymous_theme(row),
+        now,
+        row.prices,
     )
 
 
@@ -1194,8 +1320,12 @@ def passport_card_payload(session: Session, token: str) -> dict[str, Any]:
     ).all()
     live = next((found for found in listings if _visible(session, found, now)), None)
     if live is not None:
-        return {**_listing_card(session, live, now), "id": token}
-    return _profile_card(session, user, now)
+        return {**_listing_card(session, live, now, user.passport_prices), "id": token}
+    withheld = any(
+        found.expires_at > now and report_count(session, found.id) >= REPORTS_TO_HIDE
+        for found in listings
+    )
+    return _profile_card(session, user, now, withheld)
 
 
 def own_payload(session: Session, listing: MarketListing) -> dict[str, Any]:

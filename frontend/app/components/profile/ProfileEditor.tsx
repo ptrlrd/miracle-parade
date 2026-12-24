@@ -11,6 +11,7 @@ import { setProfile } from "@/app/components/blueprints/social-store";
 import { MyAvatar } from "@/app/components/character/MyAvatar";
 import { Notice } from "@/app/components/contribute/shared";
 import { ChipPicker, PieceList, languageOptions } from "@/app/components/profile/ProfileParts";
+import { canPickEntry, pickableRefs } from "@/lib/neighbor-picture";
 import { Button, Select, TextInput, inputClasses } from "@/app/components/ui";
 import { BIO_MAX, NAME_MAX, isHandle, type CreatorProfile } from "@/lib/blueprints";
 import { cn } from "@/lib/cn";
@@ -72,7 +73,8 @@ export function ProfileEditor({ profile }: { profile: CreatorProfile | null }) {
   const [lookingFor, setLookingFor] = useState<string[]>(profile?.lookingFor ?? []);
   const [playTime, setPlayTime] = useState(profile?.playTime ?? "");
   const [adult, setAdult] = useState(profile?.adult ?? false);
-  const [neighbors, setNeighbors] = useState<string[]>(profile?.neighbors ?? seed?.neighbors ?? []);
+  const [stored, setNeighbors] = useState<string[]>(profile?.neighbors ?? seed?.neighbors ?? []);
+  const neighbors = pickableRefs(stored, pieceIndex);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const label = "flex min-w-0 flex-col gap-1 text-small font-bold";
@@ -253,6 +255,7 @@ export function ProfileEditor({ profile }: { profile: CreatorProfile | null }) {
               kinds={NEIGHBOR_KINDS}
               label={t("findNeighbor")}
               invalid={false}
+              only={canPickEntry}
               onAdd={(ref) => setNeighbors(withPiece(neighbors, ref, NEIGHBORS_MAX))}
             />
           )}

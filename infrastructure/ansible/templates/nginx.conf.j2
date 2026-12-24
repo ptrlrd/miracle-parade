@@ -29,7 +29,7 @@ http {
 
     map $http_user_agent $crawler_key {
         default "";
-        "~*(googlebot|google-inspectiontool|storebot-google|googleother|bingbot|bingpreview|yandexbot|duckduckbot|kagibot|applebot|naver|yeti|baiduspider)" "";
+        "~*(googlebot|google-inspectiontool|storebot-google|googleother|bingbot|bingpreview|yandexbot|duckduckbot|kagibot|applebot|naver|yeti|baiduspider|[a-z]+-user)" "";
         "~*(bot|crawl|spider|slurp|scrape|ai-search)" $http_user_agent;
     }
 

@@ -1,4 +1,8 @@
+from typing import Any
+
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from prometheus_fastapi_instrumentator import Instrumentator
@@ -7,6 +11,7 @@ from app import metrics
 from app.config import get_settings
 from app.deps import export_limiter, read_limiter
 from app.kinds import ENTITY_KINDS
+from app.request_text import ReadableRequests
 from app.routes import (
     ask,
     auth,
@@ -59,12 +64,23 @@ def _start_error_reporting(dsn: str, environment: str) -> None:
     )
 
 
+MAX_ERRORS_SHOWN = 20
+MAX_LOC_TEXT = 64
+
+
+def _short_part(part: Any) -> Any:
+    if isinstance(part, str) and len(part) > MAX_LOC_TEXT:
+        return part[:MAX_LOC_TEXT] + "..."
+    return part
+
+
 FIXED_ENDPOINTS = (
     "health",
     "slugs",
     "entities",
     "search",
     "search-index",
+    "name-index",
     "updates",
     "news",
     "official-posts",
@@ -97,6 +113,7 @@ def create_app() -> FastAPI:
         description=DESCRIPTION,
         redoc_url=None,
     )
+    app.add_middleware(ReadableRequests)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
@@ -140,6 +157,18 @@ def create_app() -> FastAPI:
         if "access-control-allow-credentials" in response.headers:
             del response.headers["access-control-allow-credentials"]
         return response
+
+    @app.exception_handler(RequestValidationError)
+    def invalid_request(_request: Request, exc: RequestValidationError) -> JSONResponse:
+        detail = [
+            {
+                "type": error["type"],
+                "loc": [_short_part(part) for part in error["loc"]],
+                "msg": error["msg"],
+            }
+            for error in exc.errors()[:MAX_ERRORS_SHOWN]
+        ]
+        return JSONResponse({"detail": jsonable_encoder(detail)}, status_code=422)
 
     @app.exception_handler(ServiceError)
     def service_error(_request: Request, exc: ServiceError) -> JSONResponse:

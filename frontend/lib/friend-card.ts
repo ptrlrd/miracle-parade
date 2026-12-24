@@ -72,7 +72,7 @@ const STAR_CODE = new RegExp(
 );
 const TYPED_PREFIX = new RegExp(`^(${Object.values(STAR_CODE_PREFIXES).join("|")})-(.*)$`);
 const UNKNOWN_DASH = /^[A-Z]{3}-/;
-const BARE_PREFIX = /^(USA|EUR|THM)([A-Z0-9][A-Z0-9\s-]*)$/;
+const BARE_PREFIX = /^(USA|EUR|ASIA|THM)([A-Z0-9][A-Z0-9\s-]*)$/;
 const TLDS =
   "com|net|org|gg|io|me|co|xyz|ru|cn|jp|kr|de|fr|uk|tv|ly|app|dev|info|link|site|top|club|" +
   "shop|online|biz|cc|to|us|eu|tw|hk|id|vn|th|br|es|it|tr|in|live|fun|vip|page|store";
@@ -145,7 +145,7 @@ export function typeStarCode(
   full = false,
   dashed = false,
 ): { code: string; server: GameServer | null } {
-  const typed = text.trim().toUpperCase();
+  const typed = text.trim().toUpperCase().replace(/[\s_]+/g, "");
   const dash = TYPED_PREFIX.exec(typed);
   if (dash) {
     const tail = dash[2].replace(/[^A-Z0-9]/g, "").slice(0, STAR_CODE_TAIL_MAX);

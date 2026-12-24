@@ -1,26 +1,13 @@
+import type { Look } from "@/lib/character";
 import { DEFAULT_BACKGROUND, isBackgroundId, type PhotoBackgroundId } from "@/lib/passport-backgrounds";
+import { LIMITS, readView, round, within, type PhotoView } from "@/lib/photo-view";
+import { readNeighborPortrait, type NeighborPortrait } from "@/lib/passport-neighbor";
 
+export { readView, type PhotoView };
 export const RECIPE_VERSION = 1;
 export const RECIPE_POSE = /^[A-Za-z0-9_.:-]{1,80}$/;
 
-const LIMITS = {
-  turn: [-7, 7],
-  tilt: [0, 3.2],
-  zoom: [0.05, 5],
-  x: [-10, 10],
-  y: [-10, 10],
-  z: [-10, 10],
-  at: [0, 600],
-} as const;
 
-export interface PhotoView {
-  turn: number;
-  tilt: number;
-  zoom: number;
-  x: number;
-  y: number;
-  z: number;
-}
 
 export interface PhotoRecipe {
   v: typeof RECIPE_VERSION;
@@ -28,6 +15,8 @@ export interface PhotoRecipe {
   pose: string | null;
   at: number;
   view: PhotoView;
+  who?: string;
+  look?: Look;
 }
 
 type Vector = readonly [number, number, number];
@@ -43,31 +32,6 @@ export interface Fitting {
   distance: number;
 }
 
-function within(value: unknown, [low, high]: readonly [number, number]): value is number {
-  return typeof value === "number" && Number.isFinite(value) && value >= low && value <= high;
-}
-
-function round(value: number): number {
-  return Math.round(value * 1e5) / 1e5;
-}
-
-export function readView(raw: unknown): PhotoView | null {
-  if (typeof raw !== "object" || raw === null) return null;
-  const view = raw as Record<string, unknown>;
-  const { turn, tilt, zoom, x, y, z } = view;
-  if (
-    !within(turn, LIMITS.turn) ||
-    !within(tilt, LIMITS.tilt) ||
-    !within(zoom, LIMITS.zoom) ||
-    !within(x, LIMITS.x) ||
-    !within(y, LIMITS.y) ||
-    !within(z, LIMITS.z)
-  ) {
-    return null;
-  }
-  return { turn, tilt, zoom, x, y, z };
-}
-
 export function readRecipe(raw: unknown): PhotoRecipe | null {
   if (typeof raw !== "object" || raw === null) return null;
   const recipe = raw as Record<string, unknown>;
@@ -77,7 +41,14 @@ export function readRecipe(raw: unknown): PhotoRecipe | null {
   if (!within(recipe.at, LIMITS.at)) return null;
   const view = readView(recipe.view);
   if (!view) return null;
-  return { v: RECIPE_VERSION, bg: recipe.bg, pose: recipe.pose, at: recipe.at, view };
+  const base: PhotoRecipe = { v: RECIPE_VERSION, bg: recipe.bg, pose: recipe.pose, at: recipe.at, view };
+  if (recipe.who === undefined && recipe.look === undefined) return base;
+  const neighbor = readNeighborPortrait({ who: recipe.who, look: recipe.look, pose: null });
+  return neighbor ? { ...base, who: neighbor.who, look: neighbor.look } : null;
+}
+
+export function recipeNeighbor(recipe: PhotoRecipe | null): NeighborPortrait | null {
+  return recipe?.who && recipe.look ? { who: recipe.who, look: recipe.look, pose: recipe.pose, view: recipe.view, at: recipe.at } : null;
 }
 
 export function recipeBackground(recipe: PhotoRecipe): PhotoBackgroundId {
@@ -89,6 +60,7 @@ export function makeRecipe(input: {
   pose: string | null;
   at: number | null;
   view: PhotoView;
+  neighbor?: { who: string; look: Look } | null;
 }): PhotoRecipe | null {
   const at = input.at === null ? 0 : Math.min(Math.max(input.at, 0), LIMITS.at[1]);
   const view = readView({
@@ -101,7 +73,14 @@ export function makeRecipe(input: {
   });
   if (!view || !Number.isFinite(at)) return null;
   const pose = input.pose && RECIPE_POSE.test(input.pose) ? input.pose : null;
-  return readRecipe({ v: RECIPE_VERSION, bg: input.background, pose, at: round(at), view });
+  return readRecipe({
+    v: RECIPE_VERSION,
+    bg: input.background,
+    pose,
+    at: round(at),
+    view,
+    ...(input.neighbor ? { who: input.neighbor.who, look: input.neighbor.look } : {}),
+  });
 }
 
 export function viewOf(frame: CameraFrame, fit: Fitting): PhotoView {

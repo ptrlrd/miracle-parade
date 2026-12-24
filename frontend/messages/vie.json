@@ -104,6 +104,12 @@
     },
     "title": "Tài khoản của bạn",
     "signIn": "Đăng nhập",
+    "unsaved": "Các thay đổi mới nhất chưa được lưu. Chúng tôi sẽ gửi lại khi bạn trực tuyến trở lại.",
+    "unsavedStopped": "Các thay đổi mới nhất chưa được lưu. Tải lại trang để thử lại.",
+    "unsavedSignedOut": "Bạn đã bị đăng xuất trước khi các thay đổi mới nhất được lưu. Đăng nhập lại trên trình duyệt này để lưu.",
+    "unsavedRefused": "Một phần thay đổi mới nhất không thể lưu nên đã được hoàn tác.",
+    "unsavedProfile": "Thay đổi hồ sơ gần nhất của bạn chưa được lưu.",
+    "unsavedClose": "Đóng",
     "yours": "Tài khoản của bạn, đang đăng nhập với tên {name}",
     "open": "Đăng nhập hoặc mở tài khoản của bạn",
     "lead": "Một tài khoản duy nhất, qua Discord. Không cần đăng ký riêng: tài khoản được tạo ngay lần đầu bạn đăng nhập. Bạn cần tài khoản để theo dõi hành tinh, hàng xóm và những gì bạn đã tìm thấy.",
@@ -762,6 +768,7 @@
     "home": "Về trang chủ",
     "search": "Tìm trong wiki",
     "waysOut": "Hoặc thử một trong các trang này",
+    "didYouMean": "Có phải bạn đang tìm một trong các trang này?",
     "blueprints": "Về Góc Phố Nhỏ"
   },
   "stubs": {
@@ -977,6 +984,7 @@
     "viewLine": "Theo tiểu hành tinh",
     "foundYes": "Đã tìm thấy",
     "foundNo": "Chưa tìm thấy",
+    "foundNotThree": "Chưa đủ 3 sao",
     "moreOptions": "Thêm {count}",
     "fewerOptions": "Thu gọn",
     "stationEmpty": "Chưa ghi nhận gì ở đây",
@@ -1130,7 +1138,8 @@
     "requestOption": {
       "potted": "Yêu cầu chậu cây",
       "table": "Yêu cầu bàn"
-    }
+    },
+    "findLoading": "Đang tải tất cả mục để trình duyệt có thể tìm trong toàn bộ."
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1396,7 +1405,15 @@
     "markFound": "Đánh dấu {name} là đã tìm thấy",
     "unmarkFound": "{name} đã được đánh dấu là đã tìm thấy. Bỏ đánh dấu",
     "foundLabel": "đã tìm thấy",
+    "threeStarsTally": "{count} trên {found} đạt 3 sao",
     "planned": "Đã lên kế hoạch"
+  },
+  "stars": {
+    "group": "Sao và Rực Rỡ của {name}",
+    "level": "{count} sao",
+    "radiant": "Rực Rỡ",
+    "none": "Chưa có sao",
+    "cycle": "{name}: {current}. Chạm để đổi thành {next}"
   },
   "editor": {
     "title": "Đóng góp",
@@ -2470,7 +2487,6 @@
       "map": "Bản đồ"
     },
     "chartNote": "Đây là bản đồ sao của vùng, không phải bản đồ thật: trò chơi đặt các Đảo Sao ngẫu nhiên trong mỗi chuyến du hành. Chạm vào một Đảo Sao để xem trên đó có gì.",
-    "schematic": "Vị trí mang tính sơ đồ: các Đảo Sao được dàn đều trong vùng quanh Nhà Ga của bạn, không đặt đúng nơi trò chơi đặt chúng.",
     "measuredNote": "Các Đảo Sao được đặt đúng chỗ chúng xuất hiện trên bản đồ vùng trong trò chơi. Vị trí do người chơi đo nên có thể lệch một chút. Chạm vào một Đảo Sao để xem trên đó có gì.",
     "chooser": {
       "title": "Đảo nào?",
@@ -2825,6 +2841,36 @@
       "close": "Đóng",
       "worn": "{count, plural, =1 {Đã nhập # món} other {Đã nhập # món}}",
       "colors": "Màu da, màu tóc và màu mắt giữ nguyên."
+    },
+    "dress": {
+      "title": "Bạn muốn phối đồ cho ai?",
+      "rowLabel": "Đang phối cho",
+      "you": "Bạn",
+      "lookFor": "Diện mạo của {name}",
+      "pieceFailed": "Món đồ đó không tải được nên vẫn đang hiển thị diện mạo trước đó.",
+      "link": "Phối đồ cho {name} trong Hộp Phối Đồ",
+      "shareIncludes": "Liên kết chứa toàn bộ diện mạo của {name}. Trang phục {name} mặc từ đầu không được tính.",
+      "sharePost": "Xem bộ đồ của {name} trong Hộp Phối Đồ! #PetitPlanet {url}",
+      "sharePostCount": "Xem bộ đồ của {name} ({count} món) trong Hộp Phối Đồ! #PetitPlanet {url}",
+      "shareReddit": "Bộ đồ của {name} trong Hộp Phối Đồ của Petit Planet"
+    },
+    "passport": {
+      "button": "Dùng cho hộ chiếu của tôi",
+      "open": "Mở hộ chiếu của tôi",
+      "done": "Xong",
+      "saved": {
+        "title": "Trên hộ chiếu của bạn",
+        "body": "{name} giờ là ảnh chân dung trên hộ chiếu của bạn."
+      },
+      "kept": {
+        "title": "Đã giữ cho hộ chiếu của bạn",
+        "body": "{name} với trang phục này là ảnh chân dung hộ chiếu của bạn trong trình duyệt này. Không có gì được tải lên: thẻ của bạn được vẽ ngay trên thiết bị này."
+      },
+      "failed": {
+        "title": "Không thể giữ lại",
+        "body": "Trình duyệt này không lưu được diện mạo nên hộ chiếu của bạn không thay đổi."
+      },
+      "savedMine": "Nhân vật của bạn giờ là chân dung trên hộ chiếu."
     }
   },
   "look": {
@@ -3545,6 +3591,21 @@
       "note": "Hôm nay ở Chợ Xanh",
       "friends": "Bạn thân",
       "favorite": "Hàng xóm yêu thích",
+      "activities": {
+        "label": "Sở thích",
+        "decorating": "Trang trí",
+        "blueprints": "Bản thiết kế",
+        "farming": "Trồng trọt",
+        "flowerBreeding": "Trồng hoa",
+        "bugCatching": "Bắt côn trùng",
+        "fishing": "Câu cá",
+        "beachcombing": "Nhặt đồ ở bãi biển",
+        "cooking": "Nấu ăn",
+        "outfits": "Trang phục",
+        "photography": "Chụp ảnh",
+        "visitingFriends": "Thăm bạn bè",
+        "bazaarGames": "Trò chơi ở chợ phiên"
+      },
       "anonymous": "Một người chơi",
       "domain": "miracleparade.com",
       "title": "Hộ chiếu của bạn",
@@ -3603,7 +3664,10 @@
           "off": "Hiện chưa thể tải ảnh lên.",
           "limit": "Vừa rồi bạn đã cập nhật ảnh quá nhiều lần. Thử lại sau một lúc.",
           "failed": "Không cập nhật được ảnh. Thử lại."
-        }
+        },
+        "leadNeighbor": "Ảnh của {name} lấp đầy phần chân dung trên hộ chiếu của bạn. Ảnh được giữ trong tài khoản, nên mọi bài đăng của bạn đều dùng nó, kể cả bài đăng từ Discord.",
+        "altNeighbor": "Ảnh hộ chiếu của {name}",
+        "updateHintNeighbor": "Chụp lại ảnh của {name} với cùng trang phục, tư thế, khung hình và nền."
       },
       "booth": {
         "title": "Buồng chụp ảnh",
@@ -3640,11 +3704,17 @@
           "meadow": "Đồng cỏ",
           "snowfall": "Tuyết rơi",
           "paper": "Giấy nhạt"
-        }
+        },
+        "replaces": "Việc này sẽ thay ảnh hộ chiếu hiện tại của bạn.",
+        "whoLegend": "Ai trong ảnh",
+        "whoMe": "Nhân vật của tôi",
+        "leadNeighbor": "Xoay, phóng to và di chuyển {name} cho đến khi tư thế đúng ý. Mọi thứ trong khung đều thành ảnh hộ chiếu của bạn.",
+        "changeOutfit": "Đổi trang phục của {name} trong Hộp Phối Đồ",
+        "limit": "Vừa rồi bạn đã cập nhật ảnh quá nhiều lần. Thử lại sau một lúc."
       },
       "passport": {
         "title": "Hộ chiếu của bạn",
-        "lead": "Hộ chiếu hành tinh của bạn được làm từ các thông tin trên: tên trong game, Mã Trời Sao và bạn thân (người đầu tiên là ảnh lớn), cùng ảnh nhân vật 3D nếu muốn. Nó cập nhật khi bạn sửa, và hiển thị giá của bạn khi bạn có niêm yết trên Chợ.",
+        "lead": "Hộ chiếu hành tinh của bạn được làm từ các thông tin trên: tên trong game, Mã Trời Sao và bạn thân (người đầu tiên là ảnh lớn), cùng ảnh nhân vật 3D nếu muốn. Nó cập nhật khi bạn sửa, và hiển thị giá chợ bạn nhập hoặc đăng lên Chợ cho đến lần đổi giá tiếp theo.",
         "market": "Đăng lên Chợ",
         "friends": {
           "title": "Bạn thân",
@@ -3659,6 +3729,12 @@
         },
         "emptyLead": "Thêm tên trong game và Mã Trời Sao ở trên, hộ chiếu của bạn sẽ hiện ở đây.",
         "emptyAction": "Làm hộ chiếu của tôi"
+      },
+      "dress": {
+        "button": "Phối đồ cho chân dung trong Hộp Phối Đồ",
+        "change": "Đổi trang phục hoặc tư thế",
+        "note": "Dùng nhân vật của bạn hoặc một Hàng Xóm làm chân dung.",
+        "changeNote": "Mở cùng trang phục, tư thế và góc nhìn trong Hộp Phối Đồ."
       }
     },
     "report": {
@@ -3934,8 +4010,6 @@
     "clearSearch": "Xóa tìm kiếm",
     "showMore": "Xem thêm {count}",
     "picked": "{count, plural, =0 {Chưa chọn gì} other {Đã chọn #}}",
-    "counting": "Đếm số lượng",
-    "countingNote": "Đặt số lượng bạn có cho từng thứ. Công thức chỉ được tính là sẵn sàng khi bạn có đủ cho mọi ô. Chỉ lưu trong trình duyệt này.",
     "private": "Chỉ lưu trong trình duyệt này.",
     "clear": "Xóa",
     "clearIngredients": "Xóa nguyên liệu",
@@ -4026,9 +4100,89 @@
       "hint": {
         "cooking": "Mở dòng nguyên liệu để chọn những gì bạn có, và xem bạn có thể nấu món nào.",
         "crafting": "Mở dòng vật liệu để chọn những gì bạn có, và xem bạn có thể chế tạo gì."
-      }
+      },
+      "titleCrafting": "Tôi có thể chế tạo gì?",
+      "toggleCrafting": "Vật liệu",
+      "noneAmount": "Có công thức dùng thứ bạn chọn, nhưng bạn chưa có đủ. Hãy tăng số lượng hoặc thêm nữa để xem có thể làm gì."
     },
-    "added": "Đã thêm {name}"
+    "added": "Đã thêm {name}",
+    "gradeRare": "Hiếm",
+    "gradeStellar": "Stellar",
+    "needsGrade": "Cần: {name} ({grade}). {held} của bạn không phải {grade}.",
+    "gradeHigher": "{held} ({grade}) của bạn lấp ô {slot}. Nguyên liệu chất lượng cao hơn có thể đổi món bạn nấu."
+  },
+  "cookList": {
+    "add": "Thêm vào danh sách",
+    "inList": "Trong danh sách",
+    "addLabel": "Thêm vào danh sách: {name}",
+    "inListLabel": "Trong danh sách: {name}",
+    "columnList": "Danh sách",
+    "picked": "{count, plural, other {Đã chọn # công thức}}",
+    "open": "Xem bạn cần gì",
+    "barLabel": "Danh sách của bạn",
+    "addAll": "{count, plural, other {Thêm cả # mục đang hiện}}",
+    "addAllFound": "{count, plural, other {Thêm cả # công thức đã tìm thấy}}",
+    "addAllUnfound": "{count, plural, other {Thêm cả # công thức chưa tìm thấy}}",
+    "addedMany": "{count, plural, other {Đã thêm # công thức}}",
+    "addedSome": "{added, plural, other {Đã thêm # công thức.}} {already, plural, other {# công thức đã có sẵn trong danh sách.}}",
+    "cleared": "{count, plural, other {Đã xóa # công thức}}",
+    "removed": "Đã bỏ {name}",
+    "undo": "Hoàn tác",
+    "announceAdded": "Đã thêm {name} vào danh sách. Đã chọn {count}.",
+    "announceRemoved": "Đã bỏ {name} khỏi danh sách. Đã chọn {count}.",
+    "titleCooking": "Danh sách nấu ăn của bạn",
+    "titleCrafting": "Danh sách chế tạo của bạn",
+    "titleMixed": "Danh sách của bạn",
+    "close": "Đóng",
+    "summary": "{recipes, plural, other {# công thức.}} {things, plural, =0 {Không còn gì cần kiếm nữa.} other {Còn # thứ cần kiếm.}}",
+    "makingTotal": "Tổng cộng làm {count} lần.",
+    "heldTaken": "{count, plural, other {Đã trừ: phần bạn đang có của # nguyên liệu.}}",
+    "heldChange": "Thay đổi",
+    "copy": "Sao chép danh sách",
+    "copied": "Đã sao chép",
+    "copiedStatus": "Đã sao chép danh sách.",
+    "copyManual": "Hãy chọn và sao chép đoạn văn bản này.",
+    "clear": "Xóa danh sách",
+    "stillToGet": "Còn cần kiếm",
+    "covered": "Đã đủ",
+    "coveredWord": "Đủ",
+    "kindExact": "Vật phẩm cụ thể",
+    "kindAny": "Bất kỳ trong một loại",
+    "kindEither": "Một trong hai",
+    "kindWide": "Tùy bạn chọn",
+    "sectionIngredients": "Nguyên liệu",
+    "sectionMaterials": "Vật liệu",
+    "any": "{name} bất kỳ",
+    "youHave": "Bạn có {count}.",
+    "alsoCounts": "Cũng được tính cho “{line}”.",
+    "overlapNote": "Một số vật phẩm được tính cho nhiều dòng, nên bạn có thể cần ít hơn tổng của các dòng.",
+    "wideNote": "Ở đây gần như thứ gì cũng được. Cứ dùng cái bạn có.",
+    "wideNoteGraded": "Bất kỳ nguyên liệu {grade} nào cũng được.",
+    "recipes": "Công thức của bạn ({count})",
+    "servingsLess": "Làm {name} ít hơn một lần",
+    "servingsMore": "Làm {name} nhiều hơn một lần",
+    "servingsInput": "Số lần làm {name}",
+    "remove": "Bỏ {name} khỏi danh sách",
+    "showAll": "Hiện cả {count}",
+    "unknownIngredients": "Chưa biết nguyên liệu",
+    "unknownMaterials": "Chưa biết vật liệu",
+    "notCounted": "{count, plural, other {Chưa tính: {names}. Chúng tôi chưa biết nguyên liệu.}}",
+    "gone": "{name} không còn trên trang",
+    "goneSummary": "{count, plural, other {# mục đã chọn không còn trên trang.}}",
+    "loading": "Đang cộng những thứ bạn cần...",
+    "failed": "Không tải được nguyên liệu. Danh sách của bạn vẫn an toàn.",
+    "retry": "Thử lại",
+    "notSaved": "Trình duyệt này không lưu danh sách của bạn. Danh sách sẽ mất khi bạn đóng trang.",
+    "copyTitle": "{title} ({count, plural, other {# công thức}})",
+    "copyRecipes": "Công thức",
+    "copyGrade": "{name} ({grade})"
+  },
+  "produceMeat": {
+    "produceMeat": "Món Chay hoặc Món Thịt",
+    "produceMeatRare": "Món Chay hoặc Món Thịt (Hiếm)",
+    "produceMeatStellar": "Món Chay hoặc Món Thịt (Đặc Biệt)",
+    "meatRare": "Món Thịt (Hiếm)",
+    "meatStellar": "Món Thịt (Đặc Biệt)"
   },
   "chefLevels": {
     "title": "Công thức theo Cấp Đầu Bếp",
@@ -4157,6 +4311,9 @@
     "ingredientsTitle": "Nguyên liệu",
     "needsGrade": "Ô này cần chất lượng {grade}.",
     "unknownSlot": "Wiki chưa liệt kê những gì được tính là {name}.",
+    "takesProduceMeat": "Ở đây dùng được rau củ, và cả thịt, trứng, sữa, cá hoặc nhím biển.",
+    "takesMeat": "Ở đây dùng được thịt, trứng, sữa, cá hoặc nhím biển.",
+    "takesGrade": "Nguyên liệu phải có chất lượng {grade}.",
     "seeAll": "Xem tất cả {count}",
     "relatedTitle": "Món tương tự",
     "atLeast": "Những thứ này chắc chắn được tính. Wiki chưa liệt kê phần còn lại.",
@@ -4917,7 +5074,7 @@
       },
       "portrait": {
         "title": "Chọn chân dung",
-        "body": "Nhập từ UID của bạn để đặt nhân vật lên thẻ, hoặc chọn một Hàng Xóm yêu thích. Đăng nhập để tạo dáng nhân vật trong <look>Hộp Phối Đồ</look> và buồng chụp ảnh."
+        "body": "Nhập từ UID của bạn để đặt nhân vật lên thẻ, hoặc chọn một Hàng Xóm yêu thích. Đăng nhập để tạo dáng nhân vật trong <look>Hộp Phối Đồ</look> và buồng chụp ảnh. Hoặc phối đồ cho một Hàng Xóm ở đó rồi dùng làm chân dung."
       },
       "share": {
         "title": "Chia sẻ",
@@ -4928,7 +5085,7 @@
     "faq": {
       "shown": {
         "q": "Hộ chiếu của tôi có gì?",
-        "a": "Tên trong game, Mã Trời Sao, tối đa ba bạn thân và một chân dung. Nếu bạn đăng giá trên Chợ, giá cũng hiện ra."
+        "a": "Tên trong game, Mã Trời Sao, tối đa ba bạn thân và một chân dung. Nếu bạn đăng giá trên Chợ, giá cũng hiện ra. Chân dung có thể là nhân vật của bạn hoặc một Hàng Xóm đã phối đồ trong Hộp Phối Đồ."
       },
       "account": {
         "q": "Tôi có cần tài khoản không?",
@@ -4988,19 +5145,24 @@
       "notFound": "Không có người chơi nào có UID đó. Kiểm tra lại các chữ số.",
       "slow": "Mất quá lâu. Nhấn Nhập lại sau một phút.",
       "unavailable": "Hiện chưa thể nhập. Bạn vẫn có thể nhập thông tin bằng tay.",
-      "limited": "Vui lòng chờ một phút, rồi nhấn Nhập lại.",
+      "limited": "Hiện có quá nhiều lượt nhập. Vui lòng thử lại sau hoặc tự nhập thông tin.",
+      "limitedMinute": "Vui lòng chờ khoảng một phút, rồi nhấn Nhập lại. Bạn cũng có thể tự nhập thông tin.",
+      "limitedMinutes": "Vui lòng chờ khoảng {minutes, plural, other {# phút}}, rồi nhấn Nhập lại. Bạn cũng có thể tự nhập thông tin.",
+      "limitedDay": "Bạn đã dùng hết lượt nhập hôm nay. Hãy thử lại vào ngày mai hoặc tự nhập thông tin.",
       "off": "Hiện chưa thể nhập từ UID.",
       "nothing": "Không tìm thấy gì cho UID đó. Bạn vẫn có thể nhập thông tin bằng tay."
-    }
+    },
+    "marketClosed": "Chợ cây trồng của bạn đang đóng, nên không có giá nào để nhập.",
+    "marketEmpty": "Chợ cây trồng của bạn hiện chưa có cây nào, nên không có giá nào để nhập.",
+    "cardUpdated": "Thẻ đã được cập nhật.",
+    "cardNotUpdated": "Thẻ chưa được cập nhật. Các giá trị đã nhập vẫn còn trong biểu mẫu; hãy bấm Lưu để thử lại."
   },
   "passportMaker": {
     "title": "Tạo hộ chiếu của bạn",
-    "lead": "Không cần tài khoản. Thêm thông tin của bạn, hoặc nhập từ UID, rồi hộ chiếu sẵn sàng để sao chép, tải xuống và chia sẻ.",
     "hidden": "Hộ chiếu của bạn đang bị ẩn trong khi chúng tôi xem xét các báo cáo về nó. Không ai xem được cho đến khi người kiểm duyệt đã xem qua.",
-    "keep": "Hộ chiếu được lưu dưới một khóa riêng giữ trong trình duyệt này và sẽ bị xóa {days} ngày sau lần lưu cuối của bạn. Đăng nhập bằng Discord bất cứ lúc nào để giữ nó trong tài khoản của bạn.",
     "fields": {
       "uid": "UID",
-      "uidHint": "Không bắt buộc. Nhập sẽ điền tên, máy chủ, bạn thân và bộ đồ của bạn.",
+      "uidHint": "Không bắt buộc. Nhập sẽ điền tên, máy chủ, bạn thân, giá chợ và trang phục của bạn.",
       "name": "Tên trong game",
       "planetName": "Tên hành tinh",
       "server": "Máy chủ",
@@ -5017,30 +5179,18 @@
     "errors": {
       "name": "Thêm tên trong game của bạn.",
       "uid": "UID gồm 6 đến 12 chữ số.",
-      "starCode": "Kiểm tra lại Mã Trời Sao và máy chủ.",
+      "starCode": "Hãy kiểm tra Mã Trời Sao và máy chủ. Dạng như USA-1234567908 và phải bắt đầu bằng mã của máy chủ bạn.",
       "failed": "Không lưu được hộ chiếu. Thử lại sau ít phút.",
       "limited": "Bạn đã lưu quá nhiều lần. Chờ một phút rồi thử lại.",
       "limitedDay": "Bạn đã đạt giới hạn trong ngày. Thử lại vào ngày mai."
     },
     "save": "Lưu hộ chiếu của tôi",
     "saving": "Đang lưu",
-    "saved": "Đã lưu. Hộ chiếu của bạn ở bên dưới.",
+    "saved": "Đã lưu. Hộ chiếu của bạn nằm ở đầu trang.",
     "yourCard": "Hộ chiếu của bạn",
     "expires": "{count, plural, =0 {Được giữ chưa đầy một ngày sau lần lưu cuối của bạn.} one {Được giữ thêm 1 ngày sau lần lưu cuối của bạn.} other {Được giữ thêm # ngày sau lần lưu cuối của bạn.}}",
     "expiresFull": "Được giữ {days} ngày sau lần lưu cuối của bạn.",
-    "character": {
-      "title": "Nhân vật của bạn",
-      "loading": "Đang vẽ nhân vật của bạn",
-      "failed": "Hiện chưa thể vẽ nhân vật của bạn. Tải lại trang để thử lại.",
-      "alt": "Nhân vật của bạn ở tư thế mặc định",
-      "none": "Nhập người chơi của bạn từ UID để xem nhân vật ở đây.",
-      "uidMissing": "Thêm UID của bạn ở trên và lưu để dùng tính năng này.",
-      "linkNote": "Liên kết và ảnh hiển thị Hàng Xóm yêu thích hoặc bạn thân đầu tiên làm chân dung của bạn. Nhân vật của bạn được vẽ trên trang này.",
-      "linkNoteBare": "Liên kết và ảnh hiển thị tên và Mã Trời Sao của bạn. Thêm một Hàng Xóm yêu thích hoặc một bạn thân để có chân dung. Nhân vật của bạn được vẽ trên trang này."
-    },
     "signIn": {
-      "pose": "Muốn chọn tư thế, góc hoặc nền? Đăng nhập sẽ mở buồng chụp ảnh.",
-      "more": "Đăng nhập cũng giữ hộ chiếu của bạn trên mọi thiết bị.",
       "button": "Đăng nhập bằng Discord"
     },
     "delete": {
@@ -5062,8 +5212,56 @@
       "keep": "Để sau",
       "done": "Đã chuyển. Hộ chiếu đã nằm trong tài khoản của bạn.",
       "friends": "Bạn thân của bạn chưa được chuyển vì tài khoản chưa có tên trong game.",
-      "failed": "Không chuyển được. Thử lại."
+      "failed": "Không chuyển được. Thử lại.",
+      "portrait": {
+        "title": "Chân dung Hàng Xóm",
+        "body": "Bạn đã phối đồ cho {name} để làm hộ chiếu trên thiết bị này. Dùng làm ảnh hộ chiếu?",
+        "use": "Chọn khung hình",
+        "keep": "Không, cảm ơn",
+        "done": "{name} giờ là ảnh hộ chiếu của bạn."
+      }
     }
+  },
+  "passportPrices": {
+    "title": "Giá chợ trên hộ chiếu của bạn",
+    "lead": "Giá này hiện trên hộ chiếu cho đến lần đổi giá tiếp theo trên máy chủ của bạn. Bạn có thể sửa hoặc xóa trước khi lưu.",
+    "range": "{min} đến {max}",
+    "removeShort": "Xóa",
+    "remove": "Xóa {crop}",
+    "badPrice": "{crop} có giá từ {min} đến {max}. Hãy sửa giá rồi lưu.",
+    "alsoList": "Đăng cả lên Chợ",
+    "listHint": "Tin đăng trên Chợ là công khai và hiện Mã Trời Sao của bạn. Để tắt nếu bạn chỉ muốn giá hiện trên hộ chiếu.",
+    "updateListing": "Cập nhật cả tin đăng trên Chợ của tôi",
+    "updateHint": "Bạn đã có một tin đăng trên Chợ. Giá cây trồng trong đó sẽ được thay bằng các giá này, phần còn lại giữ nguyên.",
+    "needsCode": "Thêm Mã Trời Sao và máy chủ để đăng lên Chợ.",
+    "needServer": "Hãy chọn máy chủ để lưu được giá chợ.",
+    "saving": "Đang lưu giá chợ",
+    "saveFailed": "Thông tin của bạn đã được lưu nhưng giá chợ thì chưa. Nhấn Lưu để thử lại.",
+    "restoreFailed": "Không thể khôi phục giá chợ trước đó của bạn. Hãy kiểm tra lại rồi nhấn Lưu.",
+    "listFailed": "Hộ chiếu của bạn đã được lưu nhưng tin đăng trên Chợ thì chưa.",
+    "listed": "Đã đăng lên Chợ.",
+    "cardShowsFirst": "Thẻ chỉ hiện {count} giá đầu tiên. Hãy xóa bớt để đổi những giá được hiện.",
+    "listBlocked": "Chưa tạo tin đăng trên Chợ. Cần có máy chủ, Mã Trời Sao và ít nhất một giá hợp lệ."
+  },
+  "passportStage": {
+    "actions": "Thao tác với hộ chiếu",
+    "uidNote": "Ai có tấm ảnh này đều đọc được UID của bạn.",
+    "unsaved": "Bạn có thay đổi chưa lưu. Ảnh sẽ cập nhật khi bạn lưu.",
+    "exampleCaption": "Một ví dụ tự nghĩ ra. Hộ chiếu của bạn sẽ thay thế nó khi bạn lưu.",
+    "empty": "Điền biểu mẫu bên dưới rồi lưu. Hộ chiếu của bạn hiện ở đây và được giữ trong trình duyệt này {days} ngày.",
+    "signInReason": "Đăng nhập bằng Discord để chọn dáng và giữ hộ chiếu trên mọi thiết bị.",
+    "formLead": "Không cần tài khoản. Điền thông tin của bạn hoặc nhập từ UID.",
+    "linkNote": "Liên kết mở thẻ không có nhân vật của bạn.",
+    "preparing": "Đang chuẩn bị ảnh của bạn…",
+    "portrait": {
+      "title": "Chân dung trên thẻ",
+      "legend": "Ai trên thẻ",
+      "me": "Nhân vật của tôi",
+      "note": "{name} được giữ trong trình duyệt này. Hình trên thẻ được vẽ tại đây và không bao giờ được tải lên.",
+      "noteNew": "Đã chọn {name}. Lưu hộ chiếu bên dưới và thẻ của bạn sẽ hiện nhân vật này. Hình được vẽ trong trình duyệt này và không bao giờ được tải lên.",
+      "remove": "Gỡ {name}"
+    },
+    "previewUnsaved": "Chỉ là bản xem trước: đây là thẻ mẫu có nhân vật của bạn. Hãy nhập tên bên dưới và lưu để thẻ thành của bạn. Chưa có gì được lưu cho đến khi bạn lưu."
   },
   "flowerPage": {
     "sold": "Bán dưới dạng hạt giống. Mua hạt giống và trồng; không cần lai.",
@@ -5205,5 +5403,12 @@
     "leadShort": "Chọn một vùng, chạm vào một Đảo Sao và xem có thể thu thập gì ở đó và nên mang theo ai.",
     "jumpIslets": "Đảo Sao",
     "jumpKinds": "Loại Đảo Sao"
+  },
+  "passportHobbies": {
+    "count": "Đã chọn {count}/{max}.",
+    "full": "Đã chọn {count}/{max}. Hãy bỏ một mục trước khi chọn mục khác.",
+    "hint": "Chọn tối đa {max}, theo thứ tự bạn muốn hiện trên thẻ.",
+    "pickedAs": "{name}, số {position}",
+    "saveFailed": "Thông tin của bạn đã được lưu nhưng sở thích thì chưa. Nhấn Lưu để thử lại."
   }
 }

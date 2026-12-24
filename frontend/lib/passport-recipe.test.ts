@@ -5,6 +5,7 @@ import {
   readRecipe,
   readView,
   recipeBackground,
+  recipeNeighbor,
   viewOf,
   type PhotoRecipe,
 } from "./passport-recipe";
@@ -106,5 +107,43 @@ describe("the camera frame", () => {
     expect(view.zoom).toBeCloseTo(1, 9);
     const side = viewOf({ target: fit.center, direction: [1, 0, 0], distance: 3.2 }, fit);
     expect(side.turn).toBeCloseTo(Math.PI / 2, 9);
+  });
+});
+
+describe("a recipe of a neighbor", () => {
+  const LOOK = { pieces: { top: 60372, hair: 60386 }, skin: "1" };
+  const NEIGHBOR: PhotoRecipe = { ...RECIPE, who: "yunguo", look: LOOK };
+
+  it("keeps who it was and what they wear through JSON", () => {
+    expect(readRecipe(JSON.parse(JSON.stringify(NEIGHBOR)))).toEqual(NEIGHBOR);
+    expect(recipeNeighbor(NEIGHBOR)).toEqual({ who: "yunguo", look: LOOK, pose: "wave", view: VIEW, at: 1.25 });
+  });
+
+  it("is never read as the player's own recipe when only half of it is valid", () => {
+    expect(readRecipe({ ...RECIPE, who: "yunguo" })).toBeNull();
+    expect(readRecipe({ ...RECIPE, look: LOOK })).toBeNull();
+    expect(readRecipe({ ...NEIGHBOR, who: "nobody" })).toBeNull();
+    expect(readRecipe({ ...NEIGHBOR, look: "worn" })).toBeNull();
+  });
+
+  it("accepts a neighbor in the outfit they were given", () => {
+    expect(readRecipe({ ...RECIPE, who: "glenn", look: { pieces: {} } })).toMatchObject({ who: "glenn" });
+  });
+
+  it("is told apart from the player's recipe", () => {
+    expect(recipeNeighbor(RECIPE)).toBeNull();
+    expect(recipeNeighbor(null)).toBeNull();
+  });
+
+  it("is made with the neighbor attached", () => {
+    const made = makeRecipe({
+      background: "meadow",
+      pose: "wave",
+      at: 1.25,
+      view: VIEW,
+      neighbor: { who: "yunguo", look: LOOK },
+    });
+    expect(made).toEqual(NEIGHBOR);
+    expect(makeRecipe({ background: "meadow", pose: "wave", at: 1.25, view: VIEW })).toEqual(RECIPE);
   });
 });

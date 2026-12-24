@@ -135,6 +135,39 @@ def test_codes_must_be_studio_links(anon, storage):
     assert storage == []
 
 
+def test_each_character_has_its_own_slot_for_the_same_outfit(anon, storage):
+    heyu = upload(anon, code=f"n1013.{CODE}", ip="10.0.0.2")
+    assert heyu.status_code == 200 and heyu.json()["stored"] is True
+    manna = upload(anon, code=f"n11.{CODE}", ip="10.0.0.3")
+    assert manna.json()["stored"] is True
+    plain = upload(anon, ip="10.0.0.4")
+    assert plain.json()["stored"] is True
+    keys = {heyu.json()["card"]["url"], manna.json()["card"]["url"], plain.json()["card"]["url"]}
+    assert len(keys) == 3
+    assert anon.get(f"{BASE}/n1013.{CODE}").json()["card"]["url"].endswith(f"/n1013.{CODE}.webp")
+    again = upload(anon, code=f"n1013.{CODE}", ip="10.0.0.5")
+    assert again.json()["stored"] is False
+    assert anon.get(f"{BASE}/n5.{CODE}").status_code == 404
+
+
+def test_a_character_prefix_has_to_be_well_formed_and_wrap_a_real_look(anon, storage):
+    for bad in (
+        f"x11.{CODE}",
+        f"n.{CODE}",
+        f"n1234567.{CODE}",
+        f"n11.n11.{CODE}",
+        f"N11.{CODE}",
+        "n11.hello",
+        "n11.",
+        f"n11{CODE}",
+    ):
+        assert upload(anon, code=bad).status_code == 422, bad
+        assert anon.get(f"{BASE}/{bad}").status_code in (404, 422), bad
+    assert studio_cards.look_part(f"n11.{CODE}") == CODE
+    assert studio_cards.look_part(CODE) == CODE
+    assert studio_cards.open_card_code(f"n11.{CODE}") == studio_cards.open_look(CODE)
+
+
 def test_pictures_must_look_like_a_share_card(anon, storage):
     assert upload(anon, body=picture(1200, 900)).status_code == 422
     assert upload(anon, body=picture(300, 158)).status_code == 422

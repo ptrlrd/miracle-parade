@@ -4,8 +4,9 @@ import { useId, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Minus, Plus, X } from "lucide-react";
 import { changeFinder, useFinder } from "@/app/components/tools/recipe-finder-store";
-import { IconTile, Segmented, TextInput } from "@/app/components/ui";
+import { IconTile, Segmented, Tag, TextInput } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
+import { withoutGradeNote } from "@/lib/finder-grade";
 import { matchNames, prepareNames } from "@/lib/profit";
 import {
   MAX_HELD_QTY,
@@ -15,6 +16,7 @@ import {
   inMode,
   setHeldQty,
   toggleHeld,
+  typedAmount,
   type FinderIngredient,
   type RecipeMode,
 } from "@/lib/recipe-finder";
@@ -24,6 +26,7 @@ const ROUND =
   "inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-55";
 
 export function ingredientArt(item: FinderIngredient) {
+  if (!item.kind) return item.art;
   return item.kind
     ? {
         id: item.key,
@@ -32,6 +35,21 @@ export function ingredientArt(item: FinderIngredient) {
         ...(item.category ? { category: item.category } : {}),
       }
     : undefined;
+}
+
+function IngredientName({ item }: { item: FinderIngredient }) {
+  return (
+    <>
+      {item.grade && !item.kind ? withoutGradeNote(item.name) : item.name}
+      <GradeTag item={item} />
+    </>
+  );
+}
+
+function GradeTag({ item }: { item: FinderIngredient }) {
+  const t = useTranslations("recipeFinder");
+  if (!item.grade) return null;
+  return <Tag className="ms-1.5 align-middle">{t(item.grade === 3 ? "gradeStellar" : "gradeRare")}</Tag>;
 }
 
 export function clearHeld(ingredients: readonly FinderIngredient[], mode: RecipeMode) {
@@ -78,10 +96,9 @@ function HeldStepper({
         value={draft ?? String(value)}
         onFocus={(event) => event.target.select()}
         onChange={(event) => {
-          const typed = event.target.value.replace(/\D/g, "").slice(0, String(MAX_HELD_QTY).length);
-          setDraft(typed);
-          const amount = Number(typed);
-          if (typed && amount >= 1) onChange(Math.min(MAX_HELD_QTY, amount));
+          const typed = typedAmount(event.target.value, MAX_HELD_QTY);
+          setDraft(typed.text);
+          if (typed.amount !== null) onChange(typed.amount);
         }}
         onBlur={() => setDraft(null)}
         className="h-11 w-14 min-w-0 rounded-ctl border border-line-strong bg-paper px-1 text-center text-base font-extrabold text-ink tabular-nums hover:border-line-strong"
@@ -149,6 +166,7 @@ export function RecipePicker({
           setQuery("");
           onMode?.(key);
         }}
+        onRepeat={(key) => onMode?.(key)}
         options={RECIPE_MODES.map((key) => ({ value: key, label: tType(key) }))}
         className="sm:w-fit"
       />
@@ -215,7 +233,9 @@ export function RecipePicker({
                 )}
               >
                 {art && <IconTile entity={art} size="xs" />}
-                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{item.name}</span>
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                  <IngredientName item={item} />
+                </span>
                 {!item.kind && <span className="text-fine font-bold text-muted">{t("cook.group")}</span>}
               </li>
             );
@@ -239,7 +259,7 @@ export function RecipePicker({
             >
               <IconTile entity={ingredientArt(item)} size="sm" label={item.name} />
               <span className="min-w-28 flex-1 leading-tight font-extrabold [overflow-wrap:anywhere]">
-                {item.name}
+                <IngredientName item={item} />
               </span>
               <span className="ms-auto inline-flex items-center gap-1">
                 <HeldStepper

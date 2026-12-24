@@ -9,7 +9,7 @@ import { Fragment, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
-import { FoundTag } from "@/app/components/found";
+import { FoundTag, StarsLine } from "@/app/components/found";
 import { Icon } from "@/app/components/shell/icons";
 import {
   EnglishNote,
@@ -454,6 +454,7 @@ export function PreviewBody({ entity }: { entity: Entity }) {
             {entity.kind === "planetoid" && <Tag>{t(`biome.${entity.biome}`)}</Tag>}
             {entity.kind === "critter" && <Rarity rarity={entity.rarity.value} />}
             <FoundTag id={entity.id} kind={entity.kind} />
+            {entity.kind === "critter" && <StarsLine id={entity.id} />}
           </div>
         </div>
       </div>

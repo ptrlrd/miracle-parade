@@ -61,7 +61,7 @@ import { isServer } from "@/lib/daily-reset";
 import { ApiError, editorApi, signInHref } from "@/lib/editor-api";
 import { textLength, tidyText } from "@/lib/friend-card";
 import { artSource } from "@/lib/placeholder-art";
-import { loadSearchIndex, type PreparedEntry } from "@/lib/search-index";
+import { loadSearchIndex, type IndexEntry, type PreparedEntry } from "@/lib/search-index";
 import { pickItems } from "@/lib/trade";
 
 const PICTURE_TYPES = ["image/webp", "image/jpeg"] as const;
@@ -503,7 +503,9 @@ export function PieceSearch({
   disabled = false,
   exclude,
   placeholder,
+  only,
 }: {
+  only?: (entry: IndexEntry) => boolean;
   onAdd: (ref: string) => void;
   invalid: boolean;
   kinds?: readonly string[];
@@ -537,8 +539,8 @@ export function PieceSearch({
   }, [locale]);
 
   const matches = useMemo(
-    () => (index ? pickItems(index, search, kinds, undefined, exclude) : []),
-    [index, search, kinds, exclude],
+    () => (index ? pickItems(only ? index.filter((item) => only(item.entry)) : index, search, kinds, undefined, exclude) : []),
+    [index, search, kinds, exclude, only],
   );
 
   return (

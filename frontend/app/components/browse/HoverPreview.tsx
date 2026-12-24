@@ -7,7 +7,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { FoundTag } from "@/app/components/found";
+import { FoundTag, StarsLine } from "@/app/components/found";
 import { IconTile, Rarity, RuledList, RuledRow, Tag } from "@/app/components/ui";
 import { applies, BrowseValueView } from "./BrowseValueView";
 import type { PreviewHandlers } from "./preview-context";
@@ -182,6 +182,7 @@ export function HoverPreview({
               <BrowseValueView key={key} value={item.fields[key]} variant="card" />
             ))}
             <FoundTag id={item.id} kind={item.kind} />
+            {item.kind === "critter" && <StarsLine id={item.id} />}
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@ import {
   CharacterStage,
   type StageHandle,
   type StageQuality,
+  type StageSource,
   type StageStatus,
 } from "@/app/components/model/CharacterStage";
 import type { CameraPreset, Motion } from "@/app/components/model/character-scene";
@@ -33,6 +34,10 @@ export function StudioStage({
   onClipFailed,
   onAutoRotateStop,
   onResetView,
+  source,
+  neverBare,
+  onRefused,
+  onShown,
   top,
   bottom,
   className,
@@ -50,6 +55,10 @@ export function StudioStage({
   onClipFailed: (id: string) => void;
   onAutoRotateStop: () => void;
   onResetView: () => void;
+  source?: StageSource;
+  neverBare?: boolean;
+  onRefused?: () => void;
+  onShown?: (look: Look) => void;
   top?: ReactNode;
   bottom?: ReactNode;
   className?: string;
@@ -100,6 +109,10 @@ export function StudioStage({
           }}
           onClipFailed={onClipFailed}
           onAutoRotateStop={onAutoRotateStop}
+          source={source}
+          neverBare={neverBare}
+          onRefused={onRefused}
+          onShown={onShown}
           className="h-full"
         />
         <p id={hint} className="sr-only">
@@ -109,9 +122,9 @@ export function StudioStage({
       {status !== "ready" && (
         <p
           role="status"
-          className="pointer-events-none absolute inset-0 grid place-items-center px-4 text-center"
+          className="pointer-events-none absolute inset-0 grid place-items-center pr-16 pl-4 text-center"
         >
-          <span className="inline-flex min-h-10 items-center gap-2.5 rounded-ctl border border-line-strong bg-chip px-4 font-display text-small font-extrabold text-ink">
+          <span className="inline-flex min-h-10 max-w-full items-center gap-2.5 rounded-ctl border border-line-strong bg-chip px-4 py-1.5 font-display text-balance text-small font-extrabold text-ink">
             {status === "loading" && (
               <span aria-hidden className="size-2.5 rounded-ctl bg-action motion-safe:animate-pulse" />
             )}

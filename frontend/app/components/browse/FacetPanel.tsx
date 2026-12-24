@@ -8,7 +8,7 @@ import { Button, chipClasses, MarkGlyph, Rarity, Select } from "@/app/components
 import { cn } from "@/lib/cn";
 import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { CheckIcon, ChevronIcon, CloseIcon } from "./icons";
-import { HOUR_NOW, offeredOptions, resolveHour, secondaryFilterCount } from "./state";
+import { FOUND_LABEL, HOUR_NOW, offeredOptions, resolveHour, secondaryFilterCount } from "./state";
 import type { BrowseConfig, BrowseOption, BrowseState, FoundFilter, HourFilter } from "./types";
 
 const VISIBLE_OPTIONS = 8;
@@ -217,7 +217,10 @@ export function FacetPanel({
       expanded={false}
       onExpand={() => {}}
     >
-      {(["yes", "no"] as const).map((value) => (
+      {(config.segment === "gallery" || state.found === "notThree"
+        ? (["yes", "no", "notThree"] as const)
+        : (["yes", "no"] as const)
+      ).map((value) => (
         <Chip
           key={value}
           pressed={state.found === value}
@@ -225,7 +228,7 @@ export function FacetPanel({
           roomy={roomy}
           onClick={() => onFound(value)}
         >
-          {bs(value === "yes" ? "foundYes" : "foundNo")}
+          {bs(FOUND_LABEL[value])}
         </Chip>
       ))}
     </Group>

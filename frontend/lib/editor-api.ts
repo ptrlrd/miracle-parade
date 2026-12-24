@@ -22,6 +22,7 @@ import {
   type OwnBlueprint,
 } from "@/lib/blueprints";
 import type { Look } from "@/lib/character";
+import { holdKeepalive } from "@/lib/keepalive";
 import type { UidPreview } from "@/lib/uid-import";
 import type { FriendCardFields } from "@/lib/friend-card";
 import type { PostFields, PostKind } from "@/lib/code-post";
@@ -56,6 +57,7 @@ export interface PlanetProfile {
   name: string;
   galaxy: string;
   found: Record<string, string>;
+  stars?: Record<string, { level: 0 | 1 | 2 | 3; radiant: boolean }>;
   daily: { day: string; done: string[]; custom: string[] };
   character?: Look;
   player?: PlayerProfile;
@@ -131,6 +133,7 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     message: string,
+    readonly retryAfter?: number,
   ) {
     super(message);
   }
@@ -180,20 +183,24 @@ async function call<T>(
   body?: unknown,
   extraHeaders: Record<string, string> = {},
   signal?: AbortSignal,
+  keepalive = false,
 ): Promise<T> {
   const headers: Record<string, string> = { accept: "application/json", ...extraHeaders };
   if (method === "POST") {
     headers["content-type"] = "application/json";
     if (csrfToken) headers["x-csrf-token"] = csrfToken;
   }
+  const content = method === "POST" ? JSON.stringify(body ?? {}) : undefined;
+  const release = keepalive && content !== undefined ? holdKeepalive(content) : null;
   const response = await fetch(path, {
     method,
     headers,
     credentials: "same-origin",
     cache: "no-store",
-    body: method === "POST" ? JSON.stringify(body ?? {}) : undefined,
+    body: content,
     signal,
-  });
+    keepalive: release !== null,
+  }).finally(() => release?.());
   if (!response.ok) {
     let message = "";
     try {
@@ -208,7 +215,8 @@ async function call<T>(
       }
     } catch {
     }
-    throw new ApiError(response.status, message);
+    const waited = Number(response.headers.get("retry-after"));
+    throw new ApiError(response.status, message, Number.isFinite(waited) && waited > 0 ? waited : undefined);
   }
   if (response.status === 204) return undefined as T;
   return (await response.json()) as T;
@@ -672,7 +680,21 @@ export interface OwnMarketListing extends Omit<MarketListingFields, "shop"> {
   photo: string;
 }
 
+export interface PassportPrices {
+  server: string | null;
+  crops: { id: string; price: number }[];
+}
+
+export interface MarketCatalogCrop {
+  id: string;
+  name: Localized;
+  min: number;
+  max: number;
+}
+
 export interface PassportState {
+  prices: PassportPrices;
+  activities: string[];
   photo: string;
   recipe: unknown;
   token: string;
@@ -689,6 +711,7 @@ export interface AnonymousPassportState extends Omit<PassportState, "photo" | "r
   friends: string[];
   expiresAt: string;
   look: Look | null;
+  frame: boolean;
   hidden?: boolean;
 }
 
@@ -700,6 +723,10 @@ export interface AnonymousPassportBody {
   shape: "wide" | "tall";
   theme: CardThemeId;
   look?: Look;
+  clearLook?: boolean;
+  frame?: boolean;
+  prices?: { server: string; crops: { id: string; price: number }[] };
+  activities?: string[];
 }
 
 export interface VisitorPassportRow {
@@ -778,6 +805,12 @@ export const editorApi = {
     call<PassportState>("POST", "/api/editor/market/passport", { showUid }),
   setPassportShape: (shape: "wide" | "tall") =>
     call<PassportState>("POST", "/api/editor/market/passport", { shape }),
+  setPassportPrices: (server: string, crops: { id: string; price: number }[]) =>
+    call<PassportState>("POST", "/api/editor/market/passport/prices", { server, crops }),
+  marketCatalogCrops: () =>
+    call<{ crops: MarketCatalogCrop[] }>("GET", "/api/editor/market/catalog"),
+  setPassportActivities: (activities: string[]) =>
+    call<PassportState>("POST", "/api/editor/market/passport", { activities }),
   setPassportTheme: (theme: CardThemeId) =>
     call<PassportState>("POST", "/api/editor/market/passport", { theme }),
   passportState: () => call<PassportState>("GET", "/api/editor/market/passport"),
@@ -1013,10 +1046,19 @@ export const editorApi = {
   overlayTokens: () => call<{ active: number }>("GET", "/api/auth/overlay/tokens"),
   revokeOverlayTokens: () => call<void>("POST", "/api/auth/overlay/revoke-all"),
   uninstallFeedback: () => call<UninstallSummary>("GET", UNINSTALL_FEEDBACK_PATH),
-  planet: () => call<PlanetProfile>("GET", "/api/auth/planet"),
-  savePlanet: (body: Omit<PlanetProfile, "found">) => call<PlanetProfile>("POST", "/api/auth/planet", body),
-  changeFound: (body: { add: Record<string, string>; remove: string[] }) =>
-    call<{ found: Record<string, string> }>("POST", "/api/auth/planet/found", body),
+  planet: () => call<PlanetProfile & { user?: string }>("GET", "/api/auth/planet"),
+  savePlanet: (body: Omit<PlanetProfile, "found" | "stars">, leaving = false) =>
+    call<PlanetProfile>("POST", "/api/auth/planet", body, {}, undefined, leaving),
+  changeFound: (body: { add: Record<string, string>; remove: string[] }, leaving = false) =>
+    call<{ found: Record<string, string> }>("POST", "/api/auth/planet/found", body, {}, undefined, leaving),
+  changeStars: (
+    body: {
+      set: Record<string, { level: number; radiant: boolean }>;
+      merge: Record<string, { level: number; radiant: boolean }>;
+    },
+    leaving = false,
+  ) =>
+    call<{ stars: NonNullable<PlanetProfile["stars"]> }>("POST", "/api/auth/planet/stars", body, {}, undefined, leaving),
   pushState: () => call<PushState>("GET", "/api/auth/push"),
   pushSubscribe: (body: PushKeys) => call<{ subscribed: boolean }>("POST", "/api/auth/push", body),
   pushUnsubscribe: (endpoint: string) =>

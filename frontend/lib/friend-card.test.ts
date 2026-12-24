@@ -253,3 +253,21 @@ describe("friend card", () => {
     expect(tidyText("  a \n b\t\tc  ")).toBe("a b c");
   });
 });
+
+describe("pasting a star code", () => {
+  it("takes the full code with spaces, dashes, underscores and lower case", () => {
+    const full = { code: "USA-1234567895", server: "america" };
+    for (const typed of ["usa 1234567895", "USA-1234567895", "usa  1234 5678 95", "usa - 1234567895", "Usa_1234567895", "usa1234567895"]) {
+      expect(typeStarCode(typed, "")).toEqual(full);
+      expect(typeStarCode(typed, "america")).toEqual(full);
+    }
+    expect(editStarCode({ code: "", dashed: false }, "", "usa 1234567895", "")).toMatchObject(full);
+    expect(typeStarCode("asia 12345678", "asia")).toEqual({ code: "ASIA-12345678", server: "asia" });
+    expect(typeStarCode("thm 12345678", "")).toEqual({ code: "THM-12345678", server: "tw" });
+    expect(typeStarCode("eur_ab12cd34", "")).toEqual({ code: "EUR-AB12CD34", server: "europe" });
+  });
+
+  it("still keeps a bare tail for the chosen server", () => {
+    expect(typeStarCode("1234567895", "america")).toEqual({ code: "USA-1234567895", server: null });
+  });
+});

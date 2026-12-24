@@ -8,6 +8,18 @@ export function readSynced(): string | null {
   }
 }
 
+export function forgetSynced(): void {
+  try {
+    window.localStorage.removeItem(SYNCED_KEY);
+  } catch {
+  }
+}
+
+export function wearingSettled(signature: string | null): boolean {
+  const stored = readSynced();
+  return stored === null || signature === null || stored === signature;
+}
+
 export function writeSynced(signature: string): void {
   try {
     window.localStorage.setItem(SYNCED_KEY, signature);

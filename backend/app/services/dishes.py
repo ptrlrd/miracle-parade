@@ -34,7 +34,9 @@ OPTION_SPLIT = re.compile(r"[/／]")
 RARITY_OF = {"rare": 2, "stellar": 3}
 WIDE_CLASSES = frozenset({"seafood"})
 FISH_CLASSES = frozenset({"saltwater fish", "freshwater fish"})
+SEAFOOD_CLASSES = frozenset({"shrimp", "lobster", "crab", "shellfish", "sea urchin"})
 FISH = "fish"
+SEAFOOD = "seafood"
 PLUMP = "Plump "
 STUNTED = "Stunted "
 FITTING_KINDS = ("critter", *INGREDIENT_KINDS)
@@ -115,7 +117,11 @@ def _classes(payload: dict[str, Any]) -> list[tuple[str, str]]:
         if not key or not name:
             return []
         found = [(key, _plain(name))]
-        return found + [(key, FISH)] if _plain(name) in FISH_CLASSES else found
+        if _plain(name) in FISH_CLASSES:
+            found.append((key, FISH))
+        if _plain(name) in SEAFOOD_CLASSES:
+            found.append((key, SEAFOOD))
+        return found
     return [
         (each["key"], _plain((each.get("name") or {}).get(DEFAULT_LOCALE, "")))
         for each in payload.get("countsAs") or []
@@ -171,9 +177,23 @@ def slot_fits(
     found = []
     for option, name in zip(slot["options"], slot["names"], strict=True):
         key = _plain(option)
+        pool = fitting
+        if key == SEAFOOD and anything:
+            known = {payload["id"] for payload in fitting}
+            pool = [
+                *fitting,
+                *(
+                    payload
+                    for payload in anything
+                    if payload["id"] not in known
+                    and any(name == SEAFOOD for _key, name in _classes(payload))
+                    and _plain((payload.get("creatureClass") or {}).get(DEFAULT_LOCALE, ""))
+                    in SEAFOOD_CLASSES
+                ),
+            ]
         classed = [
             (payload, class_key)
-            for payload in fitting
+            for payload in pool
             for class_key, class_name in _classes(payload)
             if class_name == key
         ]
@@ -445,6 +465,26 @@ def details(session: Session, payload: dict[str, Any]) -> dict[str, Any] | None:
     finally:
         _building.release()
     return held[1]
+
+
+def seafood_dishes(session: Session) -> list[dict[str, Any]]:
+    return [
+        {"kind": "recipe", "id": dish_id}
+        for dish_id, _order, options, _shown in catalog(session).dishes
+        if SEAFOOD in options
+    ]
+
+
+def with_derived_cooks(session: Session, payload: dict[str, Any]) -> dict[str, Any]:
+    if payload.get("kind") != "critter":
+        return payload
+    name = _plain((payload.get("creatureClass") or {}).get(DEFAULT_LOCALE, ""))
+    if name not in SEAFOOD_CLASSES:
+        return payload
+    own = payload.get("cooksInto") or []
+    known = {each.get("id") for each in own if isinstance(each, dict)}
+    more = [ref for ref in seafood_dishes(session) if ref["id"] not in known]
+    return {**payload, "cooksInto": [*own, *more]} if more else payload
 
 
 def proficiency_bonus(session: Session) -> float:

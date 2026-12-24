@@ -7,7 +7,7 @@ const SLUG = /^[a-z0-9][a-z0-9_-]{0,79}$/;
 
 const FIXED = {
   account: "/account#character",
-  passport: "/account#passport",
+  passport: "/tools/passport#passport-card",
   profile: "/minicorner/saved",
   post: OUTFIT_SHARE_PATH,
 } as const;

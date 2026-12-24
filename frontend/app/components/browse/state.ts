@@ -1,4 +1,5 @@
 import { hourInRange } from "@/app/components/home/today";
+import { compactText, compactWords } from "@/lib/search-index";
 import type {
   BrowseConfig,
   BrowseItem,
@@ -8,6 +9,10 @@ import type {
   FoundFilter,
   HourFilter,
 } from "./types";
+
+const THREE_STARS = 3;
+
+export const FOUND_LABEL = { yes: "foundYes", no: "foundNo", notThree: "foundNotThree" } as const;
 
 const RESERVED = new Set(["q", "sort", "view", "found", "hour", "grouped"]);
 export const CHUNK = 60;
@@ -42,7 +47,7 @@ export function parseState(search: string, config: BrowseConfig): BrowseState {
   if (params.get("view") === "list") state.view = "list";
   if (config.bar && params.get("grouped") === "1") state.grouped = true;
   const found = params.get("found");
-  if (found === "yes" || found === "no") state.found = found;
+  if (found === "yes" || found === "no" || found === "notThree") state.found = found;
   if (config.hourFilter) state.hour = parseHour(params.get("hour"));
   for (const facet of config.facets) {
     if (RESERVED.has(facet.key)) continue;
@@ -106,6 +111,33 @@ export function toggleFacet(state: BrowseState, key: string, value: string): Bro
 
 export function pickFacet(state: BrowseState, key: string, value: string): BrowseState {
   return { ...state, facets: { ...state.facets, [key]: [value] } };
+}
+
+export function switchSide(
+  state: BrowseState,
+  facet: string,
+  side: string,
+  pool: readonly { facets: Record<string, string[]> }[] | null,
+): BrowseState {
+  const next = pickFacet(state, facet, side);
+  if (!pool) return next;
+  const present = new Map<string, Set<string>>();
+  for (const item of pool) {
+    if (!item.facets[facet]?.includes(side)) continue;
+    for (const [key, values] of Object.entries(item.facets)) {
+      const known = present.get(key) ?? new Set<string>();
+      for (const value of values) known.add(value);
+      present.set(key, known);
+    }
+  }
+  const facets = { ...next.facets };
+  for (const key of Object.keys(facets)) {
+    if (key === facet) continue;
+    const kept = facets[key].filter((value) => present.get(key)?.has(value));
+    if (kept.length > 0) facets[key] = kept;
+    else delete facets[key];
+  }
+  return { ...next, facets };
 }
 
 export function clearFacet(state: BrowseState, key: string): BrowseState {
@@ -210,8 +242,20 @@ function normalize(text: string): string {
   return text.normalize("NFKD").toLowerCase().trim();
 }
 
-function matchesQuery(item: BrowseItem, tokens: string[]): boolean {
-  return tokens.every((token) => item.search.includes(token));
+const compacted = new WeakMap<BrowseItem, string>();
+
+function compactSearch(item: BrowseItem): string {
+  let held = compacted.get(item);
+  if (held === undefined) {
+    held = compactText(item.search);
+    compacted.set(item, held);
+  }
+  return held;
+}
+
+function matchesQuery(item: BrowseItem, tokens: string[], words: string[]): boolean {
+  if (tokens.every((token) => item.search.includes(token))) return true;
+  return words.length > 0 && words.every((word) => compactSearch(item).includes(word));
 }
 
 function matchesFacets(item: BrowseItem, state: BrowseState, skip?: ReadonlySet<string>): boolean {
@@ -257,17 +301,23 @@ export function applyState(
   lang = "en",
   isFound?: (id: string) => boolean,
   clockHour: number | null = null,
+  starLevel?: (id: string) => number,
 ): BrowseResult {
   const tokens = normalize(state.q).split(/\s+/).filter(Boolean);
+  const words = compactWords(state.q);
   const hour = config.hourFilter ? resolveHour(state.hour, clockHour) : null;
   const byQuery = all.filter(
     (item) =>
       (tokens.length > 0 || !item.variant) &&
-      matchesQuery(item, tokens) &&
+      matchesQuery(item, tokens, words) &&
       (hour === null || outAtHour(item, hour)),
   );
-  const foundOk = (item: BrowseItem) =>
-    !isFound || state.found === "all" || isFound(item.id) === (state.found === "yes");
+  const belowThree = (id: string) => (starLevel?.(id) ?? 0) < THREE_STARS;
+  const foundOk = (item: BrowseItem) => {
+    if (!isFound || state.found === "all") return true;
+    if (state.found === "notThree") return isFound(item.id) && belowThree(item.id);
+    return isFound(item.id) === (state.found === "yes");
+  };
 
   const barKeys = new Set(config.facets.filter((facet) => facet.bar).map((facet) => facet.key));
   const counts: BrowseResult["counts"] = {};
@@ -287,7 +337,8 @@ export function applyState(
   const byFacets = byQuery.filter((item) => matchesFacets(item, state));
   if (isFound) {
     const yes = byFacets.reduce((n, item) => n + (isFound(item.id) ? 1 : 0), 0);
-    counts.found = { yes, no: byFacets.length - yes };
+    const notThree = byFacets.reduce((n, item) => n + (isFound(item.id) && belowThree(item.id) ? 1 : 0), 0);
+    counts.found = { yes, no: byFacets.length - yes, notThree };
   }
   const items = byFacets.filter(foundOk);
   const sort = config.sorts.find((s) => s.key === state.sort) ?? config.sorts[0];

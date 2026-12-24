@@ -34,6 +34,7 @@ COLOR_FLAGS = (("skin", 2), ("hair_color", 4), ("eye_color", 8))
 DECIMAL_TOKEN = re.compile(r"(0|[1-9][0-9]{0,14})", re.ASCII)
 COLOR_ID = re.compile(r"[\w-]{1,24}", re.ASCII)
 POSE_ID = re.compile(r"[a-z0-9-]{1,24}", re.ASCII)
+CHARACTER_PREFIX = re.compile(r"n[0-9]{1,6}\.", re.ASCII)
 
 CARD_WIDTH = 1200
 CARD_HEIGHT = 630
@@ -179,8 +180,19 @@ def open_look(text: str | None) -> dict[str, Any] | None:
     return look
 
 
+def look_part(code: str | None) -> str | None:
+    if not code:
+        return None
+    prefix = CHARACTER_PREFIX.match(code)
+    return code[prefix.end() :] if prefix else code
+
+
+def open_card_code(code: str | None) -> dict[str, Any] | None:
+    return open_look(look_part(code))
+
+
 def require_code(code: str) -> str:
-    if open_look(code) is None:
+    if open_card_code(code) is None:
         raise Invalid("That is not an Outfit studio link.")
     return code
 
@@ -227,7 +239,7 @@ def payload(card: StudioCard) -> dict[str, Any]:
 
 
 def shown(session: Session, code: str) -> dict[str, Any]:
-    card = session.get(StudioCard, code) if open_look(code) else None
+    card = session.get(StudioCard, code) if open_card_code(code) else None
     if card is None or card.removed:
         raise NotFound("No card for this look.")
     return payload(card)

@@ -14,6 +14,7 @@ import {
   secondaryFilterCount,
   serializeState,
   setHour,
+  switchSide,
   toggleFacet,
   toggleFound,
 } from "./state";
@@ -189,8 +190,27 @@ describe("found filter", () => {
     state = toggleFound(state, "yes");
     const result = applyState(items, state, config, "en", isFound);
     expect(result.items.map((i) => i.name)).toEqual(["Koi"]);
-    expect(result.counts.found).toEqual({ yes: 1, no: 1 });
+    expect(result.counts.found).toEqual({ yes: 1, no: 1, notThree: 1 });
     expect(result.counts.type).toEqual({ fish: 1, bug: 1 });
+  });
+
+  it("keeps found entries that are below 3 stars or have none set", () => {
+    const levels: Record<string, number> = { "x.Koi": 3, "x.Moth": 1 };
+    const starLevel = (id: string) => levels[id] ?? 0;
+    const state = toggleFound(defaultState(config), "notThree");
+    expect(state.found).toBe("notThree");
+    const result = applyState(items, state, config, "en", isFound, null, starLevel);
+    expect(result.items.map((i) => i.name)).toEqual(["Moth"]);
+    expect(result.counts.found).toEqual({ yes: 2, no: 2, notThree: 1 });
+    expect(applyState(items, state, config, "en", isFound).items.map((i) => i.name)).toEqual(["Koi", "Moth"]);
+  });
+
+  it("round-trips through the address and is read back", () => {
+    const state = toggleFound(defaultState(config), "notThree");
+    expect(serializeState(state, config)).toBe("found=notThree");
+    expect(parseState("found=notThree", config).found).toBe("notThree");
+    expect(parseState("found=whatever", config).found).toBe("all");
+    expect(clearFilters(state).found).toBe("all");
   });
 
   it("is not applied while the marks are unknown, and clears with the rest", () => {
@@ -376,5 +396,62 @@ describe("picking one value of a facet", () => {
     const next = pickFacet(state, "type", "bug");
     expect(next.facets).toEqual({ type: ["bug"], season: ["spring"] });
     expect(state.facets.type).toEqual(["fish"]);
+  });
+});
+
+describe("typing a name without its spaces, hyphens or apostrophes", () => {
+  const dishes = [
+    item(0, "Veggie Stir-Fry", "dish", [], null),
+    item(1, "Granny's Veggie Fried Rice", "dish", [], null),
+    item(2, "Mosquitofish", "fish", [], null),
+    item(3, "Channel Catfish", "fish", [], null),
+  ];
+  const found = (q: string) =>
+    applyState(dishes, { ...defaultState(config), q }, config).items.map((each) => each.name);
+
+  it("finds the same entries as typing them exactly", () => {
+    expect(found("stirfry")).toEqual(["Veggie Stir-Fry"]);
+    expect(found("grannys")).toEqual(["Granny's Veggie Fried Rice"]);
+    expect(found("mosquito fish")).toEqual(["Mosquitofish"]);
+    expect(found("cat fish")).toEqual(["Channel Catfish"]);
+    expect(found("rice veggie")).toEqual(["Granny's Veggie Fried Rice"]);
+  });
+
+  it("keeps the old matching and ignores very short queries", () => {
+    expect(found("veggie")).toEqual(["Veggie Stir-Fry", "Granny's Veggie Fried Rice"]);
+    expect(found("zz")).toEqual([]);
+  });
+});
+
+
+describe("switching between cooking and crafting", () => {
+  const pool: { facets: Record<string, string[]> }[] = [
+    { facets: { type: ["cooking"], material: ["wheat"] } },
+    { facets: { type: ["cooking"], material: ["egg"] } },
+    { facets: { type: ["crafting"], material: ["wood"], set: ["cozy"] } },
+  ];
+  const start = { ...parseState("", { facets: [], sorts: [{ key: "a" }], bar: undefined } as unknown as BrowseConfig) };
+
+  it("sets the type at once, even with nothing filtered before", () => {
+    expect(switchSide(start, "type", "crafting", pool).facets).toEqual({ type: ["crafting"] });
+  });
+
+  it("drops ingredients that make no sense on the other side and keeps the ones that do", () => {
+    const filtered = { ...start, facets: { type: ["cooking"], material: ["wheat", "wood"] } };
+    expect(switchSide(filtered, "type", "crafting", pool).facets).toEqual({
+      type: ["crafting"],
+      material: ["wood"],
+    });
+    expect(switchSide({ ...start, facets: { material: ["wheat"] } }, "type", "crafting", pool).facets).toEqual({
+      type: ["crafting"],
+    });
+  });
+
+  it("still sets the type while the full list is not loaded", () => {
+    const filtered = { ...start, facets: { material: ["wheat"] } };
+    expect(switchSide(filtered, "type", "crafting", null).facets).toEqual({
+      type: ["crafting"],
+      material: ["wheat"],
+    });
   });
 });

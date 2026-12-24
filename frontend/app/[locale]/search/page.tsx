@@ -12,7 +12,7 @@ import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { search, searchData, type DataHit } from "@/lib/api";
 import { KIND_SEGMENT, kindHref } from "@/lib/entity-links";
-import { itemNumber } from "@/lib/search-index";
+import { itemNumber, plainQuery } from "@/lib/search-index";
 import { sitePages } from "@/lib/site-pages";
 import { searchSitePages, type SitePage } from "@/lib/site-search";
 
@@ -133,17 +133,18 @@ async function Results({ searchParams }: Props) {
     );
   }
   const tables = dataTables(data);
+  const shownQuery = plainQuery(query) || query;
   const total = groups.reduce((sum, group) => sum + group.results.length, 0) + data.length + matchedPages.length;
   return (
     <>
       {form}
       <p aria-live="polite" className="mt-3 text-small text-muted [overflow-wrap:anywhere]">
-        {t("shell.searchPageCount", { count: total, query })}
+        {t("shell.searchPageCount", { count: total, query: shownQuery })}
       </p>
       {total === 0 && (
         <div className="mt-6 rounded-ctl bg-note px-3.5 py-3 [overflow-wrap:anywhere]">
           <p className="font-bold">
-            {t("shell.searchNoResults")} “{query}”
+            {t("shell.searchNoResults")} “{shownQuery}”
           </p>
           <p className="mt-1 text-small">{t("shell.searchNoResultsHint")}</p>
         </div>

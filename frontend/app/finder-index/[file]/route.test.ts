@@ -27,7 +27,7 @@ describe("GET /finder-index/[file]", () => {
     },
   );
 
-  it("answers the recipes and ingredients but not the unrecorded dishes", async () => {
+  it("answers the recipes, the ingredients and the dishes with no known ingredients", async () => {
     getRecipeFinderData.mockResolvedValue({
       recipes: [{ key: "bread" }],
       ingredients: [{ key: "crop.flour" }],
@@ -36,7 +36,11 @@ describe("GET /finder-index/[file]", () => {
     const response = await call("jpn.json");
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("public, max-age=600, s-maxage=600, stale-while-revalidate=3000");
-    expect(await response.json()).toEqual({ recipes: [{ key: "bread" }], ingredients: [{ key: "crop.flour" }] });
+    expect(await response.json()).toEqual({
+      recipes: [{ key: "bread" }],
+      ingredients: [{ key: "crop.flour" }],
+      unrecorded: [{ key: "mystery" }],
+    });
     expect(getRecipeFinderData).toHaveBeenCalledWith("jpn");
   });
 

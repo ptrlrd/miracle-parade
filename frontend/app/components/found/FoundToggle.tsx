@@ -2,27 +2,12 @@
 
 import type { Ref } from "react";
 import { useTranslations } from "next-intl";
+import { CircleCheck } from "lucide-react";
 import { useCanTrack, useTracking } from "@/app/components/account/tracking";
 import { cn } from "@/lib/cn";
 import { UNCOLLECTED_KINDS } from "@/lib/entity-links";
 import type { EntityKind } from "@/types/game-data";
 import { useFound, useFoundAmong, useFoundReady } from "./found-store";
-
-function Star({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      aria-hidden
-      className={cn("size-4 shrink-0", className)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-    >
-      <path d="M10 2.2l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z" />
-    </svg>
-  );
-}
 
 function Tick({ className }: { className?: string }) {
   return (
@@ -78,7 +63,7 @@ export function FoundToggle({ id, kind, name, variant = "dot", className, button
           className,
         )}
       >
-        {found ? <Tick className="text-lantern" /> : <Star />}
+        {found ? <Tick className="text-lantern" /> : <CircleCheck aria-hidden className="size-4 shrink-0" />}
         <span>{t(found ? "found" : "markFoundShort")}</span>
         <span className="sr-only">: {name}</span>
       </button>
@@ -103,7 +88,7 @@ export function FoundToggle({ id, kind, name, variant = "dot", className, button
             : "border-line-strong bg-chip text-muted group-hover/found:text-ink",
         )}
       >
-        {found ? <Tick className="size-3.5" /> : <Star className="size-3.5" />}
+        {found ? <Tick className="size-3.5" /> : <CircleCheck aria-hidden className="size-3.5" />}
       </span>
     </button>
   );

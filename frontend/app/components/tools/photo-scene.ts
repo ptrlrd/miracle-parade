@@ -1,9 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
+import { useCharacterActions } from "@/app/components/character/actions-store";
 import { useCharacter } from "@/app/components/character/character-store";
+import { CHARACTER_URL } from "@/app/components/character/manifest-store";
+import { useNeighborManifest } from "@/app/components/character/neighbor-manifest-store";
+import type { StageSource } from "@/app/components/model/CharacterStage";
 import type { Motion } from "@/app/components/model/character-scene";
-import { resolveAction, type AnimIndex, type ResolvedAction } from "@/lib/character-actions";
+import { filterIndex, resolveAction, type AnimIndex, type ResolvedAction } from "@/lib/character-actions";
 import { resolveOutfit, withStarter, type CharacterManifest, type Look } from "@/lib/character";
 import { editorApi } from "@/lib/editor-api";
+import { DRESSUP_URL, dressCharacterBySlug } from "@/lib/dress-characters";
 import { hasCharacter } from "@/lib/passport-photo";
 import { profileLook } from "@/lib/profile-look";
 
@@ -66,4 +71,35 @@ export function usePhotoMotion(
     [index, clipId, clipBroken, resolved?.handheldVisible, resolved?.still, resolved?.rest?.id, unavailable],
   );
   return { motion, resolved, clipId, clipBroken };
+}
+
+export interface NeighborScene {
+  manifest: CharacterManifest | null;
+  index: AnimIndex | null;
+  source: StageSource | undefined;
+  missing: boolean;
+}
+
+export function useNeighborScene(who: string | null): NeighborScene {
+  const character = dressCharacterBySlug(who);
+  const state = useNeighborManifest(character);
+  const manifest = state.status === "ready" ? state.manifest : null;
+  const posed = manifest !== null && manifest.poses.length > 0;
+  const actions = useCharacterActions(posed);
+  const index = useMemo(() => {
+    if (!manifest || !posed || actions.status !== "ready") return null;
+    const filtered = filterIndex(actions.index, manifest.poses);
+    return filtered.actions.length > 0 ? filtered : null;
+  }, [manifest, posed, actions]);
+  const source = useMemo<StageSource | undefined>(
+    () => (manifest ? { state, base: DRESSUP_URL, clipBase: CHARACTER_URL } : undefined),
+    [manifest, state],
+  );
+  const settled = !posed || actions.status === "missing" || actions.status === "ready";
+  return {
+    manifest: settled ? manifest : null,
+    index,
+    source: settled ? source : undefined,
+    missing: character === null || state.status === "missing",
+  };
 }
