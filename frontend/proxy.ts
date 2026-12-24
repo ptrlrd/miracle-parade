@@ -2,15 +2,19 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
 import { isIndexedLocale, UNINDEXED_HEADER } from "@/lib/index-policy";
-import { backendReachable, hasBlueprintPage, hasCollectionPage, hasCreatorPage, hasCommunitySection, hasEntityPage, movedEntitySlug } from "@/lib/api";
+import { backendReachable, getNameLookup, hasBlueprintPage, hasCollectionPage, hasCreatorPage, hasCommunitySection, hasEntityPage, movedEntitySlug } from "@/lib/api";
 import { COMMUNITY_ROOT } from "@/lib/community";
 import { inspoCardItemSlug, CRAFT_SECTION_ID } from "@/lib/inspo";
 import { entityPath, ROUTE_SEGMENTS, SECTION_PAGES } from "@/lib/entity-links";
 import { PAGE_ROUTES, isPageRoute } from "@/lib/route-table";
 import { remembered } from "@/lib/reachability";
 import { findSystem } from "@/lib/systems";
+import { guessTarget, MAX_GUESS_PATH, SHOWN_SUGGESTIONS, SIMILAR_HEADER, suggestionsFor } from "@/lib/name-lookup";
+import type { Locale } from "@/i18n/locales";
+import type { NameLookup } from "@/lib/name-lookup";
 
 const MISSING_PATH = "/not-found";
+const SIMILAR_PATH = "/not-found/similar";
 const UNAVAILABLE_PATH = "/unavailable";
 
 const REWRITTEN = "x-mp-rewritten";
@@ -51,9 +55,9 @@ async function route(req: NextRequest) {
   }
   const locale = isLocale(first) ? first : DEFAULT_LOCALE;
   const path = isLocale(first) ? pathname.slice(first.length + 1) || "/" : pathname;
-  if ((path === MISSING_PATH || path === UNAVAILABLE_PATH) && req.headers.get(REWRITTEN)) return NextResponse.next();
+  if ((path === MISSING_PATH || path === SIMILAR_PATH || path === UNAVAILABLE_PATH) && req.headers.get(REWRITTEN)) return NextResponse.next();
 
-  if (!isPageRoute(path)) return missing(req, locale);
+  if (!isPageRoute(path)) return guessedOrMissing(req, first, locale, path);
 
   const listing = path === "/" ? INDEX_FOR_HOME : LISTING.exec(path)?.[1];
   if (listing && !req.headers.get(REWRITTEN)) {
@@ -89,7 +93,7 @@ async function route(req: NextRequest) {
       url.pathname = `${isLocale(first) ? `/${first}` : ""}${target}`;
       return NextResponse.redirect(url, 308);
     }
-    return missing(req, locale);
+    return guessedOrMissing(req, first, locale, path);
   }
 
   const community = COMMUNITY.exec(path);
@@ -125,7 +129,7 @@ async function route(req: NextRequest) {
 
   const system = SYSTEM.exec(path);
   if (system && !findSystem(safeDecode(system[1]))) {
-    return missing(req, locale);
+    return guessedOrMissing(req, first, locale, path);
   }
 
   if (isLocale(first)) return NextResponse.next();
@@ -149,6 +153,32 @@ async function listingWhileDown(req: NextRequest, locale: string, segment: strin
   }
 }
 
+async function guessedOrMissing(req: NextRequest, first: string, locale: string, path: string) {
+  const lookup = path.length <= MAX_GUESS_PATH ? await getNameLookup() : null;
+  const target = lookup ? guessTarget(lookup, path) : null;
+  if (target && (await hasEntityPage(target.segment as DetailSegment, target.slug))) {
+    const url = req.nextUrl.clone();
+    const [pathname, hash] = target.href.split("#");
+    url.pathname = `${isLocale(first) ? `/${first}` : ""}${pathname.split("/").map(encodeURIComponent).join("/")}`;
+    url.hash = hash ?? "";
+    return NextResponse.redirect(url, 308);
+  }
+  const similar = lookup ? await existingSuggestions(lookup, path, locale as Locale) : [];
+  if (similar.length === 0) return missing(req, locale);
+  const header = similar.map((hit) => `${hit.segment}/${encodeURIComponent(hit.slug)}`).join(",");
+  return designedPage(req, locale, SIMILAR_PATH, 404, "Not found", "public, max-age=60", { [SIMILAR_HEADER]: header });
+}
+
+async function existingSuggestions(lookup: NameLookup, path: string, locale: Locale) {
+  const found = suggestionsFor(lookup, path, locale, SHOWN_SUGGESTIONS * 2);
+  const live: typeof found = [];
+  for (const hit of found) {
+    if (live.length === SHOWN_SUGGESTIONS) break;
+    if (await hasEntityPage(hit.segment as DetailSegment, hit.slug)) live.push(hit);
+  }
+  return live;
+}
+
 function missing(req: NextRequest, locale: string) {
   return designedPage(req, locale, MISSING_PATH, 404, "Not found", "public, max-age=60");
 }
@@ -166,8 +196,9 @@ async function designedPage(
   status: number,
   plain: string,
   cacheControl: string,
+  extra: Record<string, string> = {},
 ) {
-  const headers = new Headers({ [REWRITTEN]: "1" });
+  const headers = new Headers({ [REWRITTEN]: "1", ...extra });
   for (const name of ["user-agent", "accept-language", "cookie"]) {
     const value = req.headers.get(name);
     if (value) headers.set(name, value);

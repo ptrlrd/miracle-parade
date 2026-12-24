@@ -38,6 +38,8 @@ from app.discord import get_discord_client  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import Base  # noqa: E402
 from app.services import auth as auth_service  # noqa: E402
+from app.services import name_index as name_index_module  # noqa: E402
+from app.services import public as public_service  # noqa: E402
 from app.services.importer import import_data  # noqa: E402
 from tests.data import sample  # noqa: E402
 
@@ -72,7 +74,7 @@ def engine():
 
 
 @pytest.fixture()
-def session_factory(engine, monkeypatch):
+def session_factory(engine, monkeypatch, tmp_path):
     tables = ", ".join(table.name for table in Base.metadata.sorted_tables)
     with engine.begin() as connection:
         connection.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
@@ -80,6 +82,12 @@ def session_factory(engine, monkeypatch):
     read_limiter.reset()
     export_limiter.reset()
     create_limiter.reset()
+    public_service.name_cache.reset()
+    public_service.name_index.configure(tmp_path / "search-index")
+    public_service.name_index.blocking = True
+    monkeypatch.setattr(name_index_module, "CHECK_SECONDS", 0)
+    monkeypatch.setattr(name_index_module, "DUTY_CYCLE", 1.0)
+    monkeypatch.setattr(name_index_module, "QUIET_SECONDS", 0)
     factory = sessionmaker(bind=engine, expire_on_commit=False)
     monkeypatch.setattr(database, "SessionLocal", factory)
     return factory

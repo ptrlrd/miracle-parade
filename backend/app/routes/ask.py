@@ -1,5 +1,5 @@
 import time
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request
 from fastapi.responses import JSONResponse, Response
@@ -19,6 +19,7 @@ from app.deps import (
 )
 from app.services import ask, asklog
 from app.services.editing import Actor, Forbidden
+from app.services.search_text import TypedQuery
 
 router = APIRouter(prefix="/api/editor/ask", tags=["ask"])
 
@@ -271,7 +272,7 @@ def log_report_handled(
 @router.get("/log")
 def log(
     days: int = Query(7),
-    q: str = Query("", max_length=100),
+    q: Annotated[TypedQuery, Query(max_length=100)] = "",
     kind: str = Query("", max_length=16),
     via: str = Query("", max_length=16),
     lang: str = Query("", max_length=8),
@@ -307,7 +308,7 @@ def log_stickers(
 @router.get("/log.csv")
 def log_csv(
     days: int = Query(7),
-    q: str = Query("", max_length=100),
+    q: Annotated[TypedQuery, Query(max_length=100)] = "",
     kind: str = Query("", max_length=16),
     via: str = Query("", max_length=16),
     lang: str = Query("", max_length=8),

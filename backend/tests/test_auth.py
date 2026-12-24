@@ -101,6 +101,8 @@ def test_sign_in_stores_only_id_username_avatar_and_role(make_client, discord, d
         "passport_shape",
         "passport_theme",
         "passport_recipe",
+        "passport_prices",
+        "passport_activities",
     }
     assert user.planet == {}
 
@@ -231,7 +233,9 @@ def test_planet_is_saved_to_the_account(login, anon):
     assert anon.get("/api/auth/planet").status_code == 401
     member = login("member")
     empty = {"day": "", "done": [], "custom": []}
+    user = member.get("/api/me").json()["user"]["id"]
     assert member.get("/api/auth/planet").json() == {
+        "user": user,
         "name": "",
         "galaxy": "",
         "found": {},
@@ -245,6 +249,7 @@ def test_planet_is_saved_to_the_account(login, anon):
     saved = member.post("/api/auth/planet", json=body)
     assert saved.status_code == 200 and saved.json()["name"] == "Clover Hollow"
     assert member.get("/api/auth/planet").json() == {
+        "user": user,
         **body,
         "name": "Clover Hollow",
         "daily": empty,

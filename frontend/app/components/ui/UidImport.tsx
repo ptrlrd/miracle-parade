@@ -12,6 +12,7 @@ import {
   UID_PATTERN,
   cleanUid,
   importProblem,
+  importWait,
   previewIsEmpty,
   type UidPreview,
   type ImportOutcome,
@@ -20,7 +21,7 @@ import {
 export type ImportPhase =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "problem"; key: string }
+  | { kind: "problem"; key: string; minutes?: number }
   | { kind: "done"; outcome: ImportOutcome }
   | { kind: "undone" };
 
@@ -142,9 +143,11 @@ export function useImportRunner({
       else setPhase({ kind: "problem", key: "nothing" });
     } catch (failure) {
       if (attempt.current !== mine) return;
-      const key = importProblem(failure instanceof ApiError ? failure.status : null);
+      const status = failure instanceof ApiError ? failure.status : null;
+      const retryAfter = failure instanceof ApiError ? failure.retryAfter : undefined;
+      const key = importProblem(status, retryAfter);
       if (key === "off") knownAvailable = false;
-      setPhase({ kind: "problem", key });
+      setPhase({ kind: "problem", key, minutes: importWait(retryAfter).minutes });
     } finally {
       if (attempt.current === mine) {
         busy.current = false;
@@ -188,11 +191,15 @@ export function ImportNotice({
     );
   }
   if (phase.kind === "problem") {
-    return <Notice tone="error">{t(`problems.${phase.key}` as "problems.nothing")}</Notice>;
+    return (
+      <Notice tone="error">
+        {t(`problems.${phase.key}` as "problems.limitedMinutes", { minutes: phase.minutes ?? 0 })}
+      </Notice>
+    );
   }
   if (phase.kind === "undone") return <Notice tone="info">{t("undone")}</Notice>;
   if (phase.kind !== "done") return null;
-  const { filled, missing, left, leftBy, listing, overlap, lookUnread, undo } = phase.outcome;
+  const { filled, missing, left, leftBy, listing, overlap, lookUnread, market, undo, card } = phase.outcome;
   const names = (fields: typeof filled) =>
     format.list(
       fields.map((field) => t(`fields.${field}`)),
@@ -216,7 +223,7 @@ export function ImportNotice({
     : "";
   const onlyServer = filled.length === 1 && filled[0] === "server";
   const clean =
-    missing.length === 0 && leftOut.length === 0 && !overlap && !onlyServer && !lookUnread;
+    missing.length === 0 && leftOut.length === 0 && !overlap && !onlyServer && !lookUnread && !market && card !== "failed";
   return (
     <Notice tone={clean ? "done" : "info"}>
       <span className="block">
@@ -225,6 +232,8 @@ export function ImportNotice({
         {leftOut.map((text) => ` ${text}`).join("")}
         {!!overlap && overlap > 0 && ` ${t("overlap", { count: overlap })}`}
         {lookUnread && ` ${t("lookUnread")}`}
+        {market && ` ${t(market === "closed" ? "marketClosed" : "marketEmpty")}`}
+        {card && ` ${t(card === "updated" ? "cardUpdated" : "cardNotUpdated")}`}
       </span>
       {listed && <span className="mt-1 block font-bold">{listed}</span>}
       {undo && onUndo && (

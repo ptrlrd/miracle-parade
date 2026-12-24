@@ -16,7 +16,7 @@ export function replacedSlots(manifest: CharacterManifest, piece: CharacterPiece
   if (piece.gameSlots.length > 0) {
     const bySlot = new Map<string, CharacterPiece[]>();
     for (const other of Object.values(manifest.pieces)) {
-      if (other.slot === piece.slot || slots.has(other.slot)) continue;
+      if (other.starter || other.slot === piece.slot || slots.has(other.slot)) continue;
       bySlot.set(other.slot, [...(bySlot.get(other.slot) ?? []), other]);
     }
     for (const [slot, pieces] of bySlot) {

@@ -1,12 +1,34 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+import { useAccount } from "@/app/components/account/account-store";
 import { useSessionView } from "@/app/components/account/session-view";
 import { AnonymousMaker } from "./AnonymousMaker";
+import { PassportPanel } from "@/app/components/account/PassportPanel";
 import { ClaimOffer } from "./ClaimOffer";
+import { PassportDress } from "./PassportDress";
+import { SampleFigure } from "./PassportStage";
 
 export function PassportMaker() {
   const view = useSessionView();
-  if (view === "pending") return <div aria-hidden className="min-h-24" />;
-  if (view === "signedIn") return <ClaimOffer />;
+  const account = useAccount();
+  const t = useTranslations("passportPage");
+  if (view === "pending") return <div aria-hidden className="min-h-[28rem] rounded-panel bg-raise" />;
+  if (view === "signedIn") {
+    return (
+      <PassportPanel
+        key={account.status === "signedIn" ? account.me.user.id : ""}
+        standalone
+        editLabel={t("action.edit")}
+        whenEmpty={
+          <div className="flex flex-col gap-6">
+            <SampleFigure caption={t("sampleNote")} />
+            <PassportDress source={null} />
+            <ClaimOffer />
+          </div>
+        }
+      />
+    );
+  }
   return <AnonymousMaker />;
 }

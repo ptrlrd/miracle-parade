@@ -18,13 +18,13 @@ function subscribe(listener: () => void): () => void {
 }
 
 export function validFinderData(data: unknown): RecipeFinderData | null {
-  const { recipes, ingredients } = (data ?? {}) as Partial<RecipeFinderData>;
+  const { recipes, ingredients, unrecorded } = (data ?? {}) as Partial<RecipeFinderData>;
   const sound =
     Array.isArray(recipes) &&
     Array.isArray(ingredients) &&
     recipes.every((recipe) => typeof recipe?.key === "string" && Array.isArray(recipe.needs)) &&
     ingredients.every((item) => typeof item?.key === "string" && typeof item.name === "string");
-  return sound ? { recipes, ingredients } : null;
+  return sound ? { recipes, ingredients, ...(Array.isArray(unrecorded) ? { unrecorded } : {}) } : null;
 }
 
 export async function fetchFinderData(url: string): Promise<RecipeFinderData> {

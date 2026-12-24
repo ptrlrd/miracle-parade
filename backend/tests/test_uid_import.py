@@ -716,3 +716,26 @@ def test_unknown_accounts_do_not_spend_limits_or_create_limiter_keys(
 )
 def test_a_crop_price_rounds_up_and_stays_in_range(base, multiplier, low, high, shown):
     assert uid_import.crop_price(base, multiplier, low, high) == shown
+
+
+def test_a_neighbor_without_a_picture_is_left_out_and_counted(market, db, monkeypatch, login):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {**grown("neighbor.502", "Kookoo"), "icon": "/art/kookoo.svg"},
+                {
+                    key: value
+                    for key, value in grown("neighbor.503", "Pictureless").items()
+                    if key != "icon"
+                },
+            ],
+            "datasets": {},
+        },
+    )
+    db.commit()
+    Upstream(monkeypatch, {**player(social_most_favor_npc_list=[502, 501, 503]), "region": "NA"})
+    body = ask(login("member")).json()
+    assert body["neighbors"] == ["neighbor.501"]
+    assert body["dropped"]["neighbors"] == 2

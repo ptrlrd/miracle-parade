@@ -31,7 +31,7 @@ const ZONE_MAP: Record<string, { name: string; ratio: number; station: [number, 
     ratio: 1246 / 1020,
     station: [0.5164, 0.5683],
   },
-  "taffeh-t31": { name: "tafa", ratio: 990 / 958, station: [0.3919, 0.6247] },
+  "taffeh-t31": { name: "tafa", ratio: 990 / 958, station: [0.428, 0.415] },
 };
 const REF_BATCH = 150;
 const LEAD_BREAK = /^[^:：·・–-]*?\s*[:：·・–-]\s*/u;
@@ -129,11 +129,7 @@ export async function loadVoyage(locale: Locale): Promise<VoyageData> {
         kindKey: english(row.kind),
         id: typeof row.id === "number" ? row.id : null,
         icon: typeof row.icon === "string" ? row.icon : "",
-        spot:
-          voyageSpot(section.id, row.id) ??
-          (typeof row.x === "number" && typeof row.y === "number"
-            ? ([row.x, row.y] as [number, number])
-            : null),
+        spot: voyageSpot(section.id, row.id),
         unlock: read(row.unlock),
         tiers: [...english(row.tiers).matchAll(/(\d+)%/g)].map((match) => Number(match[1])),
         creatures: list(row.creatures).map(thing),

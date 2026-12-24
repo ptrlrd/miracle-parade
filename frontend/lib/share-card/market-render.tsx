@@ -17,7 +17,7 @@ const HEADING = `"${HEADING_FONT}", ${GLYPHS}`;
 const TEXT = `"${TEXT_FONT}", ${GLYPHS}`;
 const CJK_GLYPH = /[ᄀ-ᇿ⺀-鿿ꥠ-꥿가-퟿豈-﫿＀-￯]/u;
 
-function textUnits(text: string): number {
+export function textUnits(text: string): number {
   return [...text].reduce((sum, char) => sum + (CJK_GLYPH.test(char) ? 1.02 : 0.58), 0) || 1;
 }
 
@@ -104,6 +104,32 @@ function Picture({ src, size, round, fit = "cover" }: { src: string; size: numbe
     >
       {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
       <img src={src} width={size} height={size} style={{ objectFit: fit }} />
+    </div>
+  );
+}
+
+function Initial({ name, size, c }: { name: string; size: number; c: CardColors }) {
+  const letter = ([...name.trim()][0] ?? "?").toLocaleUpperCase();
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: size,
+        height: size,
+        flexShrink: 0,
+        borderRadius: size,
+        backgroundColor: c.tileFill,
+        border: `${Math.max(1, Math.round(size * 0.03))}px solid ${c.tileEdge}`,
+        fontFamily: HEADING,
+        fontWeight: 800,
+        fontSize: Math.round(size * 0.5),
+        lineHeight: 1,
+        color: c.inkSoft,
+      }}
+    >
+      {letter}
     </div>
   );
 }
@@ -238,6 +264,7 @@ function PhotoFrame({
   model,
   pictures,
   scale,
+  logo,
   c,
 }: {
   width: number;
@@ -245,6 +272,7 @@ function PhotoFrame({
   model: MarketCardModel;
   pictures: Map<string, string>;
   scale: number;
+  logo: string | null;
   c: CardColors;
 }) {
   const favorite = model.favorite;
@@ -270,7 +298,7 @@ function PhotoFrame({
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
           <img src={photo} width={width} height={height} style={{ objectFit: "cover" }} />
         </div>
-      ) : favorite && portrait ? (
+      ) : favorite ? (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 * scale }}>
           <div
             style={{
@@ -281,7 +309,7 @@ function PhotoFrame({
               backgroundColor: c.portraitFill,
             }}
           >
-            <Picture src={portrait} size={picture} round />
+            {portrait ? <Picture src={portrait} size={picture} round /> : <Initial name={favorite.name} size={picture} c={c} />}
           </div>
           <div style={col({ alignItems: "center", gap: 2 * scale })}>
             <Label size={13 * scale} c={c}>{model.labels.favorite}</Label>
@@ -289,6 +317,10 @@ function PhotoFrame({
               {favorite.name}
             </div>
           </div>
+        </div>
+      ) : model.frame && logo ? (
+        <div style={{ display: "flex", opacity: 0.55 }}>
+          <Picture src={logo} size={Math.round(width * 0.6)} fit="contain" />
         </div>
       ) : null}
       <div
@@ -530,7 +562,7 @@ function Friends({
                   backgroundColor: c.portraitFill,
                 }}
               >
-                {src ? <Picture src={src} size={portrait} round /> : <div style={{ display: "flex", width: portrait, height: portrait }} />}
+                {src ? <Picture src={src} size={portrait} round /> : <Initial name={friend.name} size={portrait} c={c} />}
               </div>
               <div
                 style={{
@@ -606,6 +638,181 @@ function Header({
       </div>
     </>
   );
+}
+
+const ACTIVITY_PLATE = 5;
+const ACTIVITY_ROOM = { wide: 850, tall: 956 } as const;
+const ACTIVITY_ICON_RATIO = 1.25;
+const ACTIVITY_PART_GAP = 0.5;
+const ACTIVITY_ITEM_GAP = 0.9;
+
+function clipToWidth(text: string, width: number, size: number): string {
+  if (textUnits(text) * size <= width) return text;
+  const letters = [...text];
+  while (letters.length > 1 && textUnits(letters.join("") + "…") * size > width) letters.pop();
+  return letters.join("").trimEnd() + "…";
+}
+
+export interface ActivityPlan {
+  size: number;
+  names: string[];
+  heading: boolean;
+  wrapWidth: number | null;
+  height: number;
+}
+
+export function activityPlan(
+  names: string[],
+  heading: string,
+  room: number,
+  largest: number,
+  smallest: number,
+  wrapSize?: number,
+): ActivityPlan {
+  const chrome = (size: number, withHeading: boolean) =>
+    (ACTIVITY_ICON_RATIO + ACTIVITY_PART_GAP) * size * names.length +
+    ACTIVITY_ITEM_GAP * size * (names.length - 1) +
+    (withHeading ? [...heading].length * size * 0.62 + size * 0.9 : 0);
+  const text = (size: number) => names.reduce((sum, name) => sum + textUnits(name) * size, 0);
+  const fits = (size: number, withHeading: boolean) => chrome(size, withHeading) + text(size) <= room;
+  const single = (size: number, withHeading: boolean, shown: string[]): ActivityPlan => ({
+    size,
+    names: shown,
+    heading: withHeading,
+    wrapWidth: null,
+    height: Math.round(Math.round(size * ACTIVITY_ICON_RATIO) * 1.1),
+  });
+  const comfortable = Math.ceil(largest * 0.7);
+  if (heading) {
+    for (let size = largest; size >= comfortable; size -= 1) if (fits(size, true)) return single(size, true, names);
+  }
+  for (let size = largest; size >= comfortable; size -= 1) if (fits(size, false)) return single(size, false, names);
+  if (wrapSize) {
+    const labelAt = (size: number) => Math.max(0, Math.floor((room - chrome(size, false)) / names.length));
+    const wordsFit = (size: number) =>
+      names.every((name) => name.split(" ").every((word) => textUnits(word) * size <= labelAt(size)));
+    let wrapped = wrapSize;
+    while (wrapped > smallest && !wordsFit(wrapped)) wrapped -= 1;
+    const labelWidth = labelAt(wrapped);
+    return {
+      size: wrapped,
+      names: names.map((name) =>
+        clipToWidth(
+          name
+            .split(" ")
+            .map((word) => clipToWidth(word, labelWidth, wrapped))
+            .join(" "),
+          labelWidth * 1.85,
+          wrapped,
+        ),
+      ),
+      heading: false,
+      wrapWidth: labelWidth,
+      height: Math.round(wrapped * 1.1 * 2),
+    };
+  }
+  for (let size = comfortable - 1; size >= smallest; size -= 1) if (fits(size, false)) return single(size, false, names);
+  const share = Math.max(0, room - chrome(smallest, false)) / names.length;
+  return single(smallest, false, names.map((name) => clipToWidth(name, share, smallest)));
+}
+
+function Activities({
+  model,
+  pictures,
+  plan,
+  left,
+  bottom,
+  c,
+}: {
+  model: MarketCardModel;
+  pictures: Map<string, string>;
+  plan: ActivityPlan | null;
+  left: number;
+  bottom: number;
+  c: CardColors;
+}) {
+  if (!plan) return null;
+  const icon = Math.round(plan.size * ACTIVITY_ICON_RATIO);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: left - ACTIVITY_PLATE * 2,
+        bottom: bottom - ACTIVITY_PLATE,
+        ...row({ alignItems: "center", gap: plan.size * ACTIVITY_ITEM_GAP }),
+        height: plan.height + ACTIVITY_PLATE * 2,
+        padding: `0 ${ACTIVITY_PLATE * 2}px`,
+        borderRadius: Math.round((plan.height + ACTIVITY_PLATE * 2) * 0.32),
+        backgroundColor: c.tileFill,
+      }}
+    >
+      {plan.heading ? (
+        <div
+          style={{
+            display: "flex",
+            fontFamily: TEXT,
+            fontWeight: 800,
+            fontSize: Math.round(plan.size * 0.7),
+            lineHeight: 1.1,
+            letterSpacing: plan.size * 0.7 * 0.18,
+            textTransform: "uppercase",
+            color: c.inkFaint,
+          }}
+        >
+          {model.labels.activities}
+        </div>
+      ) : null}
+      {model.activities.map((activity, at) => {
+        const src = activity.icon ? pictures.get(activity.icon) : undefined;
+        return (
+          <div key={at} style={row({ alignItems: "center", gap: plan.size * ACTIVITY_PART_GAP })}>
+            {src ? (
+              <div
+                style={{
+                  ...row({ alignItems: "center", justifyContent: "center" }),
+                  width: icon,
+                  height: icon,
+                  flexShrink: 0,
+                  borderRadius: icon * 0.3,
+                  backgroundColor: c.chipFill,
+                }}
+              >
+                <Picture src={src} size={Math.round(icon * 0.84)} fit="contain" />
+              </div>
+            ) : null}
+            <div
+              style={{
+                display: "flex",
+                fontFamily: TEXT,
+                fontWeight: 800,
+                fontSize: plan.size,
+                lineHeight: 1.05,
+                color: c.ink,
+                ...(plan.wrapWidth
+                  ? { width: plan.wrapWidth, maxHeight: Math.ceil(plan.size * 1.05 * 2), overflow: "hidden" }
+                  : { whiteSpace: "nowrap" }),
+              }}
+            >
+              {plan.names[at]}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function activitiesOf(model: MarketCardModel, room: number, largest: number, smallest: number, wrapSize?: number) {
+  return model.activities.length === 0
+    ? null
+    : activityPlan(
+        model.activities.map((activity) => activity.name),
+        model.labels.activities,
+        room,
+        largest,
+        smallest,
+        wrapSize,
+      );
 }
 
 function Domain({
@@ -718,7 +925,7 @@ function WideCard({ model, logo, pictures, theme }: CardProps) {
   const name = nameFit(model.player, identityWidth, 56, 34);
   const hasFriends = model.friends.length > 0;
   const hasPrices = model.crops.length > 0;
-  const bodyHeight = 440;
+  const bodyHeight = model.activities.length > 0 ? 420 : 440;
   const friendsBlock = hasFriends ? 30 + 6 + 100 + 14 : 0;
   const rowsHeight = bodyHeight - 34 - 8 - friendsBlock - 8;
   const count = Math.max(1, model.crops.length);
@@ -729,7 +936,7 @@ function WideCard({ model, logo, pictures, theme }: CardProps) {
       <Header model={model} logo={logo} kicker={18} title={50} logoSize={66} stamp={108} stampTop={12} stampRight={40} c={c} />
       <Rule top={14} bottom={16} c={c} />
       <div style={row({ gap: 28, height: bodyHeight })}>
-        <PhotoFrame width={314} height={bodyHeight} model={model} pictures={pictures} scale={0.9} c={c} />
+        <PhotoFrame width={314} height={bodyHeight} model={model} pictures={pictures} scale={0.9} logo={logo} c={c} />
         <div style={col({ width: identityWidth, flexShrink: 0, gap: 12 })}>
           <Field label={model.labels.name} value={model.player} size={name.size} labelSize={15} gold lines={name.lines} c={c} />
           {model.uid ? <Field label={model.labels.uid} value={model.uid} size={34} labelSize={15} spacing={3} nowrap c={c} /> : null}
@@ -777,6 +984,7 @@ function WideCard({ model, logo, pictures, theme }: CardProps) {
           ) : null}
         </div>
       </div>
+      <Activities model={model} pictures={pictures} plan={activitiesOf(model, ACTIVITY_ROOM.wide, 30, 18)} left={44} bottom={20} c={c} />
       <Domain model={model} size={22} right={44} bottom={20} c={c} />
     </Panel>
   );
@@ -791,15 +999,17 @@ function TallCard({ model, logo, pictures, theme }: CardProps) {
   const hasPrices = model.crops.length > 0;
   const lines = Math.max(1, model.crops.length);
   const friendsBlock = hasFriends ? 44 + 10 + 140 + 24 : 0;
-  const rowsHeight = 1242 - 127 - 462 - 52 - 58 - friendsBlock - (hasFriends ? 20 : 0);
+  const activities = activitiesOf(model, ACTIVITY_ROOM.tall, 46, 28, 36);
+  const activitiesRoom = activities ? activities.height + 32 : 0;
+  const rowsHeight = 1242 - 127 - 462 - 52 - 58 - (hasFriends ? 0 : 40) - friendsBlock - (hasFriends ? 20 : 0) - activitiesRoom;
   const gap = hasFriends ? 12 : 18;
   const rowHeight = Math.min(128, Math.floor((rowsHeight - gap * (lines - 1)) / lines));
   return (
-    <Panel width={width} height={height} radius={56} padding="44px 52px 64px" theme={theme}>
+    <Panel width={width} height={height} radius={56} padding={`44px 52px ${64 + activitiesRoom}px`} theme={theme}>
       <Header model={model} logo={logo} kicker={24} title={62} logoSize={78} stamp={108} stampTop={28} stampRight={52} c={c} />
       <Rule top={22} bottom={26} c={c} />
       <div style={row({ gap: 36, height: 462 })}>
-        <PhotoFrame width={330} height={462} model={model} pictures={pictures} scale={1.2} c={c} />
+        <PhotoFrame width={330} height={462} model={model} pictures={pictures} scale={1.2} logo={logo} c={c} />
         <div style={col({ width: identityWidth, justifyContent: "center", gap: 30, flexGrow: 1 })}>
           <Field label={model.labels.name} value={model.player} size={name.size} labelSize={20} gold lines={name.lines} c={c} />
           {model.uid ? <Field label={model.labels.uid} value={model.uid} size={46} labelSize={20} spacing={4} nowrap c={c} /> : null}
@@ -840,6 +1050,7 @@ function TallCard({ model, logo, pictures, theme }: CardProps) {
         <Friends c={c} model={model} pictures={pictures} heading={40} tile={140} portrait={78} nameSize={28} gap={16} />
       ) : null}
       {hasPrices ? null : <div style={{ display: "flex", flexGrow: 1 }} />}
+      <Activities model={model} pictures={pictures} plan={activities} left={52} bottom={76} c={c} />
       <Domain model={model} size={30} right={52} bottom={24} c={c} />
     </Panel>
   );
@@ -848,7 +1059,7 @@ function TallCard({ model, logo, pictures, theme }: CardProps) {
 function MinimalCard({ model, logo, pictures, theme }: CardProps) {
   const c = cardTheme(theme).colors;
   const { width, height } = MARKET_CARD_SIZE.wide;
-  const bodyHeight = 440;
+  const bodyHeight = model.activities.length > 0 ? 420 : 440;
   const identityWidth = 480;
   const named = model.typedName !== "";
   const hasPrices = model.crops.length > 0;
@@ -889,6 +1100,7 @@ function MinimalCard({ model, logo, pictures, theme }: CardProps) {
           </div>
         ) : null}
       </div>
+      <Activities model={model} pictures={pictures} plan={activitiesOf(model, ACTIVITY_ROOM.wide, 30, 18)} left={44} bottom={20} c={c} />
       <Domain model={model} size={22} right={44} bottom={20} c={c} />
     </Panel>
   );

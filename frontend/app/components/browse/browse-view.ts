@@ -33,6 +33,7 @@ export function listView(
   lang: string,
   isFound?: (id: string) => boolean,
   clockHour: number | null = null,
+  starLevel?: (id: string) => number,
 ): ListView {
   const everything = listing.everything ?? index;
   if (!everything) {
@@ -44,7 +45,7 @@ export function listView(
       matches: listing.total,
     };
   }
-  const { items, counts } = applyState(everything, state, config, lang, isFound, clockHour);
+  const { items, counts } = applyState(everything, state, config, lang, isFound, clockHour, starLevel);
   return { everything, items, counts, total: everything.filter((item) => !item.variant).length, matches: items.length };
 }
 

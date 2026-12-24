@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { guessedRules } from "./lib/guessed-routes";
 import { movedRules } from "./lib/moved-routes";
 import { retiredRules } from "./lib/retired-rules";
 
@@ -23,6 +24,7 @@ const nextConfig: NextConfig = {
     return [
       ...movedRules(),
       ...retiredRules(),
+      ...guessedRules(),
       { source: "/tools/recipe-finder", destination: "/recipes#cook", permanent: true },
       { source: "/:locale([a-z]{3})/tools/recipe-finder", destination: "/:locale/recipes#cook", permanent: true },
       { source: "/tools/events", destination: "/calendar", permanent: true },

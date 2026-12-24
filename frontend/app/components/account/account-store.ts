@@ -53,24 +53,50 @@ function setHint(on: boolean): void {
   }
 }
 
+function signedInAs(me: Me): void {
+  setCsrfToken(me.csrfToken);
+  setHint(true);
+  set({ status: "signedIn", me });
+}
+
+function signedOut(): void {
+  setCsrfToken(null);
+  setHint(false);
+  set({ status: "signedOut" });
+}
+
+function refused(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 401;
+}
+
 async function load(): Promise<void> {
   asked = true;
   takeMarker();
   if (state.status === "idle") set({ status: "loading" });
   try {
-    const me = await editorApi.me();
-    setCsrfToken(me.csrfToken);
-    setHint(true);
-    set({ status: "signedIn", me });
+    signedInAs(await editorApi.me());
   } catch (error) {
-    setCsrfToken(null);
-    if (error instanceof ApiError && error.status === 401) {
-      setHint(false);
-      set({ status: "signedOut" });
+    if (refused(error)) {
+      signedOut();
     } else {
+      setCsrfToken(null);
       asked = false;
       set({ status: "unavailable" });
     }
+  }
+}
+
+export type SessionCheck = { answered: true; userId: string | null } | { answered: false };
+
+export async function recheckAccount(): Promise<SessionCheck> {
+  try {
+    const me = await editorApi.me();
+    signedInAs(me);
+    return { answered: true, userId: me.user.id };
+  } catch (error) {
+    if (!refused(error)) return { answered: false };
+    signedOut();
+    return { answered: true, userId: null };
   }
 }
 
@@ -94,7 +120,9 @@ export async function signOut(): Promise<void> {
   let left = false;
   try {
     await steps?.before();
-    await editorApi.signOut();
+    await editorApi.signOut().catch((error) => {
+      if (!refused(error)) throw error;
+    });
     left = true;
   } finally {
     if (left) steps?.after();
@@ -102,7 +130,7 @@ export async function signOut(): Promise<void> {
   }
 }
 
-function subscribe(listener: () => void): () => void {
+export function subscribeAccount(listener: () => void): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
@@ -117,7 +145,7 @@ export function currentAccount(): Account {
 
 export function useAccount({ eager = false }: { eager?: boolean } = {}): Account {
   const account = useSyncExternalStore(
-    subscribe,
+    subscribeAccount,
     () => state,
     () => IDLE,
   );

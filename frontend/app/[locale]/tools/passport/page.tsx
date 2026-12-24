@@ -56,19 +56,6 @@ async function PassportPage() {
         </div>
       </PageBand>
       <PageBody>
-        <figure className="min-w-0 max-w-[40rem]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={samplePassportPath("wide")}
-            alt={t("sampleAlt")}
-            width={1200}
-            height={630}
-            decoding="async"
-            className="block h-auto w-full rounded-ctl border border-line"
-          />
-          <figcaption className="mt-1.5 text-fine text-muted">{t("sampleNote")}</figcaption>
-        </figure>
-
         <PassportMaker />
 
         <section aria-labelledby="passport-steps">
@@ -124,4 +111,4 @@ async function PassportPage() {
   );
 }
 
-export default withMessages(["biome", "browse", "catchRecords", "detail", "marketBoard", "passportMaker", "passportPage", "profit", "shareCard", "studio", "tradeBoard", "uidImport"], PassportPage);
+export default withMessages(["biome", "browse", "catchRecords", "detail", "marketBoard", "passportMaker", "passportHobbies", "passportPage", "passportPrices", "passportStage", "profit", "shareCard", "studio", "tradeBoard", "uidImport"], PassportPage);

@@ -104,6 +104,12 @@
     },
     "title": "내 계정",
     "signIn": "로그인",
+    "unsaved": "최근 변경 사항이 아직 저장되지 않았습니다. 다시 온라인이 되면 전송합니다.",
+    "unsavedStopped": "최근 변경 사항이 저장되지 않았습니다. 페이지를 새로고침해 다시 시도해 주세요.",
+    "unsavedSignedOut": "최근 변경 사항이 저장되기 전에 로그아웃되었습니다. 저장하려면 이 브라우저에서 다시 로그인해 주세요.",
+    "unsavedRefused": "최근 변경 사항 중 일부를 저장할 수 없어 되돌렸습니다.",
+    "unsavedProfile": "마지막 프로필 변경 사항이 저장되지 않았습니다.",
+    "unsavedClose": "닫기",
     "yours": "내 계정, {name} 님으로 로그인됨",
     "open": "로그인하거나 내 계정 열기",
     "lead": "계정은 Discord를 통한 하나뿐입니다. 따로 가입할 필요 없이 처음 로그인할 때 계정이 만들어져요. 내 플래닛과 이웃, 발견한 것을 기록하려면 계정이 필요합니다.",
@@ -762,6 +768,7 @@
     "home": "홈으로 돌아가기",
     "search": "위키 검색",
     "waysOut": "이런 곳은 어때요",
+    "didYouMean": "혹시 이 페이지를 찾으셨나요?",
     "blueprints": "플래닛그램으로 돌아가기"
   },
   "stubs": {
@@ -977,6 +984,7 @@
     "viewLine": "소행성별",
     "foundYes": "발견",
     "foundNo": "미발견",
+    "foundNotThree": "아직 별 3개 아님",
     "moreOptions": "{count}개 더 보기",
     "fewerOptions": "간략히 보기",
     "stationEmpty": "아직 여기에 기록된 것이 없습니다",
@@ -1130,7 +1138,8 @@
     "requestOption": {
       "potted": "화분 의뢰",
       "table": "탁자 의뢰"
-    }
+    },
+    "findLoading": "브라우저가 모든 항목을 검색할 수 있도록 전체를 불러오는 중입니다."
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1396,7 +1405,15 @@
     "markFound": "{name} 발견으로 표시",
     "unmarkFound": "{name}: 발견으로 표시됨. 표시 지우기",
     "foundLabel": "발견",
+    "threeStarsTally": "{found}개 중 {count}개가 별 3개",
     "planned": "예정"
+  },
+  "stars": {
+    "group": "{name}의 별과 광채",
+    "level": "별 {count}개",
+    "radiant": "광채",
+    "none": "별 없음",
+    "cycle": "{name}: {current}. 눌러서 {next}(으)로 변경"
   },
   "editor": {
     "title": "기여하기",
@@ -2470,7 +2487,6 @@
       "map": "지도"
     },
     "chartNote": "구역을 나타낸 별 지도일 뿐 실제 지도가 아닙니다. 게임은 여행할 때마다 아일랜드를 무작위로 배치해요. 아일랜드를 누르면 그곳에 무엇이 있는지 볼 수 있습니다.",
-    "schematic": "개략적인 위치: 아일랜드는 게임이 배치하는 자리가 아니라, 정거장 주변 구역 안에 간격을 두고 늘어놓은 것입니다.",
     "measuredNote": "아일랜드는 게임 속 구역 지도에 나오는 위치에 배치했습니다. 위치는 플레이어가 직접 측정한 값이라 조금 어긋날 수 있어요. 아일랜드를 누르면 그곳에 무엇이 있는지 볼 수 있습니다.",
     "chooser": {
       "title": "어느 아일랜드인가요?",
@@ -2825,6 +2841,36 @@
       "close": "닫기",
       "worn": "{count, plural, =1 {1점 가져옴} other {#점 가져옴}}",
       "colors": "피부, 머리, 눈 색은 그대로 유지됩니다."
+    },
+    "dress": {
+      "title": "누구를 꾸밀까요?",
+      "rowLabel": "꾸미는 중",
+      "you": "나",
+      "lookFor": "{name}의 스타일",
+      "pieceFailed": "해당 아이템을 불러오지 못해 이전 스타일을 그대로 보여 줍니다.",
+      "link": "코디 상자에서 {name} 꾸미기",
+      "shareIncludes": "링크에는 {name}의 스타일이 모두 담겨 있어요. {name}이(가) 처음부터 입고 있는 옷은 개수에 포함되지 않아요.",
+      "sharePost": "코디 상자에서 만든 {name}의 코디를 확인해 보세요! #PetitPlanet {url}",
+      "sharePostCount": "코디 상자에서 만든 {name}의 코디({count}개)를 확인해 보세요! #PetitPlanet {url}",
+      "shareReddit": "Petit Planet 코디 상자 속 {name}의 코디"
+    },
+    "passport": {
+      "button": "내 여권에 사용",
+      "open": "내 여권 열기",
+      "done": "완료",
+      "saved": {
+        "title": "여권에 적용했습니다",
+        "body": "{name}이(가) 이제 여권의 초상 사진입니다."
+      },
+      "kept": {
+        "title": "여권용으로 저장했습니다",
+        "body": "이렇게 꾸민 {name}이(가) 이 브라우저에서 여권 초상으로 쓰입니다. 아무것도 업로드되지 않으며 카드는 이 기기에서 그려집니다."
+      },
+      "failed": {
+        "title": "저장하지 못했습니다",
+        "body": "이 브라우저가 스타일을 저장하지 못해 여권은 바뀌지 않았습니다."
+      },
+      "savedMine": "내 캐릭터가 이제 여권의 초상 사진입니다."
     }
   },
   "look": {
@@ -3545,6 +3591,21 @@
       "note": "오늘의 채소 시장",
       "friends": "베스트 프렌드",
       "favorite": "좋아하는 이웃",
+      "activities": {
+        "label": "취미",
+        "decorating": "꾸미기",
+        "blueprints": "설계도",
+        "farming": "농사",
+        "flowerBreeding": "꽃 가꾸기",
+        "bugCatching": "곤충 채집",
+        "fishing": "낚시",
+        "beachcombing": "해변 줍기",
+        "cooking": "요리",
+        "outfits": "의상",
+        "photography": "사진",
+        "visitingFriends": "친구 방문",
+        "bazaarGames": "마켓 게임"
+      },
       "anonymous": "플레이어",
       "domain": "miracleparade.com",
       "title": "내 플래닛 여권",
@@ -3603,7 +3664,10 @@
           "off": "지금은 사진 업로드를 쓸 수 없습니다.",
           "limit": "방금 사진을 너무 많이 업데이트했습니다. 잠시 뒤에 다시 시도하세요.",
           "failed": "사진을 업데이트할 수 없습니다. 다시 시도하세요."
-        }
+        },
+        "leadNeighbor": "여권 초상을 채우는 {name}의 사진입니다. 계정에 저장되므로 Discord에서 올린 것을 포함해 내 모든 게시물에 쓰입니다.",
+        "altNeighbor": "{name}의 여권 사진",
+        "updateHintNeighbor": "같은 옷, 포즈, 구도, 배경으로 {name}의 사진을 다시 찍습니다."
       },
       "booth": {
         "title": "사진 부스",
@@ -3640,11 +3704,17 @@
           "meadow": "초원",
           "snowfall": "눈 내리는 날",
           "paper": "연한 종이"
-        }
+        },
+        "replaces": "현재 여권 사진이 바뀝니다.",
+        "whoLegend": "사진에 나올 대상",
+        "whoMe": "내 캐릭터",
+        "leadNeighbor": "포즈가 맞을 때까지 {name}을(를) 돌리고, 확대하고, 움직이세요. 틀 안의 모든 것이 사진이 됩니다.",
+        "changeOutfit": "코디 상자에서 {name}의 옷 바꾸기",
+        "limit": "방금 사진을 너무 많이 업데이트했습니다. 잠시 뒤에 다시 시도하세요."
       },
       "passport": {
         "title": "내 여권",
-        "lead": "Planet Passport는 위에 입력한 정보로 만들어집니다. 게임 속 이름, 별하늘 코드, 베스트 프렌드(첫 번째가 큰 사진이 됩니다), 그리고 선택 사항인 3D 캐릭터 사진입니다. 정보를 고치면 바로 업데이트되고, 시세에 등록 글이 있는 동안에는 가격도 보여 줍니다.",
+        "lead": "Planet Passport는 위에 입력한 정보로 만들어집니다. 게임 속 이름, 별하늘 코드, 베스트 프렌드(첫 번째가 큰 사진이 됩니다), 그리고 선택 사항인 3D 캐릭터 사진입니다. 정보를 고치면 바로 업데이트되고, 가져오거나 시세에 등록한 가격도 다음 가격 변동 때까지 보여 줍니다.",
         "market": "시세에 올리기",
         "friends": {
           "title": "베스트 프렌드",
@@ -3659,6 +3729,12 @@
         },
         "emptyLead": "위에 게임 속 이름과 별하늘 코드를 입력하면 여기에 여권이 나타나요.",
         "emptyAction": "내 여권 만들기"
+      },
+      "dress": {
+        "button": "코디 상자에서 초상 꾸미기",
+        "change": "옷이나 포즈 바꾸기",
+        "note": "내 캐릭터나 이웃을 초상으로 쓸 수 있습니다.",
+        "changeNote": "같은 옷, 포즈, 시점으로 코디 상자가 열립니다."
       }
     },
     "report": {
@@ -3934,8 +4010,6 @@
     "clearSearch": "검색 지우기",
     "showMore": "{count}개 더 보기",
     "picked": "{count, plural, =0 {아직 고른 것이 없습니다} other {#개 선택}}",
-    "counting": "수량 세기",
-    "countingNote": "각각 몇 개 가지고 있는지 설정하세요. 모든 칸에 필요한 만큼 있을 때만 만들 수 있는 레시피로 표시됩니다. 이 브라우저에만 저장됩니다.",
     "private": "이 브라우저에만 저장됩니다.",
     "clear": "비우기",
     "clearIngredients": "재료 지우기",
@@ -4026,9 +4100,89 @@
       "hint": {
         "cooking": "재료 줄을 열어 가진 것을 고르면, 만들 수 있는 요리를 볼 수 있습니다.",
         "crafting": "재료 줄을 열어 가진 것을 고르면, 만들 수 있는 아이템을 볼 수 있습니다."
-      }
+      },
+      "titleCrafting": "무엇을 제작할 수 있나요?",
+      "toggleCrafting": "재료",
+      "noneAmount": "고른 재료를 쓰는 레시피는 있지만 아직 수량이 부족해요. 수량을 늘리거나 더 추가하면 만들 수 있는 것이 보여요."
     },
-    "added": "{name} 추가됨"
+    "added": "{name} 추가됨",
+    "gradeRare": "희귀",
+    "gradeStellar": "스텔라",
+    "needsGrade": "필요: {name} ({grade}). 가진 {held}은(는) {grade}이(가) 아닙니다.",
+    "gradeHigher": "가진 {held}({grade})이(가) {slot} 칸을 채웁니다. 더 높은 품질의 식재료는 만들어지는 요리를 바꿀 수 있습니다."
+  },
+  "cookList": {
+    "add": "목록에 추가",
+    "inList": "목록에 있음",
+    "addLabel": "목록에 추가: {name}",
+    "inListLabel": "목록에 있음: {name}",
+    "columnList": "목록",
+    "picked": "{count, plural, other {레시피 #개 선택}}",
+    "open": "필요한 것 보기",
+    "barLabel": "내 목록",
+    "addAll": "{count, plural, other {표시된 #개 모두 추가}}",
+    "addAllFound": "{count, plural, other {찾은 레시피 #개 모두 추가}}",
+    "addAllUnfound": "{count, plural, other {못 찾은 레시피 #개 모두 추가}}",
+    "addedMany": "{count, plural, other {레시피 #개를 추가했습니다}}",
+    "addedSome": "{added, plural, other {레시피 #개를 추가했습니다.}} {already, plural, other {#개는 이미 목록에 있었습니다.}}",
+    "cleared": "{count, plural, other {레시피 #개를 비웠습니다}}",
+    "removed": "{name} 제거됨",
+    "undo": "되돌리기",
+    "announceAdded": "{name}을(를) 목록에 추가했습니다. {count}개 선택됨.",
+    "announceRemoved": "{name}을(를) 목록에서 뺐습니다. {count}개 선택됨.",
+    "titleCooking": "내 요리 목록",
+    "titleCrafting": "내 제작 목록",
+    "titleMixed": "내 목록",
+    "close": "닫기",
+    "summary": "{recipes, plural, other {레시피 #개.}} {things, plural, =0 {더 구할 것이 없습니다.} other {아직 구할 것이 #개 있습니다.}}",
+    "makingTotal": "모두 {count}번 만듭니다.",
+    "heldTaken": "{count, plural, other {뺀 것: 식재료 #종류 중 가지고 있는 만큼.}}",
+    "heldChange": "바꾸기",
+    "copy": "목록 복사",
+    "copied": "복사됨",
+    "copiedStatus": "목록을 복사했습니다.",
+    "copyManual": "이 글을 선택해서 복사하세요.",
+    "clear": "목록 비우기",
+    "stillToGet": "아직 구할 것",
+    "covered": "이미 충족",
+    "coveredWord": "충족",
+    "kindExact": "지정한 아이템",
+    "kindAny": "종류 중 아무거나",
+    "kindEither": "둘 중 하나",
+    "kindWide": "마음대로",
+    "sectionIngredients": "식재료",
+    "sectionMaterials": "재료",
+    "any": "아무 {name}",
+    "youHave": "{count}개 가지고 있습니다.",
+    "alsoCounts": "‘{line}’에도 쓸 수 있습니다.",
+    "overlapNote": "일부 아이템은 여러 줄에 쓸 수 있어서, 줄을 모두 더한 것보다 적게 필요할 수 있습니다.",
+    "wideNote": "여기에는 거의 아무거나 됩니다. 가진 것을 쓰세요.",
+    "wideNoteGraded": "{grade} 품질이면 무엇이든 됩니다.",
+    "recipes": "내 레시피 ({count})",
+    "servingsLess": "{name} 만드는 횟수 1회 줄이기",
+    "servingsMore": "{name} 만드는 횟수 1회 늘리기",
+    "servingsInput": "{name} 만드는 횟수",
+    "remove": "{name}을(를) 목록에서 제거",
+    "showAll": "{count}개 모두 보기",
+    "unknownIngredients": "식재료를 아직 모릅니다",
+    "unknownMaterials": "재료를 아직 모릅니다",
+    "notCounted": "{count, plural, other {계산에서 뺀 것: {names}. 식재료를 아직 알지 못합니다.}}",
+    "gone": "{name}은(는) 더 이상 사이트에 없습니다",
+    "goneSummary": "{count, plural, other {선택한 #개가 더 이상 사이트에 없습니다.}}",
+    "loading": "필요한 것을 계산하는 중...",
+    "failed": "식재료를 불러오지 못했습니다. 목록은 안전합니다.",
+    "retry": "다시 시도",
+    "notSaved": "이 브라우저는 목록을 저장하지 않습니다. 페이지를 닫으면 사라집니다.",
+    "copyTitle": "{title} ({count, plural, other {레시피 #개}})",
+    "copyRecipes": "레시피",
+    "copyGrade": "{name} ({grade})"
+  },
+  "produceMeat": {
+    "produceMeat": "채소 요리 또는 고기 요리",
+    "produceMeatRare": "채소 요리 또는 고기 요리 (유니크)",
+    "produceMeatStellar": "채소 요리 또는 고기 요리 (스페셜)",
+    "meatRare": "고기 요리 (유니크)",
+    "meatStellar": "고기 요리 (스페셜)"
   },
   "chefLevels": {
     "title": "요리 레벨별 레시피",
@@ -4157,6 +4311,9 @@
     "ingredientsTitle": "재료",
     "needsGrade": "이 칸에는 {grade} 품질이 필요합니다.",
     "unknownSlot": "{name}에 해당하는 것은 아직 위키에 없습니다.",
+    "takesProduceMeat": "채소는 물론 고기, 달걀, 우유, 물고기, 성게도 쓸 수 있습니다.",
+    "takesMeat": "고기, 달걀, 우유, 물고기, 성게를 쓸 수 있습니다.",
+    "takesGrade": "식재료는 {grade} 품질이어야 합니다.",
     "seeAll": "{count}개 모두 보기",
     "relatedTitle": "비슷한 요리",
     "atLeast": "위 항목은 확실히 해당됩니다. 나머지는 아직 위키에 없습니다.",
@@ -4917,7 +5074,7 @@
       },
       "portrait": {
         "title": "초상화 고르기",
-        "body": "UID에서 가져와 캐릭터를 카드에 넣거나, 좋아하는 이웃을 고르세요. 로그인하면 <look>코디 상자</look>과 사진 부스에서 캐릭터의 포즈를 잡을 수 있습니다."
+        "body": "UID에서 가져와 캐릭터를 카드에 넣거나, 좋아하는 이웃을 고르세요. 로그인하면 <look>코디 상자</look>과 사진 부스에서 캐릭터의 포즈를 잡을 수 있습니다. 또는 그곳에서 이웃을 꾸며 초상으로 쓸 수 있습니다."
       },
       "share": {
         "title": "공유하기",
@@ -4928,7 +5085,7 @@
     "faq": {
       "shown": {
         "q": "여권에는 무엇이 나오나요?",
-        "a": "게임 속 이름, 별하늘 코드, 최대 세 명의 절친, 초상이 나와요. 시세에 가격을 올렸다면 그 가격도 함께 보여요."
+        "a": "게임 속 이름, 별하늘 코드, 최대 세 명의 절친, 초상이 나와요. 시세에 가격을 올렸다면 그 가격도 함께 보여요. 초상은 내 캐릭터나 코디 상자에서 꾸민 이웃으로 정할 수 있습니다."
       },
       "account": {
         "q": "계정이 필요한가요?",
@@ -4988,19 +5145,24 @@
       "notFound": "그 UID의 플레이어가 없습니다. 숫자를 확인하세요.",
       "slow": "시간이 너무 오래 걸렸습니다. 1분 뒤에 가져오기를 다시 누르세요.",
       "unavailable": "지금은 가져오기를 쓸 수 없습니다. 그래도 정보를 직접 입력할 수 있습니다.",
-      "limited": "1분 정도 기다린 뒤 가져오기를 다시 누르세요.",
+      "limited": "가져오기를 너무 많이 했습니다. 잠시 후 다시 시도하거나 직접 입력하세요.",
+      "limitedMinute": "1분 정도 기다린 뒤 가져오기를 다시 누르세요. 직접 입력할 수도 있습니다.",
+      "limitedMinutes": "약 {minutes, plural, other {#분}} 기다린 뒤 가져오기를 다시 누르세요. 직접 입력할 수도 있습니다.",
+      "limitedDay": "오늘 가져오기 한도에 도달했습니다. 내일 다시 시도하거나 직접 입력하세요.",
       "off": "지금은 UID에서 가져올 수 없습니다.",
       "nothing": "그 UID에서 찾은 것이 없습니다. 그래도 정보를 직접 입력할 수 있습니다."
-    }
+    },
+    "marketClosed": "작물 시장이 닫혀 있어서 가져올 가격이 없습니다.",
+    "marketEmpty": "작물 시장에 지금 작물이 없어서 가져올 가격이 없습니다.",
+    "cardUpdated": "카드를 업데이트했어요.",
+    "cardNotUpdated": "카드를 업데이트하지 못했어요. 가져온 값은 양식에 그대로 있으니 저장을 눌러 다시 시도해 주세요."
   },
   "passportMaker": {
     "title": "여권 만들기",
-    "lead": "계정은 필요 없습니다. 정보를 입력하거나 UID에서 가져오면, 여권을 복사하고, 내려받고, 공유할 준비가 됩니다.",
     "hidden": "여권은 신고 내용을 검토하는 동안 숨겨집니다. 관리자가 확인하기 전까지는 아무도 볼 수 없습니다.",
-    "keep": "이 브라우저에 보관된 비밀 키로 저장되며, 마지막으로 저장한 날부터 {days}일 뒤에 삭제됩니다. 언제든 Discord로 로그인하면 계정에 보관할 수 있습니다.",
     "fields": {
       "uid": "UID",
-      "uidHint": "선택 사항입니다. 가져오기를 하면 이름, 서버, 베스트 프렌드, 의상이 채워집니다.",
+      "uidHint": "선택 사항. 가져오기로 이름, 서버, 베스트 프렌드, 시세, 의상이 채워집니다.",
       "name": "게임 속 이름",
       "planetName": "플래닛 이름",
       "server": "서버",
@@ -5017,30 +5179,18 @@
     "errors": {
       "name": "게임 속 이름을 입력하세요.",
       "uid": "UID는 6~12자리 숫자입니다.",
-      "starCode": "별하늘 코드와 서버를 확인하세요.",
+      "starCode": "별하늘 코드와 서버를 확인하세요. USA-1234567908 같은 형태이며 서버의 코드로 시작해야 합니다.",
       "failed": "여권을 저장할 수 없습니다. 잠시 뒤에 다시 시도하세요.",
       "limited": "저장을 너무 많이 했습니다. 1분 기다린 뒤 다시 시도하세요.",
       "limitedDay": "오늘의 한도에 도달했습니다. 내일 다시 시도하세요."
     },
     "save": "내 여권 저장",
     "saving": "저장하는 중",
-    "saved": "저장했습니다. 내 여권은 아래에 있습니다.",
+    "saved": "저장했습니다. 여권은 페이지 맨 위에 있습니다.",
     "yourCard": "내 여권",
     "expires": "{count, plural, =0 {마지막 저장 후 하루도 안 되어 보관됩니다.} one {마지막 저장 후 1일 더 보관됩니다.} other {마지막 저장 후 #일 더 보관됩니다.}}",
     "expiresFull": "마지막 저장 후 {days}일 동안 보관됩니다.",
-    "character": {
-      "title": "내 캐릭터",
-      "loading": "캐릭터를 그리는 중",
-      "failed": "지금은 캐릭터를 그릴 수 없습니다. 페이지를 다시 불러와 시도하세요.",
-      "alt": "기본 포즈의 내 캐릭터",
-      "none": "UID에서 플레이어 정보를 가져오면 여기에서 캐릭터를 볼 수 있습니다.",
-      "uidMissing": "위에 UID를 추가하고 저장하면 이것을 쓸 수 있습니다.",
-      "linkNote": "링크와 이미지는 좋아하는 이웃이나 첫 번째 베스트 프렌드를 초상화로 보여 줍니다. 내 캐릭터는 이 페이지에 그려집니다.",
-      "linkNoteBare": "링크와 이미지는 이름과 별하늘 코드를 보여 줍니다. 초상화를 넣으려면 좋아하는 이웃이나 베스트 프렌드를 추가하세요. 내 캐릭터는 이 페이지에 그려집니다."
-    },
     "signIn": {
-      "pose": "포즈, 각도 또는 배경을 고르고 싶으신가요? 로그인하면 사진 부스를 쓸 수 있습니다.",
-      "more": "또한 여권을 모든 기기에서 볼 수 있게 보관합니다.",
       "button": "Discord로 로그인"
     },
     "delete": {
@@ -5062,8 +5212,56 @@
       "keep": "나중에",
       "done": "옮겼습니다. 이제 계정에 있습니다.",
       "friends": "계정에 게임 속 이름이 아직 없어서 베스트 프렌드는 옮기지 않았습니다.",
-      "failed": "옮길 수 없습니다. 다시 시도하세요."
+      "failed": "옮길 수 없습니다. 다시 시도하세요.",
+      "portrait": {
+        "title": "이웃 초상",
+        "body": "이 기기에서 여권용으로 {name}을(를) 꾸몄습니다. 여권 사진으로 사용할까요?",
+        "use": "구도 정하기",
+        "keep": "괜찮습니다",
+        "done": "{name}이(가) 이제 여권 사진입니다."
+      }
     }
+  },
+  "passportPrices": {
+    "title": "여권에 표시할 시세",
+    "lead": "서버의 다음 가격 변동 때까지 여권에 표시됩니다. 저장하기 전에 수정하거나 삭제할 수 있습니다.",
+    "range": "{min} ~ {max}",
+    "removeShort": "삭제",
+    "remove": "{crop} 삭제",
+    "badPrice": "{crop}의 가격은 {min} ~ {max}입니다. 가격을 고친 뒤 저장하세요.",
+    "alsoList": "시세에도 등록하기",
+    "listHint": "시세 등록은 공개되며 별하늘 코드가 표시됩니다. 끄면 가격이 여권에만 표시됩니다.",
+    "updateListing": "내 시세 등록도 업데이트하기",
+    "updateHint": "이미 시세에 등록되어 있습니다. 작물 가격을 이 가격으로 바꾸고 나머지는 그대로 둡니다.",
+    "needsCode": "시세에 등록하려면 별하늘 코드와 서버를 입력하세요.",
+    "needServer": "시세를 저장하려면 서버를 선택하세요.",
+    "saving": "시세를 저장하는 중",
+    "saveFailed": "정보는 저장되었지만 시세는 저장되지 않았습니다. 저장을 다시 눌러 주세요.",
+    "restoreFailed": "이전 시세를 되돌리지 못했습니다. 시세를 확인한 다음 저장을 눌러 주세요.",
+    "listFailed": "여권은 저장되었지만 시세 등록은 되지 않았습니다.",
+    "listed": "시세에 등록했습니다.",
+    "cardShowsFirst": "카드에는 처음 {count}개의 가격만 표시됩니다. 표시할 가격을 바꾸려면 일부를 삭제하세요.",
+    "listBlocked": "시세에 등록되지 않았습니다. 서버, 별하늘 코드, 유효한 가격이 하나 이상 필요합니다."
+  },
+  "passportStage": {
+    "actions": "여권 작업",
+    "uidNote": "이 이미지를 가진 사람은 누구나 UID를 볼 수 있습니다.",
+    "unsaved": "저장하지 않은 변경이 있습니다. 저장하면 그림이 업데이트됩니다.",
+    "exampleCaption": "가상의 예시입니다. 저장하면 내 여권으로 바뀝니다.",
+    "empty": "아래 양식을 채우고 저장하세요. 내 여권이 여기에 나타나며 이 브라우저에 {days}일 동안 보관됩니다.",
+    "signInReason": "Discord로 로그인하면 포즈를 고르고 모든 기기에서 여권을 유지할 수 있습니다.",
+    "formLead": "계정이 필요 없습니다. 정보를 입력하거나 UID로 가져오세요.",
+    "linkNote": "링크로 열리는 카드에는 내 캐릭터가 들어가지 않습니다.",
+    "preparing": "그림을 준비하는 중…",
+    "portrait": {
+      "title": "카드 초상",
+      "legend": "카드에 나올 대상",
+      "me": "내 캐릭터",
+      "note": "{name}은(는) 이 브라우저에 저장됩니다. 카드 그림은 여기에서 그려지며 업로드되지 않습니다.",
+      "noteNew": "{name}을(를) 골랐습니다. 아래에서 여권을 저장하면 카드에 나타납니다. 그림은 이 브라우저에서 그려지며 업로드되지 않습니다.",
+      "remove": "{name} 빼기"
+    },
+    "previewUnsaved": "미리보기예요. 예시 카드에 내 캐릭터를 올려 보여 드려요. 아래에 이름을 입력하고 저장하면 내 카드가 돼요. 저장하기 전에는 아무것도 저장되지 않아요."
   },
   "flowerPage": {
     "sold": "씨앗으로 판매합니다. 씨앗을 사서 심으면 됩니다. 교배는 필요 없습니다.",
@@ -5205,5 +5403,12 @@
     "leadShort": "구역을 고르고 아일랜드를 눌러 그곳에서 얻을 수 있는 것과 함께 데려갈 이웃을 확인하세요.",
     "jumpIslets": "아일랜드",
     "jumpKinds": "아일랜드 종류"
+  },
+  "passportHobbies": {
+    "count": "{max}개 중 {count}개 선택됨.",
+    "full": "{max}개 중 {count}개 선택됨. 다른 것을 고르려면 먼저 하나를 해제하세요.",
+    "hint": "최대 {max}개까지, 카드에 표시할 순서대로 고르세요.",
+    "pickedAs": "{name}, {position}번째",
+    "saveFailed": "정보는 저장되었지만 취미는 저장되지 않았습니다. 저장을 다시 눌러 주세요."
   }
 }

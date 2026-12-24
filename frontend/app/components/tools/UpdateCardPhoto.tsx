@@ -6,8 +6,9 @@ import { useTranslations } from "next-intl";
 import { useCharacterActions } from "@/app/components/character/actions-store";
 import { useCharacterManifest } from "@/app/components/character/manifest-store";
 import { CharacterStage, type DressedState, type StageHandle, type StageStatus } from "@/app/components/model/CharacterStage";
+import { useNeighborName } from "@/app/components/passport/use-neighbor-name";
 import { PhotoBackdrop } from "@/app/components/tools/PhotoBackdrop";
-import { usePhotoLook, usePhotoMotion } from "@/app/components/tools/photo-scene";
+import { useNeighborScene, usePhotoLook, usePhotoMotion } from "@/app/components/tools/photo-scene";
 import { Button } from "@/app/components/ui";
 import type { Look } from "@/lib/character";
 import { ApiError, editorApi } from "@/lib/editor-api";
@@ -18,7 +19,7 @@ import {
   composePhoto,
   hasFigure,
 } from "@/lib/passport-photo";
-import { recipeBackground, type PhotoRecipe } from "@/lib/passport-recipe";
+import { recipeBackground, recipeNeighbor, type PhotoRecipe } from "@/lib/passport-recipe";
 
 export type Reason = "load" | "pose" | "pieces" | "blank" | "off" | "limit" | "failed";
 
@@ -57,16 +58,18 @@ export function PhotoRetake({
   upload?: PhotoUpload;
 }) {
   const t = useTranslations("marketBoard.card.photo");
-  const source = useCharacterManifest(true);
-  const manifest = source.status === "ready" ? source.manifest : null;
-  const actions = useCharacterActions();
-  const index = actions.status === "ready" ? actions.index : null;
+  const neighbor = recipeNeighbor(recipe);
+  const scene = useNeighborScene(neighbor?.who ?? null);
+  const source = useCharacterManifest(neighbor === null);
+  const manifest = neighbor ? scene.manifest : source.status === "ready" ? source.manifest : null;
+  const actions = useCharacterActions(neighbor === null);
+  const index = neighbor ? scene.index : actions.status === "ready" ? actions.index : null;
   const handle = useRef<StageHandle>(null);
   const [status, setStatus] = useState<StageStatus>("loading");
   const [dressed, setDressed] = useState<DressedState | null>(null);
   const [unavailable, setUnavailable] = useState<ReadonlySet<string>>(new Set());
-  const { look: own } = usePhotoLook(manifest, given !== null);
-  const look = given ?? own;
+  const { look: own } = usePhotoLook(manifest, given !== null || neighbor !== null);
+  const look = neighbor ? (scene.source ? neighbor.look : null) : (given ?? own);
   const { motion, resolved, clipBroken } = usePhotoMotion(manifest, look, index, recipe.pose, unavailable);
   const started = useRef(false);
   const ended = useRef(false);
@@ -88,9 +91,12 @@ export function PhotoRetake({
     return () => window.clearTimeout(timer);
   }, [end]);
 
-  const lost = source.status === "missing" || actions.status === "missing" || status === "failed";
+  const lost = neighbor
+    ? scene.missing || status === "failed"
+    : source.status === "missing" || actions.status === "missing" || status === "failed";
   const poseGone = Boolean(
-    index && (clipBroken || (recipe.pose !== null && resolved?.clip?.id !== recipe.pose)),
+    (index || (neighbor && recipe.pose !== null)) &&
+      (clipBroken || (recipe.pose !== null && resolved?.clip?.id !== recipe.pose)),
   );
 
   useEffect(() => {
@@ -98,7 +104,9 @@ export function PhotoRetake({
     else if (poseGone) end("pose");
   }, [end, lost, poseGone]);
 
-  const ready = Boolean(manifest && look && index && motion && status === "ready" && dressed && !poseGone);
+  const ready = Boolean(
+    manifest && look && (neighbor || (index && motion)) && status === "ready" && dressed && !poseGone,
+  );
 
   useEffect(() => {
     if (!ready || started.current || !dressed) return;
@@ -152,6 +160,9 @@ export function PhotoRetake({
             autoRotate={false}
             frozen
             notes={false}
+            source={neighbor ? scene.source : undefined}
+            neverBare={neighbor !== null}
+            trimTail={neighbor !== null}
             onStatus={setStatus}
             onDressed={setDressed}
             onClipFailed={(id) => setUnavailable((now) => new Set(now).add(id))}
@@ -178,6 +189,8 @@ export function UpdateCardPhoto({
   className?: string;
 }) {
   const t = useTranslations("marketBoard.card.photo");
+  const who = recipeNeighbor(recipe)?.who ?? null;
+  const name = useNeighborName(who);
   const [working, setWorking] = useState(false);
   const [message, setMessage] = useState<{ reason: Reason | null } | null>(null);
   const locked = useRef(false);
@@ -205,7 +218,7 @@ export function UpdateCardPhoto({
         size="sm"
         className={className ?? "min-h-11!"}
         disabled={working || disabled}
-        title={t("updateHint")}
+        title={who ? t("updateHintNeighbor", { name }) : t("updateHint")}
         onClick={start}
       >
         <RefreshCw aria-hidden className="size-4" strokeWidth={2.5} />

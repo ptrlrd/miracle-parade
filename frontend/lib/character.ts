@@ -22,6 +22,8 @@ export interface CharacterPiece {
   cover: Record<string, number>;
   parts: Record<string, string>;
   recolor: { material: string; by: "hair" | "eyes" } | null;
+  fit: number[] | null;
+  starter: boolean;
 }
 
 export interface CharacterSet {
@@ -41,6 +43,11 @@ export interface PoseStep {
   rotation: [number, number, number, number];
 }
 
+export interface Retarget {
+  rotations: Record<string, [number, number, number, number]>;
+  hips: number;
+}
+
 export interface CharacterManifest {
   body: {
     file: string;
@@ -49,6 +56,7 @@ export interface CharacterManifest {
     skinMaterials: string[];
     pose: PoseStep[];
     handheldPose: PoseStep[];
+    retarget: Retarget | null;
   };
   slots: CharacterSlot[];
   pieces: Record<string, CharacterPiece>;
@@ -60,6 +68,7 @@ export interface CharacterManifest {
   defaultHairColor: string | null;
   eyeColors: CharacterSkin[];
   defaultEyeColor: string | null;
+  poses: string[];
 }
 
 export const LOOK_COLORS = ["skin", "hair_color", "eye_color"] as const;
@@ -79,6 +88,10 @@ export interface WornPiece {
   file: string;
   hiddenParts: string[];
   swap: TextureSwap | null;
+}
+
+export function isHeldPiece(piece: Pick<CharacterPiece, "attach" | "slot">): boolean {
+  return piece.attach !== null && piece.slot === "handheld";
 }
 
 export interface Outfit {
@@ -103,6 +116,7 @@ export const LOOK_LINK_VERSION = 1;
 const POSE_ID = /^[a-z0-9-]{1,24}$/;
 const BODY_LOOK_SLOTS = new Set(["hair", "eyes", "eyebrows", "brows", "face", "blush"]);
 const MAX_WORN = 32;
+const FIT_LENGTH = 16;
 const MAX_PIECE_ID = 999_999_999_999;
 const COLOR_ID = /^[\w-]{1,24}$/;
 const MAX_COLOR_LENGTH = 24;
@@ -155,6 +169,18 @@ function numberMap(value: unknown): Record<string, number> {
   );
 }
 
+function readRetarget(value: unknown): Retarget | null {
+  if (!isObject(value) || !isObject(value.rotations)) return null;
+  const hips = value.hips;
+  if (typeof hips !== "number" || !Number.isFinite(hips) || hips <= 0) return null;
+  const rotations: Retarget["rotations"] = {};
+  for (const [bone, rotation] of Object.entries(value.rotations)) {
+    if (!Array.isArray(rotation) || rotation.length !== 4 || !rotation.every((part) => typeof part === "number" && Number.isFinite(part))) continue;
+    rotations[bone] = rotation as [number, number, number, number];
+  }
+  return { rotations, hips };
+}
+
 function readPose(value: unknown): PoseStep[] {
   const pose: PoseStep[] = [];
   if (!Array.isArray(value)) return pose;
@@ -185,6 +211,11 @@ function defaultSwatch(swatches: CharacterSkin[], wanted: unknown, fallback: boo
   const id = typeof wanted === "string" || typeof wanted === "number" ? String(wanted) : null;
   if (swatches.some((swatch) => swatch.id === id)) return id;
   return fallback ? (swatches[0]?.id ?? null) : null;
+}
+
+function readFit(value: unknown): number[] | null {
+  if (!Array.isArray(value) || value.length !== FIT_LENGTH) return null;
+  return value.every((part) => typeof part === "number" && Number.isFinite(part)) ? (value as number[]) : null;
 }
 
 function title(id: string): string {
@@ -223,6 +254,8 @@ function readPiece(key: string, raw: unknown): CharacterPiece | null {
       (raw.recolor.by === "hair" || raw.recolor.by === "eyes")
         ? { material: raw.recolor.material, by: raw.recolor.by }
         : null,
+    fit: readFit(raw.fit),
+    starter: raw.starter === true,
   };
 }
 
@@ -273,7 +306,7 @@ export function readManifest(raw: unknown): CharacterManifest | null {
       if (!isObject(set) || !Array.isArray(set.pieces)) continue;
       const ids = set.pieces
         .map(positiveInt)
-        .filter((id): id is number => id !== null && String(id) in pieces);
+        .filter((id): id is number => id !== null && pieces[String(id)] !== undefined && !pieces[String(id)].starter);
       if (ids.length === 0) continue;
       const slug = typeof set.slug === "string" && set.slug ? set.slug : ids.join("-");
       sets.push({ slug, name: localized(set.name, slug), pieces: ids });
@@ -300,6 +333,7 @@ export function readManifest(raw: unknown): CharacterManifest | null {
       skinMaterials: strings(body.skinMaterials),
       pose: readPose(body.pose),
       handheldPose: readPose(body.handheldPose),
+      retarget: readRetarget(body.retarget),
     },
     slots,
     pieces,
@@ -311,10 +345,22 @@ export function readManifest(raw: unknown): CharacterManifest | null {
     defaultHairColor: defaultSwatch(hairColors, raw.defaultHairColor, false),
     eyeColors,
     defaultEyeColor: defaultSwatch(eyeColors, raw.defaultEyeColor, false),
+    poses: [...new Set(strings(raw.poses).filter(isPoseId))],
   };
 }
 
+export function publicPiece(manifest: CharacterManifest, id: number | undefined): CharacterPiece | null {
+  const piece = id === undefined ? undefined : manifest.pieces[String(id)];
+  return piece && !piece.starter ? piece : null;
+}
+
 function pieceIn(manifest: CharacterManifest, slot: string, id: number | undefined): CharacterPiece | null {
+  const piece = publicPiece(manifest, id);
+  return piece && piece.slot === slot ? piece : null;
+}
+
+function defaultIn(manifest: CharacterManifest, slot: string): CharacterPiece | null {
+  const id = manifest.defaults[slot];
   const piece = id === undefined ? undefined : manifest.pieces[String(id)];
   return piece && piece.slot === slot ? piece : null;
 }
@@ -384,7 +430,7 @@ export function resolveOutfit(manifest: CharacterManifest, saved: Look): Outfit 
   }
   for (const slot of manifest.slots) {
     if (chosen.has(slot.id) || blocked.has(slot.id)) continue;
-    const piece = pieceIn(manifest, slot.id, manifest.defaults[slot.id]);
+    const piece = defaultIn(manifest, slot.id);
     if (!piece || piece.blocks.some((other) => chosen.has(other))) continue;
     chosen.set(slot.id, piece);
     for (const other of piece.blocks) blocked.add(other);
@@ -427,7 +473,7 @@ export function resolveOutfit(manifest: CharacterManifest, saved: Look): Outfit 
         : null;
     return [{ piece, file: piece === hair && hairFile ? hairFile : piece.file, hiddenParts, swap }];
   });
-  const held = all.some((piece) => piece.attach !== null);
+  const held = all.some(isHeldPiece);
   const pose =
     held && manifest.body.handheldPose.length > 0 ? manifest.body.handheldPose : manifest.body.pose;
   const skinId = look.skin ?? manifest.defaultSkin;
@@ -455,7 +501,7 @@ export function hiddenMeshes(manifest: CharacterManifest, pieces: readonly Chara
 }
 
 export function wear(manifest: CharacterManifest, picks: Record<string, number>, id: number): Record<string, number> {
-  const piece = manifest.pieces[String(id)];
+  const piece = publicPiece(manifest, id);
   if (!piece) return picks;
   const next: Record<string, number> = {};
   for (const [slot, worn] of Object.entries(picks)) {
@@ -723,7 +769,7 @@ function swatchesFor(manifest: CharacterManifest, key: LookColor): CharacterSkin
 function packedLinkIsExact(manifest: CharacterManifest, search: string): boolean {
   const look = unpackLook(new URLSearchParams(search).get(LOOK_PARAM));
   if (!look) return false;
-  if (look.ids.some((id) => !(String(id) in manifest.pieces))) return false;
+  if (look.ids.some((id) => !publicPiece(manifest, id))) return false;
   if (idsFromPicks(manifest, picksFromIds(manifest, look.ids)).length !== look.ids.length) return false;
   return LOOK_COLORS.every((key) => {
     const value = look.colors[key];
@@ -738,7 +784,7 @@ export function linkHasUnknownParts(manifest: CharacterManifest, search: string)
   if (wearText !== null) {
     const ids = decodeWear(wearText);
     if (ids.length === 0 && wearText.trim() !== "") return true;
-    if (ids.some((id) => !(String(id) in manifest.pieces))) return true;
+    if (ids.some((id) => !publicPiece(manifest, id))) return true;
   }
   for (const key of LOOK_COLORS) {
     const value = params.get(COLOR_PARAMS[key]);
@@ -754,7 +800,7 @@ export function studioLinkParams(manifest: CharacterManifest, search: string): S
     return packedLinkIsExact(manifest, search) ? decodeStudioParams(search) : NO_LINK;
   }
   const params = decodeStudioParams(search);
-  const ids = params.ids.filter((id) => String(id) in manifest.pieces);
+  const ids = params.ids.filter((id) => publicPiece(manifest, id) !== null);
   return { ...params, ids, present: ids.length > 0 || Object.keys(params.colors).length > 0 || params.full };
 }
 

@@ -1,13 +1,21 @@
+import bisect
+import hashlib
 import json
 import re
 import threading
+import time
 import unicodedata
+import uuid
+from collections.abc import Iterator
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
-from sqlalchemy import case, false, func, or_, select
+from sqlalchemy import any_, case, false, func, literal, or_, select
+from sqlalchemy.dialects.postgresql import ARRAY, UUID
 from sqlalchemy.orm import Session
 
+from app import db as database
 from app.config import get_settings
 from app.kinds import (
     COMMUNITY_PAGE,
@@ -20,8 +28,17 @@ from app.kinds import (
     slugify,
 )
 from app.models import Dataset, Entity, SlugHistory, Update
-from app.serialize import public_condition, public_payloads
+from app.serialize import public_condition, public_payloads, search_payloads
 from app.services import news as news_service
+from app.services.name_index import (
+    DESCRIPTION_SCORE_BELOW,
+    GRAM_LOCALES,
+    SCHEMA_VERSION,
+    Hit,
+    NameIndex,
+    weight_of,
+)
+from app.services.search_text import QUOTE_MARKS, plain_query
 
 DEFAULT_LOCALE = "eng"
 
@@ -50,13 +67,422 @@ def _like(text: str) -> str:
     return f"%{escaped}%"
 
 
-def _any_name_like(pattern: str) -> Any:
-    return or_(
+ACCENT_LETTERS = {
+    "a": "àáâãäåāăą",
+    "c": "çćč",
+    "d": "ďđ",
+    "e": "èéêëēėęě",
+    "g": "ğ",
+    "i": "ìíîïīį",
+    "l": "ł",
+    "n": "ńñň",
+    "o": "òóôõöøōő",
+    "r": "ř",
+    "s": "śšş",
+    "t": "ť",
+    "u": "ùúûüūůű",
+    "y": "ýÿ",
+    "z": "žźż",
+}
+ACCENTS_FROM = "".join(ACCENT_LETTERS.values())
+ACCENTS_TO = "".join(plain * len(marked) for plain, marked in ACCENT_LETTERS.items())
+PUNCTUATION = f"\\s_'’‘`.,:;!?()\\[\\]/·・{re.escape(QUOTE_MARKS)}-"
+COMPACT_WORDS = 6
+
+
+_LATIN_MARKS = re.compile(
+    "(?<=[\\x00-\\u024f])[\\u0300-\\u036f\\u1ab0-\\u1aff\\u1dc0-\\u1dff\\u20d0-\\u20ff\\ufe20-\\ufe2f\\u3099\\u309a]+"
+)
+
+
+def _without_latin_marks(text: str) -> str:
+    return _LATIN_MARKS.sub("", unicodedata.normalize("NFKD", text))
+
+
+_PUNCTUATION_RUN = re.compile(f"[{PUNCTUATION}]+")
+
+
+def _folded(text: str) -> str:
+    if text.isascii():
+        return text.lower()
+    folded = _without_latin_marks(text).lower()
+    return folded.translate(_ACCENT_TABLE) if _ACCENTED.search(folded) else folded
+
+
+def _compact(text: str) -> str:
+    return _PUNCTUATION_RUN.sub("", _folded(text))
+
+
+_ACCENT_TABLE = str.maketrans(ACCENTS_FROM, ACCENTS_TO)
+_ACCENTED = re.compile(f"[{ACCENTS_FROM}]")
+
+
+def _compact_words(query: str) -> list[str]:
+    words = [_compact(word) for word in re.split(f"[{PUNCTUATION}]+", query.strip())]
+    kept = [word for word in dict.fromkeys(words) if word][:COMPACT_WORDS]
+    joined = "".join(kept)
+    if len(joined) < 3 and all(ord(char) <= 0x24F for char in joined):
+        return []
+    return kept
+
+
+SIGNATURE_CHECK_SECONDS = 30
+COMPACT_MATCH_LIMIT = 1000
+
+
+@dataclass(frozen=True)
+class CompactRow:
+    entity_id: Any
+    raw_names: str
+    names: tuple[str, ...]
+    blob: str
+    description: str
+
+
+@dataclass(frozen=True)
+class Haystack:
+    text: str = ""
+    starts: tuple[int, ...] = ()
+
+    @classmethod
+    def of(cls, parts: list[str]) -> "Haystack":
+        starts = []
+        position = 0
+        for part in parts:
+            starts.append(position)
+            position += len(part) + 1
+        return cls("\n".join(parts), tuple(starts))
+
+    def rows_containing(self, needle: str) -> set[int]:
+        found: set[int] = set()
+        if not needle or "\n" in needle:
+            return found
+        position = self.text.find(needle)
+        while position != -1:
+            row = bisect.bisect_right(self.starts, position) - 1
+            found.add(row)
+            if row + 1 >= len(self.starts):
+                break
+            position = self.text.find(needle, self.starts[row + 1])
+        return found
+
+
+@dataclass(frozen=True)
+class NameSnapshot:
+    rows: tuple[CompactRow, ...] = ()
+    by_id: dict[Any, CompactRow] = field(default_factory=dict)
+    signature: Any = None
+    raw: Haystack = field(default_factory=Haystack)
+    names: Haystack = field(default_factory=Haystack)
+    descriptions: Haystack = field(default_factory=Haystack)
+
+
+class NameCache:
+    def __init__(self) -> None:
+        self.swap_lock = threading.Lock()
+        self.rebuild_lock = threading.Lock()
+        self.snapshot = NameSnapshot()
+        self.ready = False
+        self.checked_at = float("-inf")
+        self.worker: threading.Thread | None = None
+
+    def reset(self) -> None:
+        worker = self.worker
+        if worker is not None:
+            worker.join()
+        with self.swap_lock:
+            self.snapshot = NameSnapshot()
+            self.ready = False
+            self.checked_at = float("-inf")
+            self.worker = None
+
+    def current(self, session: Session) -> NameSnapshot:
+        if self.ready and time.monotonic() - self.checked_at < SIGNATURE_CHECK_SECONDS:
+            return self.snapshot
+        if not self.rebuild_lock.acquire(blocking=False):
+            return self.snapshot
+        try:
+            signature = _name_signature(session)
+            self.checked_at = time.monotonic()
+            if self.ready and signature == self.snapshot.signature:
+                self.rebuild_lock.release()
+                return self.snapshot
+            if self.ready:
+                self.worker = threading.Thread(
+                    target=self.rebuild_and_release, args=(signature,), daemon=True
+                )
+                self.worker.start()
+                return self.snapshot
+            self.swap(_build_snapshot(session, signature))
+        except BaseException:
+            self.rebuild_lock.release()
+            raise
+        self.rebuild_lock.release()
+        return self.snapshot
+
+    def rebuild_and_release(self, signature: Any) -> None:
+        try:
+            with database.SessionLocal() as session:
+                self.swap(_build_snapshot(session, signature))
+        finally:
+            self.rebuild_lock.release()
+
+    def swap(self, snapshot: NameSnapshot) -> None:
+        with self.swap_lock:
+            self.snapshot = snapshot
+            self.ready = True
+
+
+name_cache = NameCache()
+
+
+def _name_signature(session: Session) -> tuple[Any, ...]:
+    return tuple(session.execute(select(func.count(), func.max(Entity.updated_at))).one())
+
+
+def _build_snapshot(session: Session, signature: Any) -> NameSnapshot:
+    rows = []
+    for entity_id, name, description in session.execute(
+        select(Entity.id, Entity.name, Entity.description[DEFAULT_LOCALE].astext)
+        .where(public_condition())
+        .order_by(Entity.catalog_no, Entity.id)
+    ):
+        texts = [text for text in (name or {}).values() if text]
+        names = tuple(_compact(text) for text in texts)
+        rows.append(
+            CompactRow(
+                entity_id,
+                "|".join(text.lower() for text in texts),
+                names,
+                "|".join(names),
+                _compact(description or ""),
+            )
+        )
+    return NameSnapshot(
+        tuple(rows),
+        {row.entity_id: row for row in rows},
+        signature,
+        Haystack.of([row.raw_names for row in rows]),
+        Haystack.of([row.blob for row in rows]),
+        Haystack.of([row.description for row in rows]),
+    )
+
+
+def _common_rows(haystack: Haystack, words: list[str]) -> set[int]:
+    common: set[int] | None = None
+    for word in words:
+        rows = haystack.rows_containing(word)
+        common = rows if common is None else common & rows
+        if not common:
+            return set()
+    return common or set()
+
+
+def _compact_matches(session: Session, words: list[str], query: str) -> list[Any]:
+    snapshot = name_cache.current(session)
+    joined = "".join(words)
+    in_names = _common_rows(snapshot.names, words)
+    in_descriptions = _common_rows(snapshot.descriptions, words)
+    plain = snapshot.raw.rows_containing(query.strip().lower())
+    ranked: list[tuple[int, int]] = []
+    for index in in_names - plain:
+        row = snapshot.rows[index]
+        ranked.append((0 if any(name.startswith(joined) for name in row.names) else 1, index))
+    ranked.extend((2, index) for index in in_descriptions - in_names - plain)
+    ranked.sort()
+    return [snapshot.rows[index].entity_id for _, index in ranked[:COMPACT_MATCH_LIMIT]]
+
+
+def _index_fingerprint(session: Session) -> str:
+    signature = f"{SCHEMA_VERSION}:{_name_signature(session)}"
+    return hashlib.sha1(signature.encode()).hexdigest()
+
+
+def _name_words(text: str) -> str:
+    return " ".join(word for word in _PUNCTUATION_RUN.split(_folded(text)) if word)
+
+
+def _index_documents(session: Session) -> Iterator[dict[str, Any]]:
+    locales = get_settings().locale_list
+    rows = session.execute(
+        select(Entity.id, Entity.kind, Entity.catalog_no, Entity.name, Entity.description)
+        .where(public_condition())
+        .order_by(Entity.catalog_no, Entity.id)
+        .execution_options(yield_per=500)
+    )
+    for entity_id, kind, catalog_no, name, description in rows:
+        texts = list(dict.fromkeys(text for text in (name or {}).values() if text))
+        names = list(dict.fromkeys(_compact(text) for text in texts))
+        document: dict[str, Any] = {
+            "id": str(entity_id),
+            "kind": kind,
+            "exact": names,
+            "blob": "|".join(names),
+            "raw": "|".join(text.lower() for text in texts),
+            "weight": weight_of(catalog_no),
+        }
+        for locale in locales:
+            if (name or {}).get(locale):
+                document[f"n_{locale}"] = _name_words(name[locale])
+                document[f"gn_{locale}"] = _compact(name[locale])
+            text = (description or {}).get(locale) or ""
+            if not text:
+                continue
+            document[f"d_{locale}"] = _name_words(text)
+            if locale in GRAM_LOCALES:
+                document[f"g_{locale}"] = _compact(text)
+        yield document
+
+
+def _index_directory() -> Path:
+    configured = get_settings().search_index_dir
+    return Path(configured) if configured else Path(__file__).resolve().parents[2] / ".search_index"
+
+
+name_index = NameIndex(_index_directory(), _index_fingerprint, _index_documents)
+
+TYPO_SCORE = 4
+TYPO_ONLY_BELOW = 1
+EXTRA_CANDIDATES = 4
+
+
+@dataclass(frozen=True)
+class CompactLookup:
+    ids: list[Any] = field(default_factory=list)
+    rows: dict[Any, CompactRow] = field(default_factory=dict)
+
+
+def _indexed_ids(hits: list[Hit], words: list[str]) -> list[Any]:
+    found = []
+    for hit in hits:
+        if hit.score < DESCRIPTION_SCORE_BELOW or all(word in hit.blob for word in words):
+            found.append(uuid.UUID(hit.entity_id))
+    return found[:COMPACT_MATCH_LIMIT]
+
+
+def _compact_lookup(session: Session, query: str, locale: str = DEFAULT_LOCALE) -> CompactLookup:
+    words = _compact_words(query)
+    if not words:
+        return CompactLookup()
+    hits = name_index.search(session, words, locale, _is_spaceless(query))
+    if hits is not None:
+        return CompactLookup(_indexed_ids(hits, words))
+    if not name_index.failed:
+        return CompactLookup()
+    return CompactLookup(_compact_matches(session, words, query), name_cache.snapshot.by_id)
+
+
+def _is_spaceless(query: str) -> bool:
+    return any(ord(char) > 0x24F for char in query)
+
+
+def _index_words(query: str) -> list[str]:
+    words = [_compact(word) for word in re.split(f"[{PUNCTUATION}]+", query.strip())]
+    kept = [word for word in dict.fromkeys(words) if word][:COMPACT_WORDS]
+    return kept if any(len(word) >= 2 for word in kept) else []
+
+
+def _verified(
+    found: dict[str, list[Hit]], q: str, locale: str, words: list[str]
+) -> dict[str, list[tuple[str, int]]]:
+    verified: dict[str, list[tuple[str, int]]] = {}
+    for kind, hits in found.items():
+        scored = []
+        for hit in hits:
+            raw = hit.raw.split("|")
+            row = CompactRow(None, hit.raw, tuple(hit.blob.split("|")), hit.blob, "")
+            score = _score(
+                {"name": dict(enumerate(raw)), "description": None}, q, locale, row, True
+            )
+            if score == 0 and hit.score < DESCRIPTION_SCORE_BELOW:
+                score = 10
+            if score > 0:
+                scored.append((hit.entity_id, score))
+        scored.sort(key=lambda item: -item[1])
+        if scored:
+            verified[kind] = scored
+    return verified
+
+
+def _search_indexed(
+    session: Session, query: str, locale: str, per_group: int
+) -> dict[str, Any] | None:
+    words = _index_words(query)
+    if not words:
+        return None
+    spaceless = _is_spaceless(query)
+    q = _normalize(query)
+    wanted = per_group + EXTRA_CANDIDATES
+    found = name_index.search_kinds(session, words, locale, spaceless, ENTITY_KINDS, wanted)
+    if found is None:
+        return None
+    candidates = _verified(found, q, locale, words)
+    if sum(len(items) for items in candidates.values()) < TYPO_ONLY_BELOW:
+        typos = name_index.search_kinds(
+            session, words, locale, spaceless, ENTITY_KINDS, wanted, typos=True
+        )
+        for kind, hits in (typos or {}).items():
+            have = {entity_id for entity_id, _ in candidates.get(kind, [])}
+            candidates.setdefault(kind, []).extend(
+                (hit.entity_id, TYPO_SCORE) for hit in hits if hit.entity_id not in have
+            )
+    ids = [uuid.UUID(entity_id) for items in candidates.values() for entity_id, _ in items]
+    public_ids = (
+        {
+            str(entity_id)
+            for entity_id in session.scalars(
+                select(Entity.id).where(
+                    Entity.id == any_(literal(ids, ARRAY(UUID(as_uuid=True)))),
+                    public_condition(),
+                )
+            )
+        }
+        if ids
+        else set()
+    )
+    winners: list[tuple[str, list[tuple[str, int]]]] = []
+    for kind in ENTITY_KINDS:
+        hits = [item for item in candidates.get(kind, []) if item[0] in public_ids][:per_group]
+        if hits:
+            winners.append((kind, hits))
+    groups: list[dict[str, Any]] = []
+    if winners:
+        shown = [uuid.UUID(entity_id) for _, hits in winners for entity_id, _ in hits]
+        entities = list(session.scalars(select(Entity).where(Entity.id.in_(shown))))
+        payloads = {
+            str(entity.id): payload
+            for entity, payload in zip(entities, search_payloads(session, entities), strict=True)
+        }
+        for kind, hits in winners:
+            groups.append(
+                {
+                    "kind": kind,
+                    "results": [
+                        _search_result(payloads[entity_id], locale) for entity_id, _ in hits
+                    ],
+                    "best": hits[0][1],
+                }
+            )
+        groups.sort(key=lambda g: -g["best"])
+    return {
+        "query": query,
+        "locale": locale,
+        "total": sum(len(g["results"]) for g in groups),
+        "groups": [{"kind": g["kind"], "results": g["results"]} for g in groups],
+    }
+
+
+def _any_name_like(pattern: str, lookup: CompactLookup | None = None) -> Any:
+    raw = or_(
         *(
             Entity.name[locale].astext.ilike(pattern, escape="\\")
             for locale in get_settings().locale_list
         )
     )
+    found = lookup.ids if lookup else []
+    if not found:
+        return raw
+    return or_(raw, Entity.id == any_(literal(found, ARRAY(UUID(as_uuid=True)))))
 
 
 def _name_in(locale: str) -> Any:
@@ -103,7 +529,7 @@ def list_entities(
         typed = {name for name in _typed_section_names(session) if slugify(name) == section}
         query = query.where(Entity.game["section"].astext.in_(sorted(typed)))
     if q and q.strip():
-        query = query.where(_any_name_like(_like(q.strip())))
+        query = query.where(_any_name_like(_like(q.strip()), _compact_lookup(session, q, locale)))
     if sort == "name":
         query = query.order_by(func.lower(_name_in(locale)), Entity.catalog_no)
     else:
@@ -264,7 +690,13 @@ def _localize(text: dict[str, str] | None, locale: str) -> str:
     return text.get(locale) or text.get(DEFAULT_LOCALE) or next(iter(text.values()), "")
 
 
-def _score(payload: dict[str, Any], q: str, locale: str) -> int:
+def _score(
+    payload: dict[str, Any],
+    q: str,
+    locale: str,
+    cached: CompactRow | None = None,
+    looked_up: bool = False,
+) -> int:
     names = [_normalize(name) for name in (payload["name"] or {}).values() if name]
     if any(n == q for n in names):
         return 100
@@ -274,6 +706,35 @@ def _score(payload: dict[str, Any], q: str, locale: str) -> int:
         return 60
     if any(q in n for n in names):
         return 40
+    words = _compact_words(q)
+    joined = "".join(words)
+    if joined and (cached or not looked_up):
+        compact = cached.names if cached else [_compact(name) for name in names]
+        best = 0
+        for name in compact:
+            if name == joined:
+                return 100
+            if name.startswith(joined):
+                best = 80
+            elif best < 40 and joined in name:
+                best = 40
+            elif best < 35 and len(words) > 1 and all(word in name for word in words):
+                best = 35
+        if best:
+            return best
+        if cached:
+            descriptions = [cached.description]
+            local = (payload["description"] or {}).get(locale)
+            if locale != DEFAULT_LOCALE and local:
+                descriptions.append(_compact(local))
+        else:
+            texts = (
+                _localize(payload["description"], locale),
+                _localize(payload["description"], DEFAULT_LOCALE),
+            )
+            descriptions = [_compact(text) for text in texts if text]
+        if any(all(word in text for word in words) for text in descriptions):
+            return 10
     spaceless = any(ord(char) > 0x24F for char in q)
     if len(q) >= (2 if spaceless else 3):
         description = _normalize(_localize(payload["description"], locale))
@@ -303,12 +764,19 @@ def _number_filter(q: str) -> tuple[Any, Any, str] | None:
 
 
 def search(session: Session, query: str, locale: str, per_group: int = 5) -> dict[str, Any]:
+    typed = query
+    query = plain_query(typed)
     q = _normalize(query)
+    if q and not _number_filter(q):
+        indexed = _search_indexed(session, query, locale, per_group)
+        if indexed is not None:
+            return {**indexed, "query": typed}
     groups: list[dict[str, Any]] = []
     matched_by: dict[str, str] = {}
     if q:
         pattern = _like(query.strip())
-        in_name = _any_name_like(pattern)
+        lookup = _compact_lookup(session, query, locale)
+        in_name = _any_name_like(pattern, lookup)
         by_number = _number_filter(q)
         by_name = or_(
             in_name,
@@ -340,13 +808,20 @@ def search(session: Session, query: str, locale: str, per_group: int = 5) -> dic
             .order_by(*order)
             .limit(SEARCH_CANDIDATES)
         )
+        cached = lookup.rows
         ranked: dict[str, list[tuple[Any, int]]] = {}
         for entity_id, kind, name, description, exact, prefix in rows:
             if exact and by_number:
                 matched_by[entity_id] = by_number[2]
                 score = NUMBER_EXACT_SCORE
             else:
-                score = _score({"name": name, "description": description}, q, locale)
+                score = _score(
+                    {"name": name, "description": description},
+                    q,
+                    locale,
+                    cached.get(entity_id),
+                    True,
+                )
                 if score == 0 and prefix and by_number:
                     matched_by[entity_id] = by_number[2]
                     score = ID_PREFIX_SCORE
@@ -374,7 +849,7 @@ def search(session: Session, query: str, locale: str, per_group: int = 5) -> dic
             )
         groups.sort(key=lambda g: -g["best"])
     return {
-        "query": query,
+        "query": typed,
         "locale": locale,
         "total": sum(len(g["results"]) for g in groups),
         "groups": [{"kind": g["kind"], "results": g["results"]} for g in groups],
@@ -427,6 +902,7 @@ class _SearchIndex:
     rows: list[dict[str, Any]]
     entries: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     bodies: dict[str, bytes] = field(default_factory=dict)
+    names_body: bytes | None = None
 
 
 _search_index: _SearchIndex | None = None
@@ -521,6 +997,29 @@ def search_index_body(session: Session, locale: str) -> bytes:
             entries, ensure_ascii=False, allow_nan=False, separators=(",", ":")
         ).encode()
     return body
+
+
+def _own_names(names: dict[str, str]) -> dict[str, str]:
+    english = names.get(DEFAULT_LOCALE)
+    return {
+        code: text
+        for code, text in names.items()
+        if text and (code == DEFAULT_LOCALE or text != english)
+    }
+
+
+def name_index_body(session: Session) -> bytes:
+    index = _current_index(session)
+    if index.names_body is None:
+        compact = [
+            [row["kind"], row["slug"], _own_names(row["name"])]
+            for row in index.rows
+            if row["kind"] != COMMUNITY_PAGE
+        ]
+        index.names_body = json.dumps(
+            compact, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+        ).encode()
+    return index.names_body
 
 
 ICON_TABLE = "icons"

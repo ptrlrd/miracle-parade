@@ -34,6 +34,8 @@ export function MarketShareCard({
   recipe,
   heading = true,
   photoControls,
+  dress,
+  stage = false,
 }: {
   name: string;
   cardPath: (format: MarketCardFormat) => string;
@@ -44,6 +46,8 @@ export function MarketShareCard({
   recipe?: PhotoRecipe | null;
   heading?: boolean;
   photoControls?: ReactNode;
+  dress?: ReactNode;
+  stage?: boolean;
   uid: { available: boolean; shown: boolean; missing?: string; onChange: (shown: boolean) => Promise<boolean> } | null;
   shape?: { value: MarketCardFormat; onChange: (shape: MarketCardFormat) => Promise<boolean> };
   theme?: { value: CardThemeId; onChange: (theme: CardThemeId) => Promise<SaveOutcome> };
@@ -69,10 +73,15 @@ export function MarketShareCard({
     });
     themeSaver.current(next);
   }
-  const [saving, setSaving] = useState(false);
-  const [uidFailed, setUidFailed] = useState(false);
+  const [uidChoice, setUidChoice] = useState<LatestSaverState<boolean>>({ shown: null, failed: false });
+  const uidRef = useRef(uid);
+  useEffect(() => {
+    uidRef.current = uid;
+  });
+  const uidSaver = useRef<((next: boolean) => void) | null>(null);
+  const uidFailed = uidChoice.failed;
   const version = photo ? `-${encodeURIComponent(photo.split("/").pop() ?? "")}` : "";
-  const path = `${cardPath(format)}?t=${encodeURIComponent(stamp)}${uid?.shown ? "-uid" : ""}${version}${kind === "minimal" ? "-min" : ""}`;
+  const path = `${cardPath(format)}?t=${encodeURIComponent(stamp)}${(uidChoice.shown ?? uid?.shown) ? "-uid" : ""}${version}${kind === "minimal" ? "-min" : ""}`;
   const [done, setDone] = useState<Done>(null);
   const [failed, setFailed] = useState<Failed>(null);
   const [broken, setBroken] = useState(false);
@@ -88,13 +97,13 @@ export function MarketShareCard({
     return () => window.clearTimeout(timer);
   }, [done]);
 
-  async function changeUid(shown: boolean) {
-    if (!uid) return;
-    setSaving(true);
-    setUidFailed(false);
-    const saved = await uid.onChange(shown);
-    setUidFailed(!saved);
-    setSaving(false);
+  function changeUid(shown: boolean) {
+    uidSaver.current ??= createLatestSaver<boolean>({
+      saved: () => uidRef.current?.shown ?? false,
+      save: async (value) => ((await uidRef.current?.onChange(value)) ? "saved" : "failed"),
+      notify: setUidChoice,
+    });
+    uidSaver.current(shown);
   }
 
   async function changeShape(next: MarketCardFormat) {
@@ -135,8 +144,8 @@ export function MarketShareCard({
   const problem = failed === "image" ? t("copyFailed") : failed === "link" ? t("linkFailed") : "";
   const button = cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11!");
 
-  return (
-    <div className="flex flex-col gap-2">
+  const top = (
+    <>
       {heading && <p className="text-small font-bold">{t("title")}</p>}
       <p className="text-fine text-muted">{t("lead")}</p>
       {kind === "passport" && (
@@ -178,9 +187,13 @@ export function MarketShareCard({
           )}
         </>
       )}
+    </>
+  );
+  const picture = (
       <div
+        id="passport-card"
         className={cn(
-          "relative w-full overflow-hidden rounded-tile border border-line bg-panel",
+          "relative w-full scroll-mt-24 overflow-hidden rounded-tile border border-line bg-panel",
           format === "wide" ? "aspect-[1200/630] max-w-[34rem]" : "aspect-[1080/1350] max-w-[22rem]",
         )}
       >
@@ -199,6 +212,9 @@ export function MarketShareCard({
           />
         )}
       </div>
+  );
+  const bottom = (
+    <>
       {photoControls}
       {photoControls === undefined && uid !== null && (
         <PassportPhoto photo={photo} onChange={onPhotoChange} recipe={recipe} />
@@ -216,9 +232,9 @@ export function MarketShareCard({
           <label className="flex min-h-11 items-center gap-2 text-small font-bold">
             <input
               type="checkbox"
-              checked={uid.shown}
-              disabled={(!uid.available && !uid.shown) || saving}
-              onChange={(event) => void changeUid(event.target.checked)}
+              checked={uidChoice.shown ?? uid.shown}
+              disabled={!uid.available && !uid.shown}
+              onChange={(event) => changeUid(event.target.checked)}
               className="size-4 accent-[var(--action)]"
             />
             {t("showUid")}
@@ -258,6 +274,27 @@ export function MarketShareCard({
       <p role="status" className="min-h-5 text-fine font-bold">
         {problem || status}
       </p>
+    </>
+  );
+
+  if (stage) {
+    return (
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:items-start lg:gap-8">
+        {picture}
+        <div className="flex min-w-0 flex-col gap-2">
+          {dress}
+          {top}
+          {bottom}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-2">
+      {top}
+      {picture}
+      {dress}
+      {bottom}
     </div>
   );
 }

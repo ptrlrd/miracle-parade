@@ -3,7 +3,15 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse, Response
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictBool,
+    StrictInt,
+    field_validator,
+    model_validator,
+)
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -13,6 +21,7 @@ from app.deps import (
     SESSION_COOKIE,
     Principal,
     check_csrf,
+    read_limiter,
     require_principal,
     write_limiter,
 )
@@ -21,7 +30,7 @@ from app.kinds import ENTITY_KINDS
 from app.models import PushSubscription
 from app.security import new_token, same, sign_oauth_state, sign_session, unsign_oauth_state
 from app.services import auth as auth_service
-from app.services import friends, players, push
+from app.services import friends, players, push, stars
 from app.services.editing import Invalid
 
 router = APIRouter(prefix="/api", tags=["auth"])
@@ -155,6 +164,13 @@ class PlanetIn(BaseModel):
     def _trimmed(cls, value: str) -> str:
         return value.strip()
 
+    @field_validator("found", mode="before")
+    @classmethod
+    def _few_enough(cls, value: Any) -> Any:
+        if isinstance(value, dict) and len(value) > MAX_FOUND:
+            raise ValueError("Too many entries.")
+        return value
+
     @field_validator("found")
     @classmethod
     def _known_kinds(cls, value: dict[str, str] | None) -> dict[str, str] | None:
@@ -178,6 +194,13 @@ class FoundChangesIn(BaseModel):
     add: dict[str, str] = Field(default_factory=dict)
     remove: list[str] = Field(default_factory=list)
 
+    @model_validator(mode="before")
+    @classmethod
+    def _few_changes(cls, data: Any) -> Any:
+        if isinstance(data, dict) and _count(data, "add", "remove") > MAX_FOUND_CHANGES:
+            raise ValueError("Too many changes at once.")
+        return data
+
     @field_validator("add")
     @classmethod
     def _known_adds(cls, value: dict[str, str]) -> dict[str, str]:
@@ -192,6 +215,46 @@ class FoundChangesIn(BaseModel):
         return value
 
 
+def _count(data: dict[str, Any], *names: str) -> int:
+    return sum(len(data[name]) for name in names if isinstance(data.get(name), dict | list))
+
+
+STAR_ENTRY = re.compile(r"([a-z-]+)\.[A-Za-z0-9._-]+", re.ASCII)
+
+
+def _star_entry_ok(entry: str) -> bool:
+    found = STAR_ENTRY.fullmatch(entry)
+    return found is not None and len(entry) <= MAX_ID and found.group(1) in ENTITY_KINDS
+
+
+class StarLevelIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    level: StrictInt = Field(ge=0, le=stars.MAX_STARS)
+    radiant: StrictBool = False
+
+
+class StarChangesIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    set: dict[str, StarLevelIn] = Field(default_factory=dict)
+    merge: dict[str, StarLevelIn] = Field(default_factory=dict)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _few_changes(cls, data: Any) -> Any:
+        if isinstance(data, dict) and _count(data, "set", "merge") > stars.MAX_STAR_CHANGES:
+            raise ValueError("Too many changes at once.")
+        return data
+
+    @field_validator("set", "merge")
+    @classmethod
+    def _short_ids(cls, value: dict[str, StarLevelIn]) -> dict[str, StarLevelIn]:
+        if not all(_star_entry_ok(entry) for entry in value):
+            raise ValueError("Unknown entry.")
+        return value
+
+
 def _planet(stored: dict[str, Any]) -> dict[str, Any]:
     profile = {
         "name": stored.get("name", ""),
@@ -199,6 +262,9 @@ def _planet(stored: dict[str, Any]) -> dict[str, Any]:
         "found": stored.get("found", {}),
         "daily": {"day": "", "done": [], "custom": [], **(stored.get("daily") or {})},
     }
+    marked = stars.stored(stored)
+    if marked:
+        profile["stars"] = marked
     character = stored.get("character")
     choices = {key: character[key] for key in CHARACTER_CHOICES if (character or {}).get(key)}
     if character and (character.get("pieces") or choices):
@@ -317,7 +383,10 @@ def me(principal: Principal = Depends(require_principal)) -> dict[str, Any]:
 
 @router.get("/auth/planet")
 def planet(principal: Principal = Depends(require_principal)) -> dict[str, Any]:
-    return _planet(principal.user.planet or {})
+    read_limiter.check(
+        f"planet-read:{principal.user.id}", get_settings().read_rate_limit_per_minute
+    )
+    return {"user": str(principal.user.id), **_planet(principal.user.planet or {})}
 
 
 @router.post("/auth/planet")
@@ -334,6 +403,7 @@ def save_planet(
     planet = {
         **body.model_dump(exclude={"character", "player"}),
         "found": stored.get("found", {}) if body.found is None else body.found,
+        **({"stars": stored["stars"]} if stored.get("stars") else {}),
         "character": (
             body.character.model_dump(exclude_none=True)
             if body.character
@@ -374,6 +444,31 @@ def change_found(
     principal.user.planet = {**stored, "found": found}
     db.commit()
     return {"found": found}
+
+
+@router.post("/auth/planet/stars")
+def change_stars(
+    body: StarChangesIn,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    check_csrf(request, principal)
+    write_limiter.check(f"planet:{principal.user.id}", get_settings().write_rate_limit_per_minute)
+    if len(body.set) + len(body.merge) > stars.MAX_STAR_CHANGES:
+        raise HTTPException(422, "Too many changes at once.")
+    db.refresh(principal.user, with_for_update=True)
+    stored = dict(principal.user.planet or {})
+    marked = stars.changed(
+        stars.stored(stored),
+        {entry: stars.clean(value.model_dump()) or {} for entry, value in body.set.items()},
+        {entry: stars.clean(value.model_dump()) or {} for entry, value in body.merge.items()},
+    )
+    if len(marked) > stars.MAX_STAR_ENTRIES:
+        raise HTTPException(422, "Too many entries.")
+    principal.user.planet = {**stored, "stars": marked}
+    db.commit()
+    return {"stars": marked}
 
 
 MAX_DEVICES = 10

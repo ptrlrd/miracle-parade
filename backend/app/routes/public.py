@@ -1,4 +1,4 @@
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from fastapi.responses import RedirectResponse, Response
@@ -15,6 +15,7 @@ from app.services import datatables, dishes, public, retrieval
 from app.services import news as news_service
 from app.services import social as social_service
 from app.services import tags as tags_service
+from app.services.search_text import TypedQuery
 
 router = APIRouter(tags=["public"])
 
@@ -130,6 +131,16 @@ def entities(
 
 
 @router.get(
+    "/name-index",
+    description="Every public entry's slug and its name in each language, in a compact form "
+    "used to send a guessed address to the page it was meant for.",
+    response_model=list[list[Any]],
+)
+def name_index(db: Session = Depends(get_session)) -> Response:
+    return Response(public.name_index_body(db), media_type="application/json")
+
+
+@router.get(
     "/search-index",
     description="Every public entry in one language, in a compact form meant for searching "
     "in the browser: name, English name when it differs, a short description and its art.",
@@ -160,7 +171,7 @@ def icons(
     "text and a score. An empty list means the site does not cover the question.",
 )
 def retrieve(
-    q: str = Query("", max_length=retrieval.QUESTION_MAX),
+    q: Annotated[TypedQuery, Query(max_length=retrieval.QUESTION_MAX)] = "",
     lang: str | None = None,
     limit: int = Query(retrieval.MAX_CHUNKS, ge=1, le=12),
     db: Session = Depends(get_session),
@@ -174,7 +185,7 @@ def retrieve(
 
 @router.get("/search")
 def search(
-    q: str = Query("", max_length=80),
+    q: Annotated[TypedQuery, Query(max_length=80)] = "",
     lang: str | None = None,
     limit: int = Query(5, ge=1, le=20),
     langs: str | None = LANGS,
@@ -334,7 +345,7 @@ def dataset(key: str, langs: str | None = LANGS, db: Session = Depends(get_sessi
 def list_entities(
     kind: str,
     request: Request,
-    q: str | None = Query(None, max_length=80),
+    q: Annotated[TypedQuery | None, Query(max_length=80)] = None,
     locale: str | None = None,
     category: str | None = Query(None, max_length=40),
     section: str | None = Query(
@@ -394,6 +405,8 @@ def get_entity(
     db: Session = Depends(get_session),
 ):
     entity = public.get_entity(db, _kind(kind), slug)
+    if entity is not None:
+        entity = dishes.with_derived_cooks(db, entity)
     if entity is not None:
         metrics.entity_views.labels(kind=kind, surface=metrics.surface(request.url.path)).inc()
     if entity is None:

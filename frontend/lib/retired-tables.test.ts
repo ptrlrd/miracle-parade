@@ -14,7 +14,13 @@ const FRONTEND = process.cwd();
 const BACKEND = join(FRONTEND, "..", "backend");
 const SKIPPED_DIRS = new Set(["node_modules", ".next", "out", "coverage", ".git", "test-results"]);
 const SCANNED = /\.(ts|tsx|json|md|txt|css|mjs)$/;
-const SELF = new Set(["lib/retired-tables.test.ts", "lib/retired-rules.ts", "lib/sitemap-timestamps.test.ts"]);
+const SELF = new Set([
+  "lib/retired-tables.test.ts",
+  "lib/retired-rules.ts",
+  "lib/guessed-routes.ts",
+  "lib/guessed-routes.test.ts",
+  "lib/sitemap-timestamps.test.ts",
+]);
 
 function redirectFor(url: string): string | null {
   const [path, query] = url.split("?");

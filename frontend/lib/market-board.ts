@@ -5,7 +5,7 @@ import { serverTime } from "@/lib/event-clock";
 import { FRIEND_NAME_MAX, readStarCode, starCodeError, textError, tidyText } from "@/lib/friend-card";
 import { localize } from "@/lib/localize";
 import { matchNames, type NamedEntry } from "@/lib/profit";
-import { normalizeQuery } from "@/lib/search-index";
+import { compactText, normalizeQuery } from "@/lib/search-index";
 import { shelfTitle } from "@/lib/shop-stock";
 import type { EntityKind, Localized } from "@/types/game-data";
 
@@ -542,7 +542,8 @@ export function buildMarketSearch(input: {
   const add = (item: MarketHit, english: string | undefined) => {
     const key = `${item.view}:${item.id}`;
     if (!entries.has(key)) {
-      entries.set(key, { item, name: normalizeQuery(`${item.name} ${english ?? ""}`) });
+      const both = `${item.name} ${english ?? ""}`;
+      entries.set(key, { item, name: normalizeQuery(both), compact: compactText(both) });
     }
   };
   for (const crop of input.crops) {

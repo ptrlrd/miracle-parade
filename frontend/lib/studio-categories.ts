@@ -67,3 +67,25 @@ export function placeOfSlot(manifest: CharacterManifest, slot: string): SlotPlac
 export function placeOrSets(manifest: CharacterManifest, slot: string): SlotPlace {
   return placeOfSlot(manifest, slot) ?? { category: "sets", slot: "" };
 }
+
+export interface CategoryRules {
+  appearance: boolean;
+  hideEmpty: boolean;
+}
+
+export function visibleCategories(manifest: CharacterManifest, rules: CategoryRules): StudioCategory[] {
+  const slotsWithPieces = new Set(
+    Object.values(manifest.pieces)
+      .filter((piece) => !piece.starter)
+      .map((piece) => piece.slot),
+  );
+  return STUDIO_CATEGORIES.filter((category) => {
+    if (category === "appearance" && !rules.appearance) return false;
+    if (!rules.hideEmpty) return true;
+    if (category === "sets") return manifest.sets.length > 0;
+    if (category === "appearance") {
+      return manifest.skins.length > 0 || [...STYLE_SLOTS].some((slot) => slotsWithPieces.has(slot));
+    }
+    return slotsOfCategory(manifest, category).some((slot) => slotsWithPieces.has(slot));
+  });
+}

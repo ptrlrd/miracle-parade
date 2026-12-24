@@ -149,7 +149,7 @@ export interface BrowseListing {
 
 export type BrowseViewMode = "grid" | "list";
 
-export type FoundFilter = "all" | "yes" | "no";
+export type FoundFilter = "all" | "yes" | "no" | "notThree";
 
 export type HourFilter = number | "now" | null;
 

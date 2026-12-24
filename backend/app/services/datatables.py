@@ -11,6 +11,7 @@ from app.serialize import public_condition
 from app.services import dishes
 from app.services import news as news_service
 from app.services.code_feed import MEMORY as CODE_FEED_MEMORY
+from app.services.search_text import plain_query
 
 DEFAULT_LOCALE = "eng"
 PRIVATE_DATASETS = frozenset({CODE_FEED_MEMORY, news_service.SYNC_MEMORY, "vignettes-held"})
@@ -342,7 +343,7 @@ def _label(row: dict[str, Any], columns: list[dict[str, Any]], locale: str) -> s
 def search(
     session: Session, query: str, locale: str, limit: int = MAX_HITS
 ) -> list[dict[str, Any]]:
-    q = " ".join(query.lower().split())
+    q = plain_query(query).lower()
     if len(q) < 2:
         return []
     starts: list[dict[str, Any]] = []

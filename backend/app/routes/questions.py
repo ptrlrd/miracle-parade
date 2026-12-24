@@ -1,5 +1,5 @@
 import uuid
-from typing import Any
+from typing import Annotated, Any
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
@@ -16,6 +16,7 @@ from app.deps import (
 )
 from app.services import notify, questions
 from app.services.editing import Actor
+from app.services.search_text import TypedQuery
 
 router = APIRouter(prefix="/api/editor/questions", tags=["questions"])
 
@@ -53,7 +54,7 @@ def _limit_posts(actor: Actor, kind: str, per_day: int) -> None:
 )
 def listing(
     request: Request,
-    q: str | None = Query(None, max_length=120),
+    q: Annotated[TypedQuery | None, Query(max_length=120)] = None,
     offset: int = Query(0, ge=0, le=5000),
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:

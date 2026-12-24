@@ -10,6 +10,7 @@ import { Notice } from "@/app/components/contribute/shared";
 import { announcePlanetSaved } from "@/app/components/account/planet-saved";
 import { usePlayer } from "@/app/components/account/player-store";
 import { editorApi } from "@/lib/editor-api";
+import { canPickEntry, pickableRefs } from "@/lib/neighbor-picture";
 import { NEIGHBORS_MAX, withPiece } from "@/lib/profile-details";
 
 const NEIGHBOR_KINDS = ["neighbor"] as const;
@@ -24,7 +25,7 @@ export function BestFriendsField({ staged = null, unsaved = false }: { staged?: 
   const inFlight = useRef(false);
   if (social.status !== "ready") return null;
   const saved = social.me.profile?.neighbors ?? [];
-  const friends = staged ?? saved;
+  const friends = pickableRefs(staged ?? saved, index);
   const needsName = !social.me.profile && !player.name;
 
   async function save(next: string[]) {
@@ -69,6 +70,7 @@ export function BestFriendsField({ staged = null, unsaved = false }: { staged?: 
           label={t("find")}
           placeholder={t("placeholder")}
           exclude={friends}
+          only={canPickEntry}
           invalid={false}
           disabled={busy}
           onAdd={(ref) => void save(withPiece(friends, ref, NEIGHBORS_MAX))}

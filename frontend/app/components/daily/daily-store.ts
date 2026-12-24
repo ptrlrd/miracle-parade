@@ -22,16 +22,20 @@ function strings(value: unknown, limit: number): string[] {
   return value.filter((item): item is string => typeof item === "string" && item !== "").slice(0, limit);
 }
 
+export function asDaily(value: unknown): DailyState {
+  if (!value || typeof value !== "object") return EMPTY;
+  const data = value as Partial<DailyState>;
+  return {
+    day: typeof data.day === "string" ? data.day : "",
+    done: strings(data.done, 80),
+    custom: strings(data.custom, MAX_CUSTOM),
+  };
+}
+
 export function parseDaily(raw: string | null): DailyState {
   if (!raw) return EMPTY;
   try {
-    const data = JSON.parse(raw) as Partial<DailyState> | null;
-    if (!data || typeof data !== "object") return EMPTY;
-    return {
-      day: typeof data.day === "string" ? data.day : "",
-      done: strings(data.done, 80),
-      custom: strings(data.custom, MAX_CUSTOM),
-    };
+    return asDaily(JSON.parse(raw));
   } catch {
     return EMPTY;
   }

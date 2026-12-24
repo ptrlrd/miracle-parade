@@ -44,7 +44,7 @@ function Choice<T extends string>({
 }
 
 export function StudioSettings({ onClose }: { onClose: () => void }) {
-  const { prefs } = useStudio();
+  const { prefs, policy } = useStudio();
   const { t } = useStudioNames();
   return (
     <StudioDialog title={t("settings.title")} onClose={onClose}>
@@ -59,15 +59,17 @@ export function StudioSettings({ onClose }: { onClose: () => void }) {
         value={prefs.quality}
         onChange={(quality) => updatePrefs({ quality })}
       />
-      <Choice<SetFeatures>
-        legend={t("settings.setFeatures")}
-        options={[
-          { id: "set", label: t("settings.setFeaturesSet") },
-          { id: "mine", label: t("settings.setFeaturesMine") },
-        ]}
-        value={prefs.setFeatures}
-        onChange={(setFeatures) => updatePrefs({ setFeatures })}
-      />
+      {policy.appearance && (
+        <Choice<SetFeatures>
+          legend={t("settings.setFeatures")}
+          options={[
+            { id: "set", label: t("settings.setFeaturesSet") },
+            { id: "mine", label: t("settings.setFeaturesMine") },
+          ]}
+          value={prefs.setFeatures}
+          onChange={(setFeatures) => updatePrefs({ setFeatures })}
+        />
+      )}
     </StudioDialog>
   );
 }

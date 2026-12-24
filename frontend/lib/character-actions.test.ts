@@ -71,6 +71,8 @@ function piece(id: number, attach: string | null = null): CharacterPiece {
     cover: {},
     parts: {},
     recolor: null,
+    fit: null,
+    starter: false,
   };
 }
 

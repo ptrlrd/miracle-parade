@@ -31,6 +31,8 @@ export function ShareDialog({
   pieces,
   snapshot,
   backdrop,
+  minicorner = true,
+  neighborName = null,
   onClose,
 }: {
   title: string;
@@ -38,20 +40,32 @@ export function ShareDialog({
   pieces: CardPiece[];
   snapshot: () => string | null;
   backdrop: RefObject<HTMLElement | null>;
+  minicorner?: boolean;
+  neighborName?: string | null;
   onClose: () => void;
 }) {
   const { t } = useStudioNames();
   const id = useId();
   const count = pieces.length;
-  const lookCode = lookCodeFrom(url);
-  const [post, setPost] = useState(() => t("share.post", { name: title, count, url }));
+  const lookCode = minicorner ? lookCodeFrom(url) : null;
+  const [post, setPost] = useState(() =>
+    neighborName === null
+      ? t("share.post", { name: title, count, url })
+      : count > 0
+        ? t("dress.sharePostCount", { name: neighborName, count, url })
+        : t("dress.sharePost", { name: neighborName, url }),
+  );
   const [card, setCard] = useState<{ blob: Blob; src: string } | null>(null);
   const [done, setDone] = useState<Done>(null);
   const [failed, setFailed] = useState<Failed>(null);
   const [abilities] = useState(() => ({ image: canCopyImage(), apps: canShareApps() }));
   const links = useMemo(
-    () => shareLinks({ url, text: post, title: t("share.redditTitle", { name: title }) }),
-    [url, post, title, t],
+    () => shareLinks({
+        url,
+        text: post,
+        title: neighborName === null ? t("share.redditTitle", { name: title }) : t("dress.shareReddit", { name: neighborName }),
+      }),
+    [url, post, title, neighborName, t],
   );
 
   useEffect(() => {
@@ -61,7 +75,7 @@ export function ShareDialog({
     void drawShareCard({
       snapshot: picture,
       title,
-      countLabel: t("share.cardPieces", { count }),
+      countLabel: neighborName !== null && count === 0 ? "" : t("share.cardPieces", { count }),
       pieces,
       wordmark: WORDMARK,
       backdrop: backdrop.current,
@@ -177,7 +191,7 @@ export function ShareDialog({
               </ShareButton>
             )}
           </div>
-          <p className="mt-3 text-fine text-muted">{t("share.includesCharacter")}</p>
+          <p className="mt-3 text-fine text-muted">{neighborName === null ? t("share.includesCharacter") : t("dress.shareIncludes", { name: neighborName })}</p>
         </div>
         <div className="flex min-w-0 flex-col gap-3">
           <div>

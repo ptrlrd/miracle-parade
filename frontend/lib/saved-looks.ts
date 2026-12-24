@@ -87,3 +87,9 @@ export function removeSavedLook(looks: readonly SavedLook[], id: string): SavedL
 export function newLookId(now: number, random: number): string {
   return `${now.toString(36)}-${Math.floor(random * 36 ** 6).toString(36)}`;
 }
+
+export const CHARACTER_LOOKS_PREFIX = "mp-studio-looks-n-";
+
+export function savedLooksKeyFor(slug: string | null): string {
+  return slug ? `${CHARACTER_LOOKS_PREFIX}${slug}` : SAVED_LOOKS_KEY;
+}

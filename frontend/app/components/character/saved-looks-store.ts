@@ -1,36 +1,30 @@
 import { useSyncExternalStore } from "react";
-import {
-  parseSavedLooks,
-  SAVED_LOOKS_KEY,
-  serializeSavedLooks,
-  type SavedLook,
-} from "@/lib/saved-looks";
+import { parseSavedLooks, serializeSavedLooks, type SavedLook } from "@/lib/saved-looks";
 
 const EVENT = "mp-studio-looks-change";
 const NONE: SavedLook[] = [];
 
-let cachedRaw: string | null | undefined;
-let cached: SavedLook[] = NONE;
+const cache = new Map<string, { raw: string | null; looks: SavedLook[] }>();
 
-export function readSavedLooks(): SavedLook[] {
+export function readSavedLooks(key: string): SavedLook[] {
   let raw: string | null;
   try {
-    raw = window.localStorage.getItem(SAVED_LOOKS_KEY);
+    raw = window.localStorage.getItem(key);
   } catch {
-    return cached;
+    return cache.get(key)?.looks ?? NONE;
   }
-  if (raw !== cachedRaw) {
-    cachedRaw = raw;
-    cached = parseSavedLooks(raw);
-  }
-  return cached;
+  const known = cache.get(key);
+  if (known && known.raw === raw) return known.looks;
+  const looks = parseSavedLooks(raw);
+  cache.set(key, { raw, looks });
+  return looks;
 }
 
-export function writeSavedLooks(looks: readonly SavedLook[]): boolean {
+export function writeSavedLooks(looks: readonly SavedLook[], key: string): boolean {
   const raw = serializeSavedLooks(looks);
   try {
-    if (looks.length > 0) window.localStorage.setItem(SAVED_LOOKS_KEY, raw);
-    else window.localStorage.removeItem(SAVED_LOOKS_KEY);
+    if (looks.length > 0) window.localStorage.setItem(key, raw);
+    else window.localStorage.removeItem(key);
   } catch {
     return false;
   }
@@ -47,6 +41,10 @@ function subscribe(onChange: () => void): () => void {
   };
 }
 
-export function useSavedLooks(): SavedLook[] {
-  return useSyncExternalStore(subscribe, readSavedLooks, () => NONE);
+export function useSavedLooks(key: string): SavedLook[] {
+  return useSyncExternalStore(
+    subscribe,
+    () => readSavedLooks(key),
+    () => NONE,
+  );
 }

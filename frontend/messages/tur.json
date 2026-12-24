@@ -104,6 +104,12 @@
     },
     "title": "Hesabın",
     "signIn": "Oturum aç",
+    "unsaved": "Son değişikliklerin henüz kaydedilmedi. Tekrar çevrimiçi olduğunda göndereceğiz.",
+    "unsavedStopped": "Son değişikliklerin kaydedilmedi. Tekrar denemek için sayfayı yenile.",
+    "unsavedSignedOut": "Son değişikliklerin kaydedilmeden oturumun kapandı. Kaydetmek için bu tarayıcıda tekrar giriş yap.",
+    "unsavedRefused": "Son değişikliklerinin bir kısmı kaydedilemedi ve geri alındı.",
+    "unsavedProfile": "Son profil değişikliğin kaydedilmedi.",
+    "unsavedClose": "Kapat",
     "yours": "Hesabın, {name} olarak oturum açıldı",
     "open": "Oturum aç veya hesabını görüntüle",
     "lead": "Discord üzerinden tek bir hesap. Ayrıca kayıt olmak gerekmez: ilk kez oturum açtığında hesabın oluşturulur. Gezegenini, komşularını ve bulduklarını takip etmek için bir hesaba ihtiyacın var.",
@@ -762,6 +768,7 @@
     "home": "Ana sayfaya dön",
     "search": "Vikide ara",
     "waysOut": "Ya da bunlardan birini dene",
+    "didYouMean": "Bunlardan birini mi aradınız?",
     "blueprints": "Minik Köşe'ye dön"
   },
   "stubs": {
@@ -977,6 +984,7 @@
     "viewLine": "Gezegenciğe göre",
     "foundYes": "Bulundu",
     "foundNo": "Bulunmadı",
+    "foundNotThree": "Henüz 3 yıldız değil",
     "moreOptions": "{count} tane daha",
     "fewerOptions": "Daha az göster",
     "stationEmpty": "Burada henüz kayıt yok",
@@ -1130,7 +1138,8 @@
     "requestOption": {
       "potted": "Saksı bitkisi istekleri",
       "table": "Masa istekleri"
-    }
+    },
+    "findLoading": "Tarayıcın hepsini arayabilsin diye tüm girdiler yükleniyor."
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1396,7 +1405,15 @@
     "markFound": "Bulundu olarak işaretle: {name}",
     "unmarkFound": "{name} bulundu olarak işaretli. İşareti kaldır",
     "foundLabel": "bulundu",
+    "threeStarsTally": "{found} içinden {count} tanesi 3 yıldızlı",
     "planned": "Planlandı"
+  },
+  "stars": {
+    "group": "{name} için yıldız ve Işıltılı",
+    "level": "{count} yıldız",
+    "radiant": "Işıltılı",
+    "none": "Yıldız yok",
+    "cycle": "{name}: {current}. {next} yapmak için dokunun"
   },
   "editor": {
     "title": "Katkıda bulun",
@@ -2470,7 +2487,6 @@
       "map": "Harita"
     },
     "chartNote": "Bölgenin bir yıldız haritası, gerçek bir harita değil: oyun adacıkları her yolculukta rastgele yerleştirir. Üzerinde ne olduğunu görmek için bir adacığa dokun.",
-    "schematic": "Şematik konumlar: adacıklar, oyunun koyduğu yerlere değil, bölge içinde İstasyonunun çevresine aralıklı olarak yerleştirilmiştir.",
     "measuredNote": "Adacıklar, oyundaki bölge haritasında göründükleri yerlere yerleştirilmiştir. Konumlar oyuncular tarafından ölçüldü ve biraz kayık olabilir. Üzerinde ne olduğunu görmek için bir adacığa dokun.",
     "chooser": {
       "title": "Hangi adacık?",
@@ -2825,6 +2841,36 @@
       "close": "Kapat",
       "worn": "{count, plural, =1 {# parça içe aktarıldı} other {# parça içe aktarıldı}}",
       "colors": "Ten, saç ve göz renkleri aynı kalır."
+    },
+    "dress": {
+      "title": "Kimi giydiriyorsun?",
+      "rowLabel": "Giydirilen",
+      "you": "Sen",
+      "lookFor": "{name} için görünüm",
+      "pieceFailed": "Bu parça yüklenemedi, bu yüzden önceki görünüm gösterilmeye devam ediyor.",
+      "link": "{name} karakterini Kombinlerim'de giydir",
+      "shareIncludes": "Bağlantı, {name} için görünümün tamamını içerir. {name} karakterinin başlangıçta giydiği kıyafetler sayılmaz.",
+      "sharePost": "{name} karakterinin kombinine Kombinlerim'de bak! #PetitPlanet {url}",
+      "sharePostCount": "{name} karakterinin kombinine ({count} parça) Kombinlerim'de bak! #PetitPlanet {url}",
+      "shareReddit": "Petit Planet Kombinlerim'de {name} karakterinin kombini"
+    },
+    "passport": {
+      "button": "Pasaportumda kullan",
+      "open": "Pasaportumu aç",
+      "done": "Tamam",
+      "saved": {
+        "title": "Pasaportunda",
+        "body": "{name} artık pasaportundaki portre."
+      },
+      "kept": {
+        "title": "Pasaportun için saklandı",
+        "body": "{name}, bu kıyafetle bu tarayıcıda pasaport portren olarak duruyor. Hiçbir şey yüklenmez: kartın bu cihazda çizilir."
+      },
+      "failed": {
+        "title": "Saklanamadı",
+        "body": "Bu tarayıcı görünümü kaydedemedi, bu yüzden pasaportun değişmedi."
+      },
+      "savedMine": "Karakterin artık pasaportundaki portre."
     }
   },
   "look": {
@@ -3545,6 +3591,21 @@
       "note": "Bugün Organik Pazar'da",
       "friends": "En iyi arkadaşlar",
       "favorite": "Favori komşu",
+      "activities": {
+        "label": "Hobiler",
+        "decorating": "Dekorasyon",
+        "blueprints": "Planlar",
+        "farming": "Çiftçilik",
+        "flowerBreeding": "Çiçek yetiştirme",
+        "bugCatching": "Böcek yakalama",
+        "fishing": "Balık tutma",
+        "beachcombing": "Kumsalda toplama",
+        "cooking": "Yemek pişirme",
+        "outfits": "Kıyafetler",
+        "photography": "Fotoğrafçılık",
+        "visitingFriends": "Arkadaş ziyareti",
+        "bazaarGames": "Çarşı oyunları"
+      },
       "anonymous": "Bir oyuncu",
       "domain": "miracleparade.com",
       "title": "Gezegen Pasaportun",
@@ -3603,7 +3664,10 @@
           "off": "Fotoğraf yüklemeleri şu anda kullanılamıyor.",
           "limit": "Az önce fotoğrafını çok kez güncelledin. Biraz sonra tekrar dene.",
           "failed": "Fotoğraf güncellenemedi. Tekrar dene."
-        }
+        },
+        "leadNeighbor": "Pasaportundaki portreyi dolduran {name} fotoğrafı. Hesabında saklanır, bu yüzden Discord'dan paylaşılanlar dahil tüm ilanların bunu kullanır.",
+        "altNeighbor": "{name} pasaport fotoğrafı",
+        "updateHintNeighbor": "{name} fotoğrafını aynı kıyafet, poz, kadraj ve arka planla yeniden çeker."
       },
       "booth": {
         "title": "Fotoğraf kabini",
@@ -3640,11 +3704,17 @@
           "meadow": "Çayır",
           "snowfall": "Kar yağışı",
           "paper": "Soluk kâğıt"
-        }
+        },
+        "replaces": "Bu, mevcut pasaport fotoğrafını değiştirir.",
+        "whoLegend": "Fotoğrafta kim var",
+        "whoMe": "Karakterim",
+        "leadNeighbor": "Poz doğru görünene kadar {name} karakterini çevir, yakınlaştır ve taşı. Çerçevenin içinde kalan her şey fotoğrafın olur.",
+        "changeOutfit": "{name} karakterinin kıyafetini Kombinlerim'de değiştir",
+        "limit": "Az önce fotoğrafını çok kez güncelledin. Biraz sonra tekrar dene."
       },
       "passport": {
         "title": "Pasaportun",
-        "lead": "Gezegen Pasaportun yukarıdaki bilgilerden yapılır: oyun içi adın, Yıldız Kodun ve en iyi arkadaşların (ilki büyük resimdir), ayrıca isteğe bağlı 3B karakterinin bir fotoğrafı. Bunları düzenlediğinde güncellenir ve Pazar'da ilanın varken pazar fiyatlarını gösterir.",
+        "lead": "Gezegen Pasaportun yukarıdaki bilgilerden yapılır: oyun içi adın, Yıldız Kodun ve en iyi arkadaşların (ilki büyük resimdir), ayrıca isteğe bağlı 3B karakterinin bir fotoğrafı. Bunları düzenlediğinde güncellenir ve Pazar'da ilanın varken içe aktardığın veya Pazar'da ilan ettiğin pazar fiyatlarını bir sonraki fiyat değişimine kadar gösterir.",
         "market": "Pazar'da ilan ver",
         "friends": {
           "title": "En iyi arkadaşlar",
@@ -3659,6 +3729,12 @@
         },
         "emptyLead": "Yukarıya oyun içi adını ve Yıldız Kodunu ekle, pasaportun burada görünsün.",
         "emptyAction": "Pasaportumu yap"
+      },
+      "dress": {
+        "button": "Portreni Kombinlerim'de giydir",
+        "change": "Kıyafeti veya pozu değiştir",
+        "note": "Kendi karakterini ya da bir komşuyu portre olarak kullan.",
+        "changeNote": "Aynı kıyafeti, pozu ve görünümü Kombinlerim'de açar."
       }
     },
     "report": {
@@ -3934,8 +4010,6 @@
     "clearSearch": "Aramayı temizle",
     "showMore": "{count} tane daha göster",
     "picked": "{count, plural, =0 {Henüz bir şey seçilmedi} other {# seçildi}}",
-    "counting": "Miktarları say",
-    "countingNote": "Her birinden kaç tane olduğunu ayarla. Bir tarif ancak her yuva için yeterince malzemen olduğunda hazır sayılır. Yalnızca bu tarayıcıda saklanır.",
     "private": "Yalnızca bu tarayıcıda saklanır.",
     "clear": "Temizle",
     "clearIngredients": "Malzemeleri temizle",
@@ -4026,9 +4100,89 @@
       "hint": {
         "cooking": "Sahip olduğunu seçmek için Malzemeler satırını aç ve hangi yemekleri pişirebileceğini gör.",
         "crafting": "Sahip olduğunu seçmek için Materyaller satırını aç ve neyi üretebileceğini gör."
-      }
+      },
+      "titleCrafting": "Ne üretebilirim?",
+      "toggleCrafting": "Materyaller",
+      "noneAmount": "Seçtiğin şeyi kullanan tarifler var ama henüz yeterince yok. Miktarı artır ya da daha fazla ekle, ne yapabileceğini gör."
     },
-    "added": "{name} eklendi"
+    "added": "{name} eklendi",
+    "gradeRare": "Nadir",
+    "gradeStellar": "Yıldız",
+    "needsGrade": "Gerekli: {name} ({grade}). Elindeki {held} {grade} değil.",
+    "gradeHigher": "Elindeki {held} ({grade}), {slot} yuvasını dolduruyor. Daha yüksek kaliteli bir malzeme pişirdiğin yemeği değiştirebilir."
+  },
+  "cookList": {
+    "add": "Listeye ekle",
+    "inList": "Listede",
+    "addLabel": "Listeye ekle: {name}",
+    "inListLabel": "Listede: {name}",
+    "columnList": "Liste",
+    "picked": "{count, plural, other {# tarif seçildi}}",
+    "open": "Neler gerektiğini gör",
+    "barLabel": "Listen",
+    "addAll": "{count, plural, other {Gösterilen # tarifin hepsini ekle}}",
+    "addAllFound": "{count, plural, other {Bulunan # tarifin hepsini ekle}}",
+    "addAllUnfound": "{count, plural, other {Bulunmayan # tarifin hepsini ekle}}",
+    "addedMany": "{count, plural, other {# tarif eklendi}}",
+    "addedSome": "{added, plural, other {# tarif eklendi.}} {already, plural, other {# tanesi zaten listendeydi.}}",
+    "cleared": "{count, plural, other {# tarif kaldırıldı}}",
+    "removed": "Kaldırıldı: {name}",
+    "undo": "Geri al",
+    "announceAdded": "{name} listene eklendi. {count} seçili.",
+    "announceRemoved": "{name} listenden kaldırıldı. {count} seçili.",
+    "titleCooking": "Yemek listen",
+    "titleCrafting": "Üretim listen",
+    "titleMixed": "Listen",
+    "close": "Kapat",
+    "summary": "{recipes, plural, other {# tarif.}} {things, plural, =0 {Bulunacak bir şey kalmadı.} other {# şey daha bulunacak.}}",
+    "makingTotal": "Toplam {count} kez yapılacak.",
+    "heldTaken": "{count, plural, other {Düşüldü: # malzemeden sahip olduğun miktar.}}",
+    "heldChange": "Değiştir",
+    "copy": "Listeyi kopyala",
+    "copied": "Kopyalandı",
+    "copiedStatus": "Liste kopyalandı.",
+    "copyManual": "Bu metni seç ve kopyala.",
+    "clear": "Listeyi temizle",
+    "stillToGet": "Bulunacaklar",
+    "covered": "Zaten tamam",
+    "coveredWord": "Tamam",
+    "kindExact": "Belirli eşyalar",
+    "kindAny": "Bir türden herhangi biri",
+    "kindEither": "İkisinden biri",
+    "kindWide": "Senin seçimin",
+    "sectionIngredients": "Malzemeler",
+    "sectionMaterials": "Üretim malzemeleri",
+    "any": "Herhangi: {name}",
+    "youHave": "{count} tane var.",
+    "alsoCounts": "“{line}” için de sayılır.",
+    "overlapNote": "Bazı eşyalar birden fazla satıra sayılır, bu yüzden satırların toplamından daha azına ihtiyacın olabilir.",
+    "wideNote": "Burada hemen her şey olur. Elindekini kullan.",
+    "wideNoteGraded": "{grade} kalitesinde her malzeme olur.",
+    "recipes": "Tariflerin ({count})",
+    "servingsLess": "{name} bir kez daha az yapılsın",
+    "servingsMore": "{name} bir kez daha çok yapılsın",
+    "servingsInput": "{name} kaç kez yapılacak",
+    "remove": "{name} listenden kaldır",
+    "showAll": "Hepsini göster ({count})",
+    "unknownIngredients": "Malzemeleri henüz bilinmiyor",
+    "unknownMaterials": "Malzemeler henüz bilinmiyor",
+    "notCounted": "{count, plural, one {Sayılmayan: {names}. Malzemelerini henüz bilmiyoruz.} other {Sayılmayanlar: {names}. Malzemelerini henüz bilmiyoruz.}}",
+    "gone": "{name} artık sitede yok",
+    "goneSummary": "{count, plural, other {# seçim artık sitede yok.}}",
+    "loading": "Neler gerektiği hesaplanıyor...",
+    "failed": "Malzemeler yüklenemedi. Listen güvende.",
+    "retry": "Tekrar dene",
+    "notSaved": "Bu tarayıcı listeni kaydetmiyor. Sayfayı kapatınca kaybolacak.",
+    "copyTitle": "{title} ({count, plural, other {# tarif}})",
+    "copyRecipes": "Tarifler",
+    "copyGrade": "{name} ({grade})"
+  },
+  "produceMeat": {
+    "produceMeat": "Sebze Yemeği veya Etli",
+    "produceMeatRare": "Sebze Yemeği veya Etli (Nadir)",
+    "produceMeatStellar": "Sebze Yemeği veya Etli (Olağanüstü)",
+    "meatRare": "Etli (Nadir)",
+    "meatStellar": "Etli (Olağanüstü)"
   },
   "chefLevels": {
     "title": "Aşçı Seviyesine göre tarifler",
@@ -4157,6 +4311,9 @@
     "ingredientsTitle": "Malzemeler",
     "needsGrade": "Bu yuva {grade} kalite ister.",
     "unknownSlot": "Viki, {name} yerine neyin sayıldığını henüz listelemiyor.",
+    "takesProduceMeat": "Burada sebze kullanabilirsin; et, yumurta, süt, balık veya deniz kestanesi de olur.",
+    "takesMeat": "Burada et, yumurta, süt, balık veya deniz kestanesi kullanabilirsin.",
+    "takesGrade": "Malzeme {grade} kalitesinde olmalı.",
     "seeAll": "Tümünü gör ({count})",
     "relatedTitle": "Benzer yemekler",
     "atLeast": "Bunlar kesin sayılır. Viki geri kalanını henüz listelemiyor.",
@@ -4917,7 +5074,7 @@
       },
       "portrait": {
         "title": "Bir portre seç",
-        "body": "Karakterini karta koymak için UID'nden içe aktar ya da sevdiğin bir komşuyu seç. Karakterini <look>Kombinlerim</look> ve fotoğraf kabininde poz verdirmek için oturum aç."
+        "body": "Karakterini karta koymak için UID'nden içe aktar ya da sevdiğin bir komşuyu seç. Karakterini <look>Kombinlerim</look> ve fotoğraf kabininde poz verdirmek için oturum aç. Ya da orada bir komşuyu giydir ve portre olarak kullan."
       },
       "share": {
         "title": "Paylaş",
@@ -4928,7 +5085,7 @@
     "faq": {
       "shown": {
         "q": "Pasaportumda neler var?",
-        "a": "Oyun içi adın, Yıldız Kodun, üç en iyi arkadaşına kadar ve bir portre. Pazar'da fiyat paylaşırsan onlar da görünür."
+        "a": "Oyun içi adın, Yıldız Kodun, üç en iyi arkadaşına kadar ve bir portre. Pazar'da fiyat paylaşırsan onlar da görünür. Portre karakterin ya da Kombinlerim'de giydirdiğin bir komşu olabilir."
       },
       "account": {
         "q": "Hesaba ihtiyacım var mı?",
@@ -4988,19 +5145,24 @@
       "notFound": "Bu UID'ye sahip bir oyuncu yok. Rakamları kontrol et.",
       "slow": "Bu çok uzun sürdü. Bir dakika sonra İçe aktar'a tekrar bas.",
       "unavailable": "İçe aktarma şu anda kullanılamıyor. Bilgilerini yine de elle girebilirsin.",
-      "limited": "Lütfen bir dakika bekle, sonra İçe aktar'a tekrar bas.",
+      "limited": "Şu anda çok fazla içe aktarma yapıldı. Daha sonra tekrar dene ya da bilgilerini elle gir.",
+      "limitedMinute": "Yaklaşık bir dakika bekle, sonra İçe aktar'a tekrar bas. Bilgilerini elle de girebilirsin.",
+      "limitedMinutes": "Yaklaşık {minutes, plural, other {# dakika}} bekle, sonra İçe aktar'a tekrar bas. Bilgilerini elle de girebilirsin.",
+      "limitedDay": "Bugünkü içe aktarma sınırına ulaştın. Yarın tekrar dene ya da bilgilerini elle gir.",
       "off": "UID'den içe aktarma şu anda kullanılamıyor.",
       "nothing": "Bu UID için bir şey bulunamadı. Bilgilerini yine de elle girebilirsin."
-    }
+    },
+    "marketClosed": "Mahsul pazarın kapalı, bu yüzden içe aktarılacak fiyat yok.",
+    "marketEmpty": "Mahsul pazarında şu an mahsul yok, bu yüzden içe aktarılacak fiyat yok.",
+    "cardUpdated": "Kart güncellendi.",
+    "cardNotUpdated": "Kart güncellenmedi. İçe aktarılan değerler formda duruyor; yeniden denemek için Kaydet'e bas."
   },
   "passportMaker": {
     "title": "Pasaportunu yap",
-    "lead": "Hesap gerekmez. Bilgilerini ekle ya da UID'nden içe aktar; pasaportun kopyalanmaya, indirilmeye ve paylaşılmaya hazır olur.",
     "hidden": "Hakkında gelen bildirimleri inceleyene kadar pasaportun gizli. Bir moderatör bakana kadar kimse göremez.",
-    "keep": "Bu tarayıcıda tutulan özel bir anahtarla kaydedilir ve en son kaydettiğinden {days} gün sonra silinir. İstediğin zaman Discord ile oturum aç, hesabında tut.",
     "fields": {
       "uid": "UID",
-      "uidHint": "İsteğe bağlı. İçe aktarma adını, sunucunu, en iyi arkadaşlarını ve kıyafetini doldurur.",
+      "uidHint": "İsteğe bağlı. İçe aktarma adını, sunucunu, en iyi arkadaşlarını, pazar fiyatlarını ve kıyafetini doldurur.",
       "name": "Oyun içi ad",
       "planetName": "Gezegen adı",
       "server": "Sunucu",
@@ -5017,30 +5179,18 @@
     "errors": {
       "name": "Oyun içi adını ekle.",
       "uid": "UID 6 ila 12 rakamdır.",
-      "starCode": "Yıldız Kodunu ve sunucuyu kontrol et.",
+      "starCode": "Yıldız Kodunu ve sunucuyu kontrol et. USA-1234567908 gibi görünür ve sunucunun koduyla başlamalıdır.",
       "failed": "Pasaport kaydedilemedi. Birazdan tekrar dene.",
       "limited": "Çok fazla kayıt yaptın. Bir dakika bekleyip tekrar dene.",
       "limitedDay": "Bugünlük sınıra ulaştın. Yarın tekrar dene."
     },
     "save": "Pasaportumu kaydet",
     "saving": "Kaydediliyor",
-    "saved": "Kaydedildi. Pasaportun aşağıda.",
+    "saved": "Kaydedildi. Pasaportun sayfanın en üstünde.",
     "yourCard": "Pasaportun",
     "expires": "{count, plural, =0 {Son kaydından sonra bir günden az tutulur.} one {Son kaydından sonra 1 gün daha tutulur.} other {Son kaydından sonra # gün daha tutulur.}}",
     "expiresFull": "Son kaydından sonra {days} gün tutulur.",
-    "character": {
-      "title": "Karakterin",
-      "loading": "Karakterin çiziliyor",
-      "failed": "Karakterin şu anda çizilemedi. Tekrar denemek için sayfayı yenile.",
-      "alt": "Varsayılan pozda karakterin",
-      "none": "Karakterini burada görmek için oyuncunu UID'nden içe aktar.",
-      "uidMissing": "Bunu kullanmak için yukarıya UID'ni ekle ve kaydet.",
-      "linkNote": "Bağlantı ve resim, favori komşunu ya da ilk en iyi arkadaşını portren olarak gösterir. Karakterin bu sayfada çizilir.",
-      "linkNoteBare": "Bağlantı ve resim oyun içi adını ve Yıldız Kodunu gösterir. Portre için bir favori komşu ya da en iyi arkadaş ekle. Karakterin bu sayfada çizilir."
-    },
     "signIn": {
-      "pose": "Poz, açı ya da arka plan seçmek ister misin? Oturum açmak fotoğraf kabinini açar.",
-      "more": "Ayrıca pasaportunu her cihazda tutar.",
       "button": "Discord ile oturum aç"
     },
     "delete": {
@@ -5062,8 +5212,56 @@
       "keep": "Şimdi değil",
       "done": "Taşındı. Artık hesabında.",
       "friends": "Hesabında henüz oyun içi ad olmadığı için en iyi arkadaşların taşınmadı.",
-      "failed": "Taşınamadı. Tekrar dene."
+      "failed": "Taşınamadı. Tekrar dene.",
+      "portrait": {
+        "title": "Komşu portresi",
+        "body": "Bu cihazda pasaportun için {name} karakterini giydirdin. Pasaport fotoğrafı olarak kullanılsın mı?",
+        "use": "Kadrajı seç",
+        "keep": "Hayır, teşekkürler",
+        "done": "{name} artık pasaport fotoğrafın."
+      }
     }
+  },
+  "passportPrices": {
+    "title": "Pasaportundaki pazar fiyatları",
+    "lead": "Sunucunda bir sonraki fiyat değişimine kadar pasaportunda görünür. Kaydetmeden önce düzenleyebilir veya kaldırabilirsin.",
+    "range": "{min} ile {max} arası",
+    "removeShort": "Kaldır",
+    "remove": "{crop} fiyatını kaldır",
+    "badPrice": "{crop} {min} ile {max} arasında satılır. Fiyatı düzelt, sonra kaydet.",
+    "alsoList": "Pazara da ilan olarak ekle",
+    "listHint": "Pazardaki ilan herkese açıktır ve Yıldız Kodunu gösterir. Fiyatların yalnızca pasaportunda kalması için kapalı bırak.",
+    "updateListing": "Pazardaki ilanımı da güncelle",
+    "updateHint": "Pazarda zaten bir ilanın var. İlandaki mahsul fiyatları bunlarla değişir, gerisi aynı kalır.",
+    "needsCode": "Pazara ilan eklemek için Yıldız Kodunu ve sunucunu gir.",
+    "needServer": "Pazar fiyatlarının kaydedilebilmesi için sunucunu seç.",
+    "saving": "Pazar fiyatları kaydediliyor",
+    "saveFailed": "Bilgilerin kaydedildi ama pazar fiyatları kaydedilmedi. Tekrar denemek için Kaydet'e bas.",
+    "restoreFailed": "Önceki pazar fiyatların geri yüklenemedi. Fiyatları kontrol et, sonra Kaydet'e bas.",
+    "listFailed": "Pasaportun kaydedildi ama pazardaki ilan kaydedilmedi.",
+    "listed": "Pazara ilan olarak eklendi.",
+    "cardShowsFirst": "Kart ilk {count} fiyatı gösterir. Hangilerinin görüneceğini değiştirmek için bazılarını kaldır.",
+    "listBlocked": "Pazarda ilan oluşturulmadı. Bir sunucu, bir Yıldız Kodu ve en az bir geçerli fiyat gerekir."
+  },
+  "passportStage": {
+    "actions": "Pasaport işlemleri",
+    "uidNote": "Resme sahip olan herkes UID'ni okuyabilir.",
+    "unsaved": "Kaydedilmemiş değişikliklerin var. Resim kaydettiğinde güncellenir.",
+    "exampleCaption": "Uydurma bir örnek. Kaydettiğinde yerini kendi pasaportun alır.",
+    "empty": "Aşağıdaki formu doldurup kaydet. Pasaportun burada görünür ve bu tarayıcıda {days} gün saklanır.",
+    "signInReason": "Poz seçmek ve pasaportunu her cihazda tutmak için Discord ile giriş yap.",
+    "formLead": "Hesap gerekmez. Bilgilerini gir ya da UID'inden içe aktar.",
+    "linkNote": "Bağlantı, karakterin olmayan kartı açar.",
+    "preparing": "Resmin hazırlanıyor…",
+    "portrait": {
+      "title": "Kart portresi",
+      "legend": "Kartta kim var",
+      "me": "Karakterim",
+      "note": "{name} bu tarayıcıda saklanır. Kart resmi burada çizilir ve asla yüklenmez.",
+      "noteNew": "{name} seçildi. Aşağıda pasaportunu kaydet, kartın onu gösterir. Resim bu tarayıcıda çizilir ve asla yüklenmez.",
+      "remove": "{name} karakterini kaldır"
+    },
+    "previewUnsaved": "Yalnızca önizleme: Bu, karakterinin yerleştirildiği örnek kart. Kendi kartın olması için aşağıya adını yaz ve kaydet. Kaydedene kadar hiçbir şey saklanmaz."
   },
   "flowerPage": {
     "sold": "Tohum olarak satılır. Tohumları satın al ve ek; yetiştirmeye gerek yok.",
@@ -5205,5 +5403,12 @@
     "leadShort": "Bir bölge seç, bir adacığa dokun ve orada neler toplayabileceğini ve kimi götüreceğini gör.",
     "jumpIslets": "Adacıklar",
     "jumpKinds": "Adacık türleri"
+  },
+  "passportHobbies": {
+    "count": "{max} hobiden {count} tanesi seçildi.",
+    "full": "{max} hobiden {count} tanesi seçildi. Başka birini seçmek için önce birini kaldır.",
+    "hint": "En fazla {max} seç, kartında görünmesini istediğin sırayla.",
+    "pickedAs": "{name}, {position}. sıra",
+    "saveFailed": "Bilgilerin kaydedildi ama hobilerin kaydedilmedi. Tekrar denemek için Kaydet'e bas."
   }
 }

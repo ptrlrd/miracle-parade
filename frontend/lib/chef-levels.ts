@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/locales";
 import type { DataCell, DataItem, DataTable } from "@/lib/data-tables";
+import { extraCreatureClasses } from "@/lib/ingredient-classes";
 import { localize } from "@/lib/localize";
 import type { PriceRange } from "@/lib/profit";
 import { buildRecipeFinder, type FinderIngredient } from "@/lib/recipe-finder";
@@ -16,7 +17,6 @@ const CHEF_LEVEL = /chef level\s*(\d+)/i;
 const STATION_END = /\s*[·・]\s*/;
 const GRADE = /\s*\(\s*(rare|stellar)\s*\)\s*$/;
 const GROUP_KEY = "name:";
-const FISH_CLASSES = new Set(["freshwater fish", "saltwater fish"]);
 const ODD_GRADES = /^(plump|stunted) /;
 
 export interface PartArt {
@@ -94,7 +94,7 @@ function classNames(entity: Entity): string[] {
   if (entity.kind === "critter") {
     const name = normalizeQuery(entity.creatureClass?.eng ?? "");
     if (!name) return [];
-    return FISH_CLASSES.has(name) ? [name, "fish"] : [name];
+    return [name, ...extraCreatureClasses(name)];
   }
   if (entity.kind === "crop" || entity.kind === "forage") {
     return (entity.countsAs ?? []).map((each) => normalizeQuery(each.name.eng ?? "")).filter(Boolean);

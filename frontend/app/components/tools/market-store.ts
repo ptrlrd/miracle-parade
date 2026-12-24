@@ -2,12 +2,11 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { parseMarketMemory, type MarketMemory } from "@/lib/market-board";
+import { MARKET_CHANGE_EVENT, MARKET_MEMORY_KEY } from "./market-identity";
 
-const MEMORY_KEY = "mp-market";
 const HOME_CARD_KEY = "mp-home-card";
 const REPORTED_KEY = "mp-market-reported";
 const REPORTED_MAX = 200;
-const CHANGE_EVENT = "mp-market-change";
 const MINUTE_MS = 60_000;
 
 export const HOME_CARDS = ["market", "today"] as const;
@@ -29,35 +28,35 @@ function write(key: string, value: string): void {
     window.localStorage.setItem(key, value);
   } catch {
   }
-  window.dispatchEvent(new Event(CHANGE_EVENT));
+  window.dispatchEvent(new Event(MARKET_CHANGE_EVENT));
 }
 
 function subscribe(onChange: () => void): () => void {
   window.addEventListener("storage", onChange);
-  window.addEventListener(CHANGE_EVENT, onChange);
+  window.addEventListener(MARKET_CHANGE_EVENT, onChange);
   return () => {
     window.removeEventListener("storage", onChange);
-    window.removeEventListener(CHANGE_EVENT, onChange);
+    window.removeEventListener(MARKET_CHANGE_EVENT, onChange);
   };
 }
 
 const serverNull = () => null;
 
 export function useMarketMemory(): MarketMemory | null {
-  const raw = useSyncExternalStore(subscribe, () => read(MEMORY_KEY) ?? "", serverNull);
+  const raw = useSyncExternalStore(subscribe, () => read(MARKET_MEMORY_KEY) ?? "", serverNull);
   return useMemo(() => (raw === null ? null : parseMarketMemory(raw)), [raw]);
 }
 
 export function saveMarketMemory(next: MarketMemory): void {
-  write(MEMORY_KEY, JSON.stringify(next));
+  write(MARKET_MEMORY_KEY, JSON.stringify(next));
 }
 
 export function readMarketToken(): string {
-  return parseMarketMemory(read(MEMORY_KEY)).token;
+  return parseMarketMemory(read(MARKET_MEMORY_KEY)).token;
 }
 
 export function rememberMarketToken(token: string): void {
-  saveMarketMemory({ ...parseMarketMemory(read(MEMORY_KEY)), token });
+  saveMarketMemory({ ...parseMarketMemory(read(MARKET_MEMORY_KEY)), token });
 }
 
 export function useHomeCard(): HomeCard {

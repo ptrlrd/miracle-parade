@@ -83,3 +83,25 @@ describe("finding things by name", () => {
     expect(matchNames(index, "zzz")).toEqual([]);
   });
 });
+
+describe("matching names without spaces, hyphens or apostrophes", () => {
+  const index = prepareNames([
+    { name: "Mosquitofish" },
+    { name: "Veggie Stir-Fry" },
+    { name: "Granny's Veggie Fried Rice" },
+    { name: "Channel Catfish" },
+  ]);
+  const found = (query: string) => matchNames(index, query).map((item) => item.name);
+
+  it("finds a name from the words in any order and any spelling of the joins", () => {
+    expect(found("mosquito fish")).toEqual(["Mosquitofish"]);
+    expect(found("stirfry")).toEqual(["Veggie Stir-Fry"]);
+    expect(found("grannys")).toEqual(["Granny's Veggie Fried Rice"]);
+    expect(found("rice veggie")).toEqual(["Granny's Veggie Fried Rice"]);
+    expect(found("cat fish")).toEqual(["Channel Catfish"]);
+  });
+
+  it("still puts an exact name first", () => {
+    expect(found("catfish")[0]).toBe("Channel Catfish");
+  });
+});

@@ -17,7 +17,7 @@ export function CardThemePicker({
       <p aria-hidden className="text-fine font-bold text-muted">
         {t("legend")}
       </p>
-      <div className="grid grid-cols-5 items-stretch gap-1">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] items-stretch gap-1">
         {CARD_THEMES.map((id) => {
           const active = id === shown;
           const name = t(`names.${id}`);
@@ -37,7 +37,7 @@ export function CardThemePicker({
               />
               <span
                 className={cn(
-                  "line-clamp-2 w-full min-w-0 text-center text-micro leading-tight text-balance break-words hyphens-auto sm:text-fine",
+                  "line-clamp-2 w-full min-w-0 text-center text-[0.6875rem] leading-tight text-balance hyphens-auto",
                   active ? "font-extrabold" : "font-bold text-muted",
                 )}
               >

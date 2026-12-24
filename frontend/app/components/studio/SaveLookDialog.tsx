@@ -27,7 +27,7 @@ export function SaveLookDialog({
   onSaved: (look: SavedLook) => void;
   onClose: () => void;
 }) {
-  const { state } = useStudio();
+  const { state, policy } = useStudio();
   const { t } = useStudioNames();
   const input = useRef<HTMLInputElement>(null);
   const [name, setName] = useState(title);
@@ -47,8 +47,8 @@ export function SaveLookDialog({
       pose,
       savedAt: Date.now(),
     };
-    const next = addSavedLook(readSavedLooks(), entry);
-    if (!writeSavedLooks(next)) {
+    const next = addSavedLook(readSavedLooks(policy.savedLooksKey), entry);
+    if (!writeSavedLooks(next, policy.savedLooksKey)) {
       setError(true);
       return;
     }
@@ -111,7 +111,7 @@ export function SavedLooksDialog({
   onLoad: (look: SavedLook) => void;
   onClose: () => void;
 }) {
-  const { manifest } = useStudio();
+  const { manifest, policy } = useStudio();
   const { t, locale } = useStudioNames();
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -122,7 +122,7 @@ export function SavedLooksDialog({
     if (removed) undo.current?.focus();
   }, [removed]);
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
-  const write = (next: SavedLook[]) => setError(!writeSavedLooks(next));
+  const write = (next: SavedLook[]) => setError(!writeSavedLooks(next, policy.savedLooksKey));
   const remove = (entry: SavedLook) => {
     setRemoved({ name: entry.name, before: [...looks] });
     write(removeSavedLook(looks, entry.id));

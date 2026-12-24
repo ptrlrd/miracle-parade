@@ -30,9 +30,11 @@ export function CreatureFound({ id, name }: Props) {
   const format = useSiteFormatter();
   const uid = useId();
   const account = useAccount();
-  const signedIn = account.status === "signedIn";
+  const userId = account.status === "signedIn" ? account.me.user.id : null;
+  const signedIn = userId !== null;
+  const ownKey = `${userId}:${id}`;
   const { found } = useFound(id, "critter");
-  const [mine, setMine] = useState<{ id: string; records: OwnCatch[]; range: SizeRange | null } | null>(null);
+  const [mine, setMine] = useState<{ key: string; records: OwnCatch[]; range: SizeRange | null } | null>(null);
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [anonymous, setAnonymous] = useState(false);
@@ -46,21 +48,21 @@ export function CreatureFound({ id, name }: Props) {
     let current = true;
     Promise.all([editorApi.myCatches(), editorApi.creatureCatches(id)])
       .then(([own, creature]) => {
-        if (current) setMine({ id, records: own.records, range: creature.range });
+        if (current) setMine({ key: ownKey, records: own.records, range: creature.range });
       })
       .catch(() => {
-        if (current) setMine({ id, records: [], range: null });
+        if (current) setMine({ key: ownKey, records: [], range: null });
       });
     return () => {
       current = false;
     };
-  }, [signedIn, found, id]);
+  }, [signedIn, found, id, ownKey]);
 
   useEffect(() => {
     if (open) document.getElementById(`${uid}-input`)?.focus();
   }, [open, uid]);
 
-  const ready = mine?.id === id ? mine : null;
+  const ready = mine?.key === ownKey ? mine : null;
   const own = ready ? findOwn(ready.records, id) : null;
   const range = ready?.range ?? null;
   const number = (value: number) => format.number(value, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -109,9 +111,9 @@ export function CreatureFound({ id, name }: Props) {
     try {
       const saved = await editorApi.saveCatch({ creature: id, sizeCm: check.size, anonymous });
       setMine((now) => ({
-        id,
-        records: withSaved(now?.id === id ? now.records : [], saved.record),
-        range: now?.id === id ? now.range : null,
+        key: ownKey,
+        records: withSaved(now?.key === ownKey ? now.records : [], saved.record),
+        range: now?.key === ownKey ? now.range : null,
       }));
       changed();
       if (saved.improved || saved.record.sizeCm === check.size) {
@@ -133,7 +135,7 @@ export function CreatureFound({ id, name }: Props) {
     setBusy(true);
     try {
       await editorApi.deleteCatch(id);
-      setMine((now) => (now?.id === id ? { ...now, records: withoutCreature(now.records, id) } : now));
+      setMine((now) => (now?.key === ownKey ? { ...now, records: withoutCreature(now.records, id) } : now));
       changed();
       returnTo.current = "toggle";
       close();

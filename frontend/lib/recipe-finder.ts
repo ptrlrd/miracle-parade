@@ -1,10 +1,13 @@
 import type { Locale } from "@/i18n/locales";
 import type { DataCell, DataItem, DataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
+import { extraCreatureClasses } from "@/lib/ingredient-classes";
 import { ingredientClasses } from "@/lib/creature-class";
+import { gradeOfGroups, gradeOfName, gradeOfNeed, type FinderGrade } from "@/lib/finder-grade";
 import { ingredientGroups } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
 import { dishPrices, shortKey, type PriceRange } from "@/lib/profit";
+import { isProduceMeatNeed, produceMeatKeys } from "@/lib/produce-meat";
 import { normalizeQuery } from "@/lib/search-index";
 import type { Entity, EntityKind, ExtraDetail, Localized, Recipe } from "@/types/game-data";
 
@@ -16,13 +19,11 @@ export type RecipeSort = (typeof RECIPE_SORTS)[number];
 
 export const MAX_HELD_QTY = 99;
 export const MAX_HELD_KINDS = 400;
-const MAX_MATCH_WORK = 60000;
 export const COOKING_TABLE = "cooking";
 
 const INGREDIENTS = "ingredients";
 const DISHES_SECTION = "dishes";
 const NAMED_KINDS: EntityKind[] = ["crop", "forage", "critter"];
-const FISH_CLASSES = new Set(["freshwater fish", "saltwater fish"]);
 const GRADE_IN_NAME = /\(\s*(rare|stellar)\s*\)/i;
 const GRADE_VALUE = { rare: 2, stellar: 3 } as const;
 const CLASS_KEY = "class:";
@@ -35,6 +36,8 @@ export interface FinderIngredient {
   category?: string;
   icon?: string;
   groups?: string[];
+  grade?: FinderGrade;
+  art?: { id: string; kind: EntityKind; icon?: string; category?: string };
 }
 
 export const INGREDIENT_SECTIONS = [
@@ -138,6 +141,7 @@ export interface UnrecordedDish {
 export interface RecipeFinderData {
   recipes: FinderRecipe[];
   ingredients: FinderIngredient[];
+  unrecorded?: UnrecordedDish[];
 }
 
 export interface RecipeFinderIndex extends RecipeFinderData {
@@ -146,7 +150,6 @@ export interface RecipeFinderIndex extends RecipeFinderData {
 
 export interface FinderState {
   held: Record<string, number>;
-  counting: boolean;
   mode: RecipeMode;
   chef: number | null;
   sort: RecipeSort;
@@ -154,7 +157,6 @@ export interface FinderState {
 
 export const EMPTY_FINDER: FinderState = {
   held: {},
-  counting: false,
   mode: "cooking",
   chef: null,
   sort: "match",
@@ -189,7 +191,7 @@ function entityClasses(entity: Entity): string[] {
   if (entity.kind === "critter") {
     const own = normalizeQuery(entity.creatureClass?.eng ?? "");
     if (own) names.push(own);
-    if (FISH_CLASSES.has(own)) names.push("fish");
+    names.push(...extraCreatureClasses(own));
   } else {
     for (const each of ingredientClasses(entity)) names.push(each.name.eng ?? "");
   }
@@ -270,12 +272,14 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderIndex {
 
   const describe = (entity: Entity): Omit<FinderIngredient, "key"> => {
     const groups = groupsOf(entity);
+    const grade = gradeOfGroups(groups);
     return {
       name: localize(entity.name, locale),
       kind: entity.kind,
       ...("category" in entity && entity.category ? { category: entity.category } : {}),
       ...(entity.icon ? { icon: entity.icon } : {}),
       ...(groups.length > 0 ? { groups } : {}),
+      ...(grade ? { grade } : {}),
     };
   };
   const count = (key: string, mode: RecipeMode, fresh: () => Omit<FinderIngredient, "key">) => {
@@ -287,13 +291,17 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderIndex {
   };
   const countEntity = (entity: Entity, mode: RecipeMode) => count(entity.id, mode, () => describe(entity));
   const countMember = (entity: Entity) => {
-    if (!ingredients.has(entity.id)) ingredients.set(entity.id, { key: entity.id, ...describe(entity) });
+    const held = ingredients.get(entity.id);
+    if (!held) ingredients.set(entity.id, { key: entity.id, ...describe(entity) });
+    else if (held.modes && !held.modes.includes("cooking")) held.modes = [...held.modes, "cooking"];
     uses.set(entity.id, (uses.get(entity.id) ?? 0) + 1);
   };
   const countPlain = (english: string, shown: string, mode: RecipeMode) => {
     const plain = normalizeQuery(english);
     const entity = named.get(plain);
-    return entity ? countEntity(entity, mode) : count(`name:${plain}`, mode, () => ({ name: shown }));
+    if (entity) return countEntity(entity, mode);
+    const grade = gradeOfName(english);
+    return count(`name:${plain}`, mode, () => ({ name: shown, ...(grade ? { grade } : {}) }));
   };
 
   const members = new Map<string, Entity[]>();
@@ -373,7 +381,7 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderIndex {
           group.flatMap((name) => {
             const grade = GRADE_IN_NAME.exec(name)?.[1].toLowerCase() as keyof typeof GRADE_VALUE | undefined;
             const key = classKey(classPlain(name), grade ? GRADE_VALUE[grade] : undefined);
-            return members.has(key) ? [key] : [];
+            return [key, ...produceMeatKeys(name)].filter((each) => members.has(each));
           }),
         ),
       ];
@@ -433,7 +441,6 @@ export function parseFinderState(raw: string | null): FinderState {
     const chef = heldQty(data.chef);
     return {
       held,
-      counting: data.counting === true,
       mode: RECIPE_MODES.find((mode) => mode === data.mode) ?? EMPTY_FINDER.mode,
       chef: chef > 0 ? chef : null,
       sort: RECIPE_SORTS.find((sort) => sort === data.sort) ?? EMPTY_FINDER.sort,
@@ -455,6 +462,13 @@ export function addHeld(held: Readonly<Record<string, number>>, key: string): Re
   return { ...held, [key]: 1 };
 }
 
+export function typedAmount(text: string, max: number): { text: string; amount: number | null } {
+  const digits = text.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+  if (!digits) return { text: "", amount: null };
+  const amount = Math.min(max, Number(digits));
+  return { text: String(amount), amount: amount >= 1 ? amount : null };
+}
+
 export function setHeldQty(
   held: Readonly<Record<string, number>>,
   key: string,
@@ -465,73 +479,176 @@ export function setHeldQty(
 
 export type HeldGroups = ReadonlyMap<string, { groups?: readonly string[] }>;
 
-function covers(need: RecipeNeed, key: string, groups: HeldGroups | undefined): boolean {
-  const accepts = need.accepts ?? need.options;
-  return accepts.includes(key) || (groups?.get(key)?.groups ?? []).some((group) => accepts.includes(group));
+const WIDER_CLASSES: Record<string, string[]> = {
+  shrimp: ["seafood"],
+  lobster: ["seafood"],
+  crab: ["seafood"],
+  shellfish: ["seafood"],
+  "sea urchin": ["seafood"],
+  "freshwater fish": ["fish"],
+  "saltwater fish": ["fish"],
+};
+const NAMED_CLASS = /^(name:|class:)(.+?)(?:\s*\((rare|stellar)\)|#([23]))?$/;
+
+export function widerKeys(key: string): string[] {
+  const found = NAMED_CLASS.exec(key);
+  if (!found) return [];
+  const wider = WIDER_CLASSES[classPlain(found[2])];
+  if (!wider) return [];
+  const grade = found[3] ? GRADE_VALUE[found[3] as keyof typeof GRADE_VALUE] : found[4] ? Number(found[4]) : undefined;
+  const label = found[3] ?? (grade === 2 ? "rare" : grade === 3 ? "stellar" : undefined);
+  return wider.flatMap((name) => [
+    classKey(name),
+    `name:${name}`,
+    ...(grade ? [classKey(name, grade), `name:${name} (${label})`] : []),
+  ]);
 }
 
-function shortages(
+export function covers(need: RecipeNeed, key: string, groups: HeldGroups | undefined): boolean {
+  const accepts = need.accepts ?? need.options;
+  return (
+    accepts.includes(key) ||
+    (groups?.get(key)?.groups ?? []).some((group) => accepts.includes(group)) ||
+    widerKeys(key).some((wider) => accepts.includes(wider))
+  );
+}
+
+export function heldIsUsed(
+  recipes: readonly FinderRecipe[],
+  held: Readonly<Record<string, number>>,
+  mode: RecipeMode,
+  groups?: HeldGroups,
+): boolean {
+  const keys = Object.keys(held).filter((key) => held[key] > 0);
+  return recipes.some(
+    (recipe) => recipe.mode === mode && recipe.needs.some((need) => keys.some((key) => covers(need, key, groups))),
+  );
+}
+
+const sizesOf = new WeakMap<HeldGroups, ReadonlyMap<string, number>>();
+
+export function classSizes(groups: HeldGroups): ReadonlyMap<string, number> {
+  const cached = sizesOf.get(groups);
+  if (cached) return cached;
+  const sizes = new Map<string, number>();
+  for (const item of groups.values()) {
+    for (const group of item.groups ?? []) sizes.set(group, (sizes.get(group) ?? 0) + 1);
+  }
+  sizesOf.set(groups, sizes);
+  return sizes;
+}
+
+const TIER = { exact: 0, graded: 1, group: 2, gradedWide: 3, wide: 4 } as const;
+
+interface NeedReach {
+  tier: number;
+  size: number;
+}
+
+export function needReach(need: RecipeNeed, groups: HeldGroups | undefined): NeedReach {
+  const graded = gradeOfNeed(need) !== undefined;
+  const sizes = groups ? classSizes(groups) : undefined;
+  const classes = (need.accepts ?? []).filter((key) => key.startsWith(CLASS_KEY));
+  const size = classes.reduce((sum, key) => sum + (sizes?.get(key) ?? 0), 0);
+  if (isProduceMeatNeed(need)) return { tier: graded ? TIER.gradedWide : TIER.wide, size };
+  const single = need.options.length === 1;
+  const named = need.options[0]?.startsWith("name:");
+  if (single && (classes.length === 0 || (!named && size <= 1))) return { tier: TIER.exact, size: 1 };
+  return { tier: graded ? TIER.graded : TIER.group, size: Math.max(size, need.options.length) };
+}
+
+export interface HeldShare {
+  short: number[];
+  used: number;
+}
+
+export function shareHeld(
   needs: readonly RecipeNeed[],
   held: Readonly<Record<string, number>>,
-  groups: HeldGroups | undefined,
-): number[] {
+  groups?: HeldGroups,
+): HeldShare {
   const keys = Object.keys(held).filter((key) => held[key] > 0);
-  const edges = needs.map((need) => keys.filter((key) => covers(need, key, groups)));
-  const filled = new Map<string, number[]>();
-  const takeFree = (need: number): boolean => {
-    for (const key of edges[need]) {
-      const owners = filled.get(key) ?? [];
-      if (owners.length < held[key]) {
-        filled.set(key, [...owners, need]);
-        return true;
-      }
-    }
-    return false;
+  const free = keys.map((key) => held[key]);
+  const fits = needs.map((need) => keys.flatMap((key, at) => (covers(need, key, groups) ? [at] : [])));
+  const given = keys.map(() => new Map<number, number>());
+  const spent = keys.map(() => false);
+  const reach = needs.map((need) => needReach(need, groups));
+  const order = needs
+    .map((_, at) => at)
+    .sort((a, b) => reach[a].tier - reach[b].tier || reach[a].size - reach[b].size || a - b);
+
+  const give = (item: number, need: number, amount: number) => {
+    const now = (given[item].get(need) ?? 0) + amount;
+    if (now > 0) given[item].set(need, now);
+    else given[item].delete(need);
   };
-  const units = needs.reduce((sum, need) => sum + need.qty, 0);
-  const work = units * edges.reduce((sum, list) => sum + list.length, 0);
-  const place = (need: number, seen: Set<string>): boolean => {
-    if (work > MAX_MATCH_WORK) return takeFree(need);
-    for (const key of edges[need]) {
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const owners = filled.get(key) ?? [];
-      if (owners.length < held[key]) {
-        filled.set(key, [...owners, need]);
-        return true;
-      }
-      for (let at = 0; at < owners.length; at += 1) {
-        if (place(owners[at], seen)) {
-          owners[at] = need;
-          return true;
+
+  const swapIn = (need: number, wanted: number): number => {
+    const takenBy = new Map<number, number>();
+    const freedFrom = new Map<number, number>([[need, -1]]);
+    const queue = [need];
+    let found = -1;
+    for (let at = 0; at < queue.length && found < 0; at += 1) {
+      for (const item of fits[queue[at]]) {
+        if (spent[item] || takenBy.has(item)) continue;
+        takenBy.set(item, queue[at]);
+        if (free[item] > 0) {
+          found = item;
+          break;
+        }
+        for (const owner of given[item].keys()) {
+          if (freedFrom.has(owner)) continue;
+          freedFrom.set(owner, item);
+          queue.push(owner);
         }
       }
     }
-    return false;
+    if (found < 0) {
+      for (const item of takenBy.keys()) spent[item] = true;
+      return 0;
+    }
+    const steps: { item: number; to: number; back: number }[] = [];
+    let amount = Math.min(wanted, free[found]);
+    for (let item = found; item >= 0; ) {
+      const to = takenBy.get(item)!;
+      const back = freedFrom.get(to)!;
+      if (back >= 0) amount = Math.min(amount, given[back].get(to)!);
+      steps.push({ item, to, back });
+      item = back;
+    }
+    free[found] -= amount;
+    for (const { item, to, back } of steps) {
+      give(item, to, amount);
+      if (back >= 0) give(back, to, -amount);
+    }
+    return amount;
   };
-  return needs.map((need, at) => {
-    let short = 0;
-    for (let unit = 0; unit < need.qty; unit += 1) if (!place(at, new Set())) short += 1;
-    return short;
-  });
+
+  const short = needs.map((need) => need.qty);
+  for (const need of order) {
+    for (const item of fits[need]) {
+      const amount = Math.min(short[need], free[item]);
+      if (amount <= 0) continue;
+      free[item] -= amount;
+      give(item, need, amount);
+      short[need] -= amount;
+    }
+    while (short[need] > 0) {
+      const amount = swapIn(need, short[need]);
+      if (amount === 0) break;
+      short[need] -= amount;
+    }
+  }
+  return { short, used: new Set(fits.flat()).size };
 }
 
 export function matchRecipe(
   recipe: FinderRecipe,
   held: Readonly<Record<string, number>>,
-  counting: boolean,
   groups?: HeldGroups,
 ): RecipeMatch {
   const missing: MissingNeed[] = [];
-  if (!counting) {
-    for (const need of recipe.needs) {
-      if (!Object.keys(held).some((key) => held[key] > 0 && covers(need, key, groups))) {
-        missing.push({ need, short: need.qty });
-      }
-    }
-    return { recipe, met: recipe.needs.length - missing.length, missing };
-  }
-  shortages(recipe.needs, held, groups).forEach((short, at) => {
+  shareHeld(recipe.needs, held, groups).short.forEach((short, at) => {
     if (short > 0) missing.push({ need: recipe.needs[at], short });
   });
   return { recipe, met: recipe.needs.length - missing.length, missing };
@@ -540,7 +657,6 @@ export function matchRecipe(
 export interface FinderQuery {
   mode: RecipeMode;
   held: Readonly<Record<string, number>>;
-  counting: boolean;
   chef: number | null;
   sort: RecipeSort;
   groups?: HeldGroups;
@@ -558,13 +674,13 @@ export function findRecipes(recipes: readonly FinderRecipe[], query: FinderQuery
   for (const recipe of recipes) {
     if (recipe.mode !== query.mode) continue;
     if (query.mode === "cooking" && query.chef !== null && (recipe.chef ?? 0) > query.chef) continue;
-    const match = matchRecipe(recipe, query.held, query.counting, query.groups);
+    const match = matchRecipe(recipe, query.held, query.groups);
     if (match.missing.length === 0) ready.push(match);
-    else if (query.counting) {
+    else {
       const units = recipe.needs.reduce((sum, need) => sum + need.qty, 0);
       const short = match.missing.reduce((sum, each) => sum + each.short, 0);
       if (short === 1 && units > 1) almost.push(match);
-    } else if (match.missing.length === 1 && match.met > 0) almost.push(match);
+    }
   }
   const order = (a: RecipeMatch, b: RecipeMatch) =>
     (query.sort === "name" ? 0 : sortValue(b.recipe, query.sort) - sortValue(a.recipe, query.sort)) ||

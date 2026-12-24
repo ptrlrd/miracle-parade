@@ -23,6 +23,8 @@ export interface PreparedEntry {
   names: string[];
   words: string[];
   description: string;
+  compactNames: string[];
+  compactDescription: string;
 }
 
 const SECTION: Record<string, string> = {
@@ -48,6 +50,7 @@ const EXACT = 100;
 const PREFIX = 80;
 const WORD_PREFIX = 60;
 const INSIDE = 40;
+const ALL_WORDS = 35;
 const TYPO = 20;
 const DESCRIPTION = 10;
 const ID_EXACT = 300;
@@ -83,6 +86,37 @@ export function normalizeQuery(text: string): string {
     .replace(/\s+/g, " ");
 }
 
+const QUOTE_MARKS = /["\u201C\u201D\u201E\u201F\u00AB\u00BB\u2039\u203A\u300C-\u300F\u301D-\u301F\uFF02\u300A\u300B\u3008\u3009\u3010\u3011\u3014\u3015\uFF08\uFF09\uFF3B\uFF3D*<>{}|~\u2026\u2013\u2014]+/g;
+const QUOTED_EDGES = /^['\u2019\u2018\u201A\u201B`\u00B4\uFF07]+|['\u2019\u2018\u201A\u201B`\u00B4\uFF07]+$/g;
+
+export function plainQuery(text: string): string {
+  return text
+    .replace(QUOTE_MARKS, " ")
+    .split(/\s+/)
+    .map((word) => word.replace(QUOTED_EDGES, ""))
+    .filter(Boolean)
+    .join(" ");
+}
+
+const NOT_LETTERS = /[^\p{L}\p{N}]+/gu;
+const MIN_COMPACT = 3;
+const MAX_COMPACT_WORDS = 6;
+
+export function compactText(text: string): string {
+  return normalizeQuery(text).replace(NOT_LETTERS, "");
+}
+
+export function compactWords(query: string): string[] {
+  const words = normalizeQuery(query)
+    .split(NOT_LETTERS)
+    .map(compactText)
+    .filter(Boolean);
+  const kept = [...new Set(words)].slice(0, MAX_COMPACT_WORDS);
+  const joined = kept.join("");
+  const latinOnly = [...joined].every((char) => char.codePointAt(0)! <= 0x24f);
+  return latinOnly && joined.length < MIN_COMPACT ? [] : kept;
+}
+
 function isSpaceless(text: string): boolean {
   return [...text].some((char) => char.codePointAt(0)! > 0x24f);
 }
@@ -95,6 +129,8 @@ export function prepareIndex(entries: IndexEntry[]): PreparedEntry[] {
       names,
       words: names.flatMap((name) => name.split(/[^\p{L}\p{N}]+/u)).filter(Boolean),
       description: normalizeQuery(entry.description ?? ""),
+      compactNames: names.map(compactText),
+      compactDescription: compactText(entry.description ?? ""),
     };
   });
 }
@@ -122,11 +158,25 @@ export function withinTypos(a: string, b: string, limit: number): boolean {
   return previous[b.length] <= limit;
 }
 
+function foldedPoints(item: PreparedEntry, q: string): number {
+  const words = compactWords(q);
+  if (words.length === 0) return 0;
+  const joined = words.join("");
+  if (item.compactNames.some((name) => name === joined)) return EXACT;
+  if (item.compactNames.some((name) => name.startsWith(joined))) return PREFIX;
+  if (item.compactNames.some((name) => name.includes(joined))) return INSIDE;
+  if (item.compactNames.some((name) => words.every((word) => name.includes(word)))) return ALL_WORDS;
+  if (words.every((word) => item.compactDescription.includes(word))) return DESCRIPTION;
+  return 0;
+}
+
 function exactPoints(item: PreparedEntry, q: string, spaceless: boolean): number {
   if (item.names.some((name) => name === q)) return EXACT;
   if (item.names.some((name) => name.startsWith(q))) return PREFIX;
   if (item.words.some((word) => word.startsWith(q))) return WORD_PREFIX;
   if (item.names.some((name) => name.includes(q))) return INSIDE;
+  const folded = foldedPoints(item, q);
+  if (folded > 0) return folded;
   if (q.length >= (spaceless ? 2 : 3) && item.description) {
     const hit = spaceless
       ? item.description.includes(q)
@@ -177,7 +227,7 @@ function toResult(entry: IndexEntry, matchedBy?: "id" | "catalog"): SearchResult
 }
 
 export function searchIndex(index: PreparedEntry[], query: string, perGroup: number): SearchGroup[] {
-  const q = normalizeQuery(query);
+  const q = normalizeQuery(plainQuery(query));
   if (!q) return [];
   const spaceless = isSpaceless(q);
   const catalogOnly = /^#\d+$/.test(q);

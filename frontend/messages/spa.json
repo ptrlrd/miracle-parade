@@ -104,6 +104,12 @@
     },
     "title": "Tu cuenta",
     "signIn": "Iniciar sesión",
+    "unsaved": "Tus últimos cambios aún no se han guardado. Los enviaremos cuando vuelvas a tener conexión.",
+    "unsavedStopped": "Tus últimos cambios no se han guardado. Recarga la página para intentarlo de nuevo.",
+    "unsavedSignedOut": "Tu sesión se cerró antes de que se guardaran tus últimos cambios. Vuelve a iniciar sesión en este navegador para guardarlos.",
+    "unsavedRefused": "Una parte de tus últimos cambios no se ha podido guardar y se ha deshecho.",
+    "unsavedProfile": "Tu último cambio de perfil no se ha guardado.",
+    "unsavedClose": "Cerrar",
     "yours": "Tu cuenta, con la sesión iniciada como {name}",
     "open": "Inicia sesión o abre tu cuenta",
     "lead": "Una sola cuenta, a través de Discord. No hay un registro aparte: tu cuenta se crea la primera vez que inicias sesión. La necesitas para llevar el registro de tu planeta, tus vecinos y lo que has encontrado.",
@@ -762,6 +768,7 @@
     "home": "Volver al inicio",
     "search": "Buscar en la wiki",
     "waysOut": "O prueba una de estas",
+    "didYouMean": "¿Buscabas alguna de estas páginas?",
     "blueprints": "Volver a Rinconcito"
   },
   "stubs": {
@@ -977,6 +984,7 @@
     "viewLine": "Por planetoide",
     "foundYes": "Encontrado",
     "foundNo": "No encontrado",
+    "foundNotThree": "Aún sin 3 estrellas",
     "moreOptions": "{count} más",
     "fewerOptions": "Mostrar menos",
     "stationEmpty": "Todavía no hay nada registrado aquí",
@@ -1130,7 +1138,8 @@
     "requestOption": {
       "potted": "Pedidos de macetas",
       "table": "Pedidos de mesas"
-    }
+    },
+    "findLoading": "Cargando todas las entradas para que tu navegador pueda buscarlas todas."
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1396,7 +1405,15 @@
     "markFound": "Marcar {name} como encontrado",
     "unmarkFound": "{name} está marcado como encontrado. Quitar la marca",
     "foundLabel": "encontrado",
+    "threeStarsTally": "{count} de {found} con 3 estrellas",
     "planned": "Previsto"
+  },
+  "stars": {
+    "group": "Estrellas y Radiante de {name}",
+    "level": "{count, plural, one {# estrella} other {# estrellas}}",
+    "radiant": "Radiante",
+    "none": "Sin estrellas",
+    "cycle": "{name}: {current}. Toca para cambiar a {next}"
   },
   "editor": {
     "title": "Contribuir",
@@ -2470,7 +2487,6 @@
       "map": "Mapa"
     },
     "chartNote": "Una carta estelar de la zona, no un mapa real: el juego coloca los islastros al azar en cada viaje. Toca un islastro para ver qué hay en él.",
-    "schematic": "Posiciones esquemáticas: los islastros están repartidos dentro de la zona alrededor de tu Estación, no colocados donde los pone el juego.",
     "measuredNote": "Los islastros están colocados donde aparecen en el mapa de la zona del juego. Las posiciones las midieron jugadores y pueden estar un poco desviadas. Toca un islastro para ver qué hay en él.",
     "chooser": {
       "title": "¿Qué islastro?",
@@ -2825,6 +2841,36 @@
       "close": "Cerrar",
       "worn": "{count, plural, =1 {Importada # prenda} other {Importadas # prendas}}",
       "colors": "Los colores de piel, pelo y ojos no cambian."
+    },
+    "dress": {
+      "title": "¿A quién quieres vestir?",
+      "rowLabel": "Vistiendo",
+      "you": "Tú",
+      "lookFor": "Look para {name}",
+      "pieceFailed": "Esa prenda no se cargó, así que se sigue viendo el look anterior.",
+      "link": "Viste a {name} en Aspecto",
+      "shareIncludes": "El enlace contiene todo el look de {name}. La ropa con la que {name} empieza no se cuenta.",
+      "sharePost": "¡Mira el conjunto de {name} en Aspecto! #PetitPlanet {url}",
+      "sharePostCount": "¡Mira el conjunto de {name} ({count, plural, one {# prenda} other {# prendas}}) en Aspecto! #PetitPlanet {url}",
+      "shareReddit": "El conjunto de {name} en Aspecto para Petit Planet"
+    },
+    "passport": {
+      "button": "Usar en mi pasaporte",
+      "open": "Abrir mi pasaporte",
+      "done": "Listo",
+      "saved": {
+        "title": "En tu pasaporte",
+        "body": "{name} es ahora el retrato de tu pasaporte."
+      },
+      "kept": {
+        "title": "Guardado para tu pasaporte",
+        "body": "{name}, vestido así, es el retrato de tu pasaporte en este navegador. No se sube nada: tu tarjeta se dibuja en este dispositivo."
+      },
+      "failed": {
+        "title": "No se pudo guardar",
+        "body": "Este navegador no pudo guardar el look, así que tu pasaporte no cambió."
+      },
+      "savedMine": "Tu personaje es ahora el retrato de tu pasaporte."
     }
   },
   "look": {
@@ -3545,6 +3591,21 @@
       "note": "Hoy en el mercado verde",
       "friends": "Mejores amigos",
       "favorite": "Vecino favorito",
+      "activities": {
+        "label": "Aficiones",
+        "decorating": "Decoración",
+        "blueprints": "Planos",
+        "farming": "Agricultura",
+        "flowerBreeding": "Cría de flores",
+        "bugCatching": "Caza de insectos",
+        "fishing": "Pesca",
+        "beachcombing": "Recolección en la playa",
+        "cooking": "Cocinar",
+        "outfits": "Atuendos",
+        "photography": "Fotografía",
+        "visitingFriends": "Visitar amigos",
+        "bazaarGames": "Juegos del bazar"
+      },
       "anonymous": "Un jugador",
       "domain": "miracleparade.com",
       "title": "Tu pasaporte del planeta",
@@ -3603,7 +3664,10 @@
           "off": "Las subidas de fotos no están disponibles ahora.",
           "limit": "Has actualizado tu foto muchas veces hace poco. Inténtalo de nuevo dentro de un rato.",
           "failed": "No se pudo actualizar la foto. Inténtalo de nuevo."
-        }
+        },
+        "leadNeighbor": "Una imagen de {name} que llena el retrato de tu pasaporte. Se guarda en tu cuenta, así que todos tus anuncios la usan, también los publicados desde Discord.",
+        "altNeighbor": "Foto de pasaporte de {name}",
+        "updateHintNeighbor": "Vuelve a tomar la foto de {name} con el mismo atuendo, pose, encuadre y fondo."
       },
       "booth": {
         "title": "Cabina de fotos",
@@ -3640,11 +3704,17 @@
           "meadow": "Pradera",
           "snowfall": "Nevada",
           "paper": "Papel claro"
-        }
+        },
+        "replaces": "Esto reemplaza tu foto de pasaporte actual.",
+        "whoLegend": "Quién sale en la foto",
+        "whoMe": "Mi personaje",
+        "leadNeighbor": "Gira, acerca y mueve a {name} hasta que la pose se vea bien. Todo lo que queda dentro del marco se convierte en tu foto.",
+        "changeOutfit": "Cambiar el atuendo de {name} en Aspecto",
+        "limit": "Has actualizado tu foto muchas veces hace poco. Inténtalo de nuevo dentro de un rato."
       },
       "passport": {
         "title": "Tu pasaporte",
-        "lead": "Tu pasaporte del planeta se hace con los datos de arriba: tu nombre en el juego, tu código estelar y tus mejores amigos (el primero es la imagen grande), más una foto opcional de tu personaje en 3D. Se actualiza cuando los editas, y muestra tus precios mientras tengas un anuncio en el Mercado.",
+        "lead": "Tu pasaporte del planeta se hace con los datos de arriba: tu nombre en el juego, tu código estelar y tus mejores amigos (el primero es la imagen grande), más una foto opcional de tu personaje en 3D. Se actualiza cuando los editas, y muestra los precios del mercado que importas o publicas en el Mercado hasta el próximo cambio de precios.",
         "market": "Publicar en el Mercado",
         "friends": {
           "title": "Mejores amigos",
@@ -3659,6 +3729,12 @@
         },
         "emptyLead": "Añade arriba tu nombre en el juego y tu código estelar, y tu pasaporte aparecerá aquí.",
         "emptyAction": "Crear mi pasaporte"
+      },
+      "dress": {
+        "button": "Viste tu retrato en Aspecto",
+        "change": "Cambiar atuendo o pose",
+        "note": "Usa a tu personaje o a un vecino como retrato.",
+        "changeNote": "Abre el mismo atuendo, pose y vista en Aspecto."
       }
     },
     "report": {
@@ -3934,8 +4010,6 @@
     "clearSearch": "Borrar búsqueda",
     "showMore": "Mostrar {count} más",
     "picked": "{count, plural, =0 {Todavía no has elegido nada} one {# elegido} other {# elegidos}}",
-    "counting": "Contar cantidades",
-    "countingNote": "Indica cuántos tienes de cada uno. Una receta cuenta como lista solo cuando tienes suficiente para cada hueco. Guardado solo en este navegador.",
     "private": "Guardado solo en este navegador.",
     "clear": "Vaciar",
     "clearIngredients": "Borrar ingredientes",
@@ -4026,9 +4100,89 @@
       "hint": {
         "cooking": "Abre la línea de ingredientes para elegir lo que tienes y ver qué platos puedes cocinar.",
         "crafting": "Abre la línea de materiales para elegir lo que tienes y ver qué puedes fabricar."
-      }
+      },
+      "titleCrafting": "¿Qué puedo fabricar?",
+      "toggleCrafting": "Materiales",
+      "noneAmount": "Hay recetas que usan lo que elegiste, pero todavía no tienes suficiente. Sube la cantidad o añade más para ver qué puedes hacer."
     },
-    "added": "Se añadió {name}"
+    "added": "Se añadió {name}",
+    "gradeRare": "Raro",
+    "gradeStellar": "Estelar",
+    "needsGrade": "Hace falta: {name} ({grade}). Tu {held} no es {grade}.",
+    "gradeHigher": "Tu {held} ({grade}) llena el espacio {slot}. Un ingrediente de más calidad puede cambiar el plato que cocinas."
+  },
+  "cookList": {
+    "add": "Añadir a la lista",
+    "inList": "En la lista",
+    "addLabel": "Añadir a la lista: {name}",
+    "inListLabel": "En la lista: {name}",
+    "columnList": "Lista",
+    "picked": "{count, plural, one {# receta elegida} other {# recetas elegidas}}",
+    "open": "Ver lo que necesitas",
+    "barLabel": "Tu lista",
+    "addAll": "{count, plural, one {Añadir # mostrada} other {Añadir las # mostradas}}",
+    "addAllFound": "{count, plural, one {Añadir # receta encontrada} other {Añadir las # recetas encontradas}}",
+    "addAllUnfound": "{count, plural, one {Añadir # receta sin encontrar} other {Añadir las # recetas sin encontrar}}",
+    "addedMany": "{count, plural, one {# receta añadida} other {# recetas añadidas}}",
+    "addedSome": "{added, plural, one {# receta añadida.} other {# recetas añadidas.}} {already, plural, one {# ya estaba en tu lista.} other {# ya estaban en tu lista.}}",
+    "cleared": "{count, plural, one {# receta quitada} other {# recetas quitadas}}",
+    "removed": "Quitado: {name}",
+    "undo": "Deshacer",
+    "announceAdded": "{name} añadido a tu lista. {count} elegidas.",
+    "announceRemoved": "{name} quitado de tu lista. {count} elegidas.",
+    "titleCooking": "Tu lista de cocina",
+    "titleCrafting": "Tu lista de fabricación",
+    "titleMixed": "Tu lista",
+    "close": "Cerrar",
+    "summary": "{recipes, plural, one {# receta.} other {# recetas.}} {things, plural, =0 {No queda nada por conseguir.} one {# cosa por conseguir.} other {# cosas por conseguir.}}",
+    "makingTotal": "{count} platos en total.",
+    "heldTaken": "{count, plural, one {Descontado: lo que tienes de # ingrediente.} other {Descontado: lo que tienes de # ingredientes.}}",
+    "heldChange": "Cambiar",
+    "copy": "Copiar lista",
+    "copied": "Copiado",
+    "copiedStatus": "Lista copiada.",
+    "copyManual": "Selecciona y copia este texto.",
+    "clear": "Vaciar lista",
+    "stillToGet": "Por conseguir",
+    "covered": "Ya cubierto",
+    "coveredWord": "Cubierto",
+    "kindExact": "Objetos concretos",
+    "kindAny": "Cualquiera de un tipo",
+    "kindEither": "Uno u otro",
+    "kindWide": "A tu elección",
+    "sectionIngredients": "Ingredientes",
+    "sectionMaterials": "Materiales",
+    "any": "Cualquier {name}",
+    "youHave": "Tienes {count}.",
+    "alsoCounts": "También cuenta para «{line}».",
+    "overlapNote": "Algunos objetos cuentan para más de una línea, así que quizá necesites menos de lo que suman las líneas.",
+    "wideNote": "Casi todo vale aquí. Usa lo que tengas.",
+    "wideNoteGraded": "Vale cualquier ingrediente de calidad {grade}.",
+    "recipes": "Tus recetas ({count})",
+    "servingsLess": "Hacer {name} una vez menos",
+    "servingsMore": "Hacer {name} una vez más",
+    "servingsInput": "Veces que hacer {name}",
+    "remove": "Quitar {name} de tu lista",
+    "showAll": "Mostrar las {count}",
+    "unknownIngredients": "Ingredientes aún desconocidos",
+    "unknownMaterials": "Materiales aún desconocidos",
+    "notCounted": "{count, plural, one {No contada: {names}. Aún no conocemos sus ingredientes.} other {No contadas: {names}. Aún no conocemos sus ingredientes.}}",
+    "gone": "{name} ya no está en el sitio",
+    "goneSummary": "{count, plural, one {# elección ya no está en el sitio.} other {# elecciones ya no están en el sitio.}}",
+    "loading": "Sumando lo que necesitas...",
+    "failed": "No pudimos cargar los ingredientes. Tu lista está a salvo.",
+    "retry": "Intentar de nuevo",
+    "notSaved": "Este navegador no guarda tu lista. Se perderá al cerrar la página.",
+    "copyTitle": "{title} ({count, plural, one {# receta} other {# recetas}})",
+    "copyRecipes": "Recetas",
+    "copyGrade": "{name} ({grade})"
+  },
+  "produceMeat": {
+    "produceMeat": "Plato de verdura o Plato de carne",
+    "produceMeatRare": "Plato de verdura o Plato de carne (Raro)",
+    "produceMeatStellar": "Plato de verdura o Plato de carne (Excepcional)",
+    "meatRare": "Plato de carne (Raro)",
+    "meatStellar": "Plato de carne (Excepcional)"
   },
   "chefLevels": {
     "title": "Recetas por nivel culinario",
@@ -4157,6 +4311,9 @@
     "ingredientsTitle": "Ingredientes",
     "needsGrade": "Este hueco pide calidad {grade}.",
     "unknownSlot": "La wiki aún no indica qué cuenta como {name}.",
+    "takesProduceMeat": "Aquí valen las verduras, y también la carne, el huevo, la leche, el pescado o el erizo de mar.",
+    "takesMeat": "Aquí valen la carne, el huevo, la leche, el pescado o el erizo de mar.",
+    "takesGrade": "El ingrediente debe ser de calidad {grade}.",
     "seeAll": "Ver los {count}",
     "relatedTitle": "Platos parecidos",
     "atLeast": "Estos cuentan con seguridad. La wiki aún no indica el resto.",
@@ -4917,7 +5074,7 @@
       },
       "portrait": {
         "title": "Elige un retrato",
-        "body": "Importa desde tu UID para poner a tu personaje en la tarjeta, o elige un vecino favorito. Inicia sesión para posar a tu personaje en <look>Aspecto</look> y en la cabina de fotos."
+        "body": "Importa desde tu UID para poner a tu personaje en la tarjeta, o elige un vecino favorito. Inicia sesión para posar a tu personaje en <look>Aspecto</look> y en la cabina de fotos. O viste a un vecino allí y úsalo como retrato."
       },
       "share": {
         "title": "Compártelo",
@@ -4928,7 +5085,7 @@
     "faq": {
       "shown": {
         "q": "¿Qué aparece en mi pasaporte?",
-        "a": "Tu nombre en el juego, código estelar, hasta tres mejores amigos y un retrato. Si publicas precios en el Mercado, también se muestran."
+        "a": "Tu nombre en el juego, código estelar, hasta tres mejores amigos y un retrato. Si publicas precios en el Mercado, también se muestran. El retrato puede ser tu personaje o un vecino vestido en Aspecto."
       },
       "account": {
         "q": "¿Necesito una cuenta?",
@@ -4988,19 +5145,24 @@
       "notFound": "Ningún jugador tiene ese UID. Revisa los dígitos.",
       "slow": "Tardó demasiado. Pulsa Importar de nuevo en un minuto.",
       "unavailable": "La importación no está disponible ahora. Aún puedes escribir tus datos a mano.",
-      "limited": "Espera un minuto y luego pulsa Importar de nuevo.",
+      "limited": "Ha habido demasiadas importaciones por ahora. Inténtalo más tarde o escribe tus datos a mano.",
+      "limitedMinute": "Espera aproximadamente un minuto y luego pulsa Importar de nuevo. También puedes escribir tus datos a mano.",
+      "limitedMinutes": "Espera aproximadamente {minutes, plural, one {# minuto} other {# minutos}} y luego pulsa Importar de nuevo. También puedes escribir tus datos a mano.",
+      "limitedDay": "Has alcanzado el límite de importaciones de hoy. Inténtalo mañana o escribe tus datos a mano.",
       "off": "Importar desde un UID no está disponible ahora.",
       "nothing": "No se encontró nada para ese UID. Aún puedes escribir tus datos a mano."
-    }
+    },
+    "marketClosed": "Tu mercado de cultivos está cerrado, así que no hay precios que importar.",
+    "marketEmpty": "Tu mercado de cultivos no tiene cultivos ahora mismo, así que no hay precios que importar.",
+    "cardUpdated": "La tarjeta se actualizó.",
+    "cardNotUpdated": "La tarjeta no se actualizó. Los valores importados siguen en el formulario; pulsa Guardar para intentarlo de nuevo."
   },
   "passportMaker": {
     "title": "Crea tu pasaporte",
-    "lead": "No necesitas cuenta. Añade tus datos, o impórtalos desde tu UID, y tu pasaporte estará listo para copiar, descargar y compartir.",
     "hidden": "Tu pasaporte está oculto mientras revisamos las denuncias sobre él. Nadie puede verlo hasta que un moderador lo haya revisado.",
-    "keep": "Se guarda con una clave privada en este navegador y se borra {days} días después de la última vez que lo guardaste. Inicia sesión con Discord en cualquier momento para guardarlo en tu cuenta.",
     "fields": {
       "uid": "UID",
-      "uidHint": "Opcional. Importar completa tu nombre, servidor, mejores amigos y tu atuendo.",
+      "uidHint": "Opcional. La importación rellena tu nombre, servidor, mejores amigos, precios del mercado y tu atuendo.",
       "name": "Nombre en el juego",
       "planetName": "Nombre del planeta",
       "server": "Servidor",
@@ -5017,30 +5179,18 @@
     "errors": {
       "name": "Añade tu nombre en el juego.",
       "uid": "Un UID tiene de 6 a 12 dígitos.",
-      "starCode": "Revisa el código estelar y el servidor.",
+      "starCode": "Revisa el código estelar y el servidor. Tiene un aspecto como USA-1234567908 y debe empezar por el código de tu servidor.",
       "failed": "No se pudo guardar tu pasaporte. Inténtalo de nuevo en un momento.",
       "limited": "Son muchos guardados seguidos. Espera un minuto e inténtalo de nuevo.",
       "limitedDay": "Llegaste al límite de hoy. Inténtalo mañana."
     },
     "save": "Guardar mi pasaporte",
     "saving": "Guardando",
-    "saved": "Guardado. Tu pasaporte está abajo.",
+    "saved": "Guardado. Tu pasaporte está arriba de la página.",
     "yourCard": "Tu pasaporte",
     "expires": "{count, plural, =0 {Se guarda menos de un día después de tu último guardado.} one {Se guarda 1 día más después de tu último guardado.} other {Se guarda # días más después de tu último guardado.}}",
     "expiresFull": "Se guarda {days} días después de tu último guardado.",
-    "character": {
-      "title": "Tu personaje",
-      "loading": "Dibujando tu personaje",
-      "failed": "No se pudo dibujar tu personaje ahora. Recarga la página para intentarlo de nuevo.",
-      "alt": "Tu personaje en la pose predeterminada",
-      "none": "Importa tu jugador desde tu UID para ver tu personaje aquí.",
-      "uidMissing": "Añade tu UID arriba y guarda para usar esto.",
-      "linkNote": "El enlace y la imagen muestran tu vecino favorito o tu primer mejor amigo como retrato. Tu personaje se dibuja en esta página.",
-      "linkNoteBare": "El enlace y la imagen muestran tu nombre y tu código estelar. Añade un vecino favorito o un mejor amigo para darles un retrato. Tu personaje se dibuja en esta página."
-    },
     "signIn": {
-      "pose": "¿Quieres elegir una pose, un ángulo o un fondo? Iniciar sesión desbloquea la cabina de fotos.",
-      "more": "También guarda tu pasaporte en todos tus dispositivos.",
       "button": "Iniciar sesión con Discord"
     },
     "delete": {
@@ -5062,8 +5212,56 @@
       "keep": "Ahora no",
       "done": "Pasado. Ya está en tu cuenta.",
       "friends": "Tus mejores amigos no se pasaron porque tu cuenta todavía no tiene nombre en el juego.",
-      "failed": "No se pudo pasar. Inténtalo de nuevo."
+      "failed": "No se pudo pasar. Inténtalo de nuevo.",
+      "portrait": {
+        "title": "Retrato de un vecino",
+        "body": "Vestiste a {name} para tu pasaporte en este dispositivo. ¿Usarlo como foto de pasaporte?",
+        "use": "Elegir el encuadre",
+        "keep": "No, gracias",
+        "done": "{name} es ahora tu foto de pasaporte."
+      }
     }
+  },
+  "passportPrices": {
+    "title": "Precios del mercado en tu pasaporte",
+    "lead": "Se muestran en tu pasaporte hasta el próximo cambio de precios en tu servidor. Edítalos o quítalos antes de guardar.",
+    "range": "de {min} a {max}",
+    "removeShort": "Quitar",
+    "remove": "Quitar {crop}",
+    "badPrice": "{crop} se vende de {min} a {max}. Corrige el precio y guarda.",
+    "alsoList": "Publicarlos también en el Mercado",
+    "listHint": "Un anuncio del Mercado es público y muestra tu código estelar. Déjalo desactivado para que los precios solo salgan en tu pasaporte.",
+    "updateListing": "Actualizar también mi anuncio del Mercado",
+    "updateHint": "Ya tienes un anuncio en el Mercado. Los precios de cultivos de ese anuncio se cambiarán por estos y lo demás se queda igual.",
+    "needsCode": "Añade tu código estelar y tu servidor para publicarlos en el Mercado.",
+    "needServer": "Elige tu servidor para poder guardar los precios del mercado.",
+    "saving": "Guardando los precios del mercado",
+    "saveFailed": "Tus datos se guardaron, pero los precios del mercado no. Pulsa Guardar para intentarlo de nuevo.",
+    "restoreFailed": "No se pudieron recuperar tus precios de mercado anteriores. Revísalos y pulsa Guardar.",
+    "listFailed": "Tu pasaporte se guardó, pero el anuncio del Mercado no.",
+    "listed": "Publicado en el Mercado.",
+    "cardShowsFirst": "La tarjeta muestra los primeros {count} precios. Quita algunos para cambiar cuáles se muestran.",
+    "listBlocked": "No se creó ningún anuncio en el Mercado. Hace falta un servidor, un código estelar y al menos un precio válido."
+  },
+  "passportStage": {
+    "actions": "Acciones del pasaporte",
+    "uidNote": "Cualquiera que tenga la imagen puede leer tu UID.",
+    "unsaved": "Tienes cambios sin guardar. La imagen se actualiza al guardar.",
+    "exampleCaption": "Un ejemplo inventado. Tu propio pasaporte lo sustituye cuando guardas.",
+    "empty": "Rellena el formulario de abajo y guarda. Tu pasaporte aparece aquí y se conserva {days} días en este navegador.",
+    "signInReason": "Inicia sesión con Discord para elegir una pose y conservar tu pasaporte en todos tus dispositivos.",
+    "formLead": "No hace falta cuenta. Añade tus datos o impórtalos desde tu UID.",
+    "linkNote": "El enlace abre la tarjeta sin tu personaje.",
+    "preparing": "Preparando tu imagen…",
+    "portrait": {
+      "title": "Retrato de la tarjeta",
+      "legend": "Quién sale en la tarjeta",
+      "me": "Mi personaje",
+      "note": "{name} se guarda en este navegador. La imagen de la tarjeta se dibuja aquí y nunca se sube.",
+      "noteNew": "Has elegido a {name}. Guarda tu pasaporte abajo y tu tarjeta lo mostrará. La imagen se dibuja en este navegador y nunca se sube.",
+      "remove": "Quitar a {name}"
+    },
+    "previewUnsaved": "Solo una vista previa: esta es la tarjeta de ejemplo con tu personaje. Añade tu nombre abajo y guarda para hacerla tuya. No se almacena nada hasta que guardes."
   },
   "flowerPage": {
     "sold": "Se vende como semilla. Compra las semillas y plántalas; no hace falta cruzarlas.",
@@ -5205,5 +5403,12 @@
     "leadShort": "Elige una zona, toca un islastro y mira qué puedes recoger allí y a quién llevar.",
     "jumpIslets": "Islastros",
     "jumpKinds": "Tipos de islastro"
+  },
+  "passportHobbies": {
+    "count": "{count} de {max} elegidas.",
+    "full": "{count} de {max} elegidas. Quita una para elegir otra.",
+    "hint": "Elige hasta {max}, en el orden en que quieres verlas en tu tarjeta.",
+    "pickedAs": "{name}, número {position}",
+    "saveFailed": "Tus datos se guardaron, pero las aficiones no. Pulsa Guardar para intentarlo de nuevo."
   }
 }

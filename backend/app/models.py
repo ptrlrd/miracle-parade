@@ -103,6 +103,10 @@ class User(Base):
         Text, default="classic", server_default=text("'classic'")
     )
     passport_recipe: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
+    passport_prices: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
+    passport_activities: Mapped[list[str]] = mapped_column(
+        ARRAY(Text), default=list, server_default=text("'{}'")
+    )
 
 
 class UserSession(Base):
@@ -470,6 +474,11 @@ class AnonymousPassport(Base):
     photo: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
     recipe: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     look: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
+    frame: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    prices: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
+    activities: Mapped[list[str]] = mapped_column(
+        ARRAY(Text), default=list, server_default=text("'{}'")
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

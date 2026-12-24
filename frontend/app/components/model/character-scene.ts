@@ -2,30 +2,35 @@ import {
   AnimationClip,
   AnimationMixer,
   Bone,
+  Box3,
   CanvasTexture,
   Color,
   Group,
   ImageLoader,
   LoopOnce,
   LoopRepeat,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   Object3D,
   PlaneGeometry,
   PropertyBinding,
   Quaternion,
+  QuaternionKeyframeTrack,
   Skeleton,
   SkinnedMesh,
   Source,
   SRGBColorSpace,
   Texture,
   Vector3,
+  VectorKeyframeTrack,
   type AnimationAction,
   type Material,
 } from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
   hiddenMeshes,
+  isHeldPiece,
   type CharacterManifest,
   type CharacterPiece,
   type Outfit,
@@ -34,6 +39,7 @@ import {
   type WornPiece,
 } from "@/lib/character";
 import type { ActionEntry, ActionStill } from "@/lib/character-actions";
+import { dressVerdict } from "@/lib/dressed";
 import {
   boundsOf,
   disposeObject,
@@ -52,6 +58,7 @@ const CROSSFADE = 0.25;
 const REPLAY_PAUSE = 1.5;
 const FIRST_PATIENCE = 8000;
 const PATIENCE = 700;
+const STRICT_PATIENCE = 30000;
 const CLOSE_DISTANCE = 0.4;
 const CLOSE_MARGIN = 1.12;
 const HEAD = "Bip001 Head";
@@ -71,6 +78,9 @@ export interface Motion {
 export interface SceneOptions extends StageOptions {
   still?: boolean;
   shadowColor?: string;
+  margin?: number;
+  clipBase?: string;
+  trimTail?: boolean;
 }
 
 interface Graft {
@@ -171,6 +181,7 @@ export class CharacterScene {
   private readonly bodyParts = new Map<string, Object3D[]>();
   private readonly loaded = new Map<string, Promise<LoadedPiece | null>>();
   private readonly shown = new Map<string, LoadedPiece>();
+  private readonly framing: typeof FRAMING;
   private readonly skinNames: Set<string>;
   private readonly tinted = new Map<Material, Tinted>();
   private readonly bases = new WeakMap<Material, Color>();
@@ -204,7 +215,11 @@ export class CharacterScene {
     private readonly base: string,
     body: GLTF,
     shadowColor: string,
+    margin: number,
+    private readonly clipBase: string,
+    private readonly trimTail = false,
   ) {
+    this.framing = { ...FRAMING, margin };
     this.skinNames = new Set(manifest.body.skinMaterials);
     this.root.add(body.scene);
     this.root.visible = false;
@@ -241,7 +256,7 @@ export class CharacterScene {
     stage.scene.add(this.shadow);
 
     this.strike(manifest.body.pose);
-    stage.frame(boundsOf(this.root), FRAMING);
+    stage.frame(boundsOf(this.root), this.framing);
   }
 
   static async create(
@@ -255,7 +270,7 @@ export class CharacterScene {
     const shadowColor =
       settings.shadowColor ?? (getComputedStyle(host).getPropertyValue("--scrim").trim() || "gray");
     const body = await loadModel(`${base}/${manifest.body.file}`);
-    return new CharacterScene(new OrbitStage(host, still, settings), manifest, base, body, shadowColor);
+    return new CharacterScene(new OrbitStage(host, still, settings), manifest, base, body, shadowColor, settings.margin ?? FRAMING.margin, settings.clipBase ?? base, settings.trimTail ?? false);
   }
 
   get view(): OrbitStage {
@@ -306,7 +321,9 @@ export class CharacterScene {
     this.resetBody();
     this.turnBones(still.pose);
     const hips = this.bone(HIPS);
-    if (hips && still.hips) hips.position.add(new Vector3().fromArray(still.hips));
+    if (hips && still.hips) {
+      hips.position.add(new Vector3().fromArray(still.hips).multiplyScalar(this.manifest.body.retarget?.hips ?? 1));
+    }
   }
 
   private staticPose(): readonly PoseStep[] {
@@ -374,6 +391,11 @@ export class CharacterScene {
       if (this.gone) {
         disposeObject(model.scene);
         return null;
+      }
+      if (piece.attach && piece.fit) {
+        new Matrix4()
+          .fromArray(piece.fit)
+          .decompose(model.scene.position, model.scene.quaternion, model.scene.scale);
       }
       const named = new Map<string, Object3D[]>();
       model.scene.traverse((child) => {
@@ -544,9 +566,13 @@ export class CharacterScene {
     return outfit.worn.length - next.size;
   }
 
-  async show(outfit: Outfit): Promise<number> {
+  get hasShown(): boolean {
+    return this.revealed;
+  }
+
+  async show(outfit: Outfit, strict = false): Promise<number | null> {
     const turn = ++this.turn;
-    this.outfit = outfit;
+    if (!strict) this.outfit = outfit;
     const ready: (Ready | undefined)[] = new Array(outfit.worn.length);
     const requests = outfit.worn.map((worn, at) =>
       this.load(worn).then(async (piece) => {
@@ -555,13 +581,20 @@ export class CharacterScene {
       }),
     );
     const bodyLook = new Set(this.manifest.slots.filter((slot) => slot.bodyLook).map((slot) => slot.id));
-    const gate = this.revealed
-      ? Promise.race([Promise.all(requests), delay(PATIENCE)])
-      : Promise.all(requests.filter((_, at) => bodyLook.has(outfit.worn[at].piece.slot))).then(() =>
-          Promise.race([Promise.all(requests), delay(FIRST_PATIENCE)]),
-        );
+    const gate = strict
+      ? Promise.race([Promise.all(requests), delay(STRICT_PATIENCE)])
+      : this.revealed
+        ? Promise.race([Promise.all(requests), delay(PATIENCE)])
+        : Promise.all(requests.filter((_, at) => bodyLook.has(outfit.worn[at].piece.slot))).then(() =>
+            Promise.race([Promise.all(requests), delay(FIRST_PATIENCE)]),
+          );
     await gate;
     if (this.gone || turn !== this.turn) return 0;
+    if (strict) {
+      const loaded = outfit.worn.map((_, at) => Boolean(ready[at]?.piece));
+      if (dressVerdict(outfit.worn, loaded) === "refuse") return null;
+      this.outfit = outfit;
+    }
     let missing = this.apply(outfit, ready);
     const pending = requests.filter((_, at) => ready[at] === undefined);
     for (const request of pending) {
@@ -577,7 +610,7 @@ export class CharacterScene {
     this.resetBody();
     this.turnBones(pose);
     const hip = hips ? this.bone(HIPS) : undefined;
-    if (hip && hips) hip.position.add(new Vector3().fromArray(hips));
+    if (hip && hips) hip.position.add(new Vector3().fromArray(hips).multiplyScalar(this.manifest.body.retarget?.hips ?? 1));
     return boundsOf(this.root);
   }
 
@@ -602,10 +635,25 @@ export class CharacterScene {
   private reframe(): void {
     const visible = this.handhelds().map((piece) => [piece, piece.scene.visible] as const);
     for (const [piece] of visible) piece.scene.visible = false;
-    const body = this.neutralBounds();
+    const tails = this.trimTail ? this.tailMeshes() : [];
+    for (const mesh of tails) mesh.visible = false;
+    let body = this.neutralBounds();
+    if (this.trimTail) {
+      const hats = this.hatPieces();
+      for (const hat of hats) hat.scene.visible = false;
+      const slim = this.neutralBounds();
+      for (const hat of hats) hat.scene.visible = true;
+      if (!slim.isEmpty() && !body.isEmpty()) {
+        body = new Box3(
+          new Vector3(slim.min.x, Math.min(body.min.y, slim.min.y), slim.min.z),
+          new Vector3(slim.max.x, Math.max(body.max.y, slim.max.y), slim.max.z),
+        );
+      }
+    }
+    for (const mesh of tails) mesh.visible = true;
     for (const [piece, shown] of visible) piece.scene.visible = shown;
     if (body.isEmpty()) return;
-    this.stage.frame(body, FRAMING);
+    this.stage.frame(body, this.framing);
     const size = body.getSize(new Vector3());
     const center = body.getCenter(new Vector3());
     const span = Math.max(size.x, size.z, size.y * 0.28) * 1.35;
@@ -614,10 +662,27 @@ export class CharacterScene {
     if (this.preset === "close") this.focusClose(true);
   }
 
+  private tailMeshes(): Object3D[] {
+    const found: Object3D[] = [];
+    this.root.traverse((node) => {
+      if (node.visible && /tail/i.test(node.name) && "isMesh" in node) found.push(node);
+    });
+    return found;
+  }
+
+  private hatPieces(): LoadedPiece[] {
+    const hats: LoadedPiece[] = [];
+    for (const worn of this.outfit?.worn ?? []) {
+      const piece = worn.piece.slot === "hat" ? this.shown.get(worn.file) : undefined;
+      if (piece) hats.push(piece);
+    }
+    return hats;
+  }
+
   private handhelds(): LoadedPiece[] {
     const held: LoadedPiece[] = [];
     for (const worn of this.outfit?.worn ?? []) {
-      const piece = worn.piece.attach ? this.shown.get(worn.file) : undefined;
+      const piece = isHeldPiece(worn.piece) ? this.shown.get(worn.file) : undefined;
       if (piece) held.push(piece);
     }
     return held;
@@ -706,10 +771,10 @@ export class CharacterScene {
       this.clips.set(entry.file, known);
       return known;
     }
-    const request = loadModel(`${this.base}/${entry.file}`).then((model) => {
+    const request = loadModel(`${this.clipBase}/${entry.file}`).then((model) => {
       const clip = model.animations.find((animation) => animation.name === entry.id) ?? model.animations[0];
       if (!clip) throw new Error(`No animation in ${entry.file}`);
-      return clip;
+      return this.retargeted(clip);
     });
     this.clips.set(entry.file, request);
     request.catch(() => this.clips.delete(entry.file));
@@ -719,6 +784,30 @@ export class CharacterScene {
       this.clips.delete(oldest);
     }
     return request;
+  }
+
+  private retargeted(clip: AnimationClip): AnimationClip {
+    const retarget = this.manifest.body.retarget;
+    if (!retarget) return clip;
+    const turn = new Quaternion();
+    const by = new Quaternion();
+    const tracks = clip.tracks.map((track) => {
+      const { nodeName, propertyName } = PropertyBinding.parseTrackName(track.name);
+      if (propertyName === "quaternion" && retarget.rotations[nodeName]) {
+        const values = Float32Array.from(track.values);
+        by.fromArray(retarget.rotations[nodeName]);
+        for (let at = 0; at < values.length; at += 4) {
+          turn.fromArray(values, at).premultiply(by).normalize().toArray(values, at);
+        }
+        return new QuaternionKeyframeTrack(track.name, Array.from(track.times), Array.from(values));
+      }
+      if (propertyName === "position" && nodeName === HIPS) {
+        const values = Float32Array.from(track.values, (value) => value * retarget.hips);
+        return new VectorKeyframeTrack(track.name, Array.from(track.times), Array.from(values));
+      }
+      return track;
+    });
+    return new AnimationClip(clip.name, clip.duration, tracks);
   }
 
   private bound(source: AnimationClip): AnimationClip {

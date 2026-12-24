@@ -4,7 +4,7 @@ import { returnFromSearch, studioReturn, withReturn } from "./studio-return";
 describe("studioReturn", () => {
   it("maps each fixed key to a path and label", () => {
     expect(studioReturn("account")).toEqual({ key: "account", path: "/account#character", label: "account" });
-    expect(studioReturn("passport")?.path).toBe("/account#passport");
+    expect(studioReturn("passport")?.path).toBe("/tools/passport#passport-card");
     expect(studioReturn("profile")?.path).toBe("/minicorner/saved");
     expect(studioReturn("post")?.path).toBe("/minicorner/outfits/share");
   });

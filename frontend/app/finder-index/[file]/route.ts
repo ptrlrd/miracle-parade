@@ -19,8 +19,8 @@ async function finderJson(locale: Locale): Promise<string> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 600, expire: 86400 });
   cacheTag(BACKEND_TAG);
-  const { recipes, ingredients } = await getRecipeFinderData(locale);
-  return JSON.stringify({ recipes, ingredients });
+  const { recipes, ingredients, unrecorded } = await getRecipeFinderData(locale);
+  return JSON.stringify({ recipes, ingredients, unrecorded });
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ file: string }> }) {

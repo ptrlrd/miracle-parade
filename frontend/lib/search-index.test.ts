@@ -37,6 +37,14 @@ describe("searching the index in the browser", () => {
     expect(group.results[0].art).toEqual({ id: "critter.1", kind: "critter", category: "fish" });
   });
 
+  it("ignores quotes around what is typed, typos and numbers included", () => {
+    for (const typed of ['"tomato"', "“tomato”", "'tomato'", "«tomato»", "「tomato」", '"tomoto"']) {
+      expect(names(typed)).toEqual(["Tomato"]);
+    }
+    expect(names('"park bench"')).toEqual(["Park Bench"]);
+    expect(names('""')).toEqual([]);
+  });
+
   it("counts edits up to the limit", () => {
     expect(withinTypos("bench", "bemch", 1)).toBe(true);
     expect(withinTypos("bench", "beach", 1)).toBe(true);
@@ -55,6 +63,10 @@ describe("searching the index in the browser", () => {
       searchIndex(numbered, query, 10).flatMap((group) =>
         group.results.map((result) => `${result.name}:${result.matchedBy ?? "-"}`),
       );
+
+    it("reads a number in quotes", () => {
+      expect(run('"60377"')).toEqual(run("60377"));
+    });
 
     it("puts the exact item ID first, then IDs that start with it", () => {
       expect(run("60377")).toEqual(["Sun Hat:id", "Long Coat:id"]);
@@ -81,5 +93,47 @@ describe("searching the index in the browser", () => {
     it("does not tag name matches", () => {
       expect(run("lamp")).toEqual(["Lamp:-"]);
     });
+  });
+});
+
+describe("names matched whatever the spaces, hyphens, apostrophes and accents", () => {
+  const entry = (id: string, name: string, description = "") => ({
+    id: `critter.${id}`,
+    kind: "critter" as const,
+    slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    name,
+    catalogNo: Number(id),
+    description,
+  });
+  const index = prepareIndex([
+    entry("41006", "Mosquitofish"),
+    entry("52001", "Veggie Stir-Fry"),
+    entry("52002", "Granny's Veggie Fried Rice"),
+    entry("41007", "Channel Catfish"),
+    entry("52003", "Crème Brûlée"),
+    entry("63001", "Mosquito Net", "Keeps the mosquito fish away."),
+  ]);
+  const found = (query: string) => searchIndex(index, query, 10).flatMap((group) => group.results.map((hit) => hit.name));
+
+  it.each([
+    ["mosquito fish", "Mosquitofish"],
+    ["mosquito-fish", "Mosquitofish"],
+    ["stirfry", "Veggie Stir-Fry"],
+    ["stir fry", "Veggie Stir-Fry"],
+    ["grannys", "Granny's Veggie Fried Rice"],
+    ["rice veggie", "Granny's Veggie Fried Rice"],
+    ["cat fish", "Channel Catfish"],
+    ["creme brulee", "Crème Brûlée"],
+  ])("finds %s", (query, expected) => {
+    expect(found(query)).toContain(expected);
+  });
+
+  it("ranks a name match before a description match", () => {
+    const hits = found("mosquito fish");
+    expect(hits.indexOf("Mosquitofish")).toBeLessThan(hits.indexOf("Mosquito Net"));
+  });
+
+  it("leaves very short queries alone", () => {
+    expect(found("ve")).not.toContain("Channel Catfish");
   });
 });

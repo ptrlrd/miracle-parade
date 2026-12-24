@@ -38,7 +38,7 @@ export function WearingSheet({ onClose }: { onClose: () => void }) {
           const slot = slotLabel(piece.slot);
           const href = pieceHref(piece, wardrobe);
           const chosen = picks[piece.slot] === piece.id;
-          const starter = !chosen && STARTER_PIECE_IDS.includes(piece.id);
+          const starter = !chosen && (piece.starter || STARTER_PIECE_IDS.includes(piece.id));
           const removable = isOptional(manifest, piece.slot) && chosen;
           return (
             <li

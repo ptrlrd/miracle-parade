@@ -11,10 +11,20 @@ import { readCharacter } from "@/app/components/character/character-store";
 import { applyClaim, replacesOutfit } from "./apply-claim";
 import { ApiError, editorApi, type AnonymousPassportState } from "@/lib/editor-api";
 import { announcePhotoChange } from "@/lib/passport-photo";
+import { PortraitOffer } from "./PortraitOffer";
 
 type Phase = "ready" | "moving" | "conflict" | "done" | "failed" | "later";
 
 export function ClaimOffer() {
+  return (
+    <>
+      <ClaimNotice />
+      <PortraitOffer />
+    </>
+  );
+}
+
+function ClaimNotice() {
   const t = useTranslations("passportMaker.claim");
   const [found, setFound] = useState<AnonymousPassportState | null>(null);
   const [phase, setPhase] = useState<Phase>("ready");

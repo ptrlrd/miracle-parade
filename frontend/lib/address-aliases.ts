@@ -1,0 +1,48 @@
+export const GUIDE_ALIASES: Readonly<Record<string, string>> = {
+  "home-upgrade": "house-upgrades",
+  "home-upgrades": "house-upgrades",
+  "house-upgrade": "house-upgrades",
+  housing: "house-upgrades",
+  "house-levels": "house-upgrades",
+  "glenn-store": "glenns-goods",
+  "glenns-store": "glenns-goods",
+  "glenn-shop": "glenns-goods",
+  "glenns-shop": "glenns-goods",
+  terraforming: "how-to-unlock-terraforming",
+  terraform: "how-to-unlock-terraforming",
+  "unlock-terraforming": "how-to-unlock-terraforming",
+  multiplayer: "making-friends-in-the-starsea",
+  trade: "trading-and-gifting",
+  trading: "trading-and-gifting",
+  "first-week": "first-week-walkthrough",
+  "first-week-day-by-day": "first-week-walkthrough",
+  "first-week-day-by-day-story": "first-week-walkthrough",
+  "first-week-story": "first-week-walkthrough",
+  beginner: "beginner-guide",
+  "beginners-guide": "beginner-guide",
+  "earn-dough": "how-to-earn-dough",
+  dough: "how-to-earn-dough",
+  "daily-reset": "daily-reset-time",
+  "reset-time": "daily-reset-time",
+  "gift-guide": "neighbor-gift-guide",
+  gifts: "neighbor-gift-guide",
+  "neighbor-gifts": "neighbor-gift-guide",
+};
+
+export const NEIGHBOR_ALIASES: Readonly<Record<string, string>> = {
+  "mian-duoli": "medowlyn",
+  rebeier: "rebella",
+};
+
+export const DATA_PAGES: Readonly<Record<string, string>> = {
+  furniture: "/furniture",
+  clothing: "/clothing",
+  cooking: "/recipes",
+  recipes: "/recipes",
+  neighbors: "/neighbors",
+  creatures: "/gallery",
+  gallery: "/gallery",
+  items: "/items",
+  currencies: "/currencies",
+  shops: "/shops",
+};

@@ -62,7 +62,7 @@ export function CookPanel({
     <section id={COOK_ANCHOR} aria-labelledby={`${uid}-title`} className="panel flex scroll-mt-20 flex-col gap-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <h2 id={`${uid}-title`} className="min-w-0 grow text-subhead">
-          {t("cook.title")}
+          {t(mode === "crafting" ? "cook.titleCrafting" : "cook.title")}
         </h2>
         <button
           type="button"
@@ -71,7 +71,7 @@ export function CookPanel({
           onClick={() => setToggled(!open)}
           className={buttonClasses({ variant: "secondary", size: "touch" })}
         >
-          {t("cook.toggle")}
+          {t(mode === "crafting" ? "cook.toggleCrafting" : "cook.toggle")}
           <ChevronDown aria-hidden className={cn("size-4 transition-transform", open && "rotate-180")} strokeWidth={3} />
         </button>
       </div>
@@ -89,7 +89,7 @@ export function CookPanel({
           )}
         </div>
       )}
-      <p className="text-small text-muted">{t(`cook.hint.${mode}`)}</p>
+      {!open && <p className="text-small text-muted">{t(`cook.hint.${mode}`)}</p>}
       <div id={bodyId} hidden={!open}>
         {open &&
           (data ? (

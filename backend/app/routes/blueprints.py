@@ -1,7 +1,7 @@
 import base64
 import binascii
 import uuid
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
@@ -12,6 +12,7 @@ from app.db import get_session
 from app.deps import read_limiter, require_actor, require_writer_request, write_limiter
 from app.services import blueprints, uploads
 from app.services.editing import Actor, Invalid
+from app.services.search_text import TypedQuery
 
 router = APIRouter(prefix="/api/editor/blueprints", tags=["blueprints"])
 
@@ -88,7 +89,7 @@ def listing(
     size: Size | None = None,
     sort: Sort = "liked",
     page: int = Query(1, ge=1, le=500),
-    q: str | None = Query(None, max_length=60),
+    q: Annotated[TypedQuery | None, Query(max_length=60)] = None,
     creator: str | None = Query(None, max_length=40),
     kind: Kind = "blueprint",
     db: Session = Depends(get_session),

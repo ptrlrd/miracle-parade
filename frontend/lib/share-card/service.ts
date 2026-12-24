@@ -10,9 +10,8 @@ import { renderCard, type CardChrome } from "./render";
 import {
   marketCardModel,
   marketCardText,
-  minimalCard,
+  withLoadedPhoto,
   type MarketCardFormat,
-  type MarketCardModel,
   type MarketCardSource,
 } from "./market";
 import { DOUGH_CARD_ICON } from "./hosts";
@@ -126,27 +125,19 @@ export function shareCard(locale: Locale, href: string): Promise<RenderedCard> {
   return work;
 }
 
-function withPortrait(model: MarketCardModel, pictures: Map<string, string>): MarketCardModel {
-  if (model.kind === "minimal") return model;
-  const photo = model.photo && pictures.has(model.photo) ? model.photo : null;
-  const favorite = model.favorite?.icon && pictures.has(model.favorite.icon) ? model.favorite : null;
-  const friends = model.friends.filter((friend) => friend.icon && pictures.has(friend.icon));
-  const kept = { ...model, photo, favorite, friends };
-  return photo || favorite ? kept : minimalCard(kept);
-}
-
 async function renderSource(source: MarketCardSource, format: MarketCardFormat): Promise<ArrayBuffer> {
   const words = await cardWords(DEFAULT_LOCALE);
   const wanted = marketCardModel(source, words.t, (value) => formatterFor(DEFAULT_LOCALE).number(value));
   const urls = [
     ...wanted.crops.flatMap((crop) => crop.icon ?? []),
     ...wanted.friends.flatMap((friend) => friend.icon ?? []),
+    ...wanted.activities.flatMap((activity) => activity.icon ?? []),
     ...(wanted.favorite?.icon ? [wanted.favorite.icon] : []),
     ...(wanted.photo ? [wanted.photo] : []),
     ...(wanted.crops.length > 0 ? [DOUGH_CARD_ICON] : []),
   ];
   const pictures = await loadPictures([...urls, SITE_ICON]);
-  const model = withPortrait(wanted, pictures);
+  const model = withLoadedPhoto(wanted, (url) => pictures.has(url));
   const text = marketCardText(model);
   const [{ fonts }, glyphs] = await Promise.all([cardFonts(DEFAULT_LOCALE, text), glyphFonts(text)]);
   return withSlot(() =>

@@ -1501,6 +1501,9 @@ body {
     :root[data-studio-bar] {
       --ask-lift: 5.5rem;
     }
+    :root[data-cook-bar] .cook-lift-ask {
+      --ask-lift: 5.5rem;
+    }
   }
   .studio-cards > * {
     content-visibility: auto;
@@ -1631,6 +1634,17 @@ html.ask-open-phone body {
   :lang(th) .text-small {
     font-size: 1rem;
     line-height: 1.7;
+  }
+  :root[data-cook-bar] .cook-lift-back {
+    bottom: calc(var(--spacing-tabbar) + env(safe-area-inset-bottom) + 4.5rem);
+  }
+  :root[data-cook-bar] .cook-lift-notice {
+    bottom: calc(var(--spacing-tabbar, 4rem) + env(safe-area-inset-bottom) + 4.75rem);
+  }
+  @media (width >= 64rem) {
+    :root[data-cook-bar] .cook-lift-notice {
+      bottom: 5rem;
+    }
   }
 }
 

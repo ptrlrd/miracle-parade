@@ -104,6 +104,12 @@
     },
     "title": "你的帳號",
     "signIn": "登入",
+    "unsaved": "最近的變更尚未儲存。恢復連線後會自動再次傳送。",
+    "unsavedStopped": "最近的變更沒有儲存。請重新載入頁面再試一次。",
+    "unsavedSignedOut": "最近的變更還沒儲存，你就已登出。請在這個瀏覽器上重新登入以儲存。",
+    "unsavedRefused": "最近的變更有一部分無法儲存，已被撤回。",
+    "unsavedProfile": "你最近一次對個人資料的變更沒有儲存。",
+    "unsavedClose": "關閉",
     "yours": "你的帳號，目前以 {name} 的身分登入",
     "open": "登入或開啟你的帳號",
     "lead": "只要一個帳號，透過 Discord 登入。不需要另外註冊：第一次登入時就會建立帳號。有了帳號才能記錄你的星球、你的友鄰和你找到的東西。",
@@ -762,6 +768,7 @@
     "home": "回到首頁",
     "search": "搜尋維基",
     "waysOut": "或者看看這些",
+    "didYouMean": "你是不是想找這些？",
     "blueprints": "返回小街角"
   },
   "stubs": {
@@ -977,6 +984,7 @@
     "viewLine": "依小行星",
     "foundYes": "已找到",
     "foundNo": "未找到",
+    "foundNotThree": "尚未3星",
     "moreOptions": "還有 {count} 個",
     "fewerOptions": "顯示較少",
     "stationEmpty": "這裡還沒有任何紀錄",
@@ -1130,7 +1138,8 @@
     "requestOption": {
       "potted": "盆栽請求",
       "table": "桌子請求"
-    }
+    },
+    "findLoading": "正在載入全部項目，讓瀏覽器可以搜尋所有內容。"
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1396,7 +1405,15 @@
     "markFound": "將{name}標記為已找到",
     "unmarkFound": "{name}已標記為已找到。移除標記",
     "foundLabel": "已找到",
+    "threeStarsTally": "{count}/{found} 已達3星",
     "planned": "規劃中"
+  },
+  "stars": {
+    "group": "{name}的星級與煥彩",
+    "level": "{count}星",
+    "radiant": "煥彩",
+    "none": "無星級",
+    "cycle": "{name}：{current}。點按改為{next}"
   },
   "editor": {
     "title": "貢獻",
@@ -2470,7 +2487,6 @@
       "map": "地圖"
     },
     "chartNote": "這是該區域的星圖，不是真正的地圖：遊戲在每次旅行時都會隨機配置星嶼。點一下星嶼，看看上面有什麼。",
-    "schematic": "示意位置：星嶼是在區域內圍繞你的車站平均分布，並非遊戲中的實際位置。",
     "measuredNote": "星嶼依照它們在遊戲內區域地圖上的位置擺放。位置由玩家測量，可能略有偏差。點一下星嶼，看看上面有什麼。",
     "chooser": {
       "title": "哪一座星嶼？",
@@ -2825,6 +2841,36 @@
       "close": "關閉",
       "worn": "{count, plural, =1 {已匯入 # 件} other {已匯入 # 件}}",
       "colors": "膚色、髮色和瞳色保持不變。"
+    },
+    "dress": {
+      "title": "你要為誰換裝？",
+      "rowLabel": "換裝對象",
+      "you": "你自己",
+      "lookFor": "{name}的造型",
+      "pieceFailed": "這件衣服沒有載入，仍顯示先前的造型。",
+      "link": "在穿搭盒子裡替{name}換裝",
+      "shareIncludes": "連結包含為{name}搭配的完整造型，{name}原本穿著的衣服不計入件數。",
+      "sharePost": "來看看{name}在穿搭盒子裡的穿搭！#PetitPlanet {url}",
+      "sharePostCount": "來看看{name}在穿搭盒子裡的穿搭（{count}件）！#PetitPlanet {url}",
+      "shareReddit": "{name}在Petit Planet 穿搭盒子裡的穿搭"
+    },
+    "passport": {
+      "button": "用在我的護照上",
+      "open": "開啟我的護照",
+      "done": "完成",
+      "saved": {
+        "title": "已用在你的護照上",
+        "body": "{name}現在是你護照上的肖像。"
+      },
+      "kept": {
+        "title": "已為你的護照保留",
+        "body": "這身打扮的{name}會作為你的護照肖像保留在此瀏覽器中。不會上傳任何內容：你的卡片在此裝置上繪製。"
+      },
+      "failed": {
+        "title": "無法保留",
+        "body": "此瀏覽器無法儲存造型，所以你的護照沒有改變。"
+      },
+      "savedMine": "你的角色現在是你護照上的肖像。"
     }
   },
   "look": {
@@ -3545,6 +3591,21 @@
       "note": "今天的農市",
       "friends": "最佳好友",
       "favorite": "最喜歡的友鄰",
+      "activities": {
+        "label": "興趣愛好",
+        "decorating": "裝飾",
+        "blueprints": "藍圖",
+        "farming": "種植",
+        "flowerBreeding": "培育花卉",
+        "bugCatching": "捉蟲",
+        "fishing": "釣魚",
+        "beachcombing": "撿貝殼",
+        "cooking": "烹飪",
+        "outfits": "穿搭",
+        "photography": "攝影",
+        "visitingFriends": "拜訪好友",
+        "bazaarGames": "街市遊戲"
+      },
       "anonymous": "一位玩家",
       "domain": "miracleparade.com",
       "title": "你的星球護照",
@@ -3603,7 +3664,10 @@
           "off": "目前無法上傳照片。",
           "limit": "你剛才更新照片的次數很多。請稍後再試。",
           "failed": "無法更新照片。請再試一次。"
-        }
+        },
+        "leadNeighbor": "一張{name}的照片，填滿你護照上的肖像。它儲存在你的帳號上，所以你張貼的所有刊登都會使用它，包括從 Discord 張貼的。",
+        "altNeighbor": "{name}的護照照片",
+        "updateHintNeighbor": "以相同的服裝、姿勢、取景和背景重新拍攝{name}的照片。"
       },
       "booth": {
         "title": "照相亭",
@@ -3640,11 +3704,17 @@
           "meadow": "草地",
           "snowfall": "降雪",
           "paper": "淡紙色"
-        }
+        },
+        "replaces": "這會取代你目前的護照照片。",
+        "whoLegend": "照片裡是誰",
+        "whoMe": "我的角色",
+        "leadNeighbor": "轉動、縮放和移動{name}，直到姿勢看起來正確為止。框內的所有內容都會成為你的照片。",
+        "changeOutfit": "在穿搭盒子裡更換{name}的服裝",
+        "limit": "你剛才更新照片的次數很多。請稍後再試。"
       },
       "passport": {
         "title": "你的護照",
-        "lead": "你的星球護照由上面的資料製成：遊戲內名稱、星空碼和最佳好友（第一位是護照上的大圖），另外還可以選擇加上你 3D 角色的照片。你修改資料時它會隨之更新；在市集上架期間，它會顯示你的價格。",
+        "lead": "你的星球護照由上面的資料製成：遊戲內名稱、星空碼和最佳好友（第一位是護照上的大圖），另外還可以選擇加上你 3D 角色的照片。你修改資料時它會隨之更新；它還會顯示你匯入或刊登到市集的價格，直到下一次價格變動。",
         "market": "在市集上架",
         "friends": {
           "title": "最佳好友",
@@ -3659,6 +3729,12 @@
         },
         "emptyLead": "先在上方填寫遊戲內名字和星空碼，護照就會出現在這裡。",
         "emptyAction": "製作我的護照"
+      },
+      "dress": {
+        "button": "在穿搭盒子裡裝扮你的肖像",
+        "change": "更換服裝或姿勢",
+        "note": "可以用你自己的角色或一位友鄰作為肖像。",
+        "changeNote": "會在穿搭盒子裡開啟相同的服裝、姿勢和視角。"
       }
     },
     "report": {
@@ -3934,8 +4010,6 @@
     "clearSearch": "清除搜尋",
     "showMore": "再顯示 {count} 件",
     "picked": "{count, plural, =0 {還沒有選擇} other {已選 # 種}}",
-    "counting": "計算數量",
-    "countingNote": "設定每種持有的數量。只有每個欄位的數量都足夠時，配方才算可以製作。只會保存在這個瀏覽器中。",
     "private": "只會保存在這個瀏覽器中。",
     "clear": "清空",
     "clearIngredients": "清除食材",
@@ -4026,9 +4100,89 @@
       "hint": {
         "cooking": "打開食材那一行，選出你有的食材，就能看到你能做哪些料理。",
         "crafting": "打開素材那一行，選出你有的素材，就能看到你能製作哪些物品。"
-      }
+      },
+      "titleCrafting": "我能製作什麼？",
+      "toggleCrafting": "素材",
+      "noneAmount": "有配方會用到你選的素材，但數量還不夠。請提高數量或加入更多，看看能做什麼。"
     },
-    "added": "已加入 {name}"
+    "added": "已加入 {name}",
+    "gradeRare": "精選",
+    "gradeStellar": "星輝",
+    "needsGrade": "需要：{name}（{grade}）。你的{held}不是{grade}。",
+    "gradeHigher": "你的{held}（{grade}）填入了{slot}欄位。更高品質的食材可能改變烹飪出的菜餚。"
+  },
+  "cookList": {
+    "add": "加入清單",
+    "inList": "已在清單",
+    "addLabel": "加入清單：{name}",
+    "inListLabel": "已在清單：{name}",
+    "columnList": "清單",
+    "picked": "{count, plural, other {已選 # 個食譜}}",
+    "open": "查看所需材料",
+    "barLabel": "你的清單",
+    "addAll": "{count, plural, other {加入全部 # 個已顯示的}}",
+    "addAllFound": "{count, plural, other {加入全部 # 個已找到的食譜}}",
+    "addAllUnfound": "{count, plural, other {加入全部 # 個未找到的食譜}}",
+    "addedMany": "{count, plural, other {已加入 # 個食譜}}",
+    "addedSome": "{added, plural, other {已加入 # 個食譜。}}{already, plural, other {另有 # 個已在清單中。}}",
+    "cleared": "{count, plural, other {已清除 # 個食譜}}",
+    "removed": "已移除：{name}",
+    "undo": "復原",
+    "announceAdded": "已將{name}加入清單。已選 {count} 個。",
+    "announceRemoved": "已將{name}移出清單。已選 {count} 個。",
+    "titleCooking": "你的烹飪清單",
+    "titleCrafting": "你的製作清單",
+    "titleMixed": "你的清單",
+    "close": "關閉",
+    "summary": "{recipes, plural, other {# 個食譜。}}{things, plural, =0 {沒有需要再準備的了。} other {還差 # 樣。}}",
+    "makingTotal": "共製作 {count} 份。",
+    "heldTaken": "{count, plural, other {已扣除：你擁有的 # 種食材。}}",
+    "heldChange": "更改",
+    "copy": "複製清單",
+    "copied": "已複製",
+    "copiedStatus": "清單已複製。",
+    "copyManual": "請選取並複製這段文字。",
+    "clear": "清空清單",
+    "stillToGet": "還需準備",
+    "covered": "已滿足",
+    "coveredWord": "已滿足",
+    "kindExact": "指定物品",
+    "kindAny": "同類任選",
+    "kindEither": "二選一",
+    "kindWide": "任你選擇",
+    "sectionIngredients": "食材",
+    "sectionMaterials": "素材",
+    "any": "任意{name}",
+    "youHave": "你有 {count} 個。",
+    "alsoCounts": "也可用來滿足「{line}」。",
+    "overlapNote": "有些物品可以算作多行，所以你實際需要的可能比各行相加的少。",
+    "wideNote": "這裡幾乎什麼都行，用手邊有的就好。",
+    "wideNoteGraded": "任意{grade}品質的都可以。",
+    "recipes": "你的食譜（{count}）",
+    "servingsLess": "{name}少做一次",
+    "servingsMore": "{name}多做一次",
+    "servingsInput": "{name}的製作次數",
+    "remove": "將{name}移出清單",
+    "showAll": "顯示全部 {count} 個",
+    "unknownIngredients": "食材暫未知",
+    "unknownMaterials": "素材暫未知",
+    "notCounted": "{count, plural, other {未計入：{names}。我們還不知道所需食材。}}",
+    "gone": "{name}已不在網站上",
+    "goneSummary": "{count, plural, other {有 # 個已選項目不在網站上了。}}",
+    "loading": "正在彙整你需要的材料……",
+    "failed": "無法載入食材。你的清單是安全的。",
+    "retry": "重試",
+    "notSaved": "此瀏覽器沒有儲存你的清單，關閉頁面後清單會消失。",
+    "copyTitle": "{title}（{count, plural, other {# 個食譜}}）",
+    "copyRecipes": "食譜",
+    "copyGrade": "{name}（{grade}）"
+  },
+  "produceMeat": {
+    "produceMeat": "素菜或葷菜",
+    "produceMeatRare": "素菜或葷菜 (珍稀)",
+    "produceMeatStellar": "素菜或葷菜 (特等)",
+    "meatRare": "葷菜 (珍稀)",
+    "meatStellar": "葷菜 (特等)"
   },
   "chefLevels": {
     "title": "依廚師等級查看食譜",
@@ -4157,6 +4311,9 @@
     "ingredientsTitle": "食材",
     "needsGrade": "這一格需要{grade}品質。",
     "unknownSlot": "維基還沒有列出哪些東西算作{name}。",
+    "takesProduceMeat": "這裡可以用蔬菜，也可以用肉、蛋、奶、魚或海膽。",
+    "takesMeat": "這裡可以用肉、蛋、奶、魚或海膽。",
+    "takesGrade": "食材的品質必須是{grade}。",
     "seeAll": "查看全部{count}種",
     "relatedTitle": "類似的料理",
     "atLeast": "以上這些確定可用，其餘的維基尚未列出。",
@@ -4917,7 +5074,7 @@
       },
       "portrait": {
         "title": "選擇肖像",
-        "body": "從你的 UID 匯入，把你的角色放上卡片，或選擇一位最喜愛的友鄰。登入後即可在<look>穿搭盒子</look>和照相亭中為角色擺出姿勢。"
+        "body": "從你的 UID 匯入，把你的角色放上卡片，或選擇一位最喜愛的友鄰。登入後即可在<look>穿搭盒子</look>和照相亭中為角色擺出姿勢。也可以在穿搭盒子裡替友鄰換裝，用作肖像。"
       },
       "share": {
         "title": "分享出去",
@@ -4928,7 +5085,7 @@
     "faq": {
       "shown": {
         "q": "護照上有什麼？",
-        "a": "你的遊戲內名字、星空碼、最多三位好友和一張肖像。如果你在行情裡發布了價格，價格也會顯示。"
+        "a": "你的遊戲內名字、星空碼、最多三位好友和一張肖像。如果你在行情裡發布了價格，價格也會顯示。肖像可以是你的角色，也可以是在穿搭盒子裡換好裝的友鄰。"
       },
       "account": {
         "q": "我需要帳號嗎？",
@@ -4988,19 +5145,24 @@
       "notFound": "沒有玩家使用這個 UID。請檢查數字。",
       "slow": "等待時間太長。請等一分鐘後再按一次匯入。",
       "unavailable": "目前無法使用匯入。你仍可以手動輸入資料。",
-      "limited": "請等一分鐘，然後再按一次匯入。",
+      "limited": "匯入次數暫時太多了，請稍後再試，或手動填寫資料。",
+      "limitedMinute": "請等待約一分鐘，然後再按一次匯入。也可以手動填寫資料。",
+      "limitedMinutes": "請等待約 {minutes, plural, other {# 分鐘}}，然後再按一次匯入。也可以手動填寫資料。",
+      "limitedDay": "今天的匯入次數已用完，請明天再試，或手動填寫資料。",
       "off": "目前無法從 UID 匯入。",
       "nothing": "找不到這個 UID 的資料。你仍可以手動輸入資料。"
-    }
+    },
+    "marketClosed": "你的作物市集未開放，所以沒有可匯入的價格。",
+    "marketEmpty": "你的作物市集目前沒有作物，所以沒有可匯入的價格。",
+    "cardUpdated": "卡片已更新。",
+    "cardNotUpdated": "卡片未更新。匯入的內容仍在表單中，請按儲存再試一次。"
   },
   "passportMaker": {
     "title": "製作你的護照",
-    "lead": "不需要帳號。加入你的資料，或從 UID 匯入，你的護照就能複製、下載和分享。",
     "hidden": "在我們審查針對這張護照的檢舉期間，它會被隱藏。在版主檢視之前，沒有人能看到它。",
-    "keep": "它會以保存在這個瀏覽器中的私人金鑰儲存，你最後一次儲存後 {days} 天會被刪除。隨時可以使用 Discord 登入，把它保存到你的帳號。",
     "fields": {
       "uid": "UID",
-      "uidHint": "選填。匯入會填入你的名稱、伺服器、最佳好友和服裝。",
+      "uidHint": "選填。匯入會填入你的名稱、伺服器、最佳好友、市集價格和你的裝扮。",
       "name": "遊戲內名稱",
       "planetName": "星球名稱",
       "server": "伺服器",
@@ -5017,30 +5179,18 @@
     "errors": {
       "name": "請加入你的遊戲內名稱。",
       "uid": "UID 為 6 到 12 位數字。",
-      "starCode": "請檢查星空碼和伺服器。",
+      "starCode": "請檢查星空碼和伺服器。格式如 USA-1234567908，開頭必須與你的伺服器對應。",
       "failed": "無法儲存你的護照。請稍後再試。",
       "limited": "儲存次數太多了。請等一分鐘後再試。",
       "limitedDay": "你今天已達到上限。請明天再試。"
     },
     "save": "儲存我的護照",
     "saving": "儲存中",
-    "saved": "已儲存。你的護照在下方。",
+    "saved": "已儲存。你的護照在頁面頂部。",
     "yourCard": "你的護照",
     "expires": "{count, plural, =0 {你最後一次儲存後保留不到一天。} one {你最後一次儲存後再保留 1 天。} other {你最後一次儲存後再保留 # 天。}}",
     "expiresFull": "你最後一次儲存後保留 {days} 天。",
-    "character": {
-      "title": "你的角色",
-      "loading": "正在繪製你的角色",
-      "failed": "目前無法繪製你的角色。請重新載入頁面再試一次。",
-      "alt": "預設姿勢的你的角色",
-      "none": "從你的 UID 匯入玩家資料，就能在這裡看到你的角色。",
-      "uidMissing": "請在上方加入你的 UID 並儲存，才能使用這項功能。",
-      "linkNote": "連結和圖片會把你最喜歡的友鄰或第一位最佳好友顯示為你的肖像。你的角色會在這一頁上繪製。",
-      "linkNoteBare": "連結和圖片會顯示你的名稱和星空碼。加入最喜歡的友鄰或一位最佳好友，就能為它們加上肖像。你的角色會在這一頁上繪製。"
-    },
     "signIn": {
-      "pose": "想選擇姿勢、角度或背景嗎？登入後即可使用照相亭。",
-      "more": "登入後，你的護照也會保存在每一台裝置上。",
       "button": "使用 Discord 登入"
     },
     "delete": {
@@ -5062,8 +5212,56 @@
       "keep": "暫時不要",
       "done": "已移動。現在它在你的帳號上了。",
       "friends": "你的最佳好友沒有移動，因為你的帳號還沒有遊戲內名稱。",
-      "failed": "無法移動。請再試一次。"
+      "failed": "無法移動。請再試一次。",
+      "portrait": {
+        "title": "友鄰肖像",
+        "body": "你在這台裝置上為護照幫{name}換了裝。要把 TA 用作護照照片嗎？",
+        "use": "選擇取景",
+        "keep": "不用了",
+        "done": "{name}現在是你的護照照片。"
+      }
     }
+  },
+  "passportPrices": {
+    "title": "護照上的市集價格",
+    "lead": "這些價格會顯示在你的護照上，直到你所在伺服器的下一次價格變動。儲存前可以修改或刪除。",
+    "range": "{min} 至 {max}",
+    "removeShort": "刪除",
+    "remove": "刪除{crop}",
+    "badPrice": "{crop}的價格範圍是 {min} 至 {max}。請修改價格後再儲存。",
+    "alsoList": "同時刊登到行情",
+    "listHint": "行情中的刊登是公開的，會顯示你的星空碼。關閉此項則價格只顯示在你的護照上。",
+    "updateListing": "同時更新我的行情刊登",
+    "updateHint": "你已有一則行情刊登。這會用這些價格取代其中的作物價格，其餘內容保持不變。",
+    "needsCode": "填寫星空碼和伺服器後才能刊登到行情。",
+    "needServer": "請先選擇伺服器，才能儲存市集價格。",
+    "saving": "正在儲存市集價格",
+    "saveFailed": "你的資料已儲存，但市集價格沒有儲存。請再按一次儲存。",
+    "restoreFailed": "之前的市集價格沒能恢復。請檢查價格，然後按「儲存」。",
+    "listFailed": "你的護照已儲存，但行情刊登沒有成功。",
+    "listed": "已刊登到行情。",
+    "cardShowsFirst": "卡片只顯示前 {count} 個價格。刪除一些可以改變顯示哪幾個。",
+    "listBlocked": "沒有刊登到行情。刊登需要伺服器、星空碼和至少一個有效價格。"
+  },
+  "passportStage": {
+    "actions": "護照操作",
+    "uidNote": "任何拿到這張圖片的人都能看到你的 UID。",
+    "unsaved": "你有尚未儲存的修改。儲存後圖片才會更新。",
+    "exampleCaption": "這是虛構的範例。儲存後，這裡會換成你自己的護照。",
+    "empty": "填寫下方的表單並儲存。你的護照會出現在這裡，並在此瀏覽器中保留 {days} 天。",
+    "signInReason": "使用 Discord 登入，可選擇姿勢，並在每台裝置上保留你的護照。",
+    "formLead": "不需要帳號。填寫你的資料，或用 UID 匯入。",
+    "linkNote": "連結開啟的卡片不含你的角色。",
+    "preparing": "正在準備你的圖片…",
+    "portrait": {
+      "title": "卡片肖像",
+      "legend": "卡片上是誰",
+      "me": "我的角色",
+      "note": "{name}保存在此瀏覽器中。卡片圖片在這裡繪製，絕不會上傳。",
+      "noteNew": "已選擇{name}。在下方儲存你的護照，卡片就會顯示 TA。圖片在此瀏覽器中繪製，絕不會上傳。",
+      "remove": "移除{name}"
+    },
+    "previewUnsaved": "僅為預覽：這是放上你角色的範例卡片。請在下方填寫名字並儲存，它才屬於你。儲存之前不會存放任何內容。"
   },
   "flowerPage": {
     "sold": "以種子販售。購買種子並種下即可，不需要交配。",
@@ -5205,5 +5403,12 @@
     "leadShort": "選擇一個區域，點按星嶼，看看那裡能採集什麼、該帶誰同行。",
     "jumpIslets": "星嶼",
     "jumpKinds": "星嶼類型"
+  },
+  "passportHobbies": {
+    "count": "已選 {count}/{max} 個。",
+    "full": "已選 {count}/{max} 個。先取消一個，才能再選另一個。",
+    "hint": "最多選 {max} 個，依你希望在卡片上出現的順序選。",
+    "pickedAs": "{name}，第 {position} 個",
+    "saveFailed": "你的資料已儲存，但興趣愛好沒有儲存。請再按一次儲存。"
   }
 }

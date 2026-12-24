@@ -8,13 +8,16 @@ import { buttonClasses, iconButtonClasses } from "@/app/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { signInHref } from "@/lib/editor-api";
+import { useActualPath } from "@/lib/use-actual-path";
+import { signInPath } from "@/lib/visible-path";
 import { useAccount } from "./account-store";
 
 function SignInHere({ className }: { className?: string }) {
   const t = useTranslations("account");
-  const pathname = usePathname();
+  const actual = useActualPath();
+  const pathname = signInPath(usePathname() || "/account", actual);
   return (
-    <a rel="nofollow" href={signInHref(pathname || "/account")} className={cn(buttonClasses({ size: "compact" }), className)}>
+    <a key={actual} rel="nofollow" href={signInHref(pathname)} className={cn(buttonClasses({ size: "compact" }), className)}>
       {t("signIn")}
     </a>
   );

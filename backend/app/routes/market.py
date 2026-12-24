@@ -2,10 +2,10 @@ import base64
 import binascii
 import uuid
 from datetime import UTC, datetime
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path, Query, Request
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -74,16 +74,37 @@ class ReportIn(StrictModel):
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
+HOBBY_ID_MAX = 40
+
+
+def _short_hobby_id(value: Any) -> Any:
+    return value[:HOBBY_ID_MAX] if isinstance(value, str) else value
+
+
+HobbyId = Annotated[str, BeforeValidator(_short_hobby_id)]
+
+
 class PassportIn(StrictModel):
     show_uid: bool | None = Field(None, alias="showUid")
     shape: Literal["wide", "tall"] | None = None
     theme: Literal["classic", "sunset", "night", "starsea", "paper"] | None = None
+    activities: list[HobbyId] | None = Field(None, max_length=10)
 
     @model_validator(mode="after")
     def _needs_a_field(self) -> "PassportIn":
-        if self.show_uid is None and self.shape is None and self.theme is None:
-            raise ValueError("Send showUid, shape or theme.")
+        if (
+            self.show_uid is None
+            and self.shape is None
+            and self.theme is None
+            and self.activities is None
+        ):
+            raise ValueError("Send showUid, shape, theme or activities.")
         return self
+
+
+class PricesIn(StrictModel):
+    server: Server
+    crops: list[CropIn] = Field(default_factory=list, max_length=200)
 
 
 class AnonymousPassportIn(StrictModel):
@@ -94,6 +115,10 @@ class AnonymousPassportIn(StrictModel):
     shape: Literal["wide", "tall"] = "wide"
     theme: Literal["classic", "sunset", "night", "starsea", "paper"] = "classic"
     look: CharacterIn | None = None
+    clear_look: bool = Field(False, alias="clearLook")
+    frame: bool | None = None
+    prices: PricesIn | None = None
+    activities: list[HobbyId] | None = Field(None, max_length=10)
 
 
 class ClaimIn(StrictModel):
@@ -115,6 +140,21 @@ class RecipeIn(StrictModel):
     pose: str | None = Field(None, pattern=r"^[A-Za-z0-9_.:-]{1,80}$")
     at: float = Field(ge=0, le=600)
     view: RecipeViewIn
+    who: str | None = Field(None, pattern=r"^[a-z]{2,16}$")
+    look: CharacterIn | None = None
+
+    @model_validator(mode="after")
+    def _neighbor_comes_with_its_look(self) -> "RecipeIn":
+        if (self.who is None) != (self.look is None):
+            raise ValueError("Send who and look together.")
+        return self
+
+    def stored(self) -> dict[str, Any]:
+        recipe = self.model_dump(exclude={"who", "look"})
+        if self.who is not None and self.look is not None:
+            recipe["who"] = self.who
+            recipe["look"] = self.look.model_dump(exclude_none=True)
+        return recipe
 
 
 class PhotoIn(StrictModel):
@@ -363,7 +403,10 @@ def passport_state(
     description="Choose whether every passport of the signed-in member shows the UID from their "
     "player profile (off by default; only the member can turn it on) and, with shape, whether "
     "their passport image is wide or tall and, with theme, its look (classic, sunset, night, "
-    "starsea or paper). Any field may be left out to keep it.",
+    "starsea or paper) and, with activities, up to three hobby ids in the order they print on "
+    "the card (decorating, blueprints, farming, flowerBreeding, bugCatching, fishing, "
+    "beachcombing, cooking, outfits, photography, visitingFriends, bazaarGames). Any field may "
+    "be left out to keep it.",
 )
 def passport(
     body: PassportIn,
@@ -381,6 +424,31 @@ def passport(
         user = market.set_passport_shape(db, user, body.shape)
     if body.theme is not None:
         user = market.set_passport_theme(db, user, body.theme)
+    if body.activities is not None:
+        user = market.set_passport_activities(db, user, body.activities)
+    return market.passport_state(db, user)
+
+
+@router.post(
+    "/passport/prices",
+    description="Set the Greenmarket crop prices the signed-in member's passport image shows, "
+    "for one server: send `server` and `crops` (crop id and price, inside each crop's limits and "
+    "at most the listing maximum). An empty `crops` list removes them. Passport prices never "
+    "create a market listing, and they stop showing at the next price change on that server, "
+    "like listing prices do.",
+)
+def passport_prices(
+    body: PricesIn,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if principal.actor.is_bot:
+        raise Forbidden("Only a signed-in member sets this.")
+    _limit_account_saves(request, principal)
+    user = market.set_passport_prices(
+        db, principal.user, body.server, [(crop.id, crop.price) for crop in body.crops]
+    )
     return market.passport_state(db, user)
 
 
@@ -478,7 +546,10 @@ def anonymous_passport_state(
     "and returned as `token`, to be kept on the device. The details are checked exactly as "
     "for a member (in-game name, Star Code, UID, server, favorite neighbor and up to three best "
     "friends from the public neighbors). A passport expires 30 days after it was last saved, and "
-    "never lives longer than 90 days after it was made.",
+    "never lives longer than 90 days after it was made. Send `activities` (up to three hobby ids) "
+    "to set the hobbies on the card; leave it out to keep them. Send `frame` as true to leave "
+    "the portrait empty for a picture the visitor's browser draws over the card, false to turn "
+    "it off, or leave it out to keep it; the server never receives or stores that picture.",
 )
 def anonymous_passport_save(
     body: AnonymousPassportIn,
@@ -499,6 +570,8 @@ def anonymous_passport_save(
             planet_name=body.planet_name,
             friends=body.friends,
             look=look,
+            prices_given=body.prices is not None,
+            activities=body.activities,
         ),
     )
     details = anonymous_passport.check_details(
@@ -510,6 +583,14 @@ def anonymous_passport_save(
         shape=body.shape,
         theme=body.theme,
         look=look,
+        prices=(
+            (body.prices.server, [(crop.id, crop.price) for crop in body.prices.crops])
+            if body.prices
+            else None
+        ),
+        activities=body.activities,
+        frame=body.frame,
+        clear_look=body.clear_look,
         stored=current,
     )
     issued: str | None = None
@@ -638,7 +719,9 @@ def anonymous_passport_admin_delete(
     "of a PNG, JPEG or WebP portrait with a 5 to 7 shape. It is re-encoded as JPEG without "
     "metadata. One picture per account; a new one replaces the old. Send `recipe` (version, "
     "background, pose, animation time and camera view) when the picture was taken from the "
-    "3D character so the site can retake it later; without it the account keeps no recipe.",
+    "3D character so the site can retake it later; without it the account keeps no recipe. A "
+    "picture of a neighbor also sends `who` (the neighbor's short name) and `look` (the pieces "
+    "and colors it wears) so the recipe opens that neighbor again.",
 )
 def passport_photo_set(
     body: PhotoIn,
@@ -660,7 +743,7 @@ def passport_photo_set(
     except (binascii.Error, ValueError) as wrong:
         raise Invalid("The photo could not be read.") from wrong
     try:
-        recipe = body.recipe.model_dump() if body.recipe else None
+        recipe = body.recipe.stored() if body.recipe else None
         user = market.set_photo(db, principal.user, raw, recipe)
     except uploads.UploadsOff as off:
         raise HTTPException(503, "Picture uploads are not available right now.") from off

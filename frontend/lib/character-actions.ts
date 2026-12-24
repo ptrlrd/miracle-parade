@@ -1,5 +1,5 @@
-import type { CharacterPiece, PoseStep } from "@/lib/character";
-import { isPoseId } from "@/lib/character";
+import type { CharacterManifest, CharacterPiece, PoseStep } from "@/lib/character";
+import { isHeldPiece, isPoseId } from "@/lib/character";
 
 export const ANIM_VERSION = 2;
 export const IDLE_GROUP = "idle";
@@ -170,7 +170,7 @@ export function actionName(action: ActionEntry, locale: string): string {
 }
 
 export function effectiveIdle(index: AnimIndex, worn: readonly CharacterPiece[]): ActionEntry | null {
-  const held = worn.filter((piece) => piece.attach !== null);
+  const held = worn.filter(isHeldPiece);
   for (const piece of held) {
     const mapped = findAction(index, index.handheldIdle.pieces[String(piece.id)]);
     if (mapped) return mapped;
@@ -222,4 +222,20 @@ export function showOffAction(index: AnimIndex, slot: string): ActionEntry | nul
       .flatMap((group) => group.actions)
       .find((action) => action.group !== IDLE_GROUP && action.slots.includes(slot)) ?? null
   );
+}
+
+export function filterIndex(index: AnimIndex, allowed: readonly string[]): AnimIndex {
+  const ids = new Set(allowed);
+  const actions = index.actions.filter((action) => ids.has(action.id));
+  const groups = index.groups.filter((group) => actions.some((action) => action.group === group));
+  return { fps: index.fps, idle: null, handheldIdle: { default: null, pieces: {} }, groups, actions };
+}
+
+export function restrictPose(
+  manifest: Pick<CharacterManifest, "poses">,
+  character: boolean,
+  pose: string | null,
+): string | null {
+  if (!character) return pose;
+  return pose !== null && manifest.poses.includes(pose) ? pose : null;
 }

@@ -20,6 +20,7 @@ import { getSiteFormatter } from "@/i18n/server-format";
 import type { Messages } from "@/i18n/messages";
 import { UsedInBlueprints } from "@/app/components/blueprints/UsedInBlueprints";
 import { CreatureFound } from "@/app/components/entity/CreatureFound";
+import { StarPicker } from "@/app/components/found/CreatureStars";
 import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
 import { BannerArt } from "@/app/components/ui/BannerArt";
 import { SetTryOn } from "./SetTryOn";
@@ -33,7 +34,9 @@ import { entityPart, FactStrip, Formula, type Fact, type FormulaPart } from "./l
 import { getBacklinks, getEntity, getGuide, getSiblings, listEntities, refOf, resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import type { BacklinkRelation } from "@/lib/api";
 import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@/i18n/locales";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { dressCharacterByEntityId, dressStudioHref } from "@/lib/dress-characters";
 import { splitSections } from "@/lib/markdown";
 import { bannerParts } from "@/lib/banner-tables";
 import { scheduleEnd } from "@/lib/banners";
@@ -53,7 +56,7 @@ import { setPage, setTotals } from "@/lib/sets";
 import { known } from "@/lib/known-facts";
 import { CROP_GRADES_TABLE, gradeMention, seedListings } from "@/lib/crop-seeds";
 import { listingsFromMentions, purchaseTerms, type ShopListing } from "@/lib/shop-listing";
-import { clothingNumber, studioHref } from "@/lib/character";
+import { clothingNumber, STUDIO_PATH, studioHref } from "@/lib/character";
 import { withSetIcon } from "@/lib/set-art";
 import { shopShelves } from "@/lib/shop-stock";
 import { ENTITY_KINDS, WEATHERS } from "@/types/game-data";
@@ -491,6 +494,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
   );
   const s = detailStrings(messages as Messages);
   const name = localize(entity.name, locale);
+  const dresser = entity.kind === "neighbor" ? dressCharacterByEntityId(entity.id) : null;
   const description = localize(entity.description, locale);
   const notes = localize(entity.notes, locale);
   const english = (text: Parameters<typeof inEnglish>[0]) => inEnglish(text, locale as Locale);
@@ -2670,9 +2674,23 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 )}
                 <SharePage title={name} />
               </div>
+              {dresser && (
+                <p className="mt-1 text-small">
+                  <Link
+                    href={dressStudioHref(STUDIO_PATH, dresser.slug)}
+                    className="link inline-flex min-h-11 items-center gap-1 font-bold"
+                  >
+                    {t("studio.dress.link", { name })}
+                    <ArrowRight aria-hidden className="size-3.5 flex-none" strokeWidth={2.5} />
+                  </Link>
+                </p>
+              )}
               {entity.kind === "critter" && <BiggestCatch creature={entity.id} />}
             </div>
           </header>
+          {entity.kind === "critter" && !UNFOUND_SEGMENTS.includes(entitySegment(entity)) && (
+            <StarPicker id={entity.id} name={name} className="mt-3" />
+          )}
         </div>
       </div>
 

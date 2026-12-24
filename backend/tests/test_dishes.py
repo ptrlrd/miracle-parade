@@ -518,3 +518,81 @@ def test_everyday_price_questions_get_the_dish_price_range(db, seeded):
         reply = notes.answer(db, question, "eng", retrieval.ranked(db, question, "eng"))
         assert reply is not None, question
         assert "Lowest sell price: 12" in reply and "Highest sell price: 27" in reply, question
+
+
+def _seafood_dish(db):
+    def creature(key, name, price, kind, cooks=()):
+        return entity(
+            key,
+            name,
+            {
+                "sellPrice": price,
+                "classKey": kind.lower().replace(" ", "-"),
+                "creatureClass": {"eng": kind},
+                "cooksInto": [ref(dish) for dish in cooks],
+            },
+        )
+
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                entity(
+                    "recipe.steamed-seafood",
+                    "Steamed Seafood",
+                    {"extra": [row("Ingredients", "Seafood + Seafood")]},
+                ),
+                entity(
+                    "recipe.fish-soup",
+                    "Fish Soup",
+                    {"extra": [row("Ingredients", "Fish + Fish")]},
+                ),
+                creature("critter.clam", "Clam", 10, "Seafood", ["recipe.steamed-seafood"]),
+                creature("critter.pink-shrimp", "Pink Shrimp", 30, "Shrimp"),
+                creature("critter.red-lobster", "Red Lobster", 400, "Lobster"),
+                creature("critter.blue-crab", "Blue Crab", 90, "Crab"),
+                creature("critter.moon-shell", "Moon Shell", 20, "Shellfish"),
+                creature("critter.purple-urchin", "Purple Urchin", 50, "Sea Urchin"),
+                creature("critter.grass-carp", "Grass Carp", 14, "Freshwater Fish"),
+                creature("critter.bluefin-tuna", "Bluefin Tuna", 220, "Saltwater Fish"),
+            ],
+        },
+    )
+    db.commit()
+
+
+def test_shrimp_lobster_crab_shellfish_and_urchin_count_as_seafood(anon, db, seeded):
+    _seafood_dish(db)
+    dish = anon.get("/v1/recipe/steamed-seafood").json()["dish"]
+    option = dish["slots"][0]["options"][0]
+    assert option["count"] == 6
+    assert {fit["slug"] for fit in option["fits"]} <= {
+        "clam",
+        "pink-shrimp",
+        "red-lobster",
+        "blue-crab",
+        "moon-shell",
+        "purple-urchin",
+    }
+    assert "grass-carp" not in {fit["slug"] for fit in option["fits"]}
+    assert dish["sellPriceRange"]["min"] == 2 * 10
+    assert dish["sellPriceRange"]["max"] == 2 * 400
+
+
+def test_fish_do_not_count_as_seafood_and_still_count_as_fish(anon, db, seeded):
+    _seafood_dish(db)
+    seafood = anon.get("/v1/recipe/steamed-seafood").json()["dish"]["slots"][0]["options"][0]
+    assert {"grass-carp", "bluefin-tuna"}.isdisjoint({fit["slug"] for fit in seafood["fits"]})
+    fish = anon.get("/v1/recipe/fish-soup").json()["dish"]["slots"][0]["options"][0]
+    assert {fit["slug"] for fit in fish["fits"]} == {"grass-carp", "bluefin-tuna"}
+
+
+def test_a_seafood_creature_page_lists_the_seafood_dishes_it_cooks_into(anon, db, seeded):
+    _seafood_dish(db)
+    shrimp = anon.get("/v1/critter/pink-shrimp").json()
+    assert [each["id"] for each in shrimp["cooksInto"]] == ["recipe.steamed-seafood"]
+    carp = anon.get("/v1/critter/grass-carp").json()
+    assert carp["cooksInto"] == []
+    clam = anon.get("/v1/critter/clam").json()
+    assert [each["id"] for each in clam["cooksInto"]] == ["recipe.steamed-seafood"]

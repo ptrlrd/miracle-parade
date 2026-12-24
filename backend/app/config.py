@@ -61,6 +61,7 @@ class Settings(BaseSettings):
     uploads_public_url: str = Field("", validation_alias="MPU_R2_PUBLIC_KEY")
     vapid_subject: str = "https://miracleparade.com"
     public_cache_seconds: int = 60
+    search_index_dir: str = ""
     site_url: str = "https://miracleparade.com"
     indexnow_key: str = "b3ee35e866f901de8f1f0507f24bf5be"
 

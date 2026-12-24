@@ -287,6 +287,15 @@ def _public_keys(session: Session, keys: list[str]) -> set[str]:
     return set(session.scalars(select(Entity.key).where(Entity.key.in_(keys), public_condition())))
 
 
+def _pictured_neighbors(session: Session, keys: list[str]) -> set[str]:
+    if not keys:
+        return set()
+    rows = session.execute(
+        select(Entity.key, Entity.icon).where(Entity.key.in_(keys), public_condition())
+    )
+    return {key for key, icon in rows if market.has_card_picture(icon)}
+
+
 def crop_price(base: int, multiplier: int, low: int, high: int) -> int:
     return min(max((base * multiplier + 99) // 100, low), high)
 
@@ -349,7 +358,9 @@ def preview(
     shown = _public_keys(session, [f"clothing.{number}" for number in pieces])
     worn = [number for number in pieces if f"clothing.{number}" in shown]
     unnamed = [number for number in reduced["styleOnly"] if f"clothing.{number}" not in shown]
-    friends = _public_keys(session, [f"neighbor.{number}" for number in reduced["neighbors"]])
+    friends = _pictured_neighbors(
+        session, [f"neighbor.{number}" for number in reduced["neighbors"]]
+    )
     neighbors = [
         f"neighbor.{number}" for number in reduced["neighbors"] if f"neighbor.{number}" in friends
     ]

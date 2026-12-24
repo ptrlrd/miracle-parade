@@ -11,7 +11,7 @@ const WAYS_OUT = [
   { href: "/calendar", key: "nav.calendar" },
 ] as const;
 
-export function NotFoundView({ back }: { back?: ReactNode }) {
+export function NotFoundView({ back, suggestions }: { back?: ReactNode; suggestions?: ReactNode }) {
   const t = useTranslations("notFound");
   const site = useTranslations();
   return (
@@ -20,6 +20,7 @@ export function NotFoundView({ back }: { back?: ReactNode }) {
       <PageBody>
         <div className="flex max-w-[52ch] flex-col items-start gap-3.5">
           {back}
+          {suggestions}
           <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center">
             <SearchTrigger variant="bar" className="flex w-full ring-2 ring-line sm:w-72" />
             <Link href="/" className={buttonClasses({ variant: back ? "secondary" : "primary" })}>
