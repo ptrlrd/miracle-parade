@@ -35,6 +35,8 @@ import type { Entity, EntityKind } from "@/types/game-data";
 
 type Props = { params: Promise<{ locale: string; id: string }> };
 
+export const unstable_paramMatching = { id: "blocking" };
+
 export function generateStaticParams() {
   return buildTimeSlugs("id");
 }
@@ -122,7 +124,7 @@ async function Detail({ params }: Props) {
     getBlueprintTags(locale),
     resolveRefs(
       blueprint.pieces.map((piece) => ({ kind: pieceKind(piece.ref) as EntityKind, id: piece.ref })),
-    ).catch(() => [] as Entity[]),
+    ).catch(() => null),
     summarize(blueprint, locale),
   ]);
   const [seo, social, outfit] = await Promise.all([
@@ -134,7 +136,7 @@ async function Detail({ params }: Props) {
   const listPath = listPathFor(blueprint.kind);
   const listName = isOutfit ? outfit("title") : t("title");
   const picture = postPicture(blueprint);
-  const byId = new Map<string, Entity>(entities.map((entity) => [entity.id, entity]));
+  const byId = new Map<string, Entity>((entities ?? []).map((entity) => [entity.id, entity]));
   const placeNames = tagNames(tags.places);
   const styleNames = tagNames(tags.styles);
   const places = blueprint.placeTags.flatMap((tag) => (placeNames.has(tag) ? [placeNames.get(tag)!] : []));
@@ -322,6 +324,11 @@ async function Detail({ params }: Props) {
         {groups.length === 0 && (
           <p className="text-small text-muted">{isOutfit ? outfit("noPieces") : t("noPieces")}</p>
         )}
+        {!entities && groups.length > 0 && (
+          <p role="status" className="text-small text-muted">
+            {t("piecesNotLoaded")}
+          </p>
+        )}
         {groups.map(({ group, pieces }) => {
           return (
             <div key={group} className="mt-4 first:mt-0">
@@ -331,7 +338,7 @@ async function Detail({ params }: Props) {
               <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(13rem,100%),1fr))] gap-2">
                 {pieces.map((piece) => {
                   const entity = byId.get(piece.ref);
-                  const name = entity ? localize(entity.name, locale) : t("unknownPiece");
+                  const name = entity ? localize(entity.name, locale) : entities ? t("unknownPiece") : t("pieceNotLoaded");
                   const body = (
                     <>
                       <IconTile entity={entity ? artSource(entity) : undefined} size="md" label={name} />

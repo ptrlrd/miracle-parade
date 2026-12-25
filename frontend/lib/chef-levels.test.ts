@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import type { DataTable } from "./data-tables";
 import {
   buildLevelDishes,
-  groupArt,
   groupByChefLevel,
   levelAnchor,
   levelRange,
   levelNotes,
   type LevelDish,
 } from "./chef-levels";
+import { groupArt } from "./ingredient-art";
 import type { Crop, Critter, Recipe } from "@/types/game-data";
 
 const base = { description: {}, visibility: "public" as const };

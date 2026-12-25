@@ -1289,7 +1289,6 @@
         "other": "<b>{name}</b> è un'Isoletta nel Mare Stellare."
       },
       "isletEncounter": "<b>{name}</b> è un'Isoletta dell'incontro nel Mare Stellare, dove incontri <neighbor></neighbor>.",
-      "isletVoyage": "Pianifica il viaggio con la guida <link>{tool}</link>.",
       "sells": "Si vende a {price} {currency}.",
       "set": "Fa parte del set {set}.",
       "lives": "{count, plural, one {Vi è registrata # creatura o materiale raccoglibile.} other {Vi sono registrati # tra creature e materiali raccoglibili.}}",
@@ -1989,41 +1988,19 @@
       "unavailable": "I promemoria non sono disponibili in questo momento."
     },
     "tasks": {
-      "water": {
-        "title": "Innaffia colture e fiori",
-        "hint": "Innaffiare ogni giorno fa crescere le colture e dà ai fiori la possibilità di incrociarsi."
-      },
       "glenn": {
-        "title": "Passa dal Negozio di Glenn",
-        "hint": "Guarda la merce di oggi e vendi le catture in più."
+        "title": "Passa dal Negozio di Glenn"
+      },
+      "water": {
+        "title": "Innaffia colture e fiori"
       },
       "diy": {
         "title": "Fai da te giornaliero per Glenn",
         "hint": "La sua richiesta di creazione giornaliera."
       },
-      "stardash": {
-        "title": "StarEat",
-        "hint": "Sul tuo Telefono."
-      },
-      "neighbors": {
-        "title": "Parla con i tuoi vicini",
-        "hint": "Chiacchiera e fai un regalo per aumentare il Legame."
-      },
-      "mors": {
-        "title": "Quiz giornaliero di Mors",
-        "hint": "Dopo aver costruito l'Omnigalleria."
-      },
-      "footprints": {
-        "title": "Diario delle Impronte",
-        "hint": "Completa le attività delle Impronte di oggi."
-      },
       "pass": {
         "title": "Ritira i Germogli di Lua giornalieri",
         "hint": "Se hai il Pass mensile del Pianetista."
-      },
-      "market": {
-        "title": "Controlla la bacheca delle Colture richieste",
-        "hint": "Al Bazar Galattico."
       }
     },
     "footprints": {
@@ -3033,7 +3010,8 @@
   "bondQuests": {
     "title": "Missioni Legame e richieste",
     "intro": "Ogni Livello di Legame si apre dopo un compito della storia della Missione Legame, e queste sono le cose che {name} ti chiede di portare o fare lungo il percorso. Non si sa quale richiesta appartenga a quale livello.",
-    "homes": "I mobili per le sue richieste di Deco Casa sono elencati più in basso."
+    "homes": "I mobili per le sue richieste di Deco Casa sono elencati più in basso.",
+    "sharedMeal": "Quando {name} vive sul tuo pianeta, puoi <link>mangiare insieme</link> a casa tua per +1 Legame e un regalo."
   },
   "profit": {
     "dough": "Monete",
@@ -4404,6 +4382,7 @@
     "sizes": "Dimensioni delle creature, in classifica",
     "sizesLead": "Ogni creatura dalla più grande alla più piccola. Ogni barra va dalla taglia minima alla massima che quella creatura può avere, in centimetri.",
     "omni": "Esposizioni dell'Omnigalleria",
+    "omniTriangle": "Un triangolo giallo su una cattura al Negozio di Glenn significa che non hai ancora donato quella specie a Mors. Sparisce quando lo fai, e puoi vendere la cattura in ogni caso.",
     "omnidex": "Gradi e ricompense dell'Omnidex",
     "drops": "Cosa danno depositi, alberi e terreno",
     "dropsNote": "Volte di drop è quante volte un singolo deposito può dare quell'oggetto. Ogni pagina di un drop elenca i depositi e gli alberi che lo danno.",
@@ -4534,8 +4513,7 @@
       "prompt": "Cosa stai per fare?",
       "idle": "Scegli un'attività per vedere chi portare",
       "empty": "Nessun vicino ha ancora una valutazione per {skill}.",
-      "compare": "Confronta tutti i vicini e le galassie: Pianificatore di vicini",
-      "giftLead": "Cerchi un regalo? Apri Cerca-regali"
+      "compare": "Confronta tutti i vicini e le galassie: Pianificatore di vicini"
     },
     "starCount": "{count, plural, one {# stella} other {# stelle}}"
   },

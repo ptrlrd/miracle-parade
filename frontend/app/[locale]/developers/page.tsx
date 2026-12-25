@@ -19,6 +19,7 @@ const ENDPOINTS = [
   ["/{kind}", "list"],
   ["/{kind}/{slug}", "one"],
   ["/{kind}/{id}/backlinks", "backlinks"],
+  ["/{kind}/{id}/where", "where"],
   ["/entities?ids=", "byId"],
   ["/search?q=&lang=", "search"],
   ["/retrieve?q=&lang=&limit=", "retrieve"],

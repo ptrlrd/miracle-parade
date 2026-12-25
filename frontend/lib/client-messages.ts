@@ -38,6 +38,7 @@ export const SHELL_MESSAGES = [
   "stars",
   "theme",
   "weather",
+  "where",
   "wiki",
 ] as const;
 

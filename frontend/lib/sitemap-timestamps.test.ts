@@ -7,6 +7,7 @@ vi.mock("@/lib/backend", () => ({
   backendGetShared: backend.get,
 }));
 
+import leftOutPages from "@/lib/left-out-pages.json";
 import { GET as indexRoute } from "@/app/sitemap.xml/route";
 import { GET as childRoute } from "@/app/sitemaps/[file]/route";
 import { GET as allIndexRoute } from "@/app/sitemap-all.xml/route";
@@ -28,7 +29,13 @@ function respond(overrides: Record<string, () => unknown> = {}) {
     if (overrides[path]) return overrides[path]();
     if (path === "/api/slugs") return SLUGS;
     if (path === "/api/guide")
-      return [{ slug: "making-money", updatedAt: "2026-12-01T08:30:00+00:00" }];
+      return [
+        {
+          slug: "making-money",
+          updatedAt: "2026-12-22T07:33:33+00:00",
+          contentUpdatedAt: "2026-12-01T08:30:00+00:00",
+        },
+      ];
     if (path === "/api/page") return [];
     if (path === "/api/news") return [
         { slug: "winter-event", updatedAt: "2026-12-10T08:30:00Z", take: { eng: "Our take." } },
@@ -56,6 +63,16 @@ describe("sitemap timestamps", () => {
     const xml = xmlFor(await sitemapEntries());
     expect(xml).toContain("/guides/making-money</loc><lastmod>2026-12-01T08:30:00+00:00</lastmod>");
     expect(xml).toContain("/recipes/mount-veggie-mash</loc></url>");
+  });
+
+  it("ignores a row update that did not change the English text", async () => {
+    respond();
+    expect(xmlFor(await sitemapEntries())).not.toContain("2026-12-22");
+  });
+
+  it("leaves lastmod out when the backend does not know when the text changed", async () => {
+    respond({ "/api/guide": () => [{ slug: "making-money", updatedAt: "2026-12-22T07:33:33+00:00" }] });
+    expect(xmlFor(await sitemapEntries())).toContain("/guides/making-money</loc></url>");
   });
 
   it.each([
@@ -100,6 +117,31 @@ describe("sitemap timestamps", () => {
     const xml = xmlFor(await sitemapEntries());
     expect(xml).toContain("/news/winter-event</loc><lastmod>2026-12-10T08:30:00Z</lastmod>");
     expect(xml).not.toContain("plain-notice");
+  });
+
+  it("lists kept pages and hubs but no left-out or utility page", async () => {
+    respond({
+      "/api/slugs": () => ({
+        slugs: {
+          furniture: [...leftOutPages.furniture, "simple-brazier-stand", "spring-bloom-round-chair"],
+          gallery: [...leftOutPages.gallery, "baobab-tree"],
+        },
+        redirects: {},
+      }),
+    });
+    const paths = (await sitemapEntries()).map((entry) => entry.path);
+    expect(paths.filter((path) => /^\/(furniture|gallery)(\/|$)/.test(path)).sort()).toEqual([
+      "/furniture",
+      "/furniture/simple-brazier-stand",
+      "/furniture/spring-bloom-round-chair",
+      "/gallery",
+      "/gallery/baobab-tree",
+      "/gallery/trivia",
+    ]);
+    for (const path of ["/gallery/lilac-crown-garlic", "/privacy", "/developers", "/developers/icons", "/images", "/changelog", "/minicorner/questions"]) {
+      expect(paths, path).not.toContain(path);
+    }
+    expect(paths).toContain("/minicorner");
   });
 
   it("serves a flat urlset with lastmod at /sitemap.xml", async () => {

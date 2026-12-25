@@ -11,6 +11,7 @@ import { loadBrowseData } from "@/lib/browse-load";
 import { sectionTitleKey, type RouteSegment } from "@/lib/entity-links";
 import { PageMessages } from "@/app/components/shell/PageMessages";
 import { BrowseDirectory } from "./BrowseDirectory";
+import { BrowseModeDirectory, type BrowseMode } from "./BrowseModeDirectory";
 import { BrowsePager } from "./BrowsePager";
 import { BrowseShell } from "./BrowseShell";
 import { shownItems } from "./name-index";
@@ -41,6 +42,7 @@ export interface BrowsePageProps {
   showcaseOnly?: boolean;
   cook?: { open: boolean };
   heading?: { title: string; intro: string };
+  mode?: BrowseMode;
 }
 
 export function BrowsePage(props: BrowsePageProps) {
@@ -51,7 +53,7 @@ export function BrowsePage(props: BrowsePageProps) {
   );
 }
 
-async function BrowseContent({ segment, showcase, jump, below, showcaseOnly = false, cook, heading }: BrowsePageProps) {
+async function BrowseContent({ segment, showcase, jump, below, showcaseOnly = false, cook, heading, mode }: BrowsePageProps) {
   const [t, locale] = await Promise.all([getTranslations(), getLocale() as Promise<Locale>]);
   const data = await loadBrowseData(segment, locale);
   const url = absoluteUrl(localePath(`/${segment}`, locale));
@@ -78,10 +80,12 @@ async function BrowseContent({ segment, showcase, jump, below, showcaseOnly = fa
       })),
     },
   };
+  const Directory = mode ? BrowseModeDirectory : BrowseDirectory;
   return (
     <PageMessages names={["browse", "recipeFinder", "cookList"]}>
       {!heading && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listed) }} />}
-      <BrowseDirectory
+      <Directory
+        {...(mode ? { mode } : {})}
         listing={listing}
         indexUrl={`/browse-index/${segment}.${locale}.json`}
         title={heading?.title ?? t(sectionTitleKey(segment))}

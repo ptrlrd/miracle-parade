@@ -100,6 +100,7 @@ Base: `https://api.miracleparade.com/v1`. The always-current list is the OpenAPI
 | `GET /v1/{kind}` | All public entries of a kind | `q`, `locale`, `category`, `sort`, `limit`, `offset` |
 | `GET /v1/{kind}/{slug}` | One entry. An old slug redirects to the current one | |
 | `GET /v1/{kind}/{id}/backlinks` | Entries that mention this one | |
+| `GET /v1/{kind}/{id}/where` | Which tree, deposit, islets or planet a gathered thing comes from | |
 | `GET /v1/entities?ids=` | Up to 200 entries by permanent id | `ids` |
 | `GET /v1/search` | Search by name across every kind | `q`, `lang`, `limit` |
 | `GET /v1/updates` | The wiki's changelog, newest first | `limit` |

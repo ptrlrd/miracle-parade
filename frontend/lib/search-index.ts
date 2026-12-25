@@ -16,6 +16,10 @@ export interface IndexEntry {
   biome?: string;
   output?: { kind: EntityKind; id: string };
   sectionSlug?: string;
+  drops?: string[];
+  from?: string[];
+  fromAlt?: string[];
+  fromKinds?: number;
 }
 
 export interface PreparedEntry {
@@ -25,6 +29,7 @@ export interface PreparedEntry {
   description: string;
   compactNames: string[];
   compactDescription: string;
+  sources: string[];
 }
 
 const SECTION: Record<string, string> = {
@@ -51,6 +56,7 @@ const PREFIX = 80;
 const WORD_PREFIX = 60;
 const INSIDE = 40;
 const ALL_WORDS = 35;
+const SOURCE = 30;
 const TYPO = 20;
 const DESCRIPTION = 10;
 const ID_EXACT = 300;
@@ -131,6 +137,7 @@ export function prepareIndex(entries: IndexEntry[]): PreparedEntry[] {
       description: normalizeQuery(entry.description ?? ""),
       compactNames: names.map(compactText),
       compactDescription: compactText(entry.description ?? ""),
+      sources: [...(entry.from ?? []), ...(entry.fromAlt ?? [])].map(normalizeQuery),
     };
   });
 }
@@ -158,6 +165,20 @@ export function withinTypos(a: string, b: string, limit: number): boolean {
   return previous[b.length] <= limit;
 }
 
+function comesFrom(item: PreparedEntry, q: string, spaceless: boolean): boolean {
+  if (item.sources.length === 0) return false;
+  const words = compactWords(q);
+  const said = (word: string, name: string) =>
+    spaceless
+      ? compactText(name).includes(word)
+      : name.split(NOT_LETTERS).some((part) => part.startsWith(word));
+  return item.sources.some(
+    (source) =>
+      words.some((word) => said(word, source)) &&
+      words.every((word) => said(word, source) || item.names.some((name) => said(word, name))),
+  );
+}
+
 function foldedPoints(item: PreparedEntry, q: string): number {
   const words = compactWords(q);
   if (words.length === 0) return 0;
@@ -176,6 +197,8 @@ function exactPoints(item: PreparedEntry, q: string, spaceless: boolean): number
   if (item.words.some((word) => word.startsWith(q))) return WORD_PREFIX;
   if (item.names.some((name) => name.includes(q))) return INSIDE;
   const folded = foldedPoints(item, q);
+  if (folded > DESCRIPTION) return folded;
+  if (comesFrom(item, q, spaceless)) return SOURCE;
   if (folded > 0) return folded;
   if (q.length >= (spaceless ? 2 : 3) && item.description) {
     const hit = spaceless
@@ -223,6 +246,9 @@ function toResult(entry: IndexEntry, matchedBy?: "id" | "catalog"): SearchResult
     },
     ...(entry.category ? { category: entry.category } : {}),
     ...(entry.icon ? { icon: entry.icon } : {}),
+    ...(entry.drops ? { drops: entry.drops } : {}),
+    ...(entry.from ? { from: entry.from } : {}),
+    ...(entry.fromKinds ? { fromKinds: entry.fromKinds } : {}),
   };
 }
 

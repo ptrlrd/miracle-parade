@@ -37,6 +37,15 @@ import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
 import { VOYAGE_ART_URL } from "@/lib/site";
 import { clipPath, fitLabels, hitAreas, measuredClashes, squareAround } from "@/lib/voyage-hit";
+import {
+  findItem,
+  growsItem,
+  matchesQuery,
+  otherZonesWith,
+  thingSlug,
+  type ItemMatch,
+  type VoyageItem,
+} from "@/lib/voyage-item";
 import { labelNames } from "@/lib/voyage-names";
 import { hasMeasuredSpots } from "@/lib/voyage-spots";
 
@@ -188,10 +197,12 @@ function Part({
 function Islet({
   islet,
   sharedWith,
+  marked,
   layout,
 }: {
   islet: VoyageIslet;
   sharedWith: string[];
+  marked?: ReadonlySet<string>;
   layout: "side" | "row";
 }) {
   const t = useTranslations("voyage");
@@ -267,7 +278,13 @@ function Islet({
           <Part label={t("specialties")}>
             <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-small font-bold">
               {islet.specialties.map((item) => (
-                <li key={item.name} className="inline-flex items-center gap-1.5">
+                <li
+                  key={item.name}
+                  className={cn(
+                    "inline-flex items-center gap-1.5",
+                    marked?.has(thingSlug(item) ?? "") && "rounded-tag bg-lantern-wash px-2 py-0.5",
+                  )}
+                >
                   {item.art && <IconTile entity={item.art} size="xs" />}
                   <Name thing={item} />
                 </li>
@@ -780,6 +797,49 @@ function isletSlug(islet: VoyageIslet): string {
   return islet.href?.split("/").pop() ?? islet.name;
 }
 
+export function ItemStatus({
+  match,
+  onShow,
+  onClear,
+}: {
+  match: ItemMatch;
+  onShow: (zone: string, islet: VoyageIslet) => void;
+  onClear: () => void;
+}) {
+  const t = useTranslations("where");
+  const format = useFormatter();
+  const action = "link tap cursor-pointer font-bold";
+  return (
+    <p role="status" className="text-small leading-7">
+      {match.islets.length === 0
+        ? t("noIslet", { name: match.name })
+        : t.rich(match.tree ? "itemGrows" : "itemFound", {
+            name: match.name,
+            b: (chunks) => <b className="font-extrabold">{chunks}</b>,
+            islets: () =>
+              format.list(
+                match.islets.map(({ zone, islet }) => (
+                  <button key={`${zone}-${islet.name}`} type="button" onClick={() => onShow(zone, islet)} className={action}>
+                    {islet.name}
+                  </button>
+                )),
+                { type: "conjunction" },
+              ),
+          })}
+      {match.islets.length > 0 && (
+        <>
+          {" "}
+          <button type="button" onClick={onClear} className={action}>
+            {t("showAll")}
+          </button>
+        </>
+      )}
+    </p>
+  );
+}
+
+const NO_ITEMS: readonly VoyageItem[] = [];
+
 export const PICK_EVENT = "starsea:pick";
 
 export interface PickDetail {
@@ -790,33 +850,38 @@ export interface PickDetail {
 export function VoyageGuide({
   zones,
   encounters,
+  items = NO_ITEMS,
   simple = false,
 }: {
   zones: VoyageZone[];
   encounters: VoyageEncounter[];
+  items?: readonly VoyageItem[];
   simple?: boolean;
 }) {
   const t = useTranslations("voyage");
   const tb = useTranslations("blueprints");
+  const tw = useTranslations("where");
   const [zoneId, setZoneId] = useState(zones[0].id);
   const [kind, setKind] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"chart" | "list">("chart");
   const [picked, setPicked] = useState<string | null>(null);
+  const [itemSlug, setItemSlug] = useState<string | null>(null);
   const detail = useRef<HTMLDivElement>(null);
   const zone = zones.find((entry) => entry.id === zoneId) ?? zones[0];
   const kinds = useMemo(() => [...new Set(zone.islets.map((islet) => islet.kind))], [zone]);
   const shared = useMemo(() => sameCreatures(zone.islets), [zone]);
   const needle = query.trim().toLowerCase();
+  const match = useMemo(() => findItem(zones, items, itemSlug), [zones, items, itemSlug]);
+  const highlighted = match && match.islets.length > 0 ? match.slugs : undefined;
+  const elsewhere = simple ? otherZonesWith(zones, zone.id, needle) : [];
   const shown = zone.islets.filter(
     (islet) =>
       (!kind || islet.kind === kind) &&
-      (!needle ||
-        islet.name.toLowerCase().includes(needle) ||
-        [...islet.creatures, ...islet.specialties].some((thing) =>
-          thing.name.toLowerCase().includes(needle),
-        )),
+      (!needle || matchesQuery(islet, needle)),
   );
+  const dimmed = (islet: VoyageIslet) =>
+    !shown.includes(islet) || (!needle && highlighted !== undefined && !growsItem(islet, highlighted));
   const chosen = shown.find((islet) => islet.name === picked) ?? shown[0] ?? null;
   const hasMap = Boolean(VOYAGE_ART_URL && zone.map && hasMeasuredSpots(zone.id));
 
@@ -839,17 +904,22 @@ export function VoyageGuide({
     const params = new URLSearchParams(window.location.search);
     const wantedZone = zones.find((entry) => entry.id === params.get("zone"));
     const slug = params.get("islet");
+    const wantedItem = findItem(zones, items, params.get("item"));
     const home =
       wantedZone ??
       zones.find((entry) => entry.islets.some((islet) => isletSlug(islet) === slug)) ??
+      zones.find((entry) => entry.id === wantedItem?.islets[0]?.zone) ??
       zones[0];
-    const found = home.islets.find((islet) => isletSlug(islet) === slug);
+    const found =
+      home.islets.find((islet) => isletSlug(islet) === slug) ??
+      wantedItem?.islets.find((entry) => entry.zone === home.id)?.islet;
+    setItemSlug(wantedItem?.slug ?? null);
     setZoneId(home.id);
     setPicked(found?.name ?? null);
     };
     const frame = window.requestAnimationFrame(restore);
     return () => window.cancelAnimationFrame(frame);
-  }, [simple, zones]);
+  }, [simple, zones, items]);
 
   useEffect(() => {
     if (!simple) return;
@@ -870,6 +940,26 @@ export function VoyageGuide({
     window.addEventListener(PICK_EVENT, onPick);
     return () => window.removeEventListener(PICK_EVENT, onPick);
   }, [simple, zones]);
+
+  function openZone(next: string, islet?: VoyageIslet) {
+    const shownFirst = islet ?? match?.islets.find((entry) => entry.zone === next)?.islet;
+    setZoneId(next);
+    setKind(null);
+    setPicked(shownFirst?.name ?? null);
+    if (simple) remember(next, islet);
+  }
+
+  function showIslet(next: string, islet: VoyageIslet) {
+    setQuery("");
+    openZone(next, islet);
+  }
+
+  function dropItem() {
+    setItemSlug(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("item");
+    window.history.replaceState(window.history.state, "", url);
+  }
 
   function pick(name: string) {
     setPicked(name);
@@ -925,12 +1015,7 @@ export function VoyageGuide({
     <Segmented
       legend={t("zones")}
       value={zone.id}
-      onChange={(next) => {
-        setZoneId(next);
-        setKind(null);
-        setPicked(null);
-        if (simple) remember(next, undefined);
-      }}
+      onChange={(next) => openZone(next)}
       options={zones.map((entry) => ({
         value: entry.id,
         label: simple ? (
@@ -950,14 +1035,14 @@ export function VoyageGuide({
       <ZoneMap
         zone={{ ...zone, map: zone.map }}
         note={t("measuredNote")}
-        dimmed={(islet) => !shown.includes(islet)}
+        dimmed={dimmed}
         picked={chosen?.name ?? null}
         onPick={pick}
       />
     ) : (
       <Chart
         islets={zone.islets}
-        dimmed={(islet) => !shown.includes(islet)}
+        dimmed={dimmed}
         picked={chosen?.name ?? null}
         onPick={pick}
         label={zone.title}
@@ -965,7 +1050,7 @@ export function VoyageGuide({
     );
 
   const panel = chosen ? (
-    <Islet islet={chosen} sharedWith={shared.get(chosen.name) ?? []} layout="side" />
+    <Islet islet={chosen} sharedWith={shared.get(chosen.name) ?? []} marked={highlighted} layout="side" />
   ) : (
     noMatch
   );
@@ -984,6 +1069,8 @@ export function VoyageGuide({
           {viewSwitch("flex-none max-sm:hidden")}
         </div>
       )}
+
+      {match && <ItemStatus match={match} onShow={showIslet} onClear={dropItem} />}
 
       {!simple && (
         <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
@@ -1025,6 +1112,23 @@ export function VoyageGuide({
               {!hasMap && <p className="text-fine text-muted">{t("chartNote")}</p>}
             </div>
             {simple && search}
+            {simple && (
+              <div role="status" className={cn("flex flex-col text-small", elsewhere.length === 0 && "sr-only")}>
+                {elsewhere.map((entry) => (
+                  <div key={entry.id} className="flex flex-wrap items-center gap-x-3">
+                    <span>{tw("foundIn", { zone: entry.title })}</span>
+                    <button
+                      type="button"
+                      onClick={() => openZone(entry.id)}
+                      aria-label={`${tw("show")}: ${entry.title}`}
+                      className="link min-h-11 min-w-11 cursor-pointer text-start font-extrabold"
+                    >
+                      {tw("show")}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
           <div ref={detail} className={panelBox}>
             {panel}

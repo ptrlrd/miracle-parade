@@ -31,6 +31,7 @@ import {
   type ItemCategory,
 } from "@/types/game-data";
 import { OPEN_SEARCH_EVENT, type SearchAnchor, type SearchRequest } from "./events";
+import { SourceLine } from "./SourceLine";
 import { clearRecent, readRecent, rememberSearch } from "./recent";
 
 const DEBOUNCE_MS = 150;
@@ -513,6 +514,7 @@ function SearchDialog({
           {matchNote && (
             <span className="block truncate text-fine font-bold tabular-nums text-muted sm:hidden">{matchNote}</span>
           )}
+          <SourceLine result={result} className="block truncate text-fine font-bold text-muted" />
           {result.description && (
             <span className="block truncate text-fine text-muted">{result.description}</span>
           )}
@@ -689,6 +691,13 @@ function SearchDialog({
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href="/gallery?type=wild"
+                    onClick={onClose}
+                    className="link mt-2 inline-flex min-h-11 items-center text-small font-bold"
+                  >
+                    {t("where.browseAll")}
+                  </Link>
                 </>
               )}
             </div>

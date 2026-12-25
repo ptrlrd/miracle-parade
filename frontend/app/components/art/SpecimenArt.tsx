@@ -409,6 +409,15 @@ const DRAWINGS: Record<Drawn, ReactNode> = {
       <path d="M27 15v28M21 15v28" />
     </>
   ),
+  basket: (
+    <>
+      <circle className="a" cx="18" cy="19" r="7" />
+      <circle className="a" cx="31" cy="18" r="7" />
+      <path className="g" d="M31 11c1-4 4-6 8-6 0 4-3 7-8 6z" />
+      <path className="b" d="M7 23h34l-4 19H11z" />
+      <path d="M8.500 30h31M10 36h28M18 23l2 19M30 23l-2 19" />
+    </>
+  ),
   wardrobe: (
     <>
       <path d="M13 44v-3M35 44v-3" />

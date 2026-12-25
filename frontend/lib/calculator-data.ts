@@ -2,12 +2,13 @@ import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { getCalendar, getGuide, listEntities, resolveRefs } from "@/lib/api";
 import { backendUrl } from "@/lib/backend";
 import { BANNER_GUIDE_SLUG, parseBanners, type Banner } from "@/lib/banners";
-import { buildLevelDishes, groupArt, groupByChefLevel, levelNotes, plainClass, type ChefLevelGroup } from "@/lib/chef-levels";
+import { buildLevelDishes, groupByChefLevel, levelNotes, type ChefLevelGroup } from "@/lib/chef-levels";
 import { buildCraftData, SHOP_CURRENCY, type CraftData } from "@/lib/crafting";
 import { getDataTable, type DataCell, type DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { ARBOR_TABLE, buildArborData, type ArborData } from "@/lib/luca-arbor";
 import { buildMarketCatalog, type MarketCatalog } from "@/lib/market-board";
+import { buildPieceFacts, type PieceFacts } from "@/lib/piece-facts";
 import { buildRecipeFinder, COOKING_TABLE, type RecipeFinderIndex } from "@/lib/recipe-finder";
 import {
   buildCosts,
@@ -38,6 +39,27 @@ export async function getCraftData(locale: Locale): Promise<CraftData> {
     entities: [...critters, ...crops, ...forage, ...furniture],
     shops,
     furnitureSets,
+    locale,
+  });
+}
+
+export async function getPieceFacts(locale: Locale): Promise<PieceFacts> {
+  const [recipes, critters, crops, forage, furniture, items, shops, shopTable] = await Promise.all([
+    listEntities("recipe"),
+    listEntities("critter"),
+    listEntities("crop"),
+    listEntities("forage"),
+    listEntities("furniture"),
+    listEntities("item"),
+    listEntities("shop"),
+    tableIfReachable("shops"),
+  ]);
+  return buildPieceFacts({
+    recipes,
+    materials: critters,
+    pieces: [...furniture, ...crops, ...forage, ...items],
+    shops,
+    shopTable,
     locale,
   });
 }
@@ -124,16 +146,7 @@ export async function getRecipeFinderData(locale: Locale): Promise<RecipeFinderI
     listEntities("furniture"),
     tableIfReachable(COOKING_TABLE),
   ]);
-  const entities = [...critters, ...crops, ...forage, ...furniture];
-  const index = buildRecipeFinder({ recipes, entities, cooking, locale });
-  const groups = groupArt(entities);
-  return {
-    ...index,
-    ingredients: index.ingredients.map((item) => {
-      const art = item.key.startsWith("name:") && !item.kind ? groups.get(plainClass(item.key.slice(5))) : undefined;
-      return art ? { ...item, art } : item;
-    }),
-  };
+  return buildRecipeFinder({ recipes, entities: [...critters, ...crops, ...forage, ...furniture], cooking, locale });
 }
 
 export async function getChefLevelGroups(locale: Locale): Promise<ChefLevelGroup[]> {

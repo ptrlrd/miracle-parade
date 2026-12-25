@@ -290,6 +290,7 @@ export async function GalleryRules() {
           <Block
             id={GALLERY_RULE_ANCHORS.omni}
             title={t("omni")}
+            lead={t("omniTriangle")}
             info={introOf(omni)}
             aboutLabel={about(t("omni"))}
           >

@@ -221,6 +221,21 @@ describe("token contrast (WCAG AA)", () => {
       expect(check(UI_PAIRS, 3)).toEqual([]);
     });
   }
+
+  it("keeps links readable on their hover color on every surface", () => {
+    const night = /--c-hover: color-mix\(in srgb, var\((--[\w-]+)\) (\d+)%, var\((--[\w-]+)\)\)/.exec(css)!;
+    const share = Number(night[2]) / 100;
+    const nightHover = rgb(light[night[1]]).map((v, i) => v * share + rgb(light[night[3]])[i] * (1 - share));
+    const links = [...css.matchAll(/--c-link: var\((--[\w-]+)\);(?:\s*--c-link-hover: var\((--[\w-]+)\);)?/g)];
+    expect(links.length).toBeGreaterThanOrEqual(6);
+    for (const theme of [light, dark]) {
+      for (const [, text, hover] of links) {
+        expect(hover, text).toBeDefined();
+        const background = hover === "--c-hover" ? nightHover : rgb(theme[hover]);
+        expect(contrast(rgb(theme[text]), background), `${text} on ${hover}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
 });
 
 describe("share card palette", () => {

@@ -11,6 +11,7 @@ import { entityHref } from "@/lib/entity-links";
 import { isletPage } from "@/lib/islets";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
+import { voyageItems, type VoyageItem } from "@/lib/voyage-item";
 import { voyageSpot } from "@/lib/voyage-spots";
 import type { Entity, EntityKind, Localized } from "@/types/game-data";
 
@@ -56,6 +57,20 @@ function isLocalized(cell: DataCell): cell is Localized {
 export interface VoyageData {
   zones: VoyageZone[];
   encounters: VoyageEncounter[];
+}
+
+const optionalTable = (key: string) => getDataTable(key).catch(() => null);
+
+export async function loadVoyageItems(locale: Locale): Promise<VoyageItem[]> {
+  const [growth, drops, gathered] = await Promise.all([
+    optionalTable("growth-stages"),
+    optionalTable("drops"),
+    listEntities("forage"),
+  ]);
+  const pages = new Map(
+    gathered.map((entity) => [entity.id, { slug: entity.slug, name: localize(entity.name, locale) }]),
+  );
+  return voyageItems(growth, drops, pages);
 }
 
 export async function loadVoyage(locale: Locale): Promise<VoyageData> {

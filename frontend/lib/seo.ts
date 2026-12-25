@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { INDEXED_LOCALES } from "@/lib/index-policy";
+import { INDEXED_LOCALES, robotsFor, UNINDEXED_PAGES } from "@/lib/index-policy";
 import { getLocale } from "next-intl/server";
 import {
   DEFAULT_LOCALE,
@@ -146,6 +146,7 @@ export async function pageMetadata(
     alternates: alternatesFor(href, locale),
     openGraph,
     twitter: twitterCard(openGraph.images),
+    ...(UNINDEXED_PAGES.includes(href) ? { robots: robotsFor(href, locale) } : {}),
   };
 }
 

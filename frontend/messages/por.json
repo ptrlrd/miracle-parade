@@ -1289,7 +1289,6 @@
         "other": "<b>{name}</b> é uma astroilha no Mar Estelar."
       },
       "isletEncounter": "<b>{name}</b> é uma astroilha de encontro no Mar Estelar, onde você conhece <neighbor></neighbor>.",
-      "isletVoyage": "Planeje a viagem com o guia <link>{tool}</link>.",
       "sells": "É vendido por {price} {currency}.",
       "set": "Faz parte do conjunto {set}.",
       "lives": "{count, plural, one {# criatura ou item de coleta está registrado} other {# criaturas e itens de coleta estão registrados}} lá.",
@@ -1989,41 +1988,19 @@
       "unavailable": "Os lembretes não estão disponíveis no momento."
     },
     "tasks": {
-      "water": {
-        "title": "Regue suas plantações e flores",
-        "hint": "Regar todos os dias mantém as plantações crescendo e dá às flores a chance de cruzar."
-      },
       "glenn": {
-        "title": "Passe na Loja do Glenn",
-        "hint": "Veja o estoque de hoje e venda o que sobrou das suas capturas."
+        "title": "Passe na Loja do Glenn"
+      },
+      "water": {
+        "title": "Regue suas plantações e flores"
       },
       "diy": {
         "title": "Produção diária para o Glenn",
         "hint": "O pedido diário de fabricação dele."
       },
-      "stardash": {
-        "title": "Entregaláctica",
-        "hint": "No seu Celular."
-      },
-      "neighbors": {
-        "title": "Converse com seus vizinhos",
-        "hint": "Bata um papo e dê um presente para aumentar a Afinidade."
-      },
-      "mors": {
-        "title": "Quiz diário do Mors",
-        "hint": "Depois que sua Omnigaleria estiver construída."
-      },
-      "footprints": {
-        "title": "Guia de Pegadas",
-        "hint": "Conclua as tarefas de Pegadas de hoje."
-      },
       "pass": {
         "title": "Resgate seus Brotos de Luca diários",
         "hint": "Se você tiver o Passe Mensal do Planetista."
-      },
-      "market": {
-        "title": "Confira o quadro de plantações em demanda",
-        "hint": "No Bazar Galáctico."
       }
     },
     "footprints": {
@@ -3033,7 +3010,8 @@
   "bondQuests": {
     "title": "Tarefas de Afinidade e pedidos",
     "intro": "Cada nível de Afinidade abre depois de uma Tarefa de Afinidade, e estas são as coisas que {name} pede para você trazer ou fazer pelo caminho. Não se sabe qual pedido pertence a qual nível.",
-    "homes": "Os móveis dos pedidos de Mi Decora estão listados mais abaixo."
+    "homes": "Os móveis dos pedidos de Mi Decora estão listados mais abaixo.",
+    "sharedMeal": "Quando {name} morar no seu planeta, você pode <link>fazer uma refeição</link> em casa e ganhar +1 de afinidade e um presente."
   },
   "profit": {
     "dough": "Dindim",
@@ -4404,6 +4382,7 @@
     "sizes": "Tamanhos das criaturas, por ranking",
     "sizesLead": "Cada criatura, da maior para a menor. Cada barra vai do menor ao maior tamanho que a criatura pode ter, em centímetros.",
     "omni": "Exposições da Omni Gallery",
+    "omniTriangle": "Um triângulo amarelo em uma captura na Loja do Glenn significa que você ainda não doou essa espécie ao Mors. Ele some assim que você doar, e dá para vender a captura de qualquer jeito.",
     "omnidex": "Classes e recompensas do Omnifólio",
     "drops": "O que depósitos, árvores e o chão dão",
     "dropsNote": "Vezes em que cai é quantas vezes um único depósito pode dar aquele item. Cada página de um item lista os depósitos e as árvores que o dão.",
@@ -4534,8 +4513,7 @@
       "prompt": "O que você vai fazer?",
       "idle": "Escolha uma atividade para ver quem levar",
       "empty": "Nenhum vizinho tem nota em {skill} ainda.",
-      "compare": "Compare todos os vizinhos e galáxias: Planejador de vizinhos",
-      "giftLead": "Procurando um presente? Abra o Buscador de presentes"
+      "compare": "Compare todos os vizinhos e galáxias: Planejador de vizinhos"
     },
     "starCount": "{count, plural, one {# estrela} other {# estrelas}}"
   },

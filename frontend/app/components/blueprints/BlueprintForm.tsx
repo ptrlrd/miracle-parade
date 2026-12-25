@@ -43,6 +43,7 @@ import {
   fitsUpload,
   IMAGE_CHARS_MAX,
   isBlueprintId,
+  mergeFoundPieces,
   removePiece,
   setQty,
   toggleTag,
@@ -920,14 +921,7 @@ function BlueprintForm({
         <p className="-mt-1 text-fine text-muted">{t("piecesHint")}</p>
         <ScanPieces
           pieceIndex={pieceIndex}
-          onAdd={(found) => {
-            let next = draft.pieces;
-            for (const piece of found) {
-              const had = next.find((each) => each.ref === piece.ref);
-              next = had ? setQty(next, piece.ref, had.qty + piece.qty) : [...next, piece];
-            }
-            setDraft({ ...draft, pieces: next });
-          }}
+          onAdd={(found) => setDraft({ ...draft, pieces: mergeFoundPieces(draft.pieces, found) })}
           onPicture={
             uploads && room > 0
               ? (file) => setPending((now) => [...now, { file, preview: URL.createObjectURL(file) }])

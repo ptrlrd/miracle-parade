@@ -146,25 +146,29 @@ function Tags({ tags, labels }: { tags: readonly TasteTag[]; labels: GiftTasteLa
   );
 }
 
+type BoxLevel = "h3" | "h4" | "h5";
+
 function BoxGroup({
   title,
   count,
   kind,
+  level: Heading,
   children,
 }: {
   title: string;
   count: number;
   kind: keyof typeof GROUP_ICON;
+  level: BoxLevel;
   children: ReactNode;
 }) {
   const Icon = GROUP_ICON[kind];
   return (
     <section>
-      <h3 className="infobox-sub flex items-center gap-2 text-lead!">
+      <Heading className="infobox-sub flex items-center gap-2 text-lead!">
         <Icon aria-hidden className="size-5 flex-none text-section-text" strokeWidth={2.2} />
         {title}
         <span className="font-sans text-fine font-bold text-muted tabular-nums">{count}</span>
-      </h3>
+      </Heading>
       {children}
     </section>
   );
@@ -175,28 +179,30 @@ export function GiftTastesBox({
   likes,
   dislikes,
   labels,
+  level = "h3",
 }: {
   loves: readonly LovedGift[];
   likes: TasteGroup;
   dislikes: TasteGroup;
   labels: GiftTasteLabels;
+  level?: BoxLevel;
 }) {
   const size = (group: TasteGroup) => group.items.length + group.tags.length;
   return (
     <div>
       {loves.length > 0 && (
-        <BoxGroup kind="loves" title={labels.loves} count={loves.length}>
+        <BoxGroup level={level} kind="loves" title={labels.loves} count={loves.length}>
           <ItemRows items={loves} />
         </BoxGroup>
       )}
       {size(likes) > 0 && (
-        <BoxGroup kind="likes" title={labels.likes} count={size(likes)}>
+        <BoxGroup level={level} kind="likes" title={labels.likes} count={size(likes)}>
           {likes.items.length > 0 && <ItemRows items={likes.items} />}
           <Tags tags={likes.tags} labels={labels} />
         </BoxGroup>
       )}
       {size(dislikes) > 0 && (
-        <BoxGroup kind="dislikes" title={labels.dislikes} count={size(dislikes)}>
+        <BoxGroup level={level} kind="dislikes" title={labels.dislikes} count={size(dislikes)}>
           {dislikes.items.length > 0 && <ItemRows items={dislikes.items} />}
           <Tags tags={dislikes.tags} labels={labels} />
         </BoxGroup>

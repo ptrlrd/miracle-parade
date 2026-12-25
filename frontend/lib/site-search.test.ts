@@ -4,7 +4,7 @@ import jpn from "@/messages/jpn.json";
 import { mergeMessages, type MessageTree } from "@/i18n/messages";
 import { sitePages, SITE_PAGE_SOURCES } from "@/lib/site-pages";
 import { searchSitePages } from "@/lib/site-search";
-import { STATIC_PATHS } from "@/lib/sitemap";
+import { isPageRoute } from "@/lib/route-table";
 import { TOOL_LINKS } from "@/lib/tool-links";
 
 const english = sitePages(eng);
@@ -79,12 +79,11 @@ describe("site page search", () => {
 });
 
 describe("site page list", () => {
-  it("covers every tool once and only pages the sitemap lists", () => {
+  it("covers every tool once and only pages that exist", () => {
     const listed = SITE_PAGE_SOURCES.map((source) => source.href);
     expect(new Set(listed).size).toBe(listed.length);
     for (const tool of TOOL_LINKS) expect(listed).toContain(tool.href);
-    const known = new Set<string>([...STATIC_PATHS, "/account", "/contribute"]);
-    for (const href of listed) expect(known.has(href), href).toBe(true);
+    for (const href of listed) expect(isPageRoute(href), href).toBe(true);
   });
 
   it("gives every page an English title and every tool keywords", () => {

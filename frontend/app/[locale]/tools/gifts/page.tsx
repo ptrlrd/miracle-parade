@@ -1,79 +1,39 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { GiftFinder } from "@/app/components/tools/GiftFinder";
+import { buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
-import { listEntities, resolveRefs } from "@/lib/api";
+import { Link } from "@/i18n/navigation";
+import { listEntities } from "@/lib/api";
+import { cn } from "@/lib/cn";
 import { entityHref } from "@/lib/entity-links";
-import { carriedTags, tagDictionary, tagsOf } from "@/lib/tags";
-import { tagThing } from "@/lib/taste-chips";
-import {
-  ALSO_DISLIKES,
-  type GiftCarrier,
-  ALSO_LIKES,
-  tasteThings,
-  type GiftNeighbor,
-  type GiftThing,
-} from "@/lib/gift-tastes";
+import { loadGiftNeighbors } from "@/lib/gift-neighbors";
+import { GIFT_PLAN_HREF } from "@/lib/gift-plan";
+import type { GiftCarrier } from "@/lib/gift-tastes";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
-import type { Entity, EntityRef, Localized } from "@/types/game-data";
+import { carriedTags, tagsOf } from "@/lib/tags";
+import { tagPool } from "@/lib/taste-chips";
 import { PageData } from "@/app/components/server/PageData";
 import { SharePage } from "@/app/components/share/SharePage";
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { withMessages } from "@/app/components/shell/withMessages";
-
-const REF_BATCH = 150;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("gifts");
   return pageMetadata("/tools/gifts", { title: t("pageTitle"), description: t("lead") });
 }
 
-async function entitiesFor(refs: EntityRef[]): Promise<Map<string, Entity>> {
-  const unique = [...new Map(refs.map((ref) => [ref.id, ref])).values()];
-  const batches: EntityRef[][] = [];
-  for (let at = 0; at < unique.length; at += REF_BATCH) {
-    batches.push(unique.slice(at, at + REF_BATCH));
-  }
-  const found = await Promise.all(batches.map((batch) => resolveRefs(batch)));
-  return new Map(found.flat().map((entity) => [entity.id, entity]));
-}
-
 async function GiftFinderPage() {
-  const [locale, t, list, dictionary, clothing, furniture] = await Promise.all([
+  const [locale, t, list, pool] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
     listEntities("neighbor"),
-    tagDictionary(),
-    listEntities("clothing"),
-    listEntities("furniture"),
+    tagPool(),
   ]);
-  const entities = await entitiesFor(
-    list.flatMap((neighbor) => [
-      ...(neighbor.lovedGifts ?? []),
-      ...(neighbor.likedGifts ?? []),
-      ...(neighbor.dislikedGifts ?? []),
-    ]),
-  );
-  const things = (refs: readonly EntityRef[] | undefined): GiftThing[] =>
-    (refs ?? []).flatMap((ref) => {
-      const entity = entities.get(ref.id);
-      return entity
-        ? [
-            {
-              key: entity.id,
-              name: localize(entity.name, locale),
-              href: entityHref(entity),
-              art: artSource(entity),
-            },
-          ]
-        : [];
-    });
-  const read = (text: Localized) => localize(text, locale);
-
-  const pool = { furniture, clothing };
-  const tagThings = (ids: readonly string[]): GiftThing[] => ids.map((id) => tagThing(id, dictionary, locale, pool));
+  const { clothing, furniture } = pool;
+  const neighbors = await loadGiftNeighbors(locale, pool);
   const wanted = new Set(list.flatMap((neighbor) => [...tagsOf(neighbor.likedTags), ...tagsOf(neighbor.dislikedTags)]));
   const carriers: GiftCarrier[] = [...clothing, ...furniture].flatMap((entity) => {
     const tags = carriedTags(entity).filter((id) => wanted.has(id));
@@ -81,24 +41,6 @@ async function GiftFinderPage() {
       ? [{ key: entity.id, name: localize(entity.name, locale), href: entityHref(entity), art: artSource(entity), tags }]
       : [];
   });
-
-  const neighbors: GiftNeighbor[] = list.map((neighbor) => ({
-    id: neighbor.id,
-    name: localize(neighbor.name, locale),
-    href: entityHref(neighbor),
-    art: artSource(neighbor),
-    loved: things(neighbor.lovedGifts),
-    liked: things(neighbor.likedGifts),
-    alsoLikes: tasteThings(neighbor.extra, ALSO_LIKES, read),
-    disliked: things(neighbor.dislikedGifts),
-    alsoDislikes: tasteThings(neighbor.extra, ALSO_DISLIKES, read),
-    likedTags: tagThings(tagsOf(neighbor.likedTags)),
-    dislikedTags: tagThings(tagsOf(neighbor.dislikedTags)),
-    likedTagIds: tagsOf(neighbor.likedTags),
-    dislikedTagIds: tagsOf(neighbor.dislikedTags),
-    giftable: neighbor.role !== "npc",
-    noProfile: neighbor.giftProfile?.value === "none",
-  }));
 
   return (
     <>
@@ -115,7 +57,10 @@ async function GiftFinderPage() {
         lead={t("gifts.lead")}
         actions={<SharePage title={t("gifts.title")} />}
       />
-      <PageBody>
+      <PageBody tight>
+        <Link href={GIFT_PLAN_HREF} className={cn(buttonClasses({ variant: "secondary", size: "compact" }), "self-start")}>
+          {t("giftPlan.open")}
+        </Link>
         {neighbors.length > 0 ? (
           <GiftFinder
             neighbors={neighbors}

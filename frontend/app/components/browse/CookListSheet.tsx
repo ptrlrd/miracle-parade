@@ -168,6 +168,7 @@ function RecipeRow({
       name: plain(need),
       count: need.need,
       art: known ? ingredientArt(known) : undefined,
+      grade: need.grade,
     };
   });
   const hasNeeds = needs.length > 0;

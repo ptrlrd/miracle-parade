@@ -41,7 +41,6 @@ export const STATIC_PATHS = [
   "/news",
   ...systemPaths(),
   "/greennote",
-  "/images",
   "/guides",
   COMMUNITY_ROOT,
   "/tools",
@@ -60,18 +59,13 @@ export const STATIC_PATHS = [
   "/minicorner",
   "/minicorner/outfits",
   "/tools/code-board",
-  "/minicorner/questions",
   "/tools/catch-records",
   "/tools/discord-bot",
-  "/developers/icons",
   "/tools/luca-arbor-planner",
   "/achievements",
   "/redeemable-codes",
   "/vignettes",
-  "/changelog",
   "/about",
-  "/developers",
-  "/privacy",
 ];
 
 export function detailPaths(slugs: SlugIndex["slugs"]): string[] {
@@ -119,6 +113,7 @@ export function withLastmod(
 interface Stamped {
   slug: string;
   updatedAt?: string;
+  contentUpdatedAt?: string;
 }
 
 export const TIMESTAMP_SOURCE_TIMEOUT_MS = 3000;
@@ -146,13 +141,13 @@ export async function modifiedTimes(): Promise<Map<string, string | undefined>> 
   ]);
   const modified = new Map<string, string | undefined>();
   for (const guide of guides) {
-    modified.set(entityPath({ kind: "guide", slug: guide.slug }), guide.updatedAt);
+    modified.set(entityPath({ kind: "guide", slug: guide.slug }), guide.contentUpdatedAt);
   }
   for (const post of news) {
     modified.set(`/news/${encodeURIComponent(post.slug)}`, post.updatedAt);
   }
   for (const page of pages) {
-    modified.set(communityPageHref(page.sectionSlug, page.slug), page.updatedAt);
+    modified.set(communityPageHref(page.sectionSlug, page.slug), page.contentUpdatedAt);
   }
   return modified;
 }

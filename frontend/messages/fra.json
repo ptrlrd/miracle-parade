@@ -1372,7 +1372,6 @@
         "other": "<b>{name}</b> est un îlot de la Mer stellaire."
       },
       "isletEncounter": "<b>{name}</b> est un îlot de rencontre de la Mer stellaire, où tu rencontres <neighbor></neighbor>.",
-      "isletVoyage": "Prépare ton trajet avec le guide <link>{tool}</link>.",
       "sells": "Se vend {price} {currency}.",
       "set": "Fait partie de l'ensemble {set}.",
       "lives": "{count, plural, one {# créature ou objet à récolter y est enregistré} other {# créatures et objets à récolter y sont enregistrés}}.",
@@ -2072,41 +2071,19 @@
       "unavailable": "Les rappels sont indisponibles pour le moment."
     },
     "tasks": {
-      "water": {
-        "title": "Arroser tes cultures et tes fleurs",
-        "hint": "Un arrosage quotidien fait pousser les cultures et donne aux fleurs une chance de se croiser."
-      },
       "glenn": {
-        "title": "Passer à la Boutique de Glenn",
-        "hint": "Regarde le stock du jour et vends tes prises en trop."
+        "title": "Passer à la Boutique de Glenn"
+      },
+      "water": {
+        "title": "Arroser tes cultures et tes fleurs"
       },
       "diy": {
         "title": "Bricolage du jour pour Glenn",
         "hint": "Sa demande de fabrication quotidienne."
       },
-      "stardash": {
-        "title": "Cosmiam",
-        "hint": "Sur ton Téléphone."
-      },
-      "neighbors": {
-        "title": "Parler à tes voisins",
-        "hint": "Discute et offre un cadeau pour renforcer votre Lien."
-      },
-      "mors": {
-        "title": "Quiz quotidien de Mors",
-        "hint": "Une fois ton Omni-galerie construite."
-      },
-      "footprints": {
-        "title": "Journal des empreintes",
-        "hint": "Termine les tâches d'Empreintes du jour."
-      },
       "pass": {
         "title": "Récupérer tes bourgeons de Luca du jour",
         "hint": "Si tu as le pass nourricier de planète."
-      },
-      "market": {
-        "title": "Consulter le tableau des cultures en demande",
-        "hint": "Au Bazar galactique."
       }
     },
     "footprints": {
@@ -3116,7 +3093,8 @@
   "bondQuests": {
     "title": "Quêtes de lien et demandes",
     "intro": "Chaque niveau de lien s'ouvre après une Quête de lien, et voici ce que {name} te demande d'apporter ou de faire en chemin. On ne sait pas quelle demande correspond à quel niveau.",
-    "homes": "Les meubles de ses demandes de Déco-maison sont listés plus bas."
+    "homes": "Les meubles de ses demandes de Déco-maison sont listés plus bas.",
+    "sharedMeal": "Une fois que {name} habite sur ta planète, tu peux <link>partager un repas</link> chez toi pour +1 de lien et un cadeau."
   },
   "profit": {
     "dough": "Sous",
@@ -4487,6 +4465,7 @@
     "sizes": "Tailles des créatures, classées",
     "sizesLead": "Chaque créature, de la plus grande à la plus petite. Chaque barre va de la plus petite à la plus grande taille que cette créature peut avoir, en centimètres.",
     "omni": "Expositions de l'Omni-galerie",
+    "omniTriangle": "Un triangle jaune sur une prise à la Boutique de Glenn signifie que tu n'as pas encore donné cette espèce à Mors. Il disparaît une fois que c'est fait, et tu peux vendre la prise dans tous les cas.",
     "omnidex": "Rangs et récompenses de l'Omnidex",
     "drops": "Ce que donnent les gisements, les arbres et le sol",
     "dropsNote": "Le nombre de fois où il tombe est le nombre de fois qu'un seul gisement peut donner cet objet. Chaque page d'objet liste les gisements et les arbres qui le donnent.",
@@ -4617,8 +4596,7 @@
       "prompt": "Que comptez-vous faire ?",
       "idle": "Choisis une activité pour voir qui emmener",
       "empty": "Aucun voisin n'est encore noté pour {skill}.",
-      "compare": "Comparer tous les voisins et galaxies : Planificateur de voisins",
-      "giftLead": "Tu cherches un cadeau ? Ouvre le Guide des cadeaux"
+      "compare": "Comparer tous les voisins et galaxies : Planificateur de voisins"
     },
     "starCount": "{count, plural, one {# étoile} other {# étoiles}}"
   },

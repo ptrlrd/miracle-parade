@@ -11,7 +11,7 @@ from app.db import get_session
 from app.kinds import ENTITY_KINDS
 from app.models import Dataset
 from app.serialize import only_locales
-from app.services import datatables, dishes, public, retrieval
+from app.services import datatables, dishes, public, retrieval, where
 from app.services import news as news_service
 from app.services import social as social_service
 from app.services import tags as tags_service
@@ -438,3 +438,35 @@ def siblings(
     kind: str, entity_id: str, langs: str | None = LANGS, db: Session = Depends(get_session)
 ) -> dict[str, Any]:
     return _only(public.siblings(db, _kind(kind), entity_id), langs)
+
+
+@router.get(
+    "/{kind}/{entity_id}/where",
+    description="Where a tree, wood, ore or other gathered thing comes from, by id or slug. "
+    "`droppedBy` lists the trees to chop or the deposits to mine for it, each with its "
+    "`method` (`chop` or `mine`), "
+    "`chance` in percent (null when it is not known), `times` (how often a deposit drops) and its "
+    "own `places`, `planets` and `status`; a deposit has no page, so its `ref` is null. `drops` is "
+    "what chopping this tree gives, its main wood first. `places` are the Starsea islets the game "
+    "previews it on, in zone order, with `zone`, `unlock` and `mapPath`, the page of the site that "
+    "shows the islet on the zone map; a wood carries the islets of its trees. An islet missing "
+    "here is not proof that the thing never appears on it. `planets` are home planets. `status` "
+    "is `islets`, `planet`, `islets-unnamed` (it grows on Starsea islets, but which ones is not "
+    "known yet) or `unknown`. `mapPath` opens the map on the first islet, or is null.",
+)
+def where_found(
+    kind: str,
+    entity_id: str,
+    request: Request,
+    langs: str | None = LANGS,
+    db: Session = Depends(get_session),
+):
+    found = where.details(db, _kind(kind), entity_id)
+    if found is None:
+        moved = public.moved_slug(db, kind, entity_id)
+        if moved:
+            base = request.url.path.rsplit("/", 2)[0]
+            query = f"?{request.url.query}" if request.url.query else ""
+            return RedirectResponse(f"{base}/{moved}/where{query}", status_code=301)
+        raise HTTPException(404, "Not found.")
+    return _only(found, langs)

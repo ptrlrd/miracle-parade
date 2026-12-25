@@ -1289,7 +1289,6 @@
         "other": "<b>{name}</b> es un islastro del Mar de Estrellas."
       },
       "isletEncounter": "<b>{name}</b> es un islastro de encuentro del Mar de Estrellas, donde conoces a <neighbor></neighbor>.",
-      "isletVoyage": "Planifica el viaje con la guía <link>{tool}</link>.",
       "sells": "Se vende por {price} {currency}.",
       "set": "Pertenece al conjunto {set}.",
       "lives": "{count, plural, one {Hay # criatura o recolectable registrado} other {Hay # criaturas y recolectables registrados}} allí.",
@@ -1989,41 +1988,19 @@
       "unavailable": "Los recordatorios no están disponibles en este momento."
     },
     "tasks": {
-      "water": {
-        "title": "Riega tus cultivos y flores",
-        "hint": "El riego diario hace que los cultivos sigan creciendo y da a las flores la posibilidad de cruzarse."
-      },
       "glenn": {
-        "title": "Pasa por La tiendecita de Glenn",
-        "hint": "Mira las existencias de hoy y vende las capturas que te sobren."
+        "title": "Pasa por La tiendecita de Glenn"
+      },
+      "water": {
+        "title": "Riega tus cultivos y flores"
       },
       "diy": {
         "title": "Bricolaje diario para Glenn",
         "hint": "Su encargo diario de fabricación."
       },
-      "stardash": {
-        "title": "Celestexprés",
-        "hint": "En tu Teléfono."
-      },
-      "neighbors": {
-        "title": "Habla con tus vecinos",
-        "hint": "Charla y haz un regalo para aumentar la Afinidad."
-      },
-      "mors": {
-        "title": "Las preguntas diarias de Mors",
-        "hint": "Cuando hayas construido la Omnigalería."
-      },
-      "footprints": {
-        "title": "Diario de huellas",
-        "hint": "Completa las Huellas de hoy."
-      },
       "pass": {
         "title": "Recoge tus Lucabrotes diarios",
         "hint": "Si tienes la Suscripción de nutrición planetaria."
-      },
-      "market": {
-        "title": "Consulta el tablón de cultivos demandados",
-        "hint": "En el Bazar Galáctico."
       }
     },
     "footprints": {
@@ -3033,7 +3010,8 @@
   "bondQuests": {
     "title": "Misiones de afinidad y peticiones",
     "intro": "Cada nivel de afinidad se abre tras una tarea de historia de la Misión de afinidad, y estas son las cosas que {name} te pide que traigas o hagas por el camino. Los datos no dicen qué petición corresponde a cada nivel.",
-    "homes": "Los muebles para sus peticiones de Decohogar aparecen más abajo."
+    "homes": "Los muebles para sus peticiones de Decohogar aparecen más abajo.",
+    "sharedMeal": "Cuando {name} viva en tu planeta, puedes <link>compartir una comida</link> en tu casa y conseguir +1 de afinidad y un regalo."
   },
   "profit": {
     "dough": "Monedas",
@@ -4404,6 +4382,7 @@
     "sizes": "Tamaños de criaturas, por rango",
     "sizesLead": "Cada criatura, de la más grande a la más pequeña. Cada barra va del tamaño más pequeño al más grande que puede tener esa criatura, en centímetros.",
     "omni": "Exhibiciones de la Galería Omni",
+    "omniTriangle": "Un triángulo amarillo en una captura en La tiendecita de Glenn significa que aún no has donado esa especie a Mors. Desaparece en cuanto lo haces, y puedes vender la captura en cualquier caso.",
     "omnidex": "Rangos y recompensas de la Omnipedia",
     "drops": "Lo que dan los depósitos, los árboles y el suelo",
     "dropsNote": "Las veces que suelta es cuántas veces un solo depósito puede dar ese objeto. Cada página de un objeto que cae enumera los depósitos y los árboles que lo dan.",
@@ -4534,8 +4513,7 @@
       "prompt": "¿Qué vas a hacer?",
       "idle": "Elige una actividad para ver a quién llevar",
       "empty": "Ningún vecino tiene valoración en {skill} todavía.",
-      "compare": "Compara todos los vecinos y galaxias: Planificador de vecinos",
-      "giftLead": "¿Buscas un regalo? Abre el Buscador de regalos"
+      "compare": "Compara todos los vecinos y galaxias: Planificador de vecinos"
     },
     "starCount": "{count, plural, one {# estrella} other {# estrellas}}"
   },

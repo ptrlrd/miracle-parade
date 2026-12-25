@@ -7,6 +7,7 @@ import { changeFinder, useFinder } from "@/app/components/tools/recipe-finder-st
 import { IconTile, Segmented, Tag, TextInput } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { withoutGradeNote } from "@/lib/finder-grade";
+import type { ArtSource } from "@/lib/placeholder-art";
 import { matchNames, prepareNames } from "@/lib/profit";
 import {
   MAX_HELD_QTY,
@@ -25,16 +26,16 @@ const SUGGESTIONS = 8;
 const ROUND =
   "inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-55";
 
-export function ingredientArt(item: FinderIngredient) {
-  if (!item.kind) return item.art;
-  return item.kind
-    ? {
-        id: item.key,
-        kind: item.kind,
-        ...(item.icon ? { icon: item.icon } : {}),
-        ...(item.category ? { category: item.category } : {}),
-      }
-    : undefined;
+const UNPICTURED: ArtSource = { id: "ingredient", kind: "forage", category: "ingredient" };
+
+export function ingredientArt(item: FinderIngredient): ArtSource {
+  if (!item.kind) return item.art ?? UNPICTURED;
+  return {
+    id: item.key,
+    kind: item.kind,
+    ...(item.icon ? { icon: item.icon } : {}),
+    ...(item.category ? { category: item.category } : {}),
+  };
 }
 
 function IngredientName({ item }: { item: FinderIngredient }) {
@@ -232,7 +233,7 @@ export function RecipePicker({
                   at === current && "bg-chip",
                 )}
               >
-                {art && <IconTile entity={art} size="xs" />}
+                <IconTile entity={art} size="xs" />
                 <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                   <IngredientName item={item} />
                 </span>

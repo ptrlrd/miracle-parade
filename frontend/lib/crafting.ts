@@ -39,6 +39,7 @@ export interface Craftable {
   href: string;
   icon?: string;
   makes: number;
+  output?: string;
   parts: CraftPart[];
 }
 
@@ -175,6 +176,7 @@ export function buildCraftData(input: CraftInput): CraftData {
       href: entityHref(shown),
       ...((shown.icon ?? recipe.icon) ? { icon: shown.icon ?? recipe.icon } : {}),
       makes: Math.max(1, recipe.outputQty || 1),
+      ...(made ? { output: made.id } : {}),
     };
     if (recipe.materials.length > 0) {
       const parts = recipe.materials.flatMap((material): CraftPart[] => {
@@ -291,7 +293,7 @@ export interface CraftSummary {
 
 export function summarizeCrafts(
   lines: readonly CraftLine[],
-  catalog: CraftCatalog,
+  catalog: ReadonlyMap<string, Pick<Craftable, "makes" | "parts">>,
   materials: MaterialCatalog,
 ): CraftSummary {
   const totals = new Map<string, number>();
