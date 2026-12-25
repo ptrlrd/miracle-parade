@@ -841,8 +841,7 @@
     "season": "季节",
     "time": "时间",
     "weather": "天气",
-    "clockFollowing": "正在跟随你的时钟",
-    "useClock": "使用我的时钟",
+    "useServerClock": "使用服务器时钟",
     "outCount": "{count, plural, other {现在能遇到 # 个条目。}}",
     "seeAll": "查看全部",
     "showFewer": "收起",
@@ -990,6 +989,8 @@
     "foundYes": "已找到",
     "foundNo": "未找到",
     "foundNotThree": "尚未3星",
+    "foundRadiant": "焕彩",
+    "foundNotRadiant": "尚未焕彩",
     "moreOptions": "还有 {count} 项",
     "fewerOptions": "收起",
     "stationEmpty": "这里还没有记录",
@@ -1411,6 +1412,7 @@
     "unmarkFound": "{name}已标记为找到。取消标记",
     "foundLabel": "个已找到",
     "threeStarsTally": "{count}/{found} 已达3星",
+    "radiantTally": "焕彩 {count}",
     "planned": "计划中"
   },
   "stars": {
@@ -1418,7 +1420,9 @@
     "level": "{count}星",
     "radiant": "焕彩",
     "none": "无星级",
-    "cycle": "{name}：{current}。点按改为{next}"
+    "cycle": "{name}：{current}。点按改为{next}",
+    "markRadiant": "{name}：标记为焕彩",
+    "unmarkRadiant": "{name}：焕彩。点按移除"
   },
   "editor": {
     "title": "贡献",
@@ -2450,6 +2454,7 @@
   },
   "server": {
     "label": "服务器",
+    "timeNow": "{server}现在是{time}",
     "names": {
       "america": "美服",
       "europe": "欧服",
@@ -2947,7 +2952,7 @@
   "catch": {
     "title": "现在能遇到什么",
     "pageTitle": "现在能抓到什么？按时间、季节和天气查看鱼、昆虫和动物",
-    "lead": "设置你星球上的季节、天气和时间，看看现在能找到的所有鱼、昆虫、动物和采集物，以及它们在哪里。在你修改之前，时间会跟随你的时钟。",
+    "lead": "设置你星球上的季节、天气和时间，看看现在能找到的所有鱼、昆虫、动物和采集物，以及它们在哪里。在你修改之前，时间会跟随你所在服务器的时钟。",
     "show": "显示",
     "all": "全部",
     "groups": {

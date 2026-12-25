@@ -3,9 +3,10 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { MarkGlyph, Segmented } from "@/app/components/ui";
+import { useServerClock } from "@/app/components/server/server-clock";
+import { ServerTime } from "@/app/components/server/ServerTime";
 import { cn } from "@/lib/cn";
 import { SEASONS, WEATHERS, type Season, type Weather } from "@/types/game-data";
-import { useVisitorClock } from "./clock";
 import {
   hourLabel,
   isDaytime,
@@ -65,7 +66,7 @@ export interface ConditionState {
 }
 
 export function usePlanetConditions(): ConditionState {
-  const today = useVisitorClock();
+  const today = useServerClock();
   const raw = useSyncExternalStore(subscribeStorage, readSaved, serverNull);
   const stored = useMemo(() => parseStoredConditions(raw), [raw]);
   const season: Season | null = today ? (stored.season ?? seasonForMonth(today.month)) : null;
@@ -156,20 +157,19 @@ export function ConditionControls({ state }: { state: ConditionState }) {
         </label>
       </div>
 
-      <p className="mt-1.5 flex min-h-6 items-center justify-end gap-2 text-micro text-muted">
-        {!ready ? null : state.followsClock ? (
-          hs("clockFollowing")
-        ) : (
+      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <ServerTime />
+        {ready && !state.followsClock && (
           <button
             type="button"
             onClick={() => update({ hour: null })}
-            className="link inline-flex min-h-6 cursor-pointer items-center gap-1"
+            className="link inline-flex min-h-6 cursor-pointer items-center gap-1 text-fine"
           >
             <MarkGlyph name="clock" className="size-3.5!" />
-            {hs("useClock")}
+            {hs("useServerClock")}
           </button>
         )}
-      </p>
+      </div>
     </>
   );
 }

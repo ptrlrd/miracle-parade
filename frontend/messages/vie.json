@@ -841,8 +841,7 @@
     "season": "Mùa",
     "time": "Giờ",
     "weather": "Thời tiết",
-    "clockFollowing": "Đang theo đồng hồ của bạn",
-    "useClock": "Dùng đồng hồ của tôi",
+    "useServerClock": "Dùng đồng hồ máy chủ",
     "outCount": "{count, plural, other {# mục}} đang xuất hiện lúc này.",
     "seeAll": "Xem tất cả",
     "showFewer": "Thu gọn",
@@ -990,6 +989,8 @@
     "foundYes": "Đã tìm thấy",
     "foundNo": "Chưa tìm thấy",
     "foundNotThree": "Chưa đủ 3 sao",
+    "foundRadiant": "Rực Rỡ",
+    "foundNotRadiant": "Chưa Rực Rỡ",
     "moreOptions": "Thêm {count}",
     "fewerOptions": "Thu gọn",
     "stationEmpty": "Chưa ghi nhận gì ở đây",
@@ -1411,6 +1412,7 @@
     "unmarkFound": "{name} đã được đánh dấu là đã tìm thấy. Bỏ đánh dấu",
     "foundLabel": "đã tìm thấy",
     "threeStarsTally": "{count} trên {found} đạt 3 sao",
+    "radiantTally": "{count} Rực Rỡ",
     "planned": "Đã lên kế hoạch"
   },
   "stars": {
@@ -1418,7 +1420,9 @@
     "level": "{count} sao",
     "radiant": "Rực Rỡ",
     "none": "Chưa có sao",
-    "cycle": "{name}: {current}. Chạm để đổi thành {next}"
+    "cycle": "{name}: {current}. Chạm để đổi thành {next}",
+    "markRadiant": "{name}: đánh dấu là Rực Rỡ",
+    "unmarkRadiant": "{name}: Rực Rỡ. Chạm để bỏ"
   },
   "editor": {
     "title": "Đóng góp",
@@ -2450,6 +2454,7 @@
   },
   "server": {
     "label": "Máy chủ",
+    "timeNow": "Bây giờ là {time} trên máy chủ {server}",
     "names": {
       "america": "Châu Mỹ",
       "europe": "Châu Âu",
@@ -2947,7 +2952,7 @@
   "catch": {
     "title": "Đang xuất hiện lúc này",
     "pageTitle": "Bây giờ bắt được gì? Cá, côn trùng và động vật theo giờ, mùa và thời tiết",
-    "lead": "Đặt mùa, thời tiết và giờ trên hành tinh của bạn để xem mọi loài cá, côn trùng, động vật và vật thu thập có thể tìm thấy lúc này, và ở đâu. Giờ chạy theo đồng hồ của bạn cho đến khi bạn thay đổi.",
+    "lead": "Đặt mùa, thời tiết và giờ trên hành tinh của bạn để xem mọi loài cá, côn trùng, động vật và vật thu thập có thể tìm thấy lúc này, và ở đâu. Giờ chạy theo đồng hồ máy chủ của bạn cho đến khi bạn thay đổi.",
     "show": "Hiển thị",
     "all": "Tất cả",
     "groups": {

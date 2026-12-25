@@ -149,7 +149,9 @@ export interface BrowseListing {
 
 export type BrowseViewMode = "grid" | "list";
 
-export type FoundFilter = "all" | "yes" | "no" | "notThree";
+export type FoundFilter = "all" | "yes" | "no" | "notThree" | "radiant" | "notRadiant";
+
+export type FoundChoice = Exclude<FoundFilter, "all">;
 
 export type HourFilter = number | "now" | null;
 

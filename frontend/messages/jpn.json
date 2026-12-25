@@ -924,8 +924,7 @@
     "season": "季節",
     "time": "時刻",
     "weather": "天気",
-    "clockFollowing": "端末の時計に合わせています",
-    "useClock": "端末の時計に戻す",
+    "useServerClock": "サーバーの時計に戻す",
     "outCount": "いま{count}件に出会えます。",
     "seeAll": "すべて見る",
     "showFewer": "たたむ",
@@ -1073,6 +1072,8 @@
     "foundYes": "発見済み",
     "foundNo": "未発見",
     "foundNotThree": "星3になっていない",
+    "foundRadiant": "レインボー",
+    "foundNotRadiant": "レインボーになっていない",
     "moreOptions": "ほか{count}件",
     "fewerOptions": "たたむ",
     "stationEmpty": "まだ記録がありません",
@@ -1494,6 +1495,7 @@
     "unmarkFound": "{name}は発見済みです。マークを外す",
     "foundLabel": "発見済み",
     "threeStarsTally": "{found}件中{count}件が星3",
+    "radiantTally": "レインボー {count}",
     "planned": "予定"
   },
   "stars": {
@@ -1501,7 +1503,9 @@
     "level": "星{count}",
     "radiant": "レインボー",
     "none": "星なし",
-    "cycle": "{name}：{current}。タップで{next}に変更"
+    "cycle": "{name}：{current}。タップで{next}に変更",
+    "markRadiant": "{name}：レインボーにする",
+    "unmarkRadiant": "{name}：レインボー。タップで外す"
   },
   "editor": {
     "title": "編集に参加",
@@ -2533,6 +2537,7 @@
   },
   "server": {
     "label": "サーバー",
+    "timeNow": "{server}サーバーは現在{time}です",
     "names": {
       "america": "アメリカ",
       "europe": "ヨーロッパ",
@@ -3030,7 +3035,7 @@
   "catch": {
     "title": "いま出会えるもの",
     "pageTitle": "いま何が捕まえられる？時刻・季節・天気別の魚、虫、動物",
-    "lead": "星の季節、天気、時刻を設定すると、いま見つかる魚、虫、動物、採集物と、その場所がすべて分かります。変更するまでは、時刻は端末の時計に合わせて進みます。",
+    "lead": "星の季節、天気、時刻を設定すると、いま見つかる魚、虫、動物、採集物と、その場所がすべて分かります。変更するまでは、時刻はサーバーの時計に合わせて進みます。",
     "show": "表示",
     "all": "すべて",
     "groups": {

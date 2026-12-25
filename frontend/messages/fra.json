@@ -924,8 +924,7 @@
     "season": "Saison",
     "time": "Heure",
     "weather": "Météo",
-    "clockFollowing": "Suit ton horloge",
-    "useClock": "Utiliser mon horloge",
+    "useServerClock": "Utiliser l'horloge du serveur",
     "outCount": "{count, plural, one {# entrée est visible} other {# entrées sont visibles}} en ce moment.",
     "seeAll": "Tout voir",
     "showFewer": "Afficher moins",
@@ -1073,6 +1072,8 @@
     "foundYes": "Trouvé",
     "foundNo": "Non trouvé",
     "foundNotThree": "Pas encore 3 étoiles",
+    "foundRadiant": "Rayonnant",
+    "foundNotRadiant": "Pas encore rayonnant",
     "moreOptions": "{count} de plus",
     "fewerOptions": "Afficher moins",
     "stationEmpty": "Rien d'enregistré ici pour l'instant",
@@ -1494,6 +1495,7 @@
     "unmarkFound": "{name} est marqué comme trouvé. Retirer la marque",
     "foundLabel": "trouvé",
     "threeStarsTally": "{count} sur {found} à 3 étoiles",
+    "radiantTally": "{count} Rayonnant",
     "planned": "Prévu"
   },
   "stars": {
@@ -1501,7 +1503,9 @@
     "level": "{count, plural, one {# étoile} other {# étoiles}}",
     "radiant": "Rayonnant",
     "none": "Aucune étoile",
-    "cycle": "{name} : {current}. Touchez pour passer à {next}"
+    "cycle": "{name} : {current}. Touchez pour passer à {next}",
+    "markRadiant": "{name} : marquer comme rayonnant",
+    "unmarkRadiant": "{name} : Rayonnant. Touchez pour retirer"
   },
   "editor": {
     "title": "Contribuer",
@@ -2533,6 +2537,7 @@
   },
   "server": {
     "label": "Serveur",
+    "timeNow": "Il est {time} sur le serveur {server}",
     "names": {
       "america": "Amérique",
       "europe": "Europe",
@@ -3030,7 +3035,7 @@
   "catch": {
     "title": "De sortie en ce moment",
     "pageTitle": "Que puis-je attraper en ce moment ? Poissons, insectes et animaux selon l'heure, la saison et la météo",
-    "lead": "Règle la saison, la météo et l'heure de ta planète pour voir tous les poissons, insectes, animaux et objets de cueillette à trouver en ce moment, et où. L'heure suit ton horloge tant que tu ne la changes pas.",
+    "lead": "Règle la saison, la météo et l'heure de ta planète pour voir tous les poissons, insectes, animaux et objets de cueillette à trouver en ce moment, et où. L'heure suit l'horloge de ton serveur tant que tu ne la changes pas.",
     "show": "Afficher",
     "all": "Tout",
     "groups": {

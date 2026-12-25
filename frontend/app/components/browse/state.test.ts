@@ -5,6 +5,7 @@ import {
   defaultState,
   isDefaultQuery,
   nextSortForField,
+  offeredFoundChoices,
   offeredOptions,
   outAtHour,
   parseHour,
@@ -190,7 +191,7 @@ describe("found filter", () => {
     state = toggleFound(state, "yes");
     const result = applyState(items, state, config, "en", isFound);
     expect(result.items.map((i) => i.name)).toEqual(["Koi"]);
-    expect(result.counts.found).toEqual({ yes: 1, no: 1, notThree: 1 });
+    expect(result.counts.found).toEqual({ yes: 1, no: 1, notThree: 1, radiant: 0, notRadiant: 1 });
     expect(result.counts.type).toEqual({ fish: 1, bug: 1 });
   });
 
@@ -201,7 +202,7 @@ describe("found filter", () => {
     expect(state.found).toBe("notThree");
     const result = applyState(items, state, config, "en", isFound, null, starLevel);
     expect(result.items.map((i) => i.name)).toEqual(["Moth"]);
-    expect(result.counts.found).toEqual({ yes: 2, no: 2, notThree: 1 });
+    expect(result.counts.found).toEqual({ yes: 2, no: 2, notThree: 1, radiant: 0, notRadiant: 2 });
     expect(applyState(items, state, config, "en", isFound).items.map((i) => i.name)).toEqual(["Koi", "Moth"]);
   });
 
@@ -211,6 +212,35 @@ describe("found filter", () => {
     expect(parseState("found=notThree", config).found).toBe("notThree");
     expect(parseState("found=whatever", config).found).toBe("all");
     expect(clearFilters(state).found).toBe("all");
+  });
+
+  it("splits found creatures into Radiant and not Radiant yet, whatever their stars", () => {
+    const crop = { ...item(4, "Radish", "crop", ["winter"], 20), kind: "crop" as const };
+    const pool = [...items, crop];
+    const found = (id: string) => isFound(id) || id === crop.id;
+    const radiant = (id: string) => id === "x.Koi" || id === "x.Angler";
+    const run = (choice: "radiant" | "notRadiant") =>
+      applyState(pool, toggleFound(defaultState(config), choice), config, "en", found, null, () => 3, radiant);
+    expect(run("radiant").items.map((i) => i.name)).toEqual(["Koi"]);
+    expect(run("notRadiant").items.map((i) => i.name)).toEqual(["Moth"]);
+    expect(run("radiant").counts.found).toEqual({ yes: 3, no: 2, notThree: 0, radiant: 1, notRadiant: 1 });
+    expect(run("notRadiant").counts.type).toEqual({ fish: 0, bug: 1 });
+  });
+
+  it("keeps the Radiant choices in the address, toggles them off and clears them", () => {
+    for (const choice of ["radiant", "notRadiant"] as const) {
+      const state = parseState(`found=${choice}`, config);
+      expect(state.found).toBe(choice);
+      expect(serializeState(state, config)).toBe(`found=${choice}`);
+      expect(toggleFound(state, choice).found).toBe("all");
+      expect(clearFilters(state).found).toBe("all");
+    }
+  });
+
+  it("offers the star and Radiant choices only for creatures, or when already picked", () => {
+    expect(offeredFoundChoices(true, "all")).toEqual(["yes", "no", "notThree", "radiant", "notRadiant"]);
+    expect(offeredFoundChoices(false, "all")).toEqual(["yes", "no"]);
+    expect(offeredFoundChoices(false, "notRadiant")).toEqual(["yes", "no", "notRadiant"]);
   });
 
   it("is not applied while the marks are unknown, and clears with the rest", () => {
@@ -337,7 +367,7 @@ describe("browse hour filter", () => {
     expect(at(6)).toEqual(["Koi", "Angler", "Moth", "Beetle", "Skipper", "Owl"]);
   });
 
-  it("follows the visitor clock and shows everything until the clock is known", () => {
+  it("follows the clock it is given and shows everything until the clock is known", () => {
     expect(resolveHour("now", 9)).toBe(9);
     expect(resolveHour("now", null)).toBeNull();
     expect(resolveHour(3, 9)).toBe(3);

@@ -841,8 +841,7 @@
     "season": "Musim",
     "time": "Waktu",
     "weather": "Cuaca",
-    "clockFollowing": "Mengikuti jammu",
-    "useClock": "Pakai jamku",
+    "useServerClock": "Pakai jam server",
     "outCount": "{count, plural, other {# entri}} sedang muncul sekarang.",
     "seeAll": "Lihat semua",
     "showFewer": "Tampilkan lebih sedikit",
@@ -990,6 +989,8 @@
     "foundYes": "Ditemukan",
     "foundNo": "Belum ditemukan",
     "foundNotThree": "Belum bintang 3",
+    "foundRadiant": "Radiant",
+    "foundNotRadiant": "Belum Radiant",
     "moreOptions": "{count} lagi",
     "fewerOptions": "Tampilkan lebih sedikit",
     "stationEmpty": "Belum ada yang tercatat di sini",
@@ -1411,6 +1412,7 @@
     "unmarkFound": "{name} ditandai ditemukan. Hapus tandanya",
     "foundLabel": "ditemukan",
     "threeStarsTally": "{count} dari {found} berbintang 3",
+    "radiantTally": "{count} Radiant",
     "planned": "Direncanakan"
   },
   "stars": {
@@ -1418,7 +1420,9 @@
     "level": "{count} bintang",
     "radiant": "Radiant",
     "none": "Tanpa bintang",
-    "cycle": "{name}: {current}. Ketuk untuk mengubah ke {next}"
+    "cycle": "{name}: {current}. Ketuk untuk mengubah ke {next}",
+    "markRadiant": "{name}: tandai sebagai Radiant",
+    "unmarkRadiant": "{name}: Radiant. Ketuk untuk menghapus"
   },
   "editor": {
     "title": "Berkontribusi",
@@ -2450,6 +2454,7 @@
   },
   "server": {
     "label": "Server",
+    "timeNow": "Sekarang pukul {time} di server {server}",
     "names": {
       "america": "Amerika",
       "europe": "Eropa",
@@ -2947,7 +2952,7 @@
   "catch": {
     "title": "Yang sedang muncul sekarang",
     "pageTitle": "Apa yang bisa ditangkap sekarang? Ikan, serangga, dan satwa menurut waktu, musim, dan cuaca",
-    "lead": "Atur musim, cuaca, dan waktu di planetmu untuk melihat semua ikan, serangga, satwa, dan temuan alam yang bisa kamu temukan sekarang, beserta tempatnya. Waktunya mengikuti jam perangkatmu sampai kamu mengubahnya.",
+    "lead": "Atur musim, cuaca, dan waktu di planetmu untuk melihat semua ikan, serangga, satwa, dan temuan alam yang bisa kamu temukan sekarang, beserta tempatnya. Waktunya mengikuti jam server game-mu sampai kamu mengubahnya.",
     "show": "Tampilkan",
     "all": "Semua",
     "groups": {

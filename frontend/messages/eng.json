@@ -926,8 +926,7 @@
     "season": "Season",
     "time": "Time",
     "weather": "Weather",
-    "clockFollowing": "Following your clock",
-    "useClock": "Use my clock",
+    "useServerClock": "Use the server's clock",
     "outCount": "{count, plural, one {# entry is} other {# entries are}} out right now.",
     "seeAll": "See all",
     "showFewer": "Show fewer",
@@ -1075,6 +1074,8 @@
     "foundYes": "Found",
     "foundNo": "Not found",
     "foundNotThree": "Not 3 stars yet",
+    "foundRadiant": "Radiant",
+    "foundNotRadiant": "Not Radiant yet",
     "moreOptions": "{count} more",
     "fewerOptions": "Show fewer",
     "stationEmpty": "Nothing recorded here yet",
@@ -1496,6 +1497,7 @@
     "unmarkFound": "{name} is marked found. Remove the mark",
     "foundLabel": "found",
     "threeStarsTally": "{count} of {found} at 3 stars",
+    "radiantTally": "{count} Radiant",
     "planned": "Planned"
   },
   "stars": {
@@ -1503,7 +1505,9 @@
     "level": "{count, plural, one {# star} other {# stars}}",
     "radiant": "Radiant",
     "none": "No stars",
-    "cycle": "{name}: {current}. Tap to change to {next}"
+    "cycle": "{name}: {current}. Tap to change to {next}",
+    "markRadiant": "{name}: mark as Radiant",
+    "unmarkRadiant": "{name}: Radiant. Tap to remove"
   },
   "editor": {
     "title": "Contribute",
@@ -2535,6 +2539,7 @@
   },
   "server": {
     "label": "Server",
+    "timeNow": "It's {time} on the {server} server",
     "names": {
       "america": "America",
       "europe": "Europe",
@@ -3033,7 +3038,7 @@
   "catch": {
     "title": "What's out right now",
     "pageTitle": "What can I catch right now? Fish, bugs and animals by time, season and weather",
-    "lead": "Set your planet's season, weather and time to see every fish, bug, animal and forageable you can find right now, and where. It follows your clock until you change it.",
+    "lead": "Set your planet's season, weather and time to see every fish, bug, animal and forageable you can find right now, and where. It follows your game server's clock until you change it.",
     "show": "Show",
     "all": "All",
     "groups": {
