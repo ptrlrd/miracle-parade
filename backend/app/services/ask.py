@@ -206,22 +206,22 @@ def cooldown() -> int:
     return max(0, get_settings().ask_cooldown)
 
 
-def seconds_left(visitor: str) -> int:
+def seconds_left(callers: tuple[str, ...]) -> int:
     with _visitors:
-        last = _last_asked.get(visitor)
-    if last is None:
+        asked = [_last_asked[caller] for caller in callers if caller in _last_asked]
+    if not asked:
         return 0
-    return max(0, int(cooldown() - (time.monotonic() - last) + 0.999))
+    return max(0, int(cooldown() - (time.monotonic() - max(asked)) + 0.999))
 
 
-def start_cooldown(visitor: str) -> None:
+def start_cooldown(callers: tuple[str, ...]) -> None:
     now = time.monotonic()
     span = cooldown()
     with _visitors:
         if len(_last_asked) >= VISITORS_KEPT:
             for key in [k for k, at in _last_asked.items() if now - at > span]:
                 del _last_asked[key]
-        _last_asked[visitor] = now
+        _last_asked.update(dict.fromkeys(callers, now))
 
 
 def _site_host() -> str:
@@ -468,7 +468,7 @@ def answer(
     session: Session,
     question: str,
     locale: str,
-    visitor: str,
+    callers: tuple[str, ...],
     trace: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     trace = trace if trace is not None else {}
@@ -545,10 +545,10 @@ def answer(
             mark=mark,
         )
         return _reply("answer", twin.answer, reused, cached=True, via="cache")
-    left = seconds_left(visitor)
+    left = seconds_left(callers)
     if left > 0:
         return _reply("wait", "", [], wait=left)
-    start_cooldown(visitor)
+    start_cooldown(callers)
     try:
         told = _with_site_facts(session, found, locale)
         kind, text = read_reply(call_model(asked, told, locale, trace))

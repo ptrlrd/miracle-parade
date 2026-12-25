@@ -36,6 +36,8 @@ describe("GET /finder-index/[file]", () => {
     const response = await call("jpn.json");
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("public, max-age=600, s-maxage=600, stale-while-revalidate=3000");
+    expect(response.headers.get("access-control-allow-origin")).toBe("*");
+    expect(response.headers.has("access-control-allow-credentials")).toBe(false);
     expect(await response.json()).toEqual({
       recipes: [{ key: "bread" }],
       ingredients: [{ key: "crop.flour" }],

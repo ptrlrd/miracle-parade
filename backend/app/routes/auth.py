@@ -1,14 +1,17 @@
 import re
-from typing import Any
+from datetime import date
+from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse, Response
 from pydantic import (
+    AfterValidator,
     BaseModel,
     ConfigDict,
     Field,
     StrictBool,
     StrictInt,
+    StringConstraints,
     field_validator,
     model_validator,
 )
@@ -27,11 +30,12 @@ from app.deps import (
 )
 from app.discord import DiscordClient, DiscordError, get_discord_client
 from app.kinds import ENTITY_KINDS
-from app.models import PushSubscription
+from app.models import PushSubscription, User
 from app.security import new_token, same, sign_oauth_state, sign_session, unsign_oauth_state
 from app.services import auth as auth_service
-from app.services import friends, players, push, stars
+from app.services import cook_list, daily, friends, players, push, stars
 from app.services.editing import Invalid
+from app.services.search_text import has_controls
 
 router = APIRouter(prefix="/api", tags=["auth"])
 
@@ -66,6 +70,40 @@ class DailyIn(BaseModel):
         if any(not item or len(item) > 60 for item in cleaned):
             raise ValueError("A task needs 1 to 60 characters.")
         return cleaned
+
+
+def _readable(text: str) -> str:
+    if has_controls(text):
+        raise ValueError("A task cannot hold control characters.")
+    return text
+
+
+TaskId = Annotated[str, StringConstraints(min_length=1, max_length=80), AfterValidator(_readable)]
+OwnTask = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=60),
+    AfterValidator(_readable),
+]
+
+
+class DailyChangesIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+    day: date | None = None
+    add: list[TaskId] = Field(default_factory=list, max_length=daily.MAX_DONE)
+    remove: list[TaskId] = Field(default_factory=list, max_length=daily.MAX_DONE)
+    add_custom: list[OwnTask] = Field(
+        default_factory=list, alias="addCustom", max_length=daily.MAX_CUSTOM
+    )
+    remove_custom: list[OwnTask] = Field(
+        default_factory=list, alias="removeCustom", max_length=daily.MAX_CUSTOM
+    )
+
+    @model_validator(mode="after")
+    def _ticks_need_a_day(self) -> "DailyChangesIn":
+        if self.day is None and (self.add or self.remove):
+            raise ValueError("Say which day the tasks belong to.")
+        return self
 
 
 class CharacterIn(BaseModel):
@@ -149,6 +187,7 @@ class PushOut(BaseModel):
 
 
 PLANET_NAME_MAX = 40
+MAX_DAILY_CHANGES = daily.MAX_DAYS + 1
 
 
 class PlanetIn(BaseModel):
@@ -156,6 +195,9 @@ class PlanetIn(BaseModel):
     galaxy: str = Field("", max_length=MAX_ID)
     found: dict[str, str] | None = None
     daily: "DailyIn" = Field(default_factory=lambda: DailyIn())
+    daily_changes: list[DailyChangesIn] | None = Field(
+        None, alias="dailyChanges", max_length=MAX_DAILY_CHANGES
+    )
     character: CharacterIn | None = None
     player: PlayerIn | None = None
 
@@ -260,7 +302,7 @@ def _planet(stored: dict[str, Any]) -> dict[str, Any]:
         "name": stored.get("name", ""),
         "galaxy": stored.get("galaxy", ""),
         "found": stored.get("found", {}),
-        "daily": {"day": "", "done": [], "custom": [], **(stored.get("daily") or {})},
+        "daily": daily.stored(stored),
     }
     marked = stars.stored(stored)
     if marked:
@@ -389,6 +431,33 @@ def planet(principal: Principal = Depends(require_principal)) -> dict[str, Any]:
     return {"user": str(principal.user.id), **_planet(principal.user.planet or {})}
 
 
+def daily_after(planet: dict[str, Any] | None, body: DailyIn | DailyChangesIn) -> dict[str, Any]:
+    current = daily.stored(planet)
+    if isinstance(body, DailyIn):
+        return daily.replaced(current, day=body.day, done=body.done, custom=body.custom)
+    return daily.changed(
+        current,
+        day=body.day.isoformat() if body.day else None,
+        add=body.add,
+        remove=body.remove,
+        add_custom=body.add_custom,
+        remove_custom=body.remove_custom,
+    )
+
+
+def _daily_from_site(stored: dict[str, Any], body: PlanetIn) -> tuple[dict[str, Any], list[str]]:
+    if body.daily_changes is None:
+        return daily_after(stored, body.daily), []
+    saved = daily.stored(stored)
+    refused = []
+    for changes in body.daily_changes:
+        if changes.day and not daily.keeps(changes.day.isoformat()):
+            refused.append(changes.day.isoformat())
+            changes = changes.model_copy(update={"day": None, "add": [], "remove": []})
+        saved = daily_after({"daily": saved}, changes)
+    return saved, refused
+
+
 @router.post("/auth/planet")
 def save_planet(
     body: PlanetIn,
@@ -400,10 +469,13 @@ def save_planet(
     write_limiter.check(f"planet:{principal.user.id}", get_settings().write_rate_limit_per_minute)
     db.refresh(principal.user, with_for_update=True)
     stored = principal.user.planet or {}
+    saved, refused_days = _daily_from_site(stored, body)
     planet = {
-        **body.model_dump(exclude={"character", "player"}),
+        **body.model_dump(exclude={"character", "player", "daily", "daily_changes"}),
+        "daily": saved,
         "found": stored.get("found", {}) if body.found is None else body.found,
         **({"stars": stored["stars"]} if stored.get("stars") else {}),
+        **cook_list.carried(stored),
         "character": (
             body.character.model_dump(exclude_none=True)
             if body.character
@@ -416,7 +488,8 @@ def save_planet(
         player = players.check_star_code(player, stored.get("player"))
     principal.user.planet = players.with_player(planet, player)
     db.commit()
-    return _planet(principal.user.planet)
+    refused = {"refusedDays": refused_days} if refused_days else {}
+    return {**_planet(principal.user.planet), **refused}
 
 
 MAX_FOUND_CHANGES = 2_000
@@ -455,10 +528,14 @@ def change_stars(
 ) -> dict[str, Any]:
     check_csrf(request, principal)
     write_limiter.check(f"planet:{principal.user.id}", get_settings().write_rate_limit_per_minute)
+    return {"stars": save_stars(db, principal.user, body)}
+
+
+def save_stars(db: Session, user: User, body: StarChangesIn) -> dict[str, dict[str, Any]]:
     if len(body.set) + len(body.merge) > stars.MAX_STAR_CHANGES:
         raise HTTPException(422, "Too many changes at once.")
-    db.refresh(principal.user, with_for_update=True)
-    stored = dict(principal.user.planet or {})
+    db.refresh(user, with_for_update=True)
+    stored = dict(user.planet or {})
     marked = stars.changed(
         stars.stored(stored),
         {entry: stars.clean(value.model_dump()) or {} for entry, value in body.set.items()},
@@ -466,9 +543,9 @@ def change_stars(
     )
     if len(marked) > stars.MAX_STAR_ENTRIES:
         raise HTTPException(422, "Too many entries.")
-    principal.user.planet = {**stored, "stars": marked}
+    user.planet = {**stored, "stars": marked}
     db.commit()
-    return {"stars": marked}
+    return marked
 
 
 MAX_DEVICES = 10

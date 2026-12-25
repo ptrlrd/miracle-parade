@@ -1,5 +1,5 @@
 import { currentAccount, refreshAccount, subscribeAccount } from "./account-store";
-import { SYNC_KEY, hidePlayerDetails, somethingUnsent, takeLostProfileChange } from "./planet-owner";
+import { SYNC_KEY, hidePlayerDetails, signedOutNoteOpen, takeLeftBehind } from "./planet-owner";
 import { startPlanetSession } from "./planet-session";
 import type { AccountNotice } from "./sync-notes";
 
@@ -16,9 +16,11 @@ export function followAccount(onNotice: (notice: AccountNotice) => void): () => 
       onNotice("accountChanged");
       stopSession = next === null ? null : startPlanetSession(next, onNotice);
     }
-    if (account.status === "idle" || account.status === "signedOut") hidePlayerDetails();
-    if (account.status === "signedOut" && somethingUnsent()) onNotice("signedOut");
-    if (next === null && takeLostProfileChange()) onNotice("profileLost");
+    if (account.status === "idle" || account.status === "signedOut") {
+      hidePlayerDetails();
+      if (signedOutNoteOpen()) onNotice("signedOut");
+    }
+    if (next === null) takeLeftBehind().forEach(onNotice);
   };
 
   const onStorage = (event: StorageEvent) => {

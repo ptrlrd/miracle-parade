@@ -1485,6 +1485,22 @@ def board(session: Session, server: str) -> dict[str, Any]:
     }
 
 
+def public_board(session: Session, server: str) -> dict[str, Any]:
+    shown = board(session, server)
+    known = market_data(session).crops
+    released = _crop_entities(session, list(known.values()))
+    named = {
+        key
+        for key, crop in known.items()
+        if (crop.entity in released if crop.entity else crop.icon is not None)
+    }
+    return {
+        **shown,
+        "wanted": [[key for key in group if key in named] for group in shown["wanted"]],
+        "crops": [crop for crop in shown["crops"] if crop["id"] in named],
+    }
+
+
 def remove_listing(session: Session, actor: Actor, listing_id: uuid.UUID) -> None:
     require_admin(actor)
     listing = session.get(MarketListing, listing_id)

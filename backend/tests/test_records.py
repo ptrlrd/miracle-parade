@@ -6,6 +6,7 @@ from sqlalchemy import select
 from app.models import CatchRecord, Dataset, Entity, User
 from app.services import records
 from app.services.editing import SCOPE_PROFILE, SCOPE_RECORDS
+from tests.test_overlay import bearer, me, signed_in_overlay
 
 BASE = "/api/editor/records"
 KOI = "critter.starlit-koi"
@@ -100,9 +101,35 @@ def test_a_catch_can_be_anonymous_and_switch_back(login, anon, db, sized):
     user = db.scalars(select(User).where(User.username == "member")).one()
     text = anon.get(f"{BASE}/top").text + anon.get(f"{BASE}/creature/{KOI}").text
     assert "member" not in text and str(user.id) not in text
-    shown = catch(member, size=70, anonymous=False).json()
+    shown = catch(member, size=90, anonymous=False).json()
     assert shown["improved"] is False and shown["record"]["anonymous"] is False
     assert top(anon)[0]["name"] == "member" and top(anon)[0]["sizeCm"] == 90
+
+
+@pytest.mark.parametrize("hidden", [True, False])
+@pytest.mark.parametrize("path", ["site", "overlay"])
+def test_only_an_equal_or_bigger_catch_changes_who_is_named(login, anon, sized, path, hidden):
+    token, member = signed_in_overlay(anon, login)
+
+    def save(size, **more):
+        saved = (
+            catch(member, size=size, **more)
+            if path == "site"
+            else overlay_catch(anon, token, size, **more)
+        )
+        assert saved.status_code == 200, saved.text
+        return saved.json()
+
+    name = None if hidden else "member"
+    first = save(90, anonymous=hidden)["record"]
+    assert save(70) == {"record": first, "improved": False}
+    assert save(70, anonymous=not hidden) == {"record": first, "improved": False}
+    assert save(90)["record"] == first
+    assert top(anon)[0]["name"] == name
+    assert save(95)["record"]["anonymous"] is hidden
+    switched = save(95, anonymous=not hidden)
+    assert switched["improved"] is False and switched["record"]["anonymous"] is not hidden
+    assert top(anon)[0]["name"] == ("member" if hidden else None)
 
 
 def test_sizes_must_fit_the_known_range(login, anon, sized):
@@ -259,3 +286,67 @@ def test_a_scoped_bot_records_for_a_discord_user(login, anon, make_bot, db, size
         assert refused.status_code == 422 and part in refused.json()["detail"], bad
     assert db.scalars(select(User).where(User.discord_id == "777000111")).first() is None
     assert bot.post(url.format(id="x"), json=body).status_code == 422
+
+
+OVERLAY = "/v1/overlay/catches"
+
+
+def overlay_catch(client, token, size, creature=KOI, **more):
+    body = {"creature": creature, "sizeCm": size, **more}
+    return client.post(OVERLAY, json=body, headers=bearer(token))
+
+
+def test_the_overlay_saves_lists_and_deletes_the_same_records_as_the_site(login, anon, sized):
+    token, member = signed_in_overlay(anon, login)
+    saved = overlay_catch(anon, token, 80.5)
+    assert saved.status_code == 200 and saved.headers["cache-control"] == "no-store"
+    assert saved.json()["improved"] is True and saved.json()["record"]["sizeCm"] == 80.5
+    smaller = overlay_catch(anon, token, 70).json()
+    assert smaller["improved"] is False and smaller["record"]["sizeCm"] == 80.5
+    assert overlay_catch(anon, token, 121).status_code == 422
+    assert overlay_catch(anon, token, 59).status_code == 422
+    assert overlay_catch(anon, token, 15, creature="critter.void-ray").status_code == 422
+
+    own = anon.get(OVERLAY, headers=bearer(token))
+    assert own.headers["cache-control"] == "no-store"
+    assert own.json() == member.get(f"{BASE}/mine").json() == {"records": [saved.json()["record"]]}
+    assert [row["name"] for row in top(anon)] == ["member"]
+
+    removed = anon.post(f"{OVERLAY}/delete", json={"creature": KOI}, headers=bearer(token))
+    assert removed.status_code == 200 and removed.json() == {"record": None}
+    assert top(anon) == [] and member.get(f"{BASE}/mine").json() == {"records": []}
+
+
+def test_overlay_catches_need_a_token_and_touch_only_their_owner(login, anon, sized):
+    catch(login("member", "other"), size=90)
+    token, _member = signed_in_overlay(anon, login)
+    assert anon.get(OVERLAY).status_code == 401
+    assert anon.post(OVERLAY, json={"creature": KOI, "sizeCm": 80}).status_code == 401
+    assert anon.post(f"{OVERLAY}/delete", json={"creature": KOI}).status_code == 401
+    assert anon.get(OVERLAY, headers=bearer(token)).json() == {"records": []}
+    anon.post(f"{OVERLAY}/delete", json={"creature": KOI}, headers=bearer(token))
+    assert [row["name"] for row in top(anon)] == ["other"]
+
+
+def test_an_anonymous_overlay_catch_hides_the_name(login, anon, sized):
+    token, _member = signed_in_overlay(anon, login)
+    overlay_catch(anon, token, 80, anonymous=True)
+    assert [row["name"] for row in top(anon)] == [None]
+
+
+def test_the_overlay_and_the_site_share_one_save_limit(login, anon, sized):
+    token, member = signed_in_overlay(anon, login)
+    for size in range(80, 80 + records.SAVES_PER_MINUTE - 1):
+        assert catch(member, size=size).status_code == 200
+    assert overlay_catch(anon, token, 100).status_code == 200
+    assert overlay_catch(anon, token, 101).status_code == 429
+    assert catch(member, size=101).status_code == 429
+
+
+def test_marks_and_stars_from_the_overlay_never_post_a_catch(login, anon, sized):
+    token, _member = signed_in_overlay(anon, login)
+    anon.post("/v1/overlay/found", json={"add": {KOI: "critter"}}, headers=bearer(token))
+    star = {"merge": {KOI: {"level": 3, "radiant": True}}}
+    anon.post("/v1/overlay/stars", json=star, headers=bearer(token))
+    assert me(anon, token).json()["stars"]
+    assert top(anon) == []

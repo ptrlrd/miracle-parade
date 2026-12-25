@@ -4,6 +4,7 @@ from sqlalchemy import select
 
 from app.models import ApiKey, User, UserSession
 from app.security import sha256
+from app.services.daily import running_days
 from tests.conftest import sign_in
 from tests.data import UNNAMED_KEY
 
@@ -301,7 +302,7 @@ def test_found_marks_change_one_at_a_time(login, anon):
 def test_daily_list_is_saved_with_the_planet(login):
     member = login("member")
     assert member.get("/api/auth/planet").json()["daily"] == {"day": "", "done": [], "custom": []}
-    daily = {"day": "2026-12-06", "done": ["water", "custom:0"], "custom": ["  Feed the koi "]}
+    daily = {"day": running_days()[0], "done": ["water", "custom:0"], "custom": ["  Feed the koi "]}
     saved = member.post("/api/auth/planet", json={"daily": daily})
     assert saved.status_code == 200
     assert member.get("/api/auth/planet").json()["daily"] == {**daily, "custom": ["Feed the koi"]}

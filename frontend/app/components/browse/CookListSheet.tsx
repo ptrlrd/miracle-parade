@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState, type Dispatch } from "react";
+import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 import { Minus, Plus, X } from "lucide-react";
 import Modal from "@/app/components/shell/Modal";
@@ -13,16 +14,21 @@ import {
   MAX_SERVINGS,
   asText,
   buildCookList,
+  countedRecipes,
   unknownNames,
   type CookLine,
   type CookList,
+  type CookNeed,
   type CookRecipeRow,
   type CookSectionLines,
   type LineKind,
 } from "@/lib/cook-list";
+import { cn } from "@/lib/cn";
 import type { FinderGrade } from "@/lib/finder-grade";
 import { typedAmount, type FinderIngredient, type RecipeFinderData } from "@/lib/recipe-finder";
-import { clearAll, removePick, setServings, useCookList } from "./cook-list-store";
+import { NO_LABEL, escapeClosesLabel, needLabelReducer, type NeedLabelEvent } from "./need-label";
+import { RecipeNeeds } from "./RecipeNeeds";
+import { clearAll, removePick, setServings, undoLast, useCookList } from "./cook-list-store";
 import { CookListUndo } from "./CookListUndo";
 
 const RECIPES_FIRST = 12;
@@ -42,12 +48,12 @@ function useLabels() {
   const t = useTranslations("cookList");
   const rf = useTranslations("recipeFinder");
   const gradeWord = (grade: FinderGrade) => rf(grade === 3 ? "gradeStellar" : "gradeRare");
-  const joined = (line: CookLine): string => line.names.join(rf("either"));
-  const name = (line: CookLine): string => (line.kind === "any" ? t("any", { name: line.names[0] }) : joined(line));
-  const graded = (line: CookLine, base: string): string =>
+  const joined = (line: CookNeed): string => line.names.join(rf("either"));
+  const name = (line: CookNeed): string => (line.kind === "any" ? t("any", { name: line.names[0] }) : joined(line));
+  const graded = (line: CookNeed, base: string): string =>
     line.grade ? t("copyGrade", { name: base, grade: gradeWord(line.grade) }) : base;
-  const plain = (line: CookLine): string => graded(line, name(line));
-  const bare = (line: CookLine): string => graded(line, joined(line));
+  const plain = (line: CookNeed): string => graded(line, name(line));
+  const bare = (line: CookNeed): string => graded(line, joined(line));
   return { t, gradeWord, name, plain, bare };
 }
 
@@ -141,15 +147,40 @@ function LineRow({
   );
 }
 
-function RecipeRow({ row, onClose }: { row: CookRecipeRow; onClose: () => void }) {
-  const t = useTranslations("cookList");
+function RecipeRow({
+  row,
+  ingredients,
+  openLabel,
+  onLabel,
+  onClose,
+}: {
+  row: CookRecipeRow;
+  ingredients: ReadonlyMap<string, FinderIngredient>;
+  openLabel: string | null;
+  onLabel: Dispatch<NeedLabelEvent>;
+  onClose: () => void;
+}) {
+  const { t, plain } = useLabels();
+  const needs = (row.needs ?? []).map((need, at) => {
+    const known = ingredients.get(need.options[0]);
+    return {
+      id: `${row.key}:${at}`,
+      name: plain(need),
+      count: need.need,
+      art: known ? ingredientArt(known) : undefined,
+    };
+  });
+  const hasNeeds = needs.length > 0;
   return (
-    <li className="flex flex-col gap-1 border-b border-line-strong py-2 last:border-b-0">
-      <div className="min-w-0">
+    <li
+      className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 border-b border-line-strong py-2 last:border-b-0 sm:gap-x-4"
+      data-recipe={row.key}
+    >
+      <div className={cn("self-center leading-tight hyphens-auto", hasNeeds && "sm:self-end")}>
         {row.state === "gone" ? (
           <p className="font-bold [overflow-wrap:anywhere]">{t("gone", { name: row.name })}</p>
         ) : row.href ? (
-          <Link href={row.href} onClick={onClose} className="link font-extrabold [overflow-wrap:anywhere]">
+          <Link href={row.href} onClick={onClose} className="link py-0 font-extrabold [overflow-wrap:anywhere]">
             {row.name}
           </Link>
         ) : (
@@ -158,14 +189,14 @@ function RecipeRow({ row, onClose }: { row: CookRecipeRow; onClose: () => void }
         {row.state === "unknown" && <p className="text-fine text-muted">{t("unknownIngredients")}</p>}
         {row.state === "unknownMaterials" && <p className="text-fine text-muted">{t("unknownMaterials")}</p>}
       </div>
-      <div className="flex items-center justify-between gap-2">
-        {row.state !== "gone" ? (
+      {hasNeeds && <RecipeNeeds recipe={row.name} needs={needs} openLabel={openLabel} onLabel={onLabel} />}
+      <div className={cn("col-start-2 row-start-1 flex items-center gap-2 self-center", hasNeeds && "sm:row-end-3")}>
+        {row.state !== "gone" && (
           <Stepper name={row.name} value={row.servings} onChange={(next) => setServings(row.key, next)} />
-        ) : (
-          <span />
         )}
         <button
           type="button"
+          data-remove
           aria-label={t("remove", { name: row.name })}
           onClick={() => removePick(row.key)}
           className={ROUND}
@@ -231,6 +262,9 @@ export function CookListSheet({ onClose, data, siteKeys, failed, onRetry }: Cook
   const [showAll, setShowAll] = useState(false);
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState<string | null>(null);
+  const [label, onLabel] = useReducer(needLabelReducer, NO_LABEL);
+  const recipeList = useRef<HTMLUListElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const picks = snapshot.picks;
   const ingredients = useMemo(
@@ -247,9 +281,13 @@ export function CookListSheet({ onClose, data, siteKeys, failed, onRetry }: Cook
   const count = Object.keys(picks).length;
   const sectionKinds = new Set((list?.sections ?? []).map((each) => each.section));
   const title = t(
-    sectionKinds.size > 1 ? "titleMixed" : sectionKinds.has("materials") ? "titleCrafting" : "titleCooking",
+    count === 0 || sectionKinds.size > 1
+      ? "titleMixed"
+      : sectionKinds.has("materials")
+        ? "titleCrafting"
+        : "titleCooking",
   );
-  const rows = list?.rows ?? Object.entries(picks).map(([key, pick]) => ({
+  const rows: CookRecipeRow[] = list?.rows ?? Object.entries(picks).map(([key, pick]) => ({
     key,
     name: pick.name,
     servings: pick.servings,
@@ -258,6 +296,23 @@ export function CookListSheet({ onClose, data, siteKeys, failed, onRetry }: Cook
   const shownRows = showAll ? rows : rows.slice(0, RECIPES_FIRST);
   const covered = list?.sections.flatMap((each) => each.covered) ?? [];
   const hasToGet = (list?.sections ?? []).some((each) => LINE_KINDS.some((kind) => each.toGet[kind].length > 0));
+
+  useEffect(() => {
+    const press = (event: PointerEvent) => {
+      const button = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-need]") : null;
+      onLabel({ type: "press", id: button?.dataset.need ?? null, pointer: event.pointerType });
+    };
+    document.addEventListener("pointerdown", press, true);
+    return () => document.removeEventListener("pointerdown", press, true);
+  }, []);
+
+  useEffect(() => {
+    const escape = (event: KeyboardEvent) => {
+      if (escapeClosesLabel(event, label)) onLabel({ type: "escape" });
+    };
+    document.addEventListener("keydown", escape, true);
+    return () => document.removeEventListener("keydown", escape, true);
+  }, [label]);
 
   const copy = async () => {
     if (!list) return;
@@ -286,6 +341,19 @@ export function CookListSheet({ onClose, data, siteKeys, failed, onRetry }: Cook
     }, 0);
   };
 
+  const undoRemoval = () => {
+    const restored = Object.keys(snapshot.undo?.before ?? {}).find((key) => !(key in picks));
+    flushSync(undoLast);
+    const row = recipeList.current?.querySelector(`[data-recipe="${restored}"]`);
+    const control = row?.querySelector<HTMLElement>("[data-remove]") ?? closeButton.current;
+    control?.focus();
+  };
+
+  const revealAll = () => {
+    flushSync(() => setShowAll(true));
+    recipeList.current?.children[RECIPES_FIRST]?.querySelector<HTMLElement>("a, button")?.focus();
+  };
+
   const clear = () => {
     clearAll();
     onClose();
@@ -296,14 +364,18 @@ export function CookListSheet({ onClose, data, siteKeys, failed, onRetry }: Cook
       <div className="on-sheet flex max-h-[90dvh] w-full max-w-[35rem] flex-col rounded-t-[1.5rem] border-[3px] border-sheet-border bg-sheet text-ink shadow-pop sm:max-h-[80dvh] sm:rounded-[1.5rem]">
         <div className="flex items-center justify-between gap-3 border-b-2 border-panel py-2 pr-2 pl-4">
           <h2 className="text-subhead">{title}</h2>
-          <button type="button" aria-label={t("close")} onClick={onClose} className={ROUND}>
+          <button ref={closeButton} type="button" aria-label={t("close")} onClick={onClose} className={ROUND}>
             <X aria-hidden className="size-5" strokeWidth={2.6} />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
+        <div
+          data-need-scroll
+          onScroll={() => onLabel({ type: "scroll" })}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3"
+        >
           {snapshot.undo?.kind === "remove" && (
             <p className="mb-2 rounded-ctl bg-note px-3 py-1 text-small font-bold">
-              <CookListUndo undo={snapshot.undo} focusKind="remove" />
+              <CookListUndo undo={snapshot.undo} focusKind="remove" onUndo={undoRemoval} />
             </p>
           )}
           {count === 0 ? null : failed && !data ? (
@@ -320,7 +392,9 @@ export function CookListSheet({ onClose, data, siteKeys, failed, onRetry }: Cook
           ) : (
             <>
               <p aria-live="polite" className="text-small font-extrabold">
-                {t("summary", { recipes: list.picked, things: list.things })}
+                {list.things === 0 && list.unknown.length > 0
+                  ? t("summaryNotCounted", { recipes: list.picked, counted: countedRecipes(list) })
+                  : t("summary", { recipes: list.picked, things: list.things })}
                 {list.making > list.picked && <> {t("makingTotal", { count: list.making })}</>}
                 {list.gone.length > 0 && <> {t("goneSummary", { count: list.gone.length })}</>}
               </p>
@@ -393,13 +467,20 @@ export function CookListSheet({ onClose, data, siteKeys, failed, onRetry }: Cook
           {count > 0 && (
             <>
               <h3 className="mt-4 text-lead font-extrabold">{t("recipes", { count })}</h3>
-              <ul>
+              <ul ref={recipeList}>
                 {shownRows.map((row) => (
-                  <RecipeRow key={row.key} row={row} onClose={onClose} />
+                  <RecipeRow
+                    key={row.key}
+                    row={row}
+                    ingredients={ingredients}
+                    openLabel={label.open}
+                    onLabel={onLabel}
+                    onClose={onClose}
+                  />
                 ))}
               </ul>
               {!showAll && rows.length > RECIPES_FIRST && (
-                <Button variant="secondary" size="compact" className="mt-2" onClick={() => setShowAll(true)}>
+                <Button variant="secondary" size="compact" className="mt-2" onClick={revealAll}>
                   {t("showAll", { count: rows.length })}
                 </Button>
               )}

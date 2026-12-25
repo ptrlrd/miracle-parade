@@ -4,6 +4,7 @@ import { BACKEND_TAG } from "@/lib/backend";
 import { getRecipeFinderData } from "@/lib/calculator-data";
 
 const HEADERS = {
+  "Access-Control-Allow-Origin": "*",
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "public, max-age=600, s-maxage=600, stale-while-revalidate=3000",
 };

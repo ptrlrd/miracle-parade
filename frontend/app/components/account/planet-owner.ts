@@ -40,6 +40,8 @@ import {
   hasChanges,
   readChanges,
   readDetails,
+  visitorChanges,
+  withChanges,
   type PlanetChanges,
   type PlanetDetails,
 } from "./planet-changes";
@@ -62,23 +64,42 @@ const OWNED_KEYS = [
 ];
 const OWNED_EVENTS = [FOUND_EVENT, STARS_EVENT, PLANET_EVENT, DAILY_EVENT, CHARACTER_EVENT, PLAYER_EVENT];
 
+interface Held {
+  stored: PlanetDetails;
+  wanted: PlanetDetails;
+}
+
 interface SyncState {
   user: string;
   saved: PlanetDetails | null;
   dirty?: boolean;
+  visitor?: PlanetDetails;
+  held?: Held;
 }
 
+export type LeftBehind = "changesLost" | "profileLost" | "keptHere";
+
 let unstored: SyncState | null = null;
-let profileChangeLost = false;
+let leftBehind: LeftBehind[] = [];
+let noteClosed = false;
+
+function readHeld(value: unknown): Held | null {
+  if (!value || typeof value !== "object") return null;
+  const { stored, wanted } = value as Record<string, unknown>;
+  return stored && wanted ? { stored: readDetails(stored), wanted: readDetails(wanted) } : null;
+}
 
 function parse(raw: string | null): SyncState | null {
   try {
-    const data = JSON.parse(raw ?? "null") as { user?: unknown; saved?: unknown; dirty?: unknown } | null;
+    const data = JSON.parse(raw ?? "null") as Record<keyof SyncState, unknown> | null;
     if (!data || typeof data !== "object" || typeof data.user !== "string") return null;
+    const held = readHeld(data.held);
     return {
       user: data.user,
       saved: data.saved ? readDetails(data.saved) : null,
       dirty: Boolean(data.dirty),
+      ...(data.visitor ? { visitor: readDetails(data.visitor) } : {}),
+      ...(held ? { held } : {}),
     };
   } catch {
     return null;
@@ -110,6 +131,18 @@ export function planetOwner(): string | null {
 
 export function rememberSaved(userId: string, saved: PlanetDetails): void {
   write({ user: userId, saved });
+}
+
+export function currentDetails(): PlanetDetails {
+  const held = read()?.held;
+  const stored = planetPayload();
+  return held ? withChanges(held.wanted, changesBetween(held.stored, stored)) : stored;
+}
+
+export function rememberApplied(userId: string, saved: PlanetDetails, wanted: PlanetDetails): void {
+  const stored = planetPayload();
+  const applied = [changesBetween(wanted, stored), changesBetween(stored, wanted)].every((each) => !hasChanges(each));
+  write({ user: userId, saved, ...(applied ? {} : { held: { stored, wanted } }) });
 }
 
 export interface Unsent {
@@ -151,8 +184,7 @@ export function dropUnsent(userId: string): void {
   }
 }
 
-function keepUnsent(userId: string, unsent: Unsent): void {
-  if (isEmpty(unsent)) return;
+function keepUnsent(userId: string, unsent: Unsent): boolean {
   const before = readUnsent(userId);
   try {
     window.localStorage.setItem(
@@ -163,8 +195,9 @@ function keepUnsent(userId: string, unsent: Unsent): void {
         details: [...before.details, ...unsent.details],
       }),
     );
+    return true;
   } catch {
-    return;
+    return false;
   }
 }
 
@@ -175,8 +208,16 @@ export function savedDetails(): PlanetDetails {
 export function unsentDetails(): PlanetChanges {
   const sync = read();
   if (!sync || unstored) return {};
-  if (sync.saved) return changesBetween(sync.saved, planetPayload());
+  if (sync.saved) return changesBetween(sync.saved, currentDetails());
   return sync.dirty ? changesBetween(null, planetPayload()) : {};
+}
+
+export function unsentInOrder(): PlanetChanges[] {
+  const visitor = read()?.visitor;
+  const changes = visitor
+    ? [visitorChanges(visitor), changesBetween(visitor, planetPayload())]
+    : [unsentDetails()];
+  return changes.filter(hasChanges);
 }
 
 function withoutPlayer(changes: PlanetChanges): PlanetChanges {
@@ -185,30 +226,37 @@ function withoutPlayer(changes: PlanetChanges): PlanetChanges {
   return kept;
 }
 
-export function takeLostProfileChange(): boolean {
-  const lost = profileChangeLost;
-  profileChangeLost = false;
-  return lost;
+export function takeLeftBehind(): LeftBehind[] {
+  const left = leftBehind;
+  leftBehind = [];
+  return left;
 }
 
 function noteLostProfileChange(sync: SyncState): void {
-  if (sync.saved && unsentDetails().player) profileChangeLost = true;
+  if (sync.saved && unsentInOrder().some((changes) => changes.player)) leftBehind.push("profileLost");
 }
 
-function setAsideUnsent(userId: string): void {
-  const changes = withoutPlayer(unsentDetails());
-  keepUnsent(userId, {
+function unsentToKeep(): Unsent {
+  return {
     found: readFoundPending(),
     stars: readStarsPending(),
-    details: hasChanges(changes) ? [changes] : [],
-  });
+    details: unsentInOrder().map(withoutPlayer).filter(hasChanges),
+  };
+}
+
+export function signedOutNoteOpen(): boolean {
+  return !noteClosed && somethingUnsent();
+}
+
+export function closeSignedOutNote(): void {
+  noteClosed = true;
 }
 
 export function somethingUnsent(): boolean {
   const owner = planetOwner();
   if (owner === null) return false;
   const marks = [readFoundPending(), readStarsPending()];
-  return marks.some((part) => Object.keys(part).length > 0) || hasChanges(unsentDetails()) || hasUnsent(owner);
+  return marks.some((part) => Object.keys(part).length > 0) || unsentInOrder().length > 0 || hasUnsent(owner);
 }
 
 function clearOwned(): boolean {
@@ -235,15 +283,21 @@ export function releasePlanet(): boolean {
   const sync = read();
   if (!sync) return true;
   noteLostProfileChange(sync);
-  setAsideUnsent(sync.user);
+  const unsent = unsentToKeep();
+  let kept = isEmpty(unsent) || keepUnsent(sync.user, unsent);
   forgetMarketIdentity();
   write({ user: sync.user, saved: null });
-  if (!clearOwned()) return false;
+  const cleared = clearOwned();
+  kept ||= keepUnsent(sync.user, unsent);
+  if (!kept) leftBehind.unshift("changesLost");
+  else if (hasUnsent(sync.user)) leftBehind.push("keptHere");
+  if (!cleared) return false;
   write(null);
   return true;
 }
 
 export function claimPlanet(userId: string): boolean {
+  noteClosed = false;
   const sync = read();
   if (sync?.user === userId) {
     if (!sync.saved && !sync.dirty) rememberSaved(userId, planetPayload());
@@ -251,14 +305,15 @@ export function claimPlanet(userId: string): boolean {
   }
   if (sync) {
     const released = releasePlanet();
-    takeLostProfileChange();
+    takeLeftBehind();
     if (!released) return false;
-  } else {
-    keepAddsOnly();
-    queueFoundAdds(readFound(), {});
-    queueStarMerges(readStars(), {});
+    rememberSaved(userId, EMPTY_DETAILS);
+    return true;
   }
-  rememberSaved(userId, EMPTY_DETAILS);
+  keepAddsOnly();
+  queueFoundAdds(readFound(), {});
+  queueStarMerges(readStars(), {});
+  write({ user: userId, saved: EMPTY_DETAILS, visitor: planetPayload() });
   return true;
 }
 
@@ -271,8 +326,20 @@ export function hidePlayerDetails(): void {
     return;
   }
   const saved = sync.saved ?? planetPayload();
-  if (playerIsEmpty(saved.player) && playerIsEmpty(readPlayer())) return;
+  if ([saved.player, readPlayer(), currentDetails().player].every(playerIsEmpty)) return;
   noteLostProfileChange(sync);
-  rememberSaved(sync.user, { ...saved, player: EMPTY_PLAYER });
+  write({
+    ...sync,
+    saved: { ...saved, player: EMPTY_PLAYER },
+    ...(sync.visitor ? { visitor: { ...sync.visitor, player: EMPTY_PLAYER } } : {}),
+    ...(sync.held
+      ? {
+          held: {
+            stored: { ...sync.held.stored, player: EMPTY_PLAYER },
+            wanted: { ...sync.held.wanted, player: EMPTY_PLAYER },
+          },
+        }
+      : {}),
+  });
   setPlayer(EMPTY_PLAYER);
 }

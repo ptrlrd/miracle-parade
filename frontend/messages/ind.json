@@ -104,11 +104,16 @@
     },
     "title": "Akunmu",
     "signIn": "Masuk",
-    "unsaved": "Perubahan terbaru belum tersimpan. Kami akan mengirimnya saat kamu kembali online.",
+    "unsaved": "Perubahan terbaru belum tersimpan. Kami akan terus mencoba mengirimnya.",
     "unsavedStopped": "Perubahan terbaru tidak tersimpan. Muat ulang halaman untuk mencoba lagi.",
     "unsavedSignedOut": "Kamu keluar dari akun sebelum perubahan terbaru tersimpan. Masuk lagi di browser ini untuk menyimpannya.",
     "unsavedRefused": "Sebagian perubahan terbaru tidak dapat disimpan, jadi dibatalkan.",
+    "unsavedRefusedDay": "Beberapa tugas harian tidak dapat disimpan, jadi dibatalkan. Periksa tanggal dan waktu perangkat ini.",
     "unsavedProfile": "Perubahan profil terakhirmu tidak tersimpan.",
+    "unsavedAccountKept": "Akunmu sudah punya data planet atau tampilan sendiri, jadi itu yang kami simpan. Pengaturanmu di sini saat belum masuk yang berbeda tidak tersimpan.",
+    "unsavedPlayerAdded": "Detail pemain yang diketik di browser ini saat belum masuk telah ditambahkan ke akunmu. Kamu bisa mengubahnya di halaman akun.",
+    "unsavedNoRoom": "Browser ini tidak punya ruang untuk menyimpan perubahan terbarumu, jadi perubahan itu tidak tersimpan.",
+    "unsavedKeptHere": "Perubahan terbarumu belum masuk ke akun. Browser ini menyimpannya sampai kamu masuk lagi.",
     "unsavedClose": "Tutup",
     "yours": "Akunmu, masuk sebagai {name}",
     "open": "Masuk atau buka akunmu",
@@ -327,7 +332,7 @@
     },
     "overlay": {
       "title": "Overlay yang masuk",
-      "lead": "Overlay Miracle Parade bisa masuk ke akunmu agar tanda ditemukan tetap sama dengan di situs.",
+      "lead": "Overlay Miracle Parade bisa masuk ke akunmu agar tanda ditemukan, peringkat bintang, dan tugas harian tetap sama dengan di situs, menyimpan daftar masakmu, dan memposting ukuran tangkapan yang kamu pilih.",
       "count": "{count, plural, =0 {Tidak ada overlay yang masuk.} other {# overlay sedang masuk.}}",
       "revoke": "Keluarkan semua overlay",
       "failed": "Tidak berhasil. Coba lagi."
@@ -1753,7 +1758,7 @@
     },
     "overlay": {
       "title": "Overlay",
-      "body": "Overlay Miracle Parade menyimpan pengaturan, pin, dan tanda ditemukan di komputermu. Jika kamu masuk, overlay mendapat kunci sendiri yang hanya bisa membaca dan mengubah tanda ditemukan, dan kamu bisa mengeluarkan semua overlay dari halaman akun. Jika kamu mencopot pemasangannya, survei singkat akan terbuka; jawabannya disimpan tanpa apa pun yang bisa mengenalimu."
+      "body": "Overlay Miracle Parade menyimpan pengaturan, pin, dan tanda ditemukan di komputermu. Jika kamu masuk, overlay mendapat kunci sendiri. Kunci itu bisa membaca nama pengguna dan ID akunmu di situs ini, serta bisa membaca dan mengubah tanda ditemukan, peringkat bintang, tugas harian, daftar masak, dan ukuran tangkapan yang kamu pilih untuk diposting di papan rekor publik. Kunci itu tidak membuka hal lain apa pun di akunmu, dan kamu bisa mengeluarkan semua overlay dari halaman akun. Jika kamu mencopot pemasangannya, survei singkat akan terbuka; jawabannya disimpan tanpa apa pun yang bisa mengenalimu."
     },
     "passport": {
       "title": "Paspor yang dibuat tanpa masuk",
@@ -4135,6 +4140,7 @@
     "titleMixed": "Daftarmu",
     "close": "Tutup",
     "summary": "{recipes, plural, other {# resep.}} {things, plural, =0 {Tidak ada lagi yang perlu dicari.} other {# hal lagi yang perlu dicari.}}",
+    "summaryNotCounted": "{recipes, plural, other {# resep.}}{counted, plural, =0 {} other { Untuk yang bisa kami hitung, tidak ada lagi yang perlu dicari.}}",
     "makingTotal": "Total dibuat {count} kali.",
     "heldTaken": "{count, plural, other {Sudah dikurangi: yang kamu punya dari # bahan.}}",
     "heldChange": "Ubah",
@@ -4159,6 +4165,8 @@
     "wideNote": "Hampir semuanya bisa dipakai di sini. Pakai yang kamu punya.",
     "wideNoteGraded": "Semua yang berkualitas {grade} bisa dipakai.",
     "recipes": "Resepmu ({count})",
+    "rowNeedsLabel": "Yang dibutuhkan untuk {name}",
+    "rowNeed": "{name} sebanyak {count}",
     "servingsLess": "Buat {name} satu kali lebih sedikit",
     "servingsMore": "Buat {name} satu kali lebih banyak",
     "servingsInput": "Berapa kali membuat {name}",
@@ -4938,7 +4946,7 @@
   },
   "overlayLink": {
     "title": "Hubungkan overlay Miracle Parade",
-    "lead": "Overlay Miracle Parade meminta masuk ke akunmu, agar tanda ditemukan tetap sama di game dan di situs.",
+    "lead": "Overlay Miracle Parade meminta masuk ke akunmu. Overlay menjaga tanda ditemukan, peringkat bintang, dan tugas harian tetap sama di game dan di situs, menyimpan daftar masakmu, dan memposting ukuran tangkapan yang kamu pilih.",
     "warning": "Lanjutkan hanya jika kamu baru saja menekan Masuk dengan Discord di overlay milikmu sendiri. Jika seseorang mengirimimu tautan ini, tutup halaman ini.",
     "codeLabel": "Ketik kode yang ditampilkan overlay",
     "approve": "Hubungkan overlay",
@@ -4947,7 +4955,7 @@
     "expired": "Tautan masuk ini sudah kedaluwarsa. Tekan Masuk di overlay lagi.",
     "missing": "Tautan masuk ini tidak ada. Tekan Masuk di overlay untuk mendapatkan yang baru.",
     "failed": "Terjadi kesalahan. Coba lagi sebentar lagi.",
-    "privacy": "Overlay mendapat kunci yang hanya bisa membaca dan mengubah tanda ditemukan. Kamu bisa mengeluarkan semua overlay dari halaman akun.",
+    "privacy": "Overlay mendapat kunci yang bisa membaca nama pengguna dan ID akunmu, serta membaca dan mengubah tanda ditemukan, peringkat bintang, tugas harian, daftar masak, dan ukuran tangkapan yang kamu pilih untuk diposting. Kamu bisa mengeluarkan semua overlay dari halaman akun.",
     "handing": "Menyerahkan proses masuk ke overlay…",
     "blocked": "Browsermu tidak mengizinkan halaman ini menghubungi overlay. Tidak masalah: ketik saja kode yang ditampilkan overlay."
   },

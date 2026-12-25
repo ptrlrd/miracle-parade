@@ -1,11 +1,12 @@
 import logging
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import select, update
 
 from app.config import get_settings
-from app.models import MarketListing, MarketObservation, MarketReport, User
+from app.models import Entity, MarketListing, MarketObservation, MarketReport, User
 from app.services import friends, market, notify, push
 from app.services.editing import SCOPE_COLLECTIONS, SCOPE_MARKET
 from app.services.importer import import_data
@@ -1620,3 +1621,76 @@ def test_reports_reach_a_webhook_only_when_the_market_one_is_set(anon, stocked, 
     assert report(anon, listing["id"], ip="10.0.0.3").status_code == 200
     assert [url for url, _payload in calls] == ["https://discord.test/market"]
     assert "Market listing reported" in calls[0][1]["content"]
+
+
+V1_BOARD = "/v1/market/board"
+
+
+def test_the_public_board_matches_the_site_and_is_open_to_any_origin(anon, db, stocked):
+    open_market(db)
+    crops = [{"id": "tomato", "price": 30}, {"id": "wheat", "price": 6}]
+    assert post(anon, crops=crops).status_code == 200
+    served = anon.get(V1_BOARD, params={"server": "europe", "langs": "jpn"})
+    assert served.status_code == 200
+    assert served.headers["access-control-allow-origin"] == "*"
+    assert served.headers["cache-control"].startswith("public")
+    site, public = board(anon, langs="jpn"), served.json()
+    assert public.pop("now") and site.pop("now")
+    assert public == site and public["crops"] and public["shop"]
+    offer = {"listingId", "starCode", "name", "savedAt", "price"}
+    assert all(set(each) == offer for row in public["crops"] for each in row["offers"])
+    assert all(set(each) == offer for row in public["shop"] for each in row["offers"])
+    assert anon.get(V1_BOARD).status_code == 422
+    assert anon.get(V1_BOARD, params={"server": "moon"}).status_code == 422
+
+
+def test_the_public_board_names_a_crop_without_a_page_only_when_it_has_our_picture(
+    anon, db, stocked, monkeypatch
+):
+    open_market(db)
+    crops = [{"id": "pumpkin", "price": 50}, {"id": "tomato", "price": 30}]
+    crops.append({"id": "wheat", "price": 6})
+    assert post(anon, crops=crops).status_code == 200
+
+    def named():
+        served = anon.get(V1_BOARD, params={"server": "europe"}).json()
+        return {crop["id"] for crop in served["crops"]}, served["wanted"]
+
+    assert named() == ({"pumpkin", "tomato", "wheat"}, board(anon)["wanted"])
+    data = market.market_data(db)
+    unpictured = {**data.crops, "pumpkin": replace(data.crops["pumpkin"], icon=None)}
+    monkeypatch.setattr(market, "_market_data", replace(data, crops=unpictured))
+    assert named() == ({"tomato", "wheat"}, [["wheat"], ["wheat", "tomato"]])
+
+
+def test_the_public_board_names_no_unreleased_item(anon, db, stocked):
+    open_market(db)
+    crops = [{"id": "tomato", "price": 30}, {"id": "wheat", "price": 6}]
+    assert post(anon, crops=crops).status_code == 200
+    assert anon.get(V1_BOARD, params={"server": "europe"}).json()["shop"]
+    held = update(Entity).where(Entity.key == "furniture.star-lamp").values(visibility="held")
+    db.execute(held)
+    db.commit()
+    served = anon.get(V1_BOARD, params={"server": "europe"})
+    assert served.json()["shop"] == [] and "Star Lamp" not in served.text
+
+
+def test_the_public_board_names_no_unreleased_crop_and_no_account(login, anon, db, stocked):
+    berry = wanted_period("2020-01-08T06:00:00", "2999-01-01T05:59:59", ["Secret Berry", "Tomato"])
+    open_market(db, {"seasons": [], "market": [berry]})
+    member = login("member", "secret-discord-name")
+    crops = [{"id": "berry", "price": 20}, {"id": "tomato", "price": 30}]
+    assert post(member, crops=crops).status_code == 200
+    user = db.scalars(select(User)).one()
+    for client in (anon, member.client):
+        served = client.get(V1_BOARD, params={"server": "europe"})
+        assert [crop["id"] for crop in served.json()["crops"]] == ["tomato"]
+        assert served.json()["wanted"] == [["tomato"]]
+        for secret in ("berry", "Berry", str(user.id), user.discord_id, user.username):
+            assert secret not in served.text
+
+
+def test_the_public_board_is_documented_and_the_private_routes_are_not(anon):
+    paths = anon.get("/openapi.json").json()["paths"]
+    assert paths[V1_BOARD]["get"]["description"]
+    assert not [path for path in paths if "/editor/" in path or "/overlay/" in path]

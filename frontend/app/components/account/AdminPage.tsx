@@ -27,6 +27,7 @@ function AdminPanel({ tab }: { tab: string }) {
       return (
         <div className="flex flex-col gap-8">
           <AskLogPanel key="site" source="site" />
+          <AskLogPanel key="overlay" source="overlay" />
           <AskStatsPanel />
         </div>
       );

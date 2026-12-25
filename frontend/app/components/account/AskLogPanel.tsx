@@ -23,6 +23,11 @@ import { RuledList, RuledRow } from "@/app/components/ui";
 import { AdminGrid, ChartPanel, ColumnChart, dayColumns, Figures, ShareChart } from "./AdminCharts";
 import { AskStickersSent } from "./AskStickersSent";
 
+const HEADINGS = {
+  site: { title: "title", lead: "lead" },
+  overlay: { title: "overlayTitle", lead: "overlayLead" },
+  discord: { title: "mobaiTitle", lead: "mobaiLead" },
+} as const;
 const CELL = "border-b border-line px-2 py-1 align-top";
 const HEAD = "border-b-2 border-line px-2 py-1 text-left font-extrabold";
 const FIELD =
@@ -181,8 +186,8 @@ export function AskLogPanel({ source = "site" }: { source?: AskLogSource }) {
   return (
     <section className="flex flex-col gap-4">
       <div>
-        <h2>{t(discord ? "mobaiTitle" : "title")}</h2>
-        <p className="mt-1 max-w-[44rem] text-small text-muted">{t(discord ? "mobaiLead" : "lead")}</p>
+        <h2>{t(HEADINGS[source].title)}</h2>
+        <p className="mt-1 max-w-[44rem] text-small text-muted">{t(HEADINGS[source].lead)}</p>
       </div>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("range")}>
         {ASK_LOG_RANGES.map((days) => (
@@ -293,7 +298,7 @@ export function AskLogPanel({ source = "site" }: { source?: AskLogSource }) {
             </ChartPanel>
           </AdminGrid>
 
-          {!discord && <AskStickersSent days={filters.days} />}
+          {source === "site" && <AskStickersSent days={filters.days} />}
 
           <ChartPanel title={t("gaps")} note={t("gapsLead", { score: ready.lowScore })}>
             {groups(ready.gaps, t("gapsEmpty"))}

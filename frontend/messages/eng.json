@@ -187,11 +187,16 @@
     },
     "title": "Your account",
     "signIn": "Sign in",
-    "unsaved": "Your latest changes are not saved yet. We will send them when you are back online.",
+    "unsaved": "Your latest changes are not saved yet. We will keep trying to send them.",
     "unsavedStopped": "Your latest changes are not saved. Reload the page to try again.",
     "unsavedSignedOut": "You were signed out before your latest changes were saved. Sign in again on this browser to save them.",
     "unsavedRefused": "Part of your latest changes could not be saved, so it was taken back.",
+    "unsavedRefusedDay": "Some daily tasks could not be saved, so they were taken back. Check this device's date and time.",
     "unsavedProfile": "Your last profile change was not saved.",
+    "unsavedAccountKept": "Some of what you set while signed out was different in your account. We kept your account's version.",
+    "unsavedPlayerAdded": "Player details typed in this browser while signed out were added to your account. You can change them on your account page.",
+    "unsavedNoRoom": "This browser had no room to keep your latest changes, so they were not saved.",
+    "unsavedKeptHere": "Your latest changes are not in your account yet. This browser keeps them until you sign in again.",
     "unsavedClose": "Close",
     "yours": "Your account, signed in as {name}",
     "open": "Sign in or open your account",
@@ -302,6 +307,8 @@
         "dm": "DM",
         "mention": "Mention"
       },
+      "overlayTitle": "Ask Trixie: questions from the overlay",
+      "overlayLead": "Every question typed in the desktop overlay, with the answer given. Nothing identifies the asker. Rows are deleted after one year.",
       "mobaiTitle": "Mobai: questions from Discord",
       "mobaiLead": "Every question asked of Mobai on Discord, with /ask, in a DM or by mentioning him, with the answer given. Help requests count as support taps. Nothing identifies the asker. Rows are deleted after one year.",
       "lead": "Every question as typed, with the answer given. Nothing identifies the asker; turns of one chat share a random id. Rows are deleted after one year.",
@@ -410,7 +417,7 @@
     },
     "overlay": {
       "title": "Overlay sign-ins",
-      "lead": "The Miracle Parade overlay can sign in to your account to keep your found marks in step with the site.",
+      "lead": "The Miracle Parade overlay can sign in to your account to keep your found marks, star levels and daily tasks in step with the site, save your cooking list and post the catch sizes you choose.",
       "count": "{count, plural, =0 {No overlay is signed in.} one {One overlay is signed in.} other {# overlays are signed in.}}",
       "revoke": "Sign out every overlay",
       "failed": "That didn't work. Try again."
@@ -1836,7 +1843,7 @@
     },
     "overlay": {
       "title": "The overlay",
-      "body": "The Miracle Parade overlay keeps your settings, pins and found marks on your computer. If you sign it in, it gets its own key that can only read and change your found marks, and you can sign every overlay out from your account page. If you uninstall it, a short survey opens; its answers are stored without anything that identifies you."
+      "body": "The Miracle Parade overlay keeps your settings, pins and found marks on your computer. If you sign it in, it gets its own key. That key can read your username and your account ID on this site, and it can read and change your found marks, star levels, daily tasks, cooking list and the catch sizes you choose to post on the public records board. It opens nothing else in your account, and you can sign every overlay out from your account page. If you uninstall it, a short survey opens; its answers are stored without anything that identifies you."
     },
     "passport": {
       "title": "Passports made without signing in",
@@ -4219,6 +4226,7 @@
     "titleMixed": "Your list",
     "close": "Close",
     "summary": "{recipes, plural, one {# recipe.} other {# recipes.}} {things, plural, =0 {Nothing left to get.} one {# thing still to get.} other {# things still to get.}}",
+    "summaryNotCounted": "{recipes, plural, one {# recipe.} other {# recipes.}}{counted, plural, =0 {} other { Nothing left to get for the ones we can count.}}",
     "makingTotal": "Making {count} in all.",
     "heldTaken": "{count, plural, one {Taken off: what you have of # ingredient.} other {Taken off: what you have of # ingredients.}}",
     "heldChange": "Change",
@@ -4243,6 +4251,8 @@
     "wideNote": "Almost anything works here. Use what you have.",
     "wideNoteGraded": "Any {grade} one works.",
     "recipes": "Your recipes ({count})",
+    "rowNeedsLabel": "What {name} needs",
+    "rowNeed": "{name} times {count}",
     "servingsLess": "Make {name} one time fewer",
     "servingsMore": "Make {name} one time more",
     "servingsInput": "Times to make {name}",
@@ -5022,7 +5032,7 @@
   },
   "overlayLink": {
     "title": "Link the Miracle Parade overlay",
-    "lead": "The Miracle Parade overlay is asking to sign in to your account, so your found marks stay the same in game and on the site.",
+    "lead": "The Miracle Parade overlay is asking to sign in to your account. It keeps your found marks, star levels and daily tasks the same in game and on the site, saves your cooking list and posts the catch sizes you choose.",
     "warning": "Only continue if you just pressed Sign in with Discord in your own overlay. If someone sent you this link, close this page.",
     "codeLabel": "Type the code your overlay shows",
     "approve": "Link the overlay",
@@ -5031,7 +5041,7 @@
     "expired": "This sign-in link has expired. Press Sign in in the overlay again.",
     "missing": "This sign-in link doesn't exist. Press Sign in in the overlay to get a new one.",
     "failed": "Something went wrong. Try again in a moment.",
-    "privacy": "The overlay gets a key that can only read and change your found marks. You can sign every overlay out from your account page.",
+    "privacy": "The overlay gets a key that can read your username and account ID, and read and change your found marks, star levels, daily tasks, cooking list and the catch sizes you choose to post. You can sign every overlay out from your account page.",
     "handing": "Handing the sign-in to your overlay…",
     "blocked": "Your browser didn't let this page reach the overlay. No problem: type the code your overlay shows instead."
   },

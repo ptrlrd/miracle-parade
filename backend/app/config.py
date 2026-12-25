@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     ask_key: str = ""
     ask_timeout: float = 20.0
     ask_cooldown: int = 5
+    ask_overlay_sign_in: bool = False
 
     uid_import_enabled: bool = False
     uid_import_anonymous_enabled: bool = True

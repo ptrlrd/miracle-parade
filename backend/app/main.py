@@ -4,12 +4,12 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import JSONResponse, PlainTextResponse, Response
 from prometheus_fastapi_instrumentator import Instrumentator
 
 from app import metrics
 from app.config import get_settings
-from app.deps import export_limiter, read_limiter
+from app.deps import export_limiter, rate_key, read_limiter
 from app.kinds import ENTITY_KINDS
 from app.request_text import ReadableRequests
 from app.routes import (
@@ -88,6 +88,7 @@ FIXED_ENDPOINTS = (
     "export",
     "datasets",
     "rate-limits",
+    "market",
 )
 
 
@@ -101,6 +102,13 @@ def endpoint_bucket(path: str) -> str:
     if head not in ENTITY_KINDS:
         return "other"
     return f"{head}:{min(len(parts), 3)}"
+
+
+NO_STORE = {"Cache-Control": "no-store"}
+
+
+def is_overlay(path: str) -> bool:
+    return path.startswith("/v1/overlay/")
 
 
 def create_app() -> FastAPI:
@@ -138,7 +146,7 @@ def create_app() -> FastAPI:
                 },
             )
         peer = request.client.host if request.client else "?"
-        caller = request.headers.get("x-real-ip") or peer
+        caller = rate_key(request.headers.get("x-real-ip") or peer)
         try:
             read_limiter.check(
                 f"{caller}|{endpoint_bucket(path)}", settings.read_rate_limit_per_minute
@@ -150,9 +158,15 @@ def create_app() -> FastAPI:
             response = JSONResponse({"detail": exc.detail}, status_code=429, headers=exc.headers)
         else:
             response = await call_next(request)
-            if response.status_code == 200 and "cache-control" not in response.headers:
+            if (
+                response.status_code == 200
+                and "cache-control" not in response.headers
+                and not is_overlay(path)
+            ):
                 cache = f"public, max-age={settings.public_cache_seconds}"
                 response.headers["Cache-Control"] = cache
+        if is_overlay(path):
+            response.headers.setdefault("Cache-Control", "no-store")
         response.headers["Access-Control-Allow-Origin"] = "*"
         if "access-control-allow-credentials" in response.headers:
             del response.headers["access-control-allow-credentials"]
@@ -169,6 +183,10 @@ def create_app() -> FastAPI:
             for error in exc.errors()[:MAX_ERRORS_SHOWN]
         ]
         return JSONResponse({"detail": jsonable_encoder(detail)}, status_code=422)
+
+    @app.exception_handler(Exception)
+    def unexpected(_request: Request, _exc: Exception) -> PlainTextResponse:
+        return PlainTextResponse("Internal Server Error", status_code=500, headers=NO_STORE)
 
     @app.exception_handler(ServiceError)
     def service_error(_request: Request, exc: ServiceError) -> JSONResponse:
@@ -192,6 +210,7 @@ def create_app() -> FastAPI:
     app.include_router(studio_cards.router, include_in_schema=False)
     app.include_router(overlay.site_router, include_in_schema=False)
     app.include_router(overlay.app_router, include_in_schema=False)
+    app.include_router(market.v1_router)
     app.include_router(public.router, prefix="/api", include_in_schema=False)
     app.include_router(public.router, prefix="/v1")
 

@@ -13,6 +13,7 @@ import {
   RECORDS_PATH,
   checkSize,
   findOwn,
+  nameChoice,
   withSaved,
   withoutCreature,
   type SizeRange,
@@ -37,7 +38,7 @@ export function CreatureFound({ id, name }: Props) {
   const [mine, setMine] = useState<{ key: string; records: OwnCatch[]; range: SizeRange | null } | null>(null);
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
-  const [anonymous, setAnonymous] = useState(false);
+  const [picked, setPicked] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ tone: "done" | "error"; text: string } | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -64,13 +65,14 @@ export function CreatureFound({ id, name }: Props) {
 
   const ready = mine?.key === ownKey ? mine : null;
   const own = ready ? findOwn(ready.records, id) : null;
+  const nameSetting = nameChoice(picked, own);
   const range = ready?.range ?? null;
   const number = (value: number) => format.number(value, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
   function show(from: "toggle" | "edit") {
     returnTo.current = from;
     setText(own ? String(own.sizeCm) : "");
-    setAnonymous(own?.anonymous ?? false);
+    setPicked(null);
     setNotice(null);
     setOpen(true);
   }
@@ -109,7 +111,7 @@ export function CreatureFound({ id, name }: Props) {
     }
     setBusy(true);
     try {
-      const saved = await editorApi.saveCatch({ creature: id, sizeCm: check.size, anonymous });
+      const saved = await editorApi.saveCatch({ creature: id, sizeCm: check.size, ...nameSetting.sent });
       setMine((now) => ({
         key: ownKey,
         records: withSaved(now?.key === ownKey ? now.records : [], saved.record),
@@ -220,8 +222,8 @@ export function CreatureFound({ id, name }: Props) {
           <label className="flex min-h-11 cursor-pointer items-center gap-2 text-small font-bold">
             <input
               type="checkbox"
-              checked={anonymous}
-              onChange={(event) => setAnonymous(event.target.checked)}
+              checked={nameSetting.shown}
+              onChange={(event) => setPicked(event.target.checked)}
               className="size-5 flex-none accent-[var(--action-deep)]"
             />
             {t("anonymous")}

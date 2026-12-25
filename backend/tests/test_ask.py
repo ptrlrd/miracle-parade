@@ -64,7 +64,7 @@ def model(monkeypatch):
     monkeypatch.setattr(ask, "warm_popular", lambda: None)
     monkeypatch.setattr(
         ask_routes,
-        "_visitor",
+        "visitor_key",
         lambda request, principal: f"user:{principal.actor.user_id}"
         if principal
         else f"ip:{request.headers.get('x-test-ip', '?')}",
@@ -285,7 +285,10 @@ def test_one_model_question_per_cooldown_per_visitor(anon, login, seeded, model,
     assert member.post(f"{URL}/question", json={"question": "moon lamp"}).status_code == 200
     assert member.post(f"{URL}/question", json={"question": "mochi"}).status_code == 429
     assert member.client.post(f"{URL}/question", json={"question": "mochi"}).status_code == 403
-    assert login("editor").post(f"{URL}/question", json={"question": "mochi"}).status_code == 200
+    editor = login("editor")
+    assert editor.post(f"{URL}/question", json={"question": "mochi"}).status_code == 429
+    editor.client.headers["x-test-ip"] = "10.0.0.2"
+    assert editor.post(f"{URL}/question", json={"question": "mochi"}).status_code == 200
     assert len(model.calls) == 3
 
 
@@ -1898,7 +1901,7 @@ def test_an_answer_can_be_reported_once_and_is_held_back_until_handled(
 
     sent = anon.post(
         f"{URL}/report",
-        json={"token": token, "reason": "wrong", "note": " not\x00 true\n<b>x</b> "},
+        json={"token": token, "reason": "wrong", "note": " not\x07 true\n<b>x</b> "},
     )
     assert sent.status_code == 200 and sent.json() == {"reported": True}
     assert anon.post(f"{URL}/report", json={"token": token}).status_code == 409
