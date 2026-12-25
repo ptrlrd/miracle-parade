@@ -126,6 +126,14 @@ export function rectsOverlap(a: Rect, b: Rect): boolean {
   return overlapArea(a, b) > 0;
 }
 
+const LAYOUT_ROUNDING_PX = 0.5;
+
+function visiblyOverlap(a: Rect, b: Rect): boolean {
+  const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+  const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+  return Math.min(width, height) > LAYOUT_ROUNDING_PX;
+}
+
 export function wrapLabel(
   text: string,
   metrics: LabelMetrics,
@@ -519,14 +527,14 @@ export function measuredClashes(
     const shown = items.filter((item) => !hidden.has(item.id));
     for (const item of shown) {
       if (outsideArea(item.rect, width, height, 0) > 0.5) bump(item.id);
-      if (overlapArea(item.rect, station) > 0.5) bump(item.id);
+      if (visiblyOverlap(item.rect, station)) bump(item.id);
       for (const pin of pins) {
-        if (overlapArea(item.rect, squareAround(pin, iconPx)) > 0.5) bump(item.id);
+        if (visiblyOverlap(item.rect, squareAround(pin, iconPx))) bump(item.id);
       }
     }
     for (let a = 0; a < shown.length; a += 1) {
       for (let b = a + 1; b < shown.length; b += 1) {
-        if (overlapArea(shown[a].rect, shown[b].rect) > 0.5) {
+        if (visiblyOverlap(shown[a].rect, shown[b].rect)) {
           bump(shown[a].id);
           bump(shown[b].id);
         }

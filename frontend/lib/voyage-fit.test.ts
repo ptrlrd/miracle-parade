@@ -88,6 +88,13 @@ describe("labels measured on the page", () => {
     expect(measuredClashes(items, [{ x: 150, y: 150 }], 30, 200, 200, station).size).toBe(0);
   });
 
+  it("keeps a long label that only grazes its own icon by a rounding error", () => {
+    const long = { id: "long", rect: { left: 60, top: 114.98, right: 180, bottom: 131.5 } };
+    expect(measuredClashes([long], [{ x: 120, y: 100 }], 30, 200, 200, station).size).toBe(0);
+    const over = { id: "over", rect: { left: 60, top: 114, right: 180, bottom: 131.5 } };
+    expect([...measuredClashes([over], [{ x: 120, y: 100 }], 30, 200, 200, station)]).toEqual(["over"]);
+  });
+
   it("hides the label that sits on a pin, another label, the station or the edge", () => {
     const onPin = { id: "pin", rect: { left: 100, top: 100, right: 140, bottom: 114 } };
     const onLabel = [

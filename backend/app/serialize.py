@@ -1,9 +1,16 @@
 from typing import Any
 
-from sqlalchemy import and_, exists, or_, select
+from sqlalchemy import and_, exists, func, or_, select
 from sqlalchemy.orm import Session, aliased
 
-from app.kinds import COMMUNITY_PAGE, KIND_FIELDS, WRITTEN_KINDS, is_community_key, slugify
+from app.kinds import (
+    COMMUNITY_PAGE,
+    KIND_FIELDS,
+    TEXT_FIELDS,
+    WRITTEN_KINDS,
+    is_community_key,
+    slugify,
+)
 from app.models import Entity, Revision, User
 from app.services.pool_dates import dated, load_schedule
 
@@ -175,10 +182,22 @@ def written_meta(session: Session, entities: list[Entity]) -> dict[Any, dict[str
     ):
         if username not in authors[entity_id]:
             authors[entity_id].append(username)
+    english_changed = dict(
+        session.execute(
+            select(Revision.entity_id, func.max(Revision.reviewed_at))
+            .where(
+                Revision.entity_id.in_(authors),
+                Revision.status.in_(("approved", "reverted")),
+                or_(*(Revision.patch[field].has_key("eng") for field in TEXT_FIELDS)),
+            )
+            .group_by(Revision.entity_id)
+        ).all()
+    )
     return {
         entity.id: {
             "createdAt": entity.created_at.isoformat(),
             "updatedAt": entity.updated_at.isoformat(),
+            "contentUpdatedAt": (english_changed.get(entity.id) or entity.created_at).isoformat(),
             "authors": authors[entity.id],
         }
         for entity in entities

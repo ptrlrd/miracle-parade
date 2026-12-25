@@ -4,7 +4,9 @@ import { useLayoutEffect, useRef, useState, type Dispatch } from "react";
 import { useTranslations } from "next-intl";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
 import { cn } from "@/lib/cn";
+import type { FinderGrade } from "@/lib/finder-grade";
 import type { ArtSource } from "@/lib/placeholder-art";
+import { rarityTier } from "@/lib/rarity";
 import { placeNeedLabel, type NeedLabelEvent } from "./need-label";
 
 export interface RecipeNeed {
@@ -12,6 +14,7 @@ export interface RecipeNeed {
   name: string;
   count: number;
   art?: ArtSource;
+  grade?: FinderGrade;
 }
 
 function NeedLabel({ need }: { need: RecipeNeed }) {
@@ -54,6 +57,18 @@ function NeedLabel({ need }: { need: RecipeNeed }) {
   );
 }
 
+function GradeMark({ grade }: { grade: FinderGrade }) {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" data-tier={rarityTier(grade)} className="grade-mark">
+      {grade === 3 ? (
+        <path d="M8 1.500l1.900 4.300 4.600.500-3.400 3.100.900 4.600L8 11.700 4 14l.900-4.600L1.500 6.300l4.600-.500z" />
+      ) : (
+        <path d="M8 1.500l5 6.500-5 6.500L3 8z" />
+      )}
+    </svg>
+  );
+}
+
 function NeedButton({
   need,
   open,
@@ -65,7 +80,7 @@ function NeedButton({
 }) {
   const t = useTranslations("cookList");
   const [failed, setFailed] = useState(false);
-  const { id, name, count, art } = need;
+  const { id, name, count, art, grade } = need;
   return (
     <button
       type="button"
@@ -84,7 +99,10 @@ function NeedButton({
       )}
     >
       {art?.icon && !failed ? (
-        <SpecimenArt source={art} className="size-8 shrink-0" />
+        <span className="relative inline-flex shrink-0">
+          <SpecimenArt source={art} className="size-8" />
+          {grade && <GradeMark grade={grade} />}
+        </span>
       ) : (
         <span aria-hidden className="min-w-0 [overflow-wrap:anywhere]">
           {name}

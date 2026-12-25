@@ -1289,7 +1289,6 @@
         "other": "<b>{name}</b> adalah Islet di Starsea."
       },
       "isletEncounter": "<b>{name}</b> adalah Islet pertemuan di Starsea, tempat kamu bertemu <neighbor></neighbor>.",
-      "isletVoyage": "Rencanakan perjalanan ke sana dengan panduan <link>{tool}</link>.",
       "sells": "Harga jualnya {price} {currency}.",
       "set": "Termasuk dalam set {set}.",
       "lives": "{count, plural, other {# hewan dan temuan alam}} tercatat di sana.",
@@ -1989,41 +1988,19 @@
       "unavailable": "Pengingat sedang tidak tersedia."
     },
     "tasks": {
-      "water": {
-        "title": "Siram tanaman panen dan bungamu",
-        "hint": "Penyiraman harian membuat tanaman panen terus tumbuh dan memberi bunga peluang untuk berbiak."
-      },
       "glenn": {
-        "title": "Cek Glenn's Goods",
-        "hint": "Lihat stok hari ini dan jual tangkapanmu yang berlebih."
+        "title": "Cek Glenn's Goods"
+      },
+      "water": {
+        "title": "Siram tanaman panen dan bungamu"
       },
       "diy": {
         "title": "DIY harian untuk Glenn",
         "hint": "Permintaan kreasi hariannya."
       },
-      "stardash": {
-        "title": "StarDash",
-        "hint": "Di Ponselmu."
-      },
-      "neighbors": {
-        "title": "Bicara dengan Tetanggamu",
-        "hint": "Mengobrol, dan beri hadiah untuk menaikkan Level Persahabatan."
-      },
-      "mors": {
-        "title": "Trivia harian Mors",
-        "hint": "Setelah Omni-Gallery-mu dibangun."
-      },
-      "footprints": {
-        "title": "Jurnal Jejak Kaki",
-        "hint": "Selesaikan misi Footprint hari ini."
-      },
       "pass": {
         "title": "Klaim Lucasprout harianmu",
         "hint": "Jika kamu punya Planet Nurturing Pass."
-      },
-      "market": {
-        "title": "Cek papan permintaan hasil panen",
-        "hint": "Di Galactic Bazaar."
       }
     },
     "footprints": {
@@ -3033,7 +3010,8 @@
   "bondQuests": {
     "title": "Misi Level Persahabatan dan permintaan",
     "intro": "Setiap level Persahabatan terbuka setelah satu tugas cerita Misi Level Persahabatan, dan inilah hal-hal yang diminta {name} untuk kamu bawa atau lakukan sepanjang jalan. Belum diketahui permintaan mana yang termasuk level mana.",
-    "homes": "Furnitur untuk permintaan Homi Decor mereka tercantum di bagian bawah."
+    "homes": "Furnitur untuk permintaan Homi Decor mereka tercantum di bagian bawah.",
+    "sharedMeal": "Setelah {name} tinggal di planetmu, kamu bisa <link>makan bersama</link> di rumah untuk +1 Level Persahabatan dan sebuah hadiah."
   },
   "profit": {
     "dough": "Dough",
@@ -4404,6 +4382,7 @@
     "sizes": "Ukuran hewan, diurutkan",
     "sizesLead": "Setiap hewan dari yang terbesar sampai yang terkecil. Setiap batang membentang dari ukuran terkecil sampai ukuran terbesar yang bisa dimiliki hewan itu, dalam sentimeter.",
     "omni": "Pameran Omni Gallery",
+    "omniTriangle": "Segitiga kuning pada tangkapan di Glenn's Goods berarti kamu belum mendonasikan spesies itu kepada Mors. Tandanya hilang setelah kamu mendonasikannya, dan tangkapannya tetap bisa dijual kapan saja.",
     "omnidex": "Peringkat dan hadiah Omnidex",
     "drops": "Apa yang diberikan deposit, pohon, dan tanah",
     "dropsNote": "Kali jatuh adalah berapa kali satu deposit bisa memberikan barang itu. Setiap halaman hasil mencantumkan deposit dan pohon yang memberikannya.",
@@ -4534,8 +4513,7 @@
       "prompt": "Mau melakukan apa?",
       "idle": "Pilih aktivitas untuk melihat siapa yang diajak",
       "empty": "Belum ada Tetangga yang dinilai untuk {skill}.",
-      "compare": "Bandingkan semua Tetangga dan galaksi: Perencana Tetangga",
-      "giftLead": "Mencari hadiah? Buka Pencari hadiah"
+      "compare": "Bandingkan semua Tetangga dan galaksi: Perencana Tetangga"
     },
     "starCount": "{count, plural, other {# bintang}}"
   },

@@ -68,6 +68,7 @@ export const GLYPHS = [
   "hanger",
   "prize",
   "wardrobe",
+  "basket",
 ] as const;
 export type GlyphName = (typeof GLYPHS)[number];
 
@@ -172,6 +173,7 @@ const KEYWORDS: [string, GlyphName][] = [
 ];
 
 const BY_CATEGORY: Record<string, GlyphName> = {
+  ingredient: "basket",
   fish: "fish",
   bug: "beetle",
   critter: "bird",
@@ -274,6 +276,7 @@ const PALETTE: Record<GlyphName, Pair[]> = {
   hanger: [["water", "sand"]],
   prize: [["plum", "sun"]],
   wardrobe: [["wood", "sand"]],
+  basket: [["coral", "sand"]],
 };
 
 const TINTS: [string, Pair][] = [

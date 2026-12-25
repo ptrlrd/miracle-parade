@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/locales";
+import leftOutPages from "@/lib/left-out-pages.json";
 
 export const INDEXED_LOCALES: readonly Locale[] = ["eng"];
 
@@ -9,15 +10,34 @@ export const UNINDEXED_SECTIONS: readonly string[] = [
   "outfit-sets",
 ];
 
+export const UNINDEXED_PAGES: readonly string[] = [
+  "/images",
+  "/developers/icons",
+  "/minicorner/questions",
+];
+
+const LEFT_OUT_PATHS: ReadonlySet<string> = new Set(
+  Object.entries(leftOutPages).flatMap(([section, slugs]) => slugs.map((slug) => `/${section}/${slug}`)),
+);
+
 export const UNINDEXED_ROBOTS = { index: false, follow: true } as const;
 
 export const UNINDEXED_HEADER = "noindex, follow";
 
 export const GOOGLE_ONLY_ROBOTS = { googleBot: { index: false, follow: true } } as const;
 
+function pathParts(path: string): string[] {
+  return path.split(/[?#]/)[0].split("/").filter(Boolean);
+}
+
+function isInUnindexedSection(path: string): boolean {
+  const parts = pathParts(path);
+  return parts.length >= 2 && UNINDEXED_SECTIONS.includes(parts[0]);
+}
+
 export function isIndexedPath(path: string): boolean {
-  const parts = path.split(/[?#]/)[0].split("/").filter(Boolean);
-  return !(parts.length >= 2 && UNINDEXED_SECTIONS.includes(parts[0]));
+  const plain = `/${pathParts(path).join("/")}`;
+  return !isInUnindexedSection(path) && !LEFT_OUT_PATHS.has(plain) && !UNINDEXED_PAGES.includes(plain);
 }
 
 export function hasOurTake(item: { take?: Record<string, string> | null }): boolean {
@@ -40,7 +60,7 @@ export function robotsFor(
   path: string,
   locale?: Locale,
 ): typeof UNINDEXED_ROBOTS | typeof GOOGLE_ONLY_ROBOTS | undefined {
-  if (!isIndexedPath(path)) return UNINDEXED_ROBOTS;
+  if (isInUnindexedSection(path)) return UNINDEXED_ROBOTS;
   if (locale && !isIndexedLocale(locale)) return GOOGLE_ONLY_ROBOTS;
-  return undefined;
+  return isIndexedPath(path) ? undefined : UNINDEXED_ROBOTS;
 }

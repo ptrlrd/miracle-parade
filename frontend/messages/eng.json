@@ -1328,9 +1328,9 @@
     "anyWeatherNote": "It appears in any weather.",
     "lead": {
       "critter": "<b>{name}</b> lives on <places></places>.",
-      "critterPlain": "<b>{name}</b> is {type} for your Omni Gallery.",
+      "critterPlain": "<b>{name}</b> is {type} for your Omni-Gallery.",
       "forage": "Gather <b>{name}</b> on <places></places>.",
-      "foragePlain": "<b>{name}</b> is a forageable for your Omni Gallery.",
+      "foragePlain": "<b>{name}</b> is a forageable for your Omni-Gallery.",
       "crop": "<b>{name}</b> grows in any season.",
       "cropSeasons": "Plant <b>{name}</b> in {seasons}.",
       "neighbor": "<b>{name}</b> celebrates a birthday on {date}.",
@@ -1374,7 +1374,6 @@
         "other": "<b>{name}</b> is an islet in the Starsea."
       },
       "isletEncounter": "Meet <neighbor></neighbor> on <b>{name}</b>, an encounter islet in the Starsea.",
-      "isletVoyage": "Plan a trip there with the <link>{tool}</link> guide.",
       "sells": "It sells for {price} {currency}.",
       "set": "It's part of the {set} set.",
       "lives": "{count, plural, one {# creature or forageable lives} other {# creatures and forageables live}} there.",
@@ -1743,6 +1742,7 @@
       "list": "All entries of a kind. Filters: q, locale, category, sort, limit, offset.",
       "one": "One entry by its slug. An old slug answers with a redirect to the current one.",
       "backlinks": "The entries that mention this one.",
+      "where": "The trees, deposits, islets and planets a gathered thing comes from.",
       "byId": "Up to 200 entries by their permanent ids, comma-separated.",
       "search": "Search by name across every kind.",
       "retrieve": "The passages of the site that best match a question, each with its title, page path and a short text. An empty list means the site does not cover it.",
@@ -2073,42 +2073,98 @@
       "unsupported": "This browser cannot show notifications from websites. On an iPhone, add Miracle Parade to your home screen first and open it from there.",
       "unavailable": "Reminders are not available right now."
     },
+    "groups": {
+      "beforeReset": "Before the reset",
+      "beforeResetLead": "These have a daily limit or change at the daily reset.",
+      "whenever": "Whenever you like",
+      "wheneverLead": "Good things to do in a longer session.",
+      "count": "{done} of {total}"
+    },
+    "howItWorks": "See how it works",
+    "eventNames": {
+      "starry-surprise-day": "Starry Surprise Day"
+    },
     "tasks": {
-      "water": {
-        "title": "Water your crops and flowers",
-        "hint": "Daily watering keeps crops growing and gives flowers a chance to breed."
-      },
       "glenn": {
         "title": "Check Glenn's Goods",
-        "hint": "See today's stock and sell your spare catches."
+        "hint": "Most of his shelves change every day."
+      },
+      "anchors": {
+        "title": "Buy Star Anchors at Loomix Mart",
+        "hint": "The Daily New shelf changes too."
+      },
+      "footprints": {
+        "title": "Finish your Daily Footprints",
+        "hint": "A new set of tasks arrives every day."
+      },
+      "event": {
+        "title": "Today's event tasks: {event}"
+      },
+      "water": {
+        "title": "Water your crops and flowers",
+        "hint": "Watered crops grade better, and watered flowers can breed overnight."
+      },
+      "neighbors": {
+        "title": "Chat with your Neighbors and give gifts",
+        "hint": "The first chat each day raises Bond, and each Neighbor takes one gift a day."
+      },
+      "perks": {
+        "title": "Use your Neighbors' daily perks",
+        "hint": "Such as Dorjelang's hat draw or Msafiri's expedition, once your Bond is high enough."
+      },
+      "mors": {
+        "title": "Answer Mors's daily trivia",
+        "hint": "Once your Omni-Gallery is built."
+      },
+      "stardash": {
+        "title": "Deliver StarDash orders",
+        "hint": "Your Delivery Skill sets how many you can take a day."
+      },
+      "bazaar": {
+        "title": "Earn Bazaar Jellies at the Galactic Bazaar",
+        "hint": "All Bazaar activities share one daily limit."
       },
       "diy": {
         "title": "Daily DIY for Glenn",
         "hint": "His daily crafting request."
-      },
-      "stardash": {
-        "title": "StarDash",
-        "hint": "On your Phone."
-      },
-      "neighbors": {
-        "title": "Talk to your neighbors",
-        "hint": "Chat, and give a gift to raise your Bond."
-      },
-      "mors": {
-        "title": "Mors's daily trivia",
-        "hint": "Once your Omni Gallery is built."
-      },
-      "footprints": {
-        "title": "Footprints Journal",
-        "hint": "Finish today's Footprint tasks."
       },
       "pass": {
         "title": "Claim your daily Lucasprouts",
         "hint": "If you have the Planet Nurturing Pass."
       },
       "market": {
-        "title": "Check the crop demand board",
-        "hint": "At the Galactic Bazaar."
+        "title": "Check Greenmarket prices",
+        "hint": "The Galactic Bazaar's price board shows other planets' prices."
+      },
+      "farm": {
+        "title": "Harvest, replant and fertilize"
+      },
+      "voyage": {
+        "title": "Take a Starsea Voyage",
+        "hint": "Each Islet landing uses one Star Anchor."
+      },
+      "gather": {
+        "title": "Gather wood, stone and flowers",
+        "hint": "Dirt mounds can hold Meteorite Ore."
+      },
+      "stars": {
+        "title": "Look for Shooting Stars and Drifting Stars",
+        "hint": "Catch Shooting Stars with the Insect Net. Drifting Stars are on the beach."
+      },
+      "story": {
+        "title": "Continue your Memos and grow the Luca Arbor",
+        "hint": "Some Memo steps wait for the next reset."
+      },
+      "cook": {
+        "title": "Cook to raise your proficiency",
+        "hint": "A dish sells for more as your proficiency grows."
+      },
+      "visit": {
+        "title": "Visit another planet",
+        "hint": "Shop their Glenn's Goods, check their Trading Rack or leave a Friendship Surprise Box."
+      },
+      "restock": {
+        "title": "Restock your Trading Rack and Welcome Gift Stand"
       }
     },
     "footprints": {
@@ -2443,6 +2499,28 @@
     "noCrosses": "No crosses known yet.",
     "flowerColumn": "Flower",
     "chartCaption": "Breeding chart for every flower. Each row is one flower: its base colors sold as seed, then the crosses by step, where each card names the two parent colors it comes from."
+  },
+  "giftPlan": {
+    "noteTitle": "Planning today's gifts?",
+    "noteBody": "See what every Neighbor loves in one list. The ones you've marked Found come first.",
+    "open": "Show everyone's gifts",
+    "back": "Back to all Neighbors",
+    "title": "Today's gifts",
+    "rule": "One gift per Neighbor a day. Loved and liked gifts give extra Bond, and disliked ones are handed back.",
+    "progress": "{done} of {total} gifted today",
+    "progressOpen": "{done} gifted today",
+    "allDone": "Everyone's gifted for today.",
+    "show": "Which Neighbors to show",
+    "everyone": "Everyone",
+    "found": "Found",
+    "yours": "Your Neighbors",
+    "notFound": "Not found yet",
+    "gifted": "Gifted today",
+    "giftedFor": "Gifted {name} today",
+    "noneFound": "Mark a Neighbor found and they'll move to the top.",
+    "signedOut": "Sign in to mark the Neighbors you've found and keep them at the top. Until then, your ticks stay in this browser.",
+    "failed": "The gift lists didn't load. Try again in a moment.",
+    "planLink": "Plan today's gifts"
   },
   "gifts": {
     "title": "Gift finder",
@@ -3119,7 +3197,8 @@
   "bondQuests": {
     "title": "Bond quests and requests",
     "intro": "Each Bond level opens after one Bond Memo story task, and these are the things {name} asks you to bring or do along the way. It isn't known which request belongs to which level.",
-    "homes": "The furniture for their Homi Decor requests is listed further down."
+    "homes": "The furniture for their Homi Decor requests is listed further down.",
+    "sharedMeal": "Once {name} lives on your planet, you can <link>share a meal</link> at home for +1 Bond and a gift."
   },
   "profit": {
     "dough": "Dough",
@@ -4470,7 +4549,7 @@
     "jumpBrowse": "Omnidex",
     "jumpCatching": "How catching works",
     "jumpSizes": "Sizes",
-    "jumpOmni": "Omni Gallery",
+    "jumpOmni": "Omni-Gallery",
     "jumpRanks": "Ranks",
     "jumpDrops": "Drops",
     "catchLegend": "Creature group",
@@ -4489,7 +4568,8 @@
     "catching": "How catching works",
     "sizes": "Creature sizes, ranked",
     "sizesLead": "Every creature from the largest to the smallest. Each bar runs from the smallest to the largest size that creature can have, in centimeters.",
-    "omni": "Omni Gallery exhibits",
+    "omni": "Omni-Gallery exhibits",
+    "omniTriangle": "A yellow triangle on a catch at Glenn's Goods means you haven't donated that species to Mors yet. It goes away once you do, and you can sell the catch either way.",
     "omnidex": "Omnidex ranks and rewards",
     "drops": "What deposits, trees and the ground give",
     "dropsNote": "Times it drops is how many times a single deposit can give that item. Each page for a drop lists the deposits and trees that give it.",
@@ -4498,7 +4578,7 @@
       "pageTitle": "Petit Planet creature trivia: one line for every fish, bug and shore creature",
       "description": "Every creature's trivia line from the game, grouped as fish, insects and shore creatures, with the creature each one belongs to.",
       "lead": "Every creature has one short line of trivia in the game: a fact that describes it without saying its name. Here are all {count} together, each with the creature it belongs to.",
-      "mors": "{name} runs the Omni Gallery, where the creatures you donate go on display. <link>Visit {name}</link>.",
+      "mors": "{name} runs the Omni-Gallery, where the creatures you donate go on display. <link>Visit {name}</link>.",
       "jump": "Groups",
       "more": "More creature trivia",
       "fromMors": "Every creature has a trivia line in the game. All of them are on one page.",
@@ -4620,8 +4700,7 @@
       "prompt": "What are you going to do?",
       "idle": "Pick an activity to see who to bring",
       "empty": "No Neighbor is rated for {skill} yet.",
-      "compare": "Compare all Neighbors and galaxies: Neighbor planner",
-      "giftLead": "Looking for a gift? Open the Gift finder"
+      "compare": "Compare all Neighbors and galaxies: Neighbor planner"
     },
     "starCount": "{count, plural, one {# star} other {# stars}}"
   },
@@ -4688,6 +4767,8 @@
     "pictureOf": "Picture of the blueprint {title}",
     "qty": "×{qty}",
     "unknownPiece": "Unknown piece",
+    "pieceNotLoaded": "Name not loaded",
+    "piecesNotLoaded": "The piece names could not be loaded. Reload the page to try again.",
     "piecesLabel": "Pieces",
     "morePieces": "+{count}",
     "morePiecesLabel": "{count, plural, one {and # more piece} other {and # more pieces}}",
@@ -5085,6 +5166,71 @@
     "thanks": "Thanks for using Miracle Parade.",
     "thanksBody": "Your answers go straight into what we fix and build next."
   },
+  "checklists": {
+    "title": "Your checklists",
+    "blockLead": "Collecting the pieces for a blueprint? Keep a list, tick off each piece as you get it, and see how to get the rest.",
+    "make": "Make a checklist",
+    "pageTitle": "Blueprint checklist",
+    "metaDescription": "Tick off the pieces for your Petit Planet blueprint as you get them, and see how to get the ones you still need.",
+    "loading": "Opening your checklist…",
+    "newLead": "Add the pieces your blueprint needs, then tick them off as you get them. We'll show how to get each one.",
+    "piecesTitle": "Pieces",
+    "scanHint": "Upload a screenshot of the blueprint's piece list and we'll fill in the pieces we recognize. For a long list, scan one screenshot after another.",
+    "scanSignIn": "Sign in to fill the list from a screenshot. You can add pieces by name without an account.",
+    "scanUnavailable": "Scanning is not available right now. Add the pieces by name instead.",
+    "scanMerged": "{added, plural, =0 {No new pieces added.} one {Added # piece.} other {Added # pieces.}} {repeated, plural, =0 {} one {# was already on the list, so we kept the larger count.} other {# were already on the list, so we kept the larger counts.}}",
+    "tooManyPieces": "A checklist holds up to {max} different pieces, so the rest were left out.",
+    "nameLabel": "Name (optional)",
+    "defaultName": "{number, plural, =1 {My blueprint} other {My blueprint #}}",
+    "codeLabel": "Blueprint code (optional)",
+    "codeHint": "Kept here so you can copy it later. The code can't fill in the pieces.",
+    "start": "Start checking off",
+    "needPieces": "Add at least one piece first.",
+    "needed": "How many {name} the blueprint needs",
+    "progress": "{have} of {need, plural, one {# piece} other {# pieces}}",
+    "jump": "On this checklist",
+    "craft": "Craft",
+    "materials": "Materials",
+    "materialsTitle": "Materials for what's left",
+    "buy": "Buy",
+    "other": "Other ways",
+    "otherTitle": "Other ways to get it",
+    "noSource": "No known source",
+    "done": "Got it",
+    "ofNeed": "of {need}",
+    "tick": "{need, plural, one {I have this piece: {name}} other {I have all #: {name}}}",
+    "less": "One fewer {name}",
+    "more": "One more {name}",
+    "amount": "How many {name} you have",
+    "cardFrom": "Card from: {source}",
+    "priceEach": "{shop}, {price} {currency} each",
+    "limited": "Limited-time offer",
+    "alsoSold": "Also sold at {shop}, {price} {currency} each",
+    "buyTotal": "Total: {amount} {currency}",
+    "sourceLine": "{label}: {value}",
+    "noSourceLine": "We don't know how to get this one yet.",
+    "found": "You've marked this found.",
+    "pieceGone": "This piece isn't on the site right now. You can still tick it off.",
+    "noName": "Name not loaded",
+    "neededFor": "For {names}",
+    "neededMore": "For {names} and {count} more",
+    "allDone": "You have every piece! In Planetmaker, open Blueprints to place it.",
+    "edit": "Edit pieces",
+    "editTitle": "Edit your checklist",
+    "doneEditing": "Done",
+    "remove": "Remove checklist",
+    "removed": "Removed {title}.",
+    "undo": "Undo",
+    "savedHere": "Saved in this browser only.",
+    "notSaved": "This browser is not saving your checklists. They will be gone when you close this page.",
+    "notHere": "This checklist isn't saved in this browser. Open it on the device where you made it, or make a new one.",
+    "seeAll": "See all {count}",
+    "factsLoading": "Looking up how to get each piece…",
+    "dataFailed": "We couldn't load how to get these pieces. Your ticks still work.",
+    "namesFailed": "We couldn't load some piece names and pictures. Your ticks still work.",
+    "retry": "Try again",
+    "full": "You have {max} checklists, which is the most this browser keeps. Remove one to make another."
+  },
   "siteSearch": {
     "dailies": "dailies, daily tasks, checklist, to do, reset, commissions",
     "creatureTrivia": "trivia, creature trivia, clues, fish facts, bug facts, mors",
@@ -5095,7 +5241,7 @@
     "flowers": "flowers, breeding, hybrids, colors, cross pollinate, hair dye, dye, salon",
     "gifts": "gifts, presents, loves, likes, favorite, friendship",
     "friends": "friends, friend codes, add friends, players, friend board, yoohoo",
-    "blueprints": "blueprints, designs, house codes, builds, share",
+    "blueprints": "blueprints, designs, house codes, builds, share, blueprint checklist, track a blueprint, blueprint tracker, blueprint pieces, piece list, blueprint materials",
     "codeBoard": "groups, clubs, codes, community, invite",
     "questions": "questions, ask, help, answers, faq",
     "market": "greenmarket, glenn, crop prices, sell, stock, market prices, trade, trading, swap, buy, sell, exchange",
@@ -5509,5 +5655,27 @@
     "hint": "Pick up to {max}, in the order you want them on your card.",
     "pickedAs": "{name}, number {position}",
     "saveFailed": "Your details were saved, but your hobbies were not. Press Save to try again."
+  },
+  "where": {
+    "comesFrom": "Comes from",
+    "grows": "Where it grows",
+    "foundOn": "Found on",
+    "drops": "Drops",
+    "showMap": "Show on the map",
+    "seeEach": "See where each one grows",
+    "kinds": "{count, plural, one {# kind of tree} other {# kinds of tree}}",
+    "perDrop": "{chance}% per drop",
+    "chop": "Chop {article, select, an {an} other {a}} <tree></tree> to get <b>{name}</b>.",
+    "unnamed": "Grows on Starsea Islets. We don't know which ones yet.",
+    "unknown": "We don't know where this grows yet.",
+    "itemGrows": "<b>{name}</b> grows on <islets></islets>.",
+    "itemFound": "<b>{name}</b> is found on <islets></islets>.",
+    "noIslet": "We don't have an islet for {name} yet.",
+    "showAll": "Show all islets",
+    "foundIn": "Found in {zone}.",
+    "show": "Show",
+    "browseAll": "Browse all trees and plants",
+    "dropsLine": "Drops {names}",
+    "fromLine": "From {names}"
   }
 }

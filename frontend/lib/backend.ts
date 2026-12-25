@@ -61,15 +61,17 @@ function inLanguage(path: string, locale: string | null): string {
   return `${path}${path.includes("?") ? "&" : "?"}langs=${locale}`;
 }
 
-async function refreshSoon(): Promise<null> {
+const SHORTEST_PRERENDERABLE_EXPIRE_S = 300;
+
+async function replaceBuildCopySoon(): Promise<null> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife({ stale: 300, revalidate: 60, expire: SHORTEST_PRERENDERABLE_EXPIRE_S });
   cacheTag(BACKEND_TAG);
   return null;
 }
 
 async function leaveForTheServer(): Promise<void> {
-  await refreshSoon();
+  await replaceBuildCopySoon();
   await connection();
 }
 

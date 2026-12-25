@@ -1,11 +1,10 @@
 import type { Locale } from "@/i18n/locales";
 import type { DataCell, DataItem, DataTable } from "@/lib/data-tables";
-import { extraCreatureClasses } from "@/lib/ingredient-classes";
+import { artOf, type PartArt } from "@/lib/ingredient-art";
 import { localize } from "@/lib/localize";
 import type { PriceRange } from "@/lib/profit";
 import { buildRecipeFinder, type FinderIngredient } from "@/lib/recipe-finder";
-import { normalizeQuery } from "@/lib/search-index";
-import type { Entity, EntityKind, Localized, Recipe } from "@/types/game-data";
+import type { Entity, Localized, Recipe } from "@/types/game-data";
 
 export { CHEF_LEVELS_PATH } from "@/lib/entity-links";
 export const OTHER_LEVEL_ANCHOR = "level-other";
@@ -15,16 +14,6 @@ const LEVELS_SECTION = "chef-levels";
 const COOKED_IN = "cooked in";
 const CHEF_LEVEL = /chef level\s*(\d+)/i;
 const STATION_END = /\s*[·・]\s*/;
-const GRADE = /\s*\(\s*(rare|stellar)\s*\)\s*$/;
-const GROUP_KEY = "name:";
-const ODD_GRADES = /^(plump|stunted) /;
-
-export interface PartArt {
-  id: string;
-  kind: EntityKind;
-  icon?: string;
-  category?: string;
-}
 
 export interface DishPart {
   key: string;
@@ -77,49 +66,7 @@ function localized(cell: DataCell): Localized | undefined {
   return typeof cell === "object" && cell !== null && !Array.isArray(cell) ? cell : undefined;
 }
 
-export function plainClass(name: string): string {
-  return normalizeQuery(name).replace(GRADE, "").replace(/s$/, "");
-}
-
-function artOf(entity: Entity): PartArt {
-  return {
-    id: entity.id,
-    kind: entity.kind,
-    ...(entity.icon ? { icon: entity.icon } : {}),
-    ...("category" in entity && entity.category ? { category: entity.category } : {}),
-  };
-}
-
-function classNames(entity: Entity): string[] {
-  if (entity.kind === "critter") {
-    const name = normalizeQuery(entity.creatureClass?.eng ?? "");
-    if (!name) return [];
-    return [name, ...extraCreatureClasses(name)];
-  }
-  if (entity.kind === "crop" || entity.kind === "forage") {
-    return (entity.countsAs ?? []).map((each) => normalizeQuery(each.name.eng ?? "")).filter(Boolean);
-  }
-  return [];
-}
-
-export function groupArt(entities: readonly Entity[]): Map<string, PartArt> {
-  const ranked = entities
-    .filter((entity) => entity.icon && classNames(entity).length > 0)
-    .sort((a, b) => {
-      const odd = (entity: Entity) => (ODD_GRADES.test(normalizeQuery(entity.name.eng ?? "")) ? 1 : 0);
-      return odd(a) - odd(b) || a.catalogNo - b.catalogNo;
-    });
-  const art = new Map<string, PartArt>();
-  for (const entity of ranked) {
-    for (const name of classNames(entity)) {
-      const key = plainClass(name);
-      if (!art.has(key)) art.set(key, artOf(entity));
-    }
-  }
-  return art;
-}
-
-function partFor(key: string, ingredient: FinderIngredient | undefined, groups: Map<string, PartArt>): DishPart {
+function partFor(key: string, ingredient: FinderIngredient | undefined): DishPart {
   const name = ingredient?.name ?? key;
   if (ingredient?.kind) {
     return {
@@ -134,8 +81,7 @@ function partFor(key: string, ingredient: FinderIngredient | undefined, groups: 
       },
     };
   }
-  const art = key.startsWith(GROUP_KEY) ? groups.get(plainClass(key.slice(GROUP_KEY.length))) : undefined;
-  return { key, name, group: true, ...(art ? { art } : {}) };
+  return { key, name, group: true, ...(ingredient?.art ? { art: ingredient.art } : {}) };
 }
 
 interface CookingRow {
@@ -195,7 +141,6 @@ export function buildLevelDishes(input: ChefLevelInput): LevelDish[] {
   const { locale } = input;
   const finder = buildRecipeFinder(input);
   const ingredients = new Map(finder.ingredients.map((item) => [item.key, item]));
-  const groups = groupArt(input.entities);
   const rows = cookingRows(input.cooking);
   const byKey = new Map(input.recipes.map((recipe) => [recipe.id.slice(recipe.id.indexOf(".") + 1), recipe]));
   const dishes: LevelDish[] = [];
@@ -214,7 +159,7 @@ export function buildLevelDishes(input: ChefLevelInput): LevelDish[] {
       art: artOf(recipe),
       needs: found.needs.map((need) => ({
         qty: need.qty,
-        parts: need.options.map((key) => partFor(key, ingredients.get(key), groups)),
+        parts: need.options.map((key) => partFor(key, ingredients.get(key))),
       })),
       station: station || null,
       ...(price ? { price } : {}),

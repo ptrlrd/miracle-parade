@@ -7,6 +7,7 @@ import type { Localized } from "@/types/game-data";
 export const BLUEPRINTS_PATH = "/minicorner";
 export const SHARE_PATH = "/minicorner/share";
 export const SAVED_PATH = "/minicorner/saved";
+export const CHECKLIST_PATH = "/minicorner/checklist";
 export const OUTFITS_PATH = "/minicorner/outfits";
 export const OUTFIT_SHARE_PATH = "/minicorner/outfits/share";
 export const POST_KINDS = ["blueprint", "outfit"] as const;
@@ -560,12 +561,25 @@ export function addPiece(pieces: readonly BlueprintPiece[], ref: string): Bluepr
   return [...pieces, { ref, qty: 1 }];
 }
 
-export function setQty(pieces: readonly BlueprintPiece[], ref: string, qty: number): BlueprintPiece[] {
+export function mergeFoundPieces(
+  pieces: readonly BlueprintPiece[],
+  found: readonly BlueprintPiece[],
+): BlueprintPiece[] {
+  const merged = new Map(pieces.map((piece) => [piece.ref, piece]));
+  for (const { ref, qty } of found) {
+    const held = merged.get(ref);
+    if (!held) merged.set(ref, { ref, qty: Math.min(QTY_MAX, qty) });
+    else if (qty > held.qty) merged.set(ref, { ...held, qty: Math.min(QTY_MAX, qty) });
+  }
+  return [...merged.values()];
+}
+
+export function setQty<T extends BlueprintPiece>(pieces: readonly T[], ref: string, qty: number): T[] {
   const clamped = Math.min(QTY_MAX, Math.max(1, Math.round(Number.isFinite(qty) ? qty : 1)));
   return pieces.map((piece) => (piece.ref === ref ? { ...piece, qty: clamped } : piece));
 }
 
-export function removePiece(pieces: readonly BlueprintPiece[], ref: string): BlueprintPiece[] {
+export function removePiece<T extends BlueprintPiece>(pieces: readonly T[], ref: string): T[] {
   return pieces.filter((piece) => piece.ref !== ref);
 }
 

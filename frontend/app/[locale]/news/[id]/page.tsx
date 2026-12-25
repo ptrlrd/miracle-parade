@@ -37,6 +37,8 @@ import type { Entity } from "@/types/game-data";
 
 type Props = { params: Promise<{ locale: string; id: string }> };
 
+export const unstable_paramMatching = { id: "blocking" };
+
 export function generateStaticParams() {
   return buildTimeSlugs("id");
 }

@@ -9,6 +9,8 @@ import { COMMUNITY_ROOT, communityPageHref, communitySectionHref } from "@/lib/c
 
 type Props = { params: Promise<{ locale: string; section: string; slug: string }> };
 
+export const unstable_paramMatching = { section: "blocking", slug: "blocking" };
+
 export function generateStaticParams() {
   return [{ section: "-", slug: "-" }];
 }

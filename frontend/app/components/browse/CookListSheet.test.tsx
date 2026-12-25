@@ -1,7 +1,7 @@
 import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ENTITIES, RECIPES, WOOD, craft, dish, forage } from "@/lib/cook-list-fixtures";
+import { CARP, ENTITIES, RECIPES, WOOD, craft, dish, forage } from "@/lib/cook-list-fixtures";
 import type { CookPicks } from "@/lib/cook-list";
 import { buildRecipeFinder } from "@/lib/recipe-finder";
 import eng from "@/messages/eng.json";
@@ -26,7 +26,7 @@ import { CookListSheet } from "./CookListSheet";
 const DYES = ["Red", "Orange", "Yellow", "Green", "Blue", "Purple"].map((color, at) =>
   forage(String(30 + at), `${color} Moss Rose`),
 );
-const PICTURED = new Set([WOOD.id, ...DYES.map((entity) => entity.id)]);
+const PICTURED = new Set([WOOD.id, CARP.id, ...DYES.map((entity) => entity.id)]);
 const withPicture = <T extends { id: string }>(entity: T): T =>
   PICTURED.has(entity.id) ? { ...entity, icon: `https://pictures.test/${entity.id}.webp` } : entity;
 
@@ -81,6 +81,7 @@ function rowsFor(amounts: Record<string, number>, loaded = true) {
         shown: plainText(button),
         picture: button.match(/<img[^>]*src="([^"]*)"/)?.[1],
         drawing: button.includes("<svg"),
+        mark: button.match(/<svg[^>]*data-tier="([^"]*)"/)?.[1],
         readable: plainText(button.replace(/<span aria-hidden[^>]*>.*?<\/span>/g, "")),
       }));
       return {
@@ -151,6 +152,14 @@ describe("what each recipe on the list needs", () => {
     const [row] = rowsFor({ "400": 1 });
     expect(row.shown).toEqual(["×5", "Stone ×2"]);
     expect(row.needs[1]).toMatchObject({ picture: undefined, drawing: false });
+  });
+
+  it("marks the grade on the plain picture and only there", () => {
+    const [dreamy, plain, rare] = rowsFor({ "201": 1, "202": 1, "207": 1 });
+    const picture = `https://pictures.test/${CARP.id}.webp`;
+    expect(rare.needs[0]).toMatchObject({ spoken: "Any Freshwater Fish (Rare) times 1", picture, mark: "rare" });
+    expect(plain.needs[0]).toMatchObject({ spoken: "Any Freshwater Fish times 1", picture, mark: undefined });
+    expect(dreamy.needs[0]).toMatchObject({ picture, mark: "stellar" });
   });
 
   it("puts the name first, then every ingredient, then the controls", () => {

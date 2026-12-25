@@ -13,7 +13,7 @@ import { StarseaPlanets } from "@/app/components/starsea/StarseaPlanets";
 import { VoyageGuide } from "@/app/components/tools/VoyageGuide";
 import type { Locale } from "@/i18n/locales";
 import { pageMetadata } from "@/lib/seo";
-import { loadVoyage } from "@/lib/voyage-load";
+import { loadVoyage, loadVoyageItems } from "@/lib/voyage-load";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -22,7 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function StarseaPage() {
   const locale = (await getLocale()) as Locale;
-  const [t, voyage] = await Promise.all([getTranslations(), loadVoyage(locale)]);
+  const [t, voyage, items] = await Promise.all([
+    getTranslations(),
+    loadVoyage(locale),
+    loadVoyageItems(locale),
+  ]);
   return (
     <>
       <PageData
@@ -44,7 +48,7 @@ async function StarseaPage() {
         <StarseaJump zones={voyage.zones} />
         <section id="map" aria-label={t("starsea.mapTitle")} className="scroll-mt-28">
           {voyage.zones.length > 0 ? (
-            <VoyageGuide zones={voyage.zones} encounters={[]} simple />
+            <VoyageGuide zones={voyage.zones} encounters={[]} items={items} simple />
           ) : (
             <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("voyage.empty")}</p>
           )}

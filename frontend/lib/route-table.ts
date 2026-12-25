@@ -48,6 +48,7 @@ export const PAGE_ROUTES: readonly string[] = [
   "/memos",
   "/minicorner",
   "/minicorner/[id]",
+  "/minicorner/checklist",
   "/minicorner/collections/[id]",
   "/minicorner/creators/[handle]",
   "/minicorner/outfits",

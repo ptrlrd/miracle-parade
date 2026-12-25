@@ -11,7 +11,16 @@ import { DataSectionTable } from "@/app/components/data/DataSectionTable";
 import { CurrencyTable, currencySections } from "@/app/components/shops/currency-tables";
 import { ShopGlance } from "@/app/components/shops/ShopGlance";
 import { ShopShelves } from "@/app/components/shops/ShopShelves";
-import { DataParts, isOneRow, OneRowFacts, type DataPartContext } from "@/app/components/entity/data-sections";
+import {
+  DataParts,
+  isOneRow,
+  items as rowItems,
+  Items,
+  label as columnLabel,
+  OneRowFacts,
+  type DataPartContext,
+  type ItemsContext,
+} from "@/app/components/entity/data-sections";
 import { omnidexTabForType } from "@/lib/omnidex-tabs";
 import { rowRefs, shownTable } from "@/lib/data-view";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
@@ -53,8 +62,10 @@ import { DOUGH_ICON } from "@/lib/site";
 import { getEntityMentions } from "@/lib/name-mentions";
 import { triviaHref, TRIVIA_HREF, TRIVIA_TABLE } from "@/lib/trivia";
 import { setPage, setTotals } from "@/lib/sets";
+import { comesForMeals, SHARED_MEALS_HREF } from "@/lib/shared-meals";
 import { known } from "@/lib/known-facts";
 import { CROP_GRADES_TABLE, gradeMention, seedListings } from "@/lib/crop-seeds";
+import { articleFor, getWhere, isletMapHref, whereRefs, whereRole, type WhereRole } from "@/lib/where";
 import { listingsFromMentions, purchaseTerms, type ShopListing } from "@/lib/shop-listing";
 import { clothingNumber, STUDIO_PATH, studioHref } from "@/lib/character";
 import { withSetIcon } from "@/lib/set-art";
@@ -112,11 +123,13 @@ import { detailStrings } from "./strings";
 import { currencyFacts, gameInfo } from "./game-info";
 import { GiftTastesBox } from "./GiftTastes";
 import { QuestChoiceTile, QuestTileRow } from "./QuestTiles";
+import { giftPlanHref } from "@/lib/gift-plan";
 import { tasteTag } from "@/lib/gift-tastes";
 import { hasItemList, tagPool, tagThing } from "@/lib/taste-chips";
 import { tagDictionary, tagsOf } from "@/lib/tags";
 import { EntityNumbers } from "./EntityNumbers";
 import { SharePage } from "@/app/components/share/SharePage";
+import { DropRows, GrowsHere, MinedHere, Names, ShowOnMap, TreeRows, WhereCard } from "./WhereItGrows";
 
 interface Materials {
   items: Entity[];
@@ -407,6 +420,18 @@ async function dyeCostRule(locale: Locale): Promise<string> {
 const GROW_ROWS = [GROWN_FROM_ROW, SEED_PRICE_ROW, "Growth"];
 const SOURCE_TREE_ROWS = ["Grows on", "Picked from", "Dropped by"];
 const FORAGE_TYPE_ROW = "Type";
+const GROWTH_TABLE = "growth-stages";
+const DEPOSITS_SECTION = "stone-deposits";
+const WHERE_SECTIONS: ReadonlySet<string> = new Set([
+  `${GROWTH_TABLE}/trees`,
+  `${GROWTH_TABLE}/chopping`,
+  `drops/${DEPOSITS_SECTION}`,
+]);
+const WHERE_ROW: Readonly<Record<WhereRole, string>> = {
+  wood: "Dropped when chopping",
+  tree: "Chopping drops",
+  ore: "Dropped by",
+};
 const INFOBOX_COVERED_BY: Readonly<Record<string, readonly string[]>> = {
   "crop-grades": ["Grade", "Rank", OTHER_GRADES_ROW],
   "greenmarket-crops": ["Greenmarket price range"],
@@ -591,6 +616,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
   let leadBlock: ReactNode = null;
   let giftLead: ReactNode = null;
   let infoArt: ReactNode = null;
+  let comesFrom: WhereRole | null = null;
   const dough = t("profit.dough");
   const sections: Section[] = [];
   let groups: InfoGroup[] = [];
@@ -756,18 +782,23 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const hasTastes = loved.length + liked.length + disliked.length + likedTags.length + dislikedTags.length > 0;
       giftLead =
         npc || !hasTastes ? null : (
-          <GiftTastesBox
-            labels={{
-              loves: s.gameInfo.loves,
-              likes: s.gameInfo.likes,
-              dislikes: s.gameInfo.dislikes,
-              furniture: t("kinds.furniture"),
-              clothing: t("kinds.clothing"),
-            }}
-            loves={tiles(loved).map((item, at) => ({ ...item, preview: <PreviewBody entity={loved[at]} /> }))}
-            likes={{ items: tiles(liked), tags: tags(likedTags) }}
-            dislikes={{ items: tiles(disliked), tags: tags(dislikedTags) }}
-          />
+          <>
+            <GiftTastesBox
+              labels={{
+                loves: s.gameInfo.loves,
+                likes: s.gameInfo.likes,
+                dislikes: s.gameInfo.dislikes,
+                furniture: t("kinds.furniture"),
+                clothing: t("kinds.clothing"),
+              }}
+              loves={tiles(loved).map((item, at) => ({ ...item, preview: <PreviewBody entity={loved[at]} /> }))}
+              likes={{ items: tiles(liked), tags: tags(likedTags) }}
+              dislikes={{ items: tiles(disliked), tags: tags(dislikedTags) }}
+            />
+            <Link href={giftPlanHref(entity.slug)} className="link mt-3 inline-flex min-h-11 items-center font-bold">
+              {t("giftPlan.planLink")}
+            </Link>
+          </>
         );
       lead.push(t.rich(npc ? "detail.lead.npcPlain" : "detail.lead.neighborPlain", { ...rich, name }));
       groups = [
@@ -1092,6 +1123,17 @@ export async function EntityView({ entity }: { entity: Entity }) {
     }
 
     case "forage": {
+      const where = await getWhere(refOf(entity));
+      comesFrom = whereRole(where);
+      const sourced =
+        where && comesFrom
+          ? {
+              role: comesFrom,
+              where,
+              entities: new Map((await resolveRefs(whereRefs(where))).map((other) => [other.id, other])),
+            }
+          : null;
+      const showsPlace = sourced !== null && !(sourced.role === "ore" && sourced.where.status === "unknown");
       const planetoids = await resolveRefs(entity.locations);
       const family = inheritsFrom(entity) ? await getEntity("forage", inheritsFrom(entity)!) : null;
       const inherited = (family?.extra ?? [])
@@ -1109,9 +1151,25 @@ export async function EntityView({ entity }: { entity: Entity }) {
         ) : (
           (sownFrom?.node ?? null)
         );
-      if (whereValue === sownFrom?.node) hideSownRows();
+      if (!sourced && whereValue === sownFrom?.node) hideSownRows();
+      const onlyTree =
+        sourced?.role === "wood" && sourced.where.droppedBy.length === 1 ? sourced.where.droppedBy[0] : null;
+      const placed = sourced && sourced.role !== "wood" && sourced.where.places.length > 0 ? sourced : null;
       lead.push(
-        planetoids.length > 0
+        onlyTree && sourced
+          ? t.rich("where.chop", {
+              ...rich,
+              name,
+              article: articleFor(localize(onlyTree.name, locale)),
+              tree: () => <Names list={[onlyTree]} entities={sourced.entities} />,
+            })
+          : placed
+          ? t.rich(placed.role === "tree" ? "where.itemGrows" : "where.itemFound", {
+              ...rich,
+              name,
+              islets: () => <Names list={placed.where.places} entities={placed.entities} />,
+            })
+          : planetoids.length > 0
           ? t.rich("detail.lead.forage", { ...rich, name, places: () => <EntityLinks entities={planetoids} /> })
           : tree
             ? t.rich("detail.lead.forageTree", { ...rich, name, tree: () => <EntityLink entity={tree} /> })
@@ -1123,7 +1181,19 @@ export async function EntityView({ entity }: { entity: Entity }) {
       leadBlock = (
         <FactStrip
           facts={leadFacts([
-            ...(whereValue ? [{ label: s.where, icon: "pin" as const, value: whereValue }] : []),
+            ...(sourced && showsPlace
+              ? [
+                  {
+                    label: t(
+                      sourced.role === "wood" ? "where.comesFrom" : sourced.role === "tree" ? "where.grows" : "where.foundOn",
+                    ),
+                    icon: "pin" as const,
+                    value: <WhereCard {...sourced} />,
+                  },
+                ]
+              : whereValue && !sourced
+                ? [{ label: s.where, icon: "pin" as const, value: whereValue }]
+                : []),
             { label: s.season, icon: "leaf" as const, value: <SeasonWords seasons={entity.seasons} /> },
             ...sellRow(entity.sellPrice),
           ])}
@@ -1142,7 +1212,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
         {
           title: s.availability,
           rows: [
-            ...(planetoids.length > 0 ? [{ label: s.where, value: <EntityLinks entities={planetoids} /> }] : []),
+            ...(planetoids.length > 0 && !sourced
+              ? [{ label: s.where, value: <EntityLinks entities={planetoids} /> }]
+              : []),
             { label: s.season, value: <SeasonWords seasons={entity.seasons} /> },
             ...added.map((row) =>
               row.eng === FORAGE_TYPE_ROW
@@ -1154,7 +1226,63 @@ export async function EntityView({ entity }: { entity: Entity }) {
           ],
         },
       ];
-      if (planetoids.length > 0) {
+      if (sourced) {
+        hiddenRows.add(WHERE_ROW[sourced.role]);
+        const deposits = ownMentions.find((mention) => mention.section.id === DEPOSITS_SECTION)?.section.columns ?? [];
+        sections.push({
+          id: "where",
+          title: sourced.role === "ore" ? s.whereTitle : t("where.grows"),
+          tone: "gallery",
+          body:
+            sourced.role === "wood" ? (
+              <TreeRows {...sourced} />
+            ) : sourced.role === "tree" ? (
+              <GrowsHere {...sourced} />
+            ) : (
+              <MinedHere
+                {...sourced}
+                labels={{
+                  deposit: columnLabel(deposits, "deposit", locale as Locale),
+                  chance: columnLabel(deposits, "chance", locale as Locale),
+                  times: columnLabel(deposits, "times", locale as Locale),
+                }}
+              />
+            ),
+        });
+        if (sourced.role === "tree") {
+          sections.push({ id: "drops", title: t("where.drops"), tone: "gallery", body: <DropRows {...sourced} /> });
+          const growth = ownMentions.find(
+            (mention) => mention.key === GROWTH_TABLE && mention.section.id === "trees",
+          );
+          const seeds = await resolveRefs(
+            rowRefs(growth?.rows ?? []).map((id) => ({ kind: id.split(".")[0] as Entity["kind"], id })),
+          );
+          const cells: ItemsContext = {
+            lookup: (id) => seeds.find((other) => other.id === id),
+            locale: locale as Locale,
+            number: new Intl.NumberFormat(HTML_LANG[locale as Locale]),
+          };
+          const stageRows = ["seed", "stages"].flatMap((key) => {
+            const list = (growth?.rows ?? []).flatMap((row) => rowItems(row, key));
+            return growth && list.length > 0
+              ? [
+                  {
+                    label: columnLabel(growth.section.columns, key, locale as Locale),
+                    value: <Items list={list} ctx={cells} />,
+                  },
+                ]
+              : [];
+          });
+          if (growth && stageRows.length > 0) {
+            sections.push({
+              id: `data-${GROWTH_TABLE}`,
+              title: localize(growth.title, locale),
+              tone: "gallery",
+              body: <FactTable rows={stageRows} />,
+            });
+          }
+        }
+      } else if (planetoids.length > 0) {
         sections.push({
           id: "where",
           title: s.whereTitle,
@@ -1615,11 +1743,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
         resolveRefs(withRowRefs(entity.specialties, zoneEntry?.specialties)),
       ]);
       const type = t(`isletType.${entity.type}`);
-      const voyage = (chunks: ReactNode) => (
-        <Link href="/tools/starsea-voyage" className="link">
-          {chunks}
-        </Link>
-      );
       if (entity.icon) {
         infoArt = (
           // eslint-disable-next-line @next/next/no-img-element
@@ -1642,8 +1765,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
               neighbor: () => <EntityLink entity={neighbor} />,
             })
           : t.rich(`detail.lead.islet.${entity.type}`, { ...rich, name }),
-        t.rich("detail.lead.isletVoyage", { tool: t("voyage.title"), link: voyage }),
       );
+      if (entity.zone && zoneEntry && entity.type !== "encounter") {
+        leadBlock = <ShowOnMap href={isletMapHref(entity.zone.section, entity.slug)} />;
+      }
       groups = [
         {
           title: s.details,
@@ -2326,8 +2451,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const onIslets = linked("onIslets");
   const namesIslets = entity.kind === "critter";
   const infoboxEnglish = new Set((entity.extra ?? []).map((row) => row.label.eng ?? ""));
+  if (comesFrom) shown = shown.filter((relation) => relation !== "onIslets");
   const mentions = ownMentions
     .filter((mention) => !REPEATED_ON_ENTRY.has(mention.key))
+    .filter(
+      (mention) =>
+        !comesFrom ||
+        (mention.key !== "islets" && !WHERE_SECTIONS.has(`${mention.key}/${mention.section.id}`)),
+    )
     .filter((mention) => {
       const twins = INFOBOX_TWINS[`${mention.key}/${mention.section.id}`];
       return !twins || !twins.every((label) => infoboxEnglish.has(label));
@@ -2497,24 +2628,38 @@ export async function EntityView({ entity }: { entity: Entity }) {
           title: t("bondQuests.title"),
           tone: "neighbors",
           body: (
-            <DataParts
-              mentions={parts}
-              ctx={ctx}
-              more={() => t("data.seeTable")}
-              intro={
-                <p className="mb-2 max-w-measure text-small text-muted">
-                  {t("bondQuests.intro", { name })}
-                  {tables.has("neighbor-homes") && (
-                    <>
-                      {" "}
-                      <a href="#data-neighbor-homes" className="link">
-                        {t("bondQuests.homes")}
-                      </a>
-                    </>
-                  )}
+            <>
+              <DataParts
+                mentions={parts}
+                ctx={ctx}
+                more={() => t("data.seeTable")}
+                intro={
+                  <p className="mb-2 max-w-measure text-small text-muted">
+                    {t("bondQuests.intro", { name })}
+                    {tables.has("neighbor-homes") && (
+                      <>
+                        {" "}
+                        <a href="#data-neighbor-homes" className="link">
+                          {t("bondQuests.homes")}
+                        </a>
+                      </>
+                    )}
+                  </p>
+                }
+              />
+              {comesForMeals(entity.id) && (
+                <p className="mt-3 max-w-measure text-small">
+                  {t.rich("bondQuests.sharedMeal", {
+                    name,
+                    link: (chunks: ReactNode) => (
+                      <Link href={SHARED_MEALS_HREF} className="link">
+                        {chunks}
+                      </Link>
+                    ),
+                  })}
                 </p>
-              }
-            />
+              )}
+            </>
           ),
         });
         continue;

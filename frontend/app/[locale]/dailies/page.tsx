@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { DailyFootprints } from "@/app/components/daily/DailyFootprints";
 import { DailyTracker } from "@/app/components/daily/DailyTracker";
+import { DailyTrackerWithEvents } from "@/app/components/daily/DailyTrackerWithEvents";
 import { StarDashLadder } from "@/app/components/daily/StarDashLadder";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
@@ -33,7 +34,9 @@ async function DailiesPage() {
         actions={<SharePage title={t("daily.title")} />}
       />
       <PageBody>
-        <DailyTracker />
+        <Suspense fallback={<DailyTracker />}>
+          <DailyTrackerWithEvents />
+        </Suspense>
         <Suspense fallback={null}>
           <DailyFootprints />
         </Suspense>

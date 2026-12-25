@@ -162,6 +162,7 @@ describe("reading recipes", () => {
       href: "/furniture/harvest-chair",
       icon: "https://cdn.example/10.webp",
       makes: 1,
+      output: CHAIR.id,
       parts: [
         { key: WOOD.id, qty: 5 },
         { key: STONE.id, qty: 2 },

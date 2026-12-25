@@ -3,6 +3,7 @@ import type { DataCell, DataItem, DataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { extraCreatureClasses } from "@/lib/ingredient-classes";
 import { ingredientClasses } from "@/lib/creature-class";
+import { groupArt, ingredientPicture, type PartArt } from "@/lib/ingredient-art";
 import { gradeOfGroups, gradeOfName, gradeOfNeed, type FinderGrade } from "@/lib/finder-grade";
 import { ingredientGroups } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
@@ -37,7 +38,7 @@ export interface FinderIngredient {
   icon?: string;
   groups?: string[];
   grade?: FinderGrade;
-  art?: { id: string; kind: EntityKind; icon?: string; category?: string };
+  art?: PartArt;
 }
 
 export const INGREDIENT_SECTIONS = [
@@ -259,6 +260,7 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderIndex {
   }
   const prices = dishPrices(input.cooking);
   const facts = dishFacts(input.cooking);
+  const groupPictures = groupArt(input.entities);
   const ingredients = new Map<string, FinderIngredient>();
   const uses = new Map<string, number>();
   const groupCache = new Map<string, string[]>();
@@ -301,7 +303,15 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderIndex {
     const entity = named.get(plain);
     if (entity) return countEntity(entity, mode);
     const grade = gradeOfName(english);
-    return count(`name:${plain}`, mode, () => ({ name: shown, ...(grade ? { grade } : {}) }));
+    return count(`name:${plain}`, mode, () => {
+      const art = ingredientPicture(english, named, groupPictures);
+      return {
+        name: shown,
+        ...(art?.icon ? { icon: art.icon } : {}),
+        ...(grade ? { grade } : {}),
+        ...(art ? { art } : {}),
+      };
+    });
   };
 
   const members = new Map<string, Entity[]>();

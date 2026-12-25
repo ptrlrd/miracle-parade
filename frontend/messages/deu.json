@@ -1289,7 +1289,6 @@
         "other": "<b>{name}</b> ist eine Sterneninsel im Sternenmeer."
       },
       "isletEncounter": "<b>{name}</b> ist eine Sterneninsel der Begegnung im Sternenmeer, auf der du <neighbor></neighbor> triffst.",
-      "isletVoyage": "Plane deine Fahrt dorthin mit dem Guide „<link>{tool}</link>“.",
       "sells": "Verkaufspreis: {price} {currency}.",
       "set": "Gehört zum Set „{set}“.",
       "lives": "{count, plural, one {# Lebewesen oder sammelbarer Gegenstand ist} other {# Lebewesen und sammelbare Gegenstände sind}} dort erfasst.",
@@ -1989,41 +1988,19 @@
       "unavailable": "Erinnerungen sind gerade nicht verfügbar."
     },
     "tasks": {
-      "water": {
-        "title": "Feldfrüchte und Blumen gießen",
-        "hint": "Tägliches Gießen lässt Feldfrüchte wachsen und gibt Blumen die Chance, sich zu kreuzen."
-      },
       "glenn": {
-        "title": "Bei Glenns Glänzende Güter vorbeischauen",
-        "hint": "Sieh dir das heutige Sortiment an und verkaufe überzählige Fänge."
+        "title": "Bei Glenns Glänzende Güter vorbeischauen"
+      },
+      "water": {
+        "title": "Feldfrüchte und Blumen gießen"
       },
       "diy": {
         "title": "Tägliche Werkbank-Bitte von Glenn",
         "hint": "Seine tägliche Herstellungsbitte."
       },
-      "stardash": {
-        "title": "StarDash",
-        "hint": "Auf deinem Handy."
-      },
-      "neighbors": {
-        "title": "Mit deinen Nachbarn reden",
-        "hint": "Plaudere und verschenke etwas, um eure Vertrautheit zu erhöhen."
-      },
-      "mors": {
-        "title": "Mors' tägliches Wissensquiz",
-        "hint": "Sobald deine Omni-Galerie gebaut ist."
-      },
-      "footprints": {
-        "title": "Fußspuren-Handbuch",
-        "hint": "Schließe die heutigen Fußspuren-Aufgaben ab."
-      },
       "pass": {
         "title": "Tägliche Luca-Knospen abholen",
         "hint": "Falls du die Planetenpflege-Monatskarte hast."
-      },
-      "market": {
-        "title": "Gefragte Feldfrüchte prüfen",
-        "hint": "Im Galaktischen Basar."
       }
     },
     "footprints": {
@@ -3033,7 +3010,8 @@
   "bondQuests": {
     "title": "Vertrautheitsaufträge und Bitten",
     "intro": "Jede Vertrautheitsstufe öffnet sich nach einem Vertrautheitsauftrag, und das hier sind die Dinge, die {name} unterwegs von dir haben oder erledigt sehen möchte. Die Daten sagen nicht, welche Bitte zu welcher Stufe gehört.",
-    "homes": "Die Möbel für die Homi-Dekor-Bitten stehen weiter unten."
+    "homes": "Die Möbel für die Homi-Dekor-Bitten stehen weiter unten.",
+    "sharedMeal": "Sobald {name} auf deinem Planeten wohnt, könnt ihr bei dir zu Hause <link>gemeinsam essen</link>. Das bringt +1 Vertrautheit und ein Geschenk."
   },
   "profit": {
     "dough": "Moneten",
@@ -4404,6 +4382,7 @@
     "sizes": "Größen der Lebewesen, sortiert",
     "sizesLead": "Jedes Lebewesen vom größten zum kleinsten. Jeder Balken reicht von der kleinsten bis zur größten Größe, die dieses Lebewesen haben kann, in Zentimetern.",
     "omni": "Omni-Gallery-Ausstellungen",
+    "omniTriangle": "Ein gelbes Dreieck auf einem Fang bei Glenns Glänzende Güter bedeutet, dass du diese Art noch nicht an Mors gespendet hast. Es verschwindet, sobald du das tust, und verkaufen kannst du den Fang so oder so.",
     "omnidex": "Omnidex-Ränge und -Belohnungen",
     "drops": "Was Vorkommen, Bäume und der Boden geben",
     "dropsNote": "Wie oft ein Drop kommt, ist, wie oft ein einzelnes Vorkommen diesen Gegenstand geben kann. Jede Seite für einen Drop listet die Vorkommen und Bäume auf, die ihn geben.",
@@ -4534,8 +4513,7 @@
       "prompt": "Was hast du vor?",
       "idle": "Wähle eine Tätigkeit, um zu sehen, wen du mitnimmst",
       "empty": "Für {skill} ist noch kein Nachbar bewertet.",
-      "compare": "Alle Nachbarn und Galaxien vergleichen: Nachbar-Planer",
-      "giftLead": "Suchst du ein Geschenk? Öffne den Geschenkfinder"
+      "compare": "Alle Nachbarn und Galaxien vergleichen: Nachbar-Planer"
     },
     "starCount": "{count, plural, one {# Stern} other {# Sterne}}"
   },

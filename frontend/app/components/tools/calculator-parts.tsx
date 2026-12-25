@@ -7,8 +7,10 @@ import { cn } from "@/lib/cn";
 
 const WRITE_DELAY_MS = 300;
 const COPIED_MS = 2000;
-const ROUND_BUTTON =
-  "inline-flex size-11 flex-none cursor-pointer sm:size-10 items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-55";
+const STEP_BUTTON =
+  "inline-flex flex-none cursor-pointer items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-55";
+const ROUND_BUTTON = `${STEP_BUTTON} size-11 sm:size-10`;
+const TOUCH_BUTTON = `${STEP_BUTTON} size-11`;
 
 function subscribeHistory(onChange: () => void): () => void {
   window.addEventListener("popstate", onChange);
@@ -56,24 +58,29 @@ export function useAddressState<T>(
 
 export function QuantityStepper({
   value,
+  min = 1,
   max,
   onChange,
   labels,
+  touch = false,
 }: {
   value: number;
+  min?: number;
   max: number;
   onChange: (value: number) => void;
   labels: { less: string; more: string; amount: string };
+  touch?: boolean;
 }) {
+  const button = touch ? TOUCH_BUTTON : ROUND_BUTTON;
   const [draft, setDraft] = useState<string | null>(null);
   return (
     <span className="inline-flex items-center gap-1.5">
       <button
         type="button"
         aria-label={labels.less}
-        disabled={value <= 1}
+        disabled={value <= min}
         onClick={() => onChange(value - 1)}
-        className={ROUND_BUTTON}
+        className={button}
       >
         <Minus aria-hidden className="size-4" strokeWidth={3} />
       </button>
@@ -90,17 +97,20 @@ export function QuantityStepper({
           const typed = event.target.value.replace(/\D/g, "").slice(0, String(max).length);
           setDraft(typed);
           const amount = Number(typed);
-          if (typed && amount >= 1) onChange(Math.min(max, amount));
+          if (typed && amount >= min) onChange(Math.min(max, amount));
         }}
         onBlur={() => setDraft(null)}
-        className="h-10 w-16 min-w-0 rounded-ctl border border-line-strong bg-paper px-1 text-center text-base font-extrabold text-ink tabular-nums hover:border-line-strong"
+        className={cn(
+          "w-16 min-w-0 rounded-ctl border border-line-strong bg-paper px-1 text-center text-base font-extrabold text-ink tabular-nums hover:border-line-strong",
+          touch ? "h-11" : "h-10",
+        )}
       />
       <button
         type="button"
         aria-label={labels.more}
         disabled={value >= max}
         onClick={() => onChange(value + 1)}
-        className={ROUND_BUTTON}
+        className={button}
       >
         <Plus aria-hidden className="size-4" strokeWidth={3} />
       </button>

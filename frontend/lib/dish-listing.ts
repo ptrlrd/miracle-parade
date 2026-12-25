@@ -1,7 +1,8 @@
 import type { Locale } from "@/i18n/locales";
-import { buildLevelDishes, plainClass, type PartArt } from "@/lib/chef-levels";
+import { buildLevelDishes } from "@/lib/chef-levels";
 import { classHref, ingredientClasses } from "@/lib/creature-class";
 import { entityHref } from "@/lib/entity-links";
+import { plainClass, type PartArt } from "@/lib/ingredient-art";
 import { localize } from "@/lib/localize";
 import { normalizeQuery } from "@/lib/search-index";
 import { shortKey } from "@/lib/profit";

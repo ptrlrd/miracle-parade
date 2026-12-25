@@ -603,6 +603,9 @@ export interface SearchResult {
   art: ArtSource;
   category?: string;
   icon?: string;
+  drops?: string[];
+  from?: string[];
+  fromKinds?: number;
 }
 
 export interface SearchGroup {

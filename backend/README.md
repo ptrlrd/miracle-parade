@@ -98,6 +98,7 @@ Public, no sign-in, released entries only:
 | `GET /api/{kind}/{slug}` | one entry; 301 to the new slug if it moved |
 | `GET /api/entities?ids=a,b` | resolve refs |
 | `GET /api/{kind}/{id}/backlinks` | what references an entry |
+| `GET /api/{kind}/{id}/where` | the trees, deposits, islets and planets a gathered thing comes from |
 | `GET /api/search?q=&lang=&limit=` | grouped search |
 | `GET /api/updates?limit=` | changelog |
 | `GET /api/slugs` | every public detail slug per section, and old slug -> new slug |

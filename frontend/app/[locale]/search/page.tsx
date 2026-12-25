@@ -6,6 +6,7 @@ import { tableHref } from "@/lib/table-href";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { Search } from "lucide-react";
 import { ArtMark } from "@/app/components/icons/ArtMark";
+import { SourceLine } from "@/app/components/search/SourceLine";
 import { SectionArt } from "@/app/components/shell/SectionArt";
 import { Badge, Button, IconTile, LeafHeading } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -147,6 +148,9 @@ async function Results({ searchParams }: Props) {
             {t("shell.searchNoResults")} “{shownQuery}”
           </p>
           <p className="mt-1 text-small">{t("shell.searchNoResultsHint")}</p>
+          <Link href="/gallery?type=wild" className="link inline-flex min-h-11 items-center text-small font-bold">
+            {t("where.browseAll")}
+          </Link>
         </div>
       )}
       {pageHits}
@@ -176,6 +180,7 @@ async function Results({ searchParams }: Props) {
                           : t("shell.searchMatchNo", { value: result.catalogNo })}
                       </span>
                     )}
+                    <SourceLine result={result} className="block text-fine font-bold text-muted" />
                     {result.description && (
                       <span className="mt-0.5 line-clamp-2 text-fine text-muted">{result.description}</span>
                     )}

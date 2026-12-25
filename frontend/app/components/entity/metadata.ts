@@ -362,13 +362,16 @@ function dishIngredients(entity: Recipe, locale: Locale): string {
   return localize(
     entity.extra?.find((row) => row.label.eng === DISH_LABELS[0])?.value,
     locale,
-  );
+  ).trim();
 }
 
-async function dishDescription(entity: Recipe, name: string, locale: Locale): Promise<string> {
+export async function dishDescription(entity: Recipe, name: string, locale: Locale): Promise<string> {
   const t = await getTranslations();
+  const ingredients = dishIngredients(entity, locale);
   return [
-    t("dish.metaLead", { name, ingredients: dishIngredients(entity, locale) }),
+    ingredients
+      ? t("dish.metaLead", { name, ingredients })
+      : t.markup("detail.lead.dishPlain", { ...plain, name }),
     ...(entity.dish ? await dishMetaSentences(entity.dish, locale) : []),
   ].join(IDEOGRAPHIC_STOP.has(locale) ? "" : " ");
 }

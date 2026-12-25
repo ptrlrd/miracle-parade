@@ -137,3 +137,49 @@ describe("names matched whatever the spaces, hyphens, apostrophes and accents", 
     expect(found("ve")).not.toContain("Channel Catfish");
   });
 });
+
+describe("a wood and the tree it comes from", () => {
+  const plant = (id: string, slug: string, name: string, more: Partial<IndexEntry> = {}): IndexEntry => ({
+    id: `forage.${id}`,
+    kind: "forage",
+    slug,
+    name,
+    catalogNo: Number(id),
+    ...more,
+  });
+  const woods = prepareIndex([
+    plant("1", "resin", "Resin", { description: "Smells of welcoming pine wood." }),
+    plant("432", "welcoming-pine", "Welcoming Pine", { drops: ["Frostpine Wood"] }),
+    plant("774", "frostpine-wood", "Frostpine Wood", {
+      from: ["Welcoming Pine"],
+      description: "Golden wood with a scent of pine resin.",
+    }),
+    plant("758", "broken-wood", "Broken Wood", { fromKinds: 11 }),
+    plant("775", "holz", "Tannenholz", { alt: "Fir Wood", from: ["Tanne"], fromAlt: ["Fir"] }),
+    plant("776", "matsu", "雪松の木材", { alt: "Snow Wood", from: ["迎客松"], fromAlt: ["Greeting Pine"] }),
+  ]);
+  const hits = (query: string) => searchIndex(woods, query, 9).flatMap((group) => group.results);
+  const slugs = (query: string) => hits(query).map((hit) => hit.slug);
+
+  it("is found by the tree's name, above descriptions and below the tree", () => {
+    expect(slugs("welcoming pine wood")).toEqual(["frostpine-wood", "resin"]);
+    expect(slugs("welcoming pine")).toEqual(["welcoming-pine", "frostpine-wood", "resin"]);
+  });
+
+  it("is found in the page's language and in English", () => {
+    expect(slugs("tanne")).toContain("holz");
+    expect(slugs("greeting pine")).toEqual(["matsu"]);
+    expect(slugs("迎客松")).toEqual(["matsu"]);
+  });
+
+  it("needs a word of the tree, and is not matched by half a word", () => {
+    expect(slugs("coming")).not.toContain("frostpine-wood");
+    expect(slugs("metal wood")).toEqual([]);
+  });
+
+  it("carries the second line of each result", () => {
+    expect(hits("welcoming pine")[0].drops).toEqual(["Frostpine Wood"]);
+    expect(hits("frostpine")[0].from).toEqual(["Welcoming Pine"]);
+    expect(hits("broken")[0].fromKinds).toBe(11);
+  });
+});

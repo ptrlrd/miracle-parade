@@ -1289,7 +1289,6 @@
         "other": "<b>{name}</b> là một Đảo Sao trên Biển Sao."
       },
       "isletEncounter": "<b>{name}</b> là một Đảo Sao Cơ Duyên trên Biển Sao, nơi bạn gặp <neighbor></neighbor>.",
-      "isletVoyage": "Lên kế hoạch cho chuyến đi tới đó với hướng dẫn <link>{tool}</link>.",
       "sells": "Bán được {price} {currency}.",
       "set": "Thuộc bộ {set}.",
       "lives": "{count, plural, other {# sinh vật và vật thu thập}} được ghi nhận ở đó.",
@@ -1989,41 +1988,19 @@
       "unavailable": "Hiện chưa dùng được nhắc nhở."
     },
     "tasks": {
-      "water": {
-        "title": "Tưới cây trồng và hoa",
-        "hint": "Tưới mỗi ngày giúp cây trồng lớn lên và cho hoa cơ hội lai giống."
-      },
       "glenn": {
-        "title": "Ghé Tiệm Của Glenn",
-        "hint": "Xem hàng hôm nay và bán những thứ bắt được còn dư."
+        "title": "Ghé Tiệm Của Glenn"
+      },
+      "water": {
+        "title": "Tưới cây trồng và hoa"
       },
       "diy": {
         "title": "DIY hằng ngày cho Glenn",
         "hint": "Yêu cầu chế tạo hằng ngày của anh ấy."
       },
-      "stardash": {
-        "title": "Đơn Hàng Sao",
-        "hint": "Trên Điện Thoại của bạn."
-      },
-      "neighbors": {
-        "title": "Trò chuyện với hàng xóm",
-        "hint": "Trò chuyện và tặng quà để tăng Độ Thân Thiết."
-      },
-      "mors": {
-        "title": "Hỏi đáp kiến thức hằng ngày của Mors",
-        "hint": "Sau khi Vạn Tượng Hội Quán của bạn được xây xong."
-      },
-      "footprints": {
-        "title": "Sổ Dấu Chân",
-        "hint": "Hoàn thành các nhiệm vụ Dấu Chân hôm nay."
-      },
       "pass": {
         "title": "Nhận Mầm Luca hằng ngày",
         "hint": "Nếu bạn có Thẻ Tháng Ươm Sao."
-      },
-      "market": {
-        "title": "Xem bảng thu mua cây trồng",
-        "hint": "Tại Chợ Phiên Ngân Hà."
       }
     },
     "footprints": {
@@ -3033,7 +3010,8 @@
   "bondQuests": {
     "title": "Nhiệm Vụ Độ Thân Thiết và yêu cầu",
     "intro": "Mỗi cấp Độ Thiện Cảm mở ra sau một nhiệm vụ câu chuyện Nhiệm Vụ Độ Thân Thiết, và đây là những thứ {name} nhờ bạn mang tới hoặc làm dọc đường. Dữ liệu không cho biết yêu cầu nào thuộc cấp nào.",
-    "homes": "Nội thất cho các yêu cầu Trang Trí Homi của họ được liệt kê ở phía dưới."
+    "homes": "Nội thất cho các yêu cầu Trang Trí Homi của họ được liệt kê ở phía dưới.",
+    "sharedMeal": "Khi {name} đã sống trên hành tinh của bạn, bạn có thể <link>tụ họp ăn uống</link> tại nhà để nhận +1 Độ Thân Thiết và một món quà."
   },
   "profit": {
     "dough": "Xu",
@@ -4404,6 +4382,7 @@
     "sizes": "Kích thước sinh vật, xếp hạng",
     "sizesLead": "Mọi sinh vật từ lớn nhất đến nhỏ nhất. Mỗi thanh chạy từ kích thước nhỏ nhất đến lớn nhất mà sinh vật đó có thể có, tính bằng centimet.",
     "omni": "Triển lãm Vạn Tượng Hội Quán",
+    "omniTriangle": "Hình tam giác màu vàng trên sinh vật ở Tiệm Của Glenn có nghĩa là bạn chưa góp tặng loài đó cho Mors. Nó biến mất khi bạn góp tặng, và dù thế nào bạn vẫn bán được.",
     "omnidex": "Hạng và phần thưởng Bộ Sưu Tập",
     "drops": "Mỏ, cây và mặt đất cho gì",
     "dropsNote": "Số lần rơi là số lần một mỏ có thể cho vật phẩm đó. Mỗi trang của một vật rơi liệt kê các mỏ và cây cho nó.",
@@ -4534,8 +4513,7 @@
       "prompt": "Bạn định làm gì?",
       "idle": "Chọn một hoạt động để xem nên dẫn ai đi",
       "empty": "Chưa có hàng xóm nào được đánh giá về {skill}.",
-      "compare": "So sánh mọi hàng xóm và thiên hà: Kế hoạch hàng xóm",
-      "giftLead": "Đang tìm quà? Mở Tìm quà tặng"
+      "compare": "So sánh mọi hàng xóm và thiên hà: Kế hoạch hàng xóm"
     },
     "starCount": "{count, plural, other {# sao}}"
   },

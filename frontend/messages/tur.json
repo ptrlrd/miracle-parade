@@ -1289,7 +1289,6 @@
         "other": "<b>{name}</b>, Yıldız Denizi'nde bir adacıktır."
       },
       "isletEncounter": "<b>{name}</b>, Yıldız Denizi'nde bir karşılaşma adacığıdır; burada karşılaşacağın komşu: <neighbor></neighbor>.",
-      "isletVoyage": "Oraya yapacağın yolculuğu <link>{tool}</link> rehberiyle planla.",
       "sells": "Satış fiyatı: {price} {currency}.",
       "set": "{set} setine aittir.",
       "lives": "Orada kayıtlı {count, plural, one {# canlı veya toplanan malzeme} other {# canlı ve toplanan malzeme}} var.",
@@ -1989,41 +1988,19 @@
       "unavailable": "Hatırlatıcılar şu anda kullanılamıyor."
     },
     "tasks": {
-      "water": {
-        "title": "Mahsullerini ve çiçeklerini sula",
-        "hint": "Her gün sulamak mahsulleri büyütür ve çiçeklere melezlenme şansı verir."
-      },
       "glenn": {
-        "title": "Glenn'in Dükkanı'na uğra",
-        "hint": "Bugünün ürünlerine bak ve fazladan yakaladıklarını sat."
+        "title": "Glenn'in Dükkanı'na uğra"
+      },
+      "water": {
+        "title": "Mahsullerini ve çiçeklerini sula"
       },
       "diy": {
         "title": "Glenn için Günlük Zanaat",
         "hint": "Onun günlük üretim isteği."
       },
-      "stardash": {
-        "title": "Yıldız Gurme",
-        "hint": "Telefonunda."
-      },
-      "neighbors": {
-        "title": "Komşularınla konuş",
-        "hint": "Sohbet et ve Yakınlığını artırmak için bir hediye ver."
-      },
-      "mors": {
-        "title": "Mors'un günlük Bilgi Yarışması",
-        "hint": "Evrensel Galeri inşa edildikten sonra."
-      },
-      "footprints": {
-        "title": "Ayak İzi Güncesi",
-        "hint": "Bugünün Ayak İzi görevlerini bitir."
-      },
       "pass": {
         "title": "Günlük Luca Filizlerini al",
         "hint": "Kozmik Bahçıvan Aylık Kartın varsa."
-      },
-      "market": {
-        "title": "Talep Gören Mahsuller panosuna bak",
-        "hint": "Galaktik Çarşı'da."
       }
     },
     "footprints": {
@@ -3033,7 +3010,8 @@
   "bondQuests": {
     "title": "Yakınlık Notları ve istekler",
     "intro": "Her Yakınlık seviyesi bir Yakınlık Notu hikâye görevi tamamlanınca açılır; {name}'in yol boyunca senden getirmeni ya da yapmanı istediği şeyler bunlar. Hangi isteğin hangi seviyeye ait olduğu bilinmiyor.",
-    "homes": "Komşu Dizayn istekleri için gereken mobilyalar aşağıda listelenir."
+    "homes": "Komşu Dizayn istekleri için gereken mobilyalar aşağıda listelenir.",
+    "sharedMeal": "{name} gezegeninde yaşamaya başlayınca evinde <link>birlikte yemek</link> yiyebilirsin; +1 Yakınlık ve bir hediye kazanırsın."
   },
   "profit": {
     "dough": "Jeton",
@@ -4404,6 +4382,7 @@
     "sizes": "Canlı boyutları, sıralı",
     "sizesLead": "Her canlı, en büyükten en küçüğe. Her çubuk, o canlının sahip olabileceği en küçük boyuttan en büyüğe kadar santimetre cinsinden uzanır.",
     "omni": "Omni Gallery sergileri",
+    "omniTriangle": "Glenn'in Dükkanında bir avın üzerindeki sarı üçgen, o türü henüz Mors'a bağışlamadığın anlamına gelir. Bağışladığında kaybolur ve avı her durumda satabilirsin.",
     "omnidex": "Keşif Günlüğü dereceleri ve ödülleri",
     "drops": "Birikintiler, ağaçlar ve yer ne verir",
     "dropsNote": "Düşme sayısı, tek bir birikintinin o eşyayı kaç kez verebileceğidir. Bir düşürme için her sayfa, onu veren birikintileri ve ağaçları listeler.",
@@ -4534,8 +4513,7 @@
       "prompt": "Ne yapacaksın?",
       "idle": "Kimi götüreceğini görmek için bir etkinlik seç",
       "empty": "{skill} için henüz puanlanmış komşu yok.",
-      "compare": "Tüm komşuları ve galaksileri karşılaştır: Komşu Planlayıcı",
-      "giftLead": "Hediye mi arıyorsun? Aç: Hediye bulucu"
+      "compare": "Tüm komşuları ve galaksileri karşılaştır: Komşu Planlayıcı"
     },
     "starCount": "{count, plural, other {# yıldız}}"
   },

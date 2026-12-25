@@ -204,6 +204,7 @@
   --c-ink: var(--ink);
   --c-muted: var(--ink-soft);
   --c-link: var(--ink);
+  --c-link-hover: var(--lantern-wash);
   --c-rule: var(--line);
   --c-rule-strong: var(--line-strong);
   --c-raise: var(--ground-deep);
@@ -468,6 +469,7 @@
     --c-ink: var(--ink);
     --c-muted: var(--ink-soft);
     --c-link: var(--ink);
+    --c-link-hover: var(--lantern-wash);
     --c-rule: var(--line);
     --c-rule-strong: var(--line-strong);
     --c-raise: var(--ground-deep);
@@ -489,6 +491,7 @@
     --c-ink: var(--night-ink);
     --c-muted: var(--night-soft);
     --c-link: var(--night-ink);
+    --c-link-hover: var(--c-hover);
     --c-underline: var(--lantern);
     --c-rule: var(--night-line);
     --c-rule-strong: var(--night-soft);
@@ -508,6 +511,7 @@
     --c-ink: var(--ink);
     --c-muted: var(--ink-soft);
     --c-link: var(--ink);
+    --c-link-hover: var(--lantern-wash);
     --c-rule: var(--line);
     --c-rule-strong: var(--line-strong);
     --c-raise: var(--ground-deep);
@@ -528,6 +532,7 @@
     --c-ink: var(--night-ink);
     --c-muted: var(--night-soft);
     --c-link: var(--night-ink);
+    --c-link-hover: var(--c-hover);
     --c-underline: var(--lantern);
     --c-rule: var(--night-line);
     --c-rule-strong: var(--night-soft);
@@ -852,6 +857,23 @@ body {
   border-width: 2px;
   padding: 0.0625rem 0.625rem;
 }
+.grade-mark {
+  position: absolute;
+  inset-inline-end: -4px;
+  bottom: -3px;
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.grade-mark[data-tier="rare"] {
+  fill: var(--rarity-rare);
+  stroke: var(--rarity-rare-ink);
+}
+.grade-mark[data-tier="stellar"] {
+  fill: var(--rarity-stellar);
+  stroke: var(--rarity-stellar-ink);
+}
 .rarity-chip[data-tier="common"] {
   background: var(--rarity-common);
   color: var(--rarity-common-ink);
@@ -929,7 +951,7 @@ body {
   @media (hover: hover) {
     &:hover {
       text-decoration-color: var(--c-underline, var(--lantern-text));
-      background: var(--lantern-wash);
+      background: var(--c-link-hover);
     }
   }
 }
@@ -939,6 +961,7 @@ body {
   --c-ink: var(--ink);
   --c-muted: var(--ink-soft);
   --c-link: var(--ink);
+  --c-link-hover: var(--lantern-wash);
   --c-rule: var(--line);
   --c-rule-strong: var(--line-strong);
   --c-raise: var(--ground-deep);

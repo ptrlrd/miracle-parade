@@ -1,6 +1,8 @@
+import json
 import logging
 from collections.abc import Callable
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urlsplit
 
@@ -20,6 +22,16 @@ DEFAULT_LOCALE = "eng"
 URLS_PER_REQUEST = 10_000
 
 UNINDEXED_SECTIONS = ("clothing", "items", "furniture-sets", "outfit-sets")
+UNINDEXED_PAGES = ("/images", "/developers/icons", "/minicorner/questions")
+LEFT_OUT_PAGES: dict[str, list[str]] = json.loads(
+    (Path(__file__).parent.parent / "left_out_pages.json").read_text(encoding="utf-8")
+)
+SKIPPED_PATHS = frozenset(
+    [
+        *UNINDEXED_PAGES,
+        *(f"/{section}/{slug}" for section, slugs in LEFT_OUT_PAGES.items() for slug in slugs),
+    ]
+)
 
 Sender = Callable[[dict[str, Any]], int]
 
@@ -35,7 +47,9 @@ def page_urls(site_url: str, locales: list[str], paths: list[str]) -> list[str]:
 
 def is_submittable(path: str) -> bool:
     parts = [part for part in path.split("?")[0].split("/") if part]
-    return not (len(parts) >= 2 and parts[0] in UNINDEXED_SECTIONS)
+    if len(parts) >= 2 and parts[0] in UNINDEXED_SECTIONS:
+        return False
+    return f"/{'/'.join(parts)}" not in SKIPPED_PATHS
 
 
 def changed_paths(session: Session, since: datetime | None, until: datetime) -> list[str]:

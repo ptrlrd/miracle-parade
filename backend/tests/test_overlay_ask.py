@@ -52,7 +52,19 @@ def at(address, token=None):
     return {"X-Real-IP": address, **(bearer(token) if token else {})}
 
 
-def test_the_wait_holds_for_the_player_and_the_address_on_both_routes(anon, login, seeded, model):
+class StoppedClock:
+    def __init__(self):
+        self.now = 1000.0
+
+    def monotonic(self):
+        return self.now
+
+
+def test_the_wait_holds_for_the_player_and_the_address_on_both_routes(
+    anon, login, seeded, model, monkeypatch
+):
+    clock = StoppedClock()
+    monkeypatch.setattr(ask, "time", clock)
     token, member = signed_in_overlay(anon, login)
     member.client.headers["X-Real-IP"] = "203.0.113.9"
     assert put(anon, headers=at("203.0.113.7", token)).status_code == 200
@@ -73,6 +85,11 @@ def test_the_wait_holds_for_the_player_and_the_address_on_both_routes(anon, logi
         assert blocked.json()["wait"] == int(blocked.headers["retry-after"]) == 5
         assert blocked.headers.get("cache-control", "no-store") == "no-store"
     assert len(model.calls) == 2
+
+    clock.now += 4.5
+    assert put(anon, "starlit koi bedtime", headers=at("203.0.113.7")).json()["wait"] == 1
+    clock.now += 0.5
+    assert put(anon, "starlit koi bedtime", headers=at("203.0.113.7")).status_code == 200
 
 
 def test_a_bad_token_is_refused_and_never_treated_as_signed_out(anon, seeded, model):

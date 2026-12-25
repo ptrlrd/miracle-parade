@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Check, Copy, Heart, Images, MessageCircle, Puzzle } from "lucide-react";
@@ -36,25 +36,41 @@ function loadPieceMap(locale: string): Promise<Map<string, IndexEntry>> {
 
 export type PieceIndex = ReadonlyMap<string, IndexEntry>;
 
-export function usePieceIndex(): PieceIndex | null {
+const NO_PIECES: PieceIndex = new Map();
+
+export interface PieceLookup {
+  index: PieceIndex | null;
+  failed: boolean;
+  retry: () => void;
+}
+
+export function usePieceLookup(): PieceLookup {
   const locale = useLocale();
-  const [loaded, setLoaded] = useState<{ locale: string; index: PieceIndex } | null>(null);
+  const [round, setRound] = useState(0);
+  const [loaded, setLoaded] = useState<{ locale: string; round: number; index: PieceIndex | null } | null>(null);
 
   useEffect(() => {
     let current = true;
     loadPieceMap(locale)
       .then((index) => {
-        if (current) setLoaded({ locale, index });
+        if (current) setLoaded({ locale, round, index });
       })
       .catch(() => {
-        if (current) setLoaded({ locale, index: new Map() });
+        if (current) setLoaded({ locale, round, index: null });
       });
     return () => {
       current = false;
     };
-  }, [locale]);
+  }, [locale, round]);
 
-  return loaded?.locale === locale ? loaded.index : null;
+  const retry = useCallback(() => setRound((now) => now + 1), []);
+  const answered = loaded?.locale === locale && loaded.round === round ? loaded : null;
+  return { index: answered?.index ?? null, failed: answered !== null && answered.index === null, retry };
+}
+
+export function usePieceIndex(): PieceIndex | null {
+  const { index, failed } = usePieceLookup();
+  return failed ? NO_PIECES : index;
 }
 
 export function pieceHref(entry: IndexEntry): string {
@@ -149,10 +165,12 @@ export function PieceIcon({
   piece,
   entry,
   size = "sm",
+  lookedUp = true,
 }: {
   piece: BlueprintPiece;
   entry: IndexEntry | undefined;
   size?: "sm" | "md";
+  lookedUp?: boolean;
 }) {
   const t = useTranslations("blueprints");
   return (
@@ -161,7 +179,7 @@ export function PieceIcon({
       <span className="absolute -right-1 -bottom-1 rounded-ctl bg-paper px-1 text-micro leading-4 font-extrabold text-ink tabular-nums ring-2 ring-line">
         {t("qty", { qty: piece.qty })}
       </span>
-      {!entry && <span className="sr-only">{t("unknownPiece")}</span>}
+      {!entry && lookedUp && <span className="sr-only">{t("unknownPiece")}</span>}
     </span>
   );
 }
@@ -169,6 +187,7 @@ export function PieceIcon({
 export function PieceStrip({ pieces, index }: { pieces: readonly BlueprintPiece[]; index: PieceIndex | null }) {
   const t = useTranslations("blueprints");
   const { shown, more } = previewPieces(pieces);
+  const lookedUp = index !== null && index.size > 0;
   if (pieces.length === 0) return null;
   return (
     <ul className="flex flex-wrap gap-x-2 gap-y-2 pr-1 pb-1" aria-label={t("piecesLabel")}>
@@ -176,7 +195,7 @@ export function PieceStrip({ pieces, index }: { pieces: readonly BlueprintPiece[
         const entry = index?.get(piece.ref);
         return (
           <li key={piece.ref}>
-            <PieceIcon piece={piece} entry={entry} />
+            <PieceIcon piece={piece} entry={entry} lookedUp={lookedUp} />
             {entry && (
               <span className="sr-only">
                 {entry.name} {t("qty", { qty: piece.qty })}

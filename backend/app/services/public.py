@@ -30,6 +30,7 @@ from app.kinds import (
 from app.models import Dataset, Entity, SlugHistory, Update
 from app.serialize import public_condition, public_payloads, search_payloads
 from app.services import news as news_service
+from app.services import where
 from app.services.name_index import (
     DESCRIPTION_SCORE_BELOW,
     GRAM_LOCALES,
@@ -404,6 +405,51 @@ def _verified(
     return verified
 
 
+SOURCE_SCORE = 30
+
+
+def _source_match(words: list[str], spaceless: bool, tree: str, wood: str) -> bool:
+    def said(word: str, name: str) -> bool:
+        if spaceless:
+            return word in _compact(name)
+        return any(part.startswith(word) for part in _name_words(name).split())
+
+    return any(said(word, tree) for word in words) and all(
+        said(word, tree) or said(word, wood) for word in words
+    )
+
+
+def _source_hits(session: Session, query: str) -> list[uuid.UUID]:
+    words = _compact_words(query)
+    if not words:
+        return []
+    spaceless = _is_spaceless(query)
+    index = where.index(session)
+    hits = []
+    for key in index.dropped_by:
+        wood = index.entries[key]
+        if wood.kind != "forage" or wood.row_id is None:
+            continue
+        if any(
+            _source_match(words, spaceless, name, wood.name.get(locale) or "")
+            for tree in where.named_trees(index, key)
+            for locale, name in tree.name.items()
+        ):
+            hits.append(wood.row_id)
+    return hits
+
+
+def _with_sources(
+    candidates: dict[str, list[tuple[str, int]]], sources: list[uuid.UUID]
+) -> dict[str, list[tuple[str, int]]]:
+    if not sources:
+        return candidates
+    scores = dict(candidates.get("forage", []))
+    for row_id in sources:
+        scores[str(row_id)] = max(scores.get(str(row_id), 0), SOURCE_SCORE)
+    return {**candidates, "forage": sorted(scores.items(), key=lambda item: -item[1])}
+
+
 def _search_indexed(
     session: Session, query: str, locale: str, per_group: int
 ) -> dict[str, Any] | None:
@@ -416,7 +462,7 @@ def _search_indexed(
     found = name_index.search_kinds(session, words, locale, spaceless, ENTITY_KINDS, wanted)
     if found is None:
         return None
-    candidates = _verified(found, q, locale, words)
+    candidates = _with_sources(_verified(found, q, locale, words), _source_hits(session, query))
     if sum(len(items) for items in candidates.values()) < TYPO_ONLY_BELOW:
         typos = name_index.search_kinds(
             session, words, locale, spaceless, ENTITY_KINDS, wanted, typos=True
@@ -440,6 +486,7 @@ def _search_indexed(
         if ids
         else set()
     )
+    lines = where.index(session)
     winners: list[tuple[str, list[tuple[str, int]]]] = []
     for kind in ENTITY_KINDS:
         hits = [item for item in candidates.get(kind, []) if item[0] in public_ids][:per_group]
@@ -458,7 +505,8 @@ def _search_indexed(
                 {
                     "kind": kind,
                     "results": [
-                        _search_result(payloads[entity_id], locale) for entity_id, _ in hits
+                        _search_result(payloads[entity_id], locale, lines=lines)
+                        for entity_id, _ in hits
                     ],
                     "best": hits[0][1],
                 }
@@ -776,12 +824,15 @@ def search(session: Session, query: str, locale: str, per_group: int = 5) -> dic
     if q:
         pattern = _like(query.strip())
         lookup = _compact_lookup(session, query, locale)
-        in_name = _any_name_like(pattern, lookup)
         by_number = _number_filter(q)
+        lines = where.index(session)
+        sources = [] if by_number else _source_hits(session, query)
+        in_name = _any_name_like(pattern, lookup)
         by_name = or_(
             in_name,
             Entity.description[locale].astext.ilike(pattern, escape="\\"),
             Entity.description[DEFAULT_LOCALE].astext.ilike(pattern, escape="\\"),
+            Entity.id.in_(sources),
         )
         if by_number and by_number[2] == "catalog":
             matching = by_number[0]
@@ -822,6 +873,8 @@ def search(session: Session, query: str, locale: str, per_group: int = 5) -> dic
                     cached.get(entity_id),
                     True,
                 )
+                if entity_id in sources:
+                    score = max(score, SOURCE_SCORE)
                 if score == 0 and prefix and by_number:
                     matched_by[entity_id] = by_number[2]
                     score = ID_PREFIX_SCORE
@@ -842,7 +895,8 @@ def search(session: Session, query: str, locale: str, per_group: int = 5) -> dic
                 {
                     "kind": kind,
                     "results": [
-                        _search_result(payloads[i], locale, matched_by.get(i)) for i, _ in hits
+                        _search_result(payloads[i], locale, matched_by.get(i), lines)
+                        for i, _ in hits
                     ],
                     "best": hits[0][1],
                 }
@@ -856,8 +910,18 @@ def search(session: Session, query: str, locale: str, per_group: int = 5) -> dic
     }
 
 
+def _localized_line(line: dict[str, Any], locale: str) -> dict[str, Any]:
+    return {
+        key: [_localize(name, locale) for name in value] if isinstance(value, list) else value
+        for key, value in line.items()
+    }
+
+
 def _search_result(
-    payload: dict[str, Any], locale: str, matched_by: str | None = None
+    payload: dict[str, Any],
+    locale: str,
+    matched_by: str | None = None,
+    lines: where.Index | None = None,
 ) -> dict[str, Any]:
     art: dict[str, Any] = {"id": payload["id"], "kind": payload["kind"]}
     if payload.get("icon"):
@@ -887,6 +951,8 @@ def _search_result(
         result["sectionSlug"] = payload["sectionSlug"]
     if matched_by:
         result["matchedBy"] = matched_by
+    if lines:
+        result.update(_localized_line(where.search_line(lines, payload["id"]), locale))
     return result
 
 
@@ -916,6 +982,8 @@ def _index_version(session: Session) -> tuple[Any, ...]:
                 func.count(Entity.id),
                 func.max(Entity.updated_at),
                 func.sum(func.extract("epoch", Entity.updated_at)),
+                select(func.count(Dataset.key)).scalar_subquery(),
+                select(func.max(Dataset.updated_at)).scalar_subquery(),
             )
         ).one()
     )
@@ -927,6 +995,7 @@ def _index_rows(session: Session) -> list[dict[str, Any]]:
             select(Entity).where(public_condition()).order_by(Entity.kind, Entity.catalog_no)
         )
     )
+    lines = where.index(session)
     return [
         {
             "id": payload["id"],
@@ -936,6 +1005,7 @@ def _index_rows(session: Session) -> list[dict[str, Any]]:
             "catalogNo": payload["catalogNo"],
             "description": payload["description"],
             "extras": {key: payload[key] for key in INDEX_EXTRAS if payload.get(key)},
+            "line": where.search_line(lines, payload["id"]),
         }
         for payload in public_payloads(session, entities)
     ]
@@ -961,6 +1031,9 @@ def _index_entries(rows: list[dict[str, Any]], locale: str) -> list[dict[str, An
         if description:
             entry["description"] = description
         entry.update(row["extras"])
+        entry.update(_localized_line(row["line"], locale))
+        if locale != DEFAULT_LOCALE and row["line"].get("from"):
+            entry["fromAlt"] = _localized_line(row["line"], DEFAULT_LOCALE)["from"]
         entries.append(entry)
     return entries
 

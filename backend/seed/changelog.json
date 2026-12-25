@@ -4,6 +4,48 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-25",
+        "title": {
+          "eng": "The Neighbor Hangouts guide now covers shared meals, from unlocking them to each Neighbor's gifts, and the Life Guide explains the yellow warning on a catch"
+        },
+        "href": "/guides/neighbor-hangouts#share-a-meal"
+      },
+      {
+        "date": "2026-12-25",
+        "title": {
+          "eng": "You can make a checklist for your blueprint in MiniCorner, tick off pieces as you get them, and see how to get the rest and which materials you need"
+        },
+        "href": "/minicorner/checklist"
+      },
+      {
+        "date": "2026-12-25",
+        "title": {
+          "eng": "See every Neighbor's gifts in one list and tick off who you've gifted today"
+        },
+        "href": "/neighbors?doing=gifting"
+      },
+      {
+        "date": "2026-12-25",
+        "title": {
+          "eng": "The daily tracker now has two groups: what to do before the reset, and what can wait until you like"
+        },
+        "href": "/dailies"
+      },
+      {
+        "date": "2026-12-25",
+        "title": {
+          "eng": "Trees, wood and ore now say which islet they come from, with a link that opens it on the Starsea map"
+        },
+        "href": "/starsea"
+      },
+      {
+        "date": "2026-12-24",
+        "title": {
+          "eng": "Every ingredient in your cooking list now has a picture, a name or a drawing instead of an empty box, and rare and stellar ones carry a small mark"
+        },
+        "href": "/recipes"
+      },
+      {
         "date": "2026-12-24",
         "title": {
           "eng": "You can mark Radiant from the Omnidex cards and table and filter by it, and Right now follows your game server's clock"

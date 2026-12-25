@@ -1,3 +1,4 @@
+import json
 import re
 from pathlib import Path
 
@@ -7,6 +8,8 @@ from sqlalchemy import func, select
 from app.config import get_settings
 from app.models import Entity, SearchSubmission
 from app.services.indexnow import (
+    LEFT_OUT_PAGES,
+    UNINDEXED_PAGES,
     UNINDEXED_SECTIONS,
     changed_paths,
     is_submittable,
@@ -103,10 +106,49 @@ def test_every_locale_is_submitted_for_a_page(db, seeded, monkeypatch):
         assert f"https://miracleparade.com{prefix}/gallery/starlit-koi" in urls
 
 
-def test_left_out_sections_match_the_site():
-    source = Path(__file__).resolve().parents[2] / "frontend" / "lib" / "index-policy.ts"
+def test_left_out_and_utility_pages_are_never_submitted():
+    for path in [
+        "/gallery/red-hind",
+        "/gallery/red-hind/",
+        "/gallery/red-hind?from=search",
+        "/furniture/baridi-woven-round-table",
+        "/images",
+        "/developers/icons",
+        "/minicorner/questions",
+    ]:
+        assert not is_submittable(path), path
+    for path in ["/gallery", "/gallery/stunted-tomato", "/recipes/red-hind", "/developers"]:
+        assert is_submittable(path), path
+
+
+def test_a_changed_left_out_page_is_not_sent(db, seeded, monkeypatch):
+    production(monkeypatch)
+    koi = db.scalar(select(Entity).where(Entity.slug == "starlit-koi"))
+    koi.slug = LEFT_OUT_PAGES["gallery"][0]
+    db.commit()
+    sent = []
+    submit_changes(db, lambda body: sent.append(body) or 200)
+    urls = sent[0]["urlList"]
+    assert any(url.endswith("/furniture/moon-lamp") for url in urls)
+    assert not any(url.endswith(f"/gallery/{koi.slug}") for url in urls)
+
+
+def site_source(name):
+    source = Path(__file__).resolve().parents[2] / "frontend" / "lib" / name
     if not source.exists():
         pytest.skip("the site source is not mounted")
-    block = re.search(r"UNINDEXED_SECTIONS[^=]*=\s*\[(.*?)\]", source.read_text(), re.S)
+    return source.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("name", "ours"),
+    [("UNINDEXED_SECTIONS", UNINDEXED_SECTIONS), ("UNINDEXED_PAGES", UNINDEXED_PAGES)],
+)
+def test_left_out_sections_and_pages_match_the_site(name, ours):
+    block = re.search(rf"{name}[^=]*=\s*\[(.*?)\]", site_source("index-policy.ts"), re.S)
     assert block is not None
-    assert tuple(re.findall(r'"([^"]+)"', block.group(1))) == UNINDEXED_SECTIONS
+    assert tuple(re.findall(r'"([^"]+)"', block.group(1))) == ours
+
+
+def test_the_left_out_list_matches_the_site():
+    assert json.loads(site_source("left-out-pages.json")) == LEFT_OUT_PAGES

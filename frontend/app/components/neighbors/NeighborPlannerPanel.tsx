@@ -118,9 +118,6 @@ export async function NeighborPlannerPanel({
       <Link href="/tools/neighbor-planner" className={TEXT_LINK}>
         {t("picker.compare")}
       </Link>
-      <Link href="/tools/gifts" className={TEXT_LINK}>
-        {t("picker.giftLead")}
-      </Link>
     </div>
   );
   const props = { prompt: t("picker.prompt"), idle: t("picker.idle"), options, after };

@@ -6,6 +6,7 @@ import { BlueprintPicks } from "@/app/components/blueprints/BlueprintPicks";
 import { BlueprintGallery } from "@/app/components/blueprints/BlueprintGallery";
 import { MiniCornerRanks } from "@/app/components/blueprints/MiniCornerRanks";
 import { MiniCornerTabs } from "@/app/components/blueprints/MiniCornerTabs";
+import { YourChecklists } from "@/app/components/blueprints/YourChecklists";
 import { FragmentForward } from "@/app/components/data/FragmentForward";
 import { PageData } from "@/app/components/server/PageData";
 import { buttonClasses } from "@/app/components/ui";
@@ -57,6 +58,7 @@ async function BlueprintsPage() {
       />
       <PageBody>
         <MiniCornerTabs current="blueprint" />
+        <YourChecklists />
         <Suspense fallback={null}>
           <BlueprintPicks />
         </Suspense>
@@ -69,4 +71,4 @@ async function BlueprintsPage() {
   );
 }
 
-export default withMessages(["catchRecords", "tradeBoard"], BlueprintsPage);
+export default withMessages(["catchRecords", "checklists", "tradeBoard"], BlueprintsPage);

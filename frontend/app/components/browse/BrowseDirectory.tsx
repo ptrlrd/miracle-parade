@@ -53,12 +53,14 @@ import { HoverPreview, LinkPreviewContext, useHoverPreview } from "./HoverPrevie
 import { CloseIcon, FilterIcon, SearchIcon } from "./icons";
 import { openSearch } from "@/app/components/search/events";
 import { StarseaLine } from "./StarseaLine";
+import { SwapContext, type SwapView } from "./swap-context";
 import { ViewToggle } from "./ViewToggle";
 import {
   barSelection,
   clearFacet,
   clearFilters,
   CHUNK,
+  defaultState,
   panelFilterCount,
   nextSortForField,
   HOUR_NOW,
@@ -101,6 +103,7 @@ export interface BrowseDirectoryProps {
   below?: ReactNode;
   showcaseOnly?: boolean;
   cook?: { finderUrl: string; open: boolean };
+  swap?: ReactNode;
 }
 
 const MODE_FACET = "type";
@@ -116,15 +119,19 @@ export function BrowseDirectory(props: BrowseDirectoryProps) {
   return <BrowseView {...props} search={search} />;
 }
 
-function writeUrl(query: string) {
-  const { pathname, hash, search } = window.location;
+function withKeptKeys(query: string): string {
   const params = new URLSearchParams(query);
-  const current = new URLSearchParams(search);
+  const current = new URLSearchParams(window.location.search);
   for (const key of KEPT_QUERY_KEYS) {
     const value = current.get(key);
     if (value) params.set(key, value);
   }
-  const kept = params.toString();
+  return params.toString();
+}
+
+function writeUrl(query: string) {
+  const { pathname, hash } = window.location;
+  const kept = withKeptKeys(query);
   window.history.replaceState(null, "", `${pathname}${kept ? `?${kept}` : ""}${hash}`);
 }
 
@@ -138,6 +145,7 @@ function BrowseView({
   below,
   showcaseOnly = false,
   cook,
+  swap,
   search,
 }: BrowseDirectoryProps & { search: string }) {
   const { config } = listing;
@@ -192,7 +200,8 @@ function BrowseView({
       setState(next);
       if (pendingWrite.current) clearTimeout(pendingWrite.current.timer);
       const query = serializeState(next, config);
-      setWritten((list) => (list.at(-1) === query ? list : [...list, query].slice(-12)));
+      const address = withKeptKeys(query);
+      setWritten((list) => (list.at(-1) === address ? list : [...list, address].slice(-12)));
       if (options.defer) {
         pendingWrite.current = { query, timer: setTimeout(flush, URL_WRITE_DELAY) };
       } else {
@@ -225,12 +234,18 @@ function BrowseView({
     if (anyHeld) loadFinder();
   }, [anyHeld, loadFinder]);
   const needsIndex = needsFullList(listing, state, config, tracking || anyHeld || cook !== undefined);
+  const swapped = swap !== undefined;
+  const listHidden = showcaseOnly || swapped;
+  const listed = useMemo(
+    () => (swapped ? { ...defaultState(config), q: state.q } : state),
+    [swapped, config, state],
+  );
   const view = useMemo(
     () =>
       listView(
         listing,
         index,
-        state,
+        listed,
         config,
         lang,
         foundReady ? (id) => id in foundMap : undefined,
@@ -238,7 +253,7 @@ function BrowseView({
         (id) => starMap[id]?.level ?? 0,
         (id) => starMap[id]?.radiant ?? false,
       ),
-    [listing, index, state, config, lang, foundMap, foundReady, clockHour, starMap],
+    [listing, index, listed, config, lang, foundMap, foundReady, clockHour, starMap],
   );
   const { everything, counts, total } = view;
   const picking =
@@ -385,13 +400,14 @@ function BrowseView({
   const sort = config.sorts.find((s) => s.key === state.sort) ?? config.sorts[0];
   const compact = total < FEW_ENTRIES && !state.q.trim();
   const canFilter =
+    !swapped &&
     !compact &&
     (config.facets.length > 0 ||
       Boolean(config.hourFilter) ||
       tracking);
   const empty = matches === 0;
   const filterCount = panelFilterCount(state, config);
-  const filtered = state.q.trim() !== "" || filterCount > 0;
+  const filtered = !swapped && (state.q.trim() !== "" || filterCount > 0);
   const narrowed = matches !== total;
   const plain = (chunks: ReactNode) => chunks;
   const countText = narrowed
@@ -411,6 +427,15 @@ function BrowseView({
 
   const onToggle = (facet: string, value: string) => commit(toggleFacet(state, facet, value));
   const onFound = (value: FoundChoice) => commit(toggleFound(state, value));
+  const swapView = useMemo<SwapView>(
+    () => ({
+      ids: items.map((item) => item.id),
+      onlyFound: state.found === "yes",
+      setOnlyFound: (on) => commit({ ...state, found: on ? "yes" : "all" }),
+      clearQuery: () => commit({ ...state, q: "" }),
+    }),
+    [items, state, commit],
+  );
   const onHour = (hour: HourFilter) => commit(setHour(state, hour));
   const onClearFacet = (facet: string) => commit(clearFacet(state, facet));
   const onClearAll = () => commit(clearFilters(state));
@@ -521,9 +546,17 @@ function BrowseView({
       </div>
       {jump}
       <div className={cn("container-page flex flex-col gap-4 py-5 sm:py-6", SECTION_CLASS[config.segment])}>
-        {showcase}
+        {swapped ? (
+          <SwapContext value={swapView}>
+            <div id={BROWSE_LIST_ANCHOR} className="scroll-mt-28">
+              {swap}
+            </div>
+          </SwapContext>
+        ) : (
+          showcase
+        )}
 
-        {cook && !showcaseOnly && !compact && (
+        {cook && !listHidden && !compact && (
           <CookPanel
             data={finderData.data}
             failed={finderData.failed}
@@ -537,7 +570,7 @@ function BrowseView({
           />
         )}
 
-        {showcaseOnly ? null : compact ? (
+        {listHidden ? null : compact ? (
           <div className="flex justify-end">
             <ViewToggle
               view={state.view}
@@ -591,7 +624,7 @@ function BrowseView({
         </div>
         )}
 
-        {bar && !compact && (
+        {bar && !swapped && !compact && (
           <div onFocusCapture={intent} onPointerDownCapture={intent} className="min-w-0">
             <OmnidexBar
               config={config}
@@ -669,7 +702,7 @@ function BrowseView({
           </ul>
         )}
 
-        {phase === "failed" && (
+        {phase === "failed" && !swapped && (
           <div role="alert" className="panel flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="min-w-0 flex-1 basis-56 font-bold">{bs("loadFailed")}</p>
             <Button variant="secondary" size="sm" onClick={request}>
@@ -678,7 +711,7 @@ function BrowseView({
           </div>
         )}
 
-        {showcaseOnly ? null : empty ? (
+        {listHidden ? null : empty ? (
           <div className="panel flex flex-col items-start gap-2 py-6">
             <h2 className="text-subhead">{bs("emptyTitle")}</h2>
             <p>{cooked ? rf(onlyAmounts ? "cook.noneAmount" : "cook.noneBody") : bs("emptyBody")}</p>

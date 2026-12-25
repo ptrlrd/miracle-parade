@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useId, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Bell, BellOff, Check, Plus, X } from "lucide-react";
+import { Bell, BellOff, ChevronDown, Plus, X } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
 import { Button, buttonClasses, LeafHeading, TextInput } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -10,6 +10,15 @@ import { cn } from "@/lib/cn";
 import { ServerPicker } from "@/app/components/server/ServerPicker";
 import { useResetHour } from "@/app/components/server/server-store";
 import { countdown, secondsUntilReset } from "@/lib/daily-reset";
+import {
+  BEFORE_RESET_TASKS,
+  dailyEventOn,
+  TASK_PAGES,
+  WHENEVER_TASKS,
+  type BuiltInTask,
+  type DailyEvent,
+} from "@/lib/daily-tasks";
+import type { GameEvent } from "@/lib/game-events";
 import {
   addCustomTask,
   customId,
@@ -20,27 +29,9 @@ import {
   toggleTask,
   useDaily,
 } from "./daily-store";
+import { setLaterClosed, useLaterClosed } from "./later-group-store";
+import { TickBox } from "./TickBox";
 import { useResetReminders } from "./use-reset-reminders";
-
-export const DEFAULT_TASKS = [
-  "water",
-  "glenn",
-  "diy",
-  "stardash",
-  "neighbors",
-  "mors",
-  "footprints",
-  "pass",
-  "market",
-] as const;
-
-const TASK_PAGES: Partial<Record<(typeof DEFAULT_TASKS)[number], string>> = {
-  glenn: "/shops/glenns-goods",
-  diy: "/shops/glenns-goods",
-  neighbors: "/neighbors",
-  mors: "/neighbors/mors",
-  market: "/market",
-};
 
 function subscribeSecond(onChange: () => void): () => void {
   const timer = window.setInterval(onChange, 1000);
@@ -104,14 +95,7 @@ function Task({
           onClick={onToggle}
           className="flex min-h-11 w-full cursor-pointer items-center gap-3 text-left after:absolute after:inset-0 after:content-['']"
         >
-          <span
-            className={cn(
-              "flex size-7 flex-none items-center justify-center rounded-ctl border-2",
-              done ? "border-action-press bg-action text-action-ink" : "border-line-strong bg-paper",
-            )}
-          >
-            {done && <Check className="size-4" strokeWidth={3.2} aria-hidden />}
-          </span>
+          <TickBox done={done} />
           <span className={cn("min-w-0 font-bold", done && "text-muted line-through")}>{label}</span>
         </button>
         {hint &&
@@ -138,6 +122,51 @@ function Task({
         </button>
       )}
     </li>
+  );
+}
+
+function BuiltIn({ id, event, done }: { id: BuiltInTask; event: DailyEvent | null; done: readonly string[] }) {
+  const t = useTranslations("daily");
+  const shared = { done: done.includes(id), onToggle: () => toggleTask(id, Date.now()) };
+  if (id === "event") {
+    if (!event) return null;
+    const label = t("tasks.event.title", { event: t(`eventNames.${event.id}`) });
+    return <Task label={label} hint={t("howItWorks")} hintHref={event.href} {...shared} />;
+  }
+  const hint = id === "farm" || id === "restock" ? t("howItWorks") : t(`tasks.${id}.hint`);
+  return <Task label={t(`tasks.${id}.title`)} hint={hint} hintHref={TASK_PAGES[id]} {...shared} />;
+}
+
+function LaterGroup({ count, children }: { count: string; children: ReactNode }) {
+  const t = useTranslations("daily");
+  const closed = useLaterClosed();
+  const id = useId();
+  return (
+    <section className="mt-6">
+      <div className="flex items-center gap-2.5">
+        <h2 className="min-w-0 text-headline text-ink">
+          <button
+            type="button"
+            aria-expanded={!closed}
+            aria-controls={id}
+            onClick={() => setLaterClosed(!closed)}
+            className="flex min-h-11 cursor-pointer items-center gap-2 text-left"
+          >
+            {t("groups.whenever")}
+            <ChevronDown
+              aria-hidden
+              className={cn("size-5 flex-none transition-transform duration-150", closed && "-rotate-90")}
+              strokeWidth={2.4}
+            />
+          </button>
+        </h2>
+        <span className="text-small font-bold text-muted tabular-nums">{count}</span>
+      </div>
+      <div id={id} hidden={closed}>
+        <p className="mb-2 text-small text-muted">{t("groups.wheneverLead")}</p>
+        {children}
+      </div>
+    </section>
   );
 }
 
@@ -172,7 +201,7 @@ function ResetAlerts() {
   );
 }
 
-export function DailyTracker() {
+export function DailyTracker({ events = [], serverNow = 0 }: { events?: readonly GameEvent[]; serverNow?: number }) {
   const t = useTranslations("daily");
   const account = useAccount({ eager: true });
   const signedIn = account.status === "signedIn";
@@ -185,8 +214,10 @@ export function DailyTracker() {
   const resetHour = useResetHour();
   const done = ready ? doneToday(state, now, resetHour) : [];
   const custom = signedIn ? state.custom : [];
-  const ids = [...DEFAULT_TASKS, ...custom.map(customId)];
+  const event = dailyEventOn(events, ready ? now : serverNow);
+  const ids = BEFORE_RESET_TASKS.filter((id) => id !== "event" || event !== null);
   const finished = ids.filter((id) => done.includes(id)).length;
+  const later = WHENEVER_TASKS.filter((id) => done.includes(id)).length;
 
   const add = (event: FormEvent) => {
     event.preventDefault();
@@ -208,31 +239,40 @@ export function DailyTracker() {
             </span>
           </p>
         </div>
-        <ul className="flex flex-col gap-1.5">
-          {DEFAULT_TASKS.map((id) => (
-            <Task
-              key={id}
-              label={t(`tasks.${id}.title`)}
-              hint={t(`tasks.${id}.hint`)}
-              hintHref={id === "footprints" ? "#footprints" : TASK_PAGES[id]}
-              done={done.includes(id)}
-              onToggle={() => toggleTask(id, Date.now())}
-            />
-          ))}
-          {custom.map((task) => (
-            <Task
-              key={task}
-              label={task}
-              done={done.includes(customId(task))}
-              onToggle={() => toggleTask(customId(task), Date.now())}
-              onRemove={() => removeCustomTask(task)}
-              removeLabel={t("remove", { task })}
-            />
-          ))}
-        </ul>
+        <section>
+          <LeafHeading as="h2" title={t("groups.beforeReset")} tone="action" className="mb-1" />
+          <p className="mb-2 text-small text-muted">{t("groups.beforeResetLead")}</p>
+          <ul className="flex flex-col gap-1.5">
+            {ids.map((id) => (
+              <BuiltIn key={id} id={id} event={event} done={done} />
+            ))}
+          </ul>
+        </section>
 
-        <div className="mt-4">
+        <LaterGroup count={ready ? t("groups.count", { done: later, total: WHENEVER_TASKS.length }) : ""}>
+          <ul className="flex flex-col gap-1.5">
+            {WHENEVER_TASKS.map((id) => (
+              <BuiltIn key={id} id={id} event={null} done={done} />
+            ))}
+          </ul>
+        </LaterGroup>
+
+        <div className="mt-6">
           <LeafHeading as="h2" title={t("yoursTitle")} tone="action" className="mb-1" />
+          {custom.length > 0 && (
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {custom.map((task) => (
+                <Task
+                  key={task}
+                  label={task}
+                  done={done.includes(customId(task))}
+                  onToggle={() => toggleTask(customId(task), Date.now())}
+                  onRemove={() => removeCustomTask(task)}
+                  removeLabel={t("remove", { task })}
+                />
+              ))}
+            </ul>
+          )}
           {signedIn ? (
             custom.length >= MAX_CUSTOM ? (
               <p className="mt-1 text-small text-muted">{t("yoursFull", { count: MAX_CUSTOM })}</p>

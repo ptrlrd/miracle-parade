@@ -6,6 +6,8 @@ import { buildTimeSlugs } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
+export const unstable_paramMatching = { slug: "blocking" };
+
 export function generateStaticParams() {
   return buildTimeSlugs("slug");
 }

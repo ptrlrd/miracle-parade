@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 from app.kinds import site_path
 from app.models import Dataset, Entity
 from app.serialize import is_ref, public_condition, public_payloads
-from app.services import datatables
+from app.services import datatables, where
 
 SHARED = json.loads((Path(__file__).parent.parent / "ask_labels.json").read_text(encoding="utf-8"))
 DATES: dict[str, list[str]] = SHARED["dates"]
@@ -25,7 +25,7 @@ TOOLS: list[dict[str, Any]] = json.loads(
 HELLO: dict[str, str] = SHARED["hello"]
 DEFAULT_LOCALE = "eng"
 USED_IN_SHOWN = 12
-SEARCH_VERSION = 2
+SEARCH_VERSION = 3
 GUIDE_PASSAGES = 60
 PASSAGE_MIN = 40
 TABLE_RULE = re.compile(r"^[\s|:-]+$")
@@ -61,6 +61,7 @@ SKIPPED_FIELDS = {
     "likedTags",
     "dislikedTags",
 }
+UNNAMED_ISLETS = "Starsea islets, which ones is not known yet"
 TABLE_CELLS_HIDDEN = {"image", "image2x", "status"}
 WORD = re.compile(r"[^\W_]+")
 PLAIN_WORD = re.compile(r"[a-z]+")
@@ -182,6 +183,7 @@ class _Source:
     loose: dict[str, Any]
     by_id: dict[str, dict[str, Any]] = field(default_factory=dict)
     names: dict[str, dict[str, str]] = field(default_factory=dict)
+    origins: where.Index = field(default_factory=where.Index)
     corpora: "OrderedDict[str, Corpus]" = field(default_factory=OrderedDict)
 
 
@@ -536,6 +538,26 @@ def _met_on(payloads: list[dict[str, Any]], locale: str) -> dict[str, list[str]]
     return found
 
 
+def _grown(index: where.Index, key: str, locale: str) -> dict[str, list[str]]:
+    facts: dict[str, list[str]] = {}
+    if sources := index.dropped_by.get(key):
+        facts["droppedBy"] = [
+            _localize(drop.source_name, locale) + (f" {drop.chance:g}%" if drop.chance else "")
+            for drop in sources
+        ]
+    places = [
+        f"{_localize(place.name, locale)} ({_localize(place.zone_title, locale)})"
+        for place in where.places_of(index, key)
+    ]
+    if key in index.drops or where.tree_keys(index, key):
+        planets = [_localize(planet.name, locale) for planet in where.planets_of(index, key)]
+        unnamed = [UNNAMED_ISLETS] if where.on_unnamed_islets(index, key) else []
+        facts["growsOn"] = [*places, *planets, *unnamed]
+    else:
+        facts["foundOnIslets"] = places
+    return {name: values for name, values in facts.items() if values}
+
+
 def _uses(payloads: list[dict[str, Any]], locale: str) -> dict[str, list[str]]:
     found: dict[str, list[str]] = {}
     for payload in payloads:
@@ -559,6 +581,8 @@ def _build_corpus(source: _Source, locale: str) -> Corpus:
     met_on = _met_on(source.payloads, locale)
     for payload in source.payloads:
         lead: dict[str, Any] = {}
+        if payload.get("kind") in ("forage", "crop"):
+            lead.update(_grown(source.origins, payload["id"], locale))
         if uses := used_in.get(payload.get("id")):
             lead["usedIn"] = uses
         if islets := met_on.get(payload.get("id")):
@@ -613,7 +637,8 @@ def _load(session: Session, version: str) -> _Source:
         for payload in payloads
         if isinstance(payload.get("name"), dict)
     }
-    return _Source(version, payloads, list(datatables.tables(session)), loose, by_id, names)
+    tables = list(datatables.tables(session))
+    return _Source(version, payloads, tables, loose, by_id, names, where.index(session))
 
 
 def entry(session: Session, entry_id: str) -> dict[str, Any] | None:
