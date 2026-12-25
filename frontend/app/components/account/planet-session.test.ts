@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { changeDaily, savePlanet } from "./planet-save.fake";
 
 const USER = "user-1";
 const EMPTY_SERVER = {
@@ -33,6 +34,13 @@ function browser(stored: Record<string, string>) {
   return { storage, target, doc };
 }
 
+let pageClockAhead = 0;
+
+const refusedDays = (changes: { day?: string }[]): string[] => {
+  const latest = new Date(Date.now() - pageClockAhead - 5 * 3_600_000).toISOString().slice(0, 10);
+  return changes.flatMap(({ day }) => (day && day > latest ? [day] : []));
+};
+
 type Refuses = (path: string, body: Record<string, never>) => boolean;
 
 function backend(replies: Reply[], reads: Reply[], start: Partial<Server>, refuses?: Refuses) {
@@ -64,8 +72,12 @@ function backend(replies: Reply[], reads: Reply[], start: Partial<Server>, refus
       Object.assign(server.stars, body.set, body.merge);
       return Response.json({ stars: { ...server.stars } });
     }
-    Object.assign(server, body);
-    return Response.json(server);
+    const days = refusedDays(body.dailyChanges);
+    savePlanet(server, {
+      ...body,
+      dailyChanges: body.dailyChanges.filter(({ day }: { day?: string }) => !day || !days.includes(day)),
+    });
+    return Response.json({ ...server, ...(days.length > 0 ? { refusedDays: days } : {}) });
   });
   return { server, posts };
 }
@@ -93,7 +105,10 @@ async function open(
 const paths = (posts: Sent[]) => posts.map((sent) => sent.path.replace("/api/auth/planet", "") || "/");
 const FIVE_MINUTES = 300_000;
 
-beforeEach(() => vi.useFakeTimers());
+beforeEach(() => {
+  pageClockAhead = 0;
+  vi.useFakeTimers();
+});
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
@@ -331,7 +346,8 @@ describe("changes made before the account was read", () => {
     const page = await open([], null, { reads: [{ status: 500 }], server: REMOTE });
     page.daily.writeDaily({ day: "2026-12-22", done: ["b"], custom: [] });
     await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
-    expect(page.server.daily).toMatchObject({ day: "2026-12-23", done: ["a"] });
+    expect(page.daily.ticksOn(page.server.daily, "2026-12-23")).toEqual(["a"]);
+    expect(page.daily.ticksOn(page.daily.readDaily(), "2026-12-23")).toEqual(["a"]);
     page.planet.setPlanetName("");
     await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
     expect(page.server.name).toBe("");
@@ -343,6 +359,238 @@ describe("changes made before the account was read", () => {
     expect(page.notes).not.toContain("waiting");
     page.planet.setPlanetName("Aster");
     expect(page.notes.at(-1)).toBe("waiting");
+  });
+});
+
+describe("a daily list changed in the overlay while the page is open", () => {
+  const DAY = "2026-12-23";
+  const START = { day: DAY, done: ["a", "b"], custom: ["Feed the koi"] };
+  const OVERLAY = { day: DAY, add: ["overlay"], remove: ["b"], addCustom: ["Sweep"] };
+  const NOON = Date.parse(`${DAY}T20:00:00Z`);
+
+  const openWithOverlayChange = async (replies: Reply[] = []) => {
+    vi.setSystemTime(NOON);
+    const page = await open(replies, null, { server: { daily: START } });
+    page.server.daily = changeDaily(page.server.daily, OVERLAY);
+    return page;
+  };
+  const BOTH = { day: DAY, done: ["overlay", "c"], custom: ["Feed the koi", "Sweep"] };
+
+  it("sends only the ticks made here, and shows the ones made there", async () => {
+    const page = await openWithOverlayChange();
+    page.daily.toggleTask("a", Date.now());
+    page.daily.toggleTask("c", Date.now());
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.posts.map((sent) => sent.body.dailyChanges)).toEqual([[{ day: DAY, add: ["c"], remove: ["a"] }]]);
+    expect(page.server.daily).toEqual(BOTH);
+    expect(page.daily.readDaily()).toEqual(BOTH);
+  });
+
+  it("changes no part of the list when only the planet name changed", async () => {
+    const page = await openWithOverlayChange();
+    page.planet.setPlanetName("Aster");
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.posts.map((sent) => sent.body.dailyChanges)).toEqual([[]]);
+    expect(page.server.daily).toEqual(changeDaily(START, OVERLAY));
+  });
+
+  it("adds and removes own tasks without dropping one added there", async () => {
+    const page = await openWithOverlayChange();
+    page.daily.addCustomTask("Dust");
+    page.daily.removeCustomTask("Feed the koi");
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.server.daily.custom).toEqual(["Sweep", "Dust"]);
+    expect(page.daily.readDaily().custom).toEqual(["Sweep", "Dust"]);
+  });
+
+  it("joins a new day the overlay already started", async () => {
+    const page = await openWithOverlayChange();
+    page.server.daily = { ...START, day: "2026-12-24", done: ["early"] };
+    vi.setSystemTime(NOON + 86_400_000);
+    page.daily.toggleTask("c", Date.now());
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.server.daily).toMatchObject({ day: "2026-12-24", done: ["early", "c"] });
+  });
+
+  it("keeps a tick and an untick made while the save was on its way", async () => {
+    const page = await openWithOverlayChange([{ wait: 4000 }]);
+    page.daily.toggleTask("c", Date.now());
+    await vi.advanceTimersByTimeAsync(2500);
+    page.daily.toggleTask("a", Date.now());
+    page.daily.toggleTask("d", Date.now());
+    await vi.advanceTimersByTimeAsync(3500);
+    expect(page.daily.readDaily().done).toEqual(["overlay", "c", "d"]);
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.posts.map((sent) => sent.body.dailyChanges)).toEqual([
+      [{ day: DAY, add: ["c"], remove: [] }],
+      [{ day: DAY, add: ["d"], remove: ["a"] }],
+    ]);
+    expect(page.server.daily.done).toEqual(["overlay", "c", "d"]);
+  });
+
+  it("merges a tick kept from the last visit into the account", async () => {
+    const first = await openWithOverlayChange([{ status: 500 }]);
+    first.daily.toggleTask("c", Date.now());
+    first.target.dispatchEvent(new Event("pagehide"));
+    await vi.advanceTimersByTimeAsync(10);
+    first.stop();
+    const next = await open([], Object.fromEntries(first.storage), { server: first.server });
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(next.server.daily.done).toEqual(["a", "overlay", "c"]);
+  });
+});
+
+describe("daily ticks while servers are on different days", () => {
+  const EVENING = Date.parse("2026-12-24T06:47:00Z");
+  const EUROPE = "2026-12-24";
+  const AMERICA = "2026-12-23";
+
+  const openAt = async (daily: Partial<Server["daily"]>, options: { refuses?: Refuses; replies?: Reply[] } = {}) => {
+    vi.setSystemTime(EVENING + pageClockAhead);
+    const page = await open(options.replies, null, { server: { daily: { ...EMPTY_SERVER.daily, ...daily } }, ...options });
+    const { setServer } = await import("@/app/components/server/server-store");
+    const { resetHourUtc } = await import("@/lib/daily-reset");
+    const shown = (server: "europe" | "america") =>
+      page.daily.doneToday(page.daily.readDaily(), Date.now(), resetHourUtc(server));
+    const tick = (...ids: string[]) => ids.forEach((id) => page.daily.toggleTask(id, Date.now()));
+    return { ...page, setServer, shown, tick };
+  };
+
+  it.each([0, FIVE_MINUTES])("keeps the ticks of both when the Server picker changes after %i ms", async (pause) => {
+    const page = await openAt({});
+    page.setServer("europe");
+    page.tick("water");
+    await vi.advanceTimersByTimeAsync(pause);
+    page.setServer("america");
+    expect(page.shown("america")).toEqual([]);
+    page.tick("glenn", "diy");
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.shown("america")).toEqual(["glenn", "diy"]);
+    expect(page.shown("europe")).toEqual(["water"]);
+    page.stop();
+    const again = await open([], Object.fromEntries(page.storage), { server: page.server });
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    const { ticksOn } = again.daily;
+    expect(ticksOn(again.daily.readDaily(), AMERICA)).toEqual(["glenn", "diy"]);
+    expect(ticksOn(again.server.daily, EUROPE)).toEqual(["water"]);
+    expect(again.posts).toEqual([]);
+  });
+
+  it("keeps ticks made here when a device with a fast clock saved a later day", async () => {
+    const page = await openAt({ day: "2026-12-25", done: ["early"], custom: [] });
+    page.setServer("america");
+    page.tick("water");
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.shown("america")).toEqual(["water"]);
+    expect(page.server.daily).toMatchObject({ day: AMERICA, done: ["water"] });
+  });
+
+  it("joins what the overlay ticked on the page's day, even when another day was changed last", async () => {
+    const page = await openAt({ day: EUROPE, done: ["fish"], otherDays: [{ day: AMERICA, done: ["mail"] }] } as never);
+    page.setServer("america");
+    expect(page.shown("america")).toEqual(["mail"]);
+    page.tick("water");
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.shown("america")).toEqual(["mail", "water"]);
+    expect(page.shown("europe")).toEqual(["fish"]);
+  });
+
+  it("starts empty at the reset, and a tick saved late stays on the day it was made", async () => {
+    const page = await openAt({});
+    page.setServer("america");
+    vi.setSystemTime(Date.parse("2026-12-24T10:59:59Z"));
+    page.tick("late");
+    vi.setSystemTime(Date.parse("2026-12-24T11:00:00Z"));
+    expect(page.shown("america")).toEqual([]);
+    page.tick("fresh");
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.shown("america")).toEqual(["fresh"]);
+    expect(page.server.daily).toMatchObject({ day: "2026-12-24", done: ["fresh"] });
+  });
+
+  it("says so when the server refuses the day", async () => {
+    const page = await openAt({}, { refuses: (_path, body) => (body.dailyChanges as unknown[]).length > 0 });
+    page.setServer("america");
+    page.tick("water");
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.notes).toContain("refused");
+    expect(page.shown("america")).toEqual([]);
+  });
+
+  const DAY_MS = 86_400_000;
+  const correctClock = () => {
+    vi.setSystemTime(Date.now() - pageClockAhead);
+    pageClockAhead = 0;
+  };
+
+  it("saves a good tick that waited together with one from a clock three days ahead", async () => {
+    pageClockAhead = 3 * DAY_MS;
+    const replies: Reply[] = Array.from({ length: 50 }, () => ({ status: 503 }));
+    const page = await openAt({ day: AMERICA, done: ["mail"] }, { replies });
+    page.setServer("america");
+    page.tick("early");
+    await vi.advanceTimersByTimeAsync(20_000);
+    correctClock();
+    page.tick("water");
+    page.planet.setPlanetName("Clover");
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(page.server.daily).toEqual({ day: AMERICA, done: ["mail"], custom: [] });
+    replies.length = 0;
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.server.daily).toEqual({ day: AMERICA, done: ["mail", "water"], custom: [] });
+    expect(page.server.name).toBe("Clover");
+    expect(page.shown("america")).toEqual(["mail", "water"]);
+    expect(page.daily.readDaily().otherDays).toBeUndefined();
+    expect(page.notes.filter((note) => note === "refusedDay")).toHaveLength(1);
+    expect(page.notes).not.toContain("refused");
+  });
+
+  it("takes a tick back with the note about the clock when the clock is a day ahead", async () => {
+    pageClockAhead = DAY_MS;
+    const page = await openAt({});
+    page.setServer("europe");
+    page.tick("water");
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.shown("europe")).toEqual([]);
+    expect(page.notes).toContain("refusedDay");
+  });
+
+  it("sends each day by itself when the server refuses the whole save", async () => {
+    const page = await openAt({}, {
+      refuses: (_path, body) => (body.dailyChanges as { day?: string }[]).some(({ day }) => day === EUROPE),
+    });
+    page.setServer("europe");
+    page.tick("fish");
+    page.setServer("america");
+    page.tick("water");
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.server.daily).toMatchObject({ day: AMERICA, done: ["water"] });
+    expect(page.shown("america")).toEqual(["water"]);
+    expect(page.shown("europe")).toEqual([]);
+    expect(page.notes).toContain("refused");
+    expect(page.notes).not.toContain("refusedDay");
+  });
+
+  it("says nothing about the clock for a tick that waited since a day long over", async () => {
+    const page = await openAt({});
+    page.setServer("america");
+    vi.stubGlobal("fetch", async (_path: string, init: RequestInit) =>
+      Response.json(init.method === "GET" ? page.server : { ...page.server, refusedDays: ["2026-12-20"] }),
+    );
+    page.daily.writeDaily({ day: "2026-12-20", done: ["water"], custom: [] });
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.notes).not.toContain("refusedDay");
+    expect(page.notes).not.toContain("waiting");
+  });
+
+  it("sends a tick kept in the older stored form", async () => {
+    const old = { found: {}, stars: {}, details: [{ today: { day: AMERICA, done: ["water"], undone: ["mail"] } }] };
+    vi.setSystemTime(EVENING);
+    const page = await open([], { "mp-unsent:user-1": JSON.stringify(old) }, {
+      server: { daily: { day: AMERICA, done: ["mail"], custom: [] } },
+    });
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.server.daily).toMatchObject({ day: AMERICA, done: ["water"] });
   });
 });
 

@@ -15,6 +15,13 @@ describe("the notes about unsaved changes", () => {
     expect(shownNote(closeNote(notes))).toBeNull();
   });
 
+  it("shows several one-time notes one after the other, each once", () => {
+    const notes = after("changesLost", "profileLost", "changesLost");
+    expect(shownNote(notes)).toBe("changesLost");
+    expect(shownNote(closeNote(notes))).toBe("profileLost");
+    expect(shownNote(closeNote(closeNote(notes)))).toBeNull();
+  });
+
   it("shows what is still waiting after a lost profile change is closed", () => {
     const notes = after("accountChanged", "signedOut", "profileLost");
     expect(shownNote(notes)).toBe("profileLost");

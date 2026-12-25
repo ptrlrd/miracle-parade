@@ -105,6 +105,7 @@ Base: `https://api.miracleparade.com/v1`. The always-current list is the OpenAPI
 | `GET /v1/updates` | The wiki's changelog, newest first | `limit` |
 | `GET /v1/news` | Official announcements, one entry per official post | `since`, `limit` |
 | `GET /v1/official-posts` | The newest posts of the game's official X account: title, excerpt, link | `limit` |
+| `GET /v1/market/board` | Today's crop prices and shop items posted by players on one server | `server`, `langs` |
 | `GET /v1/datasets/calendar` | Season dates and crop market windows | |
 | `GET /v1/export` | Every public entry of every kind in one response | |
 | `GET /v1/rate-limits` | The rate limits currently in force | |
@@ -240,6 +241,7 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_DISCORD_MARKET_WEBHOOK_URL` | Optional. Webhook that hears about reported market listings. Empty by default: reports are then only read by a bot through the report feed |
 | `MP_ASK_URL` | Full address of an OpenAI-compatible chat completions endpoint that writes the answers for the question box. Empty switches the question box off |
 | `MP_ASK_MODEL`, `MP_ASK_KEY`, `MP_ASK_TIMEOUT` | Model name sent in each request, an optional bearer key, and how many seconds to wait for an answer |
+| `MP_ASK_OVERLAY_SIGN_IN` | `true` answers questions from the desktop overlay only for signed-in players. `false` by default |
 | `GLM_API_KEY`, `HELPER_TOKEN` | Read by the `helper` container, not the backend. The model key, and the shared secret the backend must send. In the production compose file, setting `GLM_API_KEY` also points `MP_ASK_URL` at the helper and `HELPER_TOKEN` becomes `MP_ASK_KEY`; with no key the question box stays off |
 | `GLM_API_BASE`, `GLM_MODEL`, `GLM_VISION_MODEL`, `GLM_THINKING`, `GLM_REASONING_EFFORT` | Optional helper settings: the OpenAI-compatible base address, the model for text and the one for requests with an image, and how the model's thinking is set. The production defaults leave `GLM_THINKING` empty and set the effort to `low`, because glm-5.3-flash refuses to switch thinking off |
 | `HELPER_MAX_CONCURRENT`, `HELPER_MAX_QUEUE`, `HELPER_QUEUE_WAIT`, `HELPER_TIMEOUT` | Optional helper limits: calls at once, how many may wait, how long they wait, and how long one model call may take |

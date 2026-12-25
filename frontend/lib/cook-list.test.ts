@@ -16,6 +16,7 @@ import {
 } from "./cook-list-fixtures";
 import {
   asText,
+  countedRecipes,
   buildCookList,
   cookIndex,
   overlaps,
@@ -230,6 +231,14 @@ describe("taking held ingredients off", () => {
     expect(list.things).toBe(0);
     expect(list.sections[0].covered).toHaveLength(2);
     expect(Object.values(list.sections[0].toGet).flat()).toEqual([]);
+  });
+
+  it("counts only the recipes it could add up", () => {
+    const mixed: CookPicks = { ...pick({ "200": 1, "300": 1 }), "500": { servings: 1, name: "Lost" } };
+    const list = build(mixed, { [MILK.id]: 1, [EGG.id]: 2 });
+    expect(list.things).toBe(0);
+    expect(countedRecipes(list)).toBe(1);
+    expect(countedRecipes(build(pick({ "300": 1 })))).toBe(0);
   });
 
   it("ignores held items nothing in the list uses", () => {

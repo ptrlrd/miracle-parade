@@ -13,7 +13,9 @@ import { Link } from "@/i18n/navigation";
 import {
   RECORDS_PATH,
   checkSize,
+  findOwn,
   matchCreatures,
+  nameChoice,
   type RecordCreature,
   type SizeRange,
 } from "@/lib/catch-records";
@@ -58,9 +60,11 @@ function useDay(): (instant: string) => string {
 
 function SubmitForm({
   creatures,
+  mine,
   onSaved,
 }: {
   creatures: RecordCreature[];
+  mine: readonly OwnCatch[];
   onSaved: () => void;
 }) {
   const t = useTranslations("catchRecords");
@@ -71,7 +75,7 @@ function SubmitForm({
   const [chosen, setChosen] = useState<RecordCreature | null>(null);
   const [range, setRange] = useState<{ id: string; range: SizeRange | null } | null>(null);
   const [text, setText] = useState("");
-  const [anonymous, setAnonymous] = useState(false);
+  const [picked, setPicked] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ tone: "done" | "error"; text: string } | null>(null);
   const matches = useMemo(
@@ -79,6 +83,7 @@ function SubmitForm({
     [creatures, search, chosen],
   );
   const chosenId = chosen?.id ?? null;
+  const name = nameChoice(picked, chosenId ? findOwn(mine, chosenId) : null);
   const known = range && range.id === chosenId ? range.range : null;
 
   useEffect(() => {
@@ -119,7 +124,7 @@ function SubmitForm({
     }
     setBusy(true);
     try {
-      const saved = await editorApi.saveCatch({ creature: chosen.id, sizeCm: check.size, anonymous });
+      const saved = await editorApi.saveCatch({ creature: chosen.id, sizeCm: check.size, ...name.sent });
       setNotice({
         tone: "done",
         text: saved.improved
@@ -127,6 +132,7 @@ function SubmitForm({
           : t("kept", { name: chosen.name, size: size(saved.record.sizeCm) }),
       });
       setText("");
+      setPicked(null);
       onSaved();
     } catch (error) {
       setNotice({ tone: "error", text: errorText(error) });
@@ -153,6 +159,7 @@ function SubmitForm({
                   className="min-h-11 flex-none"
                   onClick={() => {
                     setChosen(null);
+                    setPicked(null);
                     setSearch("");
                     setNotice(null);
                   }}
@@ -218,8 +225,8 @@ function SubmitForm({
           <label className="flex min-h-11 cursor-pointer items-center gap-2 text-small font-bold">
             <input
               type="checkbox"
-              checked={anonymous}
-              onChange={(event) => setAnonymous(event.target.checked)}
+              checked={name.shown}
+              onChange={(event) => setPicked(event.target.checked)}
               className="size-5 flex-none accent-[var(--action-deep)]"
             />
             {t("anonymous")}
@@ -513,7 +520,7 @@ export function CatchRecords({ creatures }: { creatures: RecordCreature[] }) {
             </a>
           </div>
         )}
-        {userId && <SubmitForm key={userId} creatures={creatures} onSaved={reload} />}
+        {userId && <SubmitForm key={userId} creatures={creatures} mine={mine} onSaved={reload} />}
         {userId && mine.length > 0 && (
           <div>
             <h3 className="text-subhead">{t("mine", { count: mine.length })}</h3>

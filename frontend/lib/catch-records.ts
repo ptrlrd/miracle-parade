@@ -69,6 +69,13 @@ export function findOwn(records: readonly OwnCatch[], creature: string): OwnCatc
   return records.find((record) => record.creature === creature) ?? null;
 }
 
+export function nameChoice(
+  picked: boolean | null,
+  own: OwnCatch | null,
+): { shown: boolean; sent: { anonymous?: boolean } } {
+  return { shown: picked ?? own?.anonymous ?? false, sent: picked === null ? {} : { anonymous: picked } };
+}
+
 export function withSaved(records: readonly OwnCatch[], saved: OwnCatch): OwnCatch[] {
   return [saved, ...records.filter((record) => record.creature !== saved.creature)];
 }

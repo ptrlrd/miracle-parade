@@ -11,6 +11,7 @@ from app.db import get_session
 from app.deps import (
     Principal,
     check_csrf,
+    client_address,
     get_principal,
     read_limiter,
     require_actor,
@@ -24,7 +25,7 @@ from app.services.search_text import TypedQuery
 router = APIRouter(prefix="/api/editor/ask", tags=["ask"])
 
 ASKER = r"^[A-Za-z0-9_-]{1,64}$"
-LOG_SOURCE = r"^(site|discord)$"
+LOG_SOURCE = r"^(site|discord|overlay)$"
 Entry = Literal["command", "dm", "mention"]
 
 
@@ -72,10 +73,16 @@ def _locale(lang: str) -> str:
     return lang if lang in get_settings().locale_list else "eng"
 
 
-def _visitor(request: Request, principal: Principal | None) -> str:
+def visitor_key(request: Request, principal: Principal | None) -> str:
     if principal is not None:
         return f"user:{principal.actor.user_id}"
-    return f"ip:{request.client.host if request.client else '?'}"
+    return f"ip:{client_address(request)}"
+
+
+def caller_keys(request: Request, principal: Principal | None) -> tuple[str, ...]:
+    if principal is None or _by_bot(principal):
+        return (visitor_key(request, principal),)
+    return (visitor_key(request, principal), visitor_key(request, None))
 
 
 def _by_bot(principal: Principal | None) -> bool:
@@ -90,8 +97,7 @@ def _asker(principal: Principal | None, asker: str | None, entry: str | None) ->
     return None if asker is None else f"ref:{ask.asker_ref(principal.actor.user_id, asker)}"
 
 
-@router.get("/status", description="Whether the question box is switched on, and its limits.")
-def status(db: Session = Depends(get_session)) -> dict[str, Any]:
+def box_status(db: Session) -> dict[str, Any]:
     on = ask.enabled()
     return {
         "enabled": on,
@@ -99,6 +105,77 @@ def status(db: Session = Depends(get_session)) -> dict[str, Any]:
         "cooldown": ask.cooldown(),
         **(ask.helper(db) if on else {"helper": None, "examples": {}, "starters": []}),
     }
+
+
+def switched_off() -> JSONResponse:
+    return JSONResponse({"detail": "The question box is switched off."}, status_code=503)
+
+
+def wait_reply(seconds: int) -> JSONResponse:
+    return JSONResponse(
+        {"detail": "Wait a little before asking again.", "wait": seconds},
+        status_code=429,
+        headers={"Retry-After": str(seconds)},
+    )
+
+
+def answer_question(
+    db: Session,
+    tasks: BackgroundTasks,
+    *,
+    question: str,
+    lang: str,
+    callers: tuple[str, ...],
+    source: str,
+    chat: str | None = None,
+    entry: str | None = None,
+) -> Any:
+    locale = _locale(lang)
+    trace: dict[str, Any] = {}
+    started = time.monotonic()
+    try:
+        reply = ask.answer(db, question, locale, callers, trace)
+    except Exception as wrong:
+        if not isinstance(wrong, ask.Invalid):
+            db.rollback()
+            asklog.record(
+                db,
+                question=question,
+                locale=locale,
+                kind="error",
+                via="none",
+                ms=round((time.monotonic() - started) * 1000),
+                chat=chat,
+                trace=trace,
+                source=source,
+                entry=entry,
+            )
+            db.commit()
+        raise
+    if reply["kind"] != "wait":
+        token = asklog.record(
+            db,
+            question=question,
+            locale=locale,
+            kind=reply["kind"],
+            via=reply["via"] or ("model" if reply["kind"] == "resting" else "none"),
+            answer=reply["answer"] if reply["kind"] in ("answer", "declined") else "",
+            sources=reply["sources"],
+            ms=round((time.monotonic() - started) * 1000),
+            chat=chat,
+            trace=trace,
+            source=source,
+            entry=entry,
+        )
+        reply = {**reply, "report": str(token) if token else None}
+    if ask.needs_warming(db):
+        tasks.add_task(ask.warm_popular)
+    return wait_reply(reply["cooldown"]) if reply["kind"] == "wait" else reply
+
+
+@router.get("/status", description="Whether the question box is switched on, and its limits.")
+def status(db: Session = Depends(get_session)) -> dict[str, Any]:
+    return box_status(db)
 
 
 @router.post(
@@ -114,60 +191,22 @@ def question(
     db: Session = Depends(get_session),
 ) -> Any:
     if not ask.enabled():
-        return JSONResponse({"detail": "The question box is switched off."}, status_code=503)
+        return switched_off()
     asker = _asker(principal, body.asker, body.entry)
     if principal is not None:
         check_csrf(request, principal)
-    visitor = asker or _visitor(request, principal)
-    source = "discord" if _by_bot(principal) else "site"
-    read_limiter.check(f"{visitor}|ask", get_settings().read_rate_limit_per_minute)
-    locale = _locale(body.lang)
-    trace: dict[str, Any] = {}
-    started = time.monotonic()
-    try:
-        reply = ask.answer(db, body.question, locale, visitor, trace)
-    except Exception as wrong:
-        if not isinstance(wrong, ask.Invalid):
-            db.rollback()
-            asklog.record(
-                db,
-                question=body.question,
-                locale=locale,
-                kind="error",
-                via="none",
-                ms=round((time.monotonic() - started) * 1000),
-                chat=body.chat,
-                trace=trace,
-                source=source,
-                entry=body.entry,
-            )
-            db.commit()
-        raise
-    if reply["kind"] != "wait":
-        token = asklog.record(
-            db,
-            question=body.question,
-            locale=locale,
-            kind=reply["kind"],
-            via=reply["via"] or ("model" if reply["kind"] == "resting" else "none"),
-            answer=reply["answer"] if reply["kind"] in ("answer", "declined") else "",
-            sources=reply["sources"],
-            ms=round((time.monotonic() - started) * 1000),
-            chat=body.chat,
-            trace=trace,
-            source=source,
-            entry=body.entry,
-        )
-        reply = {**reply, "report": str(token) if token else None}
-    if ask.needs_warming(db):
-        tasks.add_task(ask.warm_popular)
-    if reply["kind"] == "wait":
-        return JSONResponse(
-            {"detail": "Wait a little before asking again.", "wait": reply["cooldown"]},
-            status_code=429,
-            headers={"Retry-After": str(reply["cooldown"])},
-        )
-    return reply
+    callers = (asker,) if asker else caller_keys(request, principal)
+    read_limiter.check(f"{callers[0]}|ask", get_settings().read_rate_limit_per_minute)
+    return answer_question(
+        db,
+        tasks,
+        question=body.question,
+        lang=body.lang,
+        callers=callers,
+        source="discord" if _by_bot(principal) else "site",
+        chat=body.chat,
+        entry=body.entry,
+    )
 
 
 @router.post(
@@ -181,11 +220,11 @@ def support(
     db: Session = Depends(get_session),
 ) -> Any:
     if not ask.enabled():
-        return JSONResponse({"detail": "The question box is switched off."}, status_code=503)
+        return switched_off()
     asker = _asker(principal, body.asker, body.entry)
     if principal is not None:
         check_csrf(request, principal)
-    visitor = asker or _visitor(request, principal)
+    visitor = asker or visitor_key(request, principal)
     read_limiter.check(f"{visitor}|ask", get_settings().read_rate_limit_per_minute)
     asklog.record(
         db,
@@ -213,7 +252,7 @@ def sticker(
 ) -> dict[str, bool]:
     if principal is not None:
         check_csrf(request, principal)
-    visitor = _visitor(request, principal)
+    visitor = visitor_key(request, principal)
     write_limiter.check(f"{visitor}|sticker", asklog.STICKERS_PER_MINUTE)
     asklog.count_sticker(db, body.sticker)
     return {"counted": True}
@@ -238,7 +277,7 @@ def report(
             token=body.token,
             reason=body.reason,
             note=body.note,
-            visitor=_visitor(request, principal),
+            visitor=visitor_key(request, principal),
         )
     except asklog.TooManyReports:
         return JSONResponse({"detail": "Too many reports. Try again later."}, status_code=429)

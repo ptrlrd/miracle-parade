@@ -4,7 +4,8 @@ import {
   readCharacter,
   setCharacter,
 } from "@/app/components/character/character-store";
-import { DAILY_EVENT, writeDaily } from "@/app/components/daily/daily-store";
+import { DAILY_EVENT, asDaily, writeDaily } from "@/app/components/daily/daily-store";
+import { readResetHour } from "@/app/components/server/server-store";
 import {
   FOUND_EVENT,
   clearFoundPending,
@@ -34,37 +35,44 @@ import { wearingSignature } from "@/lib/wearing-sync";
 import { syncRetryDelay } from "@/lib/sync-retry";
 import { sendInParts } from "@/lib/send-parts";
 import { syncFlusher, type PushResult } from "@/lib/sync-flusher";
+import { gameDay } from "@/lib/daily-reset";
 import { ApiError, editorApi, type PlanetProfile } from "@/lib/editor-api";
 import type { EntityKind } from "@/types/game-data";
 import { currentAccount, recheckAccount, setSignOutSteps } from "./account-store";
 import {
+  accountOverrules,
   changesBetween,
+  inParts,
+  dailyChanges,
   hasChanges,
   readDetails,
+  visitorFillsPlayer,
   withChanges,
   type PlanetChanges,
   type PlanetDetails,
 } from "./planet-changes";
+import { keepNote, readKeptNotes, type KeptNote } from "./kept-notes";
 import {
   SYNC_KEY,
   claimPlanet,
+  currentDetails,
   dropUnsent,
   planetOwner,
   readUnsent,
   releasePlanet,
-  rememberSaved,
+  rememberApplied,
   savedDetails,
   somethingUnsent,
   unsentDetails,
+  unsentInOrder,
 } from "./planet-owner";
-import { planetPayload } from "./planet-payload";
 import { PLAYER_EVENT, setPlayer } from "./player-store";
 
 const PUSH_DELAY = 1500;
 const SLOW_RETRY = 60_000;
 const NOTE_AFTER = 8000;
 
-export type SyncNotice = "waiting" | "stopped" | "refused" | null;
+export type SyncNotice = "waiting" | "stopped" | "refused" | "refusedDay" | KeptNote | null;
 
 class NotOurs extends Error {}
 
@@ -177,11 +185,25 @@ export function startPlanetSession(userId: string, onNotice: (notice: SyncNotice
     return server;
   };
 
+  const tellAndKeep = (note: KeptNote) => {
+    keepNote(userId, note);
+    onNotice(note);
+  };
+
   const adopt = (server: PlanetProfile, changes: PlanetChanges[]) => {
     const saved = readDetails(server);
-    const merged = changes.reduce(withChanges, saved);
-    rememberSaved(userId, saved);
+    let merged = saved;
+    let overruled = false;
+    let playerAdded = false;
+    for (const each of changes) {
+      overruled ||= accountOverrules(merged, each);
+      playerAdded ||= visitorFillsPlayer(merged, each);
+      merged = withChanges(merged, each);
+    }
     apply(merged, server.found, server.stars);
+    rememberApplied(userId, saved, merged);
+    if (overruled) tellAndKeep("accountKept");
+    if (playerAdded) tellAndKeep("playerAdded");
   };
 
   const adoptFirst = async () => {
@@ -189,37 +211,52 @@ export function startPlanetSession(userId: string, onNotice: (notice: SyncNotice
     const kept = readUnsent(userId);
     restoreFoundPending(kept.found);
     restoreStarsPending(kept.stars);
-    adopt(server, [...kept.details, unsentDetails()]);
+    adopt(server, [...kept.details, ...unsentInOrder()]);
     dropUnsent(userId);
     adopted = true;
   };
 
   const saveDetails = async (details: PlanetDetails, leaving: boolean): Promise<PlanetProfile> => {
-    const saved = await forUser(() => editorApi.savePlanet(details, leaving));
-    rememberSaved(userId, readDetails(details));
+    const body = { ...details, dailyChanges: dailyChanges(savedDetails(), details) };
+    const saved = await forUser(() => editorApi.savePlanet(body, leaving));
+    rememberApplied(userId, { ...readDetails(details), daily: asDaily(saved.daily) }, currentDetails());
+    const today = gameDay(Date.now(), readResetHour());
+    if (saved.refusedDays?.some((day) => day >= today)) onNotice("refusedDay");
     return saved;
   };
 
+  const adoptDaily = (sent: PlanetDetails) => {
+    const now = currentDetails();
+    const { ticks, tasks } = changesBetween(sent, now);
+    const { daily } = withChanges(savedDetails(), { ticks, tasks });
+    applying = true;
+    writeDaily(daily);
+    applying = false;
+    rememberApplied(userId, savedDetails(), { ...now, daily });
+  };
+
   const saveAcceptedDetails = async (sent: PlanetDetails): Promise<PlanetProfile> => {
-    const changes = Object.entries(unsentDetails());
-    for (const [field, value] of changes.length > 1 ? changes : []) {
+    const parts = inParts(unsentDetails());
+    for (const part of parts.length > 1 ? parts : []) {
       try {
-        await saveDetails(withChanges(savedDetails(), { [field]: value }), false);
+        await saveDetails(withChanges(savedDetails(), part), false);
       } catch (error) {
         if (!refusesContent(error)) throw error;
       }
     }
     const server = await readServer();
-    adopt(server, [changesBetween(readDetails(sent), planetPayload())]);
+    adopt(server, [changesBetween(readDetails(sent), currentDetails())]);
     onNotice("refused");
     return server;
   };
 
   const flushDetails = async (leaving: boolean): Promise<PlanetProfile | null> => {
     if (!adopted || !detailsWaiting()) return null;
-    const sent = planetPayload();
+    const sent = currentDetails();
     try {
-      return await saveDetails(sent, leaving);
+      const saved = await saveDetails(sent, leaving);
+      adoptDaily(sent);
+      return saved;
     } catch (error) {
       if (leaving || !refusesContent(error)) throw error;
       return saveAcceptedDetails(sent);
@@ -341,6 +378,7 @@ export function startPlanetSession(userId: string, onNotice: (notice: SyncNotice
   document.addEventListener("visibilitychange", onVisible);
   setSignOutSteps(steps);
   claimPlanet(userId);
+  readKeptNotes(userId).forEach(onNotice);
   void flusher.flush();
   return () => {
     stopped = true;

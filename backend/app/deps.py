@@ -154,6 +154,17 @@ class RateLimiter:
             else:
                 self._drop_if_empty(key)
 
+    def check_all(self, keys: tuple[str, ...], limit: int, window: int = 60) -> None:
+        charged: list[str] = []
+        try:
+            for key in keys:
+                self.check(key, limit, window)
+                charged.append(key)
+        except HTTPException:
+            for key in charged:
+                self.refund(key)
+            raise
+
     def refund(self, key: str) -> None:
         with self._lock:
             hits = self._hits.get(key)

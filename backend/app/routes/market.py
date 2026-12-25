@@ -23,12 +23,14 @@ from app.deps import (
     write_limiter,
 )
 from app.routes.auth import CharacterIn, PlayerIn
+from app.routes.public import LANGS
 from app.serialize import only_locales
 from app.services import anonymous_passport, market, market_scan, notify, uploads
 from app.services.blueprint_scan import ScanUnavailable
 from app.services.editing import Actor, Forbidden, Invalid, NotFound
 
 router = APIRouter(prefix="/api/editor/market", tags=["market"])
+v1_router = APIRouter(prefix="/v1/market", tags=["public"])
 
 Server = Literal["america", "europe", "asia", "tw"]
 TOKEN_HEADER = "x-market-token"
@@ -245,6 +247,24 @@ def listing_card(
 ) -> dict[str, Any]:
     _limit_reads(request)
     return market.card_payload(db, listing_id)
+
+
+@v1_router.get(
+    "/board",
+    description="One server's Greenmarket and Glenn's Goods today, from what players post on the "
+    "Market page. `crops` has each crop with its price range, whether it is `wanted` now, the "
+    "`best` posted price and up to ten `offers`; `shop` has each item with up to 25. An offer "
+    "is one planet: the Star Code and planet name its owner posted, the `price` and `savedAt`. "
+    "`cropsUntil` and `shopUntil` are when the posts run out.",
+)
+def public_board(
+    request: Request,
+    server: Server,
+    langs: str | None = LANGS,
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    _limit_reads(request)
+    return _only(market.public_board(db, server), langs)
 
 
 @router.get(

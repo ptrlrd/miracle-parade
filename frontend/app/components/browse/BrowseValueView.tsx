@@ -64,7 +64,13 @@ function NeedPart({ part }: { part: BrowseNeedPart }) {
   );
 }
 
-function NeedPills({ needs, className }: { needs: BrowseNeed[]; className?: string }) {
+export function NeedPills({
+  needs,
+  className,
+}: {
+  needs: BrowseNeed[];
+  className?: string;
+}) {
   const t = useTranslations("recipeFinder");
   return (
     <ul className={cn("flex flex-wrap gap-1", className)}>

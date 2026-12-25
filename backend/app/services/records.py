@@ -123,7 +123,7 @@ def own_payload(session: Session, record: CatchRecord) -> dict[str, Any]:
 
 
 def save_record(
-    session: Session, user_id: uuid.UUID, *, creature: str, size_cm: Any, anonymous: bool
+    session: Session, user_id: uuid.UUID, *, creature: str, size_cm: Any, anonymous: bool | None
 ) -> dict[str, Any]:
     entity = _creature(session, creature)
     size = clean_size(size_cm)
@@ -147,12 +147,13 @@ def save_record(
             user_id=user_id,
             creature=entity.key,
             size_cm=size,
-            anonymous=anonymous,
+            anonymous=bool(anonymous),
             saved_at=now,
         )
         session.add(record)
-    else:
-        record.anonymous = anonymous
+    elif size >= record.size_cm:
+        if anonymous is not None:
+            record.anonymous = anonymous
         if improved:
             record.size_cm = size
             record.saved_at = now
@@ -161,7 +162,7 @@ def save_record(
 
 
 def save_own(
-    session: Session, actor: Actor, *, creature: str, size_cm: Any, anonymous: bool
+    session: Session, actor: Actor, *, creature: str, size_cm: Any, anonymous: bool | None
 ) -> dict[str, Any]:
     _require_person(actor)
     return save_record(
@@ -177,7 +178,7 @@ def save_for_discord(
     username: str,
     creature: str,
     size_cm: Any,
-    anonymous: bool,
+    anonymous: bool | None,
 ) -> dict[str, Any]:
     require_records_bot(actor)
     _creature(session, creature)

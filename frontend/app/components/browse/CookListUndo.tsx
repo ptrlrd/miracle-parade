@@ -31,10 +31,12 @@ export function UndoLine({ undo }: { undo: CookUndo }) {
 export function CookListUndo({
   undo,
   focusKind,
+  onUndo = undoLast,
   className,
 }: {
   undo: CookUndo;
   focusKind?: CookUndoKind;
+  onUndo?: () => void;
   className?: string;
 }) {
   const t = useTranslations("cookList");
@@ -48,7 +50,7 @@ export function CookListUndo({
       <button
         ref={button}
         type="button"
-        onClick={undoLast}
+        onClick={onUndo}
         className="link inline-flex min-h-11 cursor-pointer items-center font-extrabold"
       >
         {t("undo")}

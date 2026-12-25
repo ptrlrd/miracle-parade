@@ -23,7 +23,7 @@ class RecordIn(BaseModel):
 
     creature: str = Field(pattern=ENTITY_ID)
     size_cm: float | str = Field(alias="sizeCm")
-    anonymous: bool = False
+    anonymous: bool | None = None
 
 
 class CreatureIn(BaseModel):

@@ -1,5 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { changeDaily, savePlanet } from "./planet-save.fake";
 
 const MINUTE = 60_000;
 const DAILY = { day: "", done: [] as string[], custom: [] as string[] };
@@ -39,7 +40,7 @@ function world(accounts: Record<string, Planet>) {
   const tabs = new Set<EventTarget>();
   const posts: Sent[] = [];
   const down = { posts: false, reads: false, token: false };
-  const stuck = { writes: [] as string[], removals: [] as string[] };
+  const stuck = { writes: [] as string[], removals: [] as string[], fullWhile: "" };
   let cookie: { user: string; csrf: string } | null = null;
   let sessions = 0;
 
@@ -53,6 +54,7 @@ function world(accounts: Record<string, Planet>) {
     getItem: (key: string) => storage.get(key) ?? null,
     setItem: (key: string, value: string) => {
       if (stuck.writes.includes(key)) throw new Error("QuotaExceededError");
+      if (storage.has(stuck.fullWhile) && key.startsWith("mp-unsent")) throw new Error("QuotaExceededError");
       if (storage.get(key) === value) return;
       storage.set(key, value);
       tell(key, value);
@@ -89,7 +91,7 @@ function world(accounts: Record<string, Planet>) {
       Object.assign(mine.stars, body.set, body.merge);
       return Response.json({ stars: mine.stars });
     }
-    Object.assign(mine, body);
+    savePlanet(mine, body);
     return Response.json(mine);
   };
 
@@ -141,6 +143,8 @@ function world(accounts: Record<string, Planet>) {
       vi.resetModules();
       const account = await import("./account-store");
       const { followAccount } = await import("./planet-follow");
+      const owner = await import("./planet-owner");
+      const kept = await import("./kept-notes");
       const stores = {
         found: await import("@/app/components/found/found-store"),
         stars: await import("@/app/components/found/stars-store"),
@@ -156,6 +160,9 @@ function world(accounts: Record<string, Planet>) {
       return {
         notes,
         account: () => run(() => account.currentAccount()),
+        ticked: () => run(() => stores.daily.readDaily().done),
+        closeKept: (user: string, note: "accountKept" | "playerAdded") => run(() => kept.dropNote(user, note)),
+        closeSignedOutNote: () => run(() => owner.closeSignedOutNote()),
         make: (work: (all: typeof stores) => void) => run(() => work(stores)),
         shown: () =>
           run(() => ({
@@ -382,6 +389,409 @@ describe("changes made while signed out", () => {
     const back = await net.open();
     await settle();
     expect(back.shown()).toEqual({ ...FILLED, player: EMPTY });
+  });
+});
+
+describe("what a visitor set before signing in to an account that has its own", () => {
+  const TODAY = "2026-12-23";
+  const OWN = {
+    name: "Planet A",
+    galaxy: "planetoid.a",
+    daily: { day: TODAY, done: ["water"], custom: ["Task A"] },
+    character: { pieces: { hair: 60204 } },
+    player: { ...EMPTY, uid: "123456789" },
+  };
+  const visit = (net: ReturnType<typeof world>, own: Partial<Planet>) => {
+    for (const [key, value] of Object.entries({
+      "mp-planet-name": own.name,
+      "mp-planet": own.galaxy,
+      "mp-daily": own.daily && JSON.stringify(own.daily),
+      "mp-character": own.character && JSON.stringify(own.character),
+      "mp-player": own.player && JSON.stringify(own.player),
+    })) {
+      if (value) net.storage.set(key, value);
+    }
+  };
+  const kept = (tab: Tab) => tab.notes.filter((note) => note === "accountKept").length;
+
+  it("keeps the name, look and player of the account and says so once", async () => {
+    const net = world({ a: planet(structuredClone(OWN)) });
+    visit(net, {
+      name: "Visitor",
+      galaxy: "planetoid.v",
+      character: { pieces: { hair: 1 } },
+      player: { ...EMPTY, uid: "987654321", name: "Pip" },
+    });
+    net.signIn("a");
+    const tab = await net.open();
+    await settle();
+    expect(net.accounts.a).toMatchObject({ ...OWN, player: { ...OWN.player, name: "Pip" } });
+    expect(tab.shown()).toMatchObject({ name: "Planet A", galaxy: "planetoid.a", look: { hair: 60204 } });
+    expect(kept(tab)).toBe(1);
+    tab.closeKept("a", "accountKept");
+    tab.close();
+    const again = await net.open();
+    await settle();
+    expect(kept(again)).toBe(0);
+  });
+
+  it("fills an account that has none, without a note", async () => {
+    const net = world({ a: planet({ name: "Same" }) });
+    visit(net, { name: "Same", galaxy: "planetoid.v", character: { pieces: { hair: 1, top: 2 } } });
+    net.signIn("a");
+    const tab = await net.open();
+    await settle();
+    expect(net.accounts.a).toMatchObject({
+      name: "Same",
+      galaxy: "planetoid.v",
+      character: { pieces: { hair: 1, top: 2 } },
+    });
+    expect(kept(tab)).toBe(0);
+  });
+
+  it("does not mistake the same look in another order for a different one", async () => {
+    const net = world({ a: planet({ character: { pieces: { top: 2, hair: 1 } } }) });
+    visit(net, { character: { pieces: { hair: 1, top: 2 } } });
+    net.signIn("a");
+    const tab = await net.open();
+    await settle();
+    expect(kept(tab)).toBe(0);
+  });
+
+  it("keeps a daily task ticked in either place", async () => {
+    const net = world({ a: planet(structuredClone(OWN)) });
+    visit(net, { daily: { day: TODAY, done: ["pet", "water", "cook"], custom: ["Task V"] } });
+    net.signIn("a");
+    const tab = await net.open();
+    await settle();
+    expect(net.accounts.a.daily).toEqual({ day: TODAY, done: ["water", "pet", "cook"], custom: ["Task A", "Task V"] });
+    expect(tab.ticked()).toEqual(["water", "pet", "cook"]);
+    expect(kept(tab)).toBe(0);
+  });
+
+  it("still sends a name typed after signing in, before the account was read", async () => {
+    const net = world({ a: planet(structuredClone(OWN)) });
+    visit(net, { galaxy: "planetoid.v" });
+    net.signIn("a");
+    net.down.reads = true;
+    net.storage.set("mp-sync", JSON.stringify({ user: "a", saved: planet(), visitor: planet({ galaxy: "planetoid.v" }) }));
+    const early = await net.open();
+    early.make(({ planet: place }) => place.setPlanetName("Typed now"));
+    net.down.reads = false;
+    early.close();
+    const tab = await net.open();
+    await settle();
+    expect(net.accounts.a).toMatchObject({ name: "Typed now", galaxy: "planetoid.a" });
+    expect(kept(tab)).toBe(1);
+  });
+
+  it("holds to the same rule when the first sign-in ended before the account was read", async () => {
+    const net = world({ a: planet(structuredClone(OWN)), b: planet(structuredClone(B_START)) });
+    visit(net, { name: "Visitor", daily: { day: TODAY, done: ["pet"], custom: [] } });
+    net.storage.set("mp-sync", JSON.stringify({ user: "a", saved: planet(), visitor: planet({ name: "Visitor", daily: { day: TODAY, done: ["pet"], custom: [] } }) }));
+    net.signIn("b");
+    const second = await net.open();
+    await settle();
+    expect(second.shown()).toEqual(B_SHOWN);
+    expect(net.sentAs("b")).toEqual([]);
+    second.close();
+    net.signIn("a");
+    const back = await net.open();
+    await settle();
+    expect(net.accounts.a).toMatchObject({ name: "Planet A", daily: { done: ["water", "pet"] } });
+    expect(kept(back)).toBe(1);
+  });
+
+  it("lets an unsent untick of the account's own player through", async () => {
+    const net = world({ a: planet(structuredClone(OWN)) });
+    net.signIn("a");
+    const tab = await net.open();
+    net.down.posts = true;
+    tab.make(({ daily }) => daily.writeDaily({ day: TODAY, done: ["cook"], custom: ["Task A"] }));
+    await vi.advanceTimersByTimeAsync(2000);
+    await tab.signOut();
+    tab.close();
+    net.accounts.a.daily.done.push("pet");
+    net.down.posts = false;
+    net.signIn("a");
+    await net.open();
+    await settle();
+    expect(net.accounts.a.daily.done).toEqual(["pet", "cook"]);
+  });
+});
+
+describe("a browser with no room when a visitor signs in", () => {
+  const TODAY = "2026-12-23";
+  const OWN = {
+    name: "Planet A",
+    galaxy: "planetoid.a",
+    daily: { day: TODAY, done: ["water"], custom: ["Task A"] },
+    character: { pieces: { hair: 60204 } },
+    player: { ...PLAYER_A, neighbor: "neighbor.mochi" },
+  };
+  const TYPED = {
+    "mp-planet-name": "Visitor",
+    "mp-planet": "planetoid.v",
+    "mp-daily": JSON.stringify({ day: TODAY, done: ["pet"], custom: ["Task V"] }),
+    "mp-character": JSON.stringify({ pieces: { hair: 1 } }),
+    "mp-player": JSON.stringify({ name: "Pip", uid: "987654321", server: "asia", starCode: "ASIA-BBBB2222", neighbor: "neighbor.pip" }),
+  };
+  const MERGED = { ...OWN, daily: { day: TODAY, done: ["water", "pet"], custom: ["Task A", "Task V"] } };
+  const KEYS = Object.keys(TYPED);
+
+  const signInWithout = async (keys: string[]) => {
+    const net = world({ a: planet(structuredClone(OWN)) });
+    for (const [key, value] of Object.entries(TYPED)) net.storage.set(key, value);
+    net.signIn("a");
+    net.stuck.writes = keys;
+    const tab = await net.open();
+    await settle();
+    return { net, tab };
+  };
+
+  it.each([...KEYS.map((key) => [key]), KEYS])("keeps the account's version when %s cannot be written", async (...keys) => {
+    const { net, tab } = await signInWithout(keys);
+    expect(net.accounts.a).toMatchObject(MERGED);
+    expect(tab.notes).toContain("accountKept");
+    tab.close();
+    const again = await net.open();
+    await settle();
+    expect(net.accounts.a).toMatchObject(MERGED);
+    net.stuck.writes = [];
+    again.close();
+    const roomy = await net.open();
+    await settle();
+    expect(net.accounts.a).toMatchObject(MERGED);
+    expect(roomy.shown()).toMatchObject({ name: "Planet A", galaxy: "planetoid.a", look: { hair: 60204 }, player: OWN.player });
+    expect(roomy.ticked()).toEqual(["water", "pet"]);
+  });
+
+  it("holds when the sync record itself cannot be written either", async () => {
+    const { net, tab } = await signInWithout([...KEYS, "mp-sync"]);
+    expect(net.accounts.a).toMatchObject(OWN);
+    tab.close();
+    net.stuck.writes = [];
+    await net.open();
+    await settle();
+    expect(net.accounts.a).toMatchObject(MERGED);
+  });
+
+  it("still sends what is changed after signing in, and only that", async () => {
+    const { net, tab } = await signInWithout(["mp-player", "mp-planet"]);
+    tab.make(({ planet: place }) => place.setPlanetName("Renamed"));
+    await settle();
+    expect(net.accounts.a).toMatchObject({ ...MERGED, name: "Renamed" });
+    net.stuck.writes = [];
+    tab.make(({ planet: place }) => place.setMyPlanet("planetoid.new"));
+    await settle();
+    expect(net.accounts.a).toMatchObject({ ...MERGED, name: "Renamed", galaxy: "planetoid.new" });
+  });
+
+  it("leaves no player details behind when the session runs out", async () => {
+    const { net, tab } = await signInWithout(["mp-player"]);
+    tab.close();
+    net.expire();
+    const visitor = await net.open();
+    expect(visitor.shown().player).toEqual(EMPTY);
+    expect(net.kept()).not.toMatch(/123456789|987654321|EUR-AAAA1111|Pip/);
+  });
+});
+
+describe("player details a visitor typed", () => {
+  const PIP = { name: "Pip", uid: "987654321", server: "europe", starCode: "EUR-BBBB2222", neighbor: "neighbor.pip" };
+  const signIn = async (own: Partial<Planet>, typed: Record<string, string>) => {
+    const net = world({ a: planet(structuredClone(own)) });
+    net.storage.set("mp-player", JSON.stringify({ ...EMPTY, ...typed }));
+    net.signIn("a");
+    const tab = await net.open();
+    await settle();
+    return { net, tab, player: net.accounts.a.player };
+  };
+
+  it.each([
+    ["Star Code", { starCode: "ASIA-AAAA1111" }],
+    ["server", { server: "asia" }],
+    ["UID", { uid: "123456789" }],
+  ])("never mix into the server, Star Code and UID of an account that has a %s", async (_name, own) => {
+    const { player, tab } = await signIn({ player: { ...EMPTY, ...own } }, PIP);
+    expect(player).toEqual({ ...EMPTY, ...own, name: "Pip", neighbor: "neighbor.pip" });
+    expect(tab.notes).toContain("accountKept");
+    expect(tab.notes).toContain("playerAdded");
+  });
+
+  it("fill an account that has none, and the note says so once", async () => {
+    const { net, player, tab } = await signIn({}, PIP);
+    expect(player).toEqual(PIP);
+    expect(tab.notes.filter((note) => note === "playerAdded")).toHaveLength(1);
+    expect(tab.notes).not.toContain("accountKept");
+    tab.closeKept("a", "playerAdded");
+    tab.close();
+    expect((await net.open()).notes).not.toContain("playerAdded");
+  });
+
+  it("keep both notes for that account until they are closed", async () => {
+    const net = world({ a: planet({ player: { ...EMPTY, server: "asia" } }), b: planet() });
+    net.storage.set("mp-player", JSON.stringify(PIP));
+    net.signIn("a");
+    const tab = await net.open();
+    await settle();
+    tab.close();
+    const reloaded = await net.open();
+    await settle();
+    expect(reloaded.notes.filter((note) => note === "accountKept" || note === "playerAdded")).toEqual([
+      "accountKept",
+      "playerAdded",
+    ]);
+    await reloaded.signOut();
+    net.signIn("b");
+    const other = await net.open();
+    await settle();
+    expect(other.notes).not.toContain("accountKept");
+    expect(other.notes).not.toContain("playerAdded");
+    await other.signOut();
+    other.close();
+    net.signIn("a");
+    const back = await net.open();
+    expect(back.notes).toContain("playerAdded");
+    back.closeKept("a", "playerAdded");
+    back.close();
+    const last = await net.open();
+    expect(last.notes).toContain("accountKept");
+    expect(last.notes).not.toContain("playerAdded");
+  });
+
+  it("say nothing when the account already has the same ones", async () => {
+    const { tab } = await signIn({ player: PIP }, PIP);
+    expect(tab.notes).not.toContain("playerAdded");
+    expect(tab.notes).not.toContain("accountKept");
+  });
+
+  it("changed while signed in replace server, Star Code and UID together", async () => {
+    const net = world({ a: planet({ player: { ...EMPTY, server: "europe" } }) });
+    net.signIn("a");
+    const tab = await net.open();
+    net.down.posts = true;
+    tab.make(({ player }) => player.setPlayer({ ...EMPTY, server: "asia" } as never));
+    await vi.advanceTimersByTimeAsync(2000);
+    tab.close();
+    net.accounts.a.player = { ...EMPTY, name: "Elsewhere", server: "europe", starCode: "EUR-AAAA1111" };
+    net.down.posts = false;
+    await net.open();
+    await settle();
+    expect(net.accounts.a.player).toEqual({ ...EMPTY, name: "Elsewhere", server: "asia" });
+  });
+});
+
+describe("daily ticks that could not be sent", () => {
+  const TODAY = "2026-12-23";
+
+  it("wait under their own account and join what the overlay ticked and unticked meanwhile", async () => {
+    const start = { day: TODAY, done: ["water", "mail"], custom: [] };
+    const net = world({ a: planet({ daily: start }), b: planet(structuredClone(B_START)) });
+    net.signIn("a");
+    const first = await net.open();
+    net.down.posts = true;
+    first.make(({ daily }) => daily.writeDaily({ ...start, done: ["mail", "cook"] }));
+    await vi.advanceTimersByTimeAsync(2000);
+    await first.signOut();
+    first.close();
+    expect(JSON.parse(net.storage.get("mp-unsent:a")!).details).toEqual([
+      { ticks: [{ day: TODAY, done: ["cook"], undone: ["water"] }] },
+    ]);
+    net.down.posts = false;
+
+    net.signIn("b");
+    const second = await net.open();
+    await settle();
+    expect(second.ticked()).toEqual([]);
+    expect(net.sentAs("b")).toEqual([]);
+    await second.signOut();
+    second.close();
+
+    net.accounts.a.daily = changeDaily(net.accounts.a.daily, { day: TODAY, add: ["fish"], remove: ["mail"] });
+    net.signIn("a");
+    const back = await net.open();
+    await settle();
+    expect(net.accounts.a.daily).toEqual({ day: TODAY, done: ["fish", "cook"], custom: [] });
+    expect(back.ticked()).toEqual(["fish", "cook"]);
+    expect(net.accounts.b.daily).toEqual(DAILY);
+  });
+});
+
+describe("notes about changes that were not sent", () => {
+  const mark = (tab: Tab) => tab.make(({ found }) => found.setFound("critter.a1", "critter", true));
+  const leaving = async (net: ReturnType<typeof world>) => {
+    net.signIn("a");
+    const tab = await net.open();
+    net.down.posts = true;
+    mark(tab);
+    await vi.advanceTimersByTimeAsync(2000);
+    return tab;
+  };
+
+  it("closes the signed-out note for this visit only, so the owner still sees it", async () => {
+    const net = world({ a: planet() });
+    const tab = await leaving(net);
+    net.expire();
+    net.down.posts = false;
+    await settle();
+    expect(tab.notes.at(-1)).toBe("signedOut");
+    tab.close();
+    const reloaded = await net.open();
+    expect(reloaded.account().status).toBe("idle");
+    expect(reloaded.notes).toEqual(["signedOut"]);
+    reloaded.closeSignedOutNote();
+    reloaded.close();
+    reloaded.event("focus");
+    await settle();
+    expect(reloaded.notes).toEqual(["signedOut"]);
+    const later = await net.open();
+    expect(later.notes).toEqual(["signedOut"]);
+    later.close();
+    net.signIn("a");
+    const back = await net.open();
+    await settle();
+    expect(net.accounts.a.found).toEqual({ "critter.a1": "critter" });
+    back.close();
+    net.expire();
+    net.storage.delete("mp-signed-in");
+    expect((await net.open()).notes).toEqual([]);
+  });
+
+  it("says after a sign-out that this browser keeps the change", async () => {
+    const net = world({ a: planet() });
+    const tab = await leaving(net);
+    await tab.signOut();
+    expect(tab.notes.at(-1)).toBe("keptHere");
+    expect(tab.notes).not.toContain("changesLost");
+  });
+
+  it("says nothing after a sign-out with everything saved", async () => {
+    const net = world({ a: planet() });
+    net.signIn("a");
+    const tab = await net.open();
+    mark(tab);
+    await settle();
+    await tab.signOut();
+    expect(tab.notes.at(-1)).toBe("accountChanged");
+  });
+
+  it("says so when the browser has no room to keep the change", async () => {
+    const net = world({ a: planet() });
+    const tab = await leaving(net);
+    net.stuck.writes = ["mp-unsent:a"];
+    await tab.signOut();
+    expect(tab.notes.at(-1)).toBe("changesLost");
+    expect(tab.notes).not.toContain("keptHere");
+  });
+
+  it("keeps the change when clearing the account makes the room", async () => {
+    const net = world({ a: planet() });
+    const tab = await leaving(net);
+    net.stuck.fullWhile = "mp-found";
+    await tab.signOut();
+    expect(tab.notes.at(-1)).toBe("keptHere");
+    expect(JSON.parse(net.storage.get("mp-unsent:a")!).found).toEqual({ "critter.a1": { op: "add", kind: "critter" } });
   });
 });
 

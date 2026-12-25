@@ -4,6 +4,7 @@ from sqlalchemy import select
 
 from app.models import User
 from app.services import stars
+from app.services.daily import running_days
 from tests.test_overlay import me, signed_in_overlay
 
 STARS = "/api/auth/planet/stars"
@@ -19,7 +20,7 @@ OLD_PLANET = {
         "critter.thorny-oyster": "critter",
         "neighbor.mochi": "neighbor",
     },
-    "daily": {"day": "2026-12-20", "done": ["water"], "custom": ["Feed the koi"]},
+    "daily": {"day": running_days()[0], "done": ["water"], "custom": ["Feed the koi"]},
     "character": {"pieces": {"hair": 60204}},
     "player": {"name": "Clover", "uid": "123456", "server": "", "starCode": "", "neighbor": ""},
 }
@@ -168,12 +169,14 @@ def test_bad_star_changes_are_refused(login, anon):
         assert member.post(STARS, json=body).status_code == 422, body
 
 
-def test_stars_never_reach_the_overlay_profile(anon, login, db):
+def test_an_overlay_profile_holds_only_the_stars_of_its_own_player(anon, login):
     token, member = signed_in_overlay(anon, login)
-    member.post(STARS, json={"set": {"critter.sardine": {"level": 3, "radiant": True}}})
+    level = {"level": 3, "radiant": True}
+    login("member", "other").post(STARS, json={"set": {"critter.goldfish": level}})
+    member.post(STARS, json={"set": {"critter.sardine": level}})
     profile = me(anon, token)
     assert profile.status_code == 200
-    assert "stars" not in profile.json() and "level" not in profile.text
+    assert profile.json()["stars"] == {"critter.sardine": level}
 
 
 def test_stars_are_per_account(login, db):

@@ -104,11 +104,16 @@
     },
     "title": "Hesabın",
     "signIn": "Oturum aç",
-    "unsaved": "Son değişikliklerin henüz kaydedilmedi. Tekrar çevrimiçi olduğunda göndereceğiz.",
+    "unsaved": "Son değişikliklerin henüz kaydedilmedi. Göndermeyi denemeye devam edeceğiz.",
     "unsavedStopped": "Son değişikliklerin kaydedilmedi. Tekrar denemek için sayfayı yenile.",
     "unsavedSignedOut": "Son değişikliklerin kaydedilmeden oturumun kapandı. Kaydetmek için bu tarayıcıda tekrar giriş yap.",
     "unsavedRefused": "Son değişikliklerinin bir kısmı kaydedilemedi ve geri alındı.",
+    "unsavedRefusedDay": "Bazı günlük görevler kaydedilemedi ve geri alındı. Bu cihazın tarih ve saatini kontrol et.",
     "unsavedProfile": "Son profil değişikliğin kaydedilmedi.",
+    "unsavedAccountKept": "Hesabının zaten kendi gezegen bilgileri veya görünümü var, bu yüzden onları koruduk. Giriş yapmadan burada ayarladıkların, farklı olan yerlerde kaydedilmedi.",
+    "unsavedPlayerAdded": "Giriş yapmadan bu tarayıcıda yazılan oyuncu bilgileri hesabına eklendi. Bunları hesap sayfandan değiştirebilirsin.",
+    "unsavedNoRoom": "Bu tarayıcıda son değişikliklerini saklayacak yer yoktu, bu yüzden kaydedilmediler.",
+    "unsavedKeptHere": "Son değişikliklerin henüz hesabında değil. Bu tarayıcı onları tekrar giriş yapana kadar saklar.",
     "unsavedClose": "Kapat",
     "yours": "Hesabın, {name} olarak oturum açıldı",
     "open": "Oturum aç veya hesabını görüntüle",
@@ -327,7 +332,7 @@
     },
     "overlay": {
       "title": "Overlay oturumları",
-      "lead": "Miracle Parade overlay'i, bulundu işaretlerini siteyle aynı tutmak için hesabında oturum açabilir.",
+      "lead": "Miracle Parade overlay'i, bulundu işaretlerini, yıldızlarını ve günlük görevlerini siteyle aynı tutmak, yemek listeni kaydetmek ve seçtiğin av boyutlarını paylaşmak için hesabında oturum açabilir.",
       "count": "{count, plural, =0 {Oturum açmış overlay yok.} one {Bir overlay oturum açmış.} other {# overlay oturum açmış.}}",
       "revoke": "Tüm overlay'lerin oturumunu kapat",
       "failed": "Olmadı. Tekrar dene."
@@ -1753,7 +1758,7 @@
     },
     "overlay": {
       "title": "Overlay",
-      "body": "Miracle Parade overlay'i ayarlarını, sabitlediklerini ve bulundu işaretlerini bilgisayarında tutar. Oturum açarsan, yalnızca bulundu işaretlerini okuyup değiştirebilen kendi anahtarını alır; tüm overlay'lerin oturumunu hesap sayfandan kapatabilirsin. Kaldırırsan kısa bir anket açılır; yanıtlar seni tanımlayan hiçbir şey olmadan saklanır."
+      "body": "Miracle Parade overlay'i ayarlarını, sabitlediklerini ve bulundu işaretlerini bilgisayarında tutar. Oturum açarsan kendi anahtarını alır. Bu anahtar, bu sitedeki kullanıcı adını ve hesap kimliğini okuyabilir; bulundu işaretlerini, yıldızlarını, günlük görevlerini, yemek listeni ve herkese açık rekor sıralamasında paylaşmayı seçtiğin av boyutlarını okuyup değiştirebilir. Hesabındaki başka hiçbir şeye erişim sağlamaz; tüm overlay'lerin oturumunu hesap sayfandan kapatabilirsin. Kaldırırsan kısa bir anket açılır; yanıtlar seni tanımlayan hiçbir şey olmadan saklanır."
     },
     "passport": {
       "title": "Hesap açmadan yapılan pasaportlar",
@@ -4135,6 +4140,7 @@
     "titleMixed": "Listen",
     "close": "Kapat",
     "summary": "{recipes, plural, other {# tarif.}} {things, plural, =0 {Bulunacak bir şey kalmadı.} other {# şey daha bulunacak.}}",
+    "summaryNotCounted": "{recipes, plural, other {# tarif.}}{counted, plural, =0 {} other { Sayabildiklerimiz için bulunacak bir şey kalmadı.}}",
     "makingTotal": "Toplam {count} kez yapılacak.",
     "heldTaken": "{count, plural, other {Düşüldü: # malzemeden sahip olduğun miktar.}}",
     "heldChange": "Değiştir",
@@ -4159,6 +4165,8 @@
     "wideNote": "Burada hemen her şey olur. Elindekini kullan.",
     "wideNoteGraded": "{grade} kalitesinde her malzeme olur.",
     "recipes": "Tariflerin ({count})",
+    "rowNeedsLabel": "{name} için gerekenler",
+    "rowNeed": "{name}, {count} adet",
     "servingsLess": "{name} bir kez daha az yapılsın",
     "servingsMore": "{name} bir kez daha çok yapılsın",
     "servingsInput": "{name} kaç kez yapılacak",
@@ -4938,7 +4946,7 @@
   },
   "overlayLink": {
     "title": "Miracle Parade overlay'ini bağla",
-    "lead": "Miracle Parade overlay'i hesabında oturum açmak istiyor; böylece bulundu işaretlerin oyunda ve sitede aynı kalır.",
+    "lead": "Miracle Parade overlay'i hesabında oturum açmak istiyor. Bulundu işaretlerini, yıldızlarını ve günlük görevlerini oyunda ve sitede aynı tutar, yemek listeni kaydeder ve seçtiğin av boyutlarını paylaşır.",
     "warning": "Yalnızca kendi overlay'inde az önce Discord ile oturum aç'a bastıysan devam et. Bu bağlantıyı biri sana gönderdiyse bu sayfayı kapat.",
     "codeLabel": "Overlay'inin gösterdiği kodu yaz",
     "approve": "Overlay'i bağla",
@@ -4947,7 +4955,7 @@
     "expired": "Bu oturum açma bağlantısının süresi doldu. Overlay'de tekrar Oturum aç'a bas.",
     "missing": "Böyle bir oturum açma bağlantısı yok. Yenisini almak için overlay'de Oturum aç'a bas.",
     "failed": "Bir şeyler ters gitti. Birazdan tekrar dene.",
-    "privacy": "Overlay, yalnızca bulundu işaretlerini okuyup değiştirebilen bir anahtar alır. Tüm overlay'lerin oturumunu hesap sayfandan kapatabilirsin.",
+    "privacy": "Overlay; kullanıcı adını ve hesap kimliğini okuyabilen, bulundu işaretlerini, yıldızlarını, günlük görevlerini, yemek listeni ve paylaşmayı seçtiğin av boyutlarını okuyup değiştirebilen bir anahtar alır. Tüm overlay'lerin oturumunu hesap sayfandan kapatabilirsin.",
     "handing": "Oturum overlay'ine aktarılıyor…",
     "blocked": "Tarayıcın bu sayfanın overlay'e ulaşmasına izin vermedi. Sorun değil: bunun yerine overlay'inin gösterdiği kodu yaz."
   },

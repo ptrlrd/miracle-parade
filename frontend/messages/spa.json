@@ -104,11 +104,16 @@
     },
     "title": "Tu cuenta",
     "signIn": "Iniciar sesión",
-    "unsaved": "Tus últimos cambios aún no se han guardado. Los enviaremos cuando vuelvas a tener conexión.",
+    "unsaved": "Tus últimos cambios aún no se han guardado. Seguiremos intentando enviarlos.",
     "unsavedStopped": "Tus últimos cambios no se han guardado. Recarga la página para intentarlo de nuevo.",
     "unsavedSignedOut": "Tu sesión se cerró antes de que se guardaran tus últimos cambios. Vuelve a iniciar sesión en este navegador para guardarlos.",
     "unsavedRefused": "Una parte de tus últimos cambios no se ha podido guardar y se ha deshecho.",
+    "unsavedRefusedDay": "Algunas tareas diarias no se han podido guardar y se han deshecho. Comprueba la fecha y la hora de este dispositivo.",
     "unsavedProfile": "Tu último cambio de perfil no se ha guardado.",
+    "unsavedAccountKept": "Tu cuenta ya tiene sus propios datos del planeta o su propio look, así que los hemos mantenido. Lo que pusiste aquí sin iniciar sesión no se ha guardado donde no coincide.",
+    "unsavedPlayerAdded": "Los datos de jugador escritos en este navegador sin iniciar sesión se han añadido a tu cuenta. Puedes cambiarlos en tu página de cuenta.",
+    "unsavedNoRoom": "Este navegador no tenía espacio para conservar tus últimos cambios, así que no se han guardado.",
+    "unsavedKeptHere": "Tus últimos cambios aún no están en tu cuenta. Este navegador los conserva hasta que vuelvas a iniciar sesión.",
     "unsavedClose": "Cerrar",
     "yours": "Tu cuenta, con la sesión iniciada como {name}",
     "open": "Inicia sesión o abre tu cuenta",
@@ -327,7 +332,7 @@
     },
     "overlay": {
       "title": "Sesiones del overlay",
-      "lead": "El overlay de Miracle Parade puede iniciar sesión en tu cuenta para mantener tus marcas de encontrado iguales que en el sitio.",
+      "lead": "El overlay de Miracle Parade puede iniciar sesión en tu cuenta para mantener tus marcas de encontrado, estrellas y tareas diarias iguales que en el sitio, guardar tu lista de cocina y publicar los tamaños de las capturas que elijas.",
       "count": "{count, plural, =0 {No hay ningún overlay con sesión iniciada.} one {Hay un overlay con sesión iniciada.} other {Hay # overlays con sesión iniciada.}}",
       "revoke": "Cerrar sesión en todos los overlays",
       "failed": "No funcionó. Inténtalo de nuevo."
@@ -1753,7 +1758,7 @@
     },
     "overlay": {
       "title": "El overlay",
-      "body": "El overlay de Miracle Parade guarda tus ajustes, fijados y marcas de encontrado en tu computadora. Si inicias sesión, recibe su propia clave, que solo puede leer y cambiar tus marcas de encontrado, y puedes cerrar la sesión de todos los overlays desde tu página de cuenta. Si lo desinstalas, se abre una encuesta corta; sus respuestas se guardan sin nada que te identifique."
+      "body": "El overlay de Miracle Parade guarda tus ajustes, fijados y marcas de encontrado en tu computadora. Si inicias sesión, recibe su propia clave. Esa clave puede leer tu nombre de usuario y el ID de tu cuenta en este sitio, y puede leer y cambiar tus marcas de encontrado, estrellas, tareas diarias, lista de cocina y los tamaños de las capturas que elijas publicar en la clasificación pública de récords. No da acceso a nada más de tu cuenta, y puedes cerrar la sesión de todos los overlays desde tu página de cuenta. Si lo desinstalas, se abre una encuesta corta; sus respuestas se guardan sin nada que te identifique."
     },
     "passport": {
       "title": "Pasaportes creados sin iniciar sesión",
@@ -4135,6 +4140,7 @@
     "titleMixed": "Tu lista",
     "close": "Cerrar",
     "summary": "{recipes, plural, one {# receta.} other {# recetas.}} {things, plural, =0 {No queda nada por conseguir.} one {# cosa por conseguir.} other {# cosas por conseguir.}}",
+    "summaryNotCounted": "{recipes, plural, one {# receta.} other {# recetas.}}{counted, plural, =0 {} other { No queda nada por conseguir para las que podemos contar.}}",
     "makingTotal": "{count} platos en total.",
     "heldTaken": "{count, plural, one {Descontado: lo que tienes de # ingrediente.} other {Descontado: lo que tienes de # ingredientes.}}",
     "heldChange": "Cambiar",
@@ -4159,6 +4165,8 @@
     "wideNote": "Casi todo vale aquí. Usa lo que tengas.",
     "wideNoteGraded": "Vale cualquier ingrediente de calidad {grade}.",
     "recipes": "Tus recetas ({count})",
+    "rowNeedsLabel": "Lo que hace falta para {name}",
+    "rowNeed": "{name} por {count}",
     "servingsLess": "Hacer {name} una vez menos",
     "servingsMore": "Hacer {name} una vez más",
     "servingsInput": "Veces que hacer {name}",
@@ -4938,7 +4946,7 @@
   },
   "overlayLink": {
     "title": "Vincular el overlay de Miracle Parade",
-    "lead": "El overlay de Miracle Parade pide iniciar sesión en tu cuenta, para que tus marcas de encontrado sean las mismas en el juego y en el sitio.",
+    "lead": "El overlay de Miracle Parade pide iniciar sesión en tu cuenta. Mantiene tus marcas de encontrado, estrellas y tareas diarias iguales en el juego y en el sitio, guarda tu lista de cocina y publica los tamaños de las capturas que elijas.",
     "warning": "Continúa solo si acabas de pulsar Iniciar sesión con Discord en tu propio overlay. Si alguien te envió este enlace, cierra esta página.",
     "codeLabel": "Escribe el código que muestra tu overlay",
     "approve": "Vincular el overlay",
@@ -4947,7 +4955,7 @@
     "expired": "Este enlace de inicio de sesión caducó. Pulsa Iniciar sesión en el overlay otra vez.",
     "missing": "Este enlace de inicio de sesión no existe. Pulsa Iniciar sesión en el overlay para obtener uno nuevo.",
     "failed": "Algo salió mal. Inténtalo de nuevo en un momento.",
-    "privacy": "El overlay recibe una clave que solo puede leer y cambiar tus marcas de encontrado. Puedes cerrar la sesión de todos los overlays desde tu página de cuenta.",
+    "privacy": "El overlay recibe una clave que puede leer tu nombre de usuario y el ID de tu cuenta, y leer y cambiar tus marcas de encontrado, estrellas, tareas diarias, lista de cocina y los tamaños de las capturas que elijas publicar. Puedes cerrar la sesión de todos los overlays desde tu página de cuenta.",
     "handing": "Pasando el inicio de sesión a tu overlay…",
     "blocked": "Tu navegador no dejó que esta página llegara al overlay. No pasa nada: escribe el código que muestra tu overlay."
   },

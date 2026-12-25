@@ -4,6 +4,7 @@ import {
   checkSize,
   findOwn,
   matchCreatures,
+  nameChoice,
   parseSize,
   withSaved,
   withoutCreature,
@@ -115,5 +116,20 @@ describe("own records on a creature page", () => {
     expect(checkSize("87,5", range)).toEqual({ ok: true, size: 87.5 });
     expect(checkSize("59", range)).toEqual({ ok: false, error: "tooSmall" });
     expect(checkSize("121", range)).toEqual({ ok: false, error: "tooBig" });
+  });
+});
+
+describe("nameChoice", () => {
+  const own = (anonymous: boolean) => ({ creature: "critter.a", sizeCm: 80, anonymous }) as OwnCatch;
+
+  it("shows the setting of the record and sends nothing until the box is used", () => {
+    expect(nameChoice(null, own(true))).toEqual({ shown: true, sent: {} });
+    expect(nameChoice(null, own(false))).toEqual({ shown: false, sent: {} });
+    expect(nameChoice(null, null)).toEqual({ shown: false, sent: {} });
+  });
+
+  it("shows and sends what the player picked", () => {
+    expect(nameChoice(false, own(true))).toEqual({ shown: false, sent: { anonymous: false } });
+    expect(nameChoice(true, null)).toEqual({ shown: true, sent: { anonymous: true } });
   });
 });

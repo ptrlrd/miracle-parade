@@ -58,9 +58,17 @@ export interface PlanetProfile {
   galaxy: string;
   found: Record<string, string>;
   stars?: Record<string, { level: 0 | 1 | 2 | 3; radiant: boolean }>;
-  daily: { day: string; done: string[]; custom: string[] };
+  daily: { day: string; done: string[]; custom: string[]; otherDays?: { day: string; done: string[] }[] };
   character?: Look;
   player?: PlayerProfile;
+}
+
+export interface DailyChanges {
+  day?: string;
+  add?: string[];
+  remove?: string[];
+  addCustom?: string[];
+  removeCustom?: string[];
 }
 
 export interface PushState {
@@ -460,7 +468,7 @@ export interface AskVia {
 export const ASK_LOG_RANGES = [1, 7, 30, 0] as const;
 export const ASK_LOG_KINDS = ["answer", "uncovered", "declined", "resting", "error", "support"] as const;
 export const ASK_LOG_VIAS = ["notes", "cache", "model", "none"] as const;
-export type AskLogSource = "site" | "discord";
+export type AskLogSource = "site" | "discord" | "overlay";
 export const ASK_LOG_ENTRIES = ["command", "dm", "mention"] as const;
 export type AskLogEntry = (typeof ASK_LOG_ENTRIES)[number];
 export type AskLogKind = (typeof ASK_LOG_KINDS)[number];
@@ -938,7 +946,7 @@ export const editorApi = {
   creatureCatches: (creature: string) =>
     call<CreatureCatches>("GET", `/api/editor/records/creature/${enc(creature)}`),
   myCatches: () => call<{ records: OwnCatch[] }>("GET", "/api/editor/records/mine"),
-  saveCatch: (body: { creature: string; sizeCm: number; anonymous: boolean }) =>
+  saveCatch: (body: { creature: string; sizeCm: number; anonymous?: boolean }) =>
     call<{ record: OwnCatch; improved: boolean }>("POST", "/api/editor/records/mine", body),
   deleteCatch: (creature: string) =>
     call<{ record: null }>("POST", "/api/editor/records/mine/delete", { creature }),
@@ -1047,8 +1055,8 @@ export const editorApi = {
   revokeOverlayTokens: () => call<void>("POST", "/api/auth/overlay/revoke-all"),
   uninstallFeedback: () => call<UninstallSummary>("GET", UNINSTALL_FEEDBACK_PATH),
   planet: () => call<PlanetProfile & { user?: string }>("GET", "/api/auth/planet"),
-  savePlanet: (body: Omit<PlanetProfile, "found" | "stars">, leaving = false) =>
-    call<PlanetProfile>("POST", "/api/auth/planet", body, {}, undefined, leaving),
+  savePlanet: (body: Omit<PlanetProfile, "found" | "stars"> & { dailyChanges: DailyChanges[] }, leaving = false) =>
+    call<PlanetProfile & { refusedDays?: string[] }>("POST", "/api/auth/planet", body, {}, undefined, leaving),
   changeFound: (body: { add: Record<string, string>; remove: string[] }, leaving = false) =>
     call<{ found: Record<string, string> }>("POST", "/api/auth/planet/found", body, {}, undefined, leaving),
   changeStars: (

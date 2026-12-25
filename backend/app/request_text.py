@@ -1,13 +1,19 @@
+import json
 import re
 from urllib.parse import parse_qsl
 
+from starlette.datastructures import Headers
+from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
-from starlette.types import ASGIApp, Receive, Scope, Send
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.services.search_text import has_controls
 
 CLEANED_LATER = frozenset({"q"})
 _RAW_BYTES = re.compile(rb"[\x80-\xff]")
+
+NUL_ESCAPE = re.compile(r"(?<!\\)(?:\\\\)*\\u0000")
+NUL_REFUSAL = "The request body holds a null character (U+0000)."
 
 
 def _percent_encoded(query: bytes) -> bytes:
@@ -26,6 +32,38 @@ def _refusal(scope: Scope) -> JSONResponse | None:
     return None
 
 
+def _reads_as_json(scope: Scope) -> bool:
+    kind = Headers(scope=scope).get("content-type", "").split(";")[0].strip().lower()
+    return not kind or kind == "application/json" or kind.endswith("+json")
+
+
+def _holds_nul(body: bytes) -> bool:
+    if b"\\u0000" not in body and b"\x00" not in body:
+        return False
+    try:
+        text = body.decode(json.detect_encoding(body), "surrogatepass")
+    except ValueError:
+        return False
+    return NUL_ESCAPE.search(text) is not None
+
+
+def _without_nul(receive: Receive) -> Receive:
+    body = bytearray()
+
+    async def checked() -> Message:
+        message = await receive()
+        if message["type"] == "http.request":
+            body.extend(message.get("body", b""))
+            if not message.get("more_body", False):
+                refused = _holds_nul(bytes(body))
+                body.clear()
+                if refused:
+                    raise HTTPException(400, NUL_REFUSAL)
+        return message
+
+    return checked
+
+
 class ReadableRequests:
     def __init__(self, app: ASGIApp) -> None:
         self.app = app
@@ -35,4 +73,5 @@ class ReadableRequests:
             await self.app(scope, receive, send)
             return
         scope["query_string"] = _percent_encoded(scope["query_string"])
-        await (_refusal(scope) or self.app)(scope, receive, send)
+        read = _without_nul(receive) if _reads_as_json(scope) else receive
+        await (_refusal(scope) or self.app)(scope, read, send)

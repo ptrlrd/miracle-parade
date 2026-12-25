@@ -28,7 +28,7 @@ export interface CookPick {
 
 export type CookPicks = Readonly<Record<string, CookPick>>;
 
-export interface CookLine {
+export interface CookNeed {
   id: string;
   kind: LineKind;
   section: CookSection;
@@ -37,6 +37,9 @@ export interface CookLine {
   names: string[];
   grade?: FinderGrade;
   need: number;
+}
+
+export interface CookLine extends CookNeed {
   have: number;
   left: number;
 }
@@ -50,6 +53,7 @@ export interface CookRecipeRow {
   state: RecipeRowState;
   icon?: string;
   href?: string;
+  needs?: CookNeed[];
 }
 
 export interface PickedDish {
@@ -114,6 +118,23 @@ function lineNames(need: RecipeNeed, grade: FinderGrade | undefined, index: Cook
   });
 }
 
+function recipeNeeds(recipe: FinderRecipe, servings: number, index: CookIndex): CookNeed[] {
+  const section: CookSection = recipe.mode === "crafting" ? "materials" : "ingredients";
+  return recipe.needs.map((need) => {
+    const grade = gradeOfNeed(need);
+    return {
+      id: lineId(section, need),
+      kind: lineKind(need, section, index),
+      section,
+      options: need.options,
+      ...(need.accepts ? { accepts: need.accepts } : {}),
+      names: lineNames(need, grade, index),
+      ...(grade ? { grade } : {}),
+      need: need.qty * servings,
+    };
+  });
+}
+
 export function totalNeeds(picks: CookPicks, index: CookIndex): NeedsTotal {
   const lines = new Map<string, CookLine>();
   const rows: CookRecipeRow[] = [];
@@ -125,6 +146,7 @@ export function totalNeeds(picks: CookPicks, index: CookIndex): NeedsTotal {
     making += servings;
     const recipe = index.recipes.get(key);
     if (recipe) {
+      const needs = recipeNeeds(recipe, servings, index);
       rows.push({
         key,
         name: recipe.name,
@@ -132,30 +154,16 @@ export function totalNeeds(picks: CookPicks, index: CookIndex): NeedsTotal {
         state: "ready",
         ...(recipe.icon ? { icon: recipe.icon } : {}),
         href: recipe.href,
+        needs,
       });
-      const section: CookSection = recipe.mode === "crafting" ? "materials" : "ingredients";
-      for (const need of recipe.needs) {
-        const id = lineId(section, need);
-        const amount = need.qty * servings;
-        const found = lines.get(id);
+      for (const each of needs) {
+        const found = lines.get(each.id);
         if (found) {
-          found.need += amount;
-          found.left += amount;
+          found.need += each.need;
+          found.left += each.need;
           continue;
         }
-        const grade = gradeOfNeed(need);
-        lines.set(id, {
-          id,
-          kind: lineKind(need, section, index),
-          section,
-          options: need.options,
-          ...(need.accepts ? { accepts: need.accepts } : {}),
-          names: lineNames(need, grade, index),
-          ...(grade ? { grade } : {}),
-          need: amount,
-          have: 0,
-          left: amount,
-        });
+        lines.set(each.id, { ...each, have: 0, left: each.need });
       }
       continue;
     }
@@ -320,6 +328,10 @@ export function buildCookList(input: CookListInput): CookList {
 
 export function unknownNames(list: CookList): string {
   return list.unknown.map((each) => each.name).join(", ");
+}
+
+export function countedRecipes(list: CookList): number {
+  return list.picked - list.unknown.length - list.gone.length;
 }
 
 export interface CopyLabels {

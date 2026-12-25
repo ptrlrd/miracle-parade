@@ -4,6 +4,27 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-24",
+        "title": {
+          "eng": "Your crafting and cooking list now shows what each recipe needs next to its name"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-24",
+        "title": {
+          "eng": "Signing in adds today's ticks on your daily list to your account's, and keeps the planet name and look your account already has"
+        },
+        "href": "/dailies"
+      },
+      {
+        "date": "2026-12-24",
+        "title": {
+          "eng": "Signing out before everything is saved now tells you whether this browser keeps your changes"
+        },
+        "href": "/account"
+      },
+      {
         "date": "2026-12-23",
         "title": {
           "eng": "Undoing a UID import on the planet passport puts the UID box back too"

@@ -104,11 +104,16 @@
     },
     "title": "Sua conta",
     "signIn": "Entrar",
-    "unsaved": "Suas últimas alterações ainda não foram salvas. Vamos enviá-las quando você voltar a ficar online.",
+    "unsaved": "Suas últimas alterações ainda não foram salvas. Vamos continuar tentando enviá-las.",
     "unsavedStopped": "Suas últimas alterações não foram salvas. Recarregue a página para tentar de novo.",
     "unsavedSignedOut": "Sua sessão terminou antes que suas últimas alterações fossem salvas. Entre de novo neste navegador para salvá-las.",
     "unsavedRefused": "Parte das suas últimas alterações não pôde ser salva e foi desfeita.",
+    "unsavedRefusedDay": "Algumas tarefas diárias não puderam ser salvas e foram desfeitas. Verifique a data e a hora deste dispositivo.",
     "unsavedProfile": "Sua última alteração no perfil não foi salva.",
+    "unsavedAccountKept": "Sua conta já tem dados do planeta ou um visual próprios, então mantivemos os dela. O que você definiu aqui sem entrar na conta não foi salvo onde os dois diferem.",
+    "unsavedPlayerAdded": "Os dados do jogador digitados neste navegador sem entrar na conta foram adicionados à sua conta. Você pode alterá-los na página da sua conta.",
+    "unsavedNoRoom": "Este navegador não tinha espaço para guardar suas últimas alterações, então elas não foram salvas.",
+    "unsavedKeptHere": "Suas últimas alterações ainda não estão na sua conta. Este navegador as guarda até você entrar de novo.",
     "unsavedClose": "Fechar",
     "yours": "Sua conta, conectada como {name}",
     "open": "Entrar ou abrir sua conta",
@@ -327,7 +332,7 @@
     },
     "overlay": {
       "title": "Sessões do overlay",
-      "lead": "O overlay do Miracle Parade pode entrar na sua conta para manter suas marcas de encontrado iguais às do site.",
+      "lead": "O overlay do Miracle Parade pode entrar na sua conta para manter suas marcas de encontrado, estrelas e tarefas diárias iguais às do site, salvar sua lista de culinária e publicar os tamanhos de capturas que você escolher.",
       "count": "{count, plural, =0 {Nenhum overlay está conectado.} one {Um overlay está conectado.} other {# overlays estão conectados.}}",
       "revoke": "Desconectar todos os overlays",
       "failed": "Não deu certo. Tente de novo."
@@ -1753,7 +1758,7 @@
     },
     "overlay": {
       "title": "O overlay",
-      "body": "O overlay do Miracle Parade guarda suas configurações, fixados e marcas de encontrado no seu computador. Se você entrar com ele, ele recebe uma chave própria que só pode ler e alterar suas marcas de encontrado, e você pode desconectar todos os overlays na página da sua conta. Se você desinstalar, uma pesquisa curta se abre; as respostas são guardadas sem nada que identifique você."
+      "body": "O overlay do Miracle Parade guarda suas configurações, fixados e marcas de encontrado no seu computador. Se você entrar com ele, ele recebe uma chave própria. Essa chave pode ler seu nome de usuário e o ID da sua conta neste site, e pode ler e alterar suas marcas de encontrado, estrelas, tarefas diárias, lista de culinária e os tamanhos de capturas que você escolher publicar no ranking público de recordes. Ela não dá acesso a mais nada na sua conta, e você pode desconectar todos os overlays na página da sua conta. Se você desinstalar, uma pesquisa curta se abre; as respostas são guardadas sem nada que identifique você."
     },
     "passport": {
       "title": "Passaportes feitos sem entrar na conta",
@@ -4135,6 +4140,7 @@
     "titleMixed": "Sua lista",
     "close": "Fechar",
     "summary": "{recipes, plural, one {# receita.} other {# receitas.}} {things, plural, =0 {Nada mais para conseguir.} one {# coisa ainda para conseguir.} other {# coisas ainda para conseguir.}}",
+    "summaryNotCounted": "{recipes, plural, one {# receita.} other {# receitas.}}{counted, plural, =0 {} other { Nada mais para conseguir para as que podemos contar.}}",
     "makingTotal": "{count} pratos no total.",
     "heldTaken": "{count, plural, one {Descontado: o que você tem de # ingrediente.} other {Descontado: o que você tem de # ingredientes.}}",
     "heldChange": "Alterar",
@@ -4159,6 +4165,8 @@
     "wideNote": "Quase tudo serve aqui. Use o que você tiver.",
     "wideNoteGraded": "Qualquer ingrediente de qualidade {grade} serve.",
     "recipes": "Suas receitas ({count})",
+    "rowNeedsLabel": "O que é preciso para {name}",
+    "rowNeed": "{name} vezes {count}",
     "servingsLess": "Fazer {name} uma vez a menos",
     "servingsMore": "Fazer {name} uma vez a mais",
     "servingsInput": "Vezes para fazer {name}",
@@ -4938,7 +4946,7 @@
   },
   "overlayLink": {
     "title": "Conectar o overlay do Miracle Parade",
-    "lead": "O overlay do Miracle Parade está pedindo para entrar na sua conta, para que suas marcas de encontrado fiquem iguais no jogo e no site.",
+    "lead": "O overlay do Miracle Parade está pedindo para entrar na sua conta. Ele mantém suas marcas de encontrado, estrelas e tarefas diárias iguais no jogo e no site, salva sua lista de culinária e publica os tamanhos de capturas que você escolher.",
     "warning": "Só continue se você acabou de apertar Entrar com o Discord no seu próprio overlay. Se alguém te mandou este link, feche esta página.",
     "codeLabel": "Digite o código que o seu overlay mostra",
     "approve": "Conectar o overlay",
@@ -4947,7 +4955,7 @@
     "expired": "Este link de entrada expirou. Aperte Entrar no overlay de novo.",
     "missing": "Este link de entrada não existe. Aperte Entrar no overlay para receber um novo.",
     "failed": "Algo deu errado. Tente de novo daqui a pouco.",
-    "privacy": "O overlay recebe uma chave que só pode ler e alterar suas marcas de encontrado. Você pode desconectar todos os overlays na página da sua conta.",
+    "privacy": "O overlay recebe uma chave que pode ler seu nome de usuário e o ID da sua conta, e ler e alterar suas marcas de encontrado, estrelas, tarefas diárias, lista de culinária e os tamanhos de capturas que você escolher publicar. Você pode desconectar todos os overlays na página da sua conta.",
     "handing": "Passando a entrada para o seu overlay…",
     "blocked": "Seu navegador não deixou esta página falar com o overlay. Sem problema: digite o código que o seu overlay mostra."
   },
