@@ -1420,7 +1420,9 @@
     "level": "{count} ดาว",
     "radiant": "ประกายแสง",
     "none": "ไม่มีดาว",
-    "cycle": "{name}: {current} แตะเพื่อเปลี่ยนเป็น {next}"
+    "cycle": "{name}: {current} แตะเพื่อเปลี่ยนเป็น {next}",
+    "markRadiant": "{name}: ทำเครื่องหมายว่าเป็นประกายแสง",
+    "unmarkRadiant": "{name}: ประกายแสง แตะเพื่อนำออก"
   },
   "editor": {
     "title": "ร่วมเขียน",

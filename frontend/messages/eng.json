@@ -1505,7 +1505,9 @@
     "level": "{count, plural, one {# star} other {# stars}}",
     "radiant": "Radiant",
     "none": "No stars",
-    "cycle": "{name}: {current}. Tap to change to {next}"
+    "cycle": "{name}: {current}. Tap to change to {next}",
+    "markRadiant": "{name}: mark as Radiant",
+    "unmarkRadiant": "{name}: Radiant. Tap to remove"
   },
   "editor": {
     "title": "Contribute",

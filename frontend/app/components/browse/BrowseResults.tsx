@@ -3,7 +3,7 @@
 import { Fragment, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { keepClosingQuote } from "@/lib/closing-quote";
-import { FoundToggle, StarsCycle, StarsLine } from "@/app/components/found";
+import { FoundToggle, RadiantToggle, StarsCycle, StarsRow } from "@/app/components/found";
 import {
   IconTile,
   MarkGlyph,
@@ -191,7 +191,10 @@ export function EntityTile({
         className="absolute top-1.5 right-1.5 z-10"
       />
       {item.kind === "critter" && (
-        <StarsCycle id={item.id} name={item.name} className="absolute top-1.5 left-1.5 z-10" />
+        <div className="absolute top-1.5 left-1.5 z-10 flex items-center">
+          <StarsCycle id={item.id} name={item.name} />
+          <RadiantToggle id={item.id} kind={item.kind} name={item.name} />
+        </div>
       )}
       {listButton && (
         <div className="px-1 pt-1 pb-1">
@@ -373,7 +376,7 @@ export function BrowseTable({
                       {item.name}
                     </span>
                   </Link>
-                  {item.kind === "critter" && <StarsLine id={item.id} className="pl-[2.875rem]" />}
+                  <StarsRow id={item.id} kind={item.kind} name={item.name} className="pl-[2.875rem]" />
                   {inline.length > 0 && (
                     <div className="relative -mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pb-1.5 pl-[2.875rem] text-fine text-muted md:hidden">
                       {inline.map((column, index) => (

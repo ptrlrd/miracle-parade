@@ -1503,7 +1503,9 @@
     "level": "{count, plural, one {# étoile} other {# étoiles}}",
     "radiant": "Rayonnant",
     "none": "Aucune étoile",
-    "cycle": "{name} : {current}. Touchez pour passer à {next}"
+    "cycle": "{name} : {current}. Touchez pour passer à {next}",
+    "markRadiant": "{name} : marquer comme rayonnant",
+    "unmarkRadiant": "{name} : Rayonnant. Touchez pour retirer"
   },
   "editor": {
     "title": "Contribuer",

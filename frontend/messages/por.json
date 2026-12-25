@@ -1420,7 +1420,9 @@
     "level": "{count, plural, one {# estrela} other {# estrelas}}",
     "radiant": "Radiante",
     "none": "Sem estrelas",
-    "cycle": "{name}: {current}. Toque para mudar para {next}"
+    "cycle": "{name}: {current}. Toque para mudar para {next}",
+    "markRadiant": "{name}: marcar como radiante",
+    "unmarkRadiant": "{name}: Radiante. Toque para remover"
   },
   "editor": {
     "title": "Contribuir",

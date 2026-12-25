@@ -195,6 +195,14 @@ export function nextLevel(level: StarLevel): StarLevel {
   return ((level + 1) % (MAX_STAR_LEVEL + 1)) as StarLevel;
 }
 
+export function flipRadiant(mark: StarMark): StarMark {
+  return { level: mark.level, radiant: !mark.radiant };
+}
+
+export function stepStars(mark: StarMark): StarMark {
+  return { level: nextLevel(mark.level), radiant: mark.radiant };
+}
+
 function subscribe(onChange: () => void): () => void {
   window.addEventListener(STARS_EVENT, onChange);
   window.addEventListener("storage", onChange);

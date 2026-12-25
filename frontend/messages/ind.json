@@ -1420,7 +1420,9 @@
     "level": "{count} bintang",
     "radiant": "Radiant",
     "none": "Tanpa bintang",
-    "cycle": "{name}: {current}. Ketuk untuk mengubah ke {next}"
+    "cycle": "{name}: {current}. Ketuk untuk mengubah ke {next}",
+    "markRadiant": "{name}: tandai sebagai Radiant",
+    "unmarkRadiant": "{name}: Radiant. Ketuk untuk menghapus"
   },
   "editor": {
     "title": "Berkontribusi",

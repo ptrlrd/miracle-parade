@@ -1420,7 +1420,9 @@
     "level": "{count, plural, one {# Stern} other {# Sterne}}",
     "radiant": "Schillernd",
     "none": "Keine Sterne",
-    "cycle": "{name}: {current}. Tippen für {next}"
+    "cycle": "{name}: {current}. Tippen für {next}",
+    "markRadiant": "{name}: als schillernd markieren",
+    "unmarkRadiant": "{name}: Schillernd. Tippen zum Entfernen"
   },
   "editor": {
     "title": "Mitmachen",

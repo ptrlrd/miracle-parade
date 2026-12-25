@@ -1420,7 +1420,9 @@
     "level": "별 {count}개",
     "radiant": "광채",
     "none": "별 없음",
-    "cycle": "{name}: {current}. 눌러서 {next}(으)로 변경"
+    "cycle": "{name}: {current}. 눌러서 {next}(으)로 변경",
+    "markRadiant": "{name}: 광채로 표시",
+    "unmarkRadiant": "{name}: 광채. 눌러서 지우기"
   },
   "editor": {
     "title": "기여하기",

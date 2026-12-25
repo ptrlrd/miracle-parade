@@ -1420,7 +1420,9 @@
     "level": "{count, plural, one {# stella} other {# stelle}}",
     "radiant": "Iridescente",
     "none": "Nessuna stella",
-    "cycle": "{name}: {current}. Tocca per passare a {next}"
+    "cycle": "{name}: {current}. Tocca per passare a {next}",
+    "markRadiant": "{name}: segna come iridescente",
+    "unmarkRadiant": "{name}: Iridescente. Tocca per rimuovere"
   },
   "editor": {
     "title": "Contribuisci",

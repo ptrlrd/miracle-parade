@@ -1420,7 +1420,9 @@
     "level": "{count}星",
     "radiant": "焕彩",
     "none": "无星级",
-    "cycle": "{name}：{current}。点按改为{next}"
+    "cycle": "{name}：{current}。点按改为{next}",
+    "markRadiant": "{name}：标记为焕彩",
+    "unmarkRadiant": "{name}：焕彩。点按移除"
   },
   "editor": {
     "title": "贡献",

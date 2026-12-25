@@ -1420,7 +1420,9 @@
     "level": "{count, plural, one {# звезда} few {# звезды} many {# звёзд} other {# звезды}}",
     "radiant": "Сияющая",
     "none": "Без звёзд",
-    "cycle": "{name}: {current}. Нажмите, чтобы выбрать: {next}"
+    "cycle": "{name}: {current}. Нажмите, чтобы выбрать: {next}",
+    "markRadiant": "{name}: отметить как «Сияющая»",
+    "unmarkRadiant": "{name}: Сияющая. Нажмите, чтобы снять отметку"
   },
   "editor": {
     "title": "Участвовать",

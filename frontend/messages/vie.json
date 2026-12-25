@@ -1420,7 +1420,9 @@
     "level": "{count} sao",
     "radiant": "Rực Rỡ",
     "none": "Chưa có sao",
-    "cycle": "{name}: {current}. Chạm để đổi thành {next}"
+    "cycle": "{name}: {current}. Chạm để đổi thành {next}",
+    "markRadiant": "{name}: đánh dấu là Rực Rỡ",
+    "unmarkRadiant": "{name}: Rực Rỡ. Chạm để bỏ"
   },
   "editor": {
     "title": "Đóng góp",

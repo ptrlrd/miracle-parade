@@ -1503,7 +1503,9 @@
     "level": "星{count}",
     "radiant": "レインボー",
     "none": "星なし",
-    "cycle": "{name}：{current}。タップで{next}に変更"
+    "cycle": "{name}：{current}。タップで{next}に変更",
+    "markRadiant": "{name}：レインボーにする",
+    "unmarkRadiant": "{name}：レインボー。タップで外す"
   },
   "editor": {
     "title": "編集に参加",

@@ -1420,7 +1420,9 @@
     "level": "{count} yıldız",
     "radiant": "Işıltılı",
     "none": "Yıldız yok",
-    "cycle": "{name}: {current}. {next} yapmak için dokunun"
+    "cycle": "{name}: {current}. {next} yapmak için dokunun",
+    "markRadiant": "{name}: ışıltılı olarak işaretle",
+    "unmarkRadiant": "{name}: Işıltılı. Kaldırmak için dokunun"
   },
   "editor": {
     "title": "Katkıda bulun",
