@@ -4,12 +4,13 @@ import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { useCanTrack } from "@/app/components/account/tracking";
 import { hourLabel } from "@/app/components/home/today";
+import { ServerTime } from "@/app/components/server/ServerTime";
 import { Button, chipClasses, MarkGlyph, Rarity, Select } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { CheckIcon, ChevronIcon, CloseIcon } from "./icons";
-import { FOUND_LABEL, HOUR_NOW, offeredOptions, resolveHour, secondaryFilterCount } from "./state";
-import type { BrowseConfig, BrowseOption, BrowseState, FoundFilter, HourFilter } from "./types";
+import { FOUND_LABEL, HOUR_NOW, offeredFoundChoices, offeredOptions, resolveHour, secondaryFilterCount } from "./state";
+import type { BrowseConfig, BrowseOption, BrowseState, FoundChoice, HourFilter } from "./types";
 
 const VISIBLE_OPTIONS = 8;
 const DAY_HOURS = Array.from({ length: 24 }, (_, hour) => hour);
@@ -19,7 +20,7 @@ export interface FacetPanelProps {
   state: BrowseState;
   counts: Record<string, Record<string, number>>;
   onToggle: (facet: string, value: string) => void;
-  onFound: (value: Exclude<FoundFilter, "all">) => void;
+  onFound: (value: FoundChoice) => void;
   onHour: (hour: HourFilter) => void;
   clockHour: number | null;
   onClearFacet: (facet: string) => void;
@@ -217,10 +218,7 @@ export function FacetPanel({
       expanded={false}
       onExpand={() => {}}
     >
-      {(config.segment === "gallery" || state.found === "notThree"
-        ? (["yes", "no", "notThree"] as const)
-        : (["yes", "no"] as const)
-      ).map((value) => (
+      {offeredFoundChoices(config.segment === "gallery", state.found).map((value) => (
         <Chip
           key={value}
           pressed={state.found === value}
@@ -265,6 +263,7 @@ export function FacetPanel({
           </option>
         ))}
       </Select>
+      <ServerTime />
     </Group>
   );
 

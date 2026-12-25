@@ -841,8 +841,7 @@
     "season": "季節",
     "time": "時間",
     "weather": "天氣",
-    "clockFollowing": "正在跟隨你的時鐘",
-    "useClock": "使用我的時鐘",
+    "useServerClock": "使用伺服器時鐘",
     "outCount": "現在有 {count, plural, other {# 筆條目}}出沒。",
     "seeAll": "查看全部",
     "showFewer": "顯示較少",
@@ -990,6 +989,8 @@
     "foundYes": "已找到",
     "foundNo": "未找到",
     "foundNotThree": "尚未3星",
+    "foundRadiant": "煥彩",
+    "foundNotRadiant": "尚未煥彩",
     "moreOptions": "還有 {count} 個",
     "fewerOptions": "顯示較少",
     "stationEmpty": "這裡還沒有任何紀錄",
@@ -1411,6 +1412,7 @@
     "unmarkFound": "{name}已標記為已找到。移除標記",
     "foundLabel": "已找到",
     "threeStarsTally": "{count}/{found} 已達3星",
+    "radiantTally": "煥彩 {count}",
     "planned": "規劃中"
   },
   "stars": {
@@ -2450,6 +2452,7 @@
   },
   "server": {
     "label": "伺服器",
+    "timeNow": "{server}伺服器現在是{time}",
     "names": {
       "america": "美洲",
       "europe": "歐洲",
@@ -2947,7 +2950,7 @@
   "catch": {
     "title": "現在有什麼出沒",
     "pageTitle": "現在能抓到什麼？依時間、季節和天氣查看魚、昆蟲和動物",
-    "lead": "設定你星球的季節、天氣和時間，看看現在能找到的所有魚、昆蟲、動物和採摘素材，以及牠們在哪裡。在你更改之前，時間會跟著你的時鐘走。",
+    "lead": "設定你星球的季節、天氣和時間，看看現在能找到的所有魚、昆蟲、動物和採摘素材，以及牠們在哪裡。在你更改之前，時間會跟著你所在伺服器的時鐘走。",
     "show": "顯示",
     "all": "全部",
     "groups": {

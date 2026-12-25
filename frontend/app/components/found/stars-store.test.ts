@@ -11,6 +11,7 @@ import {
   readStars,
   readStarsPending,
   starChanges,
+  tallyStars,
   withStarsPending,
 } from "./stars-store";
 
@@ -158,6 +159,19 @@ describe("star marks kept beside found marks", () => {
     clearStarsPending(sent);
     expect(readStarsPending()).toEqual({ "critter.b": { level: 3, radiant: false, mode: "set" } });
     expect(items.get(STARS_PENDING_KEY)).toBeDefined();
+  });
+
+  it("tallies 3 stars and Radiant apart, and only for marks that are found", () => {
+    const found = { a: "critter", b: "critter", c: "critter", other: "critter" };
+    const stars = {
+      a: { level: 3, radiant: true },
+      b: { level: 3, radiant: false },
+      c: { level: 0, radiant: true },
+      lost: { level: 3, radiant: true },
+      other: { level: 3, radiant: true },
+    } as const;
+    expect(tallyStars(["a", "b", "c", "lost", "never"], found, stars)).toEqual({ found: 3, threeStars: 2, radiant: 2 });
+    expect(tallyStars(["a"], {}, stars)).toEqual({ found: 0, threeStars: 0, radiant: 0 });
   });
 
   it("cycles 1, 2, 3 and back to none", () => {

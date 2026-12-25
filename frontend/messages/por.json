@@ -841,8 +841,7 @@
     "season": "Estação",
     "time": "Horário",
     "weather": "Clima",
-    "clockFollowing": "Seguindo o seu relógio",
-    "useClock": "Usar meu relógio",
+    "useServerClock": "Usar o relógio do servidor",
     "outCount": "{count, plural, one {# entrada aparece} other {# entradas aparecem}} agora.",
     "seeAll": "Ver tudo",
     "showFewer": "Mostrar menos",
@@ -990,6 +989,8 @@
     "foundYes": "Encontrado",
     "foundNo": "Não encontrado",
     "foundNotThree": "Ainda sem 3 estrelas",
+    "foundRadiant": "Radiante",
+    "foundNotRadiant": "Ainda não radiante",
     "moreOptions": "Mais {count}",
     "fewerOptions": "Mostrar menos",
     "stationEmpty": "Nada registrado aqui ainda",
@@ -1411,6 +1412,7 @@
     "unmarkFound": "{name} está marcado como encontrado. Remover a marca",
     "foundLabel": "encontrado",
     "threeStarsTally": "{count} de {found} com 3 estrelas",
+    "radiantTally": "{count} Radiante",
     "planned": "Planejado"
   },
   "stars": {
@@ -2450,6 +2452,7 @@
   },
   "server": {
     "label": "Servidor",
+    "timeNow": "São {time} no servidor {server}",
     "names": {
       "america": "América",
       "europe": "Europa",
@@ -2947,7 +2950,7 @@
   "catch": {
     "title": "O que aparece agora",
     "pageTitle": "O que dá para pegar agora? Peixes, insetos e animais por horário, estação e clima",
-    "lead": "Ajuste a estação, o clima e o horário do seu planeta para ver todos os peixes, insetos, animais e itens de coleta que você encontra agora, e onde. O horário acompanha o seu relógio até você mudar.",
+    "lead": "Ajuste a estação, o clima e o horário do seu planeta para ver todos os peixes, insetos, animais e itens de coleta que você encontra agora, e onde. O horário acompanha o relógio do seu servidor até você mudar.",
     "show": "Mostrar",
     "all": "Tudo",
     "groups": {

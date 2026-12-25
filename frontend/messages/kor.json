@@ -841,8 +841,7 @@
     "season": "계절",
     "time": "시간",
     "weather": "날씨",
-    "clockFollowing": "내 시계를 따르는 중",
-    "useClock": "내 시계 사용",
+    "useServerClock": "서버 시계 사용",
     "outCount": "{count, plural, one {지금 #개 항목을} other {지금 #개 항목을}} 만날 수 있어요.",
     "seeAll": "모두 보기",
     "showFewer": "간략히 보기",
@@ -990,6 +989,8 @@
     "foundYes": "발견",
     "foundNo": "미발견",
     "foundNotThree": "아직 별 3개 아님",
+    "foundRadiant": "광채",
+    "foundNotRadiant": "아직 광채 아님",
     "moreOptions": "{count}개 더 보기",
     "fewerOptions": "간략히 보기",
     "stationEmpty": "아직 여기에 기록된 것이 없습니다",
@@ -1411,6 +1412,7 @@
     "unmarkFound": "{name}: 발견으로 표시됨. 표시 지우기",
     "foundLabel": "발견",
     "threeStarsTally": "{found}개 중 {count}개가 별 3개",
+    "radiantTally": "{count} 광채",
     "planned": "예정"
   },
   "stars": {
@@ -2450,6 +2452,7 @@
   },
   "server": {
     "label": "서버",
+    "timeNow": "{server} 서버는 지금 {time}입니다",
     "names": {
       "america": "미주",
       "europe": "유럽",
@@ -2947,7 +2950,7 @@
   "catch": {
     "title": "지금 만날 수 있는 것",
     "pageTitle": "지금 무엇을 잡을 수 있을까? 시간, 계절, 날씨별 물고기, 곤충, 동물",
-    "lead": "플래닛의 계절, 날씨, 시간을 설정하면 지금 찾을 수 있는 모든 물고기, 곤충, 동물, 채집 재료와 그 위치를 보여 드려요. 직접 바꾸기 전까지는 기기의 시계를 따라갑니다.",
+    "lead": "플래닛의 계절, 날씨, 시간을 설정하면 지금 찾을 수 있는 모든 물고기, 곤충, 동물, 채집 재료와 그 위치를 보여 드려요. 직접 바꾸기 전까지는 게임 서버의 시계를 따라갑니다.",
     "show": "표시",
     "all": "전체",
     "groups": {

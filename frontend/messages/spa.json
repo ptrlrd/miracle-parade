@@ -841,8 +841,7 @@
     "season": "Temporada",
     "time": "Hora",
     "weather": "Clima",
-    "clockFollowing": "Siguiendo tu reloj",
-    "useClock": "Usar mi reloj",
+    "useServerClock": "Usar el reloj del servidor",
     "outCount": "{count, plural, one {Hay # entrada disponible} other {Hay # entradas disponibles}} ahora mismo.",
     "seeAll": "Ver todo",
     "showFewer": "Mostrar menos",
@@ -990,6 +989,8 @@
     "foundYes": "Encontrado",
     "foundNo": "No encontrado",
     "foundNotThree": "Aún sin 3 estrellas",
+    "foundRadiant": "Radiante",
+    "foundNotRadiant": "Aún no radiante",
     "moreOptions": "{count} más",
     "fewerOptions": "Mostrar menos",
     "stationEmpty": "Todavía no hay nada registrado aquí",
@@ -1411,6 +1412,7 @@
     "unmarkFound": "{name} está marcado como encontrado. Quitar la marca",
     "foundLabel": "encontrado",
     "threeStarsTally": "{count} de {found} con 3 estrellas",
+    "radiantTally": "{count} Radiante",
     "planned": "Previsto"
   },
   "stars": {
@@ -2450,6 +2452,7 @@
   },
   "server": {
     "label": "Servidor",
+    "timeNow": "Son las {time} en el servidor {server}",
     "names": {
       "america": "América",
       "europe": "Europa",
@@ -2947,7 +2950,7 @@
   "catch": {
     "title": "Qué hay ahora mismo",
     "pageTitle": "¿Qué puedo atrapar ahora mismo? Peces, insectos y animales según la hora, la temporada y el clima",
-    "lead": "Ajusta la temporada, el clima y la hora de tu planeta para ver todos los peces, insectos, animales y recolectables que puedes encontrar ahora mismo, y dónde. La hora sigue tu reloj hasta que la cambies.",
+    "lead": "Ajusta la temporada, el clima y la hora de tu planeta para ver todos los peces, insectos, animales y recolectables que puedes encontrar ahora mismo, y dónde. La hora sigue el reloj de tu servidor hasta que la cambies.",
     "show": "Mostrar",
     "all": "Todo",
     "groups": {

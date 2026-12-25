@@ -10,7 +10,7 @@ function subscribe(everyMs: number) {
 }
 
 const subscribeHalfMinute = subscribe(30_000);
-const subscribeSecond = subscribe(1000);
+export const subscribeSecond = subscribe(1000);
 const currentMinute = () => Math.floor(Date.now() / 60_000);
 const serverNull = () => null;
 

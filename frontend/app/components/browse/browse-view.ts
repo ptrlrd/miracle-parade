@@ -34,6 +34,7 @@ export function listView(
   isFound?: (id: string) => boolean,
   clockHour: number | null = null,
   starLevel?: (id: string) => number,
+  isRadiant?: (id: string) => boolean,
 ): ListView {
   const everything = listing.everything ?? index;
   if (!everything) {
@@ -45,7 +46,7 @@ export function listView(
       matches: listing.total,
     };
   }
-  const { items, counts } = applyState(everything, state, config, lang, isFound, clockHour, starLevel);
+  const { items, counts } = applyState(everything, state, config, lang, isFound, clockHour, starLevel, isRadiant);
   return { everything, items, counts, total: everything.filter((item) => !item.variant).length, matches: items.length };
 }
 

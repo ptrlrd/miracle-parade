@@ -841,8 +841,7 @@
     "season": "Mevsim",
     "time": "Saat",
     "weather": "Hava",
-    "clockFollowing": "Saatin takip ediliyor",
-    "useClock": "Saatimi kullan",
+    "useServerClock": "Sunucunun saatini kullan",
     "outCount": "Şu anda {count, plural, one {# kayıt} other {# kayıt}} ortada.",
     "seeAll": "Tümünü gör",
     "showFewer": "Daha az göster",
@@ -990,6 +989,8 @@
     "foundYes": "Bulundu",
     "foundNo": "Bulunmadı",
     "foundNotThree": "Henüz 3 yıldız değil",
+    "foundRadiant": "Işıltılı",
+    "foundNotRadiant": "Henüz ışıltılı değil",
     "moreOptions": "{count} tane daha",
     "fewerOptions": "Daha az göster",
     "stationEmpty": "Burada henüz kayıt yok",
@@ -1411,6 +1412,7 @@
     "unmarkFound": "{name} bulundu olarak işaretli. İşareti kaldır",
     "foundLabel": "bulundu",
     "threeStarsTally": "{found} içinden {count} tanesi 3 yıldızlı",
+    "radiantTally": "{count} Işıltılı",
     "planned": "Planlandı"
   },
   "stars": {
@@ -2450,6 +2452,7 @@
   },
   "server": {
     "label": "Sunucu",
+    "timeNow": "{server} sunucusunda saat {time}",
     "names": {
       "america": "Amerika",
       "europe": "Avrupa",
@@ -2947,7 +2950,7 @@
   "catch": {
     "title": "Şu an ortada neler var",
     "pageTitle": "Şu an ne yakalayabilirim? Saate, mevsime ve havaya göre balıklar, böcekler ve hayvanlar",
-    "lead": "Şu an bulabileceğin bütün balıkları, böcekleri, hayvanları ve toplanan malzemeleri yerleriyle birlikte görmek için gezegeninin mevsimini, havasını ve saatini ayarla. Sen değiştirene kadar saat, cihazının saatini izler.",
+    "lead": "Şu an bulabileceğin bütün balıkları, böcekleri, hayvanları ve toplanan malzemeleri yerleriyle birlikte görmek için gezegeninin mevsimini, havasını ve saatini ayarla. Sen değiştirene kadar saat, oyun sunucunun saatini izler.",
     "show": "Göster",
     "all": "Tümü",
     "groups": {

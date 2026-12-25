@@ -6,6 +6,13 @@
       {
         "date": "2026-12-24",
         "title": {
+          "eng": "The Omnidex can list your Radiant catches and the ones you still need, and Right now follows your game server's clock"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-24",
+        "title": {
           "eng": "Your crafting and cooking list now shows what each recipe needs next to its name"
         },
         "href": "/recipes"

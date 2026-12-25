@@ -6,13 +6,29 @@ import type {
   BrowseOption,
   BrowseState,
   BrowseViewMode,
-  FoundFilter,
+  FoundChoice,
   HourFilter,
 } from "./types";
 
 const THREE_STARS = 3;
+const RADIANT_KIND = "critter";
 
-export const FOUND_LABEL = { yes: "foundYes", no: "foundNo", notThree: "foundNotThree" } as const;
+export const FOUND_LABEL = {
+  yes: "foundYes",
+  no: "foundNo",
+  notThree: "foundNotThree",
+  radiant: "foundRadiant",
+  notRadiant: "foundNotRadiant",
+} as const satisfies Record<FoundChoice, string>;
+
+const FOUND_CHOICES = Object.keys(FOUND_LABEL) as FoundChoice[];
+const PLAIN_FOUND_CHOICES: readonly FoundChoice[] = ["yes", "no"];
+
+export function offeredFoundChoices(creatures: boolean, picked: BrowseState["found"]): FoundChoice[] {
+  return FOUND_CHOICES.filter(
+    (choice) => creatures || PLAIN_FOUND_CHOICES.includes(choice) || choice === picked,
+  );
+}
 
 const RESERVED = new Set(["q", "sort", "view", "found", "hour", "grouped"]);
 export const CHUNK = 60;
@@ -46,8 +62,8 @@ export function parseState(search: string, config: BrowseConfig): BrowseState {
   if (sort && config.sorts.some((s) => s.key === sort)) state.sort = sort;
   if (params.get("view") === "list") state.view = "list";
   if (config.bar && params.get("grouped") === "1") state.grouped = true;
-  const found = params.get("found");
-  if (found === "yes" || found === "no" || found === "notThree") state.found = found;
+  const asked = params.get("found");
+  state.found = FOUND_CHOICES.find((choice) => choice === asked) ?? "all";
   if (config.hourFilter) state.hour = parseHour(params.get("hour"));
   for (const facet of config.facets) {
     if (RESERVED.has(facet.key)) continue;
@@ -150,7 +166,7 @@ export function clearFilters(state: BrowseState): BrowseState {
   return { ...state, q: "", facets: {}, found: "all", hour: null };
 }
 
-export function toggleFound(state: BrowseState, value: Exclude<FoundFilter, "all">): BrowseState {
+export function toggleFound(state: BrowseState, value: FoundChoice): BrowseState {
   return { ...state, found: state.found === value ? "all" : value };
 }
 
@@ -302,6 +318,7 @@ export function applyState(
   isFound?: (id: string) => boolean,
   clockHour: number | null = null,
   starLevel?: (id: string) => number,
+  isRadiant?: (id: string) => boolean,
 ): BrowseResult {
   const tokens = normalize(state.q).split(/\s+/).filter(Boolean);
   const words = compactWords(state.q);
@@ -313,11 +330,15 @@ export function applyState(
       (hour === null || outAtHour(item, hour)),
   );
   const belowThree = (id: string) => (starLevel?.(id) ?? 0) < THREE_STARS;
-  const foundOk = (item: BrowseItem) => {
-    if (!isFound || state.found === "all") return true;
-    if (state.found === "notThree") return isFound(item.id) && belowThree(item.id);
-    return isFound(item.id) === (state.found === "yes");
+  const foundTests: Record<FoundChoice, (item: BrowseItem) => boolean> = {
+    yes: ({ id }) => Boolean(isFound?.(id)),
+    no: ({ id }) => !isFound?.(id),
+    notThree: ({ id }) => Boolean(isFound?.(id)) && belowThree(id),
+    radiant: ({ id, kind }) => Boolean(isFound?.(id)) && kind === RADIANT_KIND && Boolean(isRadiant?.(id)),
+    notRadiant: ({ id, kind }) => Boolean(isFound?.(id)) && kind === RADIANT_KIND && !isRadiant?.(id),
   };
+  const foundOk = (item: BrowseItem) =>
+    !isFound || state.found === "all" || foundTests[state.found](item);
 
   const barKeys = new Set(config.facets.filter((facet) => facet.bar).map((facet) => facet.key));
   const counts: BrowseResult["counts"] = {};
@@ -336,9 +357,9 @@ export function applyState(
 
   const byFacets = byQuery.filter((item) => matchesFacets(item, state));
   if (isFound) {
-    const yes = byFacets.reduce((n, item) => n + (isFound(item.id) ? 1 : 0), 0);
-    const notThree = byFacets.reduce((n, item) => n + (isFound(item.id) && belowThree(item.id) ? 1 : 0), 0);
-    counts.found = { yes, no: byFacets.length - yes, notThree };
+    counts.found = Object.fromEntries(
+      FOUND_CHOICES.map((choice) => [choice, byFacets.filter(foundTests[choice]).length]),
+    );
   }
   const items = byFacets.filter(foundOk);
   const sort = config.sorts.find((s) => s.key === state.sort) ?? config.sorts[0];

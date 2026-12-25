@@ -841,8 +841,7 @@
     "season": "Stagione",
     "time": "Ora",
     "weather": "Meteo",
-    "clockFollowing": "Segue il tuo orologio",
-    "useClock": "Usa il mio orologio",
+    "useServerClock": "Usa l'orologio del server",
     "outCount": "{count, plural, one {C'è # voce} other {Ci sono # voci}} in giro adesso.",
     "seeAll": "Vedi tutto",
     "showFewer": "Mostra meno",
@@ -990,6 +989,8 @@
     "foundYes": "Trovato",
     "foundNo": "Non trovato",
     "foundNotThree": "Non ancora 3 stelle",
+    "foundRadiant": "Iridescente",
+    "foundNotRadiant": "Non ancora iridescente",
     "moreOptions": "Altri {count}",
     "fewerOptions": "Mostra meno",
     "stationEmpty": "Qui non è ancora registrato nulla",
@@ -1411,6 +1412,7 @@
     "unmarkFound": "{name} è segnato come trovato. Rimuovi il segno",
     "foundLabel": "trovati",
     "threeStarsTally": "{count} su {found} con 3 stelle",
+    "radiantTally": "{count} Iridescente",
     "planned": "In programma"
   },
   "stars": {
@@ -2450,6 +2452,7 @@
   },
   "server": {
     "label": "Server",
+    "timeNow": "Sono le {time} sul server {server}",
     "names": {
       "america": "America",
       "europe": "Europa",
@@ -2947,7 +2950,7 @@
   "catch": {
     "title": "Cosa c'è in giro adesso",
     "pageTitle": "Cosa posso catturare adesso? Pesci, insetti e animali per ora, stagione e meteo",
-    "lead": "Imposta stagione, meteo e ora del tuo pianeta per vedere tutti i pesci, gli insetti, gli animali e i materiali raccoglibili che puoi trovare adesso, e dove. L'ora segue il tuo orologio finché non la cambi.",
+    "lead": "Imposta stagione, meteo e ora del tuo pianeta per vedere tutti i pesci, gli insetti, gli animali e i materiali raccoglibili che puoi trovare adesso, e dove. L'ora segue l'orologio del tuo server finché non la cambi.",
     "show": "Mostra",
     "all": "Tutto",
     "groups": {

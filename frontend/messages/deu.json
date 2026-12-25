@@ -841,8 +841,7 @@
     "season": "Saison",
     "time": "Uhrzeit",
     "weather": "Wetter",
-    "clockFollowing": "Folgt deiner Uhr",
-    "useClock": "Meine Uhr verwenden",
+    "useServerClock": "Serveruhr verwenden",
     "outCount": "{count, plural, one {# Eintrag ist} other {# Einträge sind}} gerade unterwegs.",
     "seeAll": "Alle ansehen",
     "showFewer": "Weniger anzeigen",
@@ -990,6 +989,8 @@
     "foundYes": "Gefunden",
     "foundNo": "Nicht gefunden",
     "foundNotThree": "Noch keine 3 Sterne",
+    "foundRadiant": "Schillernd",
+    "foundNotRadiant": "Noch nicht schillernd",
     "moreOptions": "{count} weitere",
     "fewerOptions": "Weniger anzeigen",
     "stationEmpty": "Hier ist noch nichts erfasst",
@@ -1411,6 +1412,7 @@
     "unmarkFound": "{name} ist als gefunden markiert. Markierung entfernen",
     "foundLabel": "gefunden",
     "threeStarsTally": "{count} von {found} mit 3 Sternen",
+    "radiantTally": "{count} Schillernd",
     "planned": "Geplant"
   },
   "stars": {
@@ -2450,6 +2452,7 @@
   },
   "server": {
     "label": "Server",
+    "timeNow": "Auf dem Server {server} ist es {time}",
     "names": {
       "america": "Amerika",
       "europe": "Europa",
@@ -2947,7 +2950,7 @@
   "catch": {
     "title": "Was gerade unterwegs ist",
     "pageTitle": "Was kann ich gerade fangen? Fische, Insekten und Tiere nach Uhrzeit, Saison und Wetter",
-    "lead": "Stelle Saison, Wetter und Uhrzeit deines Planeten ein und sieh alle Fische, Insekten, Tiere und Sammelbares, die du gerade finden kannst, und wo. Die Uhrzeit folgt deiner Uhr, bis du sie änderst.",
+    "lead": "Stelle Saison, Wetter und Uhrzeit deines Planeten ein und sieh alle Fische, Insekten, Tiere und Sammelbares, die du gerade finden kannst, und wo. Die Uhrzeit folgt der Uhr deines Spielservers, bis du sie änderst.",
     "show": "Anzeigen",
     "all": "Alle",
     "groups": {

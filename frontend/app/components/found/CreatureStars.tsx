@@ -37,13 +37,27 @@ export function useStarsText() {
   };
 }
 
+function RadiantPatch({ children }: { children?: ReactNode }) {
+  return (
+    <span
+      aria-hidden
+      data-radiant
+      className="inline-flex h-5 items-center gap-1 rounded-tag bg-tag-warning px-1 text-micro font-bold whitespace-nowrap text-tag-warning-ink"
+    >
+      <Sparkles className="size-3.5 shrink-0" />
+      {children}
+    </span>
+  );
+}
+
 export function StarsLine({ id, className }: { id: string; className?: string }) {
   const { found } = useFound(id, "critter");
   const { mark } = useStars(id);
   const text = useStarsText();
+  const t = useTranslations("stars");
   if (!found || (mark.level === 0 && !mark.radiant)) return null;
   return (
-    <span data-stars={mark.level} className={cn("inline-flex items-center gap-0.5 text-ink", className)}>
+    <span data-stars={mark.level} className={cn("inline-flex items-center gap-1.5 text-ink", className)}>
       {mark.level > 0 && (
         <span aria-hidden className="inline-flex">
           {LEVELS.slice(0, mark.level).map((level) => (
@@ -51,7 +65,7 @@ export function StarsLine({ id, className }: { id: string; className?: string })
           ))}
         </span>
       )}
-      {mark.radiant && <Sparkles aria-hidden className="size-3.5 text-lantern-text" />}
+      {mark.radiant && <RadiantPatch>{t("radiant")}</RadiantPatch>}
       <span className="sr-only">{text(mark)}</span>
     </span>
   );
@@ -82,7 +96,11 @@ export function StarsCycle({ id, name, className }: { id: string; name: string; 
         {LEVELS.map((level) => (
           <StarGlyph key={level} filled={level <= mark.level} className="size-3" />
         ))}
-        {mark.radiant && <Sparkles aria-hidden className="ml-px size-3 text-lantern-text" />}
+        {mark.radiant && (
+          <span className="ml-1 inline-flex">
+            <RadiantPatch />
+          </span>
+        )}
       </span>
     </button>
   );

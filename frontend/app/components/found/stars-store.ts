@@ -216,19 +216,26 @@ export function useStars(id: string): { mark: StarMark; set: (mark: StarMark) =>
   return { mark, set };
 }
 
-export function useStarTally(ids: readonly string[], found: Readonly<Record<string, unknown>>): {
+export interface StarTally {
   found: number;
   threeStars: number;
-} {
+  radiant: number;
+}
+
+export function tallyStars(
+  ids: readonly string[],
+  found: Readonly<Record<string, unknown>>,
+  stars: StarMap,
+): StarTally {
+  const marked = ids.filter((id) => id in found);
+  return {
+    found: marked.length,
+    threeStars: marked.filter((id) => (stars[id]?.level ?? 0) >= MAX_STAR_LEVEL).length,
+    radiant: marked.filter((id) => stars[id]?.radiant).length,
+  };
+}
+
+export function useStarTally(ids: readonly string[], found: Readonly<Record<string, unknown>>): StarTally {
   const stars = useStarMap();
-  return useMemo(() => {
-    let foundCount = 0;
-    let three = 0;
-    for (const id of ids) {
-      if (!(id in found)) continue;
-      foundCount += 1;
-      if ((stars[id]?.level ?? 0) >= MAX_STAR_LEVEL) three += 1;
-    }
-    return { found: foundCount, threeStars: three };
-  }, [ids, found, stars]);
+  return useMemo(() => tallyStars(ids, found, stars), [ids, found, stars]);
 }

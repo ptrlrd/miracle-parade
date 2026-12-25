@@ -18,8 +18,8 @@ import { FoundCount } from "@/app/components/found";
 import { useFoundMap, useFoundReady } from "@/app/components/found/found-store";
 import { useStarMap, useStarTally } from "@/app/components/found/stars-store";
 import { useCanTrack } from "@/app/components/account/tracking";
-import { useVisitorClock } from "@/app/components/home/clock";
 import { hourLabel } from "@/app/components/home/today";
+import { useServerClock } from "@/app/components/server/server-clock";
 import {
   Button,
   buttonClasses,
@@ -79,6 +79,7 @@ import type {
   BrowseConfig,
   BrowseListing,
   BrowseState,
+  FoundChoice,
   HourFilter,
 } from "./types";
 
@@ -147,7 +148,7 @@ function BrowseView({
   const locale = useLocale();
   const lang = HTML_LANG[locale];
   const uid = useId();
-  const clockHour = useVisitorClock()?.hour ?? null;
+  const clockHour = useServerClock()?.hour ?? null;
   const [state, setState] = useState<BrowseState>(() => parseState(search, config));
   const [seen, setSeen] = useState(search);
   const [written, setWritten] = useState<string[]>([]);
@@ -235,6 +236,7 @@ function BrowseView({
         foundReady ? (id) => id in foundMap : undefined,
         clockHour,
         (id) => starMap[id]?.level ?? 0,
+        (id) => starMap[id]?.radiant ?? false,
       ),
     [listing, index, state, config, lang, foundMap, foundReady, clockHour, starMap],
   );
@@ -408,7 +410,7 @@ function BrowseView({
   const searchInput = useRef<HTMLInputElement>(null);
 
   const onToggle = (facet: string, value: string) => commit(toggleFacet(state, facet, value));
-  const onFound = (value: "yes" | "no" | "notThree") => commit(toggleFound(state, value));
+  const onFound = (value: FoundChoice) => commit(toggleFound(state, value));
   const onHour = (hour: HourFilter) => commit(setHour(state, hour));
   const onClearFacet = (facet: string) => commit(clearFacet(state, facet));
   const onClearAll = () => commit(clearFilters(state));
@@ -460,7 +462,7 @@ function BrowseView({
             <header className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <h1>{title}</h1>
-                <p role="status" className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-small font-semibold text-muted">
+                <p role="status" className="flex max-w-full shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-small font-semibold text-muted">
                   <span>{countText}</span>
                   {findLoading && <span className="sr-only">{bs("findLoading")}</span>}
                   {tracking && (
@@ -472,6 +474,9 @@ function BrowseView({
                     <span className="tabular-nums">
                       {plate("threeStarsTally", { count: starTally.threeStars, found: starTally.found })}
                     </span>
+                  )}
+                  {showStarTally && (
+                    <span className="tabular-nums">{plate("radiantTally", { count: starTally.radiant })}</span>
                   )}
                 </p>
               </div>
@@ -650,7 +655,7 @@ function BrowseView({
               <li className="lg:hidden">
                 <ActiveChip
                   label={bs(FOUND_LABEL[state.found])}
-                  onRemove={() => onFound(state.found as "yes" | "no" | "notThree")}
+                  onRemove={() => commit({ ...state, found: "all" })}
                 />
               </li>
             )}
