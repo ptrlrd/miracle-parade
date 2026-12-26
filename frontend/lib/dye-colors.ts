@@ -1,0 +1,36 @@
+export type DyePart = { text: string } | { label?: string; colors: { code: string; n: number | null; count: number }[] };
+
+const CODE = /#[0-9a-f]{6}(?![0-9a-f])/i;
+const CODE_RUN = /((?:#[0-9a-f]{6}(?![0-9a-f])[,\s]*)+)/i;
+const LOOSE_STOP = /^[.,;]\s*/;
+const LAST_WORD = /^([\s\S]*?)(\S+)$/;
+
+export function hasDyeCode(value: string): boolean {
+  return CODE.test(value);
+}
+
+export function dyeParts(value: string): DyePart[] {
+  let palette: string[] = [];
+  const codesIn = (piece: string | undefined): string[] => piece?.match(new RegExp(CODE, "gi")) ?? [];
+  let label = "";
+  return value.split(CODE_RUN).flatMap((piece, at, pieces): DyePart[] => {
+    if (at % 2 === 0) {
+      const whole = (at > 0 ? piece.replace(LOOSE_STOP, "") : piece).trim();
+      const [, before, last] = (codesIn(pieces[at + 1]).length === 1 && LAST_WORD.exec(whole)) || ["", whole, ""];
+      const text = before.trim();
+      label = last;
+      return text ? [{ text }] : [];
+    }
+    const codes = codesIn(piece);
+    if (codes.length > 1) palette = codes.map((code) => code.toLowerCase());
+    return [
+      {
+        ...(label ? { label } : {}),
+        colors: codes.map((code, index) => {
+          const found = codes.length > 1 ? index : palette.indexOf(code.toLowerCase());
+          return { code, n: found < 0 ? null : found + 1, count: codes.length };
+        }),
+      },
+    ];
+  });
+}
