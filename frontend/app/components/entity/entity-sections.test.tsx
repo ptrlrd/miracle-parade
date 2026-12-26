@@ -1,0 +1,331 @@
+import { NextIntlClientProvider, createTranslator } from "next-intl";
+import { isValidElement, type ReactElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { DataColumn, DataMention, DataTable } from "@/lib/data-tables";
+import type { Where } from "@/lib/where";
+import eng from "@/messages/eng.json";
+
+const world = vi.hoisted(() => ({
+  mentions: [] as unknown[],
+  tables: {} as Record<string, unknown>,
+  where: null as unknown,
+}));
+
+vi.mock("next-intl/server", async () => {
+  const messages = (await import("@/messages/eng.json")).default;
+  return {
+    getLocale: async () => "eng",
+    getMessages: async () => messages,
+    getTranslations: async (namespace?: string) =>
+      createTranslator({ locale: "eng", messages, namespace: namespace as never, timeZone: "UTC" }),
+  };
+});
+vi.mock("@/i18n/server-format", () => ({
+  getSiteFormatter: async () => ({ number: (value: number) => value.toLocaleString("en-US") }),
+}));
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a>,
+  useRouter: () => ({}),
+  usePathname: () => "/",
+}));
+vi.mock("./HoverCard", () => ({ HoverCard: ({ children }: { children: ReactNode }) => <>{children}</> }));
+vi.mock("@/lib/api", async (original) => ({
+  ...(await original<typeof import("@/lib/api")>()),
+  getBacklinks: async () => [],
+  getSiblings: async () => ({ prev: null, next: null }),
+  getEntity: async () => null,
+  listEntities: async () => [],
+  resolveRef: async () => null,
+  resolveRefs: async () => [],
+  resolveRefsInOrder: async (refs: unknown[]) => refs.map(() => null),
+}));
+vi.mock("@/lib/data-tables", async (original) => ({
+  ...(await original<typeof import("@/lib/data-tables")>()),
+  getDataMentions: async () => world.mentions,
+  getDataTable: async (key: string) => world.tables[key] ?? null,
+  getModelIndex: async () => new Set<string>(),
+}));
+vi.mock("@/lib/where", async (original) => ({
+  ...(await original<typeof import("@/lib/where")>()),
+  getWhere: async () => world.where,
+}));
+
+import type { Entity } from "@/types/game-data";
+import { EntityRoute } from "./EntityRoute";
+import { EntityView } from "./EntityView";
+
+interface Shown {
+  title: string;
+  body: string;
+}
+
+const html = (node: ReactNode): string =>
+  renderToStaticMarkup(
+    <NextIntlClientProvider locale={"eng" as never} messages={eng} timeZone="UTC">
+      {node}
+    </NextIntlClientProvider>,
+  );
+const text = (node: ReactNode): string =>
+  html(node)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&#x27;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+
+function elements(node: ReactNode): ReactElement<Record<string, ReactNode>>[] {
+  if (Array.isArray(node)) return node.flatMap(elements);
+  if (!isValidElement<Record<string, ReactNode>>(node)) return [];
+  return [node, ...elements(node.props.children)];
+}
+
+const kindOf = (node: ReactElement) => (typeof node.type === "function" ? node.type.name : node.type);
+
+async function page(entity: Partial<Entity>) {
+  const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...entity } as Entity }));
+  const sections = all
+    .filter((node) => node.type === "section")
+    .map((node): Shown => {
+      const [heading, body] = node.props.children as unknown as [ReactElement<{ title: string }>, ReactNode];
+      return { title: heading.props.title, body: text(body) };
+    });
+  const lead = all.find((node) => kindOf(node) === "Para");
+  const box = all.find((node) => kindOf(node) === "Infobox");
+  const groups = (box?.props.groups ?? []) as unknown as { rows: { label: string; value: ReactNode }[] }[];
+  return { sections, lead: lead ? text(lead) : "", rows: groups.flatMap((group) => group.rows) };
+}
+
+const column = (key: string, label: string, type: DataColumn["type"] = "text"): DataColumn => ({ key, label: { eng: label }, type });
+const mention = (key: string, title: string, id: string, part: string, columns: DataColumn[], rows: DataMention["rows"]): DataMention => ({
+  key,
+  title: { eng: title },
+  section: { id, title: { eng: part }, columns },
+  rows,
+});
+const tableOf = ({ title, section, rows }: DataMention, more: DataMention["rows"] = []): DataTable => ({
+  title,
+  sections: [{ ...section, rows: [...rows, ...more] }],
+});
+const row = (label: string, value: string) => ({ label: { eng: label }, value: { eng: value } });
+
+const seedColumns = [
+  column("crop", "Crop"),
+  column("seed", "Seed", "items"),
+  column("stages", "Seedling stages", "number"),
+];
+const seeds = {
+  id: "item.30213",
+  slug: "tomato-seeds",
+  kind: "item",
+  name: { eng: "Tomato Seeds" },
+  category: "farming",
+  sellPrice: { value: 1 },
+  contents: [],
+  related: [],
+} as Partial<Entity>;
+
+const tree = {
+  id: "forage.50349",
+  slug: "mango-tree",
+  kind: "forage",
+  name: { eng: "Mango Tree" },
+  locations: [],
+  seasons: [],
+  sellPrice: { value: 2 },
+} as Partial<Entity>;
+const treeCell = [{ ref: "forage.50349", name: { eng: "Mango Tree" } }];
+const chopping = mention(
+  "growth-stages",
+  "Growth stages",
+  "chopping",
+  "Chopping drops",
+  [column("plant", "Tree", "items"), column("drop", "Drop", "items"), column("chance", "Chance (%)", "number")],
+  [{ plant: treeCell, drop: [{ name: { eng: "Broken Wood" } }], chance: 63 }],
+);
+const shaking = mention(
+  "drops",
+  "Drops",
+  "tree-shaking",
+  "Shaking fruit trees",
+  [column("tree", "Tree", "items"), column("item", "Drop", "items"), column("chance", "Chance")],
+  [
+    { tree: treeCell, item: [{ name: { eng: "Mango" } }], chance: { eng: "99.9%" } },
+    { tree: treeCell, item: [{ name: { eng: "Dough" } }], chance: { eng: "0.1%" } },
+  ],
+);
+const choppedWhere: Where = {
+  droppedBy: [],
+  drops: [{ ref: null, name: { eng: "Broken Wood" }, chance: 63 }],
+  places: [],
+  planets: [{ ref: null, name: { eng: "Taffeh" } }],
+  status: "planet",
+  mapPath: null,
+};
+
+const dress = {
+  id: "clothing.60328",
+  slug: "rose-latte-school-dress",
+  kind: "clothing",
+  name: { eng: "Rose Latte School Dress" },
+  category: "dress",
+  sellPrice: { value: 320 },
+} as Partial<Entity>;
+const shelf = (id: string, title: string, price: number, currency: string) =>
+  mention(
+    "shops",
+    "Shops",
+    id,
+    title,
+    [column("item", "Item", "items"), column("price", "Price", "number"), column("currency", "Currency"), column("limit", "Max per purchase", "number")],
+    [{ item: [{ ref: "clothing.60328", name: { eng: "Rose Latte School Dress" } }], price, currency: { eng: currency }, limit: 10 }],
+  );
+const wardrobe = shelf("wardrobe", "Neighbor Wardrobe", 1070, "Neighbor Outfit Token");
+
+describe("sections of an entry page", () => {
+  beforeEach(() => {
+    world.mentions = [];
+    world.tables = {};
+    world.where = null;
+  });
+
+  it("shows the seed facts on a seed page instead of a bare Crop grades heading", async () => {
+    const crops = mention("crop-grades", "Crop grades", "crops", "Crops and seeds", seedColumns, [
+      { crop: { eng: "Tomato" }, seed: [{ name: { eng: "Tomato Seeds" } }], stages: 2 },
+    ]);
+    world.tables = {
+      "crop-grades": tableOf(crops, [{ crop: { eng: "Wheat" }, seed: [{ name: { eng: "Wheat Seeds" } }], stages: 1 }]),
+    };
+    const { sections } = await page(seeds);
+    expect(sections).toEqual([{ title: "Crops and seeds", body: "Crop Tomato Seedling stages 2" }]);
+  });
+
+  it("keeps a reward list that names the seed next to other things", async () => {
+    world.mentions = [
+      mention("farming", "Farming guide", "levels", "Farming Skill levels", [column("reward", "Reward", "items")], [
+        { reward: [{ name: { eng: "Composter" } }, { name: { eng: "Tomato Seeds" }, qty: 10 }] },
+      ]),
+    ];
+    const { sections } = await page(seeds);
+    expect(sections[0].body).toContain("Composter , Tomato Seeds ×10");
+  });
+
+  it("leaves out a table section and a note section that hold nothing", async () => {
+    world.mentions = [
+      mention("letters", "Letters", "all", "Letters", [column("subject", "Subject")], [{ item: [{ ref: "item.30213", name: {} }] }]),
+      mention("voyage", "Voyage", "all", "Voyage", [column("item", "Item", "items")], [{ item: [{ ref: "item.30213", name: {} }] }]),
+    ];
+    const { sections } = await page({ ...seeds, notes: { eng: "## Empty\n\n## Tips\n\nWater daily." } });
+    expect(sections.map((section) => section.title)).toEqual(["Tips"]);
+  });
+
+  it("shows flower breeding on the flower and not on the seed that grows it", async () => {
+    const breeding = mention("flower-breeding", "Flower breeding", "colours", "Colors", [column("colour", "Flower", "items"), column("seed", "Seed", "items")], [
+      { colour: [{ ref: "forage.1", name: { eng: "Rose" } }], seed: [{ ref: "item.30213", name: { eng: "Rose Seeds" } }] },
+    ]);
+    world.mentions = [breeding];
+    const { sections } = await page(seeds);
+    expect(sections).toEqual([]);
+    const flower = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...tree, id: "forage.1" } as Entity }));
+    expect(flower.filter((node) => node.type === "section").map((node) => node.props.id)).toEqual(["data-flower-breeding"]);
+  });
+
+  it("tells what a tree gives when chopped from what it gives when shaken", async () => {
+    world.mentions = [chopping, shaking];
+    world.where = choppedWhere;
+    const { sections } = await page(tree);
+    const titles = sections.map((section) => section.title);
+    expect(titles).toEqual(["Where it grows", "Chopping drops", "Shaking drops"]);
+    expect(sections[1].body).toContain("Broken Wood 63% per drop");
+    expect(sections[2].body).toContain("Mango 99.9%");
+  });
+
+  it("keeps the plain title when a drops table is about something else", async () => {
+    world.mentions = [mention("drops", "Drops", "ground-objects", "Things on the ground", [column("object", "Object"), column("item", "Drop", "items")], [
+      { object: { eng: "Clam" }, item: [{ name: { eng: "Pearl" } }] },
+      { object: { eng: "Clam" }, item: [{ name: { eng: "Shell" } }] },
+    ])];
+    const { sections } = await page(tree);
+    expect(sections.map((section) => section.title)).toEqual(["Drops"]);
+  });
+
+  it("says where the player gets a piece and that the wardrobe sells it for Neighbors", async () => {
+    world.mentions = [wardrobe];
+    const { lead } = await page({ ...dress, extra: [row("Obtained from", "Loomix Mart")] });
+    expect(lead).toContain(
+      "Obtained from Loomix Mart. For your Neighbors, it's sold at Neighbor Wardrobe for 1,070 Neighbor Outfit Token (up to 10 per purchase).",
+    );
+    expect(lead).not.toContain("Sold at Neighbor Wardrobe");
+  });
+
+  it("keeps the player's shop first and does not repeat it as a plain source", async () => {
+    world.mentions = [wardrobe, shelf("glenn-tops", "Glenn's Goods: Tops and dresses", 900, "Dough")];
+    const { lead } = await page({ ...dress, extra: [row("Obtained from", "Glenn's Goods")] });
+    expect(lead).toMatch(/Sold at Glenn's Goods for 900 Dough.*\. For your Neighbors, it's sold at Neighbor Wardrobe/);
+    expect(lead).not.toContain("Obtained from");
+  });
+
+  it("draws dye colors with a readable name instead of printing their codes", async () => {
+    const value = "1 dye area: #7A945D, #DAA46D. Starting colors by area: 1: #DAA46D.";
+    const { rows } = await page({ ...seeds, extra: [row("Dye areas and colors", value)] });
+    const dye = rows.find((each) => each.label === "Dye areas and colors")?.value;
+    expect(text(dye)).toBe("1 dye area: Starting colors by area: 1:");
+    const labels = [...html(dye).matchAll(/aria-label="([^"]*)"/g)].map((match) => match[1]);
+    expect(labels).toEqual(["Color 1 of 2", "Color 2 of 2", "Color 2"]);
+    expect(html(dye)).toContain('style="background-color:#7A945D"');
+  });
+
+  it("does not put the size of a whole group of fish on one fish's page", async () => {
+    world.mentions = [
+      mention(
+        "catching",
+        "Catching",
+        "fish",
+        "Fish by shadow size and difficulty",
+        [column("shadow", "Shadow size"), column("count", "Number of fish", "number"), column("fish", "Fish", "items")],
+        [{ shadow: { eng: "Small" }, count: 13, fish: [{ ref: "critter.41010", name: { eng: "Rose Danio" } }, { name: { eng: "Zebrafish" } }] }],
+      ),
+    ];
+    const { sections } = await page({
+      id: "critter.41010",
+      slug: "rose-danio",
+      kind: "critter",
+      name: { eng: "Rose Danio" },
+      category: "fish",
+      rarity: { value: 2 },
+      sellPrice: { value: 37 },
+      spawn: [],
+      cooksInto: [],
+    } as Partial<Entity>);
+    expect(sections.map((section) => section.body)).toEqual(["Catching Shadow size Small"]);
+  });
+
+  it("keeps a goal count, which is a fact about the goal", async () => {
+    world.mentions = [
+      mention(
+        "achievements",
+        "Achievements",
+        "g100",
+        "Farming",
+        [column("goal", "Goal"), column("count", "Goal count", "number"), column("counts", "Counts", "items")],
+        [{ goal: { eng: "Plant it" }, count: 1, counts: [{ ref: "item.30213", name: { eng: "Tomato Seeds" } }] }],
+      ),
+    ];
+    const { sections } = await page(seeds);
+    expect(sections[0].body).toContain("Goal count 1");
+  });
+});
+
+describe("structured data of an entry page", () => {
+  type Call = (props: unknown) => ReactNode | Promise<ReactNode>;
+  const run = async (node: ReactElement) => await (node.type as Call)(node.props);
+
+  it("names the page picture without claiming a size it does not know", async () => {
+    const icon = "https://cdn.miracleparade.com/icons/30213_seed.webp";
+    const lookup = Promise.resolve({ description: {}, visibility: "public", ...seeds, icon } as Entity);
+    const resolved = elements(EntityRoute({ lookup })).find((node) => kindOf(node) === "Resolved")!;
+    const crumbs = elements(await run(resolved)).find((node) => kindOf(node) === "Breadcrumbs")!;
+    const script = html(await run(crumbs));
+    expect(script).toContain('"primaryImageOfPage":{"@type":"ImageObject","url":"https://cdn.miracleparade.com/icons/full/30213_seed.png"}');
+    expect(script).not.toMatch(/"(?:width|height)"/);
+  });
+});

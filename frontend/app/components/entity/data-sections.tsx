@@ -46,6 +46,7 @@ export interface DataPartContext {
 
 const LIST_ROWS = 8;
 const FLOWER_BREEDING_TABLE = "flower-breeding";
+const FLOWER_COLUMNS = ["colour", "result", "parentA", "parentB"] as const;
 const WORD_ROWS = 12;
 
 function isLocalized(cell: DataCell): cell is Localized {
@@ -945,6 +946,8 @@ const LAYOUTS: Record<
   "traffic-quiz/prizes": TrafficPrizes,
 };
 
+const GROUP_TOTALS: Readonly<Record<string, string>> = { "catching/fish": "count" };
+
 function filledColumns(mention: DataMention, ctx: DataPartContext, rows: Row[]): DataColumn[] {
   const { locale, entity } = ctx;
   const filled = (row: Row, column: DataColumn) =>
@@ -955,12 +958,22 @@ function filledColumns(mention: DataMention, ctx: DataPartContext, rows: Row[]):
         : text(row, column.key, locale) !== "";
   const english = "eng" as Locale;
   const ownName = (entity.name.eng ?? "").trim().toLowerCase();
+  const onlyNamesItself = ([item, ...others]: DataItem[]) =>
+    item !== undefined &&
+    others.length === 0 &&
+    !item.ref &&
+    (item.qty ?? 1) === 1 &&
+    ownName !== "" &&
+    (item.name.eng ?? "").trim().toLowerCase() === ownName;
+  const groupTotal = GROUP_TOTALS[`${mention.key}/${mention.section.id}`];
   return mention.section.columns.filter(
     (column) =>
+      column.key !== groupTotal &&
       rows.some((row) => filled(row, column)) &&
       !mention.rows.every((row) =>
         items(row, column.key).some((item) => item.ref === entity.id),
       ) &&
+      !mention.rows.every((row) => onlyNamesItself(items(row, column.key))) &&
       !(
         column.type === "text" &&
         ownName !== "" &&
@@ -1012,6 +1025,16 @@ export function isOneRow(mention: DataMention, entity: Entity): boolean {
 
 function layoutFor(mention: DataMention, entity: Entity) {
   return specificLayout(mention, entity) ?? (isOneRow(mention, entity) ? OneRow : RuledList);
+}
+
+export function hasFacts(mention: DataMention, ctx: DataPartContext, omit?: ReadonlySet<string>): boolean {
+  if (mention.key === FLOWER_BREEDING_TABLE) {
+    return mention.rows.some((row) =>
+      FLOWER_COLUMNS.some((key) => items(row, key).some((item) => item.ref === ctx.entity.id)),
+    );
+  }
+  const rows = layoutFor(mention, ctx.entity) === OneRow ? mention.rows.slice(0, 1) : mention.rows;
+  return filledColumns(mention, ctx, rows).some((column) => !omit?.has(column.key));
 }
 
 function truncated(mention: DataMention, entity: Entity): boolean {

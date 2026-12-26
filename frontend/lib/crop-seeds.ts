@@ -70,9 +70,11 @@ export function gradeMention(mention: DataMention, table: DataTable | null | und
   if (mention.key !== CROP_GRADES_TABLE) return mention;
   const section: DataSection | undefined = table?.sections.find((candidate) => candidate.id === mention.section.id);
   if (!section || section.rows.length < 2) return mention;
+  const columns = section.columns.filter((column) => GRADE_COLUMNS.includes(column.key));
+  if (columns.length === 0) return mention;
   return {
     ...mention,
-    section: { ...mention.section, columns: section.columns.filter((column) => GRADE_COLUMNS.includes(column.key)) },
+    section: { ...mention.section, columns },
     rows: section.rows,
   };
 }
