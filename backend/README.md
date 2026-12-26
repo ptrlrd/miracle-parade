@@ -129,6 +129,28 @@ Editors (`/api/editor/...`):
 | `POST revisions/{id}/revert` | undo an applied revision, as a new revision (senior editor, admin) |
 | `POST entities/{id}/visibility` | change release state (senior editor, admin) |
 
+## HoYoLAB links
+
+Switched off. A player can link their own HoYoLAB account so that the daily
+check-in and their redeem codes run for them. Nothing uses these settings
+while `MP_HOYOLAB_ENABLED` is false.
+
+| Setting | Goes to | Meaning |
+|---|---|---|
+| `MP_HOYOLAB_ENABLED` | API and worker | the main switch, default false |
+| `MP_HOYOLAB_ALLOWED_DISCORD_IDS` | API | who may link, separated by commas; empty is nobody, `*` is everybody |
+| `MP_HOYOLAB_PUBLIC_KEY` | API and worker | seals the sign-in cookies |
+| `MP_HOYOLAB_PRIVATE_KEYS` | worker only | opens them; several during a rotation, separated by commas |
+
+`python -m app.cli hoyolab-keys` prints a new key pair. In production the API
+refuses to start when it is given the private key. To rotate: give the worker
+the new private key next to the old one, switch the public key everywhere, run
+`python -m app.cli hoyolab-rewrap` in the worker, then remove the old key.
+
+The nightly database dump keeps the structure of the `hoyolab_*` tables but
+none of their rows, so unlinking also means gone from the backups. After a
+restore, players link again.
+
 ## Discord sign-in setup
 
 1. https://discord.com/developers/applications -> New Application.

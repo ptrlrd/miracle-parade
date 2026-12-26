@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEV_SECRET = "dev-insecure-change-me"
@@ -37,6 +37,11 @@ class Settings(BaseSettings):
     uid_import_user_agent: str = "MiracleParade/1.0 (+https://miracleparade.com)"
     uid_import_timeout: float = 6.0
     studio_manifest_url: str = "https://cdn.miracleparade.com/icons/models/c/manifest.json"
+
+    hoyolab_enabled: bool = False
+    hoyolab_allowed_discord_ids: str = ""
+    hoyolab_public_key: str = ""
+    hoyolab_private_keys: SecretStr = SecretStr("")
 
     frontend_url: str = "http://localhost:3000"
     cors_origins: str = "http://localhost:3000"
@@ -78,6 +83,15 @@ class Settings(BaseSettings):
     def cors_origin_list(self) -> list[str]:
         return [x.strip() for x in self.cors_origins.split(",") if x.strip()]
 
+    @property
+    def hoyolab_allowed_list(self) -> list[str]:
+        return [x.strip() for x in self.hoyolab_allowed_discord_ids.split(",") if x.strip()]
+
+    @property
+    def hoyolab_private_key_list(self) -> list[str]:
+        keys = self.hoyolab_private_keys.get_secret_value()
+        return [x.strip() for x in keys.split(",") if x.strip()]
+
     def check_production(self) -> None:
         if self.environment != "production":
             return
@@ -86,6 +100,8 @@ class Settings(BaseSettings):
             problems.append("MP_SECRET_KEY must be a random string of 32+ characters")
         if not self.cookie_secure:
             problems.append("MP_COOKIE_SECURE must be true")
+        if self.hoyolab_private_key_list:
+            problems.append("MP_HOYOLAB_PRIVATE_KEYS belongs to the HoYoLAB worker only")
         if problems:
             raise RuntimeError("Unsafe production settings: " + "; ".join(problems))
 

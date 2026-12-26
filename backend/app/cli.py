@@ -9,7 +9,7 @@ import httpx
 from app.config import get_settings
 from app.db import SessionLocal
 from app.security import sign_session
-from app.services import anonymous_passport, indexnow, notify, push
+from app.services import anonymous_passport, hoyolab_links, hoyolab_vault, indexnow, notify, push
 from app.services import auth as auth_service
 from app.services.code_feed import CodesSyncError, sync_codes
 from app.services.editing import ALL_SCOPES
@@ -56,6 +56,11 @@ def main(argv: list[str] | None = None) -> int:
     revoke.add_argument("name")
 
     commands.add_parser("vapid-keys", help="print a new key pair for web push")
+    commands.add_parser("hoyolab-keys", help="print a new key pair for HoYoLAB links")
+    commands.add_parser(
+        "hoyolab-rewrap",
+        help="seal every HoYoLAB link again with the current public key (idempotent)",
+    )
     commands.add_parser(
         "clear-anonymous-photos",
         help="delete stored pictures of passports made without an account (idempotent)",
@@ -149,6 +154,20 @@ def main(argv: list[str] | None = None) -> int:
             public, private = push.new_keys()
             print(f"MP_VAPID_PUBLIC_KEY={public}")
             print(f"MP_VAPID_PRIVATE_KEY={private}")
+        elif args.command == "hoyolab-keys":
+            public, private = hoyolab_vault.new_keys()
+            print(f"MP_HOYOLAB_PUBLIC_KEY={public}")
+            print(f"MP_HOYOLAB_PRIVATE_KEYS={private}")
+        elif args.command == "hoyolab-rewrap":
+            try:
+                report = hoyolab_links.rewrap_all(session)
+            except hoyolab_vault.VaultError as exc:
+                print(f"Rewrap failed, nothing written: {exc}", file=sys.stderr)
+                return 1
+            session.commit()
+            print(json.dumps(report))
+            if report["failed"]:
+                return 1
         elif args.command in ("reset-push", "send-reset-push"):
             hour = None
             if args.command == "reset-push":

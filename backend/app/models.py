@@ -13,6 +13,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     Numeric,
     Text,
     UniqueConstraint,
@@ -847,3 +848,93 @@ class ScanEvent(Base):
     outcome: Mapped[str] = mapped_column(Text)
     duration_ms: Mapped[int | None] = mapped_column(Integer)
     changed: Mapped[int | None] = mapped_column(Integer)
+
+
+def _link_key(**kwargs: Any) -> Mapped[uuid.UUID]:
+    return mapped_column(ForeignKey("hoyolab_links.user_id", ondelete="CASCADE"), **kwargs)
+
+
+class HoyolabLink(Base):
+    __tablename__ = "hoyolab_links"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    hoyolab_hash: Mapped[str] = mapped_column(Text, unique=True)
+    game_uid: Mapped[str | None] = mapped_column(Text)
+    region: Mapped[str | None] = mapped_column(Text)
+    key_id: Mapped[str] = mapped_column(Text)
+    secret: Mapped[bytes] = mapped_column(LargeBinary)
+    has_redeem: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    checkin_status: Mapped[str] = mapped_column(
+        Text, default="pending", server_default=text("'pending'")
+    )
+    redeem_status: Mapped[str] = mapped_column(
+        Text, default="pending", server_default=text("'pending'")
+    )
+    fail_count: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    paused_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    next_checkin_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
+    last_checkin_day: Mapped[date | None] = mapped_column(Date)
+    auto_checkin: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    auto_redeem: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    notify: Mapped[str] = mapped_column(Text, default="problems", server_default=text("'problems'"))
+    consent_version: Mapped[int] = mapped_column(Integer)
+    consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class HoyolabRedemption(Base):
+    __tablename__ = "hoyolab_redemptions"
+
+    user_id: Mapped[uuid.UUID] = _link_key(primary_key=True)
+    code: Mapped[str] = mapped_column(Text, primary_key=True, index=True)
+    outcome: Mapped[str] = mapped_column(Text)
+    retcode: Mapped[int | None] = mapped_column(Integer)
+    attempts: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    next_try_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    tried_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class HoyolabJob(Base):
+    __tablename__ = "hoyolab_jobs"
+    __table_args__ = (Index("ix_hoyolab_jobs_state_created_at", "state", "created_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = _link_key(index=True)
+    kind: Mapped[str] = mapped_column(Text)
+    source: Mapped[str] = mapped_column(Text)
+    code: Mapped[str | None] = mapped_column(Text)
+    state: Mapped[str] = mapped_column(Text, default="queued", server_default=text("'queued'"))
+    result: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class HoyolabNotice(Base):
+    __tablename__ = "hoyolab_notices"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = _link_key(index=True)
+    kind: Mapped[str] = mapped_column(Text)
+    details: Mapped[dict[str, Any]] = mapped_column(
+        JSONB, default=dict, server_default=text("'{}'::jsonb")
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    delivered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class HoyolabWorker(Base):
+    __tablename__ = "hoyolab_worker"
+    __table_args__ = (CheckConstraint("id = 1", name="ck_hoyolab_worker_single_row"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False, default=1)
+    heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    calls_day: Mapped[date | None] = mapped_column(Date)
+    calls_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    paused_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    pause_reason: Mapped[str | None] = mapped_column(Text)

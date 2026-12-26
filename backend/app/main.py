@@ -60,7 +60,12 @@ def _start_error_reporting(dsn: str, environment: str) -> None:
     import sentry_sdk
 
     sentry_sdk.init(
-        dsn=dsn, environment=environment, send_default_pii=False, traces_sample_rate=0.05
+        dsn=dsn,
+        environment=environment,
+        send_default_pii=False,
+        include_local_variables=False,
+        max_request_body_size="never",
+        traces_sample_rate=0.05,
     )
 
 
