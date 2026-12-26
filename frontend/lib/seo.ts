@@ -151,7 +151,7 @@ export async function pageMetadata(
 }
 
 export function jsonLd(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\u003c");
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 export function absoluteUrl(path: string): string {

@@ -1,7 +1,7 @@
 import { INDEXED_LOCALES } from "@/lib/index-policy";
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "@/i18n/locales";
-import { alternatesFor, clip, fitTitle, localePath, shareMeta } from "@/lib/seo";
+import { alternatesFor, clip, fitTitle, jsonLd, localePath, shareMeta } from "@/lib/seo";
 
 describe("clip", () => {
   it("leaves short text alone", () => {
@@ -71,5 +71,14 @@ describe("language alternates", () => {
     expect(shared.alternateLocale).toHaveLength(LOCALES.length - 1);
     expect(shared.alternateLocale).not.toContain("zh_TW");
     expect(shared.url).toBe("/cht/news");
+  });
+});
+
+describe("jsonLd", () => {
+  it("never writes an angle bracket, so typed text cannot close the script tag", () => {
+    const typed = "</script><script>alert(1)</script><!--";
+    const written = jsonLd({ name: typed });
+    expect(written).not.toContain("<");
+    expect(JSON.parse(written)).toEqual({ name: typed });
   });
 });
