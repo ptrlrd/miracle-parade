@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { AccountLoading } from "@/app/components/account/AccountFrame";
 import { refreshAccount, useAccount } from "@/app/components/account/account-store";
 import { SignInView } from "@/app/components/account/SignInView";
-import { analyticsTagLoaded } from "@/app/components/analytics/AnalyticsTag";
+import { analyticsTagLoaded, keepAnalyticsOut } from "@/app/components/analytics/AnalyticsTag";
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { Button, buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -290,6 +290,7 @@ export function HoyolabPage() {
   const me = account.status === "signedIn" ? account.me : null;
 
   useEffect(() => {
+    keepAnalyticsOut();
     if (analyticsTagLoaded()) window.location.reload();
   }, []);
 

@@ -22,6 +22,7 @@ import { CookieFields, NO_SHAPES } from "./CookieFields";
 import { HoyolabSettingRow } from "./HoyolabRow";
 import { LinkedView } from "./LinkedView";
 import { LinkForm } from "./LinkForm";
+import { emptyBoxes } from "./empty-boxes";
 
 const nothing = () => undefined;
 
@@ -121,6 +122,19 @@ describe("the link form", () => {
     expect(html).toMatch(/<form[^>]*method="post"/);
   });
 
+  it("empties the boxes themselves when the page is left, not only the saved state", () => {
+    const box = { value: "secret" };
+    const paste = { value: "ltoken_v2=secret" };
+    const asked: string[] = [];
+    emptyBoxes({ querySelectorAll: (query: string) => (asked.push(query), [box, paste]) } as unknown as ParentNode);
+    expect([box.value, paste.value]).toEqual(["", ""]);
+    expect(asked).toEqual(['input:not([type="checkbox"]), textarea']);
+    const source = readFileSync(new URL("LinkForm.tsx", import.meta.url), "utf8");
+    const forget = /const forget = \(\) => \{([\s\S]*?)\n {4}\};/.exec(source)?.[1] ?? "";
+    expect(forget).toContain("emptyBoxes(boxes)");
+    expect(source).toContain('addEventListener("pagehide", forget)');
+  });
+
   it("never stores what is typed", () => {
     for (const file of ["LinkForm.tsx", "CookieFields.tsx", "HoyolabPage.tsx"]) {
       const source = readFileSync(new URL(file, import.meta.url), "utf8");
@@ -180,6 +194,20 @@ describe("the linked screen", () => {
     expect(html).not.toContain("server words");
     expect(button(html, "Resume")).not.toBeNull();
     expect(button(html, "Link again")).toBeNull();
+  });
+
+  it("shows one panel with Link again when the terms changed or the account is linked elsewhere", () => {
+    for (const status of ["consent_outdated", "linked_elsewhere"] as const) {
+      const html = linked({
+        gameUid: status === "linked_elsewhere" ? null : LINK.gameUid,
+        checkin: { ...LINK.checkin, status },
+        redeem: { ...LINK.redeem, status },
+        problems: [{ feature: "link", status }],
+      });
+      expect(html.split(eng.hoyolab.problem.link[status])).toHaveLength(2);
+      expect(button(html, "Link again")).not.toBeNull();
+      expect(button(html, "Resume")).toBeNull();
+    }
   });
 
   it("asks for fresh cookies when they stop working", () => {

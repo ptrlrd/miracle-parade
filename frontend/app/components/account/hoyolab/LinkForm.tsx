@@ -18,6 +18,7 @@ import {
 } from "@/lib/hoyolab";
 import { cookieProblem, cookiesToSend, type CookieValues } from "@/lib/hoyolab-cookies";
 import { CookieFields, NO_SHAPES, type CookieError } from "./CookieFields";
+import { emptyBoxes } from "./empty-boxes";
 import { Check, ReasonText, StageHeading, type HeadingRef } from "./parts";
 
 const CONSENT_PARTS = ["store", "power", "risk", "stopping"] as const;
@@ -70,14 +71,18 @@ export function LinkForm({
   const [choices, setChoices] = useState(initial);
   const [values, setValues] = useState<CookieValues>({});
   const [shapes, setShapes] = useState(NO_SHAPES);
+  const [round, setRound] = useState(0);
   const [cookieError, setCookieError] = useState<CookieError | null>(null);
   const [failure, setFailure] = useState<Reason | null>(null);
   const [busy, setBusy] = useState(false);
   const agreed = consentGiven(choices);
 
   useLayoutEffect(() => {
+    const boxes = form.current;
     const forget = () => {
+      if (boxes) emptyBoxes(boxes);
       setValues({});
+      setRound((before) => before + 1);
       setCookieError(null);
     };
     window.addEventListener("pagehide", forget);
@@ -169,6 +174,7 @@ export function LinkForm({
       </div>
       <div className="flex min-w-0 flex-col gap-6">
         <CookieFields
+          key={round}
           values={values}
           shapes={shapes}
           error={cookieError}
