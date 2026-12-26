@@ -482,7 +482,7 @@ def test_a_range_says_when_a_stunted_or_dreamcrown_crop_falls_outside_it(anon, d
     assert left_out == {"cheaper": False, "dearer": False}
 
     def cherry(key, name, price, grade=None):
-        return classed(key, name, price, ["Fruit"], grade, dishes=("recipe.tea",))
+        return classed(key, name, price, ["Red Fruit"], grade, dishes=("recipe.tea",))
 
     import_data(db, {"format": 1, "entities": [cherry("crop.stunted", "Stunted Cherry", 1)]})
     db.commit()
