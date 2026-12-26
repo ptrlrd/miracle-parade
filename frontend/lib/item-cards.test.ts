@@ -11,7 +11,7 @@ const sold = (name: string, price: number, currency: string) => ({ item: [{ name
 const shops: DataTable = {
   title: {},
   sections: [
-    { id: "glenn-crop-seeds", title: { eng: "Glenn's Goods: Crop seeds" }, columns: [], rows: [sold("Tomato Seeds", 2, "Dough"), sold("Rope", 10, "Dough")] },
+    { id: "glenn-crop-seeds", title: { eng: "Glenn's Goods: Crop seeds" }, columns: [], rows: [sold("Tomato Seeds", 2, "Dough"), sold("Rope", 0, "Dough"), sold("Rope", 10, "Dough")] },
     { id: "glenn-offers", title: { eng: "Glenn's Goods: Temporary offers" }, columns: [], rows: [sold("Rope", 5, "Dough")] },
     { id: "prize-kiosk-82", title: { eng: "Prize Kiosk: Clothing" }, columns: [], rows: [sold("Hat Box", 30, "Bazaar Jelly")] },
     { id: "box-contents", title: {}, columns: [], rows: [1, 2].map((n) => ({ box: [{ ref: "item.box", name: {} }], item: [{ ref: `clothing.${n}`, name: {} }] })) },
@@ -40,7 +40,7 @@ describe("the one fact on an item card", () => {
     expect(facts.get("item.seed")).toMatchObject({ type: "seed", crop: "Tomato", price: { amount: 2 } });
   });
 
-  it("names the shop at its regular price, not a temporary offer", () => {
+  it("names the shop at its regular price, not a free first one or a temporary offer", () => {
     expect(facts.get("item.rope")).toEqual({ type: "shop", price: { shop: "Glenn's Goods", amount: 10, currency: "Dough" } });
   });
 

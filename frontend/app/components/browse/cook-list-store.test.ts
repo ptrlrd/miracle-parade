@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MAX_PICKS } from "@/lib/cook-list";
 import { COOK_STORAGE_KEY, parseCookPicks } from "./cook-list-store";
 
 type Backing = Pick<Storage, "getItem" | "setItem">;
@@ -78,6 +79,18 @@ describe("cook list store", () => {
     expect(store.readCookList().picks["200"].servings).toBe(1);
     store.setServings("404", 3);
     expect(store.readCookList().picks["404"]).toBeUndefined();
+  });
+
+  it("adds with the chosen number and says when the list is full", async () => {
+    const full = Object.fromEntries(Array.from({ length: MAX_PICKS - 1 }, (_, at) => [String(at + 1000), { servings: 1, name: "Dish" }]));
+    stubWindow(memory(JSON.stringify(full)).storage);
+    const store = await load();
+    expect(store.addPick("200", "Chair", 3)).toBe("added");
+    expect(store.servingsOf("200")).toBe(3);
+    expect(store.addPick("200", "Chair", 5)).toBe("unchanged");
+    expect(store.servingsOf("200")).toBe(3);
+    expect(store.addPick("201", "Table")).toBe("full");
+    expect(store.isPicked("201")).toBe(false);
   });
 
   it("adds many at once and reports how many were already in", async () => {

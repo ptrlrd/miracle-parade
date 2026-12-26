@@ -17,6 +17,7 @@ const world = vi.hoisted(() => ({
   pieceMentions: {} as Record<string, unknown[]>,
   ways: {} as Record<string, unknown>,
   listed: {} as Record<string, unknown[]>,
+  source: null as string | null,
 }));
 
 vi.mock("next-intl/server", async () => {
@@ -56,7 +57,7 @@ vi.mock("@/lib/data-tables", async (original) => ({
 vi.mock("@/app/components/account/account-store", () => ({ useAccount: () => ({ status: world.account }) }));
 vi.mock("@/lib/furniture-index", async (original) => ({
   ...(await original<typeof import("@/lib/furniture-index")>()),
-  furnitureSketches: async () => new Map(Object.entries(world.ways).map(([id, way]) => [id, { id, size: "1 × 1", way }])),
+  furnitureSketches: async () => new Map(Object.entries(world.ways).map(([id, way]) => [id, { id, size: "1 × 1", way, source: world.source, set: null }])),
 }));
 vi.mock("@/lib/creature-index", async (original) => ({
   ...(await original<typeof import("@/lib/creature-index")>()),
@@ -209,6 +210,7 @@ describe("sections of an entry page", () => {
     world.ways = {};
     world.pieceMentions = {};
     world.listed = {};
+    world.source = null;
   });
 
   describe("a furniture set", () => {
@@ -225,6 +227,15 @@ describe("sections of an entry page", () => {
       const { sections } = await page(fence);
       expect(sections[0].body).toMatch(/^3 pieces: 1 crafted, 2 from Starsea Call furniture\.2/);
       expect(sections[0].body).not.toContain("found");
+    });
+
+    it("says in one line that the whole set comes from one chest instead of listing it again", async () => {
+      const chest = "Hexia Starsea Voyage Surprise Chest";
+      world.ways = Object.fromEntries(["furniture.1", "furniture.2", "furniture.3"].map((id) => [id, { type: "craft" }]));
+      world.source = chest;
+      const { sections } = await page({ ...fence, sources: { value: [{ type: "chest", label: { eng: `${chest} (Chance)` } }] } } as Partial<Entity>);
+      expect(sections).toHaveLength(1);
+      expect(sections[0].body).toMatch(/The whole set comes from Hexia Starsea Voyage Surprise Chest \.$/);
     });
 
     it("shows the found count to a signed-in player", async () => {
@@ -384,6 +395,23 @@ describe("sections of an entry page", () => {
     expect(sections).toEqual([{ title: "Crops and seeds", body: "Crop Tomato Seedling stages 2" }]);
   });
 
+  it("says where to buy a seed, when it unlocks and what each grade it grows sells for", async () => {
+    const tomato = (name: string, grade: string, price: number) => ({
+      id: `crop.${price}`, slug: grade.toLowerCase(), kind: "crop", name: { eng: name }, description: {}, sellPrice: { value: price },
+      extra: [row("Grown from", "Tomato Seeds"), row("Grade", grade), row("Growth", `Tomato Seeds → ${name} Plant`)],
+    });
+    world.listed = { crop: [tomato("Stunted Tomato", "Stunted", 12), tomato("Tomato", "Regular", 24)] };
+    world.tables = { shops: tableOf(mention("shops", "Shops", "glenn-crop-seeds", "Glenn's Goods: Crop seeds", [], [{ item: [{ name: { eng: "Tomato Seeds" } }], price: 2, currency: { eng: "Dough" }, limit: 20 }])) };
+    const { lead, sections } = await page({ ...seeds, extra: [row("Unlocked at", "Farming Skill Lv. 3")] });
+    expect(lead).toContain("Buy them at Glenn's Goods for 2 Dough each, up to 20 per purchase. They unlock at Farming Skill Lv. 3.");
+    expect(sections[0]).toEqual({
+      title: "Grows into",
+      body: "Stunted Tomato Stunted 12 Dough Tomato Regular 24 Dough Growth: Tomato Seeds → Tomato Plant",
+    });
+    const plain = await page({ ...seeds, extra: [] });
+    expect(plain.lead).not.toContain("They unlock at");
+  });
+
   it("keeps a reward list that names the seed next to other things", async () => {
     world.mentions = [
       mention("farming", "Farming guide", "levels", "Farming Skill levels", [column("reward", "Reward", "items")], [
@@ -533,6 +561,16 @@ describe("sections of an entry page", () => {
     const labels = [...html(dye).matchAll(/aria-label="([^"]*)"/g)].map((match) => match[1]);
     expect(labels).toEqual(["Color 1 of 2", "Color 2 of 2", "Color 2"]);
     expect(html(dye)).toContain('style="background-color:#7A945D"');
+  });
+
+  it("gives dye colors their own section with the starting color in words and the cost rule next to it", async () => {
+    const chair = { id: "furniture.1", slug: "chair", kind: "furniture", name: { eng: "Chair" }, category: "decor", size: { value: null }, sellPrice: { value: null }, setTheme: { value: null } } as unknown as Partial<Entity>;
+    world.mentions = [mention("furniture-dyeing", "Dyeing", "dyeable", "Dyeable", [], [{ pieces: [] }])];
+    world.tables = { "furniture-dyeing": { title: {}, sections: [{ id: "how-it-works", title: {}, columns: [], rows: [{ topic: { eng: "Cost" }, rule: { eng: "One Color Can." } }] }] } };
+    const value = "1 dye area, each with the same 2 colors: #7A945D, #DAA46D. Starting colors by area: 1: #DAA46D.";
+    const { sections, rows } = await page({ ...chair, extra: [row("Dye areas and colors", value)] });
+    expect(sections).toEqual([{ title: "Dye colors", body: "Area 1 Starting color Dye cost: One Color Can." }]);
+    expect(rows.map((each) => each.label)).toEqual(["Category", "Can be dyed"]);
   });
 
   it("does not put the size of a whole group of fish on one fish's page", async () => {

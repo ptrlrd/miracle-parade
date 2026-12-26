@@ -6,7 +6,7 @@ import type { DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { DOUGH, listingsFromTable, sellsForNeighbors, SHOP_TABLE, type ShopListing } from "@/lib/shop-listing";
 import { firstSource, shortSource, type ShortSource } from "@/lib/source-names";
-import type { Furniture, Localized, TagId } from "@/types/game-data";
+import type { Clothing, Furniture, Localized, TagId } from "@/types/game-data";
 
 export type WayToGet =
   | { type: "price"; amount: number; currency: string; dough: boolean }
@@ -22,6 +22,8 @@ export interface FurnitureSketch {
   colors: TagId[];
   materials: TagId[];
   way: WayToGet | null;
+  source: string | null;
+  set: string | null;
 }
 
 export interface SimilarFurniture {
@@ -33,11 +35,21 @@ export interface SimilarFurniture {
 const FEWEST_OTHERS = 3;
 const SOURCE_ROWS: ReadonlySet<string> = new Set(["Obtained from", "How to get"]);
 
-function sourceLabel(piece: Furniture): Localized | undefined {
+type Obtainable = Pick<Furniture, "extra" | "sources" | "recipe"> | Pick<Clothing, "extra" | "sources">;
+
+function sourceLabel(piece: Obtainable): Localized | undefined {
   return piece.sources?.value?.[0]?.label ?? piece.extra?.find((row) => SOURCE_ROWS.has(row.label.eng ?? ""))?.value;
 }
 
-export function wayToGet(piece: Furniture, listings: readonly ShopListing[], locale: Locale): WayToGet | null {
+const NOT_A_SHARED_SOURCE: ReadonlySet<string> = new Set(["shop", "crafting"]);
+
+function sharedSource(piece: Furniture): string | null {
+  const source = piece.sources?.value?.[0];
+  if (!source || NOT_A_SHARED_SOURCE.has(source.type)) return null;
+  return firstSource(source.label.eng ?? "") || null;
+}
+
+export function wayToGet(piece: Obtainable, listings: readonly ShopListing[], locale: Locale): WayToGet | null {
   const regular = listings.find(
     (listing) => !listing.temporary && listing.price > 0 && !sellsForNeighbors(listing.sectionId),
   );
@@ -49,7 +61,7 @@ export function wayToGet(piece: Furniture, listings: readonly ShopListing[], loc
       dough: regular.currencyKey === DOUGH,
     };
   }
-  if (piece.recipe) return { type: "craft" };
+  if ("recipe" in piece && piece.recipe) return { type: "craft" };
   const source = sourceLabel(piece);
   const label = firstSource(localize(source, locale));
   const short = shortSource(firstSource(source?.eng ?? ""));
@@ -71,6 +83,8 @@ export function sketchFurniture(
     colors: piece.colors?.value ?? [],
     materials: piece.materials?.value ?? [],
     way: wayToGet(piece, listings.get(piece.id) ?? [], locale),
+    source: sharedSource(piece),
+    set: piece.setTheme.value,
   }));
 }
 
@@ -132,6 +146,26 @@ export function similarFurniture(
     })
     .map((each) => each.sketch);
   return { type, total: pool.length, others };
+}
+
+export interface SharedSource {
+  source: string;
+  others: FurnitureSketch[];
+  wholeSet: boolean;
+}
+
+export function fromSameSource(
+  sketches: ReadonlyMap<string, FurnitureSketch>,
+  id: string,
+  set: readonly string[],
+): SharedSource | null {
+  const source = sketches.get(id)?.source;
+  if (!source) return null;
+  const others = [...sketches.values()].filter(
+    (each) => each.id !== id && each.source === source && !set.includes(each.id),
+  );
+  const wholeSet = set.length > 1 && others.length === 0 && set.every((piece) => sketches.get(piece)?.source === source);
+  return { source, others: others.sort((a, b) => a.no - b.no), wholeSet };
 }
 
 export interface SetCost {

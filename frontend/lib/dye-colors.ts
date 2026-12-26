@@ -15,15 +15,23 @@ export interface DyeArea {
 }
 
 const AREA = /Area (\d+):((?:\s*#[0-9a-f]{6}(?![0-9a-f]),?)+)\s*\(starts (#[0-9a-f]{6})\)/gi;
+const SHARED_PALETTE = /each with the same \d+ colors:((?:\s*#[0-9a-f]{6}(?![0-9a-f]),?)+)\.\s*Starting colors by area:(.*)$/i;
+const AREA_START = /(\d+):\s*(#[0-9a-f]{6})(?![0-9a-f])/gi;
 
-export function dyeAreas(value: string): DyeArea[] {
-  return [...value.matchAll(AREA)].map(([, n, palette, first]) => ({
+function dyeArea(n: string, palette: string, first: string): DyeArea {
+  return {
     n: Number(n),
     colors: (palette.match(new RegExp(CODE, "gi")) ?? []).map((code) => ({
       code,
       start: code.toLowerCase() === first.toLowerCase(),
     })),
-  }));
+  };
+}
+
+export function dyeAreas(value: string): DyeArea[] {
+  const [, palette, starts] = SHARED_PALETTE.exec(value) ?? [];
+  if (palette && starts) return [...starts.matchAll(AREA_START)].map(([, n, first]) => dyeArea(n, palette, first));
+  return [...value.matchAll(AREA)].map(([, n, own, first]) => dyeArea(n, own, first));
 }
 
 export function dyeParts(value: string): DyePart[] {

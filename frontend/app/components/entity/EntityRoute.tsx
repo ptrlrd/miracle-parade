@@ -104,7 +104,7 @@ async function Breadcrumbs({ entity }: { entity: Entity }) {
 
 export function EntityRoute({ lookup }: { lookup: Promise<Entity | null> }) {
   return (
-    <PageMessages names={["catchRecords", "detail", "studio"]}>
+    <PageMessages names={["catchRecords", "cookList", "craftPlan", "detail", "studio"]}>
       <ContentBoundary inline={INLINE_CONTENT} fallback={<EntityDetailSkeleton />}>
         <Resolved lookup={lookup} />
       </ContentBoundary>

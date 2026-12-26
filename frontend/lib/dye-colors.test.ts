@@ -27,7 +27,7 @@ describe("dye colors in a detail row", () => {
     expect(starts.map((color) => color.n)).toEqual([2, 1]);
   });
 
-  it("gives each area its own palette with its starting color marked, only when the areas differ", () => {
+  it("gives each area its own palette with its starting color marked", () => {
     const areas = dyeAreas(
       "2 dye areas. Area 1: #111111, #222222 (starts #222222). Area 2: #333333, #222222 (starts #333333).",
     );
@@ -35,7 +35,18 @@ describe("dye colors in a detail row", () => {
       { n: 1, colors: [{ code: "#111111", start: false }, { code: "#222222", start: true }] },
       { n: 2, colors: [{ code: "#333333", start: true }, { code: "#222222", start: false }] },
     ]);
-    expect(dyeAreas("2 dye areas, each with the same 2 colors: #111111, #222222. Starting colors by area: 1: #111111, 2: #222222.")).toEqual([]);
+  });
+
+  it("repeats a shared palette for each area with that area's own starting color", () => {
+    const areas = dyeAreas("2 dye areas, each with the same 2 colors: #111111, #222222. Starting colors by area: 1: #111111, 2: #222222.");
+    expect(areas.map((area) => [area.n, area.colors.map((color) => color.start)])).toEqual([
+      [1, [true, false]],
+      [2, [false, true]],
+    ]);
+  });
+
+  it("finds no areas in text without a palette", () => {
+    expect(dyeAreas("Dyeable")).toEqual([]);
   });
 
   it("does not number a color outside the palette and never leaves a code in the text", () => {

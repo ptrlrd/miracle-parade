@@ -6,6 +6,13 @@
       {
         "date": "2026-12-26",
         "title": {
+          "eng": "Furniture pages work out materials for as many as you want to craft and add them to your list, show dye colors and other pieces from the same source, clothing pages show what else is in the box and what goes well together, and seed pages say where to buy each seed"
+        },
+        "href": "/furniture/art-studio-fabric-chair"
+      },
+      {
+        "date": "2026-12-26",
+        "title": {
           "eng": "Ingredient pages group their dishes by type with Chef Level and effect, dishes list others with the same effect, currency pages show every shelf that takes them, and the Dough page names what sells for the most"
         },
         "href": "/gallery/tomato"

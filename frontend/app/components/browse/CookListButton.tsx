@@ -11,21 +11,29 @@ function CookListButtonView({
   id,
   name,
   compact = false,
+  servings = 1,
+  onFull,
   className,
 }: {
   id: string;
   name: string;
   compact?: boolean;
+  servings?: number;
+  onFull?: () => void;
   className?: string;
 }) {
   const t = useTranslations("cookList");
   const key = shortKey(id);
   const picked = useIsPicked(key);
+  const toggle = () => {
+    if (picked) removePick(key);
+    else if (addPick(key, name, servings) === "full") onFull?.();
+  };
   return (
     <button
       type="button"
       aria-label={t(picked ? "inListLabel" : "addLabel", { name })}
-      onClick={() => (picked ? removePick(key) : addPick(key, name))}
+      onClick={toggle}
       className={cn(
         "relative z-10 flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-ctl border-2 px-2 py-1 text-center text-fine leading-tight font-extrabold transition-colors duration-150",
         picked

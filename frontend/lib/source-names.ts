@@ -53,3 +53,16 @@ export function shortSource(english: string | undefined): ShortSource | null {
   const family = SOURCE_FAMILIES.find(({ pattern }) => pattern.test(label));
   return family ? { key: family.key } : null;
 }
+
+const SOURCE_PAGES: Partial<Record<ShortSource["key"], string>> = {
+  starseaCall: "/starsea-call",
+  hexiaChest: "/starsea#hexia-h83",
+  taffehChest: "/starsea#taffeh-t31",
+  snowfallChest: "/starsea#season-of-snowfall-h84",
+};
+const BEAT_BOOGIE = /\bBeat Boogie\b/;
+
+export function sourceHref(english: string): string | null {
+  const short = shortSource(english);
+  return (short && SOURCE_PAGES[short.key]) ?? (BEAT_BOOGIE.test(english) ? "/beat-boogie" : null);
+}

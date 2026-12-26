@@ -1502,8 +1502,6 @@
     "neighborSetTotal": "{price} {currency} for {covered, plural, one {# piece} other {# pieces}} at <shop></shop>",
     "neighborSetPartial": "{price} {currency} for {covered} of the {count} pieces at <shop></shop>",
     "dyeArea": "Area {n}",
-    "dyeStart": "The ringed color is the one it starts with.",
-    "dyeColorStart": "Color {n} of {count}, starting color",
     "setFromBox": "{count, plural, one {# piece} other {# pieces}} by chance from <source></source>",
     "setFromSource": "{count, plural, one {# piece} other {# pieces}}: <source></source>",
     "featuredGroup": {
@@ -1598,7 +1596,22 @@
     "bestSellers": "What sells for the most",
     "cropRanges": "Crops: {ranges}.",
     "cropRange": "{grade} {low} to {high}",
-    "doughTracks": "This season, {names}'s <link>keepsake tracks</link> also give Dough."
+    "doughTracks": "This season, {names}'s <link>keepsake tracks</link> also give Dough.",
+    "dyeColors": "Dye colors",
+    "dyeStarting": "Starting color",
+    "materialFrom": "From {source}",
+    "materialFromPlaces": "From <places></places>",
+    "seedBuy": "Buy them at <shop></shop> for {price} {currency} each.",
+    "seedBuyLimit": "Buy them at <shop></shop> for {price} {currency} each, up to {limit} per purchase.",
+    "seedUnlock": "They unlock at Farming Skill Lv. {level}.",
+    "farmingLevel": "Finish level {level} (reach Lv. {next})",
+    "setOneSource": "The whole set comes from <source></source>.",
+    "sameSource": "Also from this source",
+    "sameSourceFrom": "{label}: <source></source>",
+    "goesWith": "Goes well with",
+    "tryTogether": "Try these together",
+    "sameBox": "Also in this box",
+    "boxCosts": "<box></box> costs {price} {currency}."
   },
   "plate": {
     "found": "Found",
@@ -5802,5 +5815,11 @@
     "whenChopped": "When you chop it",
     "whenShaken": "When you shake it",
     "usedInDishes": "{count, plural, one {Used in # dish} other {Used in # dishes}}"
+  },
+  "craftPlan": {
+    "howMany": "How many?",
+    "seeList": "See your list",
+    "full": "Your list is full. Remove something from it first.",
+    "notSaved": "This browser won't keep your list after you close the page."
   }
 }

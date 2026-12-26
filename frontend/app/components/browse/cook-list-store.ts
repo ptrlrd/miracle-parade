@@ -96,10 +96,14 @@ function commit(picks: CookPicks, undo: CookUndo | null): void {
   window.dispatchEvent(new Event(COOK_EVENT));
 }
 
-export function addPick(key: string, name: string): void {
+export type AddResult = "added" | "full" | "unchanged";
+
+export function addPick(key: string, name: string, servings = 1): AddResult {
   const { picks } = readCookList();
-  if (!isRecipeKey(key) || Object.hasOwn(picks, key) || Object.keys(picks).length >= MAX_PICKS) return;
-  commit({ ...picks, [key]: { servings: 1, name: cleanName(name) } }, null);
+  if (!isRecipeKey(key) || Object.hasOwn(picks, key)) return "unchanged";
+  if (Object.keys(picks).length >= MAX_PICKS) return "full";
+  commit({ ...picks, [key]: { servings: clampServings(servings), name: cleanName(name) } }, null);
+  return "added";
 }
 
 export function removePick(key: string): void {

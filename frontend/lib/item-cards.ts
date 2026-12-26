@@ -56,7 +56,7 @@ export function grownFrom(seed: Pick<Entity, "name">, plants: readonly Entity[])
   return name ? plants.filter((plant) => plain(rowOf(plant, GROWN_FROM_ROW)?.eng) === name) : [];
 }
 
-function regular(plants: readonly Entity[]): Entity | undefined {
+export function regularPlant(plants: readonly Entity[]): Entity | undefined {
   return plants.find((plant) => (rowOf(plant, GRADE_ROW)?.eng ?? REGULAR) === REGULAR) ?? plants[0];
 }
 
@@ -66,13 +66,22 @@ function cardPrice(listings: readonly ShopListing[] | undefined): CardPrice | nu
   return listing ? { shop: listing.shop, amount: listing.price, currency: listing.currency } : null;
 }
 
+function withoutFree(table: DataTable | null): DataTable | null {
+  return (
+    table && {
+      ...table,
+      sections: table.sections.map((section) => ({ ...section, rows: section.rows.filter((row) => row.price !== 0) })),
+    }
+  );
+}
+
 export function itemFacts(
   items: readonly Item[],
   plants: readonly Entity[],
   shops: DataTable | null,
   locale: Locale,
 ): Map<string, ItemFact> {
-  const listings = listingsFromTable(withItemRefs(shops, items), locale);
+  const listings = listingsFromTable(withoutFree(withItemRefs(shops, items)), locale);
   const held = new Map<string, number>();
   for (const row of shops?.sections.find((section) => section.id === BOX_SECTION)?.rows ?? []) {
     for (const box of Array.isArray(row.box) ? row.box : []) {
@@ -83,7 +92,7 @@ export function itemFacts(
   for (const item of items) {
     const price = cardPrice(listings.get(item.id));
     const count = held.get(item.id);
-    const plant = regular(grownFrom(item, plants));
+    const plant = regularPlant(grownFrom(item, plants));
     if (count) facts.set(item.id, { type: "box", count, price });
     else if (plant) facts.set(item.id, { type: "seed", crop: localize(plant.name, locale), price });
     else if (price) facts.set(item.id, { type: "shop", price });
