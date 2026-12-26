@@ -1127,7 +1127,8 @@
       "material": "材質",
       "style": "風格",
       "kind": "遊戲分類",
-      "request": "佈置請求"
+      "request": "佈置請求",
+      "spentAt": "用於"
     },
     "showMore": "顯示更多（還有 {count} 個）",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "等 {count} 處",
     "searchWiki": "在整個百科中搜尋「{q}」",
-    "spentAt": "用於：{place}",
     "skinCount": "{count, plural, other {# 款造型}}",
     "skinOf": "{name}的造型",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "限時優惠",
     "shopLevelFrom": "商店等級 {level} 起",
     "purchaseLimit": "每次購買最多 {limit} 個",
-    "obtainedFrom": "取得來源：{source}。",
     "craftedWith": "以 <recipe></recipe> 製作。",
     "grownFrom": "由 <seed></seed> 種出",
     "seedRotating": "每日輪替或限時供應",

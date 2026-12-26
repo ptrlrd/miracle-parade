@@ -1127,7 +1127,8 @@
       "material": "재질",
       "style": "스타일",
       "kind": "게임 내 분류",
-      "request": "집 꾸미기 의뢰"
+      "request": "집 꾸미기 의뢰",
+      "spentAt": "쓰는 곳"
     },
     "showMore": "더 보기 ({count}개 남음)",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "외 {count}곳",
     "searchWiki": "위키 전체에서 “{q}” 검색",
-    "spentAt": "쓰는 곳: {place}",
     "skinCount": "{count, plural, other {스킨 #개}}",
     "skinOf": "{name} 스킨",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "기간 한정 판매",
     "shopLevelFrom": "상점 {level}레벨부터",
     "purchaseLimit": "구매 1회당 최대 {limit}개",
-    "obtainedFrom": "얻는 곳: {source}.",
     "craftedWith": "<recipe></recipe> 레시피로 만듭니다.",
     "grownFrom": "<seed></seed>에서 재배합니다",
     "seedRotating": "일일 교체 또는 기간 한정 판매",

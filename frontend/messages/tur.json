@@ -1127,7 +1127,8 @@
       "material": "Malzeme",
       "style": "Stil",
       "kind": "Oyun kategorisi",
-      "request": "Ev düzenleme isteği"
+      "request": "Ev düzenleme isteği",
+      "spentAt": "Harcandığı yer"
     },
     "showMore": "Daha fazla göster ({count} kaldı)",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "ve {count} yer daha",
     "searchWiki": "Tüm vikide “{q}” ara",
-    "spentAt": "Harcandığı yer: {place}",
     "skinCount": "{count, plural, one {# kılıf} other {# kılıf}}",
     "skinOf": "{name} kılıfı",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "sınırlı süreli teklif",
     "shopLevelFrom": "mağaza seviyesi {level} ve üzeri",
     "purchaseLimit": "satın alma başına en fazla {limit}",
-    "obtainedFrom": "Kaynağı: {source}.",
     "craftedWith": "<recipe></recipe> ile yapılır.",
     "grownFrom": "<seed></seed> tohumundan yetişir",
     "seedRotating": "günlük döngü ya da sınırlı teklif",

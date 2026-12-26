@@ -1210,7 +1210,8 @@
       "material": "Matière",
       "style": "Style",
       "kind": "Catégorie du jeu",
-      "request": "Demande d'aménagement"
+      "request": "Demande d'aménagement",
+      "spentAt": "Dépensé"
     },
     "showMore": "Afficher plus ({count} restants)",
     "metaTitles": {
@@ -1221,7 +1222,6 @@
     },
     "andMore": "et {count} de plus",
     "searchWiki": "Rechercher « {q} » dans tout le wiki",
-    "spentAt": "Dépensé : {place}",
     "skinCount": "{count, plural, one {# skin} other {# skins}}",
     "skinOf": "Skin de {name}",
     "requestOption": {
@@ -1418,7 +1418,6 @@
     "limitedTime": "offre limitée",
     "shopLevelFrom": "à partir du niveau {level} de la boutique",
     "purchaseLimit": "jusqu'à {limit} par achat",
-    "obtainedFrom": "S'obtient auprès de {source}.",
     "craftedWith": "Se fabrique avec <recipe></recipe>.",
     "grownFrom": "Pousse à partir de <seed></seed>",
     "seedRotating": "rotation quotidienne ou offre limitée",

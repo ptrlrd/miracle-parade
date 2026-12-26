@@ -126,6 +126,7 @@ export interface BrowseConfig {
   labels: Record<string, string>;
   layout: "plates" | "line";
   plate: PlateLine[];
+  namedFields?: string[];
   preview: { tags: string[]; facts: string[] };
   columns: BrowseColumn[];
   stops?: string[];

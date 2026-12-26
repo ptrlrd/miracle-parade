@@ -1127,7 +1127,8 @@
       "material": "Materiale",
       "style": "Stile",
       "kind": "Categoria nel gioco",
-      "request": "Richiesta di arredo"
+      "request": "Richiesta di arredo",
+      "spentAt": "Si spende"
     },
     "showMore": "Mostra altri ({count} rimasti)",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "e altri {count}",
     "searchWiki": "Cerca «{q}» in tutta la wiki",
-    "spentAt": "Si spende: {place}",
     "skinCount": "{count, plural, one {# skin} other {# skin}}",
     "skinOf": "Skin di {name}",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "offerta a tempo limitato",
     "shopLevelFrom": "dal livello negozio {level}",
     "purchaseLimit": "fino a {limit} per acquisto",
-    "obtainedFrom": "Ottenuto da {source}.",
     "craftedWith": "Creato con <recipe></recipe>.",
     "grownFrom": "Coltivato da <seed></seed>",
     "seedRotating": "rotazione giornaliera o offerta a tempo limitato",

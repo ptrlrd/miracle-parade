@@ -1,6 +1,7 @@
 import { Hyphenated } from "@/app/components/ui/Hyphenated";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { getDataMentions, getDataTable, getModelIndex, type DataCell, type DataMention } from "@/lib/data-tables";
+import { linkNamed, namedEntities } from "@/lib/data-blocks";
 import { tableHref } from "@/lib/table-href";
 import { REPEATED_ON_ENTRY } from "@/lib/repeated-on-entry";
 import { distinctList } from "@/lib/distinct-list";
@@ -702,7 +703,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         ? [<Fragment key="crafted">{t.rich("detail.craftedWith", { recipe: () => <EntityLinks entities={crafted} /> })}</Fragment>]
         : []),
       ...(playerListings.length === 0 && obtained
-        ? [t("detail.obtainedFrom", { source: localize(obtained.value, locale) })]
+        ? [t("detail.sourceLine", { label: s.acquisition.furniture, source: localize(obtained.value, locale) })]
         : []),
       ...soldLines(neighborListings, "detail.soldForNeighbors"),
     ];
@@ -1591,7 +1592,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           ),
         });
       }
-      for (const money of await currencySections(entity, locale as Locale)) {
+      for (const money of await currencySections(entity, locale as Locale, { get: t("detail.exchangeGet"), pay: t("detail.exchangePay") })) {
         sections.push({
           id: `currency-${money.id}`,
           title: money.title,
@@ -1718,12 +1719,16 @@ export async function EntityView({ entity }: { entity: Entity }) {
         });
       }
       if (parts.length > 0) {
-        const lists = await Promise.all(ENTITY_KINDS.map((kind) => listEntities(kind)));
+        const [lists, named] = await Promise.all([
+          Promise.all(ENTITY_KINDS.map((kind) => listEntities(kind))),
+          namedEntities(["item", "currency"]),
+        ]);
         const byId = new Map<string, Entity>(lists.flat().map((other) => [other.id, other]));
         const fullTables = [...new Set(parts.map((part) => part.table))];
         parts.forEach(({ section }, at) => {
-          const shown = shownTable(section.columns, section.rows, locale as Locale, (id) =>
-            byId.get(id),
+          const shown = linkNamed(
+            { source: section, ...shownTable(section.columns, section.rows, locale as Locale, (id) => byId.get(id)) },
+            named,
           );
           const role = section.id.startsWith("exchange-") ? "exchange" : section.id.startsWith("pool-") ? "pool" : null;
           sections.push({
@@ -2152,7 +2157,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
               : t.rich("detail.lead.dish", { ...rich, name, slots: slotList })
           : output
             ? t.rich("detail.lead.recipe", { ...rich, name, output: () => <EntityLink entity={output} /> })
-            : t.rich("detail.lead.recipePlain", { ...rich, name }),
+            : t.rich(isDish(entity) ? "detail.lead.dishPlain" : "detail.lead.recipePlain", { ...rich, name }),
       );
       if (dish) {
         lead.push(...(await dishSentences(dish, locale as Locale)));
@@ -2791,7 +2796,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
 
   const bannerArt = entity.kind === "banner" && entity.icon;
   const customArt = infoArt !== null;
-  const hasDetails = infoGroups.some((group) => group.rows.length > 0) || Boolean(giftLead) || entity.kind === "neighbor";
+  const hasModel = (await getModelIndex()).has(entity.id);
+  const hasDetails =
+    infoGroups.some((group) => group.rows.length > 0) || Boolean(giftLead) || (entity.kind === "neighbor" && hasModel);
 
   return (
     <>
@@ -2948,7 +2955,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   ? inEnglishNote
                   : undefined
               }
-              hasModel={(await getModelIndex()).has(entity.id)}
+              hasModel={hasModel}
             />
           )}
         </div>

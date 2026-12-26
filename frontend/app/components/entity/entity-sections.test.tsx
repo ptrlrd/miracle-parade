@@ -252,7 +252,7 @@ describe("sections of an entry page", () => {
     world.mentions = [wardrobe];
     const { lead } = await page({ ...dress, extra: [row("Obtained from", "Loomix Mart")] });
     expect(lead).toContain(
-      "Obtained from Loomix Mart. For your Neighbors, it's sold at Neighbor Wardrobe for 1,070 Neighbor Outfit Token (up to 10 per purchase).",
+      "How to get: Loomix Mart. For your Neighbors, it's sold at Neighbor Wardrobe for 1,070 Neighbor Outfit Token (up to 10 per purchase).",
     );
     expect(lead).not.toContain("Sold at Neighbor Wardrobe");
   });
@@ -261,7 +261,34 @@ describe("sections of an entry page", () => {
     world.mentions = [wardrobe, shelf("glenn-tops", "Glenn's Goods: Tops and dresses", 900, "Dough")];
     const { lead } = await page({ ...dress, extra: [row("Obtained from", "Glenn's Goods")] });
     expect(lead).toMatch(/Sold at Glenn's Goods for 900 Dough.*\. For your Neighbors, it's sold at Neighbor Wardrobe/);
-    expect(lead).not.toContain("Obtained from");
+    expect(lead).not.toContain("How to get");
+  });
+
+  it("reads right when the source is a phrase instead of a place", async () => {
+    const { lead } = await page({ ...dress, extra: [row("Obtained from", "Redeemed at Giftarium")] });
+    expect(lead).toContain("How to get: Redeemed at Giftarium.");
+  });
+
+  it("calls a dish without listed ingredients a dish, not a crafting recipe", async () => {
+    const recipe = { kind: "recipe", slug: "x", materials: [], outputQty: 1, unlock: { value: null } } as Partial<Entity>;
+    const feast = await page({ ...recipe, id: "recipe.2040020", name: { eng: "Miracle Feast Stew" } });
+    expect(feast.lead).toBe("Miracle Feast Stew is a dish you can cook.");
+    const card = await page({ ...recipe, id: "recipe.112519", name: { eng: "Inspo Card" } });
+    expect(card.lead).toBe("Inspo Card is a crafting recipe.");
+  });
+
+  it("leaves out the Details box when a character has neither facts nor a model", async () => {
+    const all = elements(
+      await EntityView({
+        entity: { description: {}, visibility: "public", extra: [], id: "neighbor.80002", slug: "civilla", kind: "neighbor", role: "npc", name: { eng: "Civilla" }, birthday: { value: null }, unlock: { value: null }, lovedGifts: [], likedGifts: [] } as unknown as Entity,
+      }),
+    );
+    expect(all.some((node) => kindOf(node) === "Infobox")).toBe(false);
+  });
+
+  it("opens a link to this site as a page of this site", async () => {
+    const { rows } = await page({ ...seeds, extra: [{ ...row("Where you spend it", "Shops"), href: "https://miracleparade.com/shops" }] });
+    expect(html(rows.find((each) => each.label === "Spent on")?.value)).toContain('href="/shops"');
   });
 
   it("draws dye colors with a readable name instead of printing their codes", async () => {

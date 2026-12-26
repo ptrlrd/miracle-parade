@@ -1212,7 +1212,8 @@
       "material": "Material",
       "style": "Style",
       "kind": "Game category",
-      "request": "House request"
+      "request": "House request",
+      "spentAt": "Spent at"
     },
     "showMore": "Show more ({count} left)",
     "metaTitles": {
@@ -1223,7 +1224,6 @@
     },
     "andMore": "and {count} more",
     "searchWiki": "Search the whole wiki for “{q}”",
-    "spentAt": "Spent at: {place}",
     "skinCount": "{count, plural, one {# skin} other {# skins}}",
     "skinOf": "Skin of {name}",
     "requestOption": {
@@ -1421,7 +1421,6 @@
     "limitedTime": "limited-time offer",
     "shopLevelFrom": "from shop level {level}",
     "purchaseLimit": "up to {limit} per purchase",
-    "obtainedFrom": "Obtained from {source}.",
     "craftedWith": "Crafted with <recipe></recipe>.",
     "grownFrom": "Grown from <seed></seed>",
     "seedRotating": "daily rotation or limited offer",
@@ -1491,7 +1490,14 @@
       "inGame": "In the game",
       "seasonEndTitle": "When the season ends",
       "seasonEndConverts": "Anything left over turns into {currency}."
-    }
+    },
+    "sourceLine": "{label}: {source}.",
+    "exchangeGet": "You get",
+    "exchangePay": "You pay",
+    "neighborSetPrice": "To dress a Neighbor",
+    "neighborSetTotal": "{price} {currency} for {covered, plural, one {# piece} other {# pieces}} at <shop></shop>",
+    "setFromBox": "{count, plural, one {# piece} other {# pieces}} by chance from <source></source>",
+    "setFromSource": "{count, plural, one {# piece} other {# pieces}}: <source></source>"
   },
   "plate": {
     "found": "Found",

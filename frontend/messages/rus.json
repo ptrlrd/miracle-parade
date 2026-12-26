@@ -1127,7 +1127,8 @@
       "material": "Материал",
       "style": "Стиль",
       "kind": "Категория в игре",
-      "request": "Просьба об обстановке"
+      "request": "Просьба об обстановке",
+      "spentAt": "Тратится"
     },
     "showMore": "Показать ещё (осталось {count})",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "и ещё {count}",
     "searchWiki": "Искать «{q}» по всей вики",
-    "spentAt": "Тратится: {place}",
     "skinCount": "{count, plural, one {# облик} few {# облика} many {# обликов} other {# облика}}",
     "skinOf": "Облик для: {name}",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "ограниченное предложение",
     "shopLevelFrom": "с уровня магазина {level}",
     "purchaseLimit": "до {limit} за покупку",
-    "obtainedFrom": "Получить можно из: {source}.",
     "craftedWith": "Создаётся по рецепту: <recipe></recipe>.",
     "grownFrom": "Выращивается из <seed></seed>",
     "seedRotating": "ротация или акция",

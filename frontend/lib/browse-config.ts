@@ -112,7 +112,6 @@ export type BrowseMessageKey =
   | "browse.pieceCount"
   | "browse.notCraftable"
   | "browse.hours"
-  | "browse.spentAt"
   | `browse.requestOption.${(typeof REQUEST_KINDS)[number]}`
   | "shopStock.itemCount"
   | "shopStock.priceRange"
@@ -157,6 +156,7 @@ export interface DirectoryDef<E extends Entity> {
   sorts: (Omit<BrowseSort, "label"> & { label: BrowseLabelKey })[];
   layout?: BrowseConfig["layout"];
   plate: PlateLine[];
+  namedFields?: string[];
   preview: BrowseConfig["preview"];
   columns: BrowseColumn[];
   stops?: string[];
@@ -1083,18 +1083,19 @@ const currencies: DirectoryDef<Currency> = {
   fields: [
     {
       key: "where",
-      label: "where",
+      label: "spentAt",
       value: (c, ctx) => {
         const row = c.extra?.find((detail) => detail.label.eng === SPENT_AT);
         if (!row) return NONE;
         const place = POOL_SPEND.test(row.value.eng ?? "") ? ctx.t("nav.starsea-call") : localize(row.value, ctx.locale);
-        return text(ctx.t("browse.spentAt", { place }));
+        return text(place);
       },
     },
   ],
   sortValues: {},
   sorts: [],
   plate: [{ left: ["where"] }],
+  namedFields: ["where"],
   preview: { tags: [], facts: ["where"] },
   columns: [{ field: "where", stack: true }],
 };
@@ -1385,6 +1386,7 @@ export function buildBrowseData<E extends Entity>(
     labels: Object.fromEntries(def.fields.map((f) => [f.key, label(f.label)])),
     layout: def.layout ?? "plates",
     plate: def.plate,
+    ...(def.namedFields ? { namedFields: def.namedFields } : {}),
     preview: def.preview,
     columns: def.columns,
     ...(def.stops ? { stops: def.stops } : {}),

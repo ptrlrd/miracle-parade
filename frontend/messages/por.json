@@ -1127,7 +1127,8 @@
       "material": "Material",
       "style": "Estilo",
       "kind": "Categoria do jogo",
-      "request": "Pedido de decoração"
+      "request": "Pedido de decoração",
+      "spentAt": "Gasto em"
     },
     "showMore": "Mostrar mais (faltam {count})",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "e mais {count}",
     "searchWiki": "Buscar “{q}” em toda a wiki",
-    "spentAt": "Gasto em: {place}",
     "skinCount": "{count, plural, one {# personalização} other {# personalizações}}",
     "skinOf": "Personalização de {name}",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "oferta por tempo limitado",
     "shopLevelFrom": "a partir do nível {level} da loja",
     "purchaseLimit": "até {limit} por compra",
-    "obtainedFrom": "Obtido de {source}.",
     "craftedWith": "Feito com <recipe></recipe>.",
     "grownFrom": "Cultivado a partir de <seed></seed>",
     "seedRotating": "rotação diária ou oferta limitada",

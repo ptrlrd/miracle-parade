@@ -1127,7 +1127,8 @@
       "material": "材质",
       "style": "风格",
       "kind": "游戏分类",
-      "request": "布置请求"
+      "request": "布置请求",
+      "spentAt": "用于"
     },
     "showMore": "显示更多（还有 {count} 项）",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "等 {count} 处",
     "searchWiki": "在整个百科中搜索“{q}”",
-    "spentAt": "用于：{place}",
     "skinCount": "{count, plural, other {# 款皮肤}}",
     "skinOf": "{name}的皮肤",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "限时优惠",
     "shopLevelFrom": "商店 {level} 级起",
     "purchaseLimit": "每次购买最多 {limit} 个",
-    "obtainedFrom": "获取自{source}。",
     "craftedWith": "由<recipe></recipe>制作。",
     "grownFrom": "由<seed></seed>种植而来",
     "seedRotating": "每日轮换或限时供应",

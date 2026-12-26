@@ -1127,7 +1127,8 @@
       "material": "วัสดุ",
       "style": "สไตล์",
       "kind": "หมวดหมู่ในเกม",
-      "request": "คำขอจัดบ้าน"
+      "request": "คำขอจัดบ้าน",
+      "spentAt": "ใช้ที่"
     },
     "showMore": "แสดงเพิ่มเติม (เหลืออีก {count})",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "และอีก {count} แห่ง",
     "searchWiki": "ค้นหา “{q}” ทั้งวิกิ",
-    "spentAt": "ใช้ที่: {place}",
     "skinCount": "{count, plural, other {# สกิน}}",
     "skinOf": "สกินของ{name}",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "ข้อเสนอจำกัดเวลา",
     "shopLevelFrom": "ตั้งแต่ระดับร้าน {level}",
     "purchaseLimit": "สูงสุด {limit} ต่อการซื้อ 1 ครั้ง",
-    "obtainedFrom": "ได้มาจาก {source}",
     "craftedWith": "สร้างด้วย <recipe></recipe>",
     "grownFrom": "ปลูกจาก <seed></seed>",
     "seedRotating": "หมุนเวียนทุกวันหรือข้อเสนอจำกัดเวลา",

@@ -1127,7 +1127,8 @@
       "material": "Bahan",
       "style": "Gaya",
       "kind": "Kategori game",
-      "request": "Permintaan penataan"
+      "request": "Permintaan penataan",
+      "spentAt": "Dipakai di"
     },
     "showMore": "Tampilkan lagi (sisa {count})",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "dan {count} lainnya",
     "searchWiki": "Cari “{q}” di seluruh wiki",
-    "spentAt": "Dipakai di: {place}",
     "skinCount": "{count, plural, other {# skin}}",
     "skinOf": "Skin untuk {name}",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "penawaran terbatas",
     "shopLevelFrom": "dari level toko {level}",
     "purchaseLimit": "maksimal {limit} per pembelian",
-    "obtainedFrom": "Didapat dari {source}.",
     "craftedWith": "Dibuat dengan <recipe></recipe>.",
     "grownFrom": "Ditumbuhkan dari <seed></seed>",
     "seedRotating": "rotasi harian atau penawaran terbatas",

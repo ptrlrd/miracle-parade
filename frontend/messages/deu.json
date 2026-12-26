@@ -1127,7 +1127,8 @@
       "material": "Material",
       "style": "Stil",
       "kind": "Spielkategorie",
-      "request": "Einrichtungsanfrage"
+      "request": "Einrichtungsanfrage",
+      "spentAt": "Ausgeben"
     },
     "showMore": "Mehr anzeigen (noch {count})",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "und {count} weitere",
     "searchWiki": "Das ganze Wiki nach „{q}“ durchsuchen",
-    "spentAt": "Ausgeben: {place}",
     "skinCount": "{count, plural, one {# Skin} other {# Skins}}",
     "skinOf": "Skin für {name}",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "zeitlich begrenztes Angebot",
     "shopLevelFrom": "ab Shop-Stufe {level}",
     "purchaseLimit": "bis zu {limit} pro Kauf",
-    "obtainedFrom": "Erhalten von {source}.",
     "craftedWith": "Hergestellt mit <recipe></recipe>.",
     "grownFrom": "Angebaut aus <seed></seed>",
     "seedRotating": "tägliche Rotation oder begrenztes Angebot",

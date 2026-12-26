@@ -1127,7 +1127,8 @@
       "material": "Chất liệu",
       "style": "Phong cách",
       "kind": "Phân loại trong game",
-      "request": "Yêu cầu bày trí"
+      "request": "Yêu cầu bày trí",
+      "spentAt": "Dùng tại"
     },
     "showMore": "Xem thêm (còn {count})",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "và {count} nơi khác",
     "searchWiki": "Tìm “{q}” trên toàn bộ wiki",
-    "spentAt": "Dùng tại: {place}",
     "skinCount": "{count, plural, other {# skin}}",
     "skinOf": "Skin của {name}",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "ưu đãi có thời hạn",
     "shopLevelFrom": "từ cấp cửa hàng {level}",
     "purchaseLimit": "tối đa {limit} mỗi lần mua",
-    "obtainedFrom": "Nhận được từ {source}.",
     "craftedWith": "Được chế tạo từ <recipe></recipe>.",
     "grownFrom": "Trồng từ <seed></seed>",
     "seedRotating": "xoay vòng hằng ngày hoặc ưu đãi có thời hạn",

@@ -42,6 +42,12 @@ function Notes({ notes, className }: { notes: readonly string[] | undefined; cla
   );
 }
 
+function FieldLabel({ config, field }: { config: BrowseConfig; field: string }) {
+  return (
+    <span className={config.namedFields?.includes(field) ? "mr-1 flex-none" : "sr-only"}>{config.labels[field]}: </span>
+  );
+}
+
 export function TileFacts({ item, config }: { item: BrowseCard; config: BrowseConfig }) {
   const lines = config.plate
     .map((line) => ({
@@ -57,7 +63,7 @@ export function TileFacts({ item, config }: { item: BrowseCard; config: BrowseCo
         <div key={index} className="flex min-h-5 items-center justify-between gap-1">
           {line.left && (
             <span className="flex min-w-0 flex-1 items-center">
-              <span className="sr-only">{config.labels[line.left]}: </span>
+              <FieldLabel config={config} field={line.left} />
               <TileValue value={item.fields[line.left]} draw={line.draw} />
             </span>
           )}
@@ -66,7 +72,7 @@ export function TileFacts({ item, config }: { item: BrowseCard; config: BrowseCo
               title={config.labels[line.right]}
               className="ml-auto inline-flex shrink-0 items-center font-extrabold text-ink tabular-nums"
             >
-              <span className="sr-only">{config.labels[line.right]}: </span>
+              <FieldLabel config={config} field={line.right} />
               <BrowseValueView value={item.fields[line.right]} variant="plate" />
             </span>
           )}
@@ -383,7 +389,7 @@ export function BrowseTable({
                         <Fragment key={column.field}>
                           {index > 0 && <span aria-hidden>·</span>}
                           <span className="relative inline-flex max-w-full min-w-0 items-center truncate whitespace-nowrap">
-                            <span className="sr-only">{config.labels[column.field]}: </span>
+                            <FieldLabel config={config} field={column.field} />
                             {column.glyph && (
                               <MarkGlyph name={column.glyph} className="mr-1 size-[13px]!" />
                             )}
@@ -399,7 +405,7 @@ export function BrowseTable({
                       key={column.field}
                       className="relative -mt-1 truncate pb-1.5 pl-[2.875rem] text-fine text-muted md:hidden"
                     >
-                      <span className="sr-only">{config.labels[column.field]}: </span>
+                      <FieldLabel config={config} field={column.field} />
                       <BrowseValueView value={item.fields[column.field]} variant="stack" />
                     </div>
                   ))}

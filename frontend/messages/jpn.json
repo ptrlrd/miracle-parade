@@ -1210,7 +1210,8 @@
       "material": "素材",
       "style": "スタイル",
       "kind": "ゲーム内の分類",
-      "request": "ハウス依頼"
+      "request": "ハウス依頼",
+      "spentAt": "使い道"
     },
     "showMore": "もっと見る（残り{count}件）",
     "metaTitles": {
@@ -1221,7 +1222,6 @@
     },
     "andMore": "ほか{count}か所",
     "searchWiki": "wiki全体で「{q}」を検索",
-    "spentAt": "使い道：{place}",
     "skinCount": "{count, plural, other {#種類のスキン}}",
     "skinOf": "{name}のスキン",
     "requestOption": {
@@ -1418,7 +1418,6 @@
     "limitedTime": "期間限定",
     "shopLevelFrom": "お店のレベル{level}から",
     "purchaseLimit": "1回の購入で最大{limit}個",
-    "obtainedFrom": "入手元：{source}。",
     "craftedWith": "<recipe></recipe>で作れます。",
     "grownFrom": "<seed></seed>から育ちます",
     "seedRotating": "毎日入れ替わり、または期間限定",
