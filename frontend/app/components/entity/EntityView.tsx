@@ -692,7 +692,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     const planets = places.filter((place) => place.id !== STARSEA_PLACE);
     if (isletZones.length === 0) {
       return planets.length === 0 && linked("onIslets").length === 0
-        ? { fact: <UnnamedIslets />, body: <Para><UnnamedIslets /></Para> }
+        ? { fact: <span className="block text-lead leading-snug"><UnnamedIslets /></span>, body: <Para><UnnamedIslets /></Para> }
         : null;
     }
     const onMap = isletZones.flatMap((zone) =>
