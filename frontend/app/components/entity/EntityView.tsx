@@ -63,7 +63,7 @@ import { parseStarPrices, STAR_PRICES } from "@/lib/profit";
 import { DOUGH_ICON } from "@/lib/site";
 import { getEntityMentions } from "@/lib/name-mentions";
 import { triviaHref, TRIVIA_HREF, TRIVIA_TABLE } from "@/lib/trivia";
-import { setPage, setTotals } from "@/lib/sets";
+import { piecesBySource, setPage, setTotals } from "@/lib/sets";
 import { comesForMeals, SHARED_MEALS_HREF } from "@/lib/shared-meals";
 import { known } from "@/lib/known-facts";
 import { CROP_GRADES_TABLE, gradeMention, seedListings } from "@/lib/crop-seeds";
@@ -593,8 +593,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
         const shown = withoutOwnLabel(withoutOwnLabel(localize(row.value, locale), written), label);
         const listed = row.label.eng === EFFECTS_ROW ? distinctList(shown) : shown;
         const value = hasDyeCode(listed) ? <DyeColors parts={dyeParts(listed)} /> : listed;
-        return {
         const ownPath = ownSitePath(row.href);
+        return {
           label,
           eng: row.label.eng,
           value: ownPath ? (
@@ -656,12 +656,15 @@ export async function EntityView({ entity }: { entity: Entity }) {
     });
   };
   const listings = listingsFromMentions(entity.id, ownMentions, locale as Locale);
+  const shopLink = (listing: ShopListing): ReactNode => {
+    const page = allShops.find((shop) => shop.stock && listing.sectionId.startsWith(shop.stock.prefix));
+    return page ? <EntityLink entity={page} /> : listing.shop;
+  };
   const listingLine = (listing: ShopListing): ReactNode => {
-    const page = allShops.find((shop) => shop.stock && listing.sectionId.startsWith(shop.stock.prefix)) ?? null;
     return (
       <span key={`${listing.shop}-${listing.currencyKey}`} className="block">
         {t.rich("detail.shopListingLinked", {
-          shop: () => (page ? <EntityLink entity={page} /> : listing.shop),
+          shop: () => shopLink(listing),
           price: format.number(listing.price),
           currency: listing.currency,
         })}
@@ -677,7 +680,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const playerListings = listings.filter((listing) => !sellsForNeighbors(listing.sectionId));
   const soldLines = (offered: ShopListing[], line: "detail.soldAt" | "detail.soldForNeighbors"): ReactNode[] =>
     offered.map((listing) => {
-      const page = allShops.find((shop) => shop.stock && listing.sectionId.startsWith(shop.stock.prefix)) ?? null;
       const { level, limit } = purchaseTerms(listing);
       const terms = [
         ...(level !== undefined ? [t("detail.shopLevelFrom", { level })] : []),
@@ -687,7 +689,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       return (
         <Fragment key={`${listing.sectionId}-${listing.currencyKey}`}>
           {t.rich(line, {
-            shop: () => (page ? <EntityLink entity={page} /> : listing.shop),
+            shop: () => shopLink(listing),
             price: format.number(listing.price),
             currency: listing.currency,
             terms: terms.length > 0 ? t("detail.soldAtTerms", { terms: terms.join(", ") }) : "",
@@ -1891,9 +1893,50 @@ export async function EntityView({ entity }: { entity: Entity }) {
         )
           ? first
           : null;
-      const { totals, unsold } = setTotals(
-        pieces.map((piece, index) => listingsFromMentions(piece.id, pieceMentions[index], locale as Locale)),
+      const offered = pieces.map((piece, index) => listingsFromMentions(piece.id, pieceMentions[index], locale as Locale));
+      const forPlayer = offered.map((list) => list.filter((listing) => !sellsForNeighbors(listing.sectionId)));
+      const forNeighbors = offered.map((list) => list.filter((listing) => sellsForNeighbors(listing.sectionId)));
+      const { totals, unsold } = setTotals(forPlayer);
+      const neighborShop = forNeighbors.flat()[0];
+      const neighborRows = setTotals(forNeighbors).totals.map((entry) => ({
+        label: t("detail.neighborSetPrice"),
+        value: t.rich("detail.neighborSetTotal", {
+          price: format.number(entry.total),
+          currency: entry.currency,
+          covered: entry.covered,
+          shop: () => shopLink(neighborShop),
+        }),
+      }));
+      const elsewhere = piecesBySource(
+        pieces.filter((_, index) => forPlayer[index].length === 0),
+        new Map(pieces.map((piece, index) => [piece.id, pieceMentions[index]])),
       );
+      const boxes = await resolveRefs(
+        elsewhere.flatMap((source) => (source.box ? [{ kind: "item" as const, id: source.box }] : [])),
+      );
+      const sourceRow =
+        elsewhere.length > 0
+          ? [
+              {
+                label: s.acquisition.clothing,
+                value: (
+                  <ul className="grid gap-0.5">
+                    {elsewhere.map((source) => {
+                      const box = boxes.find((each) => each.id === source.box);
+                      return (
+                        <li key={source.key}>
+                          {t.rich(source.box ? "detail.setFromBox" : "detail.setFromSource", {
+                            count: source.count,
+                            source: () => (box ? <EntityLink entity={box} /> : localize(source.label, locale)),
+                          })}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ),
+              },
+            ]
+          : [];
       const totalRows = totals.map((entry) => ({
         label: s.totalPrice,
         value:
@@ -1919,6 +1962,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: [
             ...(oneShop?.page ? [{ label: t("itemFinder.types.shop"), value: <EntityLink entity={oneShop.page} /> }] : []),
             ...totalRows,
+            ...sourceRow,
+            ...neighborRows,
             ...(pieces.length > 0
               ? [
                   {

@@ -6,6 +6,13 @@
       {
         "date": "2026-12-26",
         "title": {
+          "eng": "Outfit set pages now say how you get each set yourself, with the Neighbor Wardrobe price listed apart, and exchange rates say what you get and what you pay"
+        },
+        "href": "/outfit-sets/rose-latte-school"
+      },
+      {
+        "date": "2026-12-26",
+        "title": {
           "eng": "Dye colors on furniture pages show as swatches, and clothing pages say which shop sells a piece for you and which one sells it for your Neighbors"
         },
         "href": "/furniture/laneway-streetlamp"
