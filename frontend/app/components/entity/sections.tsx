@@ -41,6 +41,7 @@ import {
   type Season,
   type Weather,
 } from "@/types/game-data";
+import { CutoffList } from "./CutoffList";
 import { HoverCard } from "./HoverCard";
 import { useDetailStrings } from "./strings";
 
@@ -470,32 +471,52 @@ export function PreviewBody({ entity }: { entity: Entity }) {
   );
 }
 
+const MAX_TILE_FACTS = 2;
+
 export function RelTile({
   entity,
   qty,
   name,
   note,
+  facts,
 }: {
   entity: Entity;
   qty?: number;
   name?: string;
   note?: string;
+  facts?: readonly ReactNode[];
 }) {
   const locale = useLocale() as Locale;
   const full = localize(entity.name, locale);
+  const shown = keepClosingQuote(name ?? full);
+  const detailed = facts !== undefined && facts.length > 0;
   return (
     <HoverCard card={<PreviewBody entity={entity} />}>
       <Link
         href={entityHref(entity)}
-        aria-label={name ? full : undefined}
+        aria-label={name && !detailed ? full : undefined}
         className="tile tile-lift flex h-full flex-col items-center rounded-[1.125rem]! px-1.5 py-2.5 text-center text-fine leading-tight font-extrabold text-ink"
       >
         <IconTile entity={artSource(entity)} size="lg" className="mb-1.5 size-14" />
-        <span className="line-clamp-4 max-w-full min-w-0 hyphens-auto text-balance [overflow-wrap:anywhere]">{keepClosingQuote(name ?? full)}</span>
+        <span className="line-clamp-4 max-w-full min-w-0 hyphens-auto text-balance [overflow-wrap:anywhere]">
+          {name && detailed ? (
+            <>
+              <span aria-hidden>{shown}</span>
+              <span className="sr-only">{full}</span>
+            </>
+          ) : (
+            shown
+          )}
+        </span>
         {qty !== undefined && (
           <span className="mt-0.5 font-display text-base font-extrabold tabular-nums">×{qty}</span>
         )}
         {note && <span className="mt-1 line-clamp-3 max-w-full text-micro font-semibold text-muted">{note}</span>}
+        {facts?.slice(0, MAX_TILE_FACTS).map((fact, at) => (
+          <span key={at} className="mt-1 line-clamp-2 max-w-full text-micro font-semibold text-muted">
+            {fact}
+          </span>
+        ))}
       </Link>
     </HoverCard>
   );
@@ -514,18 +535,42 @@ export function RelRow({
   entities,
   qty,
   notes,
+  facts,
+  cutoff,
 }: {
   entities: readonly Entity[];
   qty?: Record<string, number>;
   notes?: Record<string, string>;
+  facts?: Record<string, readonly ReactNode[]>;
+  cutoff?: number;
 }) {
   const locale = useLocale() as Locale;
+  const t = useTranslations("cookList");
   const shared = sharedPrefix(entities.map((entity) => localize(entity.name, locale)));
-  const grid = (
-    <ul className="rel-grid" data-long={longestName(entities, locale) >= LONG_NAME ? "" : undefined}>
+  const longNames = longestName(entities, locale) >= LONG_NAME;
+  const tile = (entity: Entity, index: number) => (
+    <RelTile
+      entity={entity}
+      qty={qty?.[entity.id]}
+      name={shared?.names[index]}
+      note={notes?.[entity.id]}
+      facts={facts?.[entity.id]}
+    />
+  );
+  const grid = cutoff !== undefined ? (
+    <CutoffList
+      cutoff={cutoff}
+      showAll={t("showAll", { count: entities.length })}
+      className="rel-grid"
+      itemClassName="min-w-0"
+      longNames={longNames}
+      items={entities.map((entity, index) => ({ key: entity.id, node: tile(entity, index) }))}
+    />
+  ) : (
+    <ul className="rel-grid" data-long={longNames ? "" : undefined}>
       {entities.map((entity, index) => (
         <li key={entity.id} className="min-w-0">
-          <RelTile entity={entity} qty={qty?.[entity.id]} name={shared?.names[index]} note={notes?.[entity.id]} />
+          {tile(entity, index)}
         </li>
       ))}
     </ul>

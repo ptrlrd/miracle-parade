@@ -75,6 +75,10 @@ async function leaveForTheServer(): Promise<void> {
   await connection();
 }
 
+export async function deferDuringBuild(): Promise<void> {
+  if (BUILDING) await leaveForTheServer();
+}
+
 const NEWS_PATH = /^\/api\/(news|datasets\/news|official-posts)/;
 
 export async function backendGet<T>(path: string): Promise<T | null> {

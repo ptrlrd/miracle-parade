@@ -1,0 +1,105 @@
+import type { ReactNode } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Clock } from "lucide-react";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
+import type { Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { IconTile } from "@/app/components/ui";
+import { cn } from "@/lib/cn";
+import { entityHref } from "@/lib/entity-links";
+import type { CreatureRow } from "@/lib/islet-creatures";
+import { localize } from "@/lib/localize";
+import { artSource } from "@/lib/placeholder-art";
+import { DOUGH_ICON } from "@/lib/site";
+import type { Entity } from "@/types/game-data";
+import { CutoffList } from "./CutoffList";
+import { HoverCard } from "./HoverCard";
+import { hourRange, PreviewBody } from "./sections";
+
+export interface FactRow {
+  entity: Entity;
+  facts?: ReactNode;
+  end?: ReactNode;
+}
+
+const ROW_CUTOFF = 8;
+
+export function DoughAmount({ amount }: { amount: number }) {
+  const format = useSiteFormatter();
+  const t = useTranslations("profit");
+  return (
+    <span className="inline-flex items-center gap-1 whitespace-nowrap tabular-nums">
+      {format.number(amount)}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={DOUGH_ICON} alt="" loading="lazy" decoding="async" className="size-4 flex-none" />
+      <span className="sr-only">{t("dough")}</span>
+    </span>
+  );
+}
+
+export function FactRows({
+  rows,
+  cutoff = ROW_CUTOFF,
+  compared = false,
+}: {
+  rows: readonly FactRow[];
+  cutoff?: number;
+  compared?: boolean;
+}) {
+  const locale = useLocale() as Locale;
+  const t = useTranslations("cookList");
+  return (
+    <CutoffList
+      cutoff={cutoff}
+      showAll={t("showAll", { count: rows.length })}
+      className={cn("grid", compared ? "max-w-[44rem]" : "lg:grid-cols-2 lg:gap-x-8")}
+      itemClassName="min-w-0 border-b border-line"
+      items={rows.map(({ entity, facts, end }) => ({
+        key: entity.id,
+        node: (
+          <HoverCard card={<PreviewBody entity={entity} />}>
+            <Link
+              href={entityHref(entity)}
+              className="flex h-full min-h-14 items-center gap-3 rounded-ctl py-2 text-ink no-underline hover:bg-ground-deep"
+            >
+              <IconTile entity={artSource(entity)} size="sm" className="size-10" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold leading-snug [overflow-wrap:anywhere]">{localize(entity.name, locale)}</span>
+                {facts && <span className="mt-0.5 block text-micro text-muted">{facts}</span>}
+              </span>
+              {end && <span className="flex-none text-right font-extrabold">{end}</span>}
+            </Link>
+          </HoverCard>
+        ),
+      }))}
+    />
+  );
+}
+
+function CreatureFacts({ row }: { row: CreatureRow }) {
+  const t = useTranslations();
+  const limited = row.hours.length > 0;
+  const rest = [
+    row.seasons.map((season) => t(`season.${season}`)).join(", "),
+    row.weather.map((kind) => t(`weather.${kind}`)).join(", "),
+  ].filter(Boolean);
+  return (
+    <>
+      {limited && <Clock aria-hidden className="mr-1 inline size-3.5 align-[-0.15em]" strokeWidth={2} />}
+      <span className="tabular-nums">{limited ? row.hours.map(hourRange).join(", ") : t("common.allDay")}</span>
+      {rest.map((fact) => ` · ${fact}`).join("")}
+    </>
+  );
+}
+
+export function CreatureRows({ rows }: { rows: readonly CreatureRow[] }) {
+  return (
+    <FactRows
+      rows={rows.map((row) => ({
+        entity: row.creature,
+        facts: <CreatureFacts row={row} />,
+        end: row.price === null ? null : <DoughAmount amount={row.price} />,
+      }))}
+    />
+  );
+}
