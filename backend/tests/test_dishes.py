@@ -476,6 +476,26 @@ def test_ingredients_of_the_same_price_are_picked_by_the_lowest_catalog_number(a
     assert picks(dish, "dearest")[1] == ("zinnia", 2)
 
 
+def test_a_range_says_when_a_stunted_or_dreamcrown_crop_falls_outside_it(anon, db, seeded):
+    _tea(db)
+    left_out = anon.get("/v1/recipe/tea").json()["dish"]["sellPriceRange"]["leavesOut"]
+    assert left_out == {"cheaper": False, "dearer": False}
+
+    def cherry(key, name, price, grade=None):
+        return classed(key, name, price, ["Fruit"], grade, dishes=("recipe.tea",))
+
+    import_data(db, {"format": 1, "entities": [cherry("crop.stunted", "Stunted Cherry", 1)]})
+    db.commit()
+    dish = anon.get("/v1/recipe/tea").json()["dish"]
+    assert dish["sellPriceRange"]["leavesOut"] == {"cheaper": True, "dearer": False}
+    assert bounds(dish) == {"min": 12, "max": 27, "complete": True}
+
+    import_data(db, {"format": 1, "entities": [cherry("crop.top", "Dreamcrown Cherry", 300, 3)]})
+    db.commit()
+    dish = anon.get("/v1/recipe/tea").json()["dish"]
+    assert dish["sellPriceRange"]["leavesOut"] == {"cheaper": True, "dearer": True}
+
+
 def test_a_range_with_an_open_slot_names_no_ingredients(anon, db, seeded):
     seed(db)
     dish = anon.get("/v1/recipe/popcorn").json()["dish"]

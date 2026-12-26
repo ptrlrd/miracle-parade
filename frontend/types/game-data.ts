@@ -300,6 +300,7 @@ export interface DishPriceRange {
   complete: boolean;
   cheapest?: DishPick[];
   dearest?: DishPick[];
+  leavesOut?: { cheaper: boolean; dearer: boolean };
 }
 
 export interface DishDetails {

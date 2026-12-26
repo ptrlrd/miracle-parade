@@ -273,7 +273,7 @@ def price_range(
     cheapest: list[dict[str, Any]] = []
     dearest: list[dict[str, Any]] = []
     every_slot = bool(slotted)
-    some_slot = False
+    some_slot = cheaper = dearer = False
     complete = bool(slotted)
     for slot, options in slotted:
         lows: list[dict[str, Any]] = []
@@ -295,6 +295,9 @@ def price_range(
             complete = False
         lowest = min(lows, key=lambda fit: (_price(fit), fit.get("catalogNo") or 0))
         highest = min(highs, key=lambda fit: (-_price(fit), fit.get("catalogNo") or 0))
+        priced = [_price(fit) for _option, fits in options for fit in fits if _price(fit) is not None]
+        cheaper = cheaper or min(priced) < _price(lowest)
+        dearer = dearer or max(priced) > _price(highest)
         low += _price(lowest) * slot["qty"]
         high += _price(highest) * slot["qty"]
         cheapest.append(_pick(slot, lowest))
@@ -305,6 +308,7 @@ def price_range(
         "complete": complete,
         "cheapest": cheapest if every_slot else [],
         "dearest": dearest if every_slot else [],
+        "leavesOut": {"cheaper": cheaper, "dearer": dearer},
     }
 
 

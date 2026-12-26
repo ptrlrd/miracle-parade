@@ -32,6 +32,7 @@ export interface DishFill {
   end: "cheapest" | "dearest";
   picks: DishPick[];
   price: number;
+  capped: boolean;
 }
 
 export function dishFills(range: DishPriceRange | undefined): DishFill[] {
@@ -40,8 +41,8 @@ export function dishFills(range: DishPriceRange | undefined): DishFill[] {
   const dearest = mergePicks(range.dearest ?? []);
   if (cheapest.length === 0 || dearest.length === 0) return [];
   return [
-    { end: "cheapest", picks: cheapest, price: range.min },
-    { end: "dearest", picks: dearest, price: range.max },
+    { end: "cheapest", picks: cheapest, price: range.min, capped: range.leavesOut?.cheaper ?? false },
+    { end: "dearest", picks: dearest, price: range.max, capped: range.leavesOut?.dearer ?? false },
   ];
 }
 
