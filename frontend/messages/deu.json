@@ -2287,7 +2287,6 @@
     "step": "Schritt {number}",
     "plus": "plus",
     "gives": "ergibt",
-    "seedsToBuy": "Samen zum Kaufen",
     "missingParent": "Bisher hat niemand veröffentlicht, wie man {name} züchtet, deshalb klappt dieser Weg nur, wenn du schon eine hast.",
     "parentA": "Erste Elternblume",
     "parentB": "Zweite Elternblume",
@@ -2307,7 +2306,6 @@
     },
     "credit": "Die Paare sind aus Community-Guides zusammengetragen.",
     "chartsTitle": "Zuchttabellen",
-    "chartsLead": "Jede Blume beginnt mit Grundfarben, die als Samen verkauft werden. Wenn du zwei Farben derselben Blume kreuzt, entsteht eine neue. Lies von links nach rechts: Jede Karte nennt die zwei Farben, aus denen sie entsteht.",
     "jumpLabel": "Zu einer Blume springen",
     "cheatSheetTitle": "Spickzettel: Pflanzlayouts und Drei-Schritt-Kreuzungen",
     "cheatSheetLink": "Den Spickzettel als eigenen Guide öffnen",
@@ -2329,11 +2327,9 @@
         "a": "Offizielle Zahlen wurden nicht veröffentlicht. Wenn ein Besucher oder ein Nachbar deine Blumen gießt, steigt die Chance auf eine neue Farbe."
       }
     },
-    "seedColumn": "Als Samen verkauft",
     "unroutedColumn": "Noch keine Kreuzung bekannt",
     "noCrosses": "Noch keine Kreuzungen bekannt.",
-    "flowerColumn": "Blume",
-    "chartCaption": "Zuchttabelle für jede Blume. Jede Zeile ist eine Blume: ihre Grundfarben, die als Samen verkauft werden, dann die Kreuzungen nach Schritt, wobei jede Karte die zwei Elternfarben nennt, aus denen sie entsteht."
+    "flowerColumn": "Blume"
   },
   "gifts": {
     "title": "Geschenkfinder",
@@ -5254,7 +5250,6 @@
     "previewUnsaved": "Nur eine Vorschau: Das ist die Beispielkarte mit deinem Charakter. Trag unten deinen Namen ein und speichere, damit sie dir gehört. Bis dahin wird nichts gespeichert."
   },
   "flowerPage": {
-    "sold": "Als Samen erhältlich. Kauf die Samen und pflanze sie; keine Zucht nötig.",
     "neverBred": "Für diese Farbe ist noch keine Kreuzung erfasst.",
     "howTitle": "So bekommst du sie",
     "makesTitle": "Was sie mit anderen Farben ergibt",

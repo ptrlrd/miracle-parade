@@ -2287,7 +2287,6 @@
     "step": "Langkah {number}",
     "plus": "ditambah",
     "gives": "menghasilkan",
-    "seedsToBuy": "Benih yang perlu dibeli",
     "missingParent": "Belum ada yang memublikasikan cara membudidayakan {name}, jadi rute ini hanya bisa dipakai jika kamu sudah punya satu.",
     "parentA": "Induk pertama",
     "parentB": "Induk kedua",
@@ -2307,7 +2306,6 @@
     },
     "credit": "Pasangan-pasangan ini dikumpulkan dari panduan komunitas.",
     "chartsTitle": "Bagan persilangan",
-    "chartsLead": "Setiap bunga dimulai dengan warna dasar yang dijual sebagai benih. Menyilangkan dua warna dari bunga yang sama menghasilkan yang baru. Bacalah dari kiri ke kanan: setiap kartu menyebut dua warna yang menghasilkannya.",
     "jumpLabel": "Lompat ke sebuah bunga",
     "cheatSheetTitle": "Contekan: tata letak tanam dan persilangan tiga langkah",
     "cheatSheetLink": "Buka contekan sebagai panduan tersendiri",
@@ -2329,11 +2327,9 @@
         "a": "Belum ada angka resmi yang dipublikasikan. Meminta pengunjung atau Tetangga menyiram bungamu menaikkan peluang mendapat warna baru."
       }
     },
-    "seedColumn": "Dijual sebagai benih",
     "unroutedColumn": "Belum ada persilangan yang diketahui",
     "noCrosses": "Belum ada persilangan yang diketahui.",
-    "flowerColumn": "Bunga",
-    "chartCaption": "Bagan persilangan untuk setiap bunga. Setiap baris adalah satu bunga: warna dasarnya yang dijual sebagai benih, lalu persilangan per langkah, di mana setiap kartu menyebut dua warna induk asalnya."
+    "flowerColumn": "Bunga"
   },
   "gifts": {
     "title": "Pencari hadiah",
@@ -5254,7 +5250,6 @@
     "previewUnsaved": "Hanya pratinjau: ini kartu contoh dengan karaktermu. Tambahkan namamu di bawah lalu simpan agar jadi milikmu. Tidak ada yang disimpan sebelum kamu menyimpan."
   },
   "flowerPage": {
-    "sold": "Dijual sebagai benih. Beli benihnya dan tanam; tidak perlu budidaya.",
     "neverBred": "Belum ada persilangan yang tercatat untuk warna ini.",
     "howTitle": "Cara mendapatkannya",
     "makesTitle": "Yang dihasilkan dengan warna lain",

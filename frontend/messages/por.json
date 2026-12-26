@@ -2287,7 +2287,6 @@
     "step": "Passo {number}",
     "plus": "mais",
     "gives": "gera",
-    "seedsToBuy": "Sementes para comprar",
     "missingParent": "Ninguém publicou ainda como obter {name} por cruzamento, então este caminho só funciona se você já tiver uma.",
     "parentA": "Primeira flor-mãe",
     "parentB": "Segunda flor-mãe",
@@ -2307,7 +2306,6 @@
     },
     "credit": "Os pares foram reunidos de guias da comunidade.",
     "chartsTitle": "Tabelas de cruzamento",
-    "chartsLead": "Cada flor começa com cores base vendidas como semente. Cruzar duas cores da mesma flor gera uma nova. Leia da esquerda para a direita: cada cartão diz as duas cores que a geram.",
     "jumpLabel": "Ir para uma flor",
     "cheatSheetTitle": "Folha de consulta: layouts de plantio e cruzamentos de três etapas",
     "cheatSheetLink": "Abrir a folha de consulta como guia próprio",
@@ -2329,11 +2327,9 @@
         "a": "Nenhum número oficial foi publicado. Ter um visitante ou um vizinho regando suas flores aumenta a chance de uma cor nova."
       }
     },
-    "seedColumn": "Vendida como semente",
     "unroutedColumn": "Nenhum cruzamento conhecido ainda",
     "noCrosses": "Nenhum cruzamento conhecido ainda.",
-    "flowerColumn": "Flor",
-    "chartCaption": "Tabela de cruzamento de cada flor. Cada linha é uma flor: suas cores base vendidas como semente, depois os cruzamentos por etapa, em que cada cartão diz as duas cores parentais de onde vem."
+    "flowerColumn": "Flor"
   },
   "gifts": {
     "title": "Buscador de presentes",
@@ -5254,7 +5250,6 @@
     "previewUnsaved": "Apenas uma prévia: este é o cartão de exemplo com o seu personagem. Adicione seu nome abaixo e salve para torná-lo seu. Nada é guardado antes de você salvar."
   },
   "flowerPage": {
-    "sold": "Vendida como semente. Compre as sementes e plante-as; não é preciso cruzar.",
     "neverBred": "Nenhum cruzamento registrado para esta cor ainda.",
     "howTitle": "Como conseguir",
     "makesTitle": "O que ela gera com outras cores",

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { FlowerPicture } from "@/app/components/tools/FlowerPicture";
+import { SeedLine } from "@/app/components/tools/SeedLine";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
@@ -9,6 +10,8 @@ import { entityHref } from "@/lib/entity-links";
 import { type BreedingPair, readFlowerBreeding } from "@/lib/flower-breeding";
 import { colorDepths, crossStep } from "@/lib/flower-chart";
 import { localize } from "@/lib/localize";
+import { seedSource, soldNames } from "@/lib/seed-source";
+import { SHOP_TABLE } from "@/lib/shop-listing";
 import {
   ENTITY_KINDS,
   type Entity,
@@ -46,7 +49,7 @@ function Flower({ piece }: { piece: Piece }) {
 }
 
 export async function FlowerBreedingBlock({ entity, locale }: { entity: Entity; locale: Locale }) {
-  const t = await getTranslations("flowerPage");
+  const [t, flowers] = await Promise.all([getTranslations("flowerPage"), getTranslations("flowers")]);
   const table = backendUrl() ? await getDataTable("flower-breeding") : null;
   const species = readFlowerBreeding(table).find((entry) =>
     entry.colors.some((color) => color.item.ref === entity.id),
@@ -54,6 +57,7 @@ export async function FlowerBreedingBlock({ entity, locale }: { entity: Entity; 
   const self = species?.colors.find((color) => color.item.ref === entity.id);
   if (!species || !self) return null;
 
+  const shops = self.seed ? await getDataTable(SHOP_TABLE).catch(() => null) : null;
   const refs = species.colors.flatMap((color) => refOf(color.item.ref ?? "") ?? []);
   const found = new Map((await resolveRefs(refs)).map((entry) => [entry.id, entry] as const));
   const depth = colorDepths(species.colors, species.pairs);
@@ -100,7 +104,9 @@ export async function FlowerBreedingBlock({ entity, locale }: { entity: Entity; 
       <div className="flex flex-col gap-2">
         <h3 className="font-display text-subhead font-extrabold">{t("howTitle")}</h3>
         {self.seed ? (
-          <p className="text-small">{t("sold")}</p>
+          <div className="text-small">
+            <SeedLine t={flowers} name={localize(entity.name, locale)} source={seedSource(species.key, self.seedName, soldNames(shops))} />
+          </div>
         ) : recipes.length > 0 ? (
           <ul className="flex flex-col gap-2">{recipes.map(cross)}</ul>
         ) : (

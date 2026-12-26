@@ -2370,7 +2370,6 @@
     "step": "Étape {number}",
     "plus": "plus",
     "gives": "donne",
-    "seedsToBuy": "Graines à acheter",
     "missingParent": "Personne n'a encore publié comment obtenir {name} par croisement ; cette méthode ne fonctionne donc que si tu en as déjà.",
     "parentA": "Premier parent",
     "parentB": "Second parent",
@@ -2390,7 +2389,6 @@
     },
     "credit": "Les paires sont rassemblées à partir de guides de la communauté.",
     "chartsTitle": "Tableaux de croisement",
-    "chartsLead": "Chaque fleur part de couleurs de base vendues en graines. Croiser deux couleurs d'une même fleur en donne une nouvelle. Lis de gauche à droite : chaque carte nomme les deux couleurs qui la produisent.",
     "jumpLabel": "Aller à une fleur",
     "cheatSheetTitle": "Aide-mémoire : dispositions de plantation et croisements en trois étapes",
     "cheatSheetLink": "Ouvrir l'aide-mémoire comme guide à part",
@@ -2412,11 +2410,9 @@
         "a": "Aucun chiffre officiel n'a été publié. Faire arroser tes fleurs par un visiteur ou un voisin augmente les chances d'obtenir une nouvelle couleur."
       }
     },
-    "seedColumn": "Vendue en graines",
     "unroutedColumn": "Aucun croisement connu",
     "noCrosses": "Aucun croisement connu pour l'instant.",
-    "flowerColumn": "Fleur",
-    "chartCaption": "Tableau de croisement pour chaque fleur. Chaque ligne est une fleur : ses couleurs de base vendues en graines, puis les croisements par étape, où chaque carte nomme les deux couleurs parentes dont elle vient."
+    "flowerColumn": "Fleur"
   },
   "gifts": {
     "title": "Guide des cadeaux",
@@ -5337,7 +5333,6 @@
     "previewUnsaved": "Aperçu seulement : c’est la carte d’exemple avec ton personnage. Ajoute ton nom ci-dessous et enregistre pour qu’elle soit à toi. Rien n’est conservé avant l’enregistrement."
   },
   "flowerPage": {
-    "sold": "Vendue en graines. Achète les graines et plante-les ; aucun croisement n'est nécessaire.",
     "neverBred": "Aucun croisement n'est encore enregistré pour cette couleur.",
     "howTitle": "Comment l'obtenir",
     "makesTitle": "Ce qu'elle donne avec d'autres couleurs",

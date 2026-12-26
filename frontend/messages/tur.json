@@ -2287,7 +2287,6 @@
     "step": "Adım {number}",
     "plus": "artı",
     "gives": "verir",
-    "seedsToBuy": "Alınacak tohumlar",
     "missingParent": "{name} için melezleme yolunu henüz kimse yayınlamadı; bu yüzden bu yol ancak elinde zaten bir tane varsa işe yarar.",
     "parentA": "Birinci ebeveyn",
     "parentB": "İkinci ebeveyn",
@@ -2307,7 +2306,6 @@
     },
     "credit": "Çiftler topluluk rehberlerinden derlenmiştir.",
     "chartsTitle": "Yetiştirme tabloları",
-    "chartsLead": "Her çiçek, tohum olarak satılan temel renklerle başlar. Aynı çiçeğin iki rengini çaprazlamak yeni bir renk verir. Soldan sağa oku: her kart, onu oluşturan iki rengi adlandırır.",
     "jumpLabel": "Bir çiçeğe git",
     "cheatSheetTitle": "Hazır özet: ekim düzenleri ve üç adımlı çaprazlamalar",
     "cheatSheetLink": "Hazır özeti kendi rehberi olarak aç",
@@ -2329,11 +2327,9 @@
         "a": "Resmi bir sayı yayınlanmadı. Çiçeklerini bir ziyaretçinin veya komşunun sulaması, yeni bir renk çıkma şansını artırır."
       }
     },
-    "seedColumn": "Tohum olarak satılır",
     "unroutedColumn": "Henüz bilinen çaprazlama yok",
     "noCrosses": "Henüz bilinen çaprazlama yok.",
-    "flowerColumn": "Çiçek",
-    "chartCaption": "Her çiçek için yetiştirme tablosu. Her satır bir çiçek: tohum olarak satılan temel renkleri, ardından adım adım çaprazlamalar; her kart, geldiği iki ebeveyn rengini adlandırır."
+    "flowerColumn": "Çiçek"
   },
   "gifts": {
     "title": "Hediye bulucu",
@@ -5254,7 +5250,6 @@
     "previewUnsaved": "Yalnızca önizleme: Bu, karakterinin yerleştirildiği örnek kart. Kendi kartın olması için aşağıya adını yaz ve kaydet. Kaydedene kadar hiçbir şey saklanmaz."
   },
   "flowerPage": {
-    "sold": "Tohum olarak satılır. Tohumları satın al ve ek; yetiştirmeye gerek yok.",
     "neverBred": "Bu renk için henüz kayıtlı bir çaprazlama yok.",
     "howTitle": "Nasıl elde edilir",
     "makesTitle": "Diğer renklerle ne yapar",

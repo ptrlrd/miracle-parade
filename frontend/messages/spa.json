@@ -2287,7 +2287,6 @@
     "step": "Paso {number}",
     "plus": "más",
     "gives": "da",
-    "seedsToBuy": "Semillas que comprar",
     "missingParent": "Nadie ha publicado todavía cómo obtener {name} por cruce, así que esta ruta solo sirve si ya tienes una.",
     "parentA": "Primer progenitor",
     "parentB": "Segundo progenitor",
@@ -2307,7 +2306,6 @@
     },
     "credit": "Las parejas se han recopilado de guías de la comunidad.",
     "chartsTitle": "Tablas de cruce",
-    "chartsLead": "Cada flor empieza con colores base que se venden como semilla. Cruzar dos colores de la misma flor da uno nuevo. Lee de izquierda a derecha: cada tarjeta nombra los dos colores que la forman.",
     "jumpLabel": "Ir a una flor",
     "cheatSheetTitle": "Chuleta: diseños de plantación y cruces de tres pasos",
     "cheatSheetLink": "Abre la chuleta como guía propia",
@@ -2329,11 +2327,9 @@
         "a": "No se han publicado cifras oficiales. Si un visitante o un vecino riega tus flores, aumenta la probabilidad de obtener un color nuevo."
       }
     },
-    "seedColumn": "Se vende como semilla",
     "unroutedColumn": "Aún no hay cruce conocido",
     "noCrosses": "Todavía no hay cruces conocidos.",
-    "flowerColumn": "Flor",
-    "chartCaption": "Tabla de cruce de cada flor. Cada fila es una flor: sus colores base que se venden como semilla, y luego los cruces por paso, donde cada tarjeta nombra los dos colores padres de los que sale."
+    "flowerColumn": "Flor"
   },
   "gifts": {
     "title": "Buscador de regalos",
@@ -5254,7 +5250,6 @@
     "previewUnsaved": "Solo una vista previa: esta es la tarjeta de ejemplo con tu personaje. Añade tu nombre abajo y guarda para hacerla tuya. No se almacena nada hasta que guardes."
   },
   "flowerPage": {
-    "sold": "Se vende como semilla. Compra las semillas y plántalas; no hace falta cruzarlas.",
     "neverBred": "Todavía no hay ningún cruce registrado para este color.",
     "howTitle": "Cómo conseguirlo",
     "makesTitle": "Lo que forma con otros colores",

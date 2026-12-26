@@ -2287,7 +2287,6 @@
     "step": "Passo {number}",
     "plus": "più",
     "gives": "dà",
-    "seedsToBuy": "Semi da comprare",
     "missingParent": "Nessuno ha ancora pubblicato come ottenere {name} con un incrocio, quindi questo percorso funziona solo se ne hai già uno.",
     "parentA": "Primo genitore",
     "parentB": "Secondo genitore",
@@ -2307,7 +2306,6 @@
     },
     "credit": "Le coppie sono raccolte dalle guide della community.",
     "chartsTitle": "Tabelle degli incroci",
-    "chartsLead": "Ogni fiore parte da colori base venduti come seme. Incrociando due colori dello stesso fiore se ne ottiene uno nuovo. Leggi da sinistra a destra: ogni scheda indica i due colori che lo creano.",
     "jumpLabel": "Vai a un fiore",
     "cheatSheetTitle": "Scheda rapida: disposizioni di semina e incroci in tre passi",
     "cheatSheetLink": "Apri la scheda rapida come guida a sé",
@@ -2329,11 +2327,9 @@
         "a": "Non sono stati pubblicati numeri ufficiali. Far innaffiare i tuoi fiori da un visitatore o da un vicino aumenta la probabilità di ottenere un nuovo colore."
       }
     },
-    "seedColumn": "Venduto come seme",
     "unroutedColumn": "Nessun incrocio noto finora",
     "noCrosses": "Nessun incrocio noto finora.",
-    "flowerColumn": "Fiore",
-    "chartCaption": "Tabella degli incroci per ogni fiore. Ogni riga è un fiore: i suoi colori base venduti come seme, poi gli incroci per passo, dove ogni scheda indica i due colori genitori da cui deriva."
+    "flowerColumn": "Fiore"
   },
   "gifts": {
     "title": "Cerca-regali",
@@ -5254,7 +5250,6 @@
     "previewUnsaved": "Solo anteprima: questa è la carta di esempio con il tuo personaggio. Aggiungi il tuo nome qui sotto e salva per renderla tua. Non viene memorizzato nulla finché non salvi."
   },
   "flowerPage": {
-    "sold": "Venduto come seme. Compra i semi e piantali; non serve nessun incrocio.",
     "neverBred": "Per questo colore non è ancora registrato alcun incrocio.",
     "howTitle": "Come ottenerlo",
     "makesTitle": "Cosa crea con gli altri colori",

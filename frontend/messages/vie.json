@@ -2287,7 +2287,6 @@
     "step": "Bước {number}",
     "plus": "cộng",
     "gives": "cho ra",
-    "seedsToBuy": "Hạt giống cần mua",
     "missingParent": "Chưa ai công bố cách lai ra {name}, nên cách này chỉ dùng được nếu bạn đã có sẵn một bông.",
     "parentA": "Cây bố mẹ thứ nhất",
     "parentB": "Cây bố mẹ thứ hai",
@@ -2307,7 +2306,6 @@
     },
     "credit": "Các cặp lai được tổng hợp từ hướng dẫn của cộng đồng.",
     "chartsTitle": "Bảng lai giống",
-    "chartsLead": "Mỗi loài hoa bắt đầu với các màu gốc được bán dưới dạng hạt giống. Lai hai màu của cùng một loài sẽ cho ra một màu mới. Đọc từ trái sang phải: mỗi thẻ ghi hai màu tạo ra nó.",
     "jumpLabel": "Đi tới một loài hoa",
     "cheatSheetTitle": "Bảng tra nhanh: bố cục trồng và các phép lai ba bước",
     "cheatSheetLink": "Mở bảng tra nhanh như một hướng dẫn riêng",
@@ -2329,11 +2327,9 @@
         "a": "Chưa có con số chính thức nào được công bố. Nhờ khách ghé thăm hoặc hàng xóm tưới hoa giúp bạn sẽ làm tăng tỷ lệ ra màu mới."
       }
     },
-    "seedColumn": "Bán dưới dạng hạt giống",
     "unroutedColumn": "Chưa biết phép lai nào",
     "noCrosses": "Chưa biết phép lai nào.",
-    "flowerColumn": "Hoa",
-    "chartCaption": "Bảng lai giống cho mọi loài hoa. Mỗi hàng là một loài hoa: các màu gốc bán dưới dạng hạt giống, rồi các phép lai theo từng bước, mỗi thẻ ghi hai màu bố mẹ mà nó đến từ đó."
+    "flowerColumn": "Hoa"
   },
   "gifts": {
     "title": "Tìm quà tặng",
@@ -5254,7 +5250,6 @@
     "previewUnsaved": "Chỉ là bản xem trước: đây là thẻ mẫu có nhân vật của bạn. Hãy nhập tên bên dưới và lưu để thẻ thành của bạn. Chưa có gì được lưu cho đến khi bạn lưu."
   },
   "flowerPage": {
-    "sold": "Bán dưới dạng hạt giống. Mua hạt giống và trồng; không cần lai.",
     "neverBred": "Chưa ghi nhận phép lai nào cho màu này.",
     "howTitle": "Cách có được",
     "makesTitle": "Nó tạo ra gì với các màu khác",

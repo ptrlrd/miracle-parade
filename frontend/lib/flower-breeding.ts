@@ -24,6 +24,7 @@ export interface FlowerColor {
   item: DataItem;
   tier: Localized;
   seed: boolean;
+  seedName?: string;
 }
 
 export interface FlowerSpecies {
@@ -188,7 +189,9 @@ export function readFlowerBreeding(table: DataTable | null): FlowerSpecies[] {
     const color = entry.colors.find((known) => known.key === key);
     if (!color) continue;
     color.tier = textOf(row.tier);
-    color.seed = itemsOf(row.seed).length > 0;
+    const seed = itemsOf(row.seed)[0];
+    color.seed = seed !== undefined;
+    if (seed?.name.eng) color.seedName = seed.name.eng;
   }
   const owner = new Map<string, FlowerSpecies>();
   for (const entry of species.values()) {

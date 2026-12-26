@@ -2315,7 +2315,7 @@
       },
       "flowers": {
         "title": "Flower breeding",
-        "body": "Pick a color and see which seeds to buy and what to plant together."
+        "body": "Pick a color and see which seeds you need and what to plant together."
       },
       "gifts": {
         "title": "Gift finder",
@@ -2561,7 +2561,7 @@
     "hairDyeTitle": "Hair dye",
     "title": "Flower breeding",
     "pageTitle": "Flower breeding calculator",
-    "lead": "Pick a flower and the color you want, and see which seeds to buy and what to plant next to what. Or pick two colors you already have and see what they make.",
+    "lead": "Pick a flower and the color you want, and see which seeds you need and what to plant next to what. Or pick two colors you already have and see what they make.",
     "species": "Flower",
     "modeLabel": "What do you want to know?",
     "modeWant": "I want this color",
@@ -2576,7 +2576,6 @@
     "step": "Step {number}",
     "plus": "plus",
     "gives": "gives",
-    "seedsToBuy": "Seeds to buy",
     "missingParent": "Nobody has published how to breed {name} yet, so this route only works if you already have one.",
     "parentA": "First parent",
     "parentB": "Second parent",
@@ -2596,7 +2595,6 @@
     },
     "credit": "The pairs are gathered from community guides.",
     "chartsTitle": "Breeding charts",
-    "chartsLead": "Each flower starts with base colors sold as seed. Crossing two colors of the same flower makes a new one. Read left to right: each card names the two colors that make it.",
     "jumpLabel": "Jump to a flower",
     "cheatSheetTitle": "Cheat sheet: planting layouts and three-step crosses",
     "cheatSheetLink": "Open the cheat sheet as its own guide",
@@ -2618,11 +2616,21 @@
         "a": "No official numbers have been published. Having a visitor or a neighbor water your flowers raises the chance of a new color."
       }
     },
-    "seedColumn": "Sold as seed",
     "unroutedColumn": "No cross known yet",
     "noCrosses": "No crosses known yet.",
     "flowerColumn": "Flower",
-    "chartCaption": "Breeding chart for every flower. Each row is one flower: its base colors sold as seed, then the crosses by step, where each card names the two parent colors it comes from."
+    "chestTag": "Seed from chests",
+    "fromSeed": "Grows from seed",
+    "seedsNeeded": "Seeds you need",
+    "seedFromChest": "No shop sells {name} seeds. They're a chance drop from <chest></chest>. Plant them; no breeding needed.",
+    "seedUnknown": "{name} grows from seed; no breeding needed. We don't know where to get the seeds yet.",
+    "chest": {
+      "hexiaChest": "Surprise Chests on Hexia Starsea Voyages",
+      "taffehChest": "Surprise Chests on Taffeh Starsea Voyages",
+      "snowfallChest": "Surprise Chests on Season of Snowfall Starsea Voyages"
+    },
+    "chartsIntro": "Each flower starts with base colors that grow from seed. A shop sells some of those seeds, and the rest come from Starsea chests. Crossing two colors of the same flower makes a new one. Read left to right: each card names the two colors that make it.",
+    "chartSummary": "Breeding chart for every flower. Each row is one flower: its base colors that grow from seed, then the crosses by step, where each card names the two parent colors it comes from."
   },
   "giftPlan": {
     "noteTitle": "Planning today's gifts?",
@@ -5637,7 +5645,6 @@
     "previewUnsaved": "Preview only: this is the example card with your character on it. Add your name below and save to make it yours. Nothing is stored until you save."
   },
   "flowerPage": {
-    "sold": "Sold as seed. Buy the seeds and plant them; no breeding needed.",
     "neverBred": "No cross is recorded for this color yet.",
     "howTitle": "How to get it",
     "makesTitle": "What it makes with other colors",

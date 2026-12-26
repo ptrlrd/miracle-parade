@@ -87,14 +87,14 @@ export function FlowerChart({ species }: { species: FlowerSpeciesView[] }) {
       </nav>
       <div className="rounded-ctl border border-line-strong bg-paper">
         <table className="block w-full border-collapse sm:table sm:table-fixed">
-          <caption className="sr-only">{t("chartCaption")}</caption>
+          <caption className="sr-only">{t("chartSummary")}</caption>
           <thead className="sr-only sm:not-sr-only sm:table-header-group">
             <tr className="sm:table-row">
               <th scope="col" className={cn(HEAD, "sm:w-52")}>
                 {t("flowerColumn")}
               </th>
               <th scope="col" className={HEAD}>
-                {t("seedColumn")}
+                {t("fromSeed")}
               </th>
               {numbers.map((number) => (
                 <th key={number} scope="col" className={HEAD}>
@@ -125,7 +125,7 @@ export function FlowerChart({ species }: { species: FlowerSpeciesView[] }) {
                     </span>
                   </th>
                   <td className={CELL}>
-                    <span className={LABEL}>{t("seedColumn")}</span>
+                    <span className={LABEL}>{t("fromSeed")}</span>
                     <ul className="flex flex-wrap gap-2">
                       {layout.base.map(({ color, quiet }) => (
                         <li
