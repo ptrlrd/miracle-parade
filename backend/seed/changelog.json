@@ -6,6 +6,20 @@
       {
         "date": "2026-12-26",
         "title": {
+          "eng": "Ore pages work out how many deposits to break, dish pages show which Neighbors would like the dish and why, and furniture pages list the Vignettes a piece works in"
+        },
+        "href": "/gallery/iron-ore"
+      },
+      {
+        "date": "2026-12-26",
+        "title": {
+          "eng": "Flower pages and the breeding calculator now say which flower seeds come from Starsea chests instead of a shop"
+        },
+        "href": "/tools/flower-breeding"
+      },
+      {
+        "date": "2026-12-26",
+        "title": {
           "eng": "Furniture pages work out materials for as many as you want to craft and add them to your list, show dye colors and other pieces from the same source, clothing pages show what else is in the box and what goes well together, and seed pages say where to buy each seed"
         },
         "href": "/furniture/art-studio-fabric-chair"

@@ -8,6 +8,7 @@ import { localize } from "@/lib/localize";
 import { NAMED_TREES, type NamedRef, type Where, type Whereabouts, type WhereRole } from "@/lib/where";
 import type { Entity } from "@/types/game-data";
 import { PartTable } from "./data-sections";
+import { OreCalculator } from "./OreCalculator";
 import { EntityLink, joinList, RelRow } from "./sections";
 
 export type WhereEntities = ReadonlyMap<string, Entity>;
@@ -210,6 +211,11 @@ export function MinedHere({ where, entities, labels }: {
 }) {
   const locale = useLocale() as Locale;
   const format = useSiteFormatter();
+  const deposits = where.droppedBy.flatMap((source, at) =>
+    source.chance !== null && source.times !== null && source.chance > 0 && source.times > 0
+      ? [{ key: String(at), name: localize(source.name, locale), chance: source.chance, hits: source.times }]
+      : [],
+  );
   return (
     <>
       {where.status !== "unknown" && <GrowsHere where={where} entities={entities} />}
@@ -225,6 +231,7 @@ export function MinedHere({ where, entities, labels }: {
           ])}
         />
       </div>
+      {deposits.length > 0 && <OreCalculator deposits={deposits} />}
     </>
   );
 }

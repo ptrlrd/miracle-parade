@@ -89,6 +89,7 @@ import type {
   Recipe,
   RecipeMaterial,
   Season,
+  TagId,
   Weather,
 } from "@/types/game-data";
 import {
@@ -126,7 +127,9 @@ import { CreatureRows, DoughAmount, FactRows } from "./FactRows";
 import { DishesByType, SameEffectRows } from "./DishRows";
 import { DoughEarners } from "./DoughEarners";
 import { FoundInZones, PlacesFact, UnnamedIslets } from "./FoundOn";
+import { GiftRows } from "./GiftRows";
 import { NeighborCard } from "./NeighborCard";
+import { VignetteFits } from "./VignetteFits";
 import { WhatToMake } from "./WhatToMake";
 import { seasonSentence } from "./season-sentence";
 import { YearStrip } from "./YearStrip";
@@ -140,6 +143,9 @@ import { creatureGroups, creatureRow } from "@/lib/islet-creatures";
 import { isCut } from "@/lib/cutoff";
 import { fromSameSource, furnitureSketches, setCost, similarFurniture, type FurnitureSketch, type SetCost, type WayToGet } from "@/lib/furniture-index";
 import { dyeAreas, dyeParts, hasDyeCode } from "@/lib/dye-colors";
+import { dishTags, giftMatches } from "@/lib/gift-match";
+import { fittingVignettes } from "@/lib/vignette-fit";
+import { VIGNETTES_TABLE } from "@/lib/vignettes";
 import { boxContents } from "@/lib/box-contents";
 import { clothingSketches, goesWith, sameType } from "@/lib/clothing-index";
 import { grownFrom, withItemRefs } from "@/lib/item-cards";
@@ -764,6 +770,23 @@ export async function EntityView({ entity }: { entity: Entity }) {
     const dishes = sameEffect(dishIndex(table, locale as Locale), entity.id);
     const pages = await resolveRefs(dishes.map(({ id }) => ({ kind: "recipe" as const, id }))).catch(() => []);
     return pages.length > 0 ? <SameEffectRows dishes={dishes} pages={new Map(pages.map((page) => [page.id, page]))} /> : null;
+  };
+  const giftsSection = async (tags: readonly TagId[]): Promise<Section[]> => {
+    const [neighbors, dictionary] = await Promise.all([
+      listEntities("neighbor").catch(() => []),
+      tagDictionary().catch(() => new Map()),
+    ]);
+    const matches = giftMatches(entity, tags, neighbors);
+    if (matches.loves.length + matches.likes.length + matches.dislikes.length === 0) return [];
+    return [
+      {
+        id: "gifts",
+        title: t("giftRows.title"),
+        jump: t("giftRows.jump"),
+        tone: "neighbors",
+        body: <GiftRows matches={matches} dictionary={dictionary} />,
+      },
+    ];
   };
   const sourceLine = async (material: Entity): Promise<ReactNode> => {
     const from = say("detail.materialFrom", "detail.materialFromPlaces", "where.moreIslets");
@@ -2617,6 +2640,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
             await sameEffectRows(cookingTable),
           )
         : [];
+      const giftSection = ownDish
+        ? await giftsSection(dishTags(dishIndex(cookingTable, locale as Locale).get(entity.id)?.type.key, ownDish.slots))
+        : [];
+      if (giftSection.length > 0) shown = shown.filter((relation) => relation !== "lovedBy" && relation !== "likedBy");
       const source = (entity.extra ?? []).find((row) => row.label.eng === OBTAINED_ROW);
       const tastes = (Array.isArray(entity.taste) ? entity.taste : []).filter((each) => each in s.tastes);
       const slots = dish ? dish.slots.map((slot) => localize(slot.label, locale)) : [];
@@ -2782,7 +2809,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   </>
                 ),
               },
-              ...cookingSections,
+              ...cookingSections.filter((section) => section.id === "effect"),
+              ...giftSection,
+              ...cookingSections.filter((section) => section.id !== "effect"),
               {
                 id: "related",
                 title: t("dish.relatedTitle"),
@@ -3333,6 +3362,18 @@ export async function EntityView({ entity }: { entity: Entity }) {
             />
           </>
         ),
+      });
+    }
+  }
+  if (entity.kind === "furniture") {
+    const vignettes = fittingVignettes(await getDataTable(VIGNETTES_TABLE).catch(() => null), entity, locale as Locale);
+    if (vignettes.length > 0) {
+      sections.push({
+        id: "vignettes",
+        title: t("detail.vignettes"),
+        jump: t("nav.vignettes"),
+        tone: "furniture",
+        body: <VignetteFits vignettes={vignettes} />,
       });
     }
   }

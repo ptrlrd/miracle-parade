@@ -1614,7 +1614,10 @@
     "tryTogether": "Try these together",
     "sameBox": "Also in this box",
     "boxCosts": "<box></box> costs {price} {currency}.",
-    "sameShadowJump": "Same shadow"
+    "sameShadowJump": "Same shadow",
+    "vignettes": "Works in these Vignettes",
+    "countsAsNeed": "Counts as: {need}",
+    "neededByName": "Needs this exact piece"
   },
   "plate": {
     "found": "Found",
@@ -5833,5 +5836,22 @@
     "seeList": "See your list",
     "full": "Your list is full. Remove something from it first.",
     "notSaved": "This browser won't keep your list after you close the page."
+  },
+  "oreCalculator": {
+    "label": "How many do you need?",
+    "fewer": "One fewer",
+    "more": "One more",
+    "about": "About {count}",
+    "average": "These are averages, so you may need a few more.",
+    "invalid": "Enter a number from 1 to 999."
+  },
+  "giftRows": {
+    "title": "Who would like it as a gift",
+    "jump": "Gifts",
+    "lovesIt": "Loves it",
+    "likesIt": "Likes it",
+    "dislikesIt": "Dislikes it",
+    "likesBecause": "Likes: {tags}",
+    "dislikesBecause": "Dislikes: {tags}"
   }
 }
