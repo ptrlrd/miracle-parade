@@ -43,9 +43,10 @@ export function asPayment(section: LoadedSection, words: ExchangeWords): LoadedS
     ],
     rows: section.rows.map((row) => {
       const [paid, amount] = [row[pay], row[rate]];
+      const got = Array.isArray(row[get]) ? row[get].map((item) => ({ ...item, qty: item.qty ?? 1 })) : row[get];
       const priced =
         Array.isArray(paid) && typeof amount === "number" ? paid.map((item) => ({ ...item, qty: amount })) : paid;
-      return [row[get], priced];
+      return [got, priced];
     }),
   };
 }

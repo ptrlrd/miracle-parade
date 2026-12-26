@@ -41,3 +41,11 @@ export function seedSource(species: string, seed: string | undefined, sold: Read
 export function isChest(source: SeedSource): source is SeedChest {
   return source in CHEST_ZONES;
 }
+
+export type SeedKind = "shop" | "chest" | "unknown";
+
+export function seedKind(source: SeedSource): SeedKind {
+  return isChest(source) ? "chest" : source;
+}
+
+export const SEED_SENTENCE = { shop: "soldAsSeed", chest: "seedFromChest", unknown: "seedUnknown" } as const;

@@ -1,6 +1,6 @@
 import { createTranslator } from "next-intl";
-import { isLocale, type Locale } from "@/i18n/locales";
-import { messagesFor } from "@/i18n/messages";
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/i18n/locales";
+import { hasOwnMessage, messagesFor } from "@/i18n/messages";
 import { listEntitiesFor } from "@/lib/api";
 import { buildBrowseData, DIRECTORIES, type BrowseContext, type DirectoryDef } from "@/lib/browse-config";
 import { getDataTable } from "@/lib/data-tables";
@@ -45,6 +45,7 @@ export async function loadBrowseData(segment: RouteSegment, locale: Locale): Pro
       : undefined;
   const ctx: BrowseContext = {
     locale,
+    ...((await hasOwnMessage(locale, "detail.islet.meet")) ? {} : { meetLocale: DEFAULT_LOCALE }),
     t: translate as unknown as BrowseContext["t"],
     all,
     ...(tags ? { tags } : {}),
@@ -69,6 +70,7 @@ export async function loadBrowseData(segment: RouteSegment, locale: Locale): Pro
             all.filter((entity) => entity.kind === "crop" || entity.kind === "forage"),
             shops,
             locale,
+            (await hasOwnMessage(locale, "browse.itemGrows")) ? locale : DEFAULT_LOCALE,
           ),
         } : {}),
     ...(segment === "shops"

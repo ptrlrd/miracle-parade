@@ -107,7 +107,7 @@ function TileValue({ value, draw, wrap = false }: { value: BrowseValue; draw?: M
       value={value}
       variant="plate"
       className={
-        value.type === "links" && value.links.length > 1 ? "min-w-0" : wrap ? "min-w-0 line-clamp-2" : "min-w-0 truncate"
+        value.type === "links" && value.links.length > 1 ? "min-w-0" : wrap ? "min-w-0 hyphens-auto [overflow-wrap:anywhere]" : "min-w-0 truncate"
       }
     />
   );

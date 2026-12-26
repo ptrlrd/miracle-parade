@@ -1078,8 +1078,7 @@ export function DataParts({
   if (mentions.some((mention) => mention.key === FLOWER_BREEDING_TABLE)) {
     return <FlowerBreedingBlock entity={ctx.entity} locale={ctx.locale} />;
   }
-  const dye = flowerDye(mentions, ctx.locale);
-  if (dye) return <FlowerDyeBlock entity={ctx.entity} dye={dye} locale={ctx.locale} />;
+  if (flowerDye(mentions, ctx.locale)) return <FlowerDyeBlock entity={ctx.entity} mentions={mentions} locale={ctx.locale} />;
   const tables = [...new Map(mentions.map((mention) => [mention.key, mention])).values()];
   const cut = tables.filter((table) =>
     mentions.some((mention) => mention.key === table.key && truncated(mention, ctx.entity)),

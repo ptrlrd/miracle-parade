@@ -1569,7 +1569,8 @@
       "tiers": "Which version you land on is down to chance: {chances}.",
       "meet": "Meet {name}",
       "make": "What to make with what you find",
-      "makeJump": "What to make"
+      "makeJump": "What to make",
+      "encounterIn": "Meet <neighbor></neighbor> on <b>{name}</b>, an encounter islet in <zone></zone>."
     },
     "makeGives": "{source} gives <material></material>",
     "neighborCard": {
@@ -1591,7 +1592,8 @@
         "winter": "winter"
       },
       "inSeason": "In season now, until {date}.",
-      "outOfSeason": "Out of season now. It's back on {date}."
+      "outOfSeason": "Out of season now. It's back on {date}.",
+      "outRun": "Out from {first} to {last} ({seasons})."
     },
     "bestSellers": "What sells for the most",
     "cropRanges": "Crops: {ranges}.",
@@ -1611,7 +1613,8 @@
     "goesWith": "Goes well with",
     "tryTogether": "Try these together",
     "sameBox": "Also in this box",
-    "boxCosts": "<box></box> costs {price} {currency}."
+    "boxCosts": "<box></box> costs {price} {currency}.",
+    "sameShadowJump": "Same shadow"
   },
   "plate": {
     "found": "Found",
@@ -4648,7 +4651,9 @@
     "feastChanceLink": "Chance values by dish type",
     "feastAll": "Every dish type's Miracle Feast",
     "secretRecipe": "Secret recipe",
-    "otherEffectTitle": "Other dishes with this effect"
+    "otherEffectTitle": "Other dishes with this effect",
+    "cheapestRegular": "<b>Cheapest with regular ingredients:</b> <items></items>, about {price} {currency}",
+    "dearestPlump": "<b>Sells for the most with nothing above Plump:</b> <items></items>, about {price} {currency}"
   },
   "codes": {
     "title": "Every code",

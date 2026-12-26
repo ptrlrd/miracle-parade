@@ -9,9 +9,9 @@ import { firstSource, shortSource, type ShortSource } from "@/lib/source-names";
 import type { Clothing, Furniture, Localized, TagId } from "@/types/game-data";
 
 export type WayToGet =
-  | { type: "price"; amount: number; currency: string; dough: boolean }
+  | { type: "price"; amount: number; currency: string; currencyKey: string; dough: boolean }
   | { type: "craft" }
-  | { type: "source"; label: string; short?: ShortSource };
+  | { type: "source"; label: string; labelKey: string; short?: ShortSource };
 
 export interface FurnitureSketch {
   id: string;
@@ -58,6 +58,7 @@ export function wayToGet(piece: Obtainable, listings: readonly ShopListing[], lo
       type: "price",
       amount: regular.price,
       currency: regular.currency,
+      currencyKey: regular.currencyKey,
       dough: regular.currencyKey === DOUGH,
     };
   }
@@ -65,7 +66,8 @@ export function wayToGet(piece: Obtainable, listings: readonly ShopListing[], lo
   const source = sourceLabel(piece);
   const label = firstSource(localize(source, locale));
   const short = shortSource(firstSource(source?.eng ?? ""));
-  return label ? { type: "source", label, ...(short ? { short } : {}) } : null;
+  const labelKey = firstSource(source?.eng ?? "");
+  return label ? { type: "source", label, labelKey, ...(short ? { short } : {}) } : null;
 }
 
 export function sketchFurniture(

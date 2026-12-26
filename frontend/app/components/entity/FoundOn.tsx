@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import type { Voice } from "@/i18n/voices";
 import type { FoundIslet, FoundZone } from "@/lib/islet-places";
 import { localize } from "@/lib/localize";
 import type { Entity } from "@/types/game-data";
@@ -12,40 +13,43 @@ const NAMED_PLACES = 3;
 const NAMED_WHEN_MORE = 2;
 const STARSEA_ISLETS = "/starsea#islets";
 
-function IsletName({ islet }: { islet: FoundIslet }) {
-  const locale = useLocale() as Locale;
-  return islet.page ? <EntityLink entity={islet.page} /> : <>{localize(islet.name, locale)}</>;
+function IsletName({ islet, locale }: { islet: FoundIslet; locale: Locale }) {
+  return islet.page ? <EntityLink entity={islet.page} spoken={locale} /> : <>{localize(islet.name, locale)}</>;
 }
 
 export function PlacesFact({
   planets,
   zones,
   mapHref,
+  voice,
 }: {
   planets: readonly Entity[];
   zones: readonly FoundZone[];
   mapHref: string | null;
+  voice: Voice;
 }) {
-  const locale = useLocale() as Locale;
-  const t = useTranslations("where");
+  const own = useLocale() as Locale;
+  const { t } = voice;
   const islets = zones.flatMap((zone) => zone.islets);
+  const named = planets.length === 0 && islets.length <= NAMED_PLACES;
+  const locale = named ? own : voice.locale;
   const rest = (text: string) => (
     <a key="rest" href="#where" className="link tap">
       {text}
     </a>
   );
-  const names = (list: readonly FoundIslet[]) => list.map((islet) => <IsletName key={islet.name.eng} islet={islet} />);
+  const names = (list: readonly FoundIslet[]) => list.map((islet) => <IsletName key={islet.name.eng} islet={islet} locale={locale} />);
   const parts: ReactNode[] =
     planets.length > 0
       ? [
-          ...planets.map((planet) => <EntityLink key={planet.id} entity={planet} />),
-          rest(t("isletCount", { count: islets.length })),
+          ...planets.map((planet) => <EntityLink key={planet.id} entity={planet} spoken={locale} />),
+          rest(t("where.isletCount", { count: islets.length })),
         ]
-      : islets.length <= NAMED_PLACES
+      : named
         ? names(islets)
         : [
             ...names(islets.slice(0, NAMED_WHEN_MORE)),
-            rest(t("moreIslets", { count: islets.length - NAMED_WHEN_MORE })),
+            rest(t("where.moreIslets", { count: islets.length - NAMED_WHEN_MORE })),
           ];
   return (
     <>

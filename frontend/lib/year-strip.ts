@@ -1,3 +1,4 @@
+import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { seasonForMonth } from "@/app/components/home/today";
 import { SEASONS, type Season } from "@/types/game-data";
 
@@ -33,4 +34,23 @@ export function seasonTurn(seasons: readonly Season[], today: { year: number; mo
   const last = after(turn, MONTHS_IN_YEAR - 1);
   const year = last < today.month ? today.year + 1 : today.year;
   return { out, month: last, day: new Date(Date.UTC(year, last, 0)).getUTCDate() };
+}
+
+const LEAP_YEAR = 2024;
+
+export function monthDay(locale: Locale, options: Intl.DateTimeFormatOptions, month: number, day = 1): string {
+  return new Intl.DateTimeFormat(HTML_LANG[locale], { ...options, timeZone: "UTC" }).format(
+    new Date(Date.UTC(LEAP_YEAR, month - 1, day)),
+  );
+}
+
+export function winterRun(seasons: readonly Season[]): { seasons: Season[]; first: number; last: number } | null {
+  const spans = seasonSpans(seasons);
+  if (spans.length < 2 || spans.length === SEASONS.length) return null;
+  const starts = spans.filter((span) => !spans.some((other) => after(other.last) === span.first));
+  if (starts.length !== 1) return null;
+  const run = [starts[0]];
+  while (run.length < spans.length) run.push(spans.find((span) => span.first === after(run[run.length - 1].last))!);
+  const last = run[run.length - 1].last;
+  return last < run[0].first ? { seasons: run.map((span) => span.season), first: run[0].first, last } : null;
 }

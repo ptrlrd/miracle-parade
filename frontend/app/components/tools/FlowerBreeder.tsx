@@ -7,7 +7,7 @@ import { Badge, Segmented, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { breedingRoutes, pairResults, type BreedingPair } from "@/lib/flower-breeding";
-import { isChest, type SeedSource } from "@/lib/seed-source";
+import { seedKind, type SeedSource } from "@/lib/seed-source";
 import { FlowerPicture } from "./FlowerPicture";
 import { SeedLine } from "./SeedLine";
 
@@ -18,6 +18,7 @@ export interface FlowerView {
   tier: string;
   seed: boolean;
   source?: SeedSource;
+  spoken?: string;
   icon?: string;
   href?: string;
 }
@@ -78,10 +79,6 @@ function Pairing({
 
 const SEED_TAG = { shop: "seedTag", chest: "chestTag", unknown: "fromSeed" } as const;
 
-function tagOf({ source = "unknown" }: FlowerView): keyof typeof SEED_TAG {
-  return isChest(source) ? "chest" : source;
-}
-
 function ColorCards({
   legend,
   colors,
@@ -119,7 +116,7 @@ function ColorCards({
                     {color.short}
                   </span>
                   <span className={cn("block text-micro", !pressed && "text-muted")}>
-                    {color.seed ? t(SEED_TAG[tagOf(color)]) : color.tier}
+                    {color.seed ? t(SEED_TAG[seedKind(color.source ?? "unknown")]) : color.tier}
                   </span>
                 </span>
               </button>
@@ -227,9 +224,9 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
                   <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                     <Flower flower={wanted} />
                     {wanted.tier && <Badge>{wanted.tier}</Badge>}
-                    {wanted.seed && <Badge>{t(SEED_TAG[tagOf(wanted)])}</Badge>}
+                    {wanted.seed && <Badge>{t(SEED_TAG[seedKind(wanted.source ?? "unknown")])}</Badge>}
                   </h3>
-                  {wanted.seed && <SeedLine t={t} name={wanted.name} source={wanted.source ?? "unknown"} />}
+                  {wanted.seed && <SeedLine t={t} name={wanted.spoken ?? wanted.name} source={wanted.source ?? "unknown"} />}
                   {wanted.seed && routes.length > 0 && <p className="text-small">{t("alsoBred")}</p>}
                   {!wanted.seed && routes.length === 0 && (
                     <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">

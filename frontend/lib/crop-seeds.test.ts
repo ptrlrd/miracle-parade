@@ -28,6 +28,7 @@ describe("seed offers", () => {
       shop: "Glenn's Goods",
       price: 2,
       currency: "Dough",
+      currencyKey: "Dough",
       level: 1,
       limit: 20,
     });
@@ -64,6 +65,7 @@ describe("seed offers", () => {
       shop: "Glenn's Goods",
       price: 2,
       currency: "Dough",
+      currencyKey: "Dough",
     });
   });
 

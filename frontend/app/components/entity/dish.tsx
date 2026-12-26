@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
 import { IconTile } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
+import type { Voices } from "@/i18n/voices";
 import { Link } from "@/i18n/navigation";
 import { classHref } from "@/lib/creature-class";
 import { entityHref } from "@/lib/entity-links";
@@ -99,35 +100,41 @@ export async function DishIngredients({ dish, locale }: { dish: DishDetails; loc
   );
 }
 
-const FILL_LINE = { cheapest: "dish.cheapestFill", dearest: "dish.dearestFill" } as const;
+const FILL_LINE = {
+  cheapest: { capped: "dish.cheapestRegular", plain: "dish.cheapestFill" },
+  dearest: { capped: "dish.dearestPlump", plain: "dish.dearestFill" },
+} as const;
 
-export async function DishFills({ dish, locale }: { dish: DishDetails; locale: Locale }) {
-  const [t, format] = await Promise.all([getTranslations(), getSiteFormatter()]);
+export function DishFills({ dish, say }: { dish: DishDetails; say: Voices["say"] }) {
   const fills = dishFills(dish.sellPriceRange);
   if (fills.length === 0) return null;
   return (
     <div className="mt-4 grid max-w-measure gap-1.5 border-t border-line pt-3">
-      {fills.map(({ end, picks, price }) => (
-        <p key={end}>
-          {t.rich(FILL_LINE[end], {
-            b: (chunks) => <b className="font-extrabold">{chunks}</b>,
-            items: () =>
-              joinList(
-                locale,
-                picks.map(({ entry, qty }) => (
-                  <>
-                    <Link href={entityHref(entry)} className="link tap">
-                      {localize(entry.name, locale)}
-                    </Link>
-                    {qty > 1 && ` ×${qty}`}
-                  </>
-                )),
-              ),
-            price: format.number(price),
-            currency: t("profit.dough"),
-          })}
-        </p>
-      ))}
+      {fills.map(({ end, picks, price, capped }) => {
+        const key = FILL_LINE[end][capped ? "capped" : "plain"];
+        const { t, locale, format } = say(key);
+        return (
+          <p key={end}>
+            {t.rich(key, {
+              b: (chunks) => <b className="font-extrabold">{chunks}</b>,
+              items: () =>
+                joinList(
+                  locale,
+                  picks.map(({ entry, qty }) => (
+                    <>
+                      <Link href={entityHref(entry)} className="link tap">
+                        {localize(entry.name, locale)}
+                      </Link>
+                      {qty > 1 && ` ×${qty}`}
+                    </>
+                  )),
+                ),
+              price: format.number(price),
+              currency: t("profit.dough"),
+            })}
+          </p>
+        );
+      })}
     </div>
   );
 }

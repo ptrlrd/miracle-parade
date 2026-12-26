@@ -1,8 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { monthsInSeason, seasonSpans, seasonTurn } from "./year-strip";
+import { monthsInSeason, seasonSpans, seasonTurn, winterRun } from "./year-strip";
 
 const filled = (seasons: Parameters<typeof monthsInSeason>[0]) =>
   monthsInSeason(seasons).flatMap((on, at) => (on ? [at + 1] : []));
+
+describe("a season run across the new year", () => {
+  it("is one run from the first season to the last", () => {
+    expect(winterRun(["spring", "winter"])).toEqual({ seasons: ["winter", "spring"], first: 12, last: 5 });
+    expect(winterRun(["autumn", "winter"])).toEqual({ seasons: ["autumn", "winter"], first: 9, last: 2 });
+    expect(winterRun(["spring", "autumn", "winter"])).toEqual({ seasons: ["autumn", "winter", "spring"], first: 9, last: 5 });
+  });
+
+  it("is nothing for one season, for seasons apart, and for a run inside one year", () => {
+    expect(winterRun(["winter"])).toBeNull();
+    expect(winterRun(["spring", "autumn"])).toBeNull();
+    expect(winterRun(["spring", "summer"])).toBeNull();
+  });
+});
 
 describe("a creature's year", () => {
   it("fills the months of its seasons, across the new year for winter", () => {

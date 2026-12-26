@@ -528,7 +528,11 @@ export function RelTile({
         {qty !== undefined && (
           <span className="mt-0.5 font-display text-base font-extrabold tabular-nums">×{qty}</span>
         )}
-        {note && <span className="mt-1 line-clamp-3 max-w-full text-micro font-semibold text-muted">{note}</span>}
+        {note && (
+          <span className="mt-1 max-w-full text-micro font-semibold text-balance text-muted hyphens-auto [overflow-wrap:anywhere]">
+            {note}
+          </span>
+        )}
         {facts?.slice(0, MAX_TILE_FACTS).map((fact, at) => (
           <span key={at} className="mt-1 max-w-full text-micro font-semibold text-balance text-muted hyphens-auto [overflow-wrap:anywhere]">
             {fact}
@@ -608,8 +612,9 @@ export function RelRow({
   );
 }
 
-export function EntityLink({ entity, icon = false }: { entity: Entity; icon?: boolean }) {
-  const locale = useLocale() as Locale;
+export function EntityLink({ entity, icon = false, spoken }: { entity: Entity; icon?: boolean; spoken?: Locale }) {
+  const own = useLocale() as Locale;
+  const locale = spoken ?? own;
   return (
     <HoverCard display="inline" card={<PreviewBody entity={entity} />}>
       <Link
@@ -626,13 +631,14 @@ export function EntityLink({ entity, icon = false }: { entity: Entity; icon?: bo
   );
 }
 
-export function EntityLinks({ entities }: { entities: readonly Entity[] }) {
-  const locale = useLocale() as Locale;
+export function EntityLinks({ entities, spoken }: { entities: readonly Entity[]; spoken?: Locale }) {
+  const own = useLocale() as Locale;
+  const locale = spoken ?? own;
   return (
     <>
       {joinList(
         locale,
-        entities.map((entity) => <EntityLink key={entity.id} entity={entity} />),
+        entities.map((entity) => <EntityLink key={entity.id} entity={entity} spoken={locale} />),
       )}
     </>
   );

@@ -1,7 +1,6 @@
 import { Fragment } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { useSiteFormatter } from "@/i18n/use-site-formatter";
-import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { useTranslations } from "next-intl";
+import type { Voice } from "@/i18n/voices";
 import { Link } from "@/i18n/navigation";
 import type { GradeRange } from "@/lib/dough-earners";
 import type { CreatureGroup } from "@/lib/islet-creatures";
@@ -12,15 +11,18 @@ import { SubHeading } from "./sections";
 export function DoughEarners({
   groups,
   crops,
+  cropVoice,
   tracks,
+  trackVoice,
 }: {
   groups: readonly CreatureGroup[];
   crops: readonly GradeRange[];
+  cropVoice: Voice;
   tracks: readonly string[];
+  trackVoice: Voice;
 }) {
-  const locale = useLocale() as Locale;
   const t = useTranslations("detail");
-  const format = useSiteFormatter();
+  const { format } = cropVoice;
   return (
     <>
       {groups.map((group) => (
@@ -31,10 +33,10 @@ export function DoughEarners({
       ))}
       {crops.length > 0 && (
         <p className="mt-5 max-w-measure">
-          {t("cropRanges", {
+          {cropVoice.t("detail.cropRanges", {
             ranges: crops
               .map((each) =>
-                t("cropRange", { grade: each.grade, low: format.number(each.low), high: format.number(each.high) }),
+                cropVoice.t("detail.cropRange", { grade: each.grade, low: format.number(each.low), high: format.number(each.high) }),
               )
               .join(", "),
           })}
@@ -42,8 +44,8 @@ export function DoughEarners({
       )}
       {tracks.length > 0 && (
         <p className="mt-3 max-w-measure">
-          {t.rich("doughTracks", {
-            names: new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction" }).format(tracks),
+          {trackVoice.t.rich("detail.doughTracks", {
+            names: trackVoice.list(tracks),
             link: (chunks) => (
               <Link href={SEASON_GUIDE_HOME} className="link tap">
                 {chunks}

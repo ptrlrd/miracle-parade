@@ -27,6 +27,7 @@ describe("how to get a piece", () => {
       type: "price",
       amount: 400,
       currency: "Dough",
+      currencyKey: "Dough",
       dough: true,
     });
   });
@@ -38,11 +39,12 @@ describe("how to get a piece", () => {
 
   it("falls back to a short source name, then to nothing", () => {
     const extra = [{ label: { eng: "Obtained from" }, value: { eng: "Hexia Surprise Chest (Chance); Glenn's Goods" } }];
-    expect(wayToGet(piece({ extra }), [], "eng")).toEqual({ type: "source", label: "Hexia Surprise Chest" });
+    expect(wayToGet(piece({ extra }), [], "eng")).toEqual({ type: "source", label: "Hexia Surprise Chest", labelKey: "Hexia Surprise Chest" });
     const known = [{ label: { eng: "Obtained from" }, value: { eng: "Harpeno's Special Activity (Chance)", deu: "Bei besonderen Spielweisen" } }];
     expect(wayToGet(piece({ extra: known }), [], "deu")).toEqual({
       type: "source",
       label: "Bei besonderen Spielweisen",
+      labelKey: "Harpeno's Special Activity",
       short: { key: "activity", neighbor: "Harpeno" },
     });
     expect(wayToGet(piece(), [], "eng")).toBeNull();
@@ -114,7 +116,7 @@ describe("similar furniture", () => {
 
 describe("set cost", () => {
   it("keeps sold, crafted and other pieces apart and adds each currency on its own", () => {
-    const price = (amount: number, currency: string) => ({ type: "price" as const, amount, currency, dough: currency === "Dough" });
+    const price = (amount: number, currency: string) => ({ type: "price" as const, amount, currency, currencyKey: currency, dough: currency === "Dough" });
     const ways = [price(300, "Dough"), price(50, "Dough"), price(7, "Footprint"), { type: "craft" as const }, null];
     expect(setCost(ways)).toEqual({
       count: 5,
@@ -127,7 +129,7 @@ describe("set cost", () => {
   });
 
   it("lists each source of the other pieces once", () => {
-    const from = (label: string) => ({ type: "source" as const, label });
+    const from = (label: string) => ({ type: "source" as const, label, labelKey: label });
     expect(setCost([from("Starsea Call"), { type: "craft" }, from("Starsea Call")]).sources).toEqual(["Starsea Call"]);
     expect(setCost([from("Starsea Call"), from("Omnidex Reward"), null]).sources).toHaveLength(3);
   });

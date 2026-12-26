@@ -142,6 +142,7 @@ export interface BrowseContext {
   tags?: TagDictionary;
   toolSkins?: ToolSkinGroups;
   itemFacts?: ReadonlyMap<string, ItemFact>;
+  meetLocale?: Locale;
 }
 
 export interface FacetDef<E> {
@@ -1269,9 +1270,8 @@ function setDirectory<E extends FurnitureSet | OutfitSet>(
 }
 
 function isletHighlight(islet: Islet, ctx: BrowseContext): string {
-  const named = (ref: EntityRef) => localize(ctx.get(ref)?.name, ctx.locale);
   if (islet.neighbor) {
-    const name = named(islet.neighbor);
+    const name = localize(ctx.get(islet.neighbor)?.name, ctx.meetLocale ?? ctx.locale);
     return name ? ctx.t("detail.islet.meet", { name }) : "";
   }
   const specialties = islet.specialties.flatMap((ref) => ctx.get(ref) ?? []);

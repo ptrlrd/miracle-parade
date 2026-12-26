@@ -80,6 +80,7 @@ export function itemFacts(
   plants: readonly Entity[],
   shops: DataTable | null,
   locale: Locale,
+  growsLocale: Locale = locale,
 ): Map<string, ItemFact> {
   const listings = listingsFromTable(withoutFree(withItemRefs(shops, items)), locale);
   const held = new Map<string, number>();
@@ -94,7 +95,7 @@ export function itemFacts(
     const count = held.get(item.id);
     const plant = regularPlant(grownFrom(item, plants));
     if (count) facts.set(item.id, { type: "box", count, price });
-    else if (plant) facts.set(item.id, { type: "seed", crop: localize(plant.name, locale), price });
+    else if (plant) facts.set(item.id, { type: "seed", crop: localize(plant.name, growsLocale), price });
     else if (price) facts.set(item.id, { type: "shop", price });
     else {
       const source = SOURCE_ROWS.map((label) => rowOf(item, label)).find(Boolean);

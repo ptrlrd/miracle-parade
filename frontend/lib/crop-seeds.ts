@@ -13,6 +13,7 @@ export interface SeedOffer {
   shop: string;
   price: number;
   currency: string;
+  currencyKey: string;
   level?: number;
   limit?: number;
 }
@@ -50,6 +51,7 @@ export function seedListings(table: DataTable | null | undefined, seedName: stri
           shop,
           price: row.price,
           currency,
+          currencyKey: row.currency.eng ?? currency,
           ...(typeof row.level === "number" ? { level: row.level } : {}),
           ...(typeof row.limit === "number" ? { limit: row.limit } : {}),
         },

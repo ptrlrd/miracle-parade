@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { DataTable } from "@/lib/data-tables";
 import type { Entity, Islet } from "@/types/game-data";
 import {
+  homeZone,
+  isletGalaxy,
   isletKey,
   isletPage,
   withoutEncounterPrefix,
@@ -155,5 +157,26 @@ describe("withIsletRows", () => {
     const listed = { ...islet("Elsewhere Islet"), zone: { table: "islets", section: "hexia-h83" } };
     expect(withIsletRows([listed], null)).toEqual([listed]);
     expect(withIsletRows([listed], table)).toEqual([listed]);
+  });
+});
+
+describe("the zone an encounter islet turns up in", () => {
+  const table: DataTable = {
+    title: {},
+    sections: [
+      { id: "season-of-snowfall-h84", title: { eng: "Season of Snowfall - Hexia Zone H84" }, columns: [], rows: [{ ...row("Snowmine Islet"), galaxy: { eng: "Hexia" } }] },
+      { id: "encounters", title: { eng: "Encounters" }, columns: [], rows: [{ islet: { eng: "Encounter: Mineral Maze Islet" }, zone: { eng: "Season of Snowfall - Hexia Zone H84" }, galaxy: { eng: "Taffeh" } }] },
+    ],
+  };
+  const maze = { ...islet("Mineral Maze Islet"), galaxy: "taffeh" as const, zone: { table: "islets", section: "encounters" } };
+
+  it("decides the galaxy, so the page never names two", () => {
+    expect(homeZone(table, maze)?.id).toBe("season-of-snowfall-h84");
+    expect(isletGalaxy(table, maze)).toBe("hexia");
+    expect((withIsletRows([maze], table)[0] as Islet).galaxy).toBe("hexia");
+  });
+
+  it("keeps the islet's own galaxy when the table can't be read", () => {
+    expect(isletGalaxy(null, maze)).toBe("taffeh");
   });
 });

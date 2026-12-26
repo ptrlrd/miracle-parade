@@ -18,15 +18,18 @@ const world = vi.hoisted(() => ({
   ways: {} as Record<string, unknown>,
   listed: {} as Record<string, unknown[]>,
   source: null as string | null,
+  locale: "eng",
+  messages: null as unknown,
 }));
 
 vi.mock("next-intl/server", async () => {
-  const messages = (await import("@/messages/eng.json")).default;
+  const { messagesFor } = await import("@/i18n/messages");
+  const messages = () => messagesFor(world.locale as never);
   return {
-    getLocale: async () => "eng",
-    getMessages: async () => messages,
+    getLocale: async () => world.locale,
+    getMessages: messages,
     getTranslations: async (namespace?: string) =>
-      createTranslator({ locale: "eng", messages, namespace: namespace as never, timeZone: "UTC" }),
+      createTranslator({ locale: "eng", messages: await messages(), namespace: namespace as never, timeZone: "UTC" }),
   };
 });
 vi.mock("@/i18n/server-format", () => ({
@@ -79,7 +82,7 @@ interface Shown {
 
 const html = (node: ReactNode): string =>
   renderToStaticMarkup(
-    <NextIntlClientProvider locale={"eng" as never} messages={eng} timeZone="UTC">
+    <NextIntlClientProvider locale={world.locale as never} messages={(world.messages ?? eng) as never} timeZone="UTC">
       {node}
     </NextIntlClientProvider>,
   );
@@ -211,6 +214,8 @@ describe("sections of an entry page", () => {
     world.pieceMentions = {};
     world.listed = {};
     world.source = null;
+    world.locale = "eng";
+    world.messages = eng;
   });
 
   describe("a furniture set", () => {
@@ -307,6 +312,20 @@ describe("sections of an entry page", () => {
       expect(ids).toEqual(["when", "where"]);
     });
 
+    it("has no Where section when it would only repeat the one planet on top", async () => {
+      world.mentions = [];
+      world.backlinks = [];
+      expect((await render(koi(["planetoid.hexia"]))).ids).toEqual(["when"]);
+      world.entities = [starsea, { ...hexia, unlock: { value: { eng: "Reach level 5" } } }] as never;
+      expect((await render(koi(["planetoid.hexia"]))).ids).toEqual(["when", "where"]);
+    });
+
+    it("lets a long unlock rule wrap instead of cutting it", async () => {
+      const { where } = await render(koi(["planetoid.starsea"]));
+      const rule = /<span class="([^"]*)">After landing on 8/.exec(html(where))?.[1] ?? "line-clamp";
+      expect(rule).not.toMatch(/line-clamp|truncate/);
+    });
+
     it("names the planets first when it also lives on them", async () => {
       const { fact, where } = await render(koi(["planetoid.hexia", "planetoid.starsea"]));
       expect(text(fact)).toMatch(/^Hexia and 4 islets/);
@@ -327,6 +346,45 @@ describe("sections of an entry page", () => {
       expect(html(fact)).toContain("item=purple-stock");
       expect(ids).toEqual(["where"]);
     });
+  });
+
+  describe("a page in another language", () => {
+    const season = { id: "critter.1", slug: "koi", kind: "critter", name: { eng: "Koi", deu: "Goldkarpfen" }, category: "fish", rarity: { value: 1 }, sellPrice: { value: null }, cooksInto: [], spawn: [{ biomes: [], seasons: ["winter", "spring"] }] } as unknown as Partial<Entity>;
+    const said = async () => {
+      const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...season } as Entity }));
+      return all.find((node) => kindOf(node) === "YearStrip")?.props as unknown as { said: string; turnIn: string };
+    };
+
+    it("says a sentence that isn't translated wholly in English, month and season names included", async () => {
+      world.locale = "deu";
+      const { owns } = await import("@/i18n/voices").then(({ voices }) => voices("deu"));
+      expect(owns("detail.yearStrip.outRun")).toBe(false);
+      expect(await said()).toEqual({ seasons: ["winter", "spring"], said: "Out from December to May (winter and spring).", turnIn: "eng" });
+    });
+
+    it("keeps the translated islet lead instead of a new English one", async () => {
+      world.locale = "deu";
+      world.tables = { islets: { title: {}, sections: [{ id: "taffeh-t31", title: { eng: "Taffeh Zone T31" }, columns: [], rows: [{ islet: { eng: "Cactus Islet" } }] }] } };
+      const islet = { id: "islet.1", slug: "cactus", kind: "islet", name: { eng: "Cactus Islet", deu: "Kaktusinsel" }, type: "ore", zone: { table: "islets", section: "taffeh-t31" }, unlock: { value: null }, creatures: [], specialties: [] };
+      const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...islet } as unknown as Entity }));
+      expect(text(all.find((node) => kindOf(node) === "Para"))).toBe("Kaktusinsel ist eine Sterneninsel mit Erz im Sternenmeer.");
+    });
+  });
+
+  it("shows no empty Details box to a signed-out visitor, and keeps the found count for a signed-in one", async () => {
+    world.entities = [{ id: "clothing.1", slug: "c-1", kind: "clothing", name: { eng: "Piece" }, description: {}, extra: [row("Obtained from", "Giftarium")] }] as never;
+    world.pieceMentions = { "clothing.1": [] };
+    const set = { id: "outfit-set.1", slug: "s", kind: "outfit-set", name: { eng: "Set" }, pieces: [{ kind: "clothing", id: "clothing.1" }] };
+    const boxes = async () => {
+      const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...set } as unknown as Entity }));
+      const guarded = all.filter((node) => kindOf(node) === "WhenSignedIn").map((node) => html(node));
+      return { guarded, jump: all.find((node) => kindOf(node) === "OnThisPage")?.props.phoneItem };
+    };
+    const out = await boxes();
+    expect(out.guarded.join("")).toBe("");
+    expect(out.jump).toBeUndefined();
+    world.account = "signedIn";
+    expect((await boxes()).guarded.join("")).toContain("details-title");
   });
 
   describe("an islet page", () => {

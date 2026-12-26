@@ -7,7 +7,8 @@ import {
 import { FlowerChart } from "@/app/components/tools/FlowerChart";
 import { HairDyeSection } from "@/app/components/tools/HairDyeSection";
 import { JumpRow, LeafHeading, Markdown } from "@/app/components/ui";
-import type { Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
+import { hasOwnValue, ownMessages } from "@/i18n/messages";
 import { Link } from "@/i18n/navigation";
 import { getGuide, resolveRefs } from "@/lib/api";
 import { backendUrl } from "@/lib/backend";
@@ -15,11 +16,11 @@ import { getDataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { hasBreedingPairs, readFlowerBreeding } from "@/lib/flower-breeding";
 import { localize } from "@/lib/localize";
-import { seedSource, soldNames } from "@/lib/seed-source";
+import { SEED_SENTENCE, seedKind, seedSource, soldNames } from "@/lib/seed-source";
 import { SHOP_TABLE } from "@/lib/shop-listing";
 import { faqPageData } from "@/lib/markdown";
 import { jsonLd, pageMetadata } from "@/lib/seo";
-import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef } from "@/types/game-data";
+import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef, type Localized } from "@/types/game-data";
 import { PageData } from "@/app/components/server/PageData";
 import { SharePage } from "@/app/components/share/SharePage";
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
@@ -80,6 +81,12 @@ async function FlowerBreedingPage() {
   );
 
   const sold = soldNames(shops);
+  const own = await ownMessages(locale);
+  const seedView = (speciesKey: string, seedName: string | undefined, name: Localized) => {
+    const source = seedSource(speciesKey, seedName, sold);
+    const translated = locale === DEFAULT_LOCALE || hasOwnValue(own, `flowers.${SEED_SENTENCE[seedKind(source)]}`);
+    return { source, spoken: localize(name, translated ? locale : DEFAULT_LOCALE) };
+  };
   const species: FlowerSpeciesView[] = book.map((entry) => {
     const speciesName = localize(entry.name, locale);
     return {
@@ -95,7 +102,7 @@ async function FlowerBreedingPage() {
           short: shortName(name, speciesName),
           tier: localize(color.tier, locale),
           seed: color.seed,
-          ...(color.seed ? { source: seedSource(entry.key, color.seedName, sold) } : {}),
+          ...(color.seed ? seedView(entry.key, color.seedName, entity?.name ?? color.item.name) : {}),
           ...(entity?.icon ? { icon: entity.icon } : {}),
           ...(entity ? { href: entityHref(entity) } : {}),
         };

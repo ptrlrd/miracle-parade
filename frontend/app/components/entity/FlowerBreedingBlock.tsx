@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { FlowerPicture } from "@/app/components/tools/FlowerPicture";
 import { SeedLine } from "@/app/components/tools/SeedLine";
-import type { Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
+import { hasOwnMessage } from "@/i18n/messages";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
 import { backendUrl } from "@/lib/backend";
@@ -10,7 +11,7 @@ import { entityHref } from "@/lib/entity-links";
 import { type BreedingPair, readFlowerBreeding } from "@/lib/flower-breeding";
 import { colorDepths, crossStep } from "@/lib/flower-chart";
 import { localize } from "@/lib/localize";
-import { seedSource, soldNames } from "@/lib/seed-source";
+import { SEED_SENTENCE, seedKind, seedSource, soldNames } from "@/lib/seed-source";
 import { SHOP_TABLE } from "@/lib/shop-listing";
 import {
   ENTITY_KINDS,
@@ -58,6 +59,8 @@ export async function FlowerBreedingBlock({ entity, locale }: { entity: Entity; 
   if (!species || !self) return null;
 
   const shops = self.seed ? await getDataTable(SHOP_TABLE).catch(() => null) : null;
+  const source = seedSource(species.key, self.seedName, soldNames(shops));
+  const spoken = (await hasOwnMessage(locale, `flowers.${SEED_SENTENCE[seedKind(source)]}`)) ? locale : DEFAULT_LOCALE;
   const refs = species.colors.flatMap((color) => refOf(color.item.ref ?? "") ?? []);
   const found = new Map((await resolveRefs(refs)).map((entry) => [entry.id, entry] as const));
   const depth = colorDepths(species.colors, species.pairs);
@@ -105,7 +108,7 @@ export async function FlowerBreedingBlock({ entity, locale }: { entity: Entity; 
         <h3 className="font-display text-subhead font-extrabold">{t("howTitle")}</h3>
         {self.seed ? (
           <div className="text-small">
-            <SeedLine t={flowers} name={localize(entity.name, locale)} source={seedSource(species.key, self.seedName, soldNames(shops))} />
+            <SeedLine t={flowers} name={localize(entity.name, spoken)} source={source} />
           </div>
         ) : recipes.length > 0 ? (
           <ul className="flex flex-col gap-2">{recipes.map(cross)}</ul>
