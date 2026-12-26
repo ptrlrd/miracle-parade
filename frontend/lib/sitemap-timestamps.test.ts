@@ -12,7 +12,6 @@ vi.mock("@/lib/today", () => ({ today: async () => "2026-12-26" }));
 import leftOutPages from "@/lib/left-out-pages.json";
 import { GET as indexRoute } from "@/app/sitemap.xml/route";
 import { GET as childRoute } from "@/app/sitemaps/[file]/route";
-import { GET as allIndexRoute } from "@/app/sitemap-all.xml/route";
 import {
   mainSitemapXml,
   modifiedTimes,
@@ -127,14 +126,6 @@ describe("sitemap timestamps", () => {
     await vi.advanceTimersByTimeAsync(TIMESTAMP_SOURCE_TIMEOUT_MS + 1);
     const modified = await pending;
     expect(modified.get("/guides/making-money")).toBe("2026-12-01T08:30:00+00:00");
-  });
-
-  it("builds the all-languages index without asking for timestamps", async () => {
-    respond();
-    await allIndexRoute();
-    const asked = backend.get.mock.calls.map(([path]) => path);
-    expect(asked).not.toContain("/api/guide");
-    expect(asked).not.toContain("/api/page");
   });
 
   it("lists only news pages that have our take, with the time their official text last changed", async () => {

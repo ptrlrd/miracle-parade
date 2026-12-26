@@ -1,4 +1,4 @@
-import { isLocale, LOCALES, type Locale } from "@/i18n/locales";
+import { isLocale, type Locale } from "@/i18n/locales";
 import { backendGetShared, backendUrl, type SlugIndex } from "@/lib/backend";
 import {
   COMMUNITY_ROOT,
@@ -192,22 +192,16 @@ export async function sitemapPaths(): Promise<string[]> {
   return paths;
 }
 
-export function sitemapFiles(
-  pathCount: number,
-  locales: readonly Locale[] = INDEXED_LOCALES,
-): string[] {
+export function sitemapFiles(pathCount: number): string[] {
   const parts = Math.max(1, Math.ceil(pathCount / URLS_PER_FILE));
-  return locales.flatMap((locale) =>
+  return INDEXED_LOCALES.flatMap((locale) =>
     Array.from({ length: parts }, (_, part) => `${locale}-${part + 1}.xml`),
   );
 }
 
-export function parseSitemapFile(
-  file: string,
-  allLocales = false,
-): { locale: Locale; part: number } | null {
+export function parseSitemapFile(file: string): { locale: Locale; part: number } | null {
   const match = /^([a-z]{3})-([1-9]\d{0,3})\.xml$/.exec(file);
-  if (!match || !isLocale(match[1]) || !(allLocales || isIndexedLocale(match[1]))) return null;
+  if (!match || !isLocale(match[1]) || !isIndexedLocale(match[1])) return null;
   return { locale: match[1], part: Number(match[2]) };
 }
 
@@ -215,10 +209,9 @@ function escapeXml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function sitemapIndexXml(pathCount: number, allLocales = false): string {
-  const directory = allLocales ? "sitemaps-all" : "sitemaps";
-  const entries = sitemapFiles(pathCount, allLocales ? LOCALES : INDEXED_LOCALES)
-    .map((file) => `<sitemap><loc>${SITE_URL}/${directory}/${file}</loc></sitemap>`)
+export function sitemapIndexXml(pathCount: number): string {
+  const entries = sitemapFiles(pathCount)
+    .map((file) => `<sitemap><loc>${SITE_URL}/sitemaps/${file}</loc></sitemap>`)
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>\n`;
 }
@@ -244,6 +237,10 @@ export function sitemapXml(
 export function mainSitemapXml(entries: SitemapEntry[], limit = URLS_PER_FILE): string {
   if (entries.length > limit) return sitemapIndexXml(entries.length);
   return sitemapXml(entries, "eng", 1) ?? sitemapIndexXml(entries.length);
+}
+
+export function retiredSitemap(): Response {
+  return new Response("Gone", { status: 410, headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
 
 export const SITEMAP_HEADERS = {
