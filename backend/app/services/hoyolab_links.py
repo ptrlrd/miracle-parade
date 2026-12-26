@@ -1,20 +1,26 @@
 import uuid
+from collections.abc import Collection
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from sqlalchemy import case, delete, select
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import HoyolabJob, HoyolabLink, HoyolabWorker, User
-from app.security import keyed_hash
-from app.services import hoyolab_codes, hoyolab_notices, hoyolab_schedule, hoyolab_vault
+from app.services import (
+    hoyolab_codes,
+    hoyolab_notices,
+    hoyolab_schedule,
+    hoyolab_usage,
+    hoyolab_vault,
+)
 from app.services.code_feed import CODE
 from app.services.editing import SCOPE_HOYOLAB, Actor, Forbidden, ServiceError
 from app.services.hoyolab_cookies import CookieError, HoyolabCookies, parse_cookies
 from app.services.hoyolab_states import (
     FINAL_FOR_CODE,
+    NEEDS_A_NEW_LINK,
     RESUMABLE,
     UNFINISHED,
     Feature,
@@ -32,8 +38,10 @@ MANUAL_RUNS_PER_DAY = 3
 REQUESTS_PER_DAY = 40
 LINKS_PER_DAY = 5
 BOT_ACTIONS_PER_MINUTE = 10
-BOT_LOOKUPS_PER_MINUTE = 300
+BOT_LOOKUPS_PER_MINUTE = 120
+BOT_REQUESTS_PER_MINUTE = 3000
 JOBS_SHOWN = 20
+JOBS_PER_LOOKUP = 50
 WORKER_STALE = timedelta(minutes=5)
 
 COOKIE_MESSAGES = {
@@ -75,6 +83,7 @@ def person(session: Session, discord_id: str) -> User | None:
 
 
 def unlink(session: Session, user_id: uuid.UUID) -> bool:
+    hoyolab_usage.forget_past_days(session, datetime.now(UTC), user_id)
     result = session.execute(delete(HoyolabLink).where(HoyolabLink.user_id == user_id))
     return result.rowcount > 0
 
@@ -83,7 +92,7 @@ def rewrap_all(session: Session) -> dict[str, int]:
     report = {"rewrapped": 0, "failed": 0}
     stale = (
         select(HoyolabLink)
-        .where(HoyolabLink.key_id != hoyolab_vault.current_key_id())
+        .where(HoyolabLink.key_id != hoyolab_vault.current_key_id(), HoyolabLink.secret != b"")
         .order_by(HoyolabLink.user_id)
         .with_for_update()
     )
@@ -112,40 +121,25 @@ def cookies_from(pasted: str, *, redeem: bool) -> HoyolabCookies:
     return cookies
 
 
-def roll_day(link: HoyolabLink, now: datetime) -> None:
-    today = hoyolab_schedule.day_of(now)
-    if link.calls_day != today:
-        link.calls_day = today
-        link.calls_today = link.manual_today = link.codes_today = 0
+def consent_outdated(link: HoyolabLink) -> bool:
+    dropped = link.checkin_status == FeatureStatus.LINKED_ELSEWHERE
+    return link.consent_version < CONSENT_VERSION and not dropped
 
 
-CARRIED = (
-    "calls_day",
-    "calls_today",
-    "manual_today",
-    "codes_today",
-    "paused_until",
-    "checkin_fails",
-    "redeem_fails",
-)
+def feature_statuses(link: HoyolabLink) -> dict[Feature, str]:
+    if consent_outdated(link):
+        return dict.fromkeys(Feature, FeatureStatus.CONSENT_OUTDATED)
+    return {Feature.CHECKIN: link.checkin_status, Feature.REDEEM: link.redeem_status}
 
 
-def _already_linked() -> HoyolabRefusal:
-    return HoyolabRefusal(
-        409, "already_linked", "That HoYoLAB account is linked to another account here."
-    )
+CARRIED = ("paused_until", "checkin_fails", "redeem_fails")
 
 
-def _make_room(session: Session, user_id: uuid.UUID, account_hash: str) -> dict[str, Any]:
-    holder = session.scalar(
-        select(HoyolabLink)
-        .where(HoyolabLink.hoyolab_hash == account_hash, HoyolabLink.user_id != user_id)
-        .with_for_update()
-    )
-    if holder is not None:
-        if holder.game_uid is not None:
-            raise _already_linked()
-        session.delete(holder)
+def _daily_limit() -> HoyolabRefusal:
+    return HoyolabRefusal(429, "daily_limit", "That is enough for today. Try again tomorrow.")
+
+
+def _replace_earlier(session: Session, user_id: uuid.UUID) -> dict[str, Any]:
     earlier = session.get(HoyolabLink, user_id, with_for_update=True)
     carried = {name: getattr(earlier, name) for name in CARRIED} if earlier else {}
     if earlier is not None:
@@ -168,12 +162,14 @@ def link_account(
     if consent_version != CONSENT_VERSION:
         raise HoyolabRefusal(409, "consent_changed", "The terms changed. Read them again.")
     now = datetime.now(UTC)
-    account_hash = keyed_hash("hoyolab-account", cookies.account_id)
-    carried = _make_room(session, user.id, account_hash)
+    usage = hoyolab_usage.lock(session, user.id, now)
+    if usage.links_today >= LINKS_PER_DAY:
+        raise _daily_limit()
+    usage.links_today += 1
+    carried = _replace_earlier(session, user.id)
     sealed = hoyolab_vault.seal(user.id, cookies)
     link = HoyolabLink(
         user_id=user.id,
-        hoyolab_hash=account_hash,
         key_id=sealed.key_id,
         secret=sealed.secret,
         has_redeem=cookies.has_redeem,
@@ -185,15 +181,7 @@ def link_account(
         **carried,
     )
     session.add(link)
-    try:
-        session.flush()
-    except IntegrityError:
-        lost_race = True
-    else:
-        lost_race = False
-    if lost_race:
-        session.rollback()
-        raise _already_linked()
+    session.flush()
     _queue(session, link, JobKind.VERIFY, JobSource.SITE, now)
     return link
 
@@ -216,6 +204,9 @@ def _locked_link(session: Session, user: User | None) -> HoyolabLink:
     link = None
     if user is not None:
         require_available(user)
+        link = session.get(HoyolabLink, user.id, populate_existing=True)
+    if link is not None:
+        hoyolab_usage.lock(session, user.id, datetime.now(UTC))
         link = session.get(HoyolabLink, user.id, with_for_update=True, populate_existing=True)
     if link is None:
         raise HoyolabRefusal(404, "not_linked", "No HoYoLAB account is linked.")
@@ -265,7 +256,7 @@ def _waiting(
 
 
 def _require_ready(session: Session, link: HoyolabLink, feature: Feature, now: datetime) -> None:
-    status = getattr(link, f"{feature}_status")
+    status = feature_statuses(link)[feature]
     if status == FeatureStatus.PENDING:
         raise HoyolabRefusal(409, "not_ready", "Your link is still being checked.")
     if status != FeatureStatus.ACTIVE:
@@ -277,11 +268,11 @@ def _require_ready(session: Session, link: HoyolabLink, feature: Feature, now: d
         raise HoyolabRefusal(503, "all_paused", "Everything is paused for now. Try again later.")
 
 
-def _spend_manual_run(link: HoyolabLink, now: datetime) -> None:
-    roll_day(link, now)
-    if link.manual_today >= MANUAL_RUNS_PER_DAY or link.calls_today >= REQUESTS_PER_DAY:
-        raise HoyolabRefusal(429, "daily_limit", "That is enough for today. Try again tomorrow.")
-    link.manual_today += 1
+def _spend_manual_run(session: Session, link: HoyolabLink, now: datetime) -> None:
+    usage = hoyolab_usage.lock(session, link.user_id, now)
+    if usage.manual_today >= MANUAL_RUNS_PER_DAY or usage.calls_today >= REQUESTS_PER_DAY:
+        raise _daily_limit()
+    usage.manual_today += 1
 
 
 def request_checkin(session: Session, user: User | None, source: JobSource) -> list[HoyolabJob]:
@@ -293,7 +284,7 @@ def request_checkin(session: Session, user: User | None, source: JobSource) -> l
     _require_ready(session, link, Feature.CHECKIN, now)
     if link.last_checkin_day == hoyolab_schedule.day_of(now):
         raise HoyolabRefusal(409, "already_done", "You are already checked in for today.")
-    _spend_manual_run(link, now)
+    _spend_manual_run(session, link, now)
     return [_queue(session, link, JobKind.CHECKIN, source, now)]
 
 
@@ -317,18 +308,18 @@ def request_redeem(
     codes = hoyolab_codes.untried(offered, history, now, automatic=False)
     if not codes:
         raise HoyolabRefusal(409, "nothing_to_try", "There is no code left to try.")
-    _spend_manual_run(link, now)
+    _spend_manual_run(session, link, now)
     return [_queue(session, link, JobKind.REDEEM, source, now, each) for each in codes]
 
 
 def resume(session: Session, user: User | None, source: JobSource) -> None:
     now = datetime.now(UTC)
     link = _locked_link(session, user)
-    statuses = {feature: getattr(link, f"{feature}_status") for feature in Feature}
+    statuses = feature_statuses(link)
     stopped = [feature for feature, status in statuses.items() if status in RESUMABLE]
     unchecked = FeatureStatus.PENDING in statuses.values()
     if not stopped and not unchecked:
-        if FeatureStatus.COOKIES_REJECTED in statuses.values():
+        if NEEDS_A_NEW_LINK.intersection(statuses.values()):
             raise HoyolabRefusal(409, "relink_needed", "Link your account again to go on.")
         raise HoyolabRefusal(409, "nothing_paused", "Nothing is paused.")
     check_again = (
@@ -365,6 +356,14 @@ def job_payload(job: HoyolabJob) -> dict[str, Any]:
     }
 
 
+def jobs(session: Session, user: User | None, ids: Collection[uuid.UUID]) -> list[dict[str, Any]]:
+    if user is None:
+        return []
+    query = select(HoyolabJob).where(HoyolabJob.user_id == user.id, HoyolabJob.id.in_(ids))
+    found = {job.id: job_payload(job) for job in session.scalars(query)}
+    return [found[job_id] for job_id in dict.fromkeys(ids) if job_id in found]
+
+
 def _worker_payload(session: Session, now: datetime) -> dict[str, Any]:
     row = session.get(HoyolabWorker, 1, populate_existing=True)
     beat = row.heartbeat_at if row else None
@@ -396,7 +395,9 @@ def status(session: Session, user: User | None) -> dict[str, Any]:
         .limit(JOBS_SHOWN)
     )
     history = hoyolab_codes.histories(session, [link.user_id])[link.user_id]
-    spent = link.manual_today if link.calls_day == today else 0
+    usage = hoyolab_usage.today(session, [link.user_id], now).get(link.user_id)
+    spent = usage.manual_today if usage else 0
+    statuses = feature_statuses(link)
     waiting = link.paused_until if link.paused_until and link.paused_until > now else None
     link_answer = {
         "gameUid": link.game_uid,
@@ -408,14 +409,14 @@ def status(session: Session, user: User | None) -> dict[str, Any]:
         "manualRunsLeft": max(0, MANUAL_RUNS_PER_DAY - spent),
         "checkin": {
             "auto": link.auto_checkin,
-            "status": link.checkin_status,
+            "status": statuses[Feature.CHECKIN],
             "doneToday": link.last_checkin_day == today,
             "lastDay": link.last_checkin_day.isoformat() if link.last_checkin_day else None,
             "nextAt": _when(link.next_checkin_at) if link.auto_checkin else None,
         },
         "redeem": {
             "auto": link.auto_redeem,
-            "status": link.redeem_status,
+            "status": statuses[Feature.REDEEM],
             "hasCookies": link.has_redeem,
             "codes": [
                 {
@@ -428,7 +429,7 @@ def status(session: Session, user: User | None) -> dict[str, Any]:
                 for row in sorted(history, key=lambda row: row.tried_at or now, reverse=True)
             ],
         },
-        "problems": hoyolab_notices.problems(link),
+        "problems": hoyolab_notices.problems(statuses, verified=link.game_uid is not None),
         "jobs": [job_payload(job) for job in jobs],
     }
     return {**answer, "link": link_answer}

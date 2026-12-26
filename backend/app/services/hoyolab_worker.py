@@ -6,23 +6,32 @@ import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-from typing import Any
+from typing import Any, NamedTuple
 
 from sqlalchemy import delete, func, or_, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import get_settings
-from app.models import HoyolabJob, HoyolabLink, HoyolabNotice, HoyolabRedemption, User
+from app.models import (
+    HoyolabJob,
+    HoyolabLink,
+    HoyolabNotice,
+    HoyolabRedemption,
+    HoyolabUsage,
+    User,
+)
 from app.services import (
     hoyolab_codes,
+    hoyolab_links,
     hoyolab_outcomes,
     hoyolab_schedule,
+    hoyolab_usage,
     hoyolab_vault,
     notify,
 )
 from app.services.hoyolab_client import HoyolabClient, Outcome
 from app.services.hoyolab_cookies import HoyolabCookies
-from app.services.hoyolab_links import REQUESTS_PER_DAY, available_to, roll_day
+from app.services.hoyolab_links import REQUESTS_PER_DAY, available_to
 from app.services.hoyolab_pace import Clock, Pace
 from app.services.hoyolab_states import (
     TROUBLE,
@@ -79,10 +88,19 @@ def _message(content: str) -> dict[str, Any]:
     return {"content": content, "allowed_mentions": {"parse": []}}
 
 
-def _lock(session: Session, work: Work) -> tuple[HoyolabJob, HoyolabLink] | None:
+class Locked(NamedTuple):
+    job: HoyolabJob
+    link: HoyolabLink
+    usage: HoyolabUsage
+
+
+def _lock(session: Session, work: Work, now: datetime) -> Locked | None:
+    if session.get(HoyolabLink, work.user_id, populate_existing=True) is None:
+        return None
+    usage = hoyolab_usage.lock(session, work.user_id, now)
     link = session.get(HoyolabLink, work.user_id, with_for_update=True, populate_existing=True)
     job = session.get(HoyolabJob, work.job_id, with_for_update=True, populate_existing=True)
-    return (job, link) if job is not None and link is not None else None
+    return Locked(job, link, usage) if job is not None and link is not None else None
 
 
 class Worker:
@@ -145,11 +163,34 @@ class Worker:
         with self._sessions.begin() as session:
             session.execute(delete(HoyolabJob).where(HoyolabJob.finished_at < now - KEPT_FOR))
             session.execute(delete(HoyolabNotice).where(HoyolabNotice.created_at < now - KEPT_FOR))
+            session.execute(
+                delete(HoyolabLink).where(
+                    HoyolabLink.checkin_status == FeatureStatus.LINKED_ELSEWHERE,
+                    HoyolabLink.user_id.not_in(select(HoyolabJob.user_id)),
+                )
+            )
+        with self._sessions.begin() as session:
+            hoyolab_usage.forget_past_days(session, now)
 
     def _plan(self, now: datetime) -> None:
         with self._sessions.begin() as session:
+            self._ask_for_consent(session, now)
             self._plan_checkins(session, now)
             self._plan_codes(session, now)
+
+    def _ask_for_consent(self, session: Session, now: datetime) -> None:
+        rows = session.execute(
+            select(HoyolabLink, User.discord_id)
+            .join(User, User.id == HoyolabLink.user_id)
+            .where(
+                HoyolabLink.consent_version < hoyolab_links.CONSENT_VERSION,
+                HoyolabLink.checkin_status != FeatureStatus.CONSENT_OUTDATED,
+            )
+            .with_for_update(of=HoyolabLink, skip_locked=True)
+        )
+        for link, discord_id in rows:
+            if hoyolab_links.consent_outdated(link) and available_to(discord_id):
+                hoyolab_outcomes.pause_link(session, link, FeatureStatus.CONSENT_OUTDATED, now)
 
     def _idle_links(self, session: Session, kind: JobKind, now: datetime, *wanted) -> list:
         busy = select(HoyolabJob.user_id).where(
@@ -191,11 +232,13 @@ class Worker:
             HoyolabLink.auto_redeem,
             HoyolabLink.redeem_status == FeatureStatus.ACTIVE,
         )
-        history = hoyolab_codes.histories(session, [link.user_id for link in ready])
+        user_ids = [link.user_id for link in ready]
+        history = hoyolab_codes.histories(session, user_ids)
+        usage = hoyolab_usage.today(session, user_ids, now)
         for link in ready:
-            roll_day(link, now)
+            spent = usage[link.user_id].codes_today if link.user_id in usage else 0
             codes = hoyolab_codes.untried(usable, history[link.user_id], now, automatic=True)
-            for code in codes[: max(0, AUTO_CODES_PER_DAY - link.codes_today)]:
+            for code in codes[: max(0, AUTO_CODES_PER_DAY - spent)]:
                 self._queue(session, link, JobKind.REDEEM, now, code)
 
     def _queue(
@@ -254,14 +297,13 @@ class Worker:
             if row is None:
                 return None
             work = Work(*row)
-            locked = _lock(session, work)
-            if locked is None or locked[0].state != JobState.QUEUED:
+            locked = _lock(session, work, now)
+            if locked is None or locked.job.state != JobState.QUEUED:
                 return work
-            return self._prepare(session, *locked, now) or work
+            return self._prepare(session, locked, now) or work
 
-    def _prepare(
-        self, session: Session, job: HoyolabJob, link: HoyolabLink, now: datetime
-    ) -> Work | None:
+    def _prepare(self, session: Session, locked: Locked, now: datetime) -> Work | None:
+        job, link, usage = locked
         skip = self._reason_to_skip(session, job, link, now)
         if skip is not None:
             state = JobState.DONE if skip == Result.ALREADY_DONE else JobState.FAILED
@@ -279,7 +321,7 @@ class Worker:
             cookies = hoyolab_vault.unseal(link.user_id, SealedCookies(link.key_id, link.secret))
         except VaultError as failure:
             logger.error("A link could not be opened: %s", failure.reason)
-            if failure.reason in ("unknown_key", "invalid_key"):
+            if failure.reason == "unknown_key":
                 hoyolab_outcomes.postpone(job, now + KEY_WAIT)
             else:
                 rejected = Outcome(Result.COOKIES_REJECTED)
@@ -287,8 +329,7 @@ class Worker:
             return None
         job.state, job.started_at = JobState.RUNNING, now
         if job.kind == JobKind.REDEEM and job.source == JobSource.AUTO:
-            roll_day(link, now)
-            link.codes_today += 1
+            usage.codes_today += 1
         return Work(job.id, link.user_id, job.kind, job.code, link.game_uid, link.region, cookies)
 
     def _reason_to_skip(
@@ -297,6 +338,8 @@ class Worker:
         user = session.get(User, link.user_id)
         if user is None or not available_to(user.discord_id):
             return Skipped.NOT_AVAILABLE
+        if hoyolab_links.consent_outdated(link):
+            return Skipped.PAUSED
         if job.kind == JobKind.VERIFY:
             return None
         automatic = job.source == JobSource.AUTO
@@ -352,35 +395,34 @@ class Worker:
     def _count_request(self, work: Work) -> None:
         now = self._clock.now()
         with self._sessions.begin() as session:
-            locked = _lock(session, work)
+            locked = _lock(session, work, now)
             if locked is None:
                 raise JobGone
-            _job, link = locked
-            roll_day(link, now)
+            usage = locked.usage
             row = hoyolab_codes.worker_row(session, lock=True)
             row.heartbeat_at = now
             if row.calls_day != hoyolab_schedule.day_of(now):
                 row.calls_day, row.calls_today = hoyolab_schedule.day_of(now), 0
             if row.paused_until is not None and row.paused_until > now:
                 raise Held
-            if link.calls_today >= REQUESTS_PER_DAY or row.calls_today >= REQUESTS_PER_DAY_TOTAL:
+            if usage.calls_today >= REQUESTS_PER_DAY or row.calls_today >= REQUESTS_PER_DAY_TOTAL:
                 raise LimitReached
-            link.calls_today += 1
+            usage.calls_today += 1
             row.calls_today += 1
 
     def _put_back(self, work: Work) -> None:
         with self._sessions.begin() as session:
-            locked = _lock(session, work)
+            locked = _lock(session, work, self._clock.now())
             if locked is not None:
-                hoyolab_outcomes.postpone(locked[0], None)
+                hoyolab_outcomes.postpone(locked.job, None)
 
     def _over_limit(self, work: Work) -> None:
         now = self._clock.now()
         with self._sessions.begin() as session:
-            locked = _lock(session, work)
+            locked = _lock(session, work, now)
             if locked is None:
                 return
-            job, _link = locked
+            job = locked.job
             if job.source == JobSource.AUTO or job.kind == JobKind.VERIFY:
                 hoyolab_outcomes.postpone(job, hoyolab_schedule.tomorrow_early(now, self._rng))
             else:
@@ -390,12 +432,12 @@ class Worker:
         now = self._clock.now()
         alerts = []
         with self._sessions.begin() as session:
-            locked = _lock(session, work)
+            locked = _lock(session, work, now)
             if locked is None:
                 logger.info("A %s job ended because its link was removed", work.kind)
-            elif hoyolab_outcomes.settle(session, *locked, outcome, now, self._rng):
+            elif hoyolab_outcomes.settle(session, locked.job, locked.link, outcome, now, self._rng):
                 alerts.append(
-                    f"Redeem code `{locked[0].code}` was reported as {outcome.result} by "
+                    f"Redeem code `{locked.job.code}` was reported as {outcome.result} by "
                     f"{hoyolab_codes.ACCOUNTS_TO_RETIRE} linked accounts, so it is no longer "
                     "tried for anyone. The codes table was not changed."
                 )

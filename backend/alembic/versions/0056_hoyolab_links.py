@@ -41,6 +41,21 @@ def _link_key(**kwargs) -> sa.Column:
 
 def upgrade() -> None:
     op.create_table(
+        "hoyolab_usage",
+        sa.Column(
+            "user_id",
+            postgresql.UUID(as_uuid=True),
+            sa.ForeignKey("users.id", ondelete="CASCADE"),
+            primary_key=True,
+        ),
+        sa.Column("day", sa.Date(), nullable=False),
+        _count("calls_today"),
+        _count("manual_today"),
+        _count("codes_today"),
+        _count("links_today"),
+    )
+
+    op.create_table(
         "hoyolab_links",
         sa.Column(
             "user_id",
@@ -48,7 +63,6 @@ def upgrade() -> None:
             sa.ForeignKey("users.id", ondelete="CASCADE"),
             primary_key=True,
         ),
-        sa.Column("hoyolab_hash", sa.Text(), nullable=False, unique=True),
         sa.Column("game_uid", sa.Text()),
         sa.Column("region", sa.Text()),
         sa.Column("key_id", sa.Text(), nullable=False),
@@ -60,10 +74,6 @@ def upgrade() -> None:
         _count("redeem_fails"),
         _count("checkin_unknowns"),
         _count("redeem_unknowns"),
-        sa.Column("calls_day", sa.Date()),
-        _count("calls_today"),
-        _count("manual_today"),
-        _count("codes_today"),
         _when("paused_until"),
         _when("next_checkin_at"),
         sa.Column("last_checkin_day", sa.Date()),
@@ -76,6 +86,13 @@ def upgrade() -> None:
         _when("updated_at", nullable=False, server_default=sa.func.now()),
     )
     op.create_index("ix_hoyolab_links_next_checkin_at", "hoyolab_links", ["next_checkin_at"])
+    op.create_index(
+        "uq_hoyolab_links_verified_game_uid",
+        "hoyolab_links",
+        ["game_uid"],
+        unique=True,
+        postgresql_where=sa.text("game_uid IS NOT NULL"),
+    )
 
     op.create_table(
         "hoyolab_redemptions",
@@ -143,3 +160,4 @@ def downgrade() -> None:
     op.drop_table("hoyolab_jobs")
     op.drop_table("hoyolab_redemptions")
     op.drop_table("hoyolab_links")
+    op.drop_table("hoyolab_usage")

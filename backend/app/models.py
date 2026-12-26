@@ -854,13 +854,33 @@ def _link_key(**kwargs: Any) -> Mapped[uuid.UUID]:
     return mapped_column(ForeignKey("hoyolab_links.user_id", ondelete="CASCADE"), **kwargs)
 
 
-class HoyolabLink(Base):
-    __tablename__ = "hoyolab_links"
+class HoyolabUsage(Base):
+    __tablename__ = "hoyolab_usage"
 
     user_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
     )
-    hoyolab_hash: Mapped[str] = mapped_column(Text, unique=True)
+    day: Mapped[date] = mapped_column(Date)
+    calls_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    manual_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    codes_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    links_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+
+
+class HoyolabLink(Base):
+    __tablename__ = "hoyolab_links"
+    __table_args__ = (
+        Index(
+            "uq_hoyolab_links_verified_game_uid",
+            "game_uid",
+            unique=True,
+            postgresql_where=text("game_uid IS NOT NULL"),
+        ),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
     game_uid: Mapped[str | None] = mapped_column(Text)
     region: Mapped[str | None] = mapped_column(Text)
     key_id: Mapped[str] = mapped_column(Text)
@@ -876,10 +896,6 @@ class HoyolabLink(Base):
     redeem_fails: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     checkin_unknowns: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     redeem_unknowns: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
-    calls_day: Mapped[date | None] = mapped_column(Date)
-    calls_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
-    manual_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
-    codes_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     paused_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     next_checkin_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
     last_checkin_day: Mapped[date | None] = mapped_column(Date)

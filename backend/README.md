@@ -142,8 +142,10 @@ while `MP_HOYOLAB_ENABLED` is false.
 | `MP_HOYOLAB_PUBLIC_KEY` | API and worker | seals the sign-in cookies |
 | `MP_HOYOLAB_PRIVATE_KEYS` | worker only | opens them; several during a rotation, separated by commas |
 
-`python -m app.cli hoyolab-keys` prints a new key pair. In production the API
-refuses to start when it is given the private key. To rotate: give the worker
+`python -m app.cli hoyolab-keys` prints a new key pair. Outside development the
+API refuses to start when it is given the private key. An entry in
+`MP_HOYOLAB_PRIVATE_KEYS` that is not a key is skipped with an error in the
+worker's log. To rotate: give the worker
 the new private key next to the old one, switch the public key everywhere, run
 `python -m app.cli hoyolab-rewrap` in the worker, then remove the old key.
 
@@ -158,8 +160,18 @@ Sentry. Only one copy works at a time; a second one waits.
   seconds between two codes on one account.
 - A day starts at midnight UTC+8. Automatic check-ins spread over 14 hours,
   starting half an hour later, and an account keeps its place in that line.
-- Per account and day: 40 requests, 10 automatic codes, 3 requests by hand. In
-  total: 5,000 requests a day.
+- Per person and day: 40 requests, 10 automatic codes, 3 requests by hand, 5
+  times linking. In total: 5,000 requests a day. `hoyolab_usage` holds these
+  counts and their date, nothing else, and unlinking leaves them in place so
+  that linking again does not reset them. The worker deletes them once the day
+  is over.
+- One HoYoLAB account has one link. That is decided only after HoYoLAB has
+  accepted the cookies, by the game accounts it lists, never when someone
+  links. The second link then gets the status `linked_elsewhere`, loses its
+  cookies at once and is deleted after 7 days; the first one is not touched.
+- After `CONSENT_VERSION` in `services/hoyolab_links.py` goes up, nothing runs
+  for older links. They get the status `consent_outdated` and one message, and
+  go on after linking again.
 - Only official or verified codes that have not ended are tried automatically.
   Once three accounts report a code as expired or used up, it is no longer
   tried for anyone (`hoyolab_worker.retired_codes`); the codes table stays as
@@ -189,7 +201,16 @@ next to `detail`.
 
 The Discord bot has the same under `/api/editor/hoyolab/discord/{discord_id}`,
 without `link`, plus `GET /notices` and `POST /notices/delivered` with
-`{ids}` for direct messages. It needs its own key:
+`{ids}` for direct messages. The status lists 20 jobs;
+`GET /discord/{discord_id}/jobs?ids=...&ids=...` answers with any 50 of that
+person's jobs by id. Lookups are limited to 120 a minute per Discord user and
+3,000 a minute per key, actions to 10 a minute per Discord user.
+
+`problems` has one entry per stopped feature. While `gameUid` is null, or when
+the terms changed, it has one entry for the whole link instead, with `feature`
+set to `link`.
+
+The bot needs its own key:
 
 ```
 python -m app.cli create-bot mobai-hoyolab --role member --scopes hoyolab:link

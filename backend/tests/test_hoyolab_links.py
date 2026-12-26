@@ -1,4 +1,5 @@
 import json
+import logging
 import traceback
 import uuid
 from datetime import UTC, datetime
@@ -12,7 +13,14 @@ from sqlalchemy import func, select
 
 from app import cli, main
 from app.config import Settings, get_settings
-from app.models import HoyolabJob, HoyolabLink, HoyolabNotice, HoyolabRedemption, User
+from app.models import (
+    HoyolabJob,
+    HoyolabLink,
+    HoyolabNotice,
+    HoyolabRedemption,
+    HoyolabUsage,
+    User,
+)
 from app.services import hoyolab_links, hoyolab_vault
 from app.services.hoyolab_cookies import CookieError, parse_cookies
 from app.services.hoyolab_vault import SealedCookies, VaultError
@@ -50,7 +58,6 @@ def add_link(db, name):
     db.add(
         HoyolabLink(
             user_id=user.id,
-            hoyolab_hash=name,
             key_id=sealed.key_id,
             secret=sealed.secret,
             consent_version=1,
@@ -80,7 +87,6 @@ def test_a_pasted_header_keeps_only_the_named_cookies():
     assert cookies.checkin == CHECKIN
     assert cookies.redeem == REDEEM
     assert cookies.as_dict() == {**CHECKIN, **REDEEM}
-    assert cookies.account_id == "4000001"
 
 
 def test_older_names_are_accepted():
@@ -220,6 +226,8 @@ def test_unlink_deletes_everything_of_that_user_only(db, keys):
     db.commit()
     for model in OWNED:
         assert db.scalars(select(model.user_id)).all() == [staying.id]
+    kept = {column.name for column in HoyolabUsage.__table__.columns}
+    assert kept == {"user_id", "day", "calls_today", "manual_today", "codes_today", "links_today"}
     assert db.get(User, leaving.id) is not None
     assert hoyolab_links.unlink(db, leaving.id) is False
 
@@ -252,14 +260,35 @@ def test_the_feature_is_off_until_it_is_switched_on_for_someone(monkeypatch):
     assert hoyolab_links.available_to("3")
 
 
-def test_the_site_refuses_to_start_with_the_private_key():
-    safe = {"environment": "production", "secret_key": "x" * 40, "cookie_secure": True}
-    Settings(**safe).check_production()
+@pytest.mark.parametrize("environment", ["production", "staging", "test", ""])
+def test_the_site_refuses_to_start_with_the_private_key(environment):
+    safe = {"environment": environment, "secret_key": "x" * 40, "cookie_secure": True}
+    Settings(**safe).check_startup()
     settings = Settings(**safe, hoyolab_private_keys=SENTINEL)
     assert SENTINEL not in repr(settings)
     with pytest.raises(RuntimeError, match="MP_HOYOLAB_PRIVATE_KEYS") as caught:
-        settings.check_production()
+        settings.check_startup()
     assert SENTINEL not in str(caught.value)
+
+
+def test_a_development_site_may_hold_the_private_key():
+    Settings(environment="development", hoyolab_private_keys=SENTINEL).check_startup()
+
+
+def test_a_key_that_is_not_a_key_is_skipped_and_logged_without_showing_it(keys, use_keys, caplog):
+    caplog.set_level(logging.DEBUG)
+    use_keys(keys[0], SENTINEL, keys[1])
+    user_id = uuid.uuid4()
+    sealed = hoyolab_vault.seal(user_id, parse_cookies(CHECKIN))
+    assert hoyolab_vault.holds_current_key()
+    assert hoyolab_vault.unseal(user_id, sealed).checkin == CHECKIN
+    records = [record for record in caplog.records if record.levelno == logging.ERROR]
+    assert records and all("entry 1 of" in record.getMessage() for record in records)
+    assert SENTINEL not in caplog.text and keys[1] not in caplog.text
+    use_keys(keys[0], SENTINEL)
+    assert not hoyolab_vault.holds_current_key()
+    with pytest.raises(VaultError, match="unknown_key"):
+        hoyolab_vault.unseal(user_id, sealed)
 
 
 def test_error_reports_leave_out_variables_and_request_bodies(monkeypatch):

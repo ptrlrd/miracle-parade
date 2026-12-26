@@ -150,6 +150,7 @@ describe("which screen shows", () => {
     ["a retry once the check gave up", status({ link: link({ ...PENDING, jobs: [job({ state: "failed" })] }) }), "unreached"],
     ["the link when it is checked", status({ link: link() }), "linked"],
     ["the link when the check found a problem", status({ link: link({ gameUid: null, checkin: { ...PENDING.checkin, status: "captcha" }, redeem: { ...PENDING.redeem, status: "captcha" } }) }), "linked"],
+    ["the link when its terms changed before the check ran", status({ link: link({ gameUid: null, checkin: { ...PENDING.checkin, status: "consent_outdated" }, redeem: { ...PENDING.redeem, status: "consent_outdated" }, jobs: [job()] }) }), "linked"],
     ["only unlinking once access is gone", status({ available: false, link: link() }), "stopped"],
   ])("%s", (_name, given, stage) => {
     expect(stageOf(given)).toBe(stage);
@@ -171,15 +172,33 @@ describe("problems", () => {
     expect(problemsOf(later)).toEqual([{ scope: "redeem", status: "captcha" }]);
   });
 
+  it("take the server's word when it already names the whole link", () => {
+    const early = link({ ...PENDING, problems: [{ feature: "link", status: "linked_elsewhere" }] });
+    expect(problemsOf(early)).toEqual([{ scope: "link", status: "linked_elsewhere" }]);
+    const outdated = link({ problems: [{ feature: "link", status: "consent_outdated" }] });
+    expect(problemsOf(outdated)).toEqual([{ scope: "link", status: "consent_outdated" }]);
+  });
+
+  it("speak once when an older server names each feature of a link without an account", () => {
+    const checkin = { ...PENDING.checkin, status: "captcha" };
+    const both = [
+      { feature: "checkin" as const, status: "captcha" },
+      { feature: "redeem" as const, status: "captcha" },
+    ];
+    expect(problemsOf(link({ gameUid: null, checkin, problems: both }))).toEqual([{ scope: "link", status: "captcha" }]);
+  });
+
   it("can be resumed after a captcha, but not after rejected cookies", () => {
     expect(canResume([{ scope: "checkin", status: "captcha" }])).toBe(true);
     expect(canResume([{ scope: "checkin", status: "cookies_rejected" }])).toBe(false);
+    expect(canResume([{ scope: "link", status: "linked_elsewhere" }])).toBe(false);
+    expect(canResume([{ scope: "link", status: "consent_outdated" }])).toBe(false);
   });
 });
 
 describe("refusals", () => {
   it("go by the reason and never by the English text", () => {
-    expect(reasonOf(new ApiError(409, "English", undefined, "already_linked"))).toBe("already_linked");
+    expect(reasonOf(new ApiError(429, "English", undefined, "daily_limit"))).toBe("daily_limit");
     expect(reasonOf(new ApiError(409, "English", undefined, "brand_new"))).toBe("failed");
     expect(reasonOf(new ApiError(429, "English"))).toBe("too_many");
     expect(reasonOf(new ApiError(401, "English"))).toBe("signed_out");

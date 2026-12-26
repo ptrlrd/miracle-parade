@@ -2,7 +2,7 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, Path, Request, Response
+from fastapi import APIRouter, Depends, Path, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 from sqlalchemy.orm import Session
 
@@ -21,7 +21,6 @@ from app.services import hoyolab_links, hoyolab_notices
 from app.services.editing import Actor, Forbidden
 from app.services.hoyolab_states import JobSource, Notify
 
-DAY_SECONDS = 86_400
 DISCORD_ID = Path(pattern=r"^[A-Za-z0-9_-]{2,40}$")
 SCOPE_NOTE = "Only API keys with the hoyolab:link scope may ask."
 
@@ -117,7 +116,6 @@ def link(
 ) -> dict[str, Any]:
     hoyolab_links.require_available(user)
     cookies = hoyolab_links.cookies_from(body.cookies.get_secret_value(), redeem=body.auto_redeem)
-    write_limiter.check(f"hoyolab-link:{user.id}", hoyolab_links.LINKS_PER_DAY, window=DAY_SECONDS)
     hoyolab_links.link_account(
         db,
         user,
@@ -167,7 +165,8 @@ def resume(user: User = Depends(_writer), db: Session = Depends(get_session)) ->
 @router.post(
     "/unlink",
     description="Delete the signed-in user's cookies, check-in history and code history. Works "
-    "even while the feature is switched off.",
+    "even while the feature is switched off. Only the counts behind the daily limits stay, until "
+    "the day is over.",
 )
 def unlink(user: User = Depends(_leaver), db: Session = Depends(get_session)) -> dict[str, Any]:
     unlinked = hoyolab_links.unlink(db, user.id)
@@ -177,7 +176,7 @@ def unlink(user: User = Depends(_leaver), db: Session = Depends(get_session)) ->
 
 def _bot(actor: Actor = Depends(require_actor)) -> Actor:
     hoyolab_links.require_link_bot(actor)
-    read_limiter.check(f"hoyolab:{actor.user_id}", hoyolab_links.BOT_LOOKUPS_PER_MINUTE)
+    read_limiter.check(f"hoyolab-bot:{actor.user_id}", hoyolab_links.BOT_REQUESTS_PER_MINUTE)
     return actor
 
 
@@ -186,6 +185,7 @@ def _found(
     _actor: Actor = Depends(_bot),
     db: Session = Depends(get_session),
 ) -> User | None:
+    read_limiter.check(f"hoyolab-lookup:{discord_id}", hoyolab_links.BOT_LOOKUPS_PER_MINUTE)
     return hoyolab_links.person(db, discord_id)
 
 
@@ -207,6 +207,20 @@ def discord_status(
     return {**answer, "available": hoyolab_links.available_to(discord_id)}
 
 
+@router.get(
+    "/discord/{discord_id}/jobs",
+    description="Up to 50 jobs of one Discord user by id, in the order asked for, however many "
+    "newer ones there are. An id that is not theirs, or whose job ended over a week ago, is left "
+    f"out. {SCOPE_NOTE}",
+)
+def discord_jobs(
+    ids: list[uuid.UUID] = Query(max_length=hoyolab_links.JOBS_PER_LOOKUP),
+    user: User | None = Depends(_found),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    return {"jobs": hoyolab_links.jobs(db, user, ids)}
+
+
 @router.post(
     "/discord/{discord_id}/settings",
     description=f"Change one Discord user's switches and messages. {SCOPE_NOTE}",
@@ -220,8 +234,8 @@ def discord_settings(
 
 @router.post(
     "/discord/{discord_id}/checkin",
-    description="Queue a check-in for one Discord user. Poll their status for the result. "
-    f"{SCOPE_NOTE}",
+    description="Queue a check-in for one Discord user. Ask for the job by id for the "
+    f"result. {SCOPE_NOTE}",
 )
 def discord_checkin(
     user: User | None = Depends(_acting), db: Session = Depends(get_session)
@@ -231,8 +245,8 @@ def discord_checkin(
 
 @router.post(
     "/discord/{discord_id}/redeem",
-    description="Queue one code, or every usable code, for one Discord user. Poll their status "
-    f"for the results. {SCOPE_NOTE}",
+    description="Queue one code, or every usable code, for one Discord user. Ask for the "
+    f"jobs by id for the results. {SCOPE_NOTE}",
 )
 def discord_redeem(
     body: RedeemIn, user: User | None = Depends(_acting), db: Session = Depends(get_session)
@@ -257,7 +271,7 @@ def discord_resume(
     f"feature is switched off. {SCOPE_NOTE}",
 )
 def discord_unlink(
-    user: User | None = Depends(_found), db: Session = Depends(get_session)
+    user: User | None = Depends(_acting), db: Session = Depends(get_session)
 ) -> dict[str, Any]:
     unlinked = user is not None and hoyolab_links.unlink(db, user.id)
     db.commit()

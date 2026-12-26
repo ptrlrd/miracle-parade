@@ -15,6 +15,7 @@ from app.models import (
     HoyolabLink,
     HoyolabNotice,
     HoyolabRedemption,
+    HoyolabUsage,
     HoyolabWorker,
     User,
 )
@@ -22,11 +23,13 @@ from app.services import (
     hoyolab_client,
     hoyolab_links,
     hoyolab_notices,
+    hoyolab_outcomes,
     hoyolab_schedule,
     hoyolab_vault,
     hoyolab_worker,
 )
 from app.services.hoyolab_cookies import parse_cookies
+from app.services.hoyolab_states import FeatureStatus, JobSource, Notify
 from app.services.hoyolab_worker import Worker
 from tests.hoyolab_server import (
     ACCOUNTS,
@@ -75,6 +78,7 @@ class World:
         self.server = FakeHoyolab()
         self.alerts = []
         self.times = []
+        self.added = 0
         self.server.on_request = lambda _path: self.times.append(self.clock.now())
         self.worker = self.new_worker()
 
@@ -87,8 +91,9 @@ class World:
         self.db.flush()
         cookies = parse_cookies({**CHECKIN_COOKIES, **(REDEEM_COOKIES if redeem else {})})
         sealed = hoyolab_vault.seal(user.id, cookies)
+        self.added += 1
         link = {
-            "game_uid": "1700000001",
+            "game_uid": str(1700000100 + self.added),
             "region": "prod_test",
             "checkin_status": "active",
             "redeem_status": "active",
@@ -100,7 +105,6 @@ class World:
         self.db.add(
             HoyolabLink(
                 user_id=user.id,
-                hoyolab_hash=name,
                 key_id=sealed.key_id,
                 secret=sealed.secret,
                 **link,
@@ -108,6 +112,26 @@ class World:
         )
         self.db.commit()
         return user.id
+
+    def spend(self, user_id, **counts):
+        self.db.add(HoyolabUsage(user_id=user_id, day=TODAY, **counts))
+        self.db.commit()
+
+    def usage(self, user_id):
+        return self.db.get(HoyolabUsage, user_id, populate_existing=True)
+
+    def paste_again(self, user_id, consent_version=1, notify=Notify.PROBLEMS):
+        with self.sessions.begin() as session:
+            hoyolab_links.link_account(
+                session,
+                session.get(User, user_id),
+                parse_cookies({**CHECKIN_COOKIES, **REDEEM_COOKIES}),
+                auto_checkin=False,
+                auto_redeem=False,
+                notify=notify,
+                consent_version=consent_version,
+            )
+        self.refresh()
 
     def ask(self, user_id, kind="checkin", source="site", code=None, **columns):
         job = HoyolabJob(
@@ -190,6 +214,10 @@ def world(db, session_factory, monkeypatch):
 
 def official(code, **more):
     return {"code": code, "state": "official", **more}
+
+
+def found(*uids):
+    return answer({"list": [{**PLANET_ACCOUNT, "game_uid": uid} for uid in uids]})
 
 
 def signs_in(server, times=1):
@@ -300,6 +328,144 @@ def test_the_captcha_message_is_the_agreed_one():
         "HoYoLAB asked for a captcha, so I stopped automatic check-in for your account. "
         "Check in once yourself on HoYoLAB, then press Resume in `/hoyolab status`."
     )
+
+
+NEW = {"game_uid": None, "checkin_status": "pending", "redeem_status": "pending"}
+
+
+def seen_by(world, user_id):
+    world.refresh()
+    return hoyolab_links.status(world.db, world.db.get(User, user_id))["link"]
+
+
+@pytest.mark.parametrize("same_top_account", [True, False])
+def test_a_verified_account_stays_with_the_first_link(world, same_top_account):
+    first = world.add("first", game_uid="1700000001", auto_checkin=True)
+    second = world.add("second", **NEW, auto_checkin=True)
+    job = world.ask(second, "verify")
+    before = world.link(first).updated_at
+    uids = ["1700000001"] if same_top_account else ["1700000009", "1700000001"]
+    world.server.reply(ACCOUNTS, found(*uids))
+    world.drain()
+    assert (world.job(job).state, world.job(job).result) == ("failed", "linked_elsewhere")
+    refused = world.link(second)
+    assert (refused.secret, refused.key_id, refused.game_uid) == (b"", "", None)
+    assert (refused.auto_checkin, refused.has_redeem) == (False, False)
+    kept = world.link(first)
+    assert (kept.game_uid, kept.checkin_status, kept.updated_at) == ("1700000001", "active", before)
+    assert world.notices() == [("linked_elsewhere", "link")]
+    shown = seen_by(world, second)
+    assert [(each["feature"], each["status"]) for each in shown["problems"]] == [
+        ("link", "linked_elsewhere")
+    ]
+    with pytest.raises(hoyolab_links.HoyolabRefusal) as refusal:
+        hoyolab_links.resume(world.db, world.db.get(User, second), JobSource.SITE)
+    assert refusal.value.reason == "relink_needed"
+
+
+def test_a_refused_second_link_is_gone_after_a_week_and_can_be_replaced(world):
+    world.add("first", game_uid="1700000001")
+    second, third = world.add("second", **NEW), world.add("third", **NEW)
+    for user in (second, third):
+        world.ask(user, "verify")
+        world.server.reply(ACCOUNTS, found("1700000001"))
+        world.drain()
+    world.paste_again(third)
+    world.server.reply(ACCOUNTS, found("1700000003"))
+    world.drain()
+    assert world.link(third).game_uid == "1700000003"
+    world.run_for(6 * DAY)
+    assert world.link(second) is not None
+    world.run_for(DAY + 2 * HOUR)
+    assert world.link(second) is None
+    assert world.link(third) is not None
+
+
+@pytest.mark.parametrize("reply", [answer(retcode=-100), found()])
+def test_cookies_that_prove_nothing_reveal_and_change_nothing(world, reply):
+    world.add("holder", game_uid="1700000001")
+    guesser = world.add("guesser", **NEW)
+    world.ask(guesser, "verify")
+    world.server.reply(ACCOUNTS, reply)
+    world.drain()
+    assert world.link(guesser).checkin_status in ("cookies_rejected", "no_account")
+    assert "linked_elsewhere" not in world.results()
+
+
+def test_two_verifications_finishing_together_leave_one_link(world, monkeypatch):
+    first, second = world.add("first", **NEW), world.add("second", **NEW)
+    job = world.ask(second, "verify")
+
+    def other_one_finishes(_path):
+        with world.sessions.begin() as session:
+            session.get(HoyolabLink, first).game_uid = "1700000001"
+
+    real = hoyolab_outcomes.select
+    monkeypatch.setattr(
+        hoyolab_outcomes,
+        "select",
+        lambda *columns: real(*columns).where(HoyolabLink.game_uid != "1700000001")
+        if columns == (HoyolabLink.user_id,)
+        else real(*columns),
+    )
+    world.server.on_request = other_one_finishes
+    world.server.reply(ACCOUNTS, found("1700000001"))
+    world.drain()
+    assert world.link(first).game_uid == "1700000001"
+    assert (world.link(second).game_uid, world.link(second).secret) == (None, b"")
+    assert world.job(job).result == "linked_elsewhere"
+
+
+def test_the_same_person_can_link_the_same_account_again(world):
+    user = world.add(game_uid="1700000001")
+    world.paste_again(user)
+    assert world.link(user).game_uid is None
+    world.server.reply(ACCOUNTS, found("1700000001"))
+    world.drain()
+    assert (world.link(user).game_uid, world.link(user).checkin_status) == ("1700000001", "active")
+
+
+def test_new_terms_stop_everything_and_ask_once(world, monkeypatch):
+    ready = world.add("ready", auto_checkin=True, auto_redeem=True, next_checkin_at=START)
+    fresh = world.add("fresh", **NEW)
+    world.codes(official("PLANET"))
+    waiting = [world.ask(ready), world.ask(fresh, "verify")]
+    monkeypatch.setattr(hoyolab_links, "CONSENT_VERSION", 2)
+    assert seen_by(world, ready)["checkin"]["status"] == "consent_outdated"
+    world.run_for(2 * DAY)
+    assert world.server.seen == []
+    assert [world.job(job).result for job in waiting] == ["paused"] * 2
+    assert world.notices() == [("consent_outdated", "link")] * 2
+    shown = seen_by(world, ready)
+    assert (shown["checkin"]["status"], shown["redeem"]["status"]) == ("consent_outdated",) * 2
+    assert [(each["feature"], each["status"]) for each in shown["problems"]] == [
+        ("link", "consent_outdated")
+    ]
+    assert "review them and link again" in shown["problems"][0]["text"]
+    player = world.db.get(User, ready)
+    for ask in (hoyolab_links.resume, hoyolab_links.request_checkin):
+        with pytest.raises(hoyolab_links.HoyolabRefusal) as refusal:
+            ask(world.db, player, JobSource.SITE)
+        assert refusal.value.reason in ("relink_needed", "consent_outdated")
+        world.refresh()
+    world.paste_again(ready, consent_version=2)
+    world.server.reply(ACCOUNTS, found("1700000001"))
+    world.drain()
+    assert world.link(ready).checkin_status == "active"
+    world.ask(ready)
+    signs_in(world.server)
+    world.drain()
+    assert world.link(ready).last_checkin_day == hoyolab_schedule.day_of(world.clock.now())
+
+
+def test_new_terms_stop_a_job_before_the_link_is_marked(world, monkeypatch):
+    user = world.add()
+    monkeypatch.setattr(hoyolab_links, "CONSENT_VERSION", 2)
+    world.worker._planned_at = START
+    job = world.ask(user)
+    world.drain()
+    assert world.link(user).checkin_status == FeatureStatus.ACTIVE
+    assert (world.server.seen, world.job(job).result) == ([], "paused")
 
 
 def test_a_refused_verification_puts_the_whole_link_on_hold(world):
@@ -493,11 +659,12 @@ def test_ten_automatic_codes_a_day(world):
     assert len(world.server.seen) == 10
     world.run_for(6 * HOUR)
     assert len({request.body["cdkey"] for request in world.server.seen}) == 13
-    assert world.link(user).codes_today == 3
+    assert world.usage(user).codes_today == 3
 
 
 def test_forty_requests_per_account_a_day(world):
-    user = world.add(calls_day=TODAY, calls_today=38, auto_checkin=True, next_checkin_at=START)
+    user = world.add(auto_checkin=True, next_checkin_at=START)
+    world.spend(user, calls_today=38)
     by_hand = world.ask(user)
     world.server.reply(STATUS, status(False))
     world.server.reply(SIGN, answer(NO_RISK))
@@ -512,10 +679,36 @@ def test_forty_requests_per_account_a_day(world):
     assert world.link(user).last_checkin_day == TODAY + DAY
 
 
+def test_unlinking_does_not_give_the_requests_of_the_day_back(world):
+    user = world.add()
+    world.spend(user, calls_today=39, codes_today=10)
+    with world.sessions.begin() as session:
+        hoyolab_links.unlink(session, user)
+    world.paste_again(user)
+    world.server.reply(ACCOUNTS, found("1700000001"))
+    world.drain()
+    link = world.link(user)
+    link.auto_redeem = True
+    world.codes(official("PLANET"))
+    world.ask(user)
+    world.run_for(HOUR)
+    assert len(world.server.seen) == 1
+    assert (world.usage(user).calls_today, world.usage(user).codes_today) == (40, 10)
+
+
+def test_counts_are_deleted_once_their_day_is_over(world):
+    user = world.add()
+    world.spend(user, calls_today=5, manual_today=1, codes_today=2, links_today=1)
+    world.drain()
+    assert world.usage(user).calls_today == 5
+    world.run_for(24 * HOUR)
+    assert world.usage(user) is None
+
+
 def test_five_thousand_requests_in_total_a_day(world):
     world.db.add(HoyolabWorker(id=1, calls_day=TODAY, calls_today=4999))
     jobs = [world.ask(world.add(name), "verify") for name in ("first", "second")]
-    world.server.reply(ACCOUNTS, *[answer({"list": [PLANET_ACCOUNT]})] * 2)
+    world.server.reply(ACCOUNTS, found("1700000001"), found("1700000002"))
     world.drain()
     assert len(world.server.seen) == 1
     assert {world.job(job).state for job in jobs} == {"done", "queued"}
@@ -537,7 +730,6 @@ def test_unlinking_during_a_job_ends_it_and_nothing_comes_back(world, relink):
                 session.add(
                     HoyolabLink(
                         user_id=user,
-                        hoyolab_hash="again",
                         key_id=sealed.key_id,
                         secret=sealed.secret,
                         consent_version=1,
@@ -694,6 +886,16 @@ def test_a_link_sealed_with_a_missing_key_waits(world, monkeypatch):
     assert world.server.seen == [] and world.notices() == []
     assert world.job(job).state == "queued"
     assert world.job(job).not_before == world.clock.now() + HOUR
+
+
+def test_one_bad_key_entry_does_not_hold_up_the_jobs(world, monkeypatch, caplog):
+    job = world.ask(world.add())
+    good = get_settings().hoyolab_private_keys.get_secret_value()
+    monkeypatch.setattr(get_settings(), "hoyolab_private_keys", SecretStr(f"not-a-key,{good}"))
+    world.server.reply(STATUS, status(True))
+    world.drain()
+    assert world.job(job).result == "already_done"
+    assert "not-a-key" not in caplog.text and good not in caplog.text
 
 
 def test_a_damaged_link_has_to_be_made_again(world):

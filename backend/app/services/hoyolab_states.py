@@ -17,6 +17,7 @@ class Result(StrEnum):
     NOT_ACTIVE = "not_active"
     WRONG_REGION = "wrong_region"
     LEVEL_TOO_LOW = "level_too_low"
+    LINKED_ELSEWHERE = "linked_elsewhere"
     COOLDOWN = "cooldown"
     TIMEOUT = "timeout"
     UNAVAILABLE = "unavailable"
@@ -46,6 +47,8 @@ class FeatureStatus(StrEnum):
     TOO_FREQUENT = "too_frequent"
     UNKNOWN_ANSWER = "unknown_answer"
     NO_ACCOUNT = "no_account"
+    LINKED_ELSEWHERE = "linked_elsewhere"
+    CONSENT_OUTDATED = "consent_outdated"
 
 
 class JobKind(StrEnum):
@@ -80,6 +83,8 @@ class NoticeKind(StrEnum):
     UNKNOWN_ANSWER = "unknown_answer"
     NO_ACCOUNT = "no_account"
     NO_COOKIES = "no_cookies"
+    LINKED_ELSEWHERE = "linked_elsewhere"
+    CONSENT_OUTDATED = "consent_outdated"
     UNREACHABLE = "unreachable"
     CHECKIN_RESULT = "checkin_result"
     CODE_RESULT = "code_result"
@@ -98,6 +103,13 @@ TROUBLE = frozenset({Result.CAPTCHA, Result.TOO_FREQUENT})
 SPENT_CODE = frozenset({Result.EXPIRED, Result.USED_UP})
 FINAL_FOR_CODE = SUCCESS | SPENT_CODE | {Result.WRONG_REGION, Result.INVALID_CODE}
 TRY_CODE_LATER = frozenset({Result.COOLDOWN, Result.LEVEL_TOO_LOW, Result.NOT_ACTIVE})
+NEEDS_A_NEW_LINK = frozenset(
+    {
+        FeatureStatus.COOKIES_REJECTED,
+        FeatureStatus.LINKED_ELSEWHERE,
+        FeatureStatus.CONSENT_OUTDATED,
+    }
+)
 RESUMABLE = frozenset(
     {
         FeatureStatus.CAPTCHA,

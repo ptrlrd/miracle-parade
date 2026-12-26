@@ -49,6 +49,22 @@ def text(kind: str, details: dict[str, Any]) -> str:
                 f"HoYoLAB no longer accepts the cookies you linked, so {stopped}. "
                 f"Link your account again to go on: {page}"
             )
+        case NoticeKind.LINKED_ELSEWHERE:
+            return (
+                "The HoYoLAB account you linked is already linked to another account here, so I "
+                "removed your new link and its cookies. Unlink it there first, then link again: "
+                f"{page}"
+            )
+        case NoticeKind.CONSENT_OUTDATED:
+            return (
+                "The terms for HoYoLAB links have changed, so nothing runs for you right now. "
+                f"Please review them and link again: {page}"
+            )
+        case NoticeKind.NO_COOKIES if feature == WHOLE_LINK:
+            return (
+                f"Some cookies for the daily check-in are missing, so {stopped}. "
+                f"Link again with all of them: {page}"
+            )
         case NoticeKind.NO_COOKIES:
             return (
                 f"Your link has no cookies for codes, so {stopped}. Link again to add them: {page}"
@@ -86,12 +102,16 @@ def add(session: Session, link: HoyolabLink, kind: NoticeKind, now: datetime, **
     session.add(HoyolabNotice(user_id=link.user_id, kind=kind, details=details, created_at=now))
 
 
-def problems(link: HoyolabLink) -> list[dict[str, str]]:
-    quiet = {FeatureStatus.PENDING, FeatureStatus.ACTIVE, FeatureStatus.NO_COOKIES}
-    statuses = {Feature.CHECKIN: link.checkin_status, Feature.REDEEM: link.redeem_status}
+def problems(statuses: dict[Feature, str], *, verified: bool) -> list[dict[str, str]]:
+    quiet = {FeatureStatus.PENDING, FeatureStatus.ACTIVE}
+    if verified and statuses[Feature.CHECKIN] != FeatureStatus.CONSENT_OUTDATED:
+        shown = statuses
+        quiet.add(FeatureStatus.NO_COOKIES)
+    else:
+        shown = {WHOLE_LINK: statuses[Feature.CHECKIN]}
     return [
         {"feature": feature, "status": status, "text": text(status, {"feature": feature})}
-        for feature, status in statuses.items()
+        for feature, status in shown.items()
         if status not in quiet
     ]
 

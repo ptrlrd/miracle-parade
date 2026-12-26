@@ -15,6 +15,8 @@ export const PROBLEM_STATUSES = [
   "too_frequent",
   "unknown_answer",
   "no_account",
+  "linked_elsewhere",
+  "consent_outdated",
 ] as const;
 export type ProblemStatus = (typeof PROBLEM_STATUSES)[number];
 
@@ -32,6 +34,7 @@ export const OUTCOMES = [
   "captcha",
   "too_frequent",
   "no_account",
+  "linked_elsewhere",
   "invalid_code",
   "expired",
   "used_up",
@@ -55,7 +58,6 @@ export const REASONS = [
   ...PROBLEM_STATUSES,
   "not_available",
   "not_linked",
-  "already_linked",
   "already_done",
   "consent_changed",
   "stoken_refused",
@@ -96,6 +98,8 @@ export interface TriedCode {
   nextTryAt: string | null;
 }
 
+export type ProblemScope = Feature | "link";
+
 export interface HoyolabLink {
   gameUid: string | null;
   region: string | null;
@@ -106,7 +110,7 @@ export interface HoyolabLink {
   manualRunsLeft: number;
   checkin: { auto: boolean; status: string; doneToday: boolean; lastDay: string | null; nextAt: string | null };
   redeem: { auto: boolean; status: string; hasCookies: boolean; codes: TriedCode[] };
-  problems: { feature: Feature; status: string }[];
+  problems: { feature: ProblemScope; status: string }[];
   jobs: HoyolabJob[];
 }
 
@@ -169,7 +173,7 @@ export function shownInSettings(status: HoyolabStatus | null): boolean {
 }
 
 export interface Problem {
-  scope: Feature | "link";
+  scope: ProblemScope;
   status: ProblemStatus;
 }
 
@@ -178,8 +182,9 @@ function problemStatus(status: string): ProblemStatus {
 }
 
 export function problemsOf(link: HoyolabLink): Problem[] {
-  if (link.gameUid === null) return [{ scope: "link", status: problemStatus(link.checkin.status) }];
-  return link.problems.map(({ feature, status }) => ({ scope: feature, status: problemStatus(status) }));
+  const given = link.problems.map(({ feature, status }) => ({ scope: feature, status: problemStatus(status) }));
+  if (link.gameUid !== null || given.some(({ scope }) => scope === "link")) return given;
+  return [{ scope: "link", status: problemStatus(link.checkin.status) }];
 }
 
 export function canResume(problems: readonly Problem[]): boolean {

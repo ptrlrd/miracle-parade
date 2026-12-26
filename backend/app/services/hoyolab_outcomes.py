@@ -3,6 +3,7 @@ import random
 from datetime import datetime, timedelta
 
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import HoyolabJob, HoyolabLink, HoyolabRedemption
@@ -79,7 +80,7 @@ def _pause(
     hoyolab_notices.add(session, link, NoticeKind(status), now, feature=feature)
 
 
-def _pause_link(session: Session, link: HoyolabLink, status: FeatureStatus, now: datetime) -> None:
+def pause_link(session: Session, link: HoyolabLink, status: FeatureStatus, now: datetime) -> None:
     link.checkin_status = link.redeem_status = status
     hoyolab_notices.add(session, link, NoticeKind(status), now, feature=WHOLE_LINK)
 
@@ -96,10 +97,33 @@ def _too_many_unknowns(link: HoyolabLink, feature: Feature) -> bool:
     return _add_strike(link, f"{feature}_unknowns") >= UNKNOWNS_TO_PAUSE
 
 
+def _claim_account(session: Session, link: HoyolabLink, outcome) -> bool:
+    holder = select(HoyolabLink.user_id).where(
+        HoyolabLink.game_uid.in_(outcome.owned_uids), HoyolabLink.user_id != link.user_id
+    )
+    if session.scalar(holder.limit(1)) is not None:
+        return False
+    try:
+        with session.begin_nested():
+            link.game_uid, link.region = outcome.game_uid, outcome.region
+    except IntegrityError:
+        return False
+    return True
+
+
+def _drop_second_link(session: Session, job: HoyolabJob, link: HoyolabLink, now: datetime) -> None:
+    link.game_uid = link.region = None
+    link.key_id, link.secret = "", b""
+    link.has_redeem = link.auto_checkin = link.auto_redeem = False
+    finish(job, JobState.FAILED, Result.LINKED_ELSEWHERE, now)
+    pause_link(session, link, FeatureStatus.LINKED_ELSEWHERE, now)
+
+
 def _settle_verify(session, job, link, outcome, now, rng) -> None:
     result = outcome.result
-    if result is Result.OK:
-        link.game_uid, link.region = outcome.game_uid, outcome.region
+    if result is Result.OK and not _claim_account(session, link, outcome):
+        _drop_second_link(session, job, link, now)
+    elif result is Result.OK:
         link.checkin_status = FeatureStatus.ACTIVE
         link.redeem_status = FeatureStatus.ACTIVE if link.has_redeem else FeatureStatus.NO_COOKIES
         clear_strikes(link, Feature.CHECKIN)
@@ -109,12 +133,12 @@ def _settle_verify(session, job, link, outcome, now, rng) -> None:
                 link.user_id, now, link.last_checkin_day, rng
             )
     elif result in STOPS:
-        _pause_link(session, link, STOPS[result], now)
+        pause_link(session, link, STOPS[result], now)
     elif result is Result.TOO_FREQUENT:
         if _back_off(link, Feature.CHECKIN, now):
             _queue_again(session, job, link.paused_until, now)
         else:
-            _pause_link(session, link, FeatureStatus.TOO_FREQUENT, now)
+            pause_link(session, link, FeatureStatus.TOO_FREQUENT, now)
     elif unreachable_today(session, job, now) < UNREACHABLE_PER_DAY and result in UNREACHABLE:
         _queue_again(session, job, now + SECOND_VERIFY, now)
     else:

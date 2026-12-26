@@ -1,5 +1,6 @@
 import json
 import logging
+import uuid
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -7,19 +8,20 @@ from pydantic import SecretStr
 from sqlalchemy import func, select
 
 from app.config import get_settings
+from app.deps import read_limiter, write_limiter
 from app.models import (
     Dataset,
     HoyolabJob,
     HoyolabLink,
     HoyolabNotice,
     HoyolabRedemption,
+    HoyolabUsage,
     HoyolabWorker,
     User,
 )
 from app.routes import hoyolab as routes
-from app.security import sha256
 from app.services import auth as auth_service
-from app.services import hoyolab_schedule, hoyolab_vault
+from app.services import hoyolab_links, hoyolab_schedule, hoyolab_vault
 from app.services.editing import ALL_SCOPES, SCOPE_HOYOLAB, SCOPE_MARKET, SCOPE_PROFILE
 
 SENTINEL = "sentinel-cookie-value"
@@ -124,11 +126,11 @@ def test_linking_seals_the_named_cookies_and_queues_one_check(member, db, privat
     assert [each["kind"] for each in shown["jobs"]] == ["verify"]
 
 
-def test_the_account_hash_is_keyed(member, db):
+def test_the_account_number_is_stored_only_inside_the_sealed_part(member, db):
     member.post(f"{URL}/link", json=form())
-    stored = only_link(db).hoyolab_hash
-    assert "4000001" not in stored and stored != sha256("4000001")
-    assert len(stored) == 64
+    link = only_link(db)
+    stored = [getattr(link, column.name) for column in HoyolabLink.__table__.columns]
+    assert "4000001" not in repr(stored)
 
 
 @pytest.mark.parametrize(
@@ -171,8 +173,21 @@ def test_cookies_are_in_no_answer_and_no_log(linked, bot, db, caplog):
         linked.post(f"{URL}/unlink"),
     ]
     text = "".join(answer.text for answer in answers) + caplog.text
-    for hidden in (SENTINEL, "4000001", "mid_hy", secret.hoyolab_hash, secret.key_id):
+    for hidden in (SENTINEL, "4000001", "mid_hy", secret.key_id):
         assert hidden not in text
+
+
+def spend(db, **counts):
+    today = hoyolab_schedule.day_of(datetime.now(UTC))
+    usage = db.merge(HoyolabUsage(user_id=only_link(db).user_id, day=today))
+    for name, value in counts.items():
+        setattr(usage, name, value)
+    db.commit()
+
+
+def only_usage(db):
+    db.expire_all()
+    return db.scalar(select(HoyolabUsage))
 
 
 def test_relinking_replaces_everything_but_the_daily_counts(linked, db):
@@ -180,32 +195,84 @@ def test_relinking_replaces_everything_but_the_daily_counts(linked, db):
     today = hoyolab_schedule.day_of(datetime.now(UTC))
     link = settle_verification(
         db,
-        calls_day=today,
-        calls_today=39,
-        manual_today=2,
         paused_until=wait,
         last_checkin_day=today,
     )
+    spend(db, calls_today=39, manual_today=2)
     db.add(HoyolabRedemption(user_id=link.user_id, code="PLANET", outcome="ok"))
     db.commit()
     assert linked.post(f"{URL}/link", json=form(cookies=pasted(**CHECKIN))).status_code == 200
     again = only_link(db)
-    assert (again.calls_today, again.manual_today, again.paused_until) == (39, 2, wait)
+    usage = only_usage(db)
+    assert (usage.calls_today, usage.manual_today, again.paused_until) == (39, 2, wait)
     assert (again.game_uid, again.last_checkin_day, again.has_redeem) == (None, None, False)
     assert count(db, HoyolabRedemption) == 0 and count(db, HoyolabJob) == 1
 
 
-def test_one_hoyolab_account_links_to_one_person(linked, login, db):
+def same_shape(answer):
+    body = answer.json()
+    body["link"]["linkedAt"] = body["link"]["jobs"] = None
+    return answer.status_code, body
+
+
+@pytest.mark.parametrize("game_uid", ["1700000001", None])
+def test_linking_looks_the_same_whether_or_not_someone_else_has_that_account(
+    linked, login, db, game_uid
+):
+    mine = settle_verification(db, game_uid=game_uid)
+    before = (mine.secret, mine.game_uid, mine.updated_at)
+    db.add(HoyolabNotice(user_id=mine.user_id, kind="captcha"))
+    db.commit()
     other = login("member", "other")
-    assert reason(other.post(f"{URL}/link", json=form())) == (409, "already_linked")
-    settle_verification(db, game_uid=None)
-    assert other.post(f"{URL}/link", json=form()).status_code == 200
-    assert linked.get(URL).json()["link"] is None
+    taken = other.post(f"{URL}/link", json=form())
+    elsewhere = {**CHECKIN, "ltuid_v2": "4000002"}
+    unknown = other.post(f"{URL}/link", json=form(cookies=pasted(**elsewhere)))
+    known_again = other.post(f"{URL}/link", json=form())
+    assert same_shape(taken) == same_shape(known_again)
+    unknown_shape = same_shape(unknown)
+    unknown_shape[1]["link"]["redeem"]["hasCookies"] = True
+    assert same_shape(taken) == unknown_shape
+    assert taken.json()["link"]["problems"] == []
+    db.expire_all()
+    link = db.get(HoyolabLink, mine.user_id)
+    assert (link.secret, link.game_uid, link.updated_at) == before
+    owned = [
+        db.scalar(select(func.count()).select_from(model).where(model.user_id == mine.user_id))
+        for model in (HoyolabJob, HoyolabNotice)
+    ]
+    assert owned == [1, 1]
 
 
-def test_linking_is_limited_to_a_few_times_a_day(member):
-    answers = [member.post(f"{URL}/link", json=form()).status_code for _ in range(6)]
-    assert answers == [200] * 5 + [429]
+def test_linking_is_limited_to_a_few_times_a_day(member, db):
+    answers = []
+    for _ in range(5):
+        answers.append(member.post(f"{URL}/link", json=form()).status_code)
+        assert member.post(f"{URL}/unlink").json() == {"unlinked": True}
+    assert answers == [200] * 5
+    write_limiter.reset()
+    assert reason(member.post(f"{URL}/link", json=form())) == (429, "daily_limit")
+    assert count(db, HoyolabLink) == 0
+    only_usage(db).day -= timedelta(days=1)
+    db.commit()
+    assert member.post(f"{URL}/link", json=form()).status_code == 200
+    assert only_usage(db).links_today == 1
+
+
+def test_unlinking_does_not_give_the_runs_of_the_day_back(linked, db):
+    assert linked.post(f"{URL}/checkin").status_code == 200
+    spend(db, manual_today=3)
+    linked.post(f"{URL}/unlink")
+    linked.post(f"{URL}/link", json=form())
+    settle_verification(db)
+    assert linked.get(URL).json()["link"]["manualRunsLeft"] == 0
+    assert reason(linked.post(f"{URL}/checkin")) == (429, "daily_limit")
+
+
+def test_unlinking_on_a_later_day_leaves_nothing_at_all(linked, db):
+    only_usage(db).day -= timedelta(days=1)
+    db.commit()
+    linked.post(f"{URL}/unlink")
+    assert count(db, HoyolabUsage) == 0
 
 
 def test_everything_needs_a_sign_in_and_the_csrf_token(linked, anon, make_bot):
@@ -264,6 +331,7 @@ def test_the_bot_routes_need_their_own_scope(linked, make_bot, anon):
     other_key = make_bot(name="mobai", scopes=(SCOPE_MARKET, SCOPE_PROFILE, *ALL_SCOPES))
     calls = [
         ("get", on_discord("member")),
+        ("get", on_discord("member", "/jobs")),
         ("get", f"{URL}/notices"),
         ("post", f"{URL}/notices/delivered"),
         *[
@@ -276,6 +344,70 @@ def test_the_bot_routes_need_their_own_scope(linked, make_bot, anon):
         assert getattr(other_key, method)(url, **body).status_code == 403
         assert getattr(anon, method)(url, **body).status_code == 401
         assert getattr(linked, method)(url, **body).status_code == 403
+
+
+def test_the_bot_can_ask_for_jobs_by_id(linked, bot, login, db):
+    user_id = only_link(db).user_id
+    now = datetime.now(UTC)
+    jobs = [
+        HoyolabJob(
+            user_id=user_id,
+            kind="redeem",
+            source="discord",
+            code=f"CODE{number:02}",
+            state="done",
+            result="ok",
+            created_at=now - timedelta(minutes=number),
+        )
+        for number in range(30)
+    ]
+    db.add_all(jobs)
+    db.commit()
+    login("member", "other").post(f"{URL}/link", json=form())
+    foreign = db.scalar(select(HoyolabJob.id).where(HoyolabJob.user_id != user_id))
+    oldest, newest = str(jobs[-1].id), str(jobs[0].id)
+    shown = bot.get(on_discord("member")).json()["link"]["jobs"]
+    assert oldest not in [job["id"] for job in shown]
+    wanted = [oldest, str(foreign), newest, str(uuid.uuid4()), oldest]
+    answer = bot.get(on_discord("member", "/jobs"), params={"ids": wanted}).json()
+    assert [job["id"] for job in answer["jobs"]] == [oldest, newest]
+    assert answer["jobs"][1] == next(job for job in shown if job["id"] == newest)
+    for name in ("nobody", "stranger"):
+        found = bot.get(on_discord(name, "/jobs"), params={"ids": wanted}).json()
+        assert found == {"jobs": []}
+    too_many = {"ids": [str(uuid.uuid4()) for _ in range(51)]}
+    assert bot.get(on_discord("member", "/jobs"), params=too_many).status_code == 422
+    assert bot.get(on_discord("member", "/jobs")).status_code == 422
+
+
+def test_lookups_are_limited_per_person_with_a_ceiling_for_the_key(linked, bot, monkeypatch):
+    monkeypatch.setattr(hoyolab_links, "BOT_LOOKUPS_PER_MINUTE", 3)
+    monkeypatch.setattr(hoyolab_links, "BOT_REQUESTS_PER_MINUTE", 8)
+    assert [bot.get(on_discord("member")).status_code for _ in range(4)] == [200] * 3 + [429]
+    assert [bot.get(on_discord("other")).status_code for _ in range(4)] == [200] * 3 + [429]
+    assert bot.get(f"{URL}/notices").status_code == 429
+    read_limiter.reset()
+    assert bot.get(on_discord("member")).status_code == 200
+
+
+def test_unlinking_from_discord_counts_as_an_action(linked, bot, monkeypatch):
+    monkeypatch.setattr(hoyolab_links, "BOT_ACTIONS_PER_MINUTE", 2)
+    answers = [bot.post(on_discord("member", "/unlink")).status_code for _ in range(3)]
+    assert answers == [200, 200, 429]
+    assert bot.post(on_discord("other", "/unlink")).status_code == 200
+
+
+@pytest.mark.parametrize("status", ["no_cookies", "captcha", "linked_elsewhere"])
+def test_a_link_without_an_account_has_one_problem_for_the_whole_link(linked, db, status):
+    settle_verification(db, game_uid=None, checkin_status=status, redeem_status=status)
+    (problem,) = linked.get(URL).json()["link"]["problems"]
+    assert (problem["feature"], problem["status"]) == ("link", status)
+    assert "for codes" not in problem["text"]
+
+
+def test_missing_codes_cookies_are_no_problem_once_the_account_is_found(linked, db):
+    settle_verification(db, redeem_status="no_cookies", has_redeem=False)
+    assert linked.get(URL).json()["link"]["problems"] == []
 
 
 def test_the_link_key_opens_nothing_else(bot):
@@ -333,7 +465,7 @@ def test_three_requests_by_hand_a_day(linked, bot, db):
         finish_jobs(db)
     assert reason(linked.post(f"{URL}/checkin")) == (429, "daily_limit")
     assert linked.get(URL).json()["link"]["manualRunsLeft"] == 0
-    only_link(db).calls_day = hoyolab_schedule.day_of(datetime.now(UTC)) - timedelta(days=1)
+    only_usage(db).day -= timedelta(days=1)
     db.commit()
     assert linked.post(f"{URL}/checkin").status_code == 200
 
@@ -447,7 +579,7 @@ def test_notices_wait_for_people_who_are_not_on_the_list(linked, bot, db, monkey
 
 
 def test_every_route_is_described():
-    assert len(routes.router.routes) == 15
+    assert len(routes.router.routes) == 16
     assert all(route.description for route in routes.router.routes)
 
 

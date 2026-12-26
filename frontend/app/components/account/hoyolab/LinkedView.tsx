@@ -24,7 +24,13 @@ import { useOutcomeText } from "./outcome-text";
 import { ReasonText, StageHeading, StatusTag, type HeadingRef } from "./parts";
 
 const CODES_SHOWN = 20;
-const RELINKED: ReadonlySet<string> = new Set(["cookies_rejected", "no_cookies", "no_account"]);
+const RELINKED: ReadonlySet<string> = new Set([
+  "cookies_rejected",
+  "no_cookies",
+  "no_account",
+  "linked_elsewhere",
+  "consent_outdated",
+]);
 
 export type Spot = Feature | "settings" | "resume" | "unlink";
 

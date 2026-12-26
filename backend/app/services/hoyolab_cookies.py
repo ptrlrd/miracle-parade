@@ -25,10 +25,6 @@ class HoyolabCookies:
     redeem: Mapping[str, str] = field(repr=False)
 
     @property
-    def account_id(self) -> str:
-        return next(iter(self.checkin.values()))
-
-    @property
     def has_redeem(self) -> bool:
         return bool(self.redeem)
 
