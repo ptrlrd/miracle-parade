@@ -1,5 +1,6 @@
 import asyncio
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -46,6 +47,7 @@ class Seen:
 class FakeHoyolab:
     replies: dict[str, list[Any]] = field(default_factory=lambda: defaultdict(list))
     seen: list[Seen] = field(default_factory=list)
+    on_request: Callable[[str], None] = lambda _path: None
 
     def reply(self, path: str, *replies: Any) -> None:
         self.replies[path].extend(replies)
@@ -65,6 +67,7 @@ class FakeHoyolab:
                 body=await request.json() if request.can_read_body else None,
             )
         )
+        self.on_request(request.path)
         reply = self.replies[request.path].pop(0)
         if reply == "hang":
             await asyncio.sleep(5)

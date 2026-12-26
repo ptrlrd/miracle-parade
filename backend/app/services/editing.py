@@ -39,12 +39,14 @@ SCOPE_COLLECTIONS = "collections:read"
 SCOPE_MARKET = "market:write"
 SCOPE_PROFILE = "profile:write"
 SCOPE_RECORDS = "records:write"
+SCOPE_HOYOLAB = "hoyolab:link"
 KNOWN_SCOPES = (
     *ALL_SCOPES,
     SCOPE_COLLECTIONS,
     SCOPE_MARKET,
     SCOPE_PROFILE,
     SCOPE_RECORDS,
+    SCOPE_HOYOLAB,
 )
 
 

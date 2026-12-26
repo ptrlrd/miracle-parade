@@ -19,6 +19,12 @@ from app.services.pool_dates import PoolDatesError, sync_pool_dates
 from app.services.social import SocialSyncError, sync_posts
 
 
+def _run_hoyolab_worker() -> int:
+    from app.services import hoyolab_worker
+
+    return hoyolab_worker.serve(SessionLocal)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -62,6 +68,9 @@ def main(argv: list[str] | None = None) -> int:
         help="seal every HoYoLAB link again with the current public key (idempotent)",
     )
     commands.add_parser(
+        "hoyolab-worker", help="run the queued and scheduled HoYoLAB check-ins and codes"
+    )
+    commands.add_parser(
         "clear-anonymous-photos",
         help="delete stored pictures of passports made without an account (idempotent)",
     )
@@ -75,6 +84,8 @@ def main(argv: list[str] | None = None) -> int:
     dev.add_argument("--role", default="editor")
 
     args = parser.parse_args(argv)
+    if args.command == "hoyolab-worker":
+        return _run_hoyolab_worker()
     with SessionLocal() as session:
         if args.command == "import-data":
             try:

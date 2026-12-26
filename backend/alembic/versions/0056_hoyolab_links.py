@@ -56,7 +56,14 @@ def upgrade() -> None:
         _switch("has_redeem"),
         _word("checkin_status", "pending"),
         _word("redeem_status", "pending"),
-        _count("fail_count"),
+        _count("checkin_fails"),
+        _count("redeem_fails"),
+        _count("checkin_unknowns"),
+        _count("redeem_unknowns"),
+        sa.Column("calls_day", sa.Date()),
+        _count("calls_today"),
+        _count("manual_today"),
+        _count("codes_today"),
         _when("paused_until"),
         _when("next_checkin_at"),
         sa.Column("last_checkin_day", sa.Date()),
@@ -92,6 +99,7 @@ def upgrade() -> None:
         _word("state", "queued"),
         sa.Column("result", sa.Text()),
         _created_at(),
+        _when("not_before"),
         _when("started_at"),
         _when("finished_at"),
     )
@@ -119,6 +127,12 @@ def upgrade() -> None:
         _count("calls_today"),
         _when("paused_until"),
         sa.Column("pause_reason", sa.Text()),
+        sa.Column(
+            "retired_codes",
+            postgresql.JSONB(),
+            nullable=False,
+            server_default=sa.text("'{}'::jsonb"),
+        ),
         sa.CheckConstraint("id = 1", name="ck_hoyolab_worker_single_row"),
     )
 

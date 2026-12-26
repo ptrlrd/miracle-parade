@@ -56,6 +56,12 @@ def current_key_id() -> str:
     return _key_id(_public_key())
 
 
+def holds_current_key() -> bool:
+    current = current_key_id()
+    keys = (_load(PrivateKey, text) for text in get_settings().hoyolab_private_key_list)
+    return any(_key_id(key.public_key) == current for key in keys)
+
+
 def seal(user_id: uuid.UUID, cookies: HoyolabCookies) -> SealedCookies:
     key = _public_key()
     payload = json.dumps({"user_id": str(user_id), "cookies": cookies.as_dict()}).encode()

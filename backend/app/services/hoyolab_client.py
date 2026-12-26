@@ -1,6 +1,5 @@
 from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
-from enum import StrEnum
 from typing import Any
 
 import aiohttp
@@ -8,33 +7,11 @@ import genshin
 from genshin.client.manager import managers
 
 from app.services.hoyolab_cookies import HoyolabCookies
+from app.services.hoyolab_states import Result
 
 GAME = genshin.Game.PETIT_PLANET
 REQUEST_TIMEOUT_SECONDS = 20.0
 REFUSED_STATUSES = (403, 429)
-
-
-class Result(StrEnum):
-    OK = "ok"
-    ALREADY_DONE = "already_done"
-    NOT_DONE = "not_done"
-    UNCONFIRMED = "unconfirmed"
-    COOKIES_REJECTED = "cookies_rejected"
-    COOKIES_MISSING = "cookies_missing"
-    CAPTCHA = "captcha"
-    TOO_FREQUENT = "too_frequent"
-    NO_ACCOUNT = "no_account"
-    INVALID_CODE = "invalid_code"
-    EXPIRED = "expired"
-    USED_UP = "used_up"
-    NOT_ACTIVE = "not_active"
-    WRONG_REGION = "wrong_region"
-    LEVEL_TOO_LOW = "level_too_low"
-    COOLDOWN = "cooldown"
-    TIMEOUT = "timeout"
-    UNAVAILABLE = "unavailable"
-    UNREADABLE = "unreadable"
-    UNKNOWN = "unknown"
 
 
 RETCODES = {

@@ -1,0 +1,761 @@
+import asyncio
+import json
+import logging
+import random
+from datetime import UTC, datetime, timedelta
+
+import pytest
+from pydantic import SecretStr
+from sqlalchemy import func, select
+
+from app.config import get_settings
+from app.models import (
+    Dataset,
+    HoyolabJob,
+    HoyolabLink,
+    HoyolabNotice,
+    HoyolabRedemption,
+    HoyolabWorker,
+    User,
+)
+from app.services import (
+    hoyolab_client,
+    hoyolab_links,
+    hoyolab_notices,
+    hoyolab_schedule,
+    hoyolab_vault,
+    hoyolab_worker,
+)
+from app.services.hoyolab_cookies import parse_cookies
+from app.services.hoyolab_worker import Worker
+from tests.hoyolab_server import (
+    ACCOUNTS,
+    NO_RISK,
+    PLANET_ACCOUNT,
+    REDEEM,
+    SIGN,
+    STATUS,
+    FakeHoyolab,
+    answer,
+    status,
+)
+
+SENTINEL = "sentinel-cookie-value"
+CHECKIN_COOKIES = {"ltuid_v2": "4000001", "ltoken_v2": SENTINEL, "ltmid_v2": "mid_hy"}
+REDEEM_COOKIES = {
+    "account_id_v2": "4000001",
+    "cookie_token_v2": SENTINEL,
+    "account_mid_v2": "mid_hy",
+}
+START = datetime(2026, 12, 27, 18, 0, tzinfo=UTC)
+TODAY = hoyolab_schedule.day_of(START)
+DAY = timedelta(days=1)
+HOUR = timedelta(hours=1)
+
+
+class FakeClock:
+    def __init__(self):
+        self.time = START
+        self.stopping = False
+
+    def now(self):
+        return self.time
+
+    async def sleep(self, seconds):
+        self.time += timedelta(seconds=seconds)
+        await asyncio.sleep(0)
+
+
+class World:
+    def __init__(self, db, sessions, monkeypatch):
+        self.db = db
+        self.sessions = sessions
+        self.monkeypatch = monkeypatch
+        self.clock = FakeClock()
+        self.server = FakeHoyolab()
+        self.alerts = []
+        self.times = []
+        self.server.on_request = lambda _path: self.times.append(self.clock.now())
+        self.worker = self.new_worker()
+
+    def new_worker(self):
+        return Worker(self.sessions, self.clock, random.Random(7), self.alerts.append)
+
+    def add(self, name="player", *, redeem=True, **columns):
+        user = User(username=name, discord_id=f"id-{name}")
+        self.db.add(user)
+        self.db.flush()
+        cookies = parse_cookies({**CHECKIN_COOKIES, **(REDEEM_COOKIES if redeem else {})})
+        sealed = hoyolab_vault.seal(user.id, cookies)
+        link = {
+            "game_uid": "1700000001",
+            "region": "prod_test",
+            "checkin_status": "active",
+            "redeem_status": "active",
+            "has_redeem": redeem,
+            "consent_version": 1,
+            "consented_at": START,
+            **columns,
+        }
+        self.db.add(
+            HoyolabLink(
+                user_id=user.id,
+                hoyolab_hash=name,
+                key_id=sealed.key_id,
+                secret=sealed.secret,
+                **link,
+            )
+        )
+        self.db.commit()
+        return user.id
+
+    def ask(self, user_id, kind="checkin", source="site", code=None, **columns):
+        job = HoyolabJob(
+            user_id=user_id,
+            kind=kind,
+            source=source,
+            code=code,
+            created_at=self.clock.now(),
+            **columns,
+        )
+        self.db.add(job)
+        self.db.commit()
+        return job.id
+
+    def codes(self, *rows):
+        table = {"sections": [{"id": "codes", "rows": list(rows)}]}
+        self.db.merge(Dataset(key="redeem-codes", data=table))
+        self.db.commit()
+
+    def refresh(self):
+        self.db.rollback()
+        self.db.expire_all()
+
+    def drain(self, worker=None):
+        worker = worker or self.worker
+
+        async def until_idle():
+            for _ in range(200):
+                if not await worker.tick():
+                    return
+            raise AssertionError("the worker never went idle")
+
+        self.server.run(self.monkeypatch, until_idle)
+        self.refresh()
+
+    def run_for(self, length, step=None):
+        step = step or (60 if length <= 2 * HOUR else 1200)
+        end = self.clock.now() + length
+
+        async def until_end():
+            while self.clock.now() < end:
+                if not await self.worker.tick():
+                    await self.clock.sleep(step)
+
+        self.server.run(self.monkeypatch, until_end)
+        self.refresh()
+
+    def link(self, user_id):
+        return self.db.get(HoyolabLink, user_id, populate_existing=True)
+
+    def job(self, job_id):
+        return self.db.get(HoyolabJob, job_id, populate_existing=True)
+
+    def results(self):
+        return list(self.db.scalars(select(HoyolabJob.result).order_by(HoyolabJob.finished_at)))
+
+    def notices(self):
+        rows = self.db.scalars(select(HoyolabNotice).order_by(HoyolabNotice.created_at))
+        return [(row.kind, row.details.get("feature")) for row in rows]
+
+    def tried(self, user_id, code):
+        return self.db.get(HoyolabRedemption, (user_id, code), populate_existing=True)
+
+    def gaps(self):
+        pairs = zip(self.times, self.times[1:], strict=False)
+        return [later - earlier for earlier, later in pairs]
+
+
+@pytest.fixture()
+def world(db, session_factory, monkeypatch):
+    public, private = hoyolab_vault.new_keys()
+    settings = get_settings()
+    monkeypatch.setattr(settings, "hoyolab_enabled", True)
+    monkeypatch.setattr(settings, "hoyolab_allowed_discord_ids", "*")
+    monkeypatch.setattr(settings, "hoyolab_public_key", public)
+    monkeypatch.setattr(settings, "hoyolab_private_keys", SecretStr(private))
+    monkeypatch.setattr(hoyolab_client, "REQUEST_TIMEOUT_SECONDS", 0.3)
+    return World(db, session_factory, monkeypatch)
+
+
+def official(code, **more):
+    return {"code": code, "state": "official", **more}
+
+
+def signs_in(server, times=1):
+    for _ in range(times):
+        server.reply(STATUS, status(False), status(True))
+        server.reply(SIGN, answer(NO_RISK))
+
+
+def test_a_new_link_is_verified_and_its_first_checkin_planned(world):
+    user = world.add(
+        game_uid=None, checkin_status="pending", redeem_status="pending", auto_checkin=True
+    )
+    job = world.ask(user, "verify")
+    world.server.reply(ACCOUNTS, answer({"list": [PLANET_ACCOUNT]}))
+    world.drain()
+    link = world.link(user)
+    assert (link.game_uid, link.region) == ("1700000001", "prod_test")
+    assert (link.checkin_status, link.redeem_status) == ("active", "active")
+    assert world.job(job).state == "done"
+    assert link.next_checkin_at > world.clock.now()
+    assert hoyolab_schedule.day_of(link.next_checkin_at) == TODAY
+
+
+def test_a_link_without_redeem_cookies_only_checks_in(world):
+    user = world.add(game_uid=None, redeem=False, checkin_status="pending")
+    world.ask(user, "verify")
+    world.server.reply(ACCOUNTS, answer({"list": [PLANET_ACCOUNT]}))
+    world.drain()
+    link = world.link(user)
+    assert (link.checkin_status, link.redeem_status) == ("active", "no_cookies")
+
+
+def test_an_automatic_checkin_runs_once_a_day(world):
+    user = world.add(auto_checkin=True, next_checkin_at=START, notify="all")
+    signs_in(world.server, 3)
+    world.run_for(2 * DAY + 14 * HOUR)
+    assert world.server.paths() == [STATUS, SIGN, STATUS] * 3
+    assert {request.cookies["ltoken_v2"] for request in world.server.seen} == {SENTINEL}
+    assert world.notices() == [("checkin_result", None)] * 3
+    days = {hoyolab_schedule.day_of(moment) for moment in world.times}
+    assert days == {TODAY, TODAY + DAY, TODAY + 2 * DAY}
+    assert world.link(user).last_checkin_day == TODAY + 2 * DAY
+
+
+def test_already_checked_in_counts_as_done(world):
+    user = world.add()
+    job = world.ask(user)
+    world.server.reply(STATUS, status(True))
+    world.drain()
+    assert (world.job(job).state, world.job(job).result) == ("done", "already_done")
+    assert world.link(user).last_checkin_day == TODAY
+    again = world.ask(user)
+    world.drain()
+    assert world.job(again).result == "already_done"
+    assert world.server.paths() == [STATUS]
+
+
+def test_an_already_claimed_code_counts_as_done(world):
+    user = world.add(checkin_fails=2, redeem_fails=2)
+    job = world.ask(user, "redeem", code="PLANET")
+    world.server.reply(REDEEM, answer(retcode=-2017))
+    world.drain()
+    assert world.job(job).state == "done"
+    assert world.tried(user, "PLANET").outcome == "already_done"
+    assert (world.link(user).redeem_fails, world.link(user).checkin_fails) == (0, 2)
+
+
+@pytest.mark.parametrize(
+    ("reply", "result"),
+    [
+        (answer(retcode=-100), "cookies_rejected"),
+        (answer({**NO_RISK, "risk_code": 5001}), "captcha"),
+        (answer(retcode=1034), "captcha"),
+        (answer(retcode=-10002), "no_account"),
+    ],
+)
+def test_a_refused_checkin_pauses_only_checkin_and_tells_the_player_once(world, reply, result):
+    user = world.add(auto_checkin=True, auto_redeem=True, next_checkin_at=START)
+    world.codes(official("PLANET"))
+    world.server.reply(STATUS, status(False))
+    world.server.reply(SIGN, reply)
+    world.server.reply(REDEEM, answer({"msg": "ok"}))
+    world.run_for(3 * DAY)
+    link = world.link(user)
+    assert (link.checkin_status, link.redeem_status) == (result, "active")
+    assert world.notices() == [(result, "checkin")]
+    assert sorted(world.server.paths()) == sorted([STATUS, SIGN, REDEEM])
+
+
+@pytest.mark.parametrize(
+    ("retcode", "result"), [(-1071, "cookies_rejected"), (10035, "captcha"), (-1073, "no_account")]
+)
+def test_a_refused_code_pauses_only_codes(world, retcode, result):
+    user = world.add(auto_checkin=True, auto_redeem=True, next_checkin_at=START)
+    world.codes(official("PLANET"), official("SECOND"))
+    signs_in(world.server)
+    world.server.reply(REDEEM, answer(retcode=retcode))
+    world.run_for(HOUR)
+    link = world.link(user)
+    assert (link.checkin_status, link.redeem_status) == ("active", result)
+    assert world.server.paths().count(REDEEM) == 1
+    assert world.notices() == [(result, "redeem")]
+    assert "paused" in world.results()
+
+
+def test_the_captcha_message_is_the_agreed_one():
+    assert hoyolab_notices.text("captcha", {"feature": "checkin"}) == (
+        "HoYoLAB asked for a captcha, so I stopped automatic check-in for your account. "
+        "Check in once yourself on HoYoLAB, then press Resume in `/hoyolab status`."
+    )
+
+
+def test_a_refused_verification_puts_the_whole_link_on_hold(world):
+    user = world.add(game_uid=None, checkin_status="pending", redeem_status="pending")
+    world.ask(user, "verify")
+    world.server.reply(ACCOUNTS, answer(retcode=-100))
+    world.drain()
+    assert world.link(user).checkin_status == world.link(user).redeem_status == "cookies_rejected"
+    assert world.notices() == [("cookies_rejected", "link")]
+
+
+def test_a_verification_without_an_answer_is_tried_twice_and_then_reported(world):
+    user = world.add(game_uid=None, checkin_status="pending", redeem_status="pending")
+    world.ask(user, "verify")
+    world.server.reply(ACCOUNTS, "hang", "drop")
+    world.run_for(HOUR)
+    assert world.results() == ["timeout", "unavailable"]
+    assert world.link(user).checkin_status == "pending"
+    assert [kind for kind, _feature in world.notices()] == ["unreachable"]
+
+
+def test_too_frequent_backs_off_longer_each_time_and_then_pauses(world):
+    user = world.add(auto_checkin=True, next_checkin_at=START)
+    world.server.reply(STATUS, *[answer(retcode=-110)] * 4)
+    world.run_for(4 * DAY)
+    assert len(world.times) == 4
+    for gap, wanted in zip(world.gaps(), [HOUR, 6 * HOUR, 24 * HOUR], strict=True):
+        assert wanted <= gap < wanted + timedelta(minutes=22)
+    assert world.link(user).checkin_status == "too_frequent"
+    assert world.notices() == [("too_frequent", "checkin")]
+
+
+def test_a_back_off_holds_every_request_of_that_account_only(world):
+    slowed, other = world.add("slowed"), world.add("other")
+    world.server.reply(REDEEM, answer(retcode=1028))
+    world.ask(slowed, "redeem", code="PLANET")
+    world.drain()
+    held, free = world.ask(slowed), world.ask(other)
+    signs_in(world.server)
+    world.drain()
+    assert (world.job(held).result, world.job(free).result) == ("paused", "ok")
+
+
+def test_too_frequent_codes_back_off_and_then_pause(world):
+    user = world.add(auto_redeem=True)
+    world.codes(official("PLANET"), official("SECOND"))
+    world.server.reply(REDEEM, *[answer(retcode=-500004)] * 4)
+    world.run_for(4 * DAY)
+    assert world.server.paths() == [REDEEM] * 4
+    assert world.link(user).redeem_status == "too_frequent"
+    assert world.notices() == [("too_frequent", "redeem")]
+
+
+def test_after_a_timeout_the_status_is_read_first(world):
+    world.add(auto_checkin=True, next_checkin_at=START)
+    world.server.reply(STATUS, status(False), status(True))
+    world.server.reply(SIGN, "hang")
+    world.run_for(12 * HOUR)
+    assert world.server.paths() == [STATUS, SIGN, STATUS]
+    assert world.results() == ["timeout", "already_done"]
+    assert world.times[2] - world.times[1] >= HOUR
+
+
+@pytest.mark.parametrize("reply", ["hang", answer(retcode=-1)])
+def test_an_unreachable_site_gets_one_more_try_that_day(world, reply):
+    user = world.add(auto_checkin=True, next_checkin_at=START)
+    world.server.reply(STATUS, reply, reply)
+    world.run_for(12 * HOUR)
+    assert world.server.paths() == [STATUS] * 2
+    by_hand = world.ask(user)
+    world.drain()
+    assert world.job(by_hand).result == "daily_limit"
+    assert len(world.server.seen) == 2
+    link = world.link(user)
+    assert link.checkin_status == "active"
+    assert hoyolab_schedule.day_of(link.next_checkin_at) == TODAY + DAY
+
+
+def test_a_code_that_times_out_is_tried_once_more_that_day(world):
+    world.add(auto_redeem=True)
+    world.codes(official("PLANET"))
+    world.server.reply(REDEEM, "hang", "hang", answer(retcode=-2017))
+    world.run_for(20 * HOUR)
+    assert world.server.paths() == [REDEEM] * 2
+    world.run_for(12 * HOUR)
+    assert world.results() == ["timeout", "timeout", "already_done"]
+
+
+@pytest.mark.parametrize("path", [STATUS, REDEEM])
+def test_three_unknown_answers_pause_and_log_only_the_number(world, path, caplog):
+    caplog.set_level(logging.INFO)
+    user = world.add(auto_checkin=path == STATUS, auto_redeem=path == REDEEM, next_checkin_at=START)
+    world.codes(official("PLANET"))
+    world.server.reply(path, *[answer(retcode=-987654, message=SENTINEL)] * 3)
+    world.run_for(6 * DAY)
+    assert world.server.paths() == [path] * 3
+    feature = "checkin" if path == STATUS else "redeem"
+    assert getattr(world.link(user), f"{feature}_status") == "unknown_answer"
+    assert world.notices() == [("unknown_answer", feature)]
+    assert "-987654" in caplog.text and SENTINEL not in caplog.text
+
+
+def test_a_success_forgets_earlier_unknown_answers(world):
+    user = world.add(auto_checkin=True, next_checkin_at=START, checkin_unknowns=2)
+    signs_in(world.server)
+    world.run_for(HOUR)
+    assert world.link(user).checkin_unknowns == 0
+
+
+@pytest.mark.parametrize("retcode", [1034, -110])
+def test_trouble_on_three_accounts_within_an_hour_stops_everything_for_a_day(world, retcode):
+    users = [world.add(f"player{number}") for number in range(5)]
+    for user in users[:4]:
+        world.ask(user)
+    world.server.reply(STATUS, *[answer(retcode=retcode)] * 3)
+    world.drain()
+    assert len(world.server.seen) == 3
+    row = world.db.get(HoyolabWorker, 1)
+    assert timedelta(hours=23, minutes=59) < row.paused_until - world.clock.now() <= DAY
+    assert "3 accounts" in row.pause_reason
+    assert len(world.alerts) == 1 and "stopped for 24 hours" in world.alerts[0]["content"]
+    world.ask(users[4])
+    world.run_for(23 * HOUR)
+    assert len(world.server.seen) == 3
+    signs_in(world.server, 2)
+    world.run_for(2 * HOUR)
+    assert world.results().count("ok") == 2
+
+
+def test_trouble_spread_over_time_does_not_stop_everything(world):
+    for number in range(3):
+        world.ask(world.add(f"player{number}"))
+        world.server.reply(STATUS, answer(retcode=1034))
+        world.drain()
+        world.clock.time += timedelta(minutes=31)
+    assert len(world.server.seen) == 3
+    assert world.db.get(HoyolabWorker, 1).paused_until is None
+
+
+def test_trouble_on_one_account_does_not_stop_everything(world):
+    user = world.add()
+    for _ in range(3):
+        world.link(user).checkin_status = "active"
+        world.db.commit()
+        world.ask(user)
+        world.server.reply(STATUS, answer(retcode=1034))
+        world.drain()
+    assert len(world.server.seen) == 3
+    assert world.db.get(HoyolabWorker, 1).paused_until is None
+
+
+def test_trouble_is_remembered_over_a_restart(world):
+    for number in range(2):
+        world.ask(world.add(f"player{number}"))
+        world.server.reply(STATUS, answer(retcode=1034))
+    world.drain()
+    world.ask(world.add("third"))
+    world.server.reply(STATUS, answer(retcode=1034))
+    restarted = world.new_worker()
+    restarted.recover()
+    world.drain(restarted)
+    assert world.db.get(HoyolabWorker, 1).paused_until is not None
+
+
+def test_requests_are_four_to_nine_seconds_apart(world):
+    for number in range(6):
+        world.ask(world.add(f"player{number}"))
+    signs_in(world.server, 6)
+    world.drain()
+    gaps = [gap.total_seconds() for gap in world.gaps()]
+    assert len(world.times) == 18
+    assert world.times[0] - START >= timedelta(seconds=4)
+    assert all(4 <= gap <= 9 for gap in gaps)
+    assert len({round(gap, 3) for gap in gaps}) > 5
+
+
+def test_codes_on_one_account_are_twenty_to_forty_seconds_apart(world):
+    world.add(auto_redeem=True)
+    world.codes(*[official(f"CODE{number}") for number in range(5)])
+    world.server.reply(REDEEM, *[answer({"msg": "ok"})] * 5)
+    world.run_for(timedelta(minutes=5), step=1)
+    assert len(world.times) == 5
+    assert all(20 <= gap.total_seconds() <= 50 for gap in world.gaps())
+
+
+def test_ten_automatic_codes_a_day(world):
+    user = world.add(auto_redeem=True)
+    world.codes(*[official(f"CODE{number:02}") for number in range(13)])
+    world.server.reply(REDEEM, *[answer({"msg": "ok"})] * 13)
+    world.run_for(20 * HOUR)
+    assert len(world.server.seen) == 10
+    world.run_for(6 * HOUR)
+    assert len({request.body["cdkey"] for request in world.server.seen}) == 13
+    assert world.link(user).codes_today == 3
+
+
+def test_forty_requests_per_account_a_day(world):
+    user = world.add(calls_day=TODAY, calls_today=38, auto_checkin=True, next_checkin_at=START)
+    by_hand = world.ask(user)
+    world.server.reply(STATUS, status(False))
+    world.server.reply(SIGN, answer(NO_RISK))
+    world.drain()
+    assert len(world.server.seen) == 2
+    assert world.job(by_hand).result == "daily_limit"
+    world.server.reply(STATUS, status(True))
+    world.run_for(12 * HOUR)
+    assert len(world.server.seen) == 2
+    world.run_for(12 * HOUR)
+    assert len(world.server.seen) == 3
+    assert world.link(user).last_checkin_day == TODAY + DAY
+
+
+def test_five_thousand_requests_in_total_a_day(world):
+    world.db.add(HoyolabWorker(id=1, calls_day=TODAY, calls_today=4999))
+    jobs = [world.ask(world.add(name), "verify") for name in ("first", "second")]
+    world.server.reply(ACCOUNTS, *[answer({"list": [PLANET_ACCOUNT]})] * 2)
+    world.drain()
+    assert len(world.server.seen) == 1
+    assert {world.job(job).state for job in jobs} == {"done", "queued"}
+    world.run_for(24 * HOUR)
+    assert len(world.server.seen) == 2
+    assert world.db.get(HoyolabWorker, 1).calls_today == 1
+
+
+@pytest.mark.parametrize("relink", [False, True])
+def test_unlinking_during_a_job_ends_it_and_nothing_comes_back(world, relink):
+    user = world.add()
+    world.ask(user)
+
+    def leave(_path):
+        with world.sessions.begin() as session:
+            assert hoyolab_links.unlink(session, user)
+            if relink:
+                sealed = hoyolab_vault.seal(user, parse_cookies(CHECKIN_COOKIES))
+                session.add(
+                    HoyolabLink(
+                        user_id=user,
+                        hoyolab_hash="again",
+                        key_id=sealed.key_id,
+                        secret=sealed.secret,
+                        consent_version=1,
+                        consented_at=START,
+                    )
+                )
+
+    world.server.on_request = leave
+    world.server.reply(STATUS, status(False))
+    world.drain()
+    assert world.server.paths() == [STATUS]
+    for model in (HoyolabJob, HoyolabNotice, HoyolabRedemption):
+        assert world.db.scalar(select(func.count()).select_from(model)) == 0
+    if relink:
+        assert world.link(user).last_checkin_day is None
+        assert world.link(user).checkin_status == "pending"
+    else:
+        assert world.link(user) is None
+
+
+def test_unlinking_before_the_last_answer_keeps_the_result_out(world):
+    user = world.add()
+    world.ask(user, "redeem", code="PLANET")
+
+    def leave(_path):
+        with world.sessions.begin() as session:
+            hoyolab_links.unlink(session, user)
+
+    world.server.on_request = leave
+    world.server.reply(REDEEM, answer({"msg": "ok"}))
+    world.drain()
+    assert world.link(user) is None and world.tried(user, "PLANET") is None
+
+
+def test_a_code_reported_spent_by_three_accounts_is_dropped_for_everyone(world):
+    users = [world.add(f"player{number}", auto_redeem=True) for number in range(5)]
+    row = official("PLANET")
+    world.codes(row)
+    spent = [answer(retcode=retcode) for retcode in (-2001, -2006, -2001)]
+    world.server.reply(REDEEM, *spent)
+    world.run_for(HOUR)
+    assert len(world.server.seen) == 3
+    assert list(world.db.get(HoyolabWorker, 1).retired_codes) == ["PLANET"]
+    assert len(world.alerts) == 1 and "`PLANET`" in world.alerts[0]["content"]
+    assert world.db.get(Dataset, "redeem-codes").data["sections"][0]["rows"] == [row]
+    for user in users[:3]:
+        with world.sessions.begin() as session:
+            hoyolab_links.unlink(session, user)
+    world.run_for(HOUR)
+    assert len(world.server.seen) == 3 and len(world.alerts) == 1
+
+
+@pytest.mark.parametrize(
+    ("retcode", "wait"),
+    [(-2016, timedelta(hours=1)), (-2014, timedelta(days=1)), (-2011, timedelta(days=7))],
+)
+def test_a_code_that_is_not_ready_is_tried_later(world, retcode, wait):
+    user = world.add(auto_redeem=True)
+    world.codes(official("PLANET"))
+    world.server.reply(REDEEM, answer(retcode=retcode), answer({"msg": "ok"}))
+    world.run_for(wait + HOUR)
+    assert world.server.paths() == [REDEEM] * 2
+    assert wait <= world.times[1] - world.times[0]
+    assert world.tried(user, "PLANET").outcome == "ok"
+
+
+@pytest.mark.parametrize("retcode", [0, -2017, -2001, -2006, -2008, -2003])
+def test_a_final_answer_is_never_repeated(world, retcode):
+    world.add(auto_redeem=True)
+    world.codes(official("PLANET"))
+    world.server.reply(REDEEM, answer(retcode=retcode))
+    world.run_for(3 * DAY)
+    assert len(world.server.seen) == 1
+
+
+def test_a_code_without_an_answer_is_given_up_after_five_tries(world):
+    world.add(auto_redeem=True)
+    world.codes(official("PLANET"))
+    world.server.reply(REDEEM, *[answer(retcode=-1)] * 5)
+    world.run_for(6 * DAY)
+    assert len(world.server.seen) == 5
+
+
+def test_only_confirmed_codes_are_redeemed_without_asking(world):
+    user = world.add(auto_redeem=True)
+    world.codes(official("PLANET"), {"code": "RUMOR", "state": "reported"})
+    world.server.reply(REDEEM, answer({"msg": "ok"}), answer({"msg": "ok"}))
+    world.run_for(HOUR)
+    assert [request.body["cdkey"] for request in world.server.seen] == ["PLANET"]
+    world.ask(user, "redeem", code="RUMOR")
+    world.drain()
+    assert [request.body["cdkey"] for request in world.server.seen] == ["PLANET", "RUMOR"]
+
+
+def test_people_outside_the_list_are_left_alone(world, monkeypatch):
+    user = world.add(auto_checkin=True, auto_redeem=True, next_checkin_at=START)
+    world.codes(official("PLANET"))
+    job = world.ask(user)
+    monkeypatch.setattr(get_settings(), "hoyolab_allowed_discord_ids", "id-someone-else")
+    world.run_for(HOUR)
+    assert world.server.seen == []
+    assert world.job(job).result == "not_available"
+
+
+def test_a_switch_turned_off_stops_jobs_already_in_line(world):
+    user = world.add(auto_checkin=False, auto_redeem=False)
+    jobs = [world.ask(user, source="auto"), world.ask(user, "redeem", "auto", "PLANET")]
+    world.drain()
+    assert [world.job(job).result for job in jobs] == ["switched_off"] * 2
+    assert world.server.seen == []
+
+
+def test_a_request_by_hand_goes_before_scheduled_ones(world):
+    scheduled = world.add("scheduled", auto_checkin=True, next_checkin_at=START - HOUR)
+    waiting = world.add("waiting")
+    world.ask(waiting)
+    signs_in(world.server, 2)
+    world.drain()
+    first, last = (
+        world.db.scalar(select(HoyolabJob.started_at).where(HoyolabJob.user_id == user))
+        for user in (waiting, scheduled)
+    )
+    assert first < last
+
+
+def test_a_job_cut_short_is_treated_like_a_timeout(world):
+    user = world.add(auto_checkin=True, next_checkin_at=START)
+    world.ask(user, source="auto", state="running", started_at=START)
+    world.worker.recover()
+    world.server.reply(STATUS, status(True))
+    world.run_for(2 * HOUR)
+    assert world.results() == ["timeout", "already_done"]
+
+
+def test_stopping_the_worker_puts_the_job_back(world):
+    job = world.ask(world.add())
+
+    def stop(_path):
+        world.clock.stopping = True
+
+    world.server.on_request = stop
+    world.server.reply(STATUS, status(False))
+    world.server.run(world.monkeypatch, world.worker.run)
+    world.refresh()
+    assert world.server.paths() == [STATUS]
+    assert (world.job(job).state, world.job(job).started_at) == ("queued", None)
+
+
+def test_a_link_sealed_with_a_missing_key_waits(world, monkeypatch):
+    job = world.ask(world.add())
+    other = hoyolab_vault.new_keys()[1]
+    monkeypatch.setattr(get_settings(), "hoyolab_private_keys", SecretStr(other))
+    world.drain()
+    assert world.server.seen == [] and world.notices() == []
+    assert world.job(job).state == "queued"
+    assert world.job(job).not_before == world.clock.now() + HOUR
+
+
+def test_a_damaged_link_has_to_be_made_again(world):
+    user = world.add()
+    world.ask(user)
+    world.link(user).secret = b"damaged"
+    world.db.commit()
+    world.drain()
+    assert world.server.seen == []
+    assert world.link(user).checkin_status == "cookies_rejected"
+
+
+def test_messages_follow_the_player_choice(world):
+    for name, notify in (("quiet", "off"), ("everything", "all"), ("normal", "problems")):
+        user = world.add(name, notify=notify, auto_checkin=True, next_checkin_at=START)
+        world.ask(user, "redeem", code="PLANET")
+    signs_in(world.server, 3)
+    world.server.reply(REDEEM, *[answer(retcode=-100)] * 3)
+    world.run_for(HOUR)
+    kinds = sorted(kind for kind, _feature in world.notices())
+    assert kinds == ["checkin_result", "cookies_rejected", "cookies_rejected"]
+
+
+def test_old_jobs_and_notices_are_removed_and_the_heartbeat_moves(world):
+    user = world.add()
+    old = START - timedelta(days=8)
+    kept = world.ask(user, state="done", finished_at=START - 6 * DAY)
+    world.ask(user, state="done", finished_at=old)
+    world.db.add(HoyolabNotice(user_id=user, kind="captcha", created_at=old))
+    world.db.commit()
+    world.drain()
+    assert list(world.db.scalars(select(HoyolabJob.id))) == [kept]
+    assert world.notices() == []
+    assert world.db.get(HoyolabWorker, 1).heartbeat_at == START
+
+
+def test_cookies_stay_out_of_logs_tables_and_alerts(world, caplog, capfd):
+    caplog.set_level(logging.DEBUG)
+    users = [world.add(f"player{number}", notify="all") for number in range(4)]
+    for user in users:
+        world.ask(user)
+    captcha = answer(retcode=1034, message=SENTINEL)
+    world.server.reply(STATUS, status(True), answer(retcode=-1, message=SENTINEL), "hang", "drop")
+    world.server.reply(REDEEM, answer(retcode=-100, message=SENTINEL), *[captcha] * 3)
+    world.drain()
+    for user in users:
+        world.ask(user, "redeem", code="PLANET")
+    world.drain()
+    assert len(world.server.seen) == 8 and len(world.alerts) == 1
+    stored = [
+        [str(value) for value in vars(row).values()]
+        for model in (HoyolabJob, HoyolabNotice, HoyolabRedemption, HoyolabWorker)
+        for row in world.db.scalars(select(model))
+    ]
+    printed = capfd.readouterr()
+    shown = json.dumps([stored, world.alerts]) + caplog.text + printed.out + printed.err
+    assert SENTINEL not in shown
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+def test_the_worker_does_not_serve_when_off_or_without_its_key(world, monkeypatch, enabled):
+    monkeypatch.setattr(get_settings(), "hoyolab_enabled", enabled)
+    monkeypatch.setattr(get_settings(), "hoyolab_private_keys", SecretStr(""))
+    monkeypatch.setattr(hoyolab_worker, "_log_to_console", lambda: None)
+    assert hoyolab_worker.serve(world.sessions) == int(enabled)

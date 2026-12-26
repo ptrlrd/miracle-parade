@@ -872,7 +872,14 @@ class HoyolabLink(Base):
     redeem_status: Mapped[str] = mapped_column(
         Text, default="pending", server_default=text("'pending'")
     )
-    fail_count: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    checkin_fails: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    redeem_fails: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    checkin_unknowns: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    redeem_unknowns: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    calls_day: Mapped[date | None] = mapped_column(Date)
+    calls_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    manual_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    codes_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     paused_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     next_checkin_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
     last_checkin_day: Mapped[date | None] = mapped_column(Date)
@@ -911,6 +918,7 @@ class HoyolabJob(Base):
     state: Mapped[str] = mapped_column(Text, default="queued", server_default=text("'queued'"))
     result: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    not_before: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
@@ -938,3 +946,6 @@ class HoyolabWorker(Base):
     calls_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     paused_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     pause_reason: Mapped[str | None] = mapped_column(Text)
+    retired_codes: Mapped[dict[str, str]] = mapped_column(
+        JSONB, default=dict, server_default=text("'{}'::jsonb")
+    )
