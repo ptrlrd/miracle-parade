@@ -1,0 +1,285 @@
+import uuid
+from datetime import UTC, datetime
+from typing import Any, Literal
+
+from fastapi import APIRouter, Depends, Path, Request, Response
+from pydantic import BaseModel, ConfigDict, Field, SecretStr
+from sqlalchemy.orm import Session
+
+from app.db import get_session
+from app.deps import (
+    Principal,
+    check_csrf,
+    read_limiter,
+    require_actor,
+    require_principal,
+    require_writer_request,
+    write_limiter,
+)
+from app.models import User
+from app.services import hoyolab_links, hoyolab_notices
+from app.services.editing import Actor, Forbidden
+from app.services.hoyolab_states import JobSource, Notify
+
+DAY_SECONDS = 86_400
+DISCORD_ID = Path(pattern=r"^[A-Za-z0-9_-]{2,40}$")
+SCOPE_NOTE = "Only API keys with the hoyolab:link scope may ask."
+
+
+def _never_stored(response: Response) -> None:
+    response.headers["Cache-Control"] = "no-store"
+
+
+router = APIRouter(
+    prefix="/api/editor/hoyolab", tags=["hoyolab"], dependencies=[Depends(_never_stored)]
+)
+
+
+class LooseModel(BaseModel):
+    model_config = ConfigDict(extra="ignore", populate_by_name=True)
+
+
+class LinkIn(LooseModel):
+    cookies: SecretStr = Field(max_length=20_000)
+    understood: Literal[True]
+    own_account: Literal[True] = Field(alias="ownAccount")
+    consent_version: int = Field(alias="consentVersion")
+    auto_checkin: bool = Field(False, alias="autoCheckin")
+    auto_redeem: bool = Field(False, alias="autoRedeem")
+    notify: Notify = Notify.PROBLEMS
+
+
+class SettingsIn(LooseModel):
+    auto_checkin: bool | None = Field(None, alias="autoCheckin")
+    auto_redeem: bool | None = Field(None, alias="autoRedeem")
+    notify: Notify | None = None
+
+
+class RedeemIn(LooseModel):
+    code: str | None = Field(None, max_length=40)
+
+
+class DeliveredIn(LooseModel):
+    ids: list[uuid.UUID] = Field(max_length=hoyolab_notices.FEED_LIMIT)
+
+
+def _signed_in(principal: Principal = Depends(require_principal)) -> User:
+    if principal.session is None:
+        raise Forbidden("Sign in on the site for this.")
+    return principal.user
+
+
+def _writer(
+    _actor: Actor = Depends(require_writer_request), user: User = Depends(_signed_in)
+) -> User:
+    return user
+
+
+def _leaver(
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    user: User = Depends(_signed_in),
+) -> User:
+    check_csrf(request, principal)
+    return user
+
+
+def _jobs(session: Session, jobs: list) -> dict[str, Any]:
+    answer = [hoyolab_links.job_payload(job) for job in jobs]
+    session.commit()
+    return {"jobs": answer}
+
+
+def _saved(session: Session, user: User | None) -> dict[str, Any]:
+    answer = hoyolab_links.status(session, user)
+    session.commit()
+    return answer
+
+
+@router.get(
+    "",
+    description="Whether the signed-in user may link a HoYoLAB account, and the state of their "
+    "link: switches, last check-in, tried codes, recent jobs and anything paused.",
+)
+def my_status(
+    user: User = Depends(_signed_in), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    return hoyolab_links.status(db, user)
+
+
+@router.post(
+    "/link",
+    description="Link or relink the signed-in user's own HoYoLAB account. Only the cookies that "
+    "check-in and codes need are kept, sealed. The answer never repeats them.",
+)
+def link(
+    body: LinkIn, user: User = Depends(_writer), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    hoyolab_links.require_available(user)
+    cookies = hoyolab_links.cookies_from(body.cookies.get_secret_value(), redeem=body.auto_redeem)
+    write_limiter.check(f"hoyolab-link:{user.id}", hoyolab_links.LINKS_PER_DAY, window=DAY_SECONDS)
+    hoyolab_links.link_account(
+        db,
+        user,
+        cookies,
+        auto_checkin=body.auto_checkin,
+        auto_redeem=body.auto_redeem,
+        notify=body.notify,
+        consent_version=body.consent_version,
+    )
+    return _saved(db, user)
+
+
+@router.post(
+    "/settings",
+    description="Turn the daily check-in and new codes on or off, and choose which messages the "
+    "Discord bot sends. A field that is left out stays as it is.",
+)
+def settings(
+    body: SettingsIn, user: User = Depends(_writer), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    hoyolab_links.change_settings(db, user, **body.model_dump())
+    return _saved(db, user)
+
+
+@router.post("/checkin", description="Ask for a check-in now. Answers with the queued job.")
+def checkin(user: User = Depends(_writer), db: Session = Depends(get_session)) -> dict[str, Any]:
+    return _jobs(db, hoyolab_links.request_checkin(db, user, JobSource.SITE))
+
+
+@router.post(
+    "/redeem",
+    description="Ask for one code, or with no code for every usable code this account has not "
+    "tried. Answers with one queued job per code.",
+)
+def redeem(
+    body: RedeemIn, user: User = Depends(_writer), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    return _jobs(db, hoyolab_links.request_redeem(db, user, JobSource.SITE, body.code))
+
+
+@router.post("/resume", description="Go on after a captcha or another pause.")
+def resume(user: User = Depends(_writer), db: Session = Depends(get_session)) -> dict[str, Any]:
+    hoyolab_links.resume(db, user, JobSource.SITE)
+    return _saved(db, user)
+
+
+@router.post(
+    "/unlink",
+    description="Delete the signed-in user's cookies, check-in history and code history. Works "
+    "even while the feature is switched off.",
+)
+def unlink(user: User = Depends(_leaver), db: Session = Depends(get_session)) -> dict[str, Any]:
+    unlinked = hoyolab_links.unlink(db, user.id)
+    db.commit()
+    return {"unlinked": unlinked}
+
+
+def _bot(actor: Actor = Depends(require_actor)) -> Actor:
+    hoyolab_links.require_link_bot(actor)
+    read_limiter.check(f"hoyolab:{actor.user_id}", hoyolab_links.BOT_LOOKUPS_PER_MINUTE)
+    return actor
+
+
+def _found(
+    discord_id: str = DISCORD_ID,
+    _actor: Actor = Depends(_bot),
+    db: Session = Depends(get_session),
+) -> User | None:
+    return hoyolab_links.person(db, discord_id)
+
+
+def _acting(discord_id: str = DISCORD_ID, user: User | None = Depends(_found)) -> User | None:
+    write_limiter.check(f"hoyolab:{discord_id}", hoyolab_links.BOT_ACTIONS_PER_MINUTE)
+    return user
+
+
+@router.get(
+    "/discord/{discord_id}",
+    description=f"The link of one Discord user, in the shape the site gets. {SCOPE_NOTE}",
+)
+def discord_status(
+    discord_id: str = DISCORD_ID,
+    user: User | None = Depends(_found),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    answer = hoyolab_links.status(db, user)
+    return {**answer, "available": hoyolab_links.available_to(discord_id)}
+
+
+@router.post(
+    "/discord/{discord_id}/settings",
+    description=f"Change one Discord user's switches and messages. {SCOPE_NOTE}",
+)
+def discord_settings(
+    body: SettingsIn, user: User | None = Depends(_acting), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    hoyolab_links.change_settings(db, user, **body.model_dump())
+    return _saved(db, user)
+
+
+@router.post(
+    "/discord/{discord_id}/checkin",
+    description="Queue a check-in for one Discord user. Poll their status for the result. "
+    f"{SCOPE_NOTE}",
+)
+def discord_checkin(
+    user: User | None = Depends(_acting), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    return _jobs(db, hoyolab_links.request_checkin(db, user, JobSource.DISCORD))
+
+
+@router.post(
+    "/discord/{discord_id}/redeem",
+    description="Queue one code, or every usable code, for one Discord user. Poll their status "
+    f"for the results. {SCOPE_NOTE}",
+)
+def discord_redeem(
+    body: RedeemIn, user: User | None = Depends(_acting), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    return _jobs(db, hoyolab_links.request_redeem(db, user, JobSource.DISCORD, body.code))
+
+
+@router.post(
+    "/discord/{discord_id}/resume",
+    description=f"Go on after a captcha or another pause for one Discord user. {SCOPE_NOTE}",
+)
+def discord_resume(
+    user: User | None = Depends(_acting), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    hoyolab_links.resume(db, user, JobSource.DISCORD)
+    return _saved(db, user)
+
+
+@router.post(
+    "/discord/{discord_id}/unlink",
+    description="Delete everything kept for one Discord user's link. Works even while the "
+    f"feature is switched off. {SCOPE_NOTE}",
+)
+def discord_unlink(
+    user: User | None = Depends(_found), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    unlinked = user is not None and hoyolab_links.unlink(db, user.id)
+    db.commit()
+    return {"unlinked": unlinked}
+
+
+@router.get(
+    "/notices",
+    description=f"Direct messages waiting to be sent, oldest first, with their text. {SCOPE_NOTE}",
+)
+def notices(_actor: Actor = Depends(_bot), db: Session = Depends(get_session)) -> dict[str, Any]:
+    return {"notices": hoyolab_notices.undelivered(db)}
+
+
+@router.post(
+    "/notices/delivered",
+    description="Mark direct messages as handled, also when a player's messages are closed. "
+    f"{SCOPE_NOTE}",
+)
+def delivered(
+    body: DeliveredIn, _actor: Actor = Depends(_bot), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    marked = hoyolab_notices.mark_delivered(db, body.ids, datetime.now(UTC))
+    db.commit()
+    return {"delivered": marked}

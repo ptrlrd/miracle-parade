@@ -21,6 +21,7 @@ from app.routes import (
     editor,
     feedback,
     friends,
+    hoyolab,
     market,
     overlay,
     posts,
@@ -33,6 +34,7 @@ from app.routes import (
     uid_import,
 )
 from app.services.editing import ServiceError
+from app.services.hoyolab_links import HoyolabRefusal
 
 DESCRIPTION = """
 Read-only game data for Petit Planet, as shown on miracleparade.com.
@@ -195,11 +197,13 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(ServiceError)
     def service_error(_request: Request, exc: ServiceError) -> JSONResponse:
-        return JSONResponse({"detail": exc.message}, status_code=exc.status)
+        reason = {"reason": exc.reason} if isinstance(exc, HoyolabRefusal) else {}
+        return JSONResponse({"detail": exc.message, **reason}, status_code=exc.status)
 
     app.include_router(auth.router, include_in_schema=False)
     app.include_router(editor.router, include_in_schema=False)
     app.include_router(friends.router, include_in_schema=False)
+    app.include_router(hoyolab.router, include_in_schema=False)
     app.include_router(market.router, include_in_schema=False)
     app.include_router(codes.router, include_in_schema=False)
     app.include_router(posts.router, include_in_schema=False)
