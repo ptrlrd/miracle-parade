@@ -396,7 +396,9 @@ def list_entities(
     "proficiency bonus. `sellPriceRange` has `min` (the cheapest fitting ingredients), `max` "
     "(the priciest) and `complete`. `max` is null when a slot has no known ingredient, and "
     "both are null when none has. `complete` is false when the site does not know every "
-    "ingredient that fits, so the true range may be wider. `expandable` is false when the data "
+    "ingredient that fits, so the true range may be wider. `cheapest` and `dearest` name the "
+    "ingredient that gives each end, one per slot, as `entry` and `qty`; both are empty while "
+    "`max` is null. `expandable` is false when the data "
     "does not say what fits; `partial` is true when only some of what fits is known. On "
     "`/datasets/cooking` the `dishes` rows carry `priceLow` and `priceHigh` in the same way, "
     "and a Miracle Feast keeps its fixed price in both.",
