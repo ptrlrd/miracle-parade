@@ -66,6 +66,26 @@ def test_icon_index_lists_entry_and_extra_icons(anon, db, seeded):
     assert "currency.broken" not in by_id
 
 
+def test_icon_index_offers_a_full_picture_only_where_one_is_kept(anon, db, seeded):
+    rows = list(db.scalars(select(Entity).where(Entity.slug != "void-ray").order_by(Entity.key)))
+    pictures = {
+        f"{CDN}/banners/galactic-dreamseeker.webp": None,
+        f"{CDN}/item/shovel.webp": None,
+        f"{CDN}/planets/item/deep.webp": None,
+        f"{CDN}/lyre_b.webp?v=2": f"{CDN}/full/lyre_b.png",
+        f"{CDN}/full/koi_s.png": None,
+        "/art/kookoo.svg": None,
+    }
+    for row, url in zip(rows, pictures, strict=False):
+        row.icon = url
+        row.visibility = "public"
+    db.commit()
+
+    icons = {icon["url"]: icon for icon in anon.get("/v1/icons").json()}
+    shown = {url: icons[url].get("full") for url in pictures if url in icons}
+    assert shown == pictures
+
+
 def test_icon_index_filters_by_group_and_language(anon, db, seeded):
     add_icon_table(db)
     currency = anon.get("/v1/icons?group=currency&lang=jpn").json()
