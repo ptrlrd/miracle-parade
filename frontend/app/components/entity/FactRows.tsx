@@ -11,7 +11,7 @@ import type { CreatureRow } from "@/lib/islet-creatures";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { DOUGH_ICON } from "@/lib/site";
-import type { Entity } from "@/types/game-data";
+import type { Critter, Entity } from "@/types/game-data";
 import { CutoffList } from "./CutoffList";
 import { HoverCard } from "./HoverCard";
 import { hourRange, PreviewBody } from "./sections";
@@ -76,7 +76,7 @@ export function FactRows({
   );
 }
 
-function CreatureFacts({ row }: { row: CreatureRow }) {
+function CreatureFacts({ row, habitat }: { row: CreatureRow; habitat?: string }) {
   const t = useTranslations();
   const limited = row.hours.length > 0;
   const rest = [
@@ -85,6 +85,7 @@ function CreatureFacts({ row }: { row: CreatureRow }) {
   ].filter(Boolean);
   return (
     <>
+      {habitat && `${habitat} · `}
       {limited && <Clock aria-hidden className="mr-1 inline size-3.5 align-[-0.15em]" strokeWidth={2} />}
       <span className="tabular-nums">{limited ? row.hours.map(hourRange).join(", ") : t("common.allDay")}</span>
       {rest.map((fact) => ` · ${fact}`).join("")}
@@ -92,12 +93,18 @@ function CreatureFacts({ row }: { row: CreatureRow }) {
   );
 }
 
-export function CreatureRows({ rows }: { rows: readonly CreatureRow[] }) {
+export function CreatureRows({
+  rows,
+  habitat,
+}: {
+  rows: readonly CreatureRow[];
+  habitat?: (creature: Critter) => string;
+}) {
   return (
     <FactRows
       rows={rows.map((row) => ({
         entity: row.creature,
-        facts: <CreatureFacts row={row} />,
+        facts: <CreatureFacts row={row} habitat={habitat?.(row.creature)} />,
         end: row.price === null ? null : <DoughAmount amount={row.price} />,
       }))}
     />

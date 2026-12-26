@@ -12,6 +12,7 @@ const world = vi.hoisted(() => ({
   where: null as unknown,
   backlinks: [] as unknown[],
   entities: [] as { id: string }[],
+  sketches: [] as unknown[],
 }));
 
 vi.mock("next-intl/server", async () => {
@@ -38,7 +39,7 @@ vi.mock("@/lib/api", async (original) => ({
   getSiblings: async () => ({ prev: null, next: null }),
   getEntity: async () => null,
   listEntities: async () => [],
-  resolveRef: async () => null,
+  resolveRef: async (ref: { id: string }) => world.entities.find((each) => each.id === ref.id) ?? null,
   resolveRefs: async (refs: { id: string }[]) => refs.flatMap((ref) => world.entities.filter((each) => each.id === ref.id)),
   resolveRefsInOrder: async (refs: unknown[]) => refs.map(() => null),
 }));
@@ -47,6 +48,10 @@ vi.mock("@/lib/data-tables", async (original) => ({
   getDataMentions: async () => world.mentions,
   getDataTable: async (key: string) => world.tables[key] ?? null,
   getModelIndex: async () => new Set<string>(),
+}));
+vi.mock("@/lib/creature-index", async (original) => ({
+  ...(await original<typeof import("@/lib/creature-index")>()),
+  creatureSketches: async () => world.sketches,
 }));
 vi.mock("@/lib/where", async (original) => ({
   ...(await original<typeof import("@/lib/where")>()),
@@ -190,6 +195,123 @@ describe("sections of an entry page", () => {
     world.where = null;
     world.backlinks = [];
     world.entities = [];
+    world.sketches = [];
+  });
+
+  describe("where a creature or flower is found", () => {
+    const starsea = { id: "planetoid.starsea", slug: "starsea", kind: "planetoid", name: { eng: "Starsea Islets" }, biome: "unknown", unlock: { value: null }, description: {} };
+    const hexia = { ...starsea, id: "planetoid.hexia", slug: "hexia", name: { eng: "Hexia" } };
+    const islet = (name: string) => ({ id: `islet.${name}`, slug: name.toLowerCase(), kind: "islet", name: { eng: name }, description: {}, unlock: { value: null } });
+    const zone = (id: string, title: string, rows: [string, string][]) =>
+      mention("islets", "Islets", id, title, [column("islet", "Islet")], rows.map(([name, unlock]) => ({ islet: { eng: name }, unlock: { eng: unlock } })));
+    const koi = (biomes: string[]) =>
+      ({
+        id: "critter.1", slug: "koi", kind: "critter", name: { eng: "Koi" }, category: "fish", rarity: { value: 1 }, sellPrice: { value: null }, cooksInto: [],
+        spawn: [{ biomes: biomes.map((id) => ({ kind: "planetoid", id })) }],
+      }) as unknown as Partial<Entity>;
+    const render = async (entity: Partial<Entity>) => {
+      const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...entity } as Entity }));
+      const facts = all.filter((node) => kindOf(node) === "FactStrip").flatMap((node) => node.props.facts as unknown as { label: string; value: ReactNode }[]);
+      const where = all.find((node) => node.props.id === "where");
+      return { fact: facts.find((each) => each.label === "Where")?.value, where, ids: all.filter((node) => node.type === "section").map((node) => node.props.id) };
+    };
+    const names = ["Bamboo", "Garlic", "Lakeheart", "Waterwheel"];
+    beforeEach(() => {
+      world.entities = [starsea, hexia];
+      world.backlinks = [{ relation: "onIslets", entities: names.map(islet) }];
+      world.mentions = [
+        zone("hexia-h83", "Hexia Zone H83", [["Bamboo", "From the start"], ["Garlic", "From the start"], ["Lakeheart", "From the start"]]),
+        zone("taffeh-t31", "Taffeh Zone T31", [["Waterwheel", "After landing on 8 different Islets"]]),
+      ];
+    });
+
+    it("names two of four islets on top and lists all of them once, by zone, with only the special unlock rule", async () => {
+      const { fact, where, ids } = await render(koi(["planetoid.starsea"]));
+      expect(text(fact)).toBe("Bamboo , Garlic , and 2 more Show on the map");
+      expect(html(fact)).toContain('href="#where"');
+      expect(html(fact)).toContain('href="/starsea?zone=hexia-h83&amp;islet=bamboo"');
+      expect(text(where)).toBe(
+        "Where to find it Hexia Zone H83 3 Bamboo Garlic Lakeheart Taffeh Zone T31 1 Waterwheel After landing on 8 different Islets",
+      );
+      expect(html(where)).toContain('href="/starsea#taffeh-t31"');
+      expect(ids).toEqual(["when", "where"]);
+    });
+
+    it("names the planets first when it also lives on them", async () => {
+      const { fact, where } = await render(koi(["planetoid.hexia", "planetoid.starsea"]));
+      expect(text(fact)).toMatch(/^Hexia and 4 islets/);
+      expect(text(where)).toMatch(/^Where to find it Hexia Hexia Zone H83 3/);
+    });
+
+    it("says that the islets are not known yet instead of naming the Starsea as a place", async () => {
+      world.mentions = [];
+      world.backlinks = [];
+      const { fact, where } = await render(koi(["planetoid.starsea"]));
+      expect(text(fact)).toBe("Starsea Islets . We don't know which ones yet.");
+      expect(text(where)).toContain("We don't know which ones yet.");
+    });
+
+    it("lists the islets of a flower once and opens the map on that flower", async () => {
+      const flower = { ...tree, id: "forage.9", slug: "purple-stock", name: { eng: "Purple Stock" }, locations: [{ kind: "planetoid", id: "planetoid.starsea" }] };
+      const { fact, ids } = await render(flower as Partial<Entity>);
+      expect(html(fact)).toContain("item=purple-stock");
+      expect(ids).toEqual(["where"]);
+    });
+  });
+
+  describe("an islet page", () => {
+    const cactus = {
+      id: "islet.cactus", slug: "cactus-islet", kind: "islet", name: { eng: "Cactus Islet" }, type: "specialty", galaxy: "taffeh",
+      zone: { table: "islets", section: "taffeh-t31" }, unlock: { value: { eng: "From the start" } }, tiers: { eng: "Tier 1 55% · Tier 2 45%" },
+      creatures: [], specialties: [{ kind: "forage", id: "forage.50362" }],
+    };
+    const lead = async (more: object) => {
+      const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...cactus, ...more } as unknown as Entity }));
+      const box = all.find((node) => kindOf(node) === "Infobox");
+      const labels = (box?.props.groups as unknown as { rows: { label: string }[] }[]).flatMap((group) => group.rows.map((each) => each.label));
+      const tier = all.find((node) => node.type === "p" && text(node).startsWith("Which version"));
+      return { said: text(all.find((node) => kindOf(node) === "Para")), tier, labels };
+    };
+    beforeEach(() => {
+      world.tables = { islets: { title: {}, sections: [{ id: "taffeh-t31", title: { eng: "Taffeh Zone T31" }, columns: [], rows: [{ islet: { eng: "Cactus Islet" } }] }] } };
+      world.entities = [{ id: "forage.50362", slug: "cactus", kind: "forage", name: { eng: "Cactus" }, description: {}, extra: [row("Type", "Tree")] } as never];
+    });
+
+    it("says where it is, when it opens, what to look for and how the version is picked", async () => {
+      const { said, tier, labels } = await lead({});
+      expect(said).toBe("Cactus Islet is a local specialty islet in Taffeh Zone T31 . It's open from the start. Look for Cactus .");
+      expect(text(tier)).toBe("Which version you land on is down to chance: Tier 1 55%, Tier 2 45%. How tiers work");
+      expect(html(tier)).toContain('href="/starsea#how-tiers-work"');
+      expect(labels).not.toContain("Tier chances");
+    });
+
+    it("has no tier line when there is only one version", async () => {
+      const { said, tier } = await lead({ tiers: { eng: "Tier 1 100%" }, unlock: { value: { eng: "After landing on 8 different Islets" } } });
+      expect(tier).toBeUndefined();
+      expect(said).toContain("It opens after you land on 8 different islets.");
+    });
+
+    it("introduces the Neighbor of an encounter islet with what they are best at", async () => {
+      world.entities = [
+        { id: "neighbor.1", slug: "msafiri", kind: "neighbor", name: { eng: "Msafiri" }, description: {}, birthday: { value: { month: 8, day: 8 } }, lovedGifts: [{ kind: "furniture", id: "furniture.1" }] },
+        { id: "furniture.1", slug: "drum", kind: "furniture", name: { eng: "Drum" }, description: {} },
+      ] as never;
+      const level = (value: string) => ({ eng: value });
+      world.tables["voyage-companions"] = {
+        title: {},
+        sections: [{
+          id: "skills", title: {}, columns: [column("neighbor", "Neighbor", "items"), column("mining", "Mining"), column("woodcutting", "Woodcutting"), column("fishing", "Fishing")],
+          rows: [{ neighbor: [{ ref: "neighbor.1", name: { eng: "Msafiri" } }], mining: level("Enthusiast"), woodcutting: level("Expert"), fishing: level("Expert") }],
+        }],
+      };
+      const { sections } = await page({ ...cactus, type: "encounter", specialties: [], tiers: undefined, unlock: { value: null }, neighbor: { kind: "neighbor", id: "neighbor.1" } } as unknown as Partial<Entity>);
+      expect(sections).toEqual([
+        {
+          title: "Meet Msafiri",
+          body: "Msafiri Birthday August 8 Good at Fishing and Woodcutting Loves Drum How to invite Reach Bond Level 3 to invite Msafiri to move in. Everything about Msafiri",
+        },
+      ]);
+    });
   });
 
   it("shows the seed facts on a seed page instead of a bare Crop grades heading", async () => {

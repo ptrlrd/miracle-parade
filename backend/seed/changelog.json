@@ -6,6 +6,13 @@
       {
         "date": "2026-12-26",
         "title": {
+          "eng": "Islet pages say when each islet opens, what to look for and what you can make with it, creature pages show what else is out at the same time and when a seasonal creature comes back, and dishes name their cheapest and best-selling ingredients"
+        },
+        "href": "/islets/cactus-islet"
+      },
+      {
+        "date": "2026-12-26",
+        "title": {
           "eng": "Furniture pages show similar pieces and what a full set costs, material pages add up how much every recipe needs, and islet pages list each creature's hours and price"
         },
         "href": "/furniture/rattan-armchair"

@@ -72,7 +72,7 @@ import { listingsFromMentions, purchaseTerms, sellsForNeighbors, type ShopListin
 import { clothingNumber, STUDIO_PATH, studioHref } from "@/lib/character";
 import { withSetIcon } from "@/lib/set-art";
 import { shopShelves } from "@/lib/shop-stock";
-import { ENTITY_KINDS, WEATHERS } from "@/types/game-data";
+import { ENTITY_KINDS, SEASONS, WEATHERS } from "@/types/game-data";
 import type {
   Critter,
   CritterCategory,
@@ -117,7 +117,15 @@ import { isDish, shopOffer } from "./metadata";
 import { DishFills, DishIngredients, DishLinks } from "./dish";
 import { DyeColors } from "./DyeColors";
 import { CreatureRows, DoughAmount, FactRows } from "./FactRows";
-import { creatureGroups } from "@/lib/islet-creatures";
+import { FoundInZones, PlacesFact, UnnamedIslets } from "./FoundOn";
+import { NeighborCard } from "./NeighborCard";
+import { WhatToMake } from "./WhatToMake";
+import { YearStrip } from "./YearStrip";
+import { creatureSketches, sameShadow, shadowGroup, whileThere } from "@/lib/creature-index";
+import { foundZones } from "@/lib/islet-places";
+import { isletOpening, namedSpecialties, tierChances } from "@/lib/islet-specialties";
+import { whatToMake } from "@/lib/what-to-make";
+import { creatureGroups, creatureRow } from "@/lib/islet-creatures";
 import { isCut } from "@/lib/cutoff";
 import { furnitureSketches, setCost, similarFurniture, type FurnitureSketch, type SetCost } from "@/lib/furniture-index";
 import { dyeParts, hasDyeCode } from "@/lib/dye-colors";
@@ -440,6 +448,12 @@ const WHERE_SECTIONS: ReadonlySet<string> = new Set([
   `${GROWTH_TABLE}/${CHOPPING_SECTION}`,
   `drops/${DEPOSITS_SECTION}`,
 ]);
+const STARSEA_PLACE = "planetoid.starsea";
+const HABITAT_ROW = "Habitat";
+const CATCHING_TABLE = "catching";
+const SKILLS_TABLE = "voyage-companions";
+const BEST_SKILL = "Expert";
+const HOW_TIERS_WORK = "/starsea#how-tiers-work";
 const WHERE_ROW: Readonly<Record<WhereRole, string>> = {
   wood: "Dropped when chopping",
   tree: "Chopping drops",
@@ -635,6 +649,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
   if (entity.community) chips.push(<Tag key="community">{t("detail.community")}</Tag>);
   const lead: ReactNode[] = [];
   let leadBlock: ReactNode = null;
+  let leadNote: ReactNode = null;
   let giftLead: ReactNode = null;
   let infoArt: ReactNode = null;
   let comesFrom: WhereRole | null = null;
@@ -662,6 +677,34 @@ export async function EntityView({ entity }: { entity: Entity }) {
       price: format.number(offer.price),
       currency: offer.currency,
     });
+  };
+  const isletZones = entity.kind === "critter" || entity.kind === "forage" ? foundZones(ownMentions, linked("onIslets")) : [];
+  let mergedIslets = false;
+  let catchingShown = false;
+  const isletsBlock = (places: readonly Planetoid[], itemSlug?: string): { fact: ReactNode; body: ReactNode } | null => {
+    if (!places.some((place) => place.id === STARSEA_PLACE)) return null;
+    const planets = places.filter((place) => place.id !== STARSEA_PLACE);
+    if (isletZones.length === 0) {
+      return planets.length === 0 && linked("onIslets").length === 0
+        ? { fact: <UnnamedIslets />, body: <Para><UnnamedIslets /></Para> }
+        : null;
+    }
+    const onMap = isletZones.flatMap((zone) =>
+      zone.islets.flatMap((islet) => (islet.page ? [isletMapHref(zone.id, islet.page.slug, itemSlug)] : [])),
+    );
+    return {
+      fact: <PlacesFact planets={planets} zones={isletZones} mapHref={onMap[0] ?? null} />,
+      body: (
+        <>
+          {planets.length > 0 && (
+            <div className="mb-5">
+              <WhereTable planetoids={planets} head={whereHead} biomeLabel={biomeLabel} />
+            </div>
+          )}
+          <FoundInZones zones={isletZones} />
+        </>
+      ),
+    };
   };
   const listings = listingsFromMentions(entity.id, ownMentions, locale as Locale);
   const shopLink = (listing: ShopListing): ReactNode => {
@@ -902,6 +945,17 @@ export async function EntityView({ entity }: { entity: Entity }) {
         })),
       );
       const places = [...new Map(rules.flatMap((rule) => rule.planetoids).map((p) => [p.id, p])).values()];
+      const onIsletsToo = isletsBlock(places);
+      mergedIslets = onIsletsToo !== null;
+      const whereFact = onIsletsToo?.fact ?? <EntityLinks entities={places} />;
+      const sketches = await creatureSketches();
+      const shadow = entity.category === "fish" ? shadowGroup(ownMentions) : null;
+      const alikeIds = shadow
+        ? sameShadow(sketches, entity.id, rowRefs([shadow]))
+        : entity.category === "fish"
+          ? []
+          : whileThere(sketches, entity.id);
+      const alike = (await resolveRefs(alikeIds.map((id) => ({ kind: "critter" as const, id }))).catch(() => [])).map(creatureRow);
       chips.push(<Rarity key="rarity" rarity={entity.rarity.value} tag />);
       lead.push(t.rich("detail.lead.critterPlain", { ...rich, name, type: s.critterNoun[entity.category] }));
       hiddenRows.add(ISLETS_ROW);
@@ -985,7 +1039,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         {
           title: s.availability,
           rows: [
-            ...(places.length > 0 ? [{ label: s.where, value: <EntityLinks entities={places} /> }] : []),
+            ...(places.length > 0 ? [{ label: s.where, value: whereFact }] : []),
             ...(rules.length > 0
               ? [
                   { label: s.season, value: single ? <SeasonWords seasons={single.seasons} /> : varies },
@@ -1000,7 +1054,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       leadBlock = (
         <FactStrip
           facts={leadFacts([
-            ...(places.length > 0 ? [{ label: s.where, icon: "pin" as const, value: <EntityLinks entities={places} /> }] : []),
+            ...(places.length > 0 ? [{ label: s.where, icon: "pin" as const, value: whereFact }] : []),
             ...(rules.length > 0
               ? [
                   { label: s.season, icon: "leaf" as const, value: single ? <SeasonWords seasons={single.seasons} /> : varies },
@@ -1012,22 +1066,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
           ])}
         />
       );
-      if (places.length > 0) {
-        sections.push({
-          id: "where",
-          title: s.whereTitle,
-          tone: "gallery",
-          body: <WhereTable planetoids={places} head={whereHead} biomeLabel={biomeLabel} />,
-        });
-      }
-      if (dishes.length > 0) {
-        sections.push({
-          id: "cooks-into",
-          title: t("relation.cooksInto"),
-          tone: "recipes",
-          body: <RelRow entities={dishes} />,
-        });
-      }
       if (rules.length > 0) {
         sections.push({
           id: "when",
@@ -1057,6 +1095,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 </>
               )}
               <HourStrip hours={rule.hours} />
+              {rule.seasons && rule.seasons.length > 0 && rule.seasons.length < SEASONS.length && (
+                <YearStrip seasons={rule.seasons} />
+              )}
               <Note>
                 {rule.hours && rule.hours.length > 0
                   ? t.rich("detail.outDuring", {
@@ -1073,6 +1114,55 @@ export async function EntityView({ entity }: { entity: Entity }) {
               </Note>
             </div>
           )),
+        });
+      }
+      if (alike.length > 0) {
+        catchingShown = shadow !== null;
+        const cell = (key: string) => {
+          const value = shadow?.[key];
+          return isLocalizedCell(value) ? localize(value, locale) : "";
+        };
+        sections.push({
+          id: shadow ? "same-shadow" : "while-there",
+          title: t(shadow ? "detail.sameShadow" : "detail.whileThere"),
+          tone: "gallery",
+          body: (
+            <>
+              {shadow && (
+                <Para>
+                  {t("detail.sameShadowIntro", {
+                    shadow: cell("shadow"),
+                    difficulty: cell("difficulty"),
+                    water: cell("water"),
+                  })}
+                </Para>
+              )}
+              <CreatureRows
+                rows={alike}
+                habitat={
+                  shadow
+                    ? (creature) => localize(creature.extra?.find((row) => row.label.eng === HABITAT_ROW)?.value, locale)
+                    : undefined
+                }
+              />
+            </>
+          ),
+        });
+      }
+      if (places.length > 0) {
+        sections.push({
+          id: "where",
+          title: s.whereTitle,
+          tone: "gallery",
+          body: onIsletsToo?.body ?? <WhereTable planetoids={places} head={whereHead} biomeLabel={biomeLabel} />,
+        });
+      }
+      if (dishes.length > 0) {
+        sections.push({
+          id: "cooks-into",
+          title: t("relation.cooksInto"),
+          tone: "recipes",
+          body: <RelRow entities={dishes} />,
         });
       }
       break;
@@ -1161,6 +1251,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
           : null;
       const showsPlace = sourced !== null && !(sourced.role === "ore" && sourced.where.status === "unknown");
       const planetoids = await resolveRefs(entity.locations);
+      const onIsletsToo = sourced ? null : isletsBlock(planetoids, entity.slug);
+      mergedIslets = onIsletsToo !== null;
       const family = inheritsFrom(entity) ? await getEntity("forage", inheritsFrom(entity)!) : null;
       const inherited = (family?.extra ?? [])
         .filter((row) => INHERITED_ROWS.has(row.label.eng ?? ""))
@@ -1169,7 +1261,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const tree = treeRow?.value.eng ? await findByEnglishName(["forage", "crop"], treeRow.value.eng) : null;
       const whereValue: ReactNode =
         planetoids.length > 0 ? (
-          <EntityLinks entities={planetoids} />
+          (onIsletsToo?.fact ?? <EntityLinks entities={planetoids} />)
         ) : tree ? (
           <EntityLink entity={tree} />
         ) : treeRow ? (
@@ -1319,7 +1411,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           id: "where",
           title: s.whereTitle,
           tone: "gallery",
-          body: <WhereTable planetoids={planetoids} head={whereHead} biomeLabel={biomeLabel} />,
+          body: onIsletsToo?.body ?? <WhereTable planetoids={planetoids} head={whereHead} biomeLabel={biomeLabel} />,
         });
       }
       break;
@@ -1780,6 +1872,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         resolveRefs(withRowRefs(entity.creatures, zoneEntry?.creatures)),
         resolveRefs(withRowRefs(entity.specialties, zoneEntry?.specialties)),
       ]);
+      const isletCreatures = creatures.filter((creature): creature is Critter => creature.kind === "critter");
       const type = t(`isletType.${entity.type}`);
       if (entity.icon) {
         infoArt = (
@@ -1802,8 +1895,40 @@ export async function EntityView({ entity }: { entity: Entity }) {
               name,
               neighbor: () => <EntityLink entity={neighbor} />,
             })
-          : t.rich(`detail.lead.islet.${entity.type}`, { ...rich, name }),
+          : zone && entity.zone
+            ? t.rich(`detail.islet.in.${entity.type}`, {
+                ...rich,
+                name,
+                zone: () => (
+                  <Link href={`/starsea#${entity.zone!.section}`} className="link">
+                    {localize(appearsIn ?? zone.title, locale)}
+                  </Link>
+                ),
+              })
+            : t.rich(`detail.lead.islet.${entity.type}`, { ...rich, name }),
       );
+      if (entity.type !== "encounter") {
+        const opening = isletOpening(entity.unlock.value);
+        if (opening?.type === "start") lead.push(t("detail.islet.openStart"));
+        if (opening?.type === "landings") lead.push(t("detail.islet.openLandings", { count: opening.count }));
+        const lookFor = namedSpecialties(specialties);
+        if (lookFor.length > 0) {
+          lead.push(t.rich("detail.islet.lookFor", { items: () => <EntityLinks entities={lookFor} /> }));
+        } else if (isletCreatures.length > 0) {
+          lead.push(t("detail.islet.features", { count: isletCreatures.length }));
+        }
+      }
+      const chances = tierChances(localize(entity.tiers, locale));
+      if (chances.length > 0) {
+        leadNote = (
+          <p className="mb-3 max-w-measure text-small">
+            {t("detail.islet.tiers", { chances: chances.join(", ") })}{" "}
+            <Link href={HOW_TIERS_WORK} className="link tap font-extrabold">
+              {t("voyage.tierGuide.summary")}
+            </Link>
+          </p>
+        );
+      }
       if (entity.zone && zoneEntry && entity.type !== "encounter") {
         leadBlock = <ShowOnMap href={isletMapHref(entity.zone.section, entity.slug)} />;
       }
@@ -1840,37 +1965,35 @@ export async function EntityView({ entity }: { entity: Entity }) {
             ...(entity.unlock.value === null
               ? []
               : [{ label: t("browse.labels.unlock"), value: <LocalizedField field={entity.unlock} /> }]),
-            ...(entity.tiers
-              ? [
-                  {
-                    label: t("voyage.tiers"),
-                    value: (
-                      <ul>
-                        {localize(entity.tiers, locale)
-                          .split(/\s*·\s*/)
-                          .map((tier) => (
-                            <li key={tier} className="whitespace-nowrap tabular-nums">
-                              {tier}
-                            </li>
-                          ))}
-                      </ul>
-                    ),
-                  },
-                ]
-              : []),
             ...added,
           ],
         },
       ];
       if (neighbor) {
+        const [loves, skillTable] = await Promise.all([
+          resolveRefs(neighbor.lovedGifts),
+          getDataTable(SKILLS_TABLE).catch(() => null),
+        ]);
+        const skillSection = skillTable?.sections[0];
+        const skillRow = skillSection?.rows.find((row) => rowRefs([row]).includes(neighbor.id));
+        const skills = (skillSection?.columns ?? []).flatMap((column) => {
+          const level = skillRow?.[column.key];
+          return isLocalizedCell(level) && level.eng === BEST_SKILL ? [localize(column.label, locale)] : [];
+        });
         sections.push({
           id: "neighbor",
-          title: t("kinds.neighbor"),
+          title: t("detail.islet.meet", { name: localize(neighbor.name, locale) }),
           tone: "neighbors",
-          body: <RelRow entities={[neighbor]} />,
+          body: (
+            <NeighborCard
+              neighbor={neighbor}
+              skills={skills.sort((a, b) => a.localeCompare(b, HTML_LANG[locale]))}
+              loves={loves}
+            />
+          ),
         });
       }
-      const featured = creatureGroups(creatures.filter((creature): creature is Critter => creature.kind === "critter"));
+      const featured = creatureGroups(isletCreatures);
       if (featured.length > 0) {
         sections.push({
           id: "creatures",
@@ -1891,6 +2014,16 @@ export async function EntityView({ entity }: { entity: Entity }) {
           tone: "gallery",
           body: <RelRow entities={specialties} />,
         });
+        const makes = await whatToMake(specialties).catch(() => []);
+        if (makes.length > 0) {
+          sections.push({
+            id: "what-to-make",
+            title: t("detail.islet.make"),
+            jump: t("detail.islet.makeJump"),
+            tone: "recipes",
+            body: <WhatToMake rows={makes} />,
+          });
+        }
       }
       break;
     }
@@ -2358,6 +2491,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 body: (
                   <>
                     <DishIngredients dish={dish} locale={locale as Locale} />
+                    <DishFills dish={dish} locale={locale as Locale} />
                     <p className="mt-3">
                       <Link href="/recipes#cook" className="link tap font-extrabold">
                         {t("dish.canIMake")}
@@ -2491,7 +2625,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 </p>
               )}
             </Fragment>
-                    <DishFills dish={dish} locale={locale as Locale} />
           )),
         });
       }
@@ -2538,6 +2671,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
   }
   const onIslets = linked("onIslets");
   const namesIslets = entity.kind === "critter";
+  if (mergedIslets) shown = shown.filter((relation) => relation !== "onIslets");
   const infoboxEnglish = new Set((entity.extra ?? []).map((row) => row.label.eng ?? ""));
   if (comesFrom) shown = shown.filter((relation) => relation !== "onIslets");
   const mentions = ownMentions
@@ -2551,6 +2685,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const twins = INFOBOX_TWINS[`${mention.key}/${mention.section.id}`];
       return !twins || !twins.every((label) => infoboxEnglish.has(label));
     })
+    .filter((mention) => !(mergedIslets && mention.key === "islets"))
+    .filter((mention) => !(catchingShown && mention.key === CATCHING_TABLE))
     .filter((mention) => !(mention.key === COOKING_TABLE && isDish(entity)))
     .flatMap((mention) => {
       if (mention.key !== "islets" || namesIslets) return [mention];
@@ -3063,6 +3199,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 ))}
               </Para>
             )}
+            {leadNote}
             {description && !gameLead && asWritten(entity.description, <Para>{description}</Para>)}
             {entity.kind === "critter" && (
               <CreatureSize
