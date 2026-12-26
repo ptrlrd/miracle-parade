@@ -114,6 +114,7 @@ export interface PlateLine {
   left: string[];
   right?: string;
   draw?: MarkGlyphName;
+  wrap?: boolean;
 }
 
 export interface BrowseConfig {

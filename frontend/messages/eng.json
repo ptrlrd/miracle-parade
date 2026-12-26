@@ -1213,7 +1213,8 @@
       "style": "Style",
       "kind": "Game category",
       "request": "House request",
-      "spentAt": "Spent at"
+      "spentAt": "Spent at",
+      "find": "What you find"
     },
     "showMore": "Show more ({count} left)",
     "metaTitles": {
@@ -1511,7 +1512,55 @@
     "setSold": "{total} for the {count} sold in shops.",
     "setCrafted": "{count, plural, one {# is} other {# are}} crafted.",
     "setElsewhere": "{count, plural, one {# comes} other {# come}} from other places.",
-    "setFound": "<found></found> of {count} found"
+    "setFound": "<found></found> of {count} found",
+    "islet": {
+      "in": {
+        "ore": "<b>{name}</b> is an ore islet in <zone></zone>.",
+        "crop": "<b>{name}</b> is a crop islet in <zone></zone>.",
+        "specialty": "<b>{name}</b> is a local specialty islet in <zone></zone>.",
+        "saltwater-fish": "<b>{name}</b> is a saltwater fish islet in <zone></zone>.",
+        "freshwater-fish": "<b>{name}</b> is a freshwater fish islet in <zone></zone>.",
+        "mixed-fish": "<b>{name}</b> is a freshwater and saltwater fish islet in <zone></zone>.",
+        "insect": "<b>{name}</b> is an insect islet in <zone></zone>.",
+        "shore": "<b>{name}</b> is a shore-dweller islet in <zone></zone>.",
+        "gameplay": "<b>{name}</b> is a gameplay islet in <zone></zone>.",
+        "encounter": "<b>{name}</b> is an encounter islet in <zone></zone>.",
+        "other": "<b>{name}</b> is an islet in <zone></zone>."
+      },
+      "openStart": "It's open from the start.",
+      "openLandings": "{count, plural, one {It opens after you land on # islet.} other {It opens after you land on # different islets.}}",
+      "lookFor": "Look for <items></items>.",
+      "features": "{count, plural, one {It features # creature.} other {It features # creatures.}}",
+      "fishCount": "{count} fish",
+      "creatureCount": "{count, plural, one {# creature} other {# creatures}}",
+      "openAfter": "{count, plural, one {After # islet} other {After # islets}}",
+      "tiers": "Which version you land on is down to chance: {chances}.",
+      "meet": "Meet {name}",
+      "make": "What to make with what you find",
+      "makeJump": "What to make"
+    },
+    "makeGives": "{source} gives <material></material>",
+    "neighborCard": {
+      "goodAt": "Good at",
+      "invite": "How to invite",
+      "inviteAt": "Reach Bond Level {level} to invite {name} to move in.",
+      "everything": "Everything about {name}"
+    },
+    "sameShadow": "What else has this shadow",
+    "sameShadowIntro": "{shadow} shadow, {difficulty} to catch, in {water}.",
+    "whileThere": "While you're there",
+    "yearStrip": {
+      "out": "Out in {seasons} ({months}).",
+      "months": "{first} to {last}",
+      "season": {
+        "spring": "spring",
+        "summer": "summer",
+        "autumn": "autumn",
+        "winter": "winter"
+      },
+      "inSeason": "In season now, until {date}.",
+      "outOfSeason": "Out of season now. It's back on {date}."
+    }
   },
   "plate": {
     "found": "Found",
@@ -4511,6 +4560,8 @@
     "priceOpen": "It sells for roughly the sum of its ingredients' sell prices, so the price depends on what you cook it with.",
     "lovedBy": "Loved as a gift by {neighbors}.",
     "ingredientsTitle": "Ingredients",
+    "cheapestFill": "<b>Cheapest:</b> <items></items>, about {price} {currency}",
+    "dearestFill": "<b>Sells for the most:</b> <items></items>, about {price} {currency}",
     "needsGrade": "This slot needs {grade} quality.",
     "unknownSlot": "The wiki does not list yet what counts as {name}.",
     "takesProduceMeat": "Vegetables work here, and so do meat, eggs, milk, fish and sea urchin.",
@@ -4560,8 +4611,6 @@
     "reportLabel": "Report that {code} doesn't work",
     "reported": "Reported, thanks",
     "reportSlow": "Too many reports. Try again later.",
-    "cheapestFill": "<b>Cheapest:</b> <items></items>, about {price} {currency}",
-    "dearestFill": "<b>Sells for the most:</b> <items></items>, about {price} {currency}",
     "reportFailed": "Couldn't send. Try again.",
     "noEnd": "No end date given",
     "untilDate": "Until {date}",
@@ -5693,6 +5742,9 @@
     "perDrop": "{chance}% per drop",
     "chop": "Chop {article, select, an {an} other {a}} <tree></tree> to get <b>{name}</b>.",
     "unnamed": "Grows on Starsea Islets. We don't know which ones yet.",
+    "unnamedIslets": "<link>Starsea Islets</link>. We don't know which ones yet.",
+    "isletCount": "{count, plural, one {# islet} other {# islets}}",
+    "moreIslets": "{count} more",
     "unknown": "We don't know where this grows yet.",
     "itemGrows": "<b>{name}</b> grows on <islets></islets>.",
     "itemFound": "<b>{name}</b> is found on <islets></islets>.",

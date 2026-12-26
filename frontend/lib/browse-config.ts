@@ -19,6 +19,7 @@ import { extraText, partLabel, type DishListing, type DishSource } from "@/lib/d
 import { CHEF_LEVELS_PATH, entityHref, isDish, type RouteSegment } from "@/lib/entity-links";
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
+import { isletOpening, namedSpecialties } from "@/lib/islet-specialties";
 import { tagName, tagSlug, type TagDictionary } from "@/lib/tags";
 import type { StockSummary } from "@/lib/shop-stock";
 import type { ToolSkinGroups } from "@/lib/tool-skins";
@@ -113,6 +114,10 @@ export type BrowseMessageKey =
   | "browse.notCraftable"
   | "browse.hours"
   | `browse.requestOption.${(typeof REQUEST_KINDS)[number]}`
+  | "detail.islet.meet"
+  | "detail.islet.fishCount"
+  | "detail.islet.creatureCount"
+  | "detail.islet.openAfter"
   | "shopStock.itemCount"
   | "shopStock.priceRange"
   | "shopStock.singlePrice"
@@ -1224,6 +1229,32 @@ function setDirectory<E extends FurnitureSet | OutfitSet>(
   };
 }
 
+function isletHighlight(islet: Islet, ctx: BrowseContext): string {
+  const named = (ref: EntityRef) => localize(ctx.get(ref)?.name, ctx.locale);
+  if (islet.neighbor) {
+    const name = named(islet.neighbor);
+    return name ? ctx.t("detail.islet.meet", { name }) : "";
+  }
+  const specialties = islet.specialties.flatMap((ref) => ctx.get(ref) ?? []);
+  if (specialties.length > 0) {
+    return namedSpecialties(specialties)
+      .map((entity) => localize(entity.name, ctx.locale))
+      .join(", ");
+  }
+  const creatures = islet.creatures.flatMap((ref) => ctx.get(ref) ?? []);
+  if (creatures.length === 0) return "";
+  const fish = creatures.every((creature) => creature.kind === "critter" && creature.category === "fish");
+  return ctx.t(fish ? "detail.islet.fishCount" : "detail.islet.creatureCount", { count: creatures.length });
+}
+
+function isletOpeningText(islet: Islet, ctx: BrowseContext): string {
+  const opening = isletOpening(islet.unlock.value);
+  if (!opening) return "";
+  return opening.type === "landings"
+    ? ctx.t("detail.islet.openAfter", { count: opening.count })
+    : localize(islet.unlock.value, ctx.locale);
+}
+
 const islets: DirectoryDef<Islet> = {
   segment: "islets",
   facets: [
@@ -1254,6 +1285,22 @@ const islets: DirectoryDef<Islet> = {
     },
     { key: "unlock", label: "unlock", value: (islet, ctx) => localizedField(islet.unlock, ctx) },
     {
+      key: "highlight",
+      label: "find",
+      value: (islet, ctx) => {
+        const highlight = isletHighlight(islet, ctx);
+        return highlight ? text(highlight) : NONE;
+      },
+    },
+    {
+      key: "opens",
+      label: "unlock",
+      value: (islet, ctx) => {
+        const opening = isletOpeningText(islet, ctx);
+        return opening ? text(opening) : NONE;
+      },
+    },
+    {
       key: "critters",
       label: "critters",
       value: (islet, ctx) => text(formatNumber(islet.creatures.length, ctx)),
@@ -1263,7 +1310,7 @@ const islets: DirectoryDef<Islet> = {
     critters: (islet) => islet.creatures.length,
   },
   sorts: [{ key: "critters", label: "sortCritters", field: "critters", dir: "desc" }],
-  plate: [{ left: ["type"] }, { left: ["galaxy"] }],
+  plate: [{ left: ["highlight"], wrap: true }, { left: ["opens"] }],
   preview: { tags: ["type", "galaxy"], facts: ["critters", "unlock"] },
   columns: [
     { field: "type", stack: true },

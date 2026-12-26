@@ -234,6 +234,38 @@ describe("islet list", () => {
     expect(pier?.fields.galaxy).toEqual({ type: "none" });
     expect(pier?.fields.unlock).toEqual({ type: "none" });
   });
+
+  it("puts what you find and when it opens on the card", () => {
+    const known = new Map<string, Entity>(
+      [
+        { id: "forage.1", kind: "forage", catalogNo: 1, name: { eng: "Bamboo" }, extra: [{ label: { eng: "Type" }, value: { eng: "Tree" } }] },
+        { id: "neighbor.1", kind: "neighbor", catalogNo: 1, name: { eng: "Msafiri" } },
+        ...["critter.lake-0", "critter.lake-1"].map((id) => ({ id, kind: "critter", category: "fish", catalogNo: 1, name: { eng: id } })),
+      ].map((entity) => [entity.id, entity as unknown as Entity]),
+    );
+    const cards = buildBrowseData(
+      DIRECTORIES.islets,
+      [
+        { ...islet("bamboo", "specialty", 0, "hexia"), specialties: [{ kind: "forage", id: "forage.1" }] },
+        { ...islet("lake", "freshwater-fish", 2, "hexia"), unlock: { value: { eng: "After landing on 8 different Islets" } } },
+        { ...islet("lodge", "encounter", 0), neighbor: { kind: "neighbor", id: "neighbor.1" } },
+        islet("bare", "other", 0),
+      ],
+      {
+        ...ctx,
+        t: (key, values) => [key.split(".").pop(), ...Object.values(values ?? {})].join(" "),
+        get: (ref) => known.get(ref.id),
+      },
+    );
+    expect(cards.config.plate.map((line) => line.left)).toEqual([["highlight"], ["opens"]]);
+    const shown = cards.items.map(({ fields }) => ["highlight", "opens"].map((key) => (fields[key].type === "text" ? fields[key].text : null)));
+    expect(shown).toEqual([
+      ["Bamboo", "From the start"],
+      ["fishCount 2", "openAfter 8"],
+      ["meet Msafiri", null],
+      [null, null],
+    ]);
+  });
 });
 
 describe("item list", () => {

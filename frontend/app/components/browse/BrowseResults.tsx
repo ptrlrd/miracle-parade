@@ -52,6 +52,7 @@ export function TileFacts({ item, config }: { item: BrowseCard; config: BrowseCo
   const lines = config.plate
     .map((line) => ({
       draw: line.draw,
+      wrap: line.wrap,
       left: line.left.find((key) => applies(item.fields[key])),
       right: line.right && applies(item.fields[line.right]) ? line.right : undefined,
     }))
@@ -64,7 +65,7 @@ export function TileFacts({ item, config }: { item: BrowseCard; config: BrowseCo
           {line.left && (
             <span className="flex min-w-0 flex-1 items-center">
               <FieldLabel config={config} field={line.left} />
-              <TileValue value={item.fields[line.left]} draw={line.draw} />
+              <TileValue value={item.fields[line.left]} draw={line.draw} wrap={line.wrap} />
             </span>
           )}
           {line.right && (
@@ -99,13 +100,15 @@ function NamedLinks({ glyph, links }: { glyph: MarkGlyphName; links: BrowseLink[
   );
 }
 
-function TileValue({ value, draw }: { value: BrowseValue; draw?: MarkGlyphName }) {
+function TileValue({ value, draw, wrap = false }: { value: BrowseValue; draw?: MarkGlyphName; wrap?: boolean }) {
   if (draw && value.type === "links") return <NamedLinks glyph={draw} links={value.links} />;
   return (
     <BrowseValueView
       value={value}
       variant="plate"
-      className={value.type === "links" && value.links.length > 1 ? "min-w-0" : "min-w-0 truncate"}
+      className={
+        value.type === "links" && value.links.length > 1 ? "min-w-0" : wrap ? "min-w-0 line-clamp-2" : "min-w-0 truncate"
+      }
     />
   );
 }
