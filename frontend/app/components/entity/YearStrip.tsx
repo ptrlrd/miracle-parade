@@ -8,6 +8,7 @@ import { monthsInSeason, seasonSpans, seasonTurn } from "@/lib/year-strip";
 import type { Season } from "@/types/game-data";
 
 const LEAP_YEAR = 2024;
+const MONTH_SIGN = /(?<=\d)[月월]$/u;
 
 export function YearStrip({ seasons }: { seasons: readonly Season[] }) {
   const locale = useLocale() as Locale;
@@ -31,7 +32,7 @@ export function YearStrip({ seasons }: { seasons: readonly Season[] }) {
                 today?.month === at + 1 && "outline-2 outline-offset-1 outline-ink",
               )}
             />
-            <span className="mt-1 block">{dated({ month: "narrow" }, at + 1)}</span>
+            <span className="mt-1 block whitespace-nowrap">{dated({ month: "narrow" }, at + 1).replace(MONTH_SIGN, "")}</span>
           </div>
         ))}
       </div>
@@ -45,7 +46,7 @@ export function YearStrip({ seasons }: { seasons: readonly Season[] }) {
             .join(", "),
         })}
       </p>
-      <p className="mt-1 min-h-[3lh] text-small font-bold sm:min-h-[1lh]">
+      <p className="mt-1 min-h-[2lh] text-small font-bold sm:min-h-[1lh]">
         {turn &&
           t(turn.out ? "yearStrip.inSeason" : "yearStrip.outOfSeason", {
             date: dated({ month: "long", day: "numeric" }, turn.month, turn.day),

@@ -2115,7 +2115,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           ...sourceRow.map((row) => ({ ...row, icon: "bag" as const })),
           ...totalRows.map((row) => ({ ...row, icon: "tag" as const })),
           ...neighborRows.map((row) => ({ ...row, icon: "gift" as const })),
-        ].map((fact) => ({ ...fact, value: <span className="tap-links block text-lead leading-snug">{fact.value}</span> }));
+        ].map((fact) => ({ ...fact, wide: true, value: <span className="tap-links block text-lead leading-snug">{fact.value}</span> }));
         if (facts.length > 0) leadBlock = <FactStrip facts={leadFacts(facts)} />;
       }
       groups = [

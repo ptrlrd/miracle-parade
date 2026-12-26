@@ -30,7 +30,7 @@ export function NeighborCard({
     ...(skills.length > 0 ? [{ label: t("neighborCard.goodAt"), value: joinList(locale, [...skills]) }] : []),
   ];
   return (
-    <div className="max-w-[44rem] rounded-callout bg-ground-deep p-4 sm:p-5">
+    <div className="max-w-[44rem] rounded-callout border border-line p-4 sm:p-5">
       <div className="flex items-center gap-4">
         <SpecimenArt source={artSource(neighbor)} label="" className="size-16 flex-none" />
         <h3 className="min-w-0 text-headline [overflow-wrap:anywhere]">

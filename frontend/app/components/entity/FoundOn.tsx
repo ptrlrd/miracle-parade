@@ -84,10 +84,10 @@ export function FoundInZones({ zones }: { zones: readonly FoundZone[] }) {
         );
         return (
           <div key={zone.id} className="mt-4 first:mt-0">
-            <h3 className="mb-2 flex items-baseline gap-2">
+            <h3 className="mb-2">
               <Link href={`/starsea#${zone.id}`} className="link tap">
                 {localize(zone.title, locale)}
-              </Link>
+              </Link>{" "}
               <span className="font-sans text-fine font-bold text-muted tabular-nums">{zone.islets.length}</span>
             </h3>
             {pages.length > 0 && <RelRow entities={pages} notes={rules} />}

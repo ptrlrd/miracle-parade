@@ -5,7 +5,7 @@ import { COLLAPSED_ROWS, COLLAPSE_OVER_ROWS, STACK_MIN_COLUMNS } from "@/lib/tab
 import { cn } from "@/lib/cn";
 import type { ShownCell, ShownColumn, ShownItem } from "@/lib/data-view";
 
-const BREAKS = "min-w-0 hyphens-auto [overflow-wrap:anywhere]";
+const BREAKS = "min-w-0 hyphens-manual";
 
 function Items({ list, number, everyAmount }: { list: ShownItem[]; number: Intl.NumberFormat; everyAmount: boolean }) {
   const name = (item: ShownItem) => (everyAmount ? <Hyphenated>{item.name}</Hyphenated> : item.name);

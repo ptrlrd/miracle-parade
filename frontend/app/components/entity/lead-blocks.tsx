@@ -34,6 +34,7 @@ export interface Fact {
   label: string;
   value: ReactNode;
   icon?: FactIcon;
+  wide?: boolean;
 }
 
 export function FactStrip({
@@ -80,6 +81,7 @@ export function FactStrip({
             className={cn(
               "min-w-0",
               lead ? "col-span-2 rounded-callout bg-lantern-wash p-4 text-ink lg:flex-[1.7_1_17rem]" : "lg:flex-[1_1_8rem]",
+              fact.wide && "col-span-2",
             )}
           >
             <dt className={cn("flex items-start gap-3 text-small font-bold", lead ? "text-ink" : "text-muted")}>
