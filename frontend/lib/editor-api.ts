@@ -32,7 +32,7 @@ import type { PhotoRecipe } from "@/lib/passport-recipe";
 import type { MarketEntity, MarketListingFields, MarketScan } from "@/lib/market-board";
 import type { PageKind } from "@/lib/entity-links";
 import type { TradeFields, TradeKind, TradeReportReason } from "@/lib/trade";
-import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
+import type { Entity, EntityKind, IsletMarker, Localized, Visibility } from "@/types/game-data";
 
 export type Role = "member" | "editor" | "admin";
 
@@ -134,6 +134,7 @@ export interface EditBody {
   description?: Record<string, string | null>;
   notes?: Record<string, string | null>;
   override?: Record<string, unknown>;
+  markers?: Record<string, IsletMarker | null>;
   comment?: string;
 }
 
