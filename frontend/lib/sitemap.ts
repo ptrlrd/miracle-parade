@@ -8,11 +8,13 @@ import {
 } from "@/lib/community";
 import { entityPath } from "@/lib/entity-links";
 import { isInspoCard } from "@/lib/inspo";
-import { REDEEM_GUIDE_SLUG } from "@/lib/redeem-codes";
+import { codeListChangedAt, newerDate, REDEEM_GUIDE_SLUG, REDEEM_TABLE } from "@/lib/redeem-codes";
 import { hasOurTake, INDEXED_LOCALES, isIndexedLocale, isIndexedPath } from "@/lib/index-policy";
 import { localePath } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { systemPaths } from "@/lib/systems";
+import { today } from "@/lib/today";
+import type { DataTable } from "@/lib/data-tables";
 
 export const URLS_PER_FILE = 40_000;
 
@@ -118,30 +120,46 @@ interface Stamped {
 
 export const TIMESTAMP_SOURCE_TIMEOUT_MS = 3000;
 
-async function timestampSource<T>(path: string): Promise<T[]> {
+async function promptly<T>(path: string): Promise<T | null> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<null>((resolve) => {
     timer = setTimeout(() => resolve(null), TIMESTAMP_SOURCE_TIMEOUT_MS);
   });
   try {
-    const found = await Promise.race([backendGetShared<T[]>(path), timeout]);
-    return Array.isArray(found) ? found : [];
+    return await Promise.race([backendGetShared<T>(path), timeout]);
   } catch {
-    return [];
+    return null;
   } finally {
     clearTimeout(timer);
   }
 }
 
+async function timestampSource<T>(path: string): Promise<T[]> {
+  const found = await promptly<T[]>(path);
+  return Array.isArray(found) ? found : [];
+}
+
+async function codesTable(): Promise<DataTable | null> {
+  const table = await promptly<DataTable>(`/api/datasets/${REDEEM_TABLE}`);
+  return Array.isArray(table?.sections) ? table : null;
+}
+
 export async function modifiedTimes(): Promise<Map<string, string | undefined>> {
-  const [guides, pages, news] = await Promise.all([
+  const [guides, pages, news, codes, day] = await Promise.all([
     timestampSource<Stamped>("/api/guide"),
     timestampSource<Stamped & { sectionSlug: string }>("/api/page"),
     timestampSource<Stamped>("/api/news"),
+    codesTable(),
+    today(),
   ]);
   const modified = new Map<string, string | undefined>();
+  const codesChanged = codeListChangedAt(codes, day);
   for (const guide of guides) {
-    modified.set(entityPath({ kind: "guide", slug: guide.slug }), guide.contentUpdatedAt);
+    const written = guide.contentUpdatedAt;
+    modified.set(
+      entityPath({ kind: "guide", slug: guide.slug }),
+      guide.slug === REDEEM_GUIDE_SLUG && written && codesChanged ? newerDate(written, codesChanged) : written,
+    );
   }
   for (const post of news) {
     modified.set(`/news/${encodeURIComponent(post.slug)}`, post.updatedAt);

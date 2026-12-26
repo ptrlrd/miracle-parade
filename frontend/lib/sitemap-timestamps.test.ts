@@ -7,6 +7,8 @@ vi.mock("@/lib/backend", () => ({
   backendGetShared: backend.get,
 }));
 
+vi.mock("@/lib/today", () => ({ today: async () => "2026-12-26" }));
+
 import leftOutPages from "@/lib/left-out-pages.json";
 import { GET as indexRoute } from "@/app/sitemap.xml/route";
 import { GET as childRoute } from "@/app/sitemaps/[file]/route";
@@ -93,6 +95,29 @@ describe("sitemap timestamps", () => {
     expect(xml).toContain("/guides/making-money</loc></url>");
     expect(xml).not.toMatch(/miracleparade\.com\/data[/<]/);
     expect(entries.length).toBeGreaterThan(50);
+  });
+
+  describe("the redeemable codes page", () => {
+    const WRITTEN = "2026-12-22T07:39:27+00:00";
+    const guide = () => [{ slug: "redeem-codes", updatedAt: "2026-12-25T01:00:00Z", contentUpdatedAt: WRITTEN }];
+    const table = (rows: unknown) => () => ({ title: {}, sections: [{ id: "codes", columns: [], rows }] });
+    const lastmod = async (codes: () => unknown) => {
+      respond({ "/api/guide": guide, "/api/datasets/redeem-codes": codes });
+      return (await sitemapEntries()).find((entry) => entry.path === "/redeemable-codes")?.lastmod;
+    };
+
+    it("takes the day a newer code was added", async () => {
+      expect(await lastmod(table([{ code: "9ANAGW395R5Z", firstSeen: "2026-12-26" }]))).toBe("2026-12-26");
+    });
+
+    it("keeps the guide's own date when no code is newer, whenever the list was checked", async () => {
+      expect(await lastmod(table([{ code: "PTPL1204", firstSeen: "2026-12-06", checked: "2026-12-26" }]))).toBe(WRITTEN);
+    });
+
+    it("keeps the guide's own date when the code list does not load", async () => {
+      expect(await lastmod(() => Promise.reject(new Error("500")))).toBe(WRITTEN);
+      expect(await lastmod(() => ({ detail: "nope" }))).toBe(WRITTEN);
+    });
   });
 
   it("does not let a hanging source hold the sitemap", async () => {

@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { DataTable } from "@/lib/data-tables";
 import {
+  codeListChangedAt,
   codeStatus,
   lastChecked,
   monthTitle,
+  newerDate,
   readRedeemTable,
   redeemCodes,
   redeemUrl,
@@ -93,6 +95,35 @@ describe("the redeem codes table", () => {
   it("knows the last day the list was checked", () => {
     expect(lastChecked(codes)).toBe("2026-12-10");
     expect(lastChecked([])).toBeNull();
+  });
+
+  describe("the day the list last changed", () => {
+    const list = (...rows: Record<string, string>[]) =>
+      ({ title: {}, sections: [{ id: "codes", title: {}, columns: [], rows }] }) as DataTable;
+    const row = { code: "PTPL1204", firstSeen: "2026-12-06" };
+
+    it("counts a new code, a confirmed code and a code that ended, but not a check", () => {
+      expect(codeListChangedAt(list(row, { ...row, checked: "2026-12-25" }), "2026-12-26")).toBe("2026-12-06");
+      expect(codeListChangedAt(list({ ...row, verified: "2026-12-10" }), "2026-12-26")).toBe("2026-12-10");
+      expect(codeListChangedAt(list({ ...row, claimed: "2026-12-12" }), "2026-12-26")).toBe("2026-12-12");
+      const until = "2026-12-24T23:59:00+08:00";
+      expect(codeListChangedAt(list({ ...row, until }), "2026-12-26")).toBe(until);
+    });
+
+    it("ignores an end that has not come yet and dates in the future", () => {
+      const until = "2027-01-05T23:59:00+08:00";
+      expect(codeListChangedAt(list({ ...row, until, verified: "2027-01-01" }), "2026-12-26")).toBe("2026-12-06");
+    });
+
+    it("has no answer without a list or a valid code", () => {
+      expect(codeListChangedAt(null, "2026-12-26")).toBeNull();
+      expect(codeListChangedAt(list({ code: "no", firstSeen: "2026-12-06" }), "2026-12-26")).toBeNull();
+    });
+
+    it("keeps the exact time over the bare day it falls on", () => {
+      expect(newerDate("2026-12-26T07:39:27+00:00", "2026-12-26")).toBe("2026-12-26T07:39:27+00:00");
+      expect(newerDate("2026-12-22T07:39:27+00:00", "2026-12-26")).toBe("2026-12-26");
+    });
   });
 
   it("puts the month and year in the page title", () => {
