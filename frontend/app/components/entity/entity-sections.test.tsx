@@ -10,6 +10,8 @@ const world = vi.hoisted(() => ({
   mentions: [] as unknown[],
   tables: {} as Record<string, unknown>,
   where: null as unknown,
+  backlinks: [] as unknown[],
+  entities: [] as { id: string }[],
 }));
 
 vi.mock("next-intl/server", async () => {
@@ -32,12 +34,12 @@ vi.mock("@/i18n/navigation", () => ({
 vi.mock("./HoverCard", () => ({ HoverCard: ({ children }: { children: ReactNode }) => <>{children}</> }));
 vi.mock("@/lib/api", async (original) => ({
   ...(await original<typeof import("@/lib/api")>()),
-  getBacklinks: async () => [],
+  getBacklinks: async () => world.backlinks,
   getSiblings: async () => ({ prev: null, next: null }),
   getEntity: async () => null,
   listEntities: async () => [],
   resolveRef: async () => null,
-  resolveRefs: async () => [],
+  resolveRefs: async (refs: { id: string }[]) => refs.flatMap((ref) => world.entities.filter((each) => each.id === ref.id)),
   resolveRefsInOrder: async (refs: unknown[]) => refs.map(() => null),
 }));
 vi.mock("@/lib/data-tables", async (original) => ({
@@ -186,6 +188,8 @@ describe("sections of an entry page", () => {
     world.mentions = [];
     world.tables = {};
     world.where = null;
+    world.backlinks = [];
+    world.entities = [];
   });
 
   it("shows the seed facts on a seed page instead of a bare Crop grades heading", async () => {
@@ -262,6 +266,20 @@ describe("sections of an entry page", () => {
     const { lead } = await page({ ...dress, extra: [row("Obtained from", "Glenn's Goods")] });
     expect(lead).toMatch(/Sold at Glenn's Goods for 900 Dough.*\. For your Neighbors, it's sold at Neighbor Wardrobe/);
     expect(lead).not.toContain("How to get");
+  });
+
+  it("adds up what every recipe needs of a material and links the finished piece, biggest amount first", async () => {
+    const made = (n: number, name: string) => ({ id: `furniture.${n}`, slug: name.toLowerCase(), kind: "furniture", name: { eng: name }, description: {} });
+    const card = (n: number, qty: number) => ({
+      id: `recipe.${n}`, slug: `card-${n}`, kind: "recipe", name: { eng: `Card ${n}` }, output: { kind: "furniture", id: `furniture.${n}` },
+      materials: [{ item: { kind: "forage", id: "forage.50349" }, qty }],
+    });
+    world.entities = [made(1, "Bench"), made(2, "Bridge"), made(3, "Anvil")];
+    world.backlinks = [{ relation: "usedIn", entities: [card(1, 5), card(2, 30), card(3, 5)] }];
+    const { sections } = await page(tree);
+    expect(sections).toEqual([
+      { title: "Used in recipes", body: "Used in 3 recipes. Crafting each one once takes 40 Mango Tree. Bridge ×30 Anvil ×5 Bench ×5" },
+    ]);
   });
 
   it("reads right when the source is a phrase instead of a place", async () => {

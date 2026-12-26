@@ -6,6 +6,13 @@
       {
         "date": "2026-12-26",
         "title": {
+          "eng": "Furniture pages show similar pieces and what a full set costs, material pages add up how much every recipe needs, and islet pages list each creature's hours and price"
+        },
+        "href": "/furniture/rattan-armchair"
+      },
+      {
+        "date": "2026-12-26",
+        "title": {
           "eng": "Outfit set pages now say how you get each set yourself, with the Neighbor Wardrobe price listed apart, and exchange rates say what you get and what you pay"
         },
         "href": "/outfit-sets/rose-latte-school"

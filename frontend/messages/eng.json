@@ -1497,7 +1497,22 @@
     "neighborSetPrice": "To dress a Neighbor",
     "neighborSetTotal": "{price} {currency} for {covered, plural, one {# piece} other {# pieces}} at <shop></shop>",
     "setFromBox": "{count, plural, one {# piece} other {# pieces}} by chance from <source></source>",
-    "setFromSource": "{count, plural, one {# piece} other {# pieces}}: <source></source>"
+    "setFromSource": "{count, plural, one {# piece} other {# pieces}}: <source></source>",
+    "featuredGroup": {
+      "fish": "Fish",
+      "bug": "Insects",
+      "critter": "Shore-dwellers"
+    },
+    "craft": "Craft",
+    "moreLikeThis": "More {type} like this",
+    "moreLikeThisJump": "More like this",
+    "usedInTotal": "{count, plural, one {Used in # recipe. Crafting it once takes {total} {name}.} other {Used in # recipes. Crafting each one once takes {total} {name}.}}",
+    "setFull": "Full set: {total}",
+    "setAllCrafted": "{count, plural, one {The only piece is crafted.} other {All # pieces are crafted.}}",
+    "setSold": "{total} for the {count} sold in shops.",
+    "setCrafted": "{count, plural, one {# is} other {# are}} crafted.",
+    "setElsewhere": "{count, plural, one {# comes} other {# come}} from other places.",
+    "setFound": "<found></found> of {count} found"
   },
   "plate": {
     "found": "Found",
