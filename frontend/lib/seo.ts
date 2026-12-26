@@ -112,8 +112,9 @@ export function shareImages(): ShareImage[] {
 
 export interface ShareImage {
   url: string;
-  width: number;
-  height: number;
+  width?: number;
+  height?: number;
+  type?: string;
   alt: string;
 }
 
@@ -128,8 +129,18 @@ export function shareCardImages(locale: Locale, href: string, title: string): Sh
   ];
 }
 
+const LARGE_CARD_MIN_WIDTH = 300;
+const LARGE_CARD_MIN_RATIO = 1.5;
+
+function fillsLargeCard({ width, height }: ShareImage): boolean {
+  return Boolean(width && height && width >= LARGE_CARD_MIN_WIDTH && width / height >= LARGE_CARD_MIN_RATIO);
+}
+
 export function twitterCard(images: ShareImage[]) {
-  return { card: "summary_large_image" as const, images };
+  return {
+    card: images.every(fillsLargeCard) ? ("summary_large_image" as const) : ("summary" as const),
+    images,
+  };
 }
 
 export async function pageMetadata(
