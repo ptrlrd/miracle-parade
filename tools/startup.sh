@@ -61,7 +61,7 @@ IMAGE="ptrlrd/miracle-parade"
 COMPONENTS="backend frontend"
 COMPOSE="docker-compose.prod.yml"
 
-docker compose -f "$COMPOSE" pull backend frontend news-sync reset-push
+docker compose -f "$COMPOSE" pull backend frontend news-sync reset-push hoyolab-worker
 HELPER_READY=1
 docker compose -f "$COMPOSE" pull helper || HELPER_READY=0
 changed=0
@@ -80,7 +80,7 @@ if [ "$changed" = "1" ]; then
     done
 fi
 docker compose -f "$COMPOSE" up -d db backup
-docker compose -f "$COMPOSE" up -d --force-recreate backend frontend news-sync reset-push
+docker compose -f "$COMPOSE" up -d --force-recreate backend frontend news-sync reset-push hoyolab-worker
 if [ "$HELPER_READY" = "1" ]; then
     docker compose -f "$COMPOSE" up -d --force-recreate helper || true
 else

@@ -138,7 +138,7 @@ while `MP_HOYOLAB_ENABLED` is false.
 | Setting | Goes to | Meaning |
 |---|---|---|
 | `MP_HOYOLAB_ENABLED` | API and worker | the main switch, default false |
-| `MP_HOYOLAB_ALLOWED_DISCORD_IDS` | API | who may link, separated by commas; empty is nobody, `*` is everybody |
+| `MP_HOYOLAB_ALLOWED_DISCORD_IDS` | API and worker | who may link, separated by commas; empty is nobody, `*` is everybody |
 | `MP_HOYOLAB_PUBLIC_KEY` | API and worker | seals the sign-in cookies |
 | `MP_HOYOLAB_PRIVATE_KEYS` | worker only | opens them; several during a rotation, separated by commas |
 
@@ -146,6 +146,71 @@ while `MP_HOYOLAB_ENABLED` is false.
 refuses to start when it is given the private key. To rotate: give the worker
 the new private key next to the old one, switch the public key everywhere, run
 `python -m app.cli hoyolab-rewrap` in the worker, then remove the old key.
+
+### The worker
+
+`python -m app.cli hoyolab-worker` is the only thing that talks to HoYoLAB. In
+production it is the `hoyolab-worker` service, which sleeps without starting
+Python until `MP_HOYOLAB_ENABLED` is exactly `true`. It does not report to
+Sentry. Only one copy works at a time; a second one waits.
+
+- One request at a time for everyone, 4 to 9 seconds apart, and 20 to 40
+  seconds between two codes on one account.
+- A day starts at midnight UTC+8. Automatic check-ins spread over 14 hours,
+  starting half an hour later, and an account keeps its place in that line.
+- Per account and day: 40 requests, 10 automatic codes, 3 requests by hand. In
+  total: 5,000 requests a day.
+- Only official or verified codes that have not ended are tried automatically.
+  Once three accounts report a code as expired or used up, it is no longer
+  tried for anyone (`hoyolab_worker.retired_codes`); the codes table stays as
+  it is.
+- A captcha or "too frequent" on three accounts within an hour stops
+  everything for 24 hours. `hoyolab_worker` holds the reason and the end time,
+  and the review webhook gets a message when it is set. To go on earlier, set
+  `paused_until` in that row to null.
+- Finished jobs and old messages are deleted after 7 days.
+
+The rules for each answer are in `services/hoyolab_outcomes.py`, and every
+status word is in `services/hoyolab_states.py`.
+
+### Routes
+
+Every answer is `no-store` and none repeats a cookie. A refusal has a `reason`
+next to `detail`.
+
+| Signed in, `/api/editor/hoyolab` | |
+|---|---|
+| `GET` | available or not, switches, last check-in, codes, jobs, problems |
+| `POST /link` | `{cookies, understood, ownAccount, consentVersion, autoCheckin, autoRedeem, notify}` |
+| `POST /settings` | `{autoCheckin, autoRedeem, notify}`, each optional |
+| `POST /checkin`, `POST /redeem` | queue a job now; `redeem` takes an optional `{code}` |
+| `POST /resume` | go on after a pause |
+| `POST /unlink` | delete everything, also while the feature is off |
+
+The Discord bot has the same under `/api/editor/hoyolab/discord/{discord_id}`,
+without `link`, plus `GET /notices` and `POST /notices/delivered` with
+`{ids}` for direct messages. It needs its own key:
+
+```
+python -m app.cli create-bot mobai-hoyolab --role member --scopes hoyolab:link
+```
+
+### Trying it with one account
+
+`hoyolab-try` needs no database and stores nothing. It only runs in
+development, for a Discord ID that is on the list, and prints result codes
+only. By default it sends two requests: one account lookup and one status read.
+
+```
+docker build -t hoyolab-try backend
+docker run --rm -it -e MP_HOYOLAB_ENABLED=true -e MP_HOYOLAB_ALLOWED_DISCORD_IDS=<id> hoyolab-try python -m app.cli hoyolab-try --discord-id <id>
+```
+
+It asks for each cookie by name and hides what is pasted. `--check-in` also
+checks in for today, and `--redeem CODE` also redeems that one code.
+`--cookies-file` reads `name=value` lines from a file instead.
+
+### Backups
 
 The nightly database dump keeps the structure of the `hoyolab_*` tables but
 none of their rows, so unlinking also means gone from the backups. After a

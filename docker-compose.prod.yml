@@ -58,6 +58,9 @@ services:
       MPU_R2_SECRET_ACCESS: ${MPU_R2_SECRET_ACCESS:-}
       MP_UID_IMPORT_ENABLED: ${MP_UID_IMPORT_ENABLED:-true}
       MP_UID_IMPORT_ANONYMOUS_ENABLED: ${MP_UID_IMPORT_ANONYMOUS_ENABLED:-true}
+      MP_HOYOLAB_ENABLED: ${MP_HOYOLAB_ENABLED:-false}
+      MP_HOYOLAB_ALLOWED_DISCORD_IDS: ${MP_HOYOLAB_ALLOWED_DISCORD_IDS:-}
+      MP_HOYOLAB_PUBLIC_KEY: ${MP_HOYOLAB_PUBLIC_KEY:-}
       MPU_R2_BUCKET: ${MPU_R2_BUCKET:-}
       MPU_R2_PUBLIC_KEY: ${MPU_R2_PUBLIC_KEY:-}
     command: sh -c "alembic upgrade head && (python -m app.cli import-data seed/changelog.json || true) && (python -m app.cli import-data --create-only seed/guides.json || true) && (python -m app.cli import-data seed/characters.json || true) && uvicorn app.main:app --host 0.0.0.0 --port 8820 --forwarded-allow-ips 127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
@@ -148,6 +151,26 @@ services:
       MP_VAPID_PUBLIC_KEY: ${MP_VAPID_PUBLIC_KEY:-}
       MP_VAPID_PRIVATE_KEY: ${MP_VAPID_PRIVATE_KEY:-}
     command: sh -c "while true; do python -m app.cli reset-push || sleep 60; done"
+    depends_on:
+      backend:
+        condition: service_healthy
+    logging: *logging
+
+  hoyolab-worker:
+    image: ptrlrd/miracle-parade:backend-latest
+    container_name: miracleparade-hoyolab-worker
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 40s
+    environment:
+      MP_ENVIRONMENT: production
+      MP_DATABASE_URL: postgresql+psycopg://mp:${MP_DB_PASSWORD}@db:5432/miracleparade
+      MP_DISCORD_REVIEW_WEBHOOK_URL: ${MP_DISCORD_REVIEW_WEBHOOK_URL:-}
+      MP_HOYOLAB_ENABLED: ${MP_HOYOLAB_ENABLED:-false}
+      MP_HOYOLAB_ALLOWED_DISCORD_IDS: ${MP_HOYOLAB_ALLOWED_DISCORD_IDS:-}
+      MP_HOYOLAB_PUBLIC_KEY: ${MP_HOYOLAB_PUBLIC_KEY:-}
+      MP_HOYOLAB_PRIVATE_KEYS: ${MP_HOYOLAB_PRIVATE_KEYS:-}
+    command: sh -c 'if [ "$$MP_HOYOLAB_ENABLED" = "true" ]; then exec python -m app.cli hoyolab-worker; else exec sleep infinity; fi'
     depends_on:
       backend:
         condition: service_healthy
