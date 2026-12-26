@@ -8,8 +8,10 @@ import { classHref } from "@/lib/creature-class";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
+import { dishFills } from "@/lib/dish-slots";
 import { slotContents } from "@/lib/produce-meat";
 import { DOUGH_ICON } from "@/lib/site";
+import { joinList } from "./sections";
 import type { DishDetails, DishOption, DishSlot, EntryLink } from "@/types/game-data";
 
 function PlainLink({ entry, locale, price }: { entry: EntryLink; locale: Locale; price?: string }) {
@@ -94,6 +96,39 @@ export async function DishIngredients({ dish, locale }: { dish: DishDetails; loc
         </div>
       ))}
     </dl>
+  );
+}
+
+const FILL_LINE = { cheapest: "dish.cheapestFill", dearest: "dish.dearestFill" } as const;
+
+export async function DishFills({ dish, locale }: { dish: DishDetails; locale: Locale }) {
+  const [t, format] = await Promise.all([getTranslations(), getSiteFormatter()]);
+  const fills = dishFills(dish.sellPriceRange);
+  if (fills.length === 0) return null;
+  return (
+    <div className="mt-4 grid max-w-measure gap-1.5 border-t border-line pt-3">
+      {fills.map(({ end, picks, price }) => (
+        <p key={end}>
+          {t.rich(FILL_LINE[end], {
+            b: (chunks) => <b className="font-extrabold">{chunks}</b>,
+            items: () =>
+              joinList(
+                locale,
+                picks.map(({ entry, qty }) => (
+                  <>
+                    <Link href={entityHref(entry)} className="link tap">
+                      {localize(entry.name, locale)}
+                    </Link>
+                    {qty > 1 && ` ×${qty}`}
+                  </>
+                )),
+              ),
+            price: format.number(price),
+            currency: t("profit.dough"),
+          })}
+        </p>
+      ))}
+    </div>
   );
 }
 

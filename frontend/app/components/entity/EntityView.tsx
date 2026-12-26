@@ -114,7 +114,7 @@ import {
   PreviewBody,
 } from "./sections";
 import { isDish, shopOffer } from "./metadata";
-import { DishIngredients, DishLinks } from "./dish";
+import { DishFills, DishIngredients, DishLinks } from "./dish";
 import { DyeColors } from "./DyeColors";
 import { CreatureRows, DoughAmount, FactRows } from "./FactRows";
 import { creatureGroups } from "@/lib/islet-creatures";
@@ -2491,6 +2491,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 </p>
               )}
             </Fragment>
+                    <DishFills dish={dish} locale={locale as Locale} />
           )),
         });
       }

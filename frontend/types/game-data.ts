@@ -289,10 +289,17 @@ export type DishSource =
   | { type: "obtained"; text: Localized }
   | { type: "secret" };
 
+export interface DishPick {
+  entry: EntryLink;
+  qty: number;
+}
+
 export interface DishPriceRange {
   min: number | null;
   max: number | null;
   complete: boolean;
+  cheapest?: DishPick[];
+  dearest?: DishPick[];
 }
 
 export interface DishDetails {

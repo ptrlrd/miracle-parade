@@ -4560,6 +4560,8 @@
     "reportLabel": "Report that {code} doesn't work",
     "reported": "Reported, thanks",
     "reportSlow": "Too many reports. Try again later.",
+    "cheapestFill": "<b>Cheapest:</b> <items></items>, about {price} {currency}",
+    "dearestFill": "<b>Sells for the most:</b> <items></items>, about {price} {currency}",
     "reportFailed": "Couldn't send. Try again.",
     "noEnd": "No end date given",
     "untilDate": "Until {date}",
