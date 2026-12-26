@@ -23,15 +23,31 @@ export function sharePictureUrls(icon: string | undefined): string[] {
 
 type Measured = { state: "found"; size: PictureSize | null } | { state: "missing" } | { state: "unreachable" };
 
+async function firstBytes(body: ReadableStream<Uint8Array>): Promise<Uint8Array> {
+  const reader = body.getReader();
+  const header = new Uint8Array(PICTURE_HEADER_BYTES);
+  let filled = 0;
+  while (filled < header.length) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const part = value.subarray(0, header.length - filled);
+    header.set(part, filled);
+    filled += part.length;
+  }
+  void reader.cancel().catch(() => undefined);
+  return header.subarray(0, filled);
+}
+
 async function measure(url: string): Promise<Measured> {
   try {
     const response = await fetch(url, {
       headers: { Range: `bytes=0-${PICTURE_HEADER_BYTES - 1}` },
+      redirect: "error",
       signal: AbortSignal.timeout(MEASURE_TIMEOUT_MS),
     });
     if (response.status === 404 || response.status === 410) return { state: "missing" };
-    if (!response.ok) return { state: "unreachable" };
-    return { state: "found", size: pictureSize(new Uint8Array(await response.arrayBuffer())) };
+    if (!response.ok || !response.body) return { state: "unreachable" };
+    return { state: "found", size: pictureSize(await firstBytes(response.body)) };
   } catch {
     return { state: "unreachable" };
   }

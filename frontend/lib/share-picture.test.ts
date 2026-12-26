@@ -1,3 +1,5 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const lives = vi.hoisted(() => [] as unknown[]);
@@ -40,6 +42,8 @@ const WEBP = {
   lossy: "52494646524b00005745425056503820464b00005093009d012a4001b4003f0562a7",
   lossless: "5249464670db0000574542505650384c63db00002f3fc12c00ff272448f0ff78eb04",
 };
+
+const networkFetch = globalThis.fetch;
 
 let served: Record<string, Uint8Array<ArrayBuffer> | "down">;
 
@@ -132,6 +136,59 @@ describe("entity share metadata", () => {
     const meta = await entityMetadata(entity({ icon: `${CDN}/a.webp` }));
     expect(meta.openGraph?.images).toEqual([{ url: `${CDN}/full/a.png`, alt: "Dough" }]);
     expect(meta.twitter).toMatchObject({ card: "summary" });
+    expect(lives).toEqual([{ stale: 300, revalidate: 60, expire: 300 }]);
+  });
+
+  it("does not follow a redirect away from the picture host", async () => {
+    const visited: string[] = [];
+    const server = createServer((request, response) => {
+      visited.push(request.url ?? "");
+      if (request.url === "/moved.png") response.writeHead(302, { Location: "/target.png" }).end();
+      else response.writeHead(200).end(png(256, 256));
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const { port } = server.address() as AddressInfo;
+    vi.stubGlobal("fetch", (_url: string, init: RequestInit) =>
+      networkFetch(`http://127.0.0.1:${port}/moved.png`, init),
+    );
+    try {
+      const meta = await entityMetadata(entity({ icon: `${CDN}/a.webp` }));
+      expect(meta.openGraph?.images).toEqual([{ url: `${CDN}/full/a.png`, alt: "Dough" }]);
+      expect(lives).toEqual([{ stale: 300, revalidate: 60, expire: 300 }]);
+      expect(visited).toEqual(["/moved.png"]);
+    } finally {
+      server.closeAllConnections();
+      await new Promise((resolve) => server.close(resolve));
+    }
+  });
+
+  it("stops reading a large file once it has the header", async () => {
+    const picture = new Uint8Array(1_000_000);
+    picture.set(png(300, 200));
+    let sent = 0;
+    const cancelled = vi.fn();
+    const body = new ReadableStream<Uint8Array>(
+      {
+        pull(controller) {
+          controller.enqueue(picture.slice(sent, sent + 10));
+          sent += 10;
+          if (sent >= picture.length) controller.close();
+        },
+        cancel: cancelled,
+      },
+      { highWaterMark: 0 },
+    );
+    vi.stubGlobal("fetch", async () => new Response(body, { status: 200 }));
+    const meta = await entityMetadata(entity({ icon: `${CDN}/a.webp` }));
+    expect(meta.openGraph?.images).toMatchObject([{ width: 300, height: 200, type: "image/png" }]);
+    expect(sent).toBeLessThanOrEqual(4096);
+    expect(cancelled).toHaveBeenCalledOnce();
+  });
+
+  it("shares the picture without a size when the answer has no body", async () => {
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 200 }));
+    const meta = await entityMetadata(entity({ icon: `${CDN}/a.webp` }));
+    expect(meta.openGraph?.images).toEqual([{ url: `${CDN}/full/a.png`, alt: "Dough" }]);
     expect(lives).toEqual([{ stale: 300, revalidate: 60, expire: 300 }]);
   });
 
