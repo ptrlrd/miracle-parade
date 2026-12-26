@@ -8,6 +8,7 @@ import { getDataMentions } from "@/lib/data-tables";
 import { entityPath, isDish as hasDishId } from "@/lib/entity-links";
 import { isInspoCard } from "@/lib/inspo";
 import { localize } from "@/lib/localize";
+import { listingsFromMentions, sellsForNeighbors } from "@/lib/shop-listing";
 import {
   alternatesFor,
   clip,
@@ -232,6 +233,7 @@ export function withoutRepeats(sentences: readonly string[], stated: readonly st
 const SHOP_TABLE = "shops";
 const SHOP_NAME_END = /[:：]/;
 const PASSING_OFFER = /offer/;
+const BOX_CONTENTS = "box-contents";
 
 export interface ShopOffer {
   shop: string;
@@ -245,7 +247,11 @@ export function shopOffer(
   locale: Locale,
 ): ShopOffer | null {
   const shelf = mentions.find(
-    (mention) => mention.key === SHOP_TABLE && !PASSING_OFFER.test(mention.section.id),
+    ({ key, section }) =>
+      key === SHOP_TABLE &&
+      section.id !== BOX_CONTENTS &&
+      !PASSING_OFFER.test(section.id) &&
+      !sellsForNeighbors(section.id),
   );
   if (!shelf) return null;
   const shop = localize(shelf.section.title, locale).split(SHOP_NAME_END)[0].trim();
@@ -324,20 +330,32 @@ const WITH_SOURCES: ReadonlySet<Entity["kind"]> = new Set([
 async function obtainedSentences(
   entity: Entity,
   locale: Locale,
-): Promise<{ sentences: string[]; soldBy: string }> {
-  if (!WITH_SOURCES.has(entity.kind)) return { sentences: [], soldBy: "" };
+): Promise<{ sentences: string[]; soldBy: string; forNeighbors: string }> {
+  if (!WITH_SOURCES.has(entity.kind)) return { sentences: [], soldBy: "", forNeighbors: "" };
   const [t, format, mentions] = await Promise.all([
     getTranslations(),
     getSiteFormatter(),
     getDataMentions(entity.id),
   ]);
+  const soldBy = shopOffer(mentions, locale)?.shop ?? "";
+  const neighborLine = soldBy
+    ? undefined
+    : listingsFromMentions(entity.id, mentions, locale).find((listing) => sellsForNeighbors(listing.sectionId));
   return {
     sentences: [
       shopSentence(mentions, t("itemFinder.types.shop"), locale, (value) => format.number(value)),
       await craftedFrom(entity, locale, t("itemFinder.types.craft")),
       ...tableSentences(mentions, locale),
     ],
-    soldBy: shopOffer(mentions, locale)?.shop ?? "",
+    soldBy,
+    forNeighbors: neighborLine
+      ? t.markup("detail.soldForNeighbors", {
+          shop: () => neighborLine.shop,
+          price: format.number(neighborLine.price),
+          currency: neighborLine.currency,
+          terms: "",
+        })
+      : "",
   };
 }
 
@@ -352,7 +370,7 @@ export async function entityDescription(entity: Entity, locale: Locale): Promise
   const kept = withoutRepeats(obtained, sources);
   const written = entity.description[locale] ?? "";
   const stop = IDEOGRAPHIC_STOP.has(locale) ? "。" : ".";
-  return [first, shop, ...kept, ...withoutStatedSources(sources, kept), ...all, written]
+  return [first, shop, ...kept, ...withoutStatedSources(sources, kept), found.forNeighbors, ...all, written]
     .map((text) => sentence(text, stop))
     .filter(Boolean)
     .join(" ");
