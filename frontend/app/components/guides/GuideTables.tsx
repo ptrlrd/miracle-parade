@@ -5,7 +5,7 @@ import { StackedTable } from "@/app/components/data/StackedTable";
 import { LeafHeading, type LeafTone } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { linkNamed, loadTable, namedEntities } from "@/lib/data-blocks";
-import { GUIDE_TABLES, type GuideTable } from "@/lib/guide-tables";
+import { GUIDE_TABLES, writtenInText, type GuideTable } from "@/lib/guide-tables";
 import type { TocEntry } from "@/lib/markdown";
 
 export interface GuideAppendix {
@@ -21,6 +21,7 @@ export async function guideAppendix(
   slug: string,
   locale: Locale,
   tone: LeafTone,
+  text = "",
 ): Promise<GuideAppendix | null> {
   const wanted = GUIDE_TABLES[slug];
   if (!wanted) return null;
@@ -32,15 +33,15 @@ export async function guideAppendix(
           loadTable(entry.table, locale, entry.sections),
           entry.linkNames ? namedEntities(entry.linkNames) : null,
         ]);
-        return table && named
-          ? { ...table, sections: table.sections.map((section) => linkNamed(section, named)) }
-          : table;
+        if (!table) return null;
+        const sections = table.sections.filter((section) => entry.sectionIds === "bare" || !writtenInText(section, text));
+        return { ...table, sections: named ? sections.map((section) => linkNamed(section, named)) : sections };
       }),
     ),
   ]);
   const blocks = wanted.flatMap((entry, at) => {
     const table = loaded[at];
-    return table ? [{ entry, table, title: t("dataHeading", { name: table.title }) }] : [];
+    return table && table.sections.length > 0 ? [{ entry, table, title: t("dataHeading", { name: table.title }) }] : [];
   });
   if (blocks.length === 0) return null;
   return {
