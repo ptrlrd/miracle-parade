@@ -12,6 +12,8 @@ import { isRetiredTable, tableHref, tableSectionHref } from "@/lib/table-href";
 import { clothingNumber, studioHref } from "@/lib/character";
 import { entityHref } from "@/lib/entity-links";
 import { FlowerBreedingBlock } from "@/app/components/entity/FlowerBreedingBlock";
+import { FlowerDyeBlock } from "@/app/components/entity/FlowerDyeBlock";
+import { flowerDye } from "@/lib/flower-dye";
 import { isletPage, rowIsletName } from "@/lib/islets";
 import { requestSubjects } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
@@ -1076,6 +1078,8 @@ export function DataParts({
   if (mentions.some((mention) => mention.key === FLOWER_BREEDING_TABLE)) {
     return <FlowerBreedingBlock entity={ctx.entity} locale={ctx.locale} />;
   }
+  const dye = flowerDye(mentions, ctx.locale);
+  if (dye) return <FlowerDyeBlock entity={ctx.entity} dye={dye} locale={ctx.locale} />;
   const tables = [...new Map(mentions.map((mention) => [mention.key, mention])).values()];
   const cut = tables.filter((table) =>
     mentions.some((mention) => mention.key === table.key && truncated(mention, ctx.entity)),

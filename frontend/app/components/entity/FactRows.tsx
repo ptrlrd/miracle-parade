@@ -5,7 +5,6 @@ import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { IconTile } from "@/app/components/ui";
-import { cn } from "@/lib/cn";
 import { entityHref } from "@/lib/entity-links";
 import type { CreatureRow } from "@/lib/islet-creatures";
 import { localize } from "@/lib/localize";
@@ -22,7 +21,7 @@ export interface FactRow {
   end?: ReactNode;
 }
 
-const ROW_CUTOFF = 8;
+export const ROW_CUTOFF = 8;
 
 export function DoughAmount({ amount }: { amount: number }) {
   const format = useSiteFormatter();
@@ -37,6 +36,28 @@ export function DoughAmount({ amount }: { amount: number }) {
   );
 }
 
+export const FACT_GRID = "grid lg:grid-cols-2 lg:gap-x-8";
+export const FACT_ITEM = "min-w-0 border-b border-line";
+
+export function FactRowLink({ entity, facts, end }: FactRow) {
+  const locale = useLocale() as Locale;
+  return (
+    <HoverCard card={<PreviewBody entity={entity} />}>
+      <Link
+        href={entityHref(entity)}
+        className="flex h-full min-h-14 items-center gap-3 rounded-ctl py-2 text-ink no-underline hover:bg-ground-deep"
+      >
+        <IconTile entity={artSource(entity)} size="sm" className="size-10" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold leading-snug [overflow-wrap:anywhere]">{localize(entity.name, locale)}</span>
+          {facts && <span className="mt-0.5 block text-micro text-muted">{facts}</span>}
+        </span>
+        {end && <span className="flex-none text-right font-extrabold">{end}</span>}
+      </Link>
+    </HoverCard>
+  );
+}
+
 export function FactRows({
   rows,
   cutoff = ROW_CUTOFF,
@@ -46,32 +67,14 @@ export function FactRows({
   cutoff?: number;
   compared?: boolean;
 }) {
-  const locale = useLocale() as Locale;
   const t = useTranslations("cookList");
   return (
     <CutoffList
       cutoff={cutoff}
       showAll={t("showAll", { count: rows.length })}
-      className={cn("grid", compared ? "max-w-[44rem]" : "lg:grid-cols-2 lg:gap-x-8")}
-      itemClassName="min-w-0 border-b border-line"
-      items={rows.map(({ entity, facts, end }) => ({
-        key: entity.id,
-        node: (
-          <HoverCard card={<PreviewBody entity={entity} />}>
-            <Link
-              href={entityHref(entity)}
-              className="flex h-full min-h-14 items-center gap-3 rounded-ctl py-2 text-ink no-underline hover:bg-ground-deep"
-            >
-              <IconTile entity={artSource(entity)} size="sm" className="size-10" />
-              <span className="min-w-0 flex-1">
-                <span className="block font-bold leading-snug [overflow-wrap:anywhere]">{localize(entity.name, locale)}</span>
-                {facts && <span className="mt-0.5 block text-micro text-muted">{facts}</span>}
-              </span>
-              {end && <span className="flex-none text-right font-extrabold">{end}</span>}
-            </Link>
-          </HoverCard>
-        ),
-      }))}
+      className={compared ? "grid max-w-[44rem]" : FACT_GRID}
+      itemClassName={FACT_ITEM}
+      items={rows.map((row) => ({ key: row.entity.id, node: <FactRowLink {...row} /> }))}
     />
   );
 }

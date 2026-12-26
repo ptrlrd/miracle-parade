@@ -410,6 +410,17 @@ export function HourStrip({ hours }: { hours?: readonly HourRange[] }) {
   );
 }
 
+export function SubHeading({ children, count }: { children: ReactNode; count?: number }) {
+  return (
+    <h3 className="mt-4 mb-2 flex items-baseline gap-2 first:mt-0">
+      {children}
+      {count !== undefined && (
+        <span className="font-sans text-fine font-bold text-muted tabular-nums">{count}</span>
+      )}
+    </h3>
+  );
+}
+
 export function Note({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <p

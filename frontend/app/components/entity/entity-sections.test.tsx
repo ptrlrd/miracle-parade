@@ -16,6 +16,7 @@ const world = vi.hoisted(() => ({
   account: "signedOut",
   pieceMentions: {} as Record<string, unknown[]>,
   ways: {} as Record<string, unknown>,
+  listed: {} as Record<string, unknown[]>,
 }));
 
 vi.mock("next-intl/server", async () => {
@@ -41,7 +42,7 @@ vi.mock("@/lib/api", async (original) => ({
   getBacklinks: async () => world.backlinks,
   getSiblings: async () => ({ prev: null, next: null }),
   getEntity: async () => null,
-  listEntities: async () => [],
+  listEntities: async (kind: string) => world.listed[kind] ?? [],
   resolveRef: async (ref: { id: string }) => world.entities.find((each) => each.id === ref.id) ?? null,
   resolveRefs: async (refs: { id: string }[]) => refs.flatMap((ref) => world.entities.filter((each) => each.id === ref.id)),
   resolveRefsInOrder: async (refs: unknown[]) => refs.map(() => null),
@@ -207,6 +208,7 @@ describe("sections of an entry page", () => {
     world.account = "signedOut";
     world.ways = {};
     world.pieceMentions = {};
+    world.listed = {};
   });
 
   describe("a furniture set", () => {
@@ -417,12 +419,44 @@ describe("sections of an entry page", () => {
     world.where = choppedWhere;
     const { sections } = await page(tree);
     const titles = sections.map((section) => section.title);
-    expect(titles).toEqual(["Where it grows", "Chopping drops", "Shaking drops"]);
+    expect(titles).toEqual(["Where it grows", "When you chop it", "When you shake it"]);
     expect(sections[1].body).toContain("Broken Wood 63% per drop");
     expect(sections[2].body).toContain("Mango 99.9%");
     const { rows } = await page({ ...tree, extra: [row("Shaking drops", "Mango 99.9%, Dough 0.1%"), row("Bears", "Mango")] });
     expect(rows.map((each) => each.label)).not.toContain("Shaking drops");
     expect(rows.map((each) => each.label)).toContain("Bears");
+  });
+
+  it("links a fruit that has its own page and counts its dishes, and leaves an unknown fruit as plain text", async () => {
+    world.mentions = [chopping, shaking];
+    world.where = choppedWhere;
+    world.listed = { forage: [{ id: "forage.30161", slug: "mango", kind: "forage", name: { eng: "Mango" }, description: {}, cooksInto: [{ kind: "recipe", id: "recipe.1" }, { kind: "recipe", id: "recipe.2" }] }] };
+    const linked = (await page(tree)).sections[2];
+    expect(linked.body).toBe("Mango 99.9% Used in 2 dishes Dough 0.1%");
+    world.listed = {};
+    expect((await page(tree)).sections[2].body).toBe("Mango 99.9% Dough 0.1%");
+  });
+
+  it("puts the islets of a crop in one Where block next to how to grow it", async () => {
+    const orchard = { id: "islet.orchard", slug: "orchard-islet", kind: "islet", name: { eng: "Orchard Islet" }, description: {}, unlock: { value: null } };
+    world.backlinks = [{ relation: "onIslets", entities: [orchard] }];
+    world.mentions = [mention("islets", "Islets", "taffeh-t31", "Taffeh Zone T31", [column("islet", "Islet")], [{ islet: { eng: "Orchard Islet" }, unlock: { eng: "From the start" } }])];
+    const crop = { id: "crop.120180", slug: "dragon-fruit", kind: "crop", name: { eng: "Dragon Fruit" }, seasons: [], growthDays: { value: null }, regrows: { value: false }, seedPrice: { value: null }, sellPrice: { value: 12 } };
+    const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...crop } as unknown as Entity }));
+    expect(all.filter((node) => node.type === "section").map((node) => node.props.id)).toEqual(["where", "grow"]);
+    const facts = all.filter((node) => kindOf(node) === "FactStrip").flatMap((node) => node.props.facts as unknown as { label: string; value: ReactNode }[]);
+    expect(text(facts.find((fact) => fact.label === "Found on")?.value)).toBe("Orchard Islet Show on the map");
+  });
+
+  it("groups the dishes an ingredient goes in by dish type, and keeps every dish on the page behind one button", async () => {
+    const ids = Array.from({ length: 12 }, (_, at) => `recipe.${at + 1}`);
+    world.entities = ids.map((id) => ({ id, slug: id, kind: "recipe", name: { eng: id }, description: {} }));
+    const dishRow = (id: string, at: number) => ({ dish: [{ ref: id, name: {} }], type: { eng: at < 11 ? "Main Dish" : "Soup" }, category: { eng: at === 0 ? "Secret" : "Simple" }, ...(at === 0 ? {} : { chef: at }) });
+    world.tables = { cooking: { title: {}, sections: [{ id: "dishes", title: {}, columns: [], rows: ids.map(dishRow) }] } };
+    const { sections } = await page({ ...tree, cooksInto: ids.map((id) => ({ kind: "recipe", id })) } as Partial<Entity>);
+    const body = sections.find((section) => section.title === "Dishes it can go in")?.body ?? "";
+    expect(body).toMatch(/^Main Dish 11 recipe\.2 Chef Level 1 recipe\.3 Chef Level 2/);
+    expect(body).toContain("recipe.1 Secret recipe Soup 1 recipe.12 Chef Level 11 Show all 12");
   });
 
   it("keeps the plain title when a drops table is about something else", async () => {

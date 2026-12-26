@@ -1214,7 +1214,8 @@
       "kind": "Game category",
       "request": "House request",
       "spentAt": "Spent at",
-      "find": "What you find"
+      "find": "What you find",
+      "about": "About"
     },
     "showMore": "Show more ({count} left)",
     "metaTitles": {
@@ -1231,7 +1232,9 @@
       "potted": "Potted plant requests",
       "table": "Table requests"
     },
-    "findLoading": "Loading every entry so your browser can search them all."
+    "findLoading": "Loading every entry so your browser can search them all.",
+    "itemBox": "{count, plural, one {# possible item} other {# possible items}}",
+    "itemGrows": "Grows {crop}"
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1591,7 +1594,11 @@
       },
       "inSeason": "In season now, until {date}.",
       "outOfSeason": "Out of season now. It's back on {date}."
-    }
+    },
+    "bestSellers": "What sells for the most",
+    "cropRanges": "Crops: {ranges}.",
+    "cropRange": "{grade} {low} to {high}",
+    "doughTracks": "This season, {names}'s <link>keepsake tracks</link> also give Dough."
   },
   "plate": {
     "found": "Found",
@@ -4618,7 +4625,9 @@
     "feastIs": "This is the Miracle Feast for {type} dishes. It sells for a fixed price.",
     "feastChanceGrows": "The chance grows with your Chef Level and with how many times you have cooked the dish.",
     "feastChanceLink": "Chance values by dish type",
-    "feastAll": "Every dish type's Miracle Feast"
+    "feastAll": "Every dish type's Miracle Feast",
+    "secretRecipe": "Secret recipe",
+    "otherEffectTitle": "Other dishes with this effect"
   },
   "codes": {
     "title": "Every code",
@@ -5620,7 +5629,11 @@
     "howTitle": "How to get it",
     "makesTitle": "What it makes with other colors",
     "chartLink": "See the full breeding chart",
-    "step": "Step {number}"
+    "step": "Step {number}",
+    "dyeTier": "{name} is {article, select, an {an} other {a}} {tier} flower.",
+    "dyeAmount": "One dye takes {common} Common, {uncommon} Uncommon, {rare} Rare or {stellar} Stellar flowers.",
+    "dyePartner": "{color} with",
+    "dyeResult": "Dye color"
   },
   "shopStock": {
     "overview": "{count, plural, one {# item} other {# items}} on {shelves, plural, one {# shelf} other {# shelves}}.",
@@ -5785,6 +5798,9 @@
     "show": "Show",
     "browseAll": "Browse all trees and plants",
     "dropsLine": "Drops {names}",
-    "fromLine": "From {names}"
+    "fromLine": "From {names}",
+    "whenChopped": "When you chop it",
+    "whenShaken": "When you shake it",
+    "usedInDishes": "{count, plural, one {Used in # dish} other {Used in # dishes}}"
   }
 }

@@ -173,6 +173,30 @@ export function DropRows({ where, entities }: { where: Where; entities: WhereEnt
   );
 }
 
+export interface ShakenRow {
+  key: string;
+  name: ReactNode;
+  chance: string;
+  dishes: number;
+}
+
+export function ShakenRows({ rows }: { rows: readonly ShakenRow[] }) {
+  const t = useTranslations("where");
+  return (
+    <ul className="max-w-[35rem]">
+      {rows.map((row) => (
+        <li key={row.key} className="border-b border-line py-2 first:pt-0 last:border-b-0">
+          <div className="flex min-h-11 flex-wrap items-center gap-x-3 font-display font-extrabold">
+            {row.name}
+            {row.chance && <span className="text-small text-muted tabular-nums">{row.chance}</span>}
+          </div>
+          {row.dishes > 0 && <p className="text-small text-muted">{t("usedInDishes", { count: row.dishes })}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export interface DepositLabels {
   deposit: string;
   chance: string;
