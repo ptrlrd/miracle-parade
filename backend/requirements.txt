@@ -15,3 +15,4 @@ pywebpush==2.0.3
 pillow==11.0.0
 tantivy==0.27.0
 pynacl==1.6.2
+genshin @ https://github.com/thesadru/genshin.py/archive/adf4c0dd1f38298764e999729ebf308bdde05a4f.tar.gz
