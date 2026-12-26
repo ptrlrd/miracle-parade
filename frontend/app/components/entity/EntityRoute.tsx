@@ -84,7 +84,7 @@ async function Breadcrumbs({ entity }: { entity: Entity }) {
       url,
       name,
       ...(description ? { description } : {}),
-      ...(image ? { primaryImageOfPage: { "@type": "ImageObject", url: image, width: 256, height: 256 } } : {}),
+      ...(image ? { primaryImageOfPage: { "@type": "ImageObject", url: image } } : {}),
       isPartOf: { "@type": "WebSite", name: t("site.name"), url: absoluteUrl("/") },
       about: game,
       mainEntity: {
