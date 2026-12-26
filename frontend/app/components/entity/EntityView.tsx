@@ -35,6 +35,7 @@ import { StarPicker } from "@/app/components/found/CreatureStars";
 import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
 import { BannerArt } from "@/app/components/ui/BannerArt";
 import { SetTryOn } from "./SetTryOn";
+import { WhenSignedIn } from "@/app/components/account/WhenSignedIn";
 import { FoundCount, FoundToggle } from "@/app/components/found";
 import { MyPlanetToggle } from "@/app/components/planet/MyPlanetToggle";
 import { FieldValue, InEnglish, LeafHeading, Markdown, Rarity, SECTION_CLASS, Tag, type LeafTone } from "@/app/components/ui";
@@ -115,7 +116,7 @@ import {
 } from "./sections";
 import { isDish, shopOffer } from "./metadata";
 import { DishFills, DishIngredients, DishLinks } from "./dish";
-import { DyeColors } from "./DyeColors";
+import { DyeAreas, DyeColors } from "./DyeColors";
 import { CreatureRows, DoughAmount, FactRows } from "./FactRows";
 import { FoundInZones, PlacesFact, UnnamedIslets } from "./FoundOn";
 import { NeighborCard } from "./NeighborCard";
@@ -127,8 +128,9 @@ import { isletOpening, namedSpecialties, tierChances } from "@/lib/islet-special
 import { whatToMake } from "@/lib/what-to-make";
 import { creatureGroups, creatureRow } from "@/lib/islet-creatures";
 import { isCut } from "@/lib/cutoff";
-import { furnitureSketches, setCost, similarFurniture, type FurnitureSketch, type SetCost } from "@/lib/furniture-index";
-import { dyeParts, hasDyeCode } from "@/lib/dye-colors";
+import { furnitureSketches, setCost, similarFurniture, type FurnitureSketch, type SetCost, type WayToGet } from "@/lib/furniture-index";
+import { dyeAreas, dyeParts, hasDyeCode } from "@/lib/dye-colors";
+import { linkFruit } from "@/lib/shaken-fruit";
 import { dishSentences } from "./dish-data";
 import { dishCookingSections } from "./DishCooking";
 import { dishCooking } from "@/lib/dish-cooking";
@@ -442,6 +444,8 @@ const GROWTH_TABLE = "growth-stages";
 const DEPOSITS_SECTION = "stone-deposits";
 const CHOPPING_SECTION = "chopping";
 const SHAKING_SECTION = "drops/tree-shaking";
+const SHAKING_ROW = "Shaking drops";
+const FRUIT_KINDS = ["crop", "forage", "currency"] as const;
 const SEED_SECTION = "crop-grades/crops";
 const WHERE_SECTIONS: ReadonlySet<string> = new Set([
   `${GROWTH_TABLE}/trees`,
@@ -614,7 +618,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
         const label = relabel ? t(`detail.extraLabel.${relabel}`) : written;
         const shown = withoutOwnLabel(withoutOwnLabel(localize(row.value, locale), written), label);
         const listed = row.label.eng === EFFECTS_ROW ? distinctList(shown) : shown;
-        const value = hasDyeCode(listed) ? <DyeColors parts={dyeParts(listed)} /> : listed;
+        const areas = dyeAreas(listed);
+        const value =
+          areas.length > 0 ? <DyeAreas areas={areas} /> : hasDyeCode(listed) ? <DyeColors parts={dyeParts(listed)} /> : listed;
         const ownPath = ownSitePath(row.href);
         return {
           label,
@@ -2047,7 +2053,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const neighborShop = forNeighbors.flat()[0];
       const neighborRows = setTotals(forNeighbors).totals.map((entry) => ({
         label: t("detail.neighborSetPrice"),
-        value: t.rich("detail.neighborSetTotal", {
+        value: t.rich(entry.covered < pieces.length ? "detail.neighborSetPartial" : "detail.neighborSetTotal", {
+          count: pieces.length,
           price: format.number(entry.total),
           currency: entry.currency,
           covered: entry.covered,
@@ -2103,6 +2110,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const collage = pieces.filter((piece) => piece.icon).slice(0, 4);
       if (collage.length > 0) infoArt = <SetCollage pieces={collage} label={name} />;
       lead.push(t.rich(`detail.lead.${entity.kind}`, { ...rich, name, count: pieces.length }));
+      if (entity.kind === "outfit-set") {
+        const facts = [
+          ...sourceRow.map((row) => ({ ...row, icon: "bag" as const })),
+          ...totalRows.map((row) => ({ ...row, icon: "tag" as const })),
+          ...neighborRows.map((row) => ({ ...row, icon: "gift" as const })),
+        ].map((fact) => ({ ...fact, value: <span className="tap-links block text-lead leading-snug">{fact.value}</span> }));
+        if (facts.length > 0) leadBlock = <FactStrip facts={leadFacts(facts)} />;
+      }
       groups = [
         {
           title: s.details,
@@ -2115,6 +2130,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
               ? [
                   {
                     label: t("plate.found"),
+                    signedIn: true,
                     value: (
                       <span className="tabular-nums">
                         <FoundCount ids={pieces.map((piece) => piece.id)} /> / {format.number(pieces.length)}
@@ -2693,6 +2709,11 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const rows = rowsWithoutPage(mention.rows, [...onIslets, ...linked("encounterAt")]);
       return rows.length > 0 ? [{ ...mention, rows }] : [];
     });
+  const shakenAt = mentions.findIndex((mention) => `${mention.key}/${mention.section.id}` === SHAKING_SECTION);
+  if (shakenAt >= 0) {
+    hiddenRows.add(SHAKING_ROW);
+    mentions[shakenAt] = linkFruit(mentions[shakenAt], await Promise.all(FRUIT_KINDS.map((kind) => listEntities(kind))).then((lists) => lists.flat()));
+  }
   const gradesAt = mentions.findIndex((mention) => mention.key === CROP_GRADES_TABLE);
   if (gradesAt >= 0) mentions[gradesAt] = gradeMention(mentions[gradesAt], await getDataTable(CROP_GRADES_TABLE));
   const colorsAt = mentions.findIndex((mention) => mention.key === "farming" && mention.section.id === "radiant-colors");
@@ -2701,25 +2722,38 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const isletRows = mentions.filter((mention) => mention.key === "islets").flatMap((mention) => mention.rows);
   const setMentions = mentions.filter((mention) => SET_TABLES.has(mention.key));
   const sketches = entity.kind === "furniture" ? await furnitureSketches(locale as Locale) : new Map<string, FurnitureSketch>();
+  const allNeighbors = [...sketches.values()].some(({ way }) => way?.type === "source" && way.short && "neighbor" in way.short)
+    ? await listEntities("neighbor").catch(() => [])
+    : [];
+  const sourceWords = ({ label, short }: Extract<WayToGet, { type: "source" }>): string => {
+    if (!short) return label;
+    if (!("neighbor" in short)) return t(`detail.sourceShort.${short.key}`);
+    const giver = allNeighbors.find((each) => each.name.eng === short.neighbor);
+    return t(`detail.sourceShort.${short.key}`, { name: giver ? localize(giver.name, locale) : short.neighbor });
+  };
   const wayFact = (id: string): ReactNode => {
     const way = sketches.get(id)?.way;
     if (!way) return null;
     if (way.type === "craft") return t("detail.craft");
-    if (way.type === "source") return way.label;
+    if (way.type === "source") return sourceWords(way);
     return way.dough ? <DoughAmount amount={way.amount} /> : `${format.number(way.amount)} ${way.currency}`;
   };
-  const costWords = (cost: SetCost): string[] => {
+  const costWords = (cost: SetCost): string => {
     const total = new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction" }).format(
       cost.prices.map((price) => `${format.number(price.amount)} ${price.currency}`),
     );
-    if (cost.sold === cost.count) return [t("detail.setFull", { total })];
-    if (cost.crafted === cost.count) return [t("detail.setAllCrafted", { count: cost.count })];
+    if (cost.sold === cost.count) return t("detail.setFull", { total });
+    if (cost.crafted === cost.count) return t("detail.setAllCrafted", { count: cost.count });
+    const source = cost.sources.length === 1 ? cost.sources[0] : "";
+    if (cost.other === cost.count) return source ? t("detail.setAllFrom", { count: cost.count, source }) : "";
     const parts = [
       ...(cost.sold > 0 ? [t("detail.setSold", { total, count: cost.sold })] : []),
       ...(cost.crafted > 0 ? [t("detail.setCrafted", { count: cost.crafted })] : []),
-      ...(cost.other > 0 && cost.sold + cost.crafted > 0 ? [t("detail.setElsewhere", { count: cost.other })] : []),
+      ...(cost.other > 0
+        ? [source ? t("detail.setFrom", { count: cost.other, source }) : t("detail.setElsewhere", { count: cost.other })]
+        : []),
     ];
-    return parts.length > 0 ? [parts.join(" ")] : [];
+    return t("detail.setMixed", { count: cost.count, parts: parts.join(", ") });
   };
   if (setMentions.length > 0) {
     shown = shown.filter((relation) => relation !== "partOf");
@@ -2741,6 +2775,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const worn = items.flatMap((item) => clothingNumber(item.ref) ?? []);
       const wholeSet = [...new Set([entity.id, ...others.map((other) => other.id)])];
       if (others.length === 0 && (kind !== "outfit-set" || worn.length === 0)) return;
+      const cost = costWords(
+        setCost(
+          wholeSet.map((id) => {
+            const way = sketches.get(id)?.way;
+            return way?.type === "source" ? { ...way, label: sourceWords(way) } : way;
+          }),
+        ),
+      );
       sections.push({
         id: at === 0 ? "set" : `set-${at + 1}`,
         title,
@@ -2754,8 +2796,11 @@ export async function EntityView({ entity }: { entity: Entity }) {
           <>
             {kind === "furniture-set" && sketches.size > 0 && others.length > 0 && (
               <p className="mb-3 text-small">
-                {costWords(setCost(wholeSet.map((id) => sketches.get(id)?.way))).map((words) => `${words} · `)}
-                {t.rich("detail.setFound", { count: wholeSet.length, found: () => <FoundCount ids={wholeSet} /> })}
+                {cost}
+                <WhenSignedIn>
+                  {cost && " · "}
+                  {t.rich("detail.setFound", { count: wholeSet.length, found: () => <FoundCount ids={wholeSet} /> })}
+                </WhenSignedIn>
               </p>
             )}
             {others.length > 0 && (

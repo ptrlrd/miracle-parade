@@ -5,12 +5,13 @@ import { BACKEND_TAG, backendGetShared, backendUrl, deferDuringBuild } from "@/l
 import type { DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { DOUGH, listingsFromTable, sellsForNeighbors, SHOP_TABLE, type ShopListing } from "@/lib/shop-listing";
-import type { Furniture, TagId } from "@/types/game-data";
+import { shortSource, type ShortSource } from "@/lib/source-names";
+import type { Furniture, Localized, TagId } from "@/types/game-data";
 
 export type WayToGet =
   | { type: "price"; amount: number; currency: string; dough: boolean }
   | { type: "craft" }
-  | { type: "source"; label: string };
+  | { type: "source"; label: string; short?: ShortSource };
 
 export interface FurnitureSketch {
   id: string;
@@ -34,9 +35,12 @@ const SOURCE_ROWS: ReadonlySet<string> = new Set(["Obtained from", "How to get"]
 const SEVERAL_SOURCES = /\s*[;；]\s*/;
 const TRAILING_NOTE = /\s*[(（][^()（）]*[)）]\s*$/;
 
-function sourceName(piece: Furniture, locale: Locale): string {
-  const label = piece.sources?.value?.[0]?.label ?? piece.extra?.find((row) => SOURCE_ROWS.has(row.label.eng ?? ""))?.value;
-  return localize(label, locale).split(SEVERAL_SOURCES)[0].replace(TRAILING_NOTE, "").trim();
+function sourceLabel(piece: Furniture): Localized | undefined {
+  return piece.sources?.value?.[0]?.label ?? piece.extra?.find((row) => SOURCE_ROWS.has(row.label.eng ?? ""))?.value;
+}
+
+function firstSource(label: string): string {
+  return label.split(SEVERAL_SOURCES)[0].replace(TRAILING_NOTE, "").trim();
 }
 
 export function wayToGet(piece: Furniture, listings: readonly ShopListing[], locale: Locale): WayToGet | null {
@@ -52,8 +56,10 @@ export function wayToGet(piece: Furniture, listings: readonly ShopListing[], loc
     };
   }
   if (piece.recipe) return { type: "craft" };
-  const label = sourceName(piece, locale);
-  return label ? { type: "source", label } : null;
+  const source = sourceLabel(piece);
+  const label = firstSource(localize(source, locale));
+  const short = shortSource(firstSource(source?.eng ?? ""));
+  return label ? { type: "source", label, ...(short ? { short } : {}) } : null;
 }
 
 export function sketchFurniture(
@@ -140,17 +146,22 @@ export interface SetCost {
   sold: number;
   crafted: number;
   other: number;
+  sources: string[];
 }
 
 export function setCost(ways: readonly (WayToGet | null | undefined)[]): SetCost {
   const prices = new Map<string, number>();
-  const cost: SetCost = { count: ways.length, prices: [], sold: 0, crafted: 0, other: 0 };
+  const cost: SetCost = { count: ways.length, prices: [], sold: 0, crafted: 0, other: 0, sources: [] };
   for (const way of ways) {
     if (way?.type === "price") {
       prices.set(way.currency, (prices.get(way.currency) ?? 0) + way.amount);
       cost.sold += 1;
     } else if (way?.type === "craft") cost.crafted += 1;
-    else cost.other += 1;
+    else {
+      cost.other += 1;
+      const source = way?.label ?? "";
+      if (!cost.sources.includes(source)) cost.sources.push(source);
+    }
   }
   return { ...cost, prices: [...prices].map(([currency, amount]) => ({ currency, amount })) };
 }

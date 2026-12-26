@@ -39,6 +39,12 @@ describe("how to get a piece", () => {
   it("falls back to a short source name, then to nothing", () => {
     const extra = [{ label: { eng: "Obtained from" }, value: { eng: "Hexia Surprise Chest (Chance); Glenn's Goods" } }];
     expect(wayToGet(piece({ extra }), [], "eng")).toEqual({ type: "source", label: "Hexia Surprise Chest" });
+    const known = [{ label: { eng: "Obtained from" }, value: { eng: "Harpeno's Special Activity (Chance)", deu: "Bei besonderen Spielweisen" } }];
+    expect(wayToGet(piece({ extra: known }), [], "deu")).toEqual({
+      type: "source",
+      label: "Bei besonderen Spielweisen",
+      short: { key: "activity", neighbor: "Harpeno" },
+    });
     expect(wayToGet(piece(), [], "eng")).toBeNull();
   });
 
@@ -114,6 +120,13 @@ describe("set cost", () => {
       sold: 3,
       crafted: 1,
       other: 1,
+      sources: [""],
     });
+  });
+
+  it("lists each source of the other pieces once", () => {
+    const from = (label: string) => ({ type: "source" as const, label });
+    expect(setCost([from("Starsea Call"), { type: "craft" }, from("Starsea Call")]).sources).toEqual(["Starsea Call"]);
+    expect(setCost([from("Starsea Call"), from("Omnidex Reward"), null]).sources).toHaveLength(3);
   });
 });

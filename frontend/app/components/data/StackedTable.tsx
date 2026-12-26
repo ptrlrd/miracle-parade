@@ -1,9 +1,14 @@
 import { Link } from "@/i18n/navigation";
+import { Hyphenated } from "@/app/components/ui/Hyphenated";
 import { TableFrame } from "@/app/components/ui/TableFrame";
 import { COLLAPSED_ROWS, COLLAPSE_OVER_ROWS, STACK_MIN_COLUMNS } from "@/lib/table-labels";
+import { cn } from "@/lib/cn";
 import type { ShownCell, ShownColumn, ShownItem } from "@/lib/data-view";
 
-function Items({ list, number }: { list: ShownItem[]; number: Intl.NumberFormat }) {
+const BREAKS = "min-w-0 hyphens-auto [overflow-wrap:anywhere]";
+
+function Items({ list, number, everyAmount }: { list: ShownItem[]; number: Intl.NumberFormat; everyAmount: boolean }) {
+  const name = (item: ShownItem) => (everyAmount ? <Hyphenated>{item.name}</Hyphenated> : item.name);
   return (
     <ul className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 align-top">
       {list.map((item, at) => (
@@ -21,13 +26,13 @@ function Items({ list, number }: { list: ShownItem[]; number: Intl.NumberFormat 
             />
           )}
           {item.href ? (
-            <Link href={item.href} className="link">
-              {item.name}
+            <Link href={item.href} className={cn("link", everyAmount && BREAKS)}>
+              {name(item)}
             </Link>
           ) : (
-            <span>{item.name}</span>
+            <span className={everyAmount ? BREAKS : undefined}>{name(item)}</span>
           )}
-          {item.qty !== undefined && item.qty !== 1 && (
+          {item.qty !== undefined && (everyAmount || item.qty !== 1) && (
             <span className="text-muted tabular-nums">×{number.format(item.qty)}</span>
           )}
         </li>
@@ -36,10 +41,10 @@ function Items({ list, number }: { list: ShownItem[]; number: Intl.NumberFormat 
   );
 }
 
-function Cell({ cell, number }: { cell: ShownCell; number: Intl.NumberFormat }) {
+function Cell({ cell, number, everyAmount }: { cell: ShownCell; number: Intl.NumberFormat; everyAmount: boolean }) {
   if (cell === null) return null;
   if (typeof cell === "number") return <>{number.format(cell)}</>;
-  if (Array.isArray(cell)) return <Items list={cell} number={number} />;
+  if (Array.isArray(cell)) return <Items list={cell} number={number} everyAmount={everyAmount} />;
   return <>{cell}</>;
 }
 
@@ -49,12 +54,14 @@ export function StackedTable({
   lang,
   collapse = true,
   compact = false,
+  everyAmount = false,
 }: {
   columns: ShownColumn[];
   rows: ShownCell[][];
   lang: string;
   collapse?: boolean;
   compact?: boolean;
+  everyAmount?: boolean;
 }) {
   const kept = allColumns.flatMap((_, at) => (at === 0 || allRows.some((row) => row[at] !== null) ? [at] : []));
   const columns = kept.map((at) => allColumns[at]);
@@ -84,11 +91,11 @@ export function StackedTable({
               return at === 0 ? (
                 <th key={at} scope="row" {...attributes}>
                   {columns[at].type === "number" && <span className="sm:hidden">{columns[at].label} </span>}
-                  <Cell cell={cell} number={number} />
+                  <Cell cell={cell} number={number} everyAmount={everyAmount} />
                 </th>
               ) : (
                 <td key={at} {...attributes}>
-                  <Cell cell={cell} number={number} />
+                  <Cell cell={cell} number={number} everyAmount={everyAmount} />
                 </td>
               );
             })}

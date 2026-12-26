@@ -13,6 +13,9 @@ const world = vi.hoisted(() => ({
   backlinks: [] as unknown[],
   entities: [] as { id: string }[],
   sketches: [] as unknown[],
+  account: "signedOut",
+  pieceMentions: {} as Record<string, unknown[]>,
+  ways: {} as Record<string, unknown>,
 }));
 
 vi.mock("next-intl/server", async () => {
@@ -45,9 +48,14 @@ vi.mock("@/lib/api", async (original) => ({
 }));
 vi.mock("@/lib/data-tables", async (original) => ({
   ...(await original<typeof import("@/lib/data-tables")>()),
-  getDataMentions: async () => world.mentions,
+  getDataMentions: async (id: string) => world.pieceMentions[id] ?? world.mentions,
   getDataTable: async (key: string) => world.tables[key] ?? null,
   getModelIndex: async () => new Set<string>(),
+}));
+vi.mock("@/app/components/account/account-store", () => ({ useAccount: () => ({ status: world.account }) }));
+vi.mock("@/lib/furniture-index", async (original) => ({
+  ...(await original<typeof import("@/lib/furniture-index")>()),
+  furnitureSketches: async () => new Map(Object.entries(world.ways).map(([id, way]) => [id, { id, size: "1 × 1", way }])),
 }));
 vi.mock("@/lib/creature-index", async (original) => ({
   ...(await original<typeof import("@/lib/creature-index")>()),
@@ -196,6 +204,55 @@ describe("sections of an entry page", () => {
     world.backlinks = [];
     world.entities = [];
     world.sketches = [];
+    world.account = "signedOut";
+    world.ways = {};
+    world.pieceMentions = {};
+  });
+
+  describe("a furniture set", () => {
+    const fence = { id: "furniture.1", slug: "fence", kind: "furniture", name: { eng: "Fence" }, category: "decor", size: { value: null }, sellPrice: { value: null }, setTheme: { value: null } } as unknown as Partial<Entity>;
+    const call = { type: "source", label: "Durch Ruf", short: { key: "starseaCall" } };
+    beforeEach(() => {
+      const ids = [1, 2, 3].map((n) => `furniture.${n}`);
+      world.entities = ids.map((id) => ({ id, slug: id, kind: "furniture", name: { eng: id }, description: {} })) as never;
+      world.mentions = [mention("furniture-sets", "Sets", "sets", "Sets", [column("pieces", "Pieces", "items")], [{ set: { eng: "Star" }, pieces: ids.map((ref) => ({ ref, name: {} })) }])];
+      world.ways = { "furniture.1": { type: "craft" }, "furniture.2": call, "furniture.3": call };
+    });
+
+    it("names the one source the other pieces share and keeps the found count from a signed-out visitor", async () => {
+      const { sections } = await page(fence);
+      expect(sections[0].body).toMatch(/^3 pieces: 1 crafted, 2 from Starsea Call furniture\.2/);
+      expect(sections[0].body).not.toContain("found");
+    });
+
+    it("shows the found count to a signed-in player", async () => {
+      world.account = "signedIn";
+      const { sections } = await page(fence);
+      expect(sections[0].body).toMatch(/2 from Starsea Call · – of 3 found/);
+    });
+
+    it("speaks of other sources when they differ and never cuts a source name", async () => {
+      world.ways["furniture.3"] = { type: "source", label: "Omnidex Reward" };
+      const { sections } = await page(fence);
+      expect(sections[0].body).toContain("3 pieces: 1 crafted, 2 from other sources");
+      const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...fence } as Entity }));
+      const set = html(all.find((node) => node.props.id === "set"));
+      const fact = /<span class="([^"]*)">Omnidex Reward</.exec(set)?.[1] ?? "line-clamp";
+      expect(fact).not.toMatch(/line-clamp|truncate/);
+    });
+  });
+
+  it("puts how to get an outfit set at the top and says when the wardrobe sells only some of it", async () => {
+    const wear = [1, 2].map((n) => ({ id: `clothing.${n}`, slug: `c-${n}`, kind: "clothing", name: { eng: `Piece ${n}` }, description: {}, extra: [row("Obtained from", "Giftarium")] }));
+    world.entities = wear as never;
+    world.pieceMentions = { "clothing.1": [{ ...wardrobe, rows: [{ ...wardrobe.rows[0], item: [{ ref: "clothing.1", name: {} }] }] }], "clothing.2": [] };
+    const set = { id: "outfit-set.1", slug: "s", kind: "outfit-set", name: { eng: "Set" }, pieces: wear.map(({ id }) => ({ kind: "clothing", id })) };
+    const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...set } as unknown as Entity }));
+    const facts = all.find((node) => kindOf(node) === "FactStrip")?.props.facts as unknown as { label: string; value: ReactNode }[];
+    expect(facts.map((fact) => [fact.label, text(fact.value)])).toEqual([
+      ["How to get", "2 pieces: Giftarium"],
+      ["To dress a Neighbor", "1,070 Neighbor Outfit Token for 1 of the 2 pieces at Neighbor Wardrobe"],
+    ]);
   });
 
   describe("where a creature or flower is found", () => {
@@ -363,6 +420,9 @@ describe("sections of an entry page", () => {
     expect(titles).toEqual(["Where it grows", "Chopping drops", "Shaking drops"]);
     expect(sections[1].body).toContain("Broken Wood 63% per drop");
     expect(sections[2].body).toContain("Mango 99.9%");
+    const { rows } = await page({ ...tree, extra: [row("Shaking drops", "Mango 99.9%, Dough 0.1%"), row("Bears", "Mango")] });
+    expect(rows.map((each) => each.label)).not.toContain("Shaking drops");
+    expect(rows.map((each) => each.label)).toContain("Bears");
   });
 
   it("keeps the plain title when a drops table is about something else", async () => {

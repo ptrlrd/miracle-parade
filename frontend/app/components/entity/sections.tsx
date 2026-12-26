@@ -9,6 +9,7 @@ import { Fragment, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
+import { WhenSignedIn } from "@/app/components/account/WhenSignedIn";
 import { FoundTag, StarsLine } from "@/app/components/found";
 import { Icon } from "@/app/components/shell/icons";
 import {
@@ -24,6 +25,7 @@ import {
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { isCut } from "@/lib/cutoff";
 import { typeWithClass } from "@/lib/creature-class";
 import { omnidexTab } from "@/lib/omnidex-tabs";
 import { entityHref, KIND_SEGMENT, sectionTitleKey, entitySegment } from "@/lib/entity-links";
@@ -172,6 +174,7 @@ export interface InfoRow {
   value: ReactNode;
   eng?: string;
   translated?: boolean;
+  signedIn?: boolean;
 }
 export interface InfoGroup {
   title: string;
@@ -228,12 +231,15 @@ export function Infobox({
           <Fragment key={group.title}>
             {group.title !== s.details && <p className="infobox-sub">{group.title}</p>}
             <dl>
-              {group.rows.map((row) => (
-                <div key={row.label}>
-                  <dt><Hyphenated>{row.label}</Hyphenated></dt>
-                  <dd className="tap-links">{row.value}</dd>
-                </div>
-              ))}
+              {group.rows.map((row) => {
+                const line = (
+                  <div key={row.label}>
+                    <dt><Hyphenated>{row.label}</Hyphenated></dt>
+                    <dd className="tap-links">{row.value}</dd>
+                  </div>
+                );
+                return row.signedIn ? <WhenSignedIn key={row.label}>{line}</WhenSignedIn> : line;
+              })}
             </dl>
           </Fragment>
         ))}
@@ -513,7 +519,7 @@ export function RelTile({
         )}
         {note && <span className="mt-1 line-clamp-3 max-w-full text-micro font-semibold text-muted">{note}</span>}
         {facts?.slice(0, MAX_TILE_FACTS).map((fact, at) => (
-          <span key={at} className="mt-1 line-clamp-2 max-w-full text-micro font-semibold text-muted">
+          <span key={at} className="mt-1 max-w-full text-micro font-semibold text-balance text-muted hyphens-auto [overflow-wrap:anywhere]">
             {fact}
           </span>
         ))}
@@ -523,6 +529,7 @@ export function RelTile({
 }
 
 const LONG_NAME = 12;
+const EVEN_TILES = 8;
 
 function longestName(entities: readonly Entity[], locale: Locale) {
   return Math.max(
@@ -548,6 +555,9 @@ export function RelRow({
   const t = useTranslations("cookList");
   const shared = sharedPrefix(entities.map((entity) => localize(entity.name, locale)));
   const longNames = longestName(entities, locale) >= LONG_NAME;
+  const shown = cutoff !== undefined && isCut(entities.length, cutoff) ? cutoff : entities.length;
+  const evenRows = facts !== undefined && shown === EVEN_TILES;
+  const gridClass = cn("rel-grid", evenRows && "lg:grid-cols-4!");
   const tile = (entity: Entity, index: number) => (
     <RelTile
       entity={entity}
@@ -561,13 +571,13 @@ export function RelRow({
     <CutoffList
       cutoff={cutoff}
       showAll={t("showAll", { count: entities.length })}
-      className="rel-grid"
+      className={gridClass}
       itemClassName="min-w-0"
       longNames={longNames}
       items={entities.map((entity, index) => ({ key: entity.id, node: tile(entity, index) }))}
     />
   ) : (
-    <ul className="rel-grid" data-long={longNames ? "" : undefined}>
+    <ul className={gridClass} data-long={longNames ? "" : undefined}>
       {entities.map((entity, index) => (
         <li key={entity.id} className="min-w-0">
           {tile(entity, index)}

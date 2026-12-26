@@ -9,6 +9,23 @@ export function hasDyeCode(value: string): boolean {
   return CODE.test(value);
 }
 
+export interface DyeArea {
+  n: number;
+  colors: { code: string; start: boolean }[];
+}
+
+const AREA = /Area (\d+):((?:\s*#[0-9a-f]{6}(?![0-9a-f]),?)+)\s*\(starts (#[0-9a-f]{6})\)/gi;
+
+export function dyeAreas(value: string): DyeArea[] {
+  return [...value.matchAll(AREA)].map(([, n, palette, first]) => ({
+    n: Number(n),
+    colors: (palette.match(new RegExp(CODE, "gi")) ?? []).map((code) => ({
+      code,
+      start: code.toLowerCase() === first.toLowerCase(),
+    })),
+  }));
+}
+
 export function dyeParts(value: string): DyePart[] {
   let palette: string[] = [];
   const codesIn = (piece: string | undefined): string[] => piece?.match(new RegExp(CODE, "gi")) ?? [];

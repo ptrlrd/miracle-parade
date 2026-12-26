@@ -62,5 +62,5 @@ export async function currencySections(currency: Currency, locale: Locale, words
 }
 
 export function CurrencyTable({ section, locale }: { section: LoadedSection; locale: Locale }) {
-  return <StackedTable columns={section.columns} rows={section.rows} lang={HTML_LANG[locale]} />;
+  return <StackedTable columns={section.columns} rows={section.rows} lang={HTML_LANG[locale]} everyAmount={section.id === EXCHANGE} />;
 }
