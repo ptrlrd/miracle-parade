@@ -395,7 +395,17 @@ def list_entities(
     "ingredient that fits, so the true range may be wider. `expandable` is false when the data "
     "does not say what fits; `partial` is true when only some of what fits is known. On "
     "`/datasets/cooking` the `dishes` rows carry `priceLow` and `priceHigh` in the same way, "
-    "and a Miracle Feast keeps its fixed price in both.",
+    "and a Miracle Feast keeps its fixed price in both. "
+    "An `islet` with a map also carries `map`, `mapUp` and `spots`. `map` has `art` (a `light` and "
+    "a `dark` SVG, as paths on https://cdn.miracleparade.com/), `size` in pixels, `world` (the "
+    "edges of the drawing in world units), `pixelsPerUnit`, `surfaces`, `floors`, `levels`, "
+    "`features` and `landmarks`. A place at `x`, `z` is drawn at `(x - minX) * pixelsPerUnit` from "
+    "the left and `(maxZ - z) * pixelsPerUnit` from the top. `mapUp` says how far to turn the "
+    "drawing clockwise around its center so that it matches the view in the game, in `degrees`, "
+    "and whether that is `confirmed`. Each of `spots` has an `id`, a `type` (`star`, `chest`, "
+    "`puzzle` or `neighbor`), `x`, `z` and `sure`, which is false when nobody has confirmed it. It "
+    "may have a `note` in several languages, the `tiers` it was seen on (left out when that is "
+    "not recorded), the day it was `seenOn` and a `picture`, also a path on the CDN.",
 )
 def get_entity(
     kind: str,

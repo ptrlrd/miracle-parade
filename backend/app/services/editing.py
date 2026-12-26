@@ -25,6 +25,13 @@ from app.kinds import (
     validate_override,
     validate_value,
 )
+from app.markers import (
+    MAP_DIRECTION,
+    MapError,
+    clean_markers,
+    map_change,
+    refuse_overflow,
+)
 from app.models import VISIBILITIES, Entity, Revision, SlugHistory, Update, User
 from app.serialize import entity_payload
 
@@ -99,6 +106,10 @@ def require_reviewer(actor: Actor) -> None:
         raise Forbidden("Editors and admins only.")
 
 
+def _changes_the_map(raw: dict[str, Any]) -> bool:
+    return bool(raw.get("markers")) or MAP_DIRECTION in (raw.get("override") or {})
+
+
 def _visible_to(actor: Actor, entity: Entity) -> bool:
     return actor.is_reviewer or entity.visibility in ("public", "unnamed")
 
@@ -113,7 +124,8 @@ def _load_entity(session: Session, actor: Actor, key: str, *, lock: bool = False
     return entity
 
 
-def normalize_patch(kind: str, raw: dict[str, Any]) -> dict[str, Any]:
+def normalize_patch(entity: Entity, raw: dict[str, Any]) -> dict[str, Any]:
+    kind = entity.kind
     locales = get_settings().locale_list
     patch: dict[str, Any] = {}
     for field in TEXT_FIELDS:
@@ -150,6 +162,14 @@ def normalize_patch(kind: str, raw: dict[str, Any]) -> dict[str, Any]:
             except FieldError as exc:
                 raise Invalid(f"override.{exc}") from None
         patch["override"] = cleaned_overrides
+    if _changes_the_map(raw):
+        if not entity.game.get("map"):
+            raise Invalid("This entry has no map.")
+        if markers := raw.get("markers"):
+            try:
+                patch["markers"] = clean_markers(entity.game["map"], entity.markers or {}, markers)
+            except FieldError as exc:
+                raise Invalid(f"markers.{exc}") from None
     if not patch:
         raise Invalid("The edit changes nothing.")
     return patch
@@ -168,6 +188,10 @@ def compute_diff(entity: Entity, patch: dict[str, Any]) -> list[dict[str, Any]]:
         before = entity.override.get(field)
         if before != value:
             diff.append({"path": f"override.{field}", "before": before, "after": value})
+    for spot_id, marker in (patch.get("markers") or {}).items():
+        before = (entity.markers or {}).get(spot_id)
+        if before != marker:
+            diff.append({"path": f"markers.{spot_id}", "before": before, "after": marker})
     visibility = patch.get("visibility")
     if visibility and visibility != entity.visibility:
         diff.append({"path": "visibility", "before": entity.visibility, "after": visibility})
@@ -295,6 +319,18 @@ def apply_changes(
                 else:
                     override[field] = value
             entity.override = override
+        if "markers" in patch:
+            markers = dict(entity.markers or {})
+            for spot_id, marker in patch["markers"].items():
+                if marker is None:
+                    markers.pop(spot_id, None)
+                else:
+                    markers[spot_id] = marker
+            try:
+                refuse_overflow(entity.game.get("map") or {}, entity.markers or {}, markers)
+            except MapError as exc:
+                raise Invalid(str(exc)) from None
+            entity.markers = markers
         english = (entity.name or {}).get("eng")
 
         if target is not None:
@@ -327,7 +363,8 @@ def _words(camel: str) -> str:
 
 
 def _changelog(session: Session, revision: Revision, entity: Entity, diff: list[dict]) -> None:
-    if entity.visibility != "public":
+    diff = [change for change in diff if not map_change(change["path"])]
+    if entity.visibility != "public" or not diff:
         return
     paths = [change["path"] for change in diff]
     if any(c["path"] == "visibility" and c["after"] == "public" for c in diff):
@@ -376,7 +413,9 @@ def submit_edit(
 ) -> Revision:
     require_writer(actor)
     entity = _load_entity(session, actor, key, lock=True)
-    patch = normalize_patch(entity.kind, raw)
+    if _changes_the_map(raw) and not actor.is_reviewer:
+        raise Forbidden("Only editors and admins can mark spots or turn a map.")
+    patch = normalize_patch(entity, raw)
     diff = compute_diff(entity, patch)
     if not diff:
         raise Invalid("The edit changes nothing.")
@@ -607,6 +646,10 @@ def _diff_for_display(entity: Entity, diff: list[dict[str, Any]]) -> list[dict[s
         head, _, tail = change["path"].partition(".")
         if head == "override" and entity.game.get(tail) is not None:
             change = {**change, "game": entity.game[tail]}
+        elif head == "markers":
+            imported = ((entity.game.get("map") or {}).get("spots") or {}).get(tail)
+            if imported and not imported.get("held"):
+                change = {**change, "game": imported}
         out.append(change)
     return out
 
@@ -644,8 +687,8 @@ def revision_payload(revision: Revision) -> dict[str, Any]:
     }
 
 
-def editor_entity_payload(session: Session, entity: Entity) -> dict[str, Any]:
-    payload = entity_payload(entity, None)
+def editor_entity_payload(session: Session, actor: Actor, entity: Entity) -> dict[str, Any]:
+    payload = entity_payload(entity, None, show_held=actor.is_reviewer)
     payload["localeLocks"] = entity.locale_locks or {}
     payload["pendingEdits"] = session.scalar(
         select(func.count())
@@ -676,12 +719,12 @@ def naming_queue(
         .limit(limit)
         .offset(offset)
     )
-    return {"total": total, "items": [editor_entity_payload(session, e) for e in rows]}
+    return {"total": total, "items": [editor_entity_payload(session, actor, e) for e in rows]}
 
 
 def get_entity(session: Session, actor: Actor, key: str) -> dict[str, Any]:
     require_reader_of_queue(actor)
-    return editor_entity_payload(session, _load_entity(session, actor, key))
+    return editor_entity_payload(session, actor, _load_entity(session, actor, key))
 
 
 def my_edits(

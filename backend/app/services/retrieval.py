@@ -39,6 +39,9 @@ TABLE_ROWS = 600
 LOCALES_KEPT = 6
 SKIPPED_TABLES = {"icons"}
 SKIPPED_FIELDS = {
+    "map",
+    "mapUp",
+    "spots",
     "id",
     "slug",
     "kind",

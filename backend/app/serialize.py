@@ -11,6 +11,7 @@ from app.kinds import (
     is_community_key,
     slugify,
 )
+from app.markers import islet_map_payload
 from app.models import Entity, Revision, User
 from app.services.pool_dates import dated, load_schedule
 
@@ -88,7 +89,11 @@ def field_object(entity: Entity, name: str) -> dict[str, Any]:
 
 
 def entity_payload(
-    entity: Entity, public_keys: set[str] | None, only: frozenset[str] | None = None
+    entity: Entity,
+    public_keys: set[str] | None,
+    only: frozenset[str] | None = None,
+    *,
+    show_held: bool = False,
 ) -> dict[str, Any]:
     out: dict[str, Any] = {
         "id": entity.key,
@@ -128,6 +133,8 @@ def entity_payload(
             out[name] = value
     if entity.kind == COMMUNITY_PAGE:
         out["sectionSlug"] = slugify(out.get("section") or "")
+    if entity.kind == "islet" and only is None:
+        out = islet_map_payload(out, entity.markers or {}, show_held)
     return out
 
 

@@ -59,6 +59,9 @@ class Entity(Base):
     notes: Mapped[dict[str, str]] = mapped_column(JSONB, default=dict)
     game: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
     override: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+    markers: Mapped[dict[str, dict[str, Any]]] = mapped_column(
+        JSONB, default=dict, server_default=text("'{}'::jsonb")
+    )
     locale_locks: Mapped[dict[str, list[str]]] = mapped_column(JSONB, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
