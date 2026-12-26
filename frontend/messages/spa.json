@@ -1749,7 +1749,7 @@
     },
     "none": {
       "title": "Compartir datos",
-      "body": "No vendemos nada sobre ti. Google procesa las estadísticas de visitas como se describe arriba, y solo cuando las analíticas están activadas. Las preguntas que Trixie no puede responder a partir del sitio se envían al proveedor de IA externo, como se describe en la sección Pregunta a Trixie. Nada más se comparte con nadie."
+      "body": "No vendemos nada sobre ti. Google procesa las estadísticas de visitas como se describe arriba, y solo cuando las analíticas están activadas. Las preguntas que Trixie no puede responder a partir del sitio se envían al proveedor de IA externo, como se describe en la sección Pregunta a Trixie. Si usas la importación por UID, el UID que escribes se envía a un servicio externo de búsqueda de jugadores para leer el perfil público del juego. Si vinculas HoYoLAB, tus cookies y los códigos que canjeamos por ti se envían a los servidores de HoYoverse. Nada más se comparte con nadie."
     },
     "removal": {
       "title": "Eliminación",

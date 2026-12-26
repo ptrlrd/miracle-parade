@@ -1749,7 +1749,7 @@
     },
     "none": {
       "title": "Weitergabe",
-      "body": "Wir verkaufen nichts über dich. Besucherstatistiken werden wie oben beschrieben von Google verarbeitet, und nur, wenn die Analyse eingeschaltet ist. Fragen, die Trixie nicht aus der Website beantworten kann, werden wie im Abschnitt zu „Frag Trixie“ beschrieben an den externen KI-Anbieter gesendet. Sonst wird nichts an irgendwen weitergegeben."
+      "body": "Wir verkaufen nichts über dich. Besucherstatistiken werden wie oben beschrieben von Google verarbeitet, und nur, wenn die Analyse eingeschaltet ist. Fragen, die Trixie nicht aus der Website beantworten kann, werden wie im Abschnitt zu „Frag Trixie“ beschrieben an den externen KI-Anbieter gesendet. Wenn du den Import per UID nutzt, wird die eingegebene UID an einen externen Spieler-Suchdienst gesendet, um das öffentliche Spielprofil zu lesen. Wenn du HoYoLAB verknüpfst, werden deine Cookies und die Codes, die wir für dich einlösen, an die Server von HoYoverse gesendet. Sonst wird nichts an irgendwen weitergegeben."
     },
     "removal": {
       "title": "Löschung",

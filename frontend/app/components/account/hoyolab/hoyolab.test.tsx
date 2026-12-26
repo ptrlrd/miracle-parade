@@ -1,0 +1,236 @@
+import { readFileSync } from "node:fs";
+import type { ReactNode } from "react";
+import { NextIntlClientProvider } from "next-intl";
+import { renderToStaticMarkup } from "react-dom/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { NO_CHOICES, type HoyolabLink, type HoyolabStatus, type LinkChoices } from "@/lib/hoyolab";
+import eng from "@/messages/eng.json";
+
+const place = vi.hoisted(() => ({ pathname: "/account/hoyolab" }));
+
+vi.mock("next/navigation", async (original) => ({
+  ...(await original<typeof import("next/navigation")>()),
+  usePathname: () => place.pathname,
+}));
+vi.mock("@/i18n/navigation", () => ({
+  getPathname: ({ href }: { href: string }) => href,
+  Link: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a>,
+}));
+
+import { PublicPagesOnly } from "@/app/components/shell/PublicPagesOnly";
+import { CookieFields, NO_SHAPES } from "./CookieFields";
+import { HoyolabSettingRow } from "./HoyolabRow";
+import { LinkedView } from "./LinkedView";
+import { LinkForm } from "./LinkForm";
+
+const nothing = () => undefined;
+
+function render(node: ReactNode): string {
+  return renderToStaticMarkup(
+    <NextIntlClientProvider locale="eng" messages={eng} timeZone="UTC">
+      {node}
+    </NextIntlClientProvider>,
+  );
+}
+
+function form(choices?: Partial<LinkChoices>): string {
+  return render(
+    <LinkForm
+      headingRef={null}
+      initial={choices && { ...NO_CHOICES, ...choices }}
+      onLinked={nothing}
+      onSignedOut={nothing}
+    />,
+  );
+}
+
+const submitTag = (html: string) => /<button type="submit"[^>]*>/.exec(html)?.[0] ?? "";
+const inputs = (html: string) => html.match(/<(?:input|textarea)[^>]*>/g) ?? [];
+
+function status(change: Partial<HoyolabStatus> = {}): HoyolabStatus {
+  return { available: true, consentVersion: 1, worker: { online: true, pausedUntil: null }, link: null, ...change };
+}
+
+const LINK: HoyolabLink = {
+  gameUid: "1700000001",
+  region: "prod_test",
+  consentVersion: 1,
+  linkedAt: "2026-12-26T18:00:00+00:00",
+  notify: "problems",
+  pausedUntil: null,
+  manualRunsLeft: 3,
+  checkin: { auto: true, status: "active", doneToday: false, lastDay: "2026-12-26", nextAt: null },
+  redeem: { auto: false, status: "active", hasCookies: true, codes: [] },
+  problems: [],
+  jobs: [],
+};
+
+function linked(change: Partial<HoyolabLink> = {}): string {
+  return render(
+    <LinkedView
+      headingRef={null}
+      link={{ ...LINK, ...change }}
+      busy={null}
+      failure={null}
+      asked={[]}
+      onSettings={nothing}
+      onRun={nothing}
+      onResume={nothing}
+      onRelink={nothing}
+    />,
+  );
+}
+
+const button = (html: string, label: string) => new RegExp(`<button[^>]*>${label}</button>`).exec(html)?.[0] ?? null;
+
+describe("the link form", () => {
+  it("starts with nothing ticked and the button off", () => {
+    const html = form();
+    expect(html).not.toContain("checked=\"\"");
+    expect(submitTag(html)).toContain("disabled=\"\"");
+    expect(html).toContain("Tick both required boxes to go on.");
+  });
+
+  it("turns the button on only when both boxes are ticked", () => {
+    expect(submitTag(form({ understood: true }))).toContain("disabled=\"\"");
+    expect(submitTag(form({ ownAccount: true }))).toContain("disabled=\"\"");
+    expect(submitTag(form({ autoCheckin: true, autoRedeem: true }))).toContain("disabled=\"\"");
+    const ready = submitTag(form({ understood: true, ownAccount: true }));
+    expect(ready).not.toBe("");
+    expect(ready).not.toContain("disabled=\"\"");
+  });
+
+  it("shows the whole consent text before the first cookie box", () => {
+    const text = form().replaceAll("&#x27;", "'");
+    const first = text.indexOf("data-cookie");
+    for (const key of ["intro", "store", "power", "risk", "stopping", "fans", "understood", "ownAccount"] as const) {
+      const at = text.replace(/<\/?b[^>]*>/g, "").indexOf(eng.hoyolab.consent[key].replace(/<\/?b>/g, ""));
+      expect(at, key).toBeGreaterThan(-1);
+      expect(at, key).toBeLessThan(first);
+    }
+  });
+
+  it("gives no cookie box a name, so a cookie can never end up in an address", () => {
+    const html = form({ understood: true, ownAccount: true });
+    const boxes = inputs(html);
+    expect(boxes.filter((tag) => tag.includes("data-cookie"))).toHaveLength(6);
+    for (const tag of boxes) {
+      expect(tag).toMatch(/autoComplete="off"|autocomplete="off"/i);
+      expect(tag).not.toContain(" name=");
+    }
+    expect(html).toMatch(/<form[^>]*method="post"/);
+  });
+
+  it("never stores what is typed", () => {
+    for (const file of ["LinkForm.tsx", "CookieFields.tsx", "HoyolabPage.tsx"]) {
+      const source = readFileSync(new URL(file, import.meta.url), "utf8");
+      expect(source).not.toMatch(/localStorage|sessionStorage|console\.|history\.|URLSearchParams/);
+    }
+  });
+});
+
+describe("the cookie boxes", () => {
+  const values = { ltuid_v2: "4000001" };
+
+  it("tie an error to the box it is about", () => {
+    const html = render(
+      <CookieFields
+        values={values}
+        shapes={NO_SHAPES}
+        error={{ reason: "missing_checkin_cookies", names: ["ltoken_v2"] }}
+        onChange={nothing}
+        onRefused={nothing}
+      />,
+    );
+    const box = (name: string) => inputs(html).find((tag) => tag.includes(`data-cookie="${name}"`)) ?? "";
+    const errorId = /aria-describedby="([^"]+)"/.exec(box("ltoken_v2"))?.[1];
+    expect(box("ltoken_v2")).toContain('aria-invalid="true"');
+    expect(html).toContain(`<p id="${errorId}" role="alert"`);
+    expect(box("ltuid_v2")).not.toContain('aria-invalid="');
+    expect(html).toContain("Found: ltuid_v2.");
+    expect(html).toContain("Missing: ltoken_v2, ltmid_v2.");
+  });
+
+  it("switch to the older names", () => {
+    const html = render(
+      <CookieFields values={{}} shapes={{ checkin: 1, redeem: 0 }} error={null} onChange={nothing} onRefused={nothing} />,
+    );
+    const shown = [...html.matchAll(/data-cookie="(\w+)"/g)].map(([, name]) => name);
+    expect(shown).toEqual(["ltuid", "ltoken", "account_id_v2", "cookie_token_v2", "account_mid_v2"]);
+  });
+});
+
+describe("the linked screen", () => {
+  it("lets a working link run both features by hand", () => {
+    const html = linked();
+    expect(button(html, "Check in now")).not.toContain("disabled=\"\"");
+    expect(button(html, "Redeem codes now")).not.toContain("disabled=\"\"");
+    expect(button(html, "Resume")).toBeNull();
+  });
+
+  it("stops manual runs once the day's runs are used or a check-in is done", () => {
+    expect(button(linked({ manualRunsLeft: 0 }), "Redeem codes now")).toContain("disabled=\"\"");
+    expect(button(linked({ checkin: { ...LINK.checkin, doneToday: true } }), "Check in now")).toContain("disabled=\"\"");
+  });
+
+  it("offers Resume after a captcha, in our words and not the server's", () => {
+    const problem = { feature: "checkin" as const, status: "captcha", text: "server words" };
+    const html = linked({ checkin: { ...LINK.checkin, status: "captcha" }, problems: [problem] });
+    expect(html).toContain(eng.hoyolab.problem.checkin.captcha);
+    expect(html).not.toContain("server words");
+    expect(button(html, "Resume")).not.toBeNull();
+    expect(button(html, "Link again")).toBeNull();
+  });
+
+  it("asks for fresh cookies when they stop working", () => {
+    const html = linked({
+      checkin: { ...LINK.checkin, status: "cookies_rejected" },
+      problems: [{ feature: "checkin", status: "cookies_rejected" }],
+    });
+    expect(button(html, "Link again")).not.toBeNull();
+    expect(button(html, "Resume")).toBeNull();
+  });
+});
+
+describe("the settings row", () => {
+  it("stays away until the feature is open to the player", () => {
+    expect(render(<HoyolabSettingRow status={null} />)).toBe("");
+    expect(render(<HoyolabSettingRow status={status({ available: false })} />)).toBe("");
+  });
+
+  it("leads to the page with a plain link, so it opens as a new document", () => {
+    const html = render(<HoyolabSettingRow status={status()} />);
+    expect(html).toContain('<a href="/account/hoyolab"');
+    expect(html).toContain("Set it up");
+    expect(readFileSync(new URL("HoyolabRow.tsx", import.meta.url), "utf8")).not.toMatch(/\bLink\b/);
+  });
+
+  it("stays for someone who still has a link to remove", () => {
+    expect(render(<HoyolabSettingRow status={status({ available: false, link: LINK })} />)).toContain("Manage your link");
+  });
+});
+
+describe("analytics", () => {
+  beforeEach(() => {
+    place.pathname = "/account/hoyolab";
+  });
+
+  const inside = () => render(<PublicPagesOnly>tag</PublicPagesOnly>);
+
+  it("is left out of the link page in every language and kept elsewhere", () => {
+    expect(inside()).toBe("");
+    place.pathname = "/jpn/account/hoyolab";
+    expect(inside()).toBe("");
+    place.pathname = "/account";
+    expect(inside()).toBe("tag");
+  });
+
+  it("is only ever placed inside that gate by the layout", () => {
+    const layout = readFileSync(new URL("../../../[locale]/layout.tsx", import.meta.url), "utf8");
+    const gated = [...layout.matchAll(/<PublicPagesOnly>([\s\S]*?)<\/PublicPagesOnly>/g)].map(([, body]) => body).join("");
+    for (const name of ["AnalyticsTag", "ConsentBar", "AskSite"]) {
+      expect(layout.match(new RegExp(`<${name} />`, "g"))).toHaveLength(1);
+      expect(gated).toContain(`<${name} />`);
+    }
+  });
+});

@@ -22,6 +22,7 @@ import {
   type OwnBlueprint,
 } from "@/lib/blueprints";
 import type { Look } from "@/lib/character";
+import type { HoyolabJob, HoyolabLinkRequest, HoyolabSettings, HoyolabStatus } from "@/lib/hoyolab";
 import { holdKeepalive } from "@/lib/keepalive";
 import type { UidPreview } from "@/lib/uid-import";
 import type { FriendCardFields } from "@/lib/friend-card";
@@ -142,6 +143,7 @@ export class ApiError extends Error {
     readonly status: number,
     message: string,
     readonly retryAfter?: number,
+    readonly reason?: string,
   ) {
     super(message);
   }
@@ -211,8 +213,11 @@ async function call<T>(
   }).finally(() => release?.());
   if (!response.ok) {
     let message = "";
+    let reason: string | undefined;
     try {
       const data: unknown = await response.json();
+      const given = (data as { reason?: unknown } | null)?.reason;
+      if (typeof given === "string") reason = given;
       const detail = (data as { detail?: unknown } | null)?.detail;
       if (typeof detail === "string") message = detail;
       else if (Array.isArray(detail)) {
@@ -224,7 +229,7 @@ async function call<T>(
     } catch {
     }
     const waited = Number(response.headers.get("retry-after"));
-    throw new ApiError(response.status, message, Number.isFinite(waited) && waited > 0 ? waited : undefined);
+    throw new ApiError(response.status, message, Number.isFinite(waited) && waited > 0 ? waited : undefined, reason);
   }
   if (response.status === 204) return undefined as T;
   return (await response.json()) as T;
@@ -793,6 +798,13 @@ function marketToken(token: string): Record<string, string> {
 }
 
 export const editorApi = {
+  hoyolabStatus: () => call<HoyolabStatus>("GET", "/api/editor/hoyolab"),
+  linkHoyolab: (body: HoyolabLinkRequest) => call<HoyolabStatus>("POST", "/api/editor/hoyolab/link", body),
+  changeHoyolab: (body: HoyolabSettings) => call<HoyolabStatus>("POST", "/api/editor/hoyolab/settings", body),
+  checkInHoyolab: () => call<{ jobs: HoyolabJob[] }>("POST", "/api/editor/hoyolab/checkin"),
+  redeemHoyolab: () => call<{ jobs: HoyolabJob[] }>("POST", "/api/editor/hoyolab/redeem"),
+  resumeHoyolab: () => call<HoyolabStatus>("POST", "/api/editor/hoyolab/resume"),
+  unlinkHoyolab: () => call<{ unlinked: boolean }>("POST", "/api/editor/hoyolab/unlink"),
   marketBoard: (server: string, locale: string) =>
     call<MarketBoardData>("GET", `/api/editor/market/board${query({ server, langs: locale })}`),
   myMarketListing: (token: string) =>

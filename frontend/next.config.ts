@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { guessedRules } from "./lib/guessed-routes";
+import { HOYOLAB_PATH } from "./lib/private-paths";
 import { movedRules } from "./lib/moved-routes";
 import { retiredRules } from "./lib/retired-rules";
 
@@ -19,6 +20,10 @@ const nextConfig: NextConfig = {
       { source: "/api/me", destination: `${backend}/api/me` },
       { source: "/api/editor/:path*", destination: `${backend}/api/editor/:path*` },
     ];
+  },
+  async headers() {
+    const neverStored = [{ key: "Cache-Control", value: "private, no-store" }];
+    return [HOYOLAB_PATH, `/:locale([a-z]{3})${HOYOLAB_PATH}`].map((source) => ({ source, headers: neverStored }));
   },
   async redirects() {
     return [

@@ -10,6 +10,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import type { Me } from "@/lib/editor-api";
 import { DISCORD_URL } from "@/lib/site";
 import { applyLook, DEFAULT_LOOK, readLook, subscribeLook, type Look } from "@/lib/theme";
+import { HoyolabRow } from "./hoyolab/HoyolabRow";
 import { OverlaySignIns } from "./OverlaySignIns";
 import { SettingGroup, SettingRow } from "./SettingRow";
 
@@ -108,6 +109,7 @@ export function AccountSettings({ me }: { me: Me }) {
           </Link>
         </SettingRow>
         <OverlaySignIns />
+        <HoyolabRow />
       </SettingGroup>
 
       <SettingGroup title={t("settings.privacyGroup")}>
