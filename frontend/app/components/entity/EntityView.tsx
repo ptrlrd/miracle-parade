@@ -111,6 +111,7 @@ import {
   PreviewBody,
 } from "./sections";
 import { isDish, shopOffer } from "./metadata";
+import { meetsOnYourPlanet } from "./lead-facts";
 import { DishIngredients, DishLinks } from "./dish";
 import { dishSentences } from "./dish-data";
 import { dishCookingSections } from "./DishCooking";
@@ -800,7 +801,16 @@ export async function EntityView({ entity }: { entity: Entity }) {
             </Link>
           </>
         );
-      lead.push(t.rich(npc ? "detail.lead.npcPlain" : "detail.lead.neighborPlain", { ...rich, name }));
+      lead.push(
+        t.rich(
+          !npc
+            ? "detail.lead.neighborPlain"
+            : meetsOnYourPlanet(entity)
+              ? "detail.lead.npcPlain"
+              : "detail.lead.npcAnywhere",
+          { ...rich, name },
+        ),
+      );
       groups = [
         {
           title: s.details,

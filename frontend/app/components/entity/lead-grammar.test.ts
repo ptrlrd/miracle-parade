@@ -33,6 +33,10 @@ const leads: [string, string][] = [
     `islet ${type}`,
     t.rich(`detail.lead.islet.${type}`, { ...plain, name }) as string,
   ]),
+  ...ISLET_TYPES.map((type): [string, string] => [
+    `placed islet ${type}`,
+    t("detail.lead.isletPlaced", { name, noun: t(`detail.lead.isletNoun.${type}`), zone: "Hexia Zone H83" }),
+  ]),
   ...BIOMES.filter((biome) => biome !== "unknown").map((biome): [string, string] => [
     `planetoid ${biome}`,
     t.rich("detail.lead.planetoid", { ...plain, name, biome: t(`biome.${biome}`).toLowerCase() }) as string,
