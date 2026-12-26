@@ -16,8 +16,11 @@ from app.services import news as news_service
 from app.services import social as social_service
 from app.services import tags as tags_service
 from app.services.search_text import TypedQuery
+from app.services.table_paths import with_current_links
 
 router = APIRouter(tags=["public"])
+
+SITE_CHANGES = "site-changes"
 
 
 def _locale(value: str | None) -> str:
@@ -338,7 +341,8 @@ def dataset(key: str, langs: str | None = LANGS, db: Session = Depends(get_sessi
     row = db.get(Dataset, key)
     if row is None:
         raise HTTPException(404, "Not found.")
-    return _only(row.data, langs)
+    data = with_current_links(row.data) if key == SITE_CHANGES else row.data
+    return _only(data, langs)
 
 
 @router.get("/{kind}")

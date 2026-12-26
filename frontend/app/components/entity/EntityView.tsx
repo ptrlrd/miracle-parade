@@ -53,7 +53,7 @@ import { scheduleEnd } from "@/lib/banners";
 import { isletsWithoutRow, rowsWithoutPage, withRowRefs, zoneCell, zoneRow, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { hostedMentions, withoutPlannerRepeats } from "@/lib/hosted-sections";
-import { entityHref, entitySegment, KIND_SEGMENT, UNFOUND_SEGMENTS } from "@/lib/entity-links";
+import { entityHref, entitySegment, KIND_SEGMENT, ownSitePath, UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { classHref, creatureClassName, groupByClass, ingredientClasses } from "@/lib/creature-class";
 import { rarityTier } from "@/lib/rarity";
 const COOKING_TABLE = "cooking";
@@ -593,9 +593,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
         const listed = row.label.eng === EFFECTS_ROW ? distinctList(shown) : shown;
         const value = hasDyeCode(listed) ? <DyeColors parts={dyeParts(listed)} /> : listed;
         return {
+        const ownPath = ownSitePath(row.href);
           label,
           eng: row.label.eng,
-          value: row.href?.startsWith("https://") ? (
+          value: ownPath ? (
+            <Link href={ownPath} lang={english(row.value) ? "en" : undefined} className="link tap whitespace-pre-line">
+              {value}
+            </Link>
+          ) : row.href?.startsWith("https://") ? (
             <a
               href={row.href}
               target="_blank"

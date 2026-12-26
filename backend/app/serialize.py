@@ -13,8 +13,10 @@ from app.kinds import (
 )
 from app.models import Entity, Revision, User
 from app.services.pool_dates import dated, load_schedule
+from app.services.table_paths import with_current_links
 
 _DROP = object()
+LINKED_FIELDS = ("extra", "notes")
 
 
 def public_condition(entity: Any = Entity) -> Any:
@@ -160,6 +162,10 @@ def public_payloads(session: Session, entities: list[Entity]) -> list[dict[str, 
     payloads = [
         {**entity_payload(entity, keys), **written.get(entity.id, {})} for entity in entities
     ]
+    for payload in payloads:
+        for name in LINKED_FIELDS:
+            if name in payload:
+                payload[name] = with_current_links(payload[name])
     return [
         dated(payload, schedule.get(payload["id"])) if payload["kind"] == "banner" else payload
         for payload in payloads

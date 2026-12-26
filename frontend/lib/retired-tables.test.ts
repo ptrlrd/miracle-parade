@@ -193,7 +193,7 @@ describe("retired tables", () => {
   });
 
   it("gives the question box the same homes as the site", () => {
-    const source = readFileSync(join(BACKEND, "app", "services", "datatables.py"), "utf8");
+    const source = readFileSync(join(BACKEND, "app", "services", "table_paths.py"), "utf8");
     const block = /RETIRED_TABLE_PATHS = \{([^}]*)\}/.exec(source)?.[1] ?? "";
     const backend = Object.fromEntries([...block.matchAll(/"([a-z-]+)": "([^"]+)"/g)].map((found) => [found[1], found[2]]));
     const frontend = Object.fromEntries(Object.entries(RETIRED_TABLES).map(([key, home]) => [key, retiredHref(home)]));
@@ -214,7 +214,7 @@ describe("retired tables", () => {
   });
 
   it("gives the question box the same section homes as the site", () => {
-    const source = readFileSync(join(BACKEND, "app", "services", "datatables.py"), "utf8");
+    const source = readFileSync(join(BACKEND, "app", "services", "table_paths.py"), "utf8");
     const block = /RETIRED_SECTION_PATHS = \{([^}]*)\}/.exec(source)?.[1] ?? "";
     const backend = Object.fromEntries(
       [...block.matchAll(/"([a-z0-9-]+\/[a-z0-9-]+)": "([^"]+)"/g)].map((found) => [found[1], found[2]]),

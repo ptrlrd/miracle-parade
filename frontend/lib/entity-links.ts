@@ -1,6 +1,7 @@
 import { COMMUNITY_ROOT, communityPageHref } from "@/lib/community";
 import { inspoCardPath } from "@/lib/inspo";
 import { REDEEM_GUIDE_SLUG } from "@/lib/redeem-codes";
+import { SITE_URL } from "@/lib/site";
 import type { EntityKind } from "@/types/game-data";
 
 export const CHEF_LEVELS_PATH = "/recipes/by-chef-level";
@@ -184,6 +185,11 @@ export const SECTION_LETTER: Record<RouteSegment, string> = {
   items: "I",
   islets: "IS",
 };
+
+export function ownSitePath(href: string | undefined): string | null {
+  if (!href?.startsWith(`${SITE_URL}/`)) return null;
+  return href.slice(SITE_URL.length);
+}
 
 export function catalogLabel(catalogNo: number): string {
   return String(catalogNo).padStart(3, "0");
