@@ -1,3 +1,4 @@
+import json
 from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -11,6 +12,8 @@ from app.services.hoyolab_states import Result
 
 GAME = genshin.Game.PETIT_PLANET
 REQUEST_TIMEOUT_SECONDS = 20.0
+MAX_BODY_BYTES = 1 << 20
+READ_CHUNK_BYTES = 1 << 16
 REFUSED_STATUSES = (403, 429)
 
 
@@ -54,6 +57,7 @@ class Outcome:
 class LinkCheck(Outcome):
     game_uid: str | None = None
     region: str | None = None
+    owned_uids: frozenset[str] = frozenset()
 
 
 class _Refused(Exception):
@@ -92,6 +96,18 @@ def _judge(status: int, body: Any) -> Outcome:
     return Outcome(known or Result.UNKNOWN, retcode)
 
 
+async def _read_body(response: aiohttp.ClientResponse) -> Any:
+    raw = bytearray()
+    async for chunk in response.content.iter_chunked(READ_CHUNK_BYTES):
+        raw += chunk
+        if len(raw) > MAX_BODY_BYTES:
+            return None
+    try:
+        return json.loads(raw)
+    except ValueError:
+        return None
+
+
 def _refuse_second_attempt() -> aiohttp.ClientMiddlewareType:
     attempted = False
 
@@ -122,10 +138,7 @@ class _SingleAttemptCookies(managers.CookieManager):
                 session.request(method, url, allow_redirects=False, **kwargs) as response,
             ):
                 status = response.status
-                try:
-                    body = await response.json(content_type=None)
-                except ValueError:
-                    body = None
+                body = await _read_body(response)
         except TimeoutError:
             return Outcome(Result.TIMEOUT), None
         except (aiohttp.ClientError, OSError):
@@ -190,7 +203,13 @@ class HoyolabClient:
         if not ours:
             return LinkCheck(Result.NO_ACCOUNT)
         account = max(ours, key=lambda account: account.level)
-        return LinkCheck(Result.OK, 0, game_uid=str(account.uid), region=account.server)
+        return LinkCheck(
+            Result.OK,
+            0,
+            game_uid=str(account.uid),
+            region=account.server,
+            owned_uids=frozenset(str(each.uid) for each in ours),
+        )
 
     async def checkin_status(self) -> Outcome:
         outcome, info = await self._call(

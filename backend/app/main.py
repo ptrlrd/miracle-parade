@@ -120,7 +120,7 @@ def is_overlay(path: str) -> bool:
 
 def create_app() -> FastAPI:
     settings = get_settings()
-    settings.check_production()
+    settings.check_startup()
     _start_error_reporting(settings.sentry_dsn, settings.environment)
     app = FastAPI(
         title="Miracle Parade API",

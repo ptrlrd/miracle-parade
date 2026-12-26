@@ -1,4 +1,5 @@
 import asyncio
+import json
 import logging
 import socket
 from asyncio.selector_events import BaseSelectorEventLoop
@@ -83,7 +84,13 @@ def test_verify_link_finds_the_petit_planet_account(server, monkeypatch):
     smaller = {**PLANET_ACCOUNT, "game_uid": "1700000002", "level": 2}
     server.reply(ACCOUNTS, answer({"list": [other_game, smaller, PLANET_ACCOUNT]}))
     check = run(server, monkeypatch, HoyolabClient.verify_link)
-    assert check == LinkCheck(Result.OK, 0, game_uid="1700000001", region="prod_test")
+    assert check == LinkCheck(
+        Result.OK,
+        0,
+        game_uid="1700000001",
+        region="prod_test",
+        owned_uids=frozenset({"1700000001", "1700000002"}),
+    )
     assert [request.cookies for request in server.seen] == [CHECKIN]
 
 
@@ -246,6 +253,35 @@ def test_broken_replies_are_tried_once(server, monkeypatch, action, case):
     outcome = run(server, monkeypatch, action)
     assert outcome.result == expected
     assert len(server.seen) == 1
+
+
+@pytest.mark.parametrize(
+    ("size", "expected"),
+    [
+        (hoyolab_client.MAX_BODY_BYTES, Result.ALREADY_DONE),
+        (hoyolab_client.MAX_BODY_BYTES + 1, Result.UNREADABLE),
+    ],
+)
+def test_an_answer_over_the_size_limit_is_unreadable(server, monkeypatch, size, expected):
+    body = json.dumps(status(True)).encode()
+    server.reply(STATUS, web.Response(body=body.ljust(size), content_type="application/json"))
+    assert run(server, monkeypatch, HoyolabClient.checkin_status).result is expected
+
+
+def test_reading_stops_at_the_size_limit(server, monkeypatch):
+    sent = []
+
+    async def flood(request):
+        response = web.StreamResponse()
+        await response.prepare(request)
+        for _ in range(200):
+            await response.write(b" " * 100_000)
+            sent.append(100_000)
+        return response
+
+    monkeypatch.setattr(server, "handle", flood)
+    assert run(server, monkeypatch, HoyolabClient.checkin_status).result is Result.UNREADABLE
+    assert sum(sent) < 20_000_000
 
 
 @pytest.mark.parametrize("data", [None, {}, {"list": [{"game_biz": "hyg_global"}]}])

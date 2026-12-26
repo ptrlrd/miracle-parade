@@ -92,7 +92,9 @@ class Settings(BaseSettings):
         keys = self.hoyolab_private_keys.get_secret_value()
         return [x.strip() for x in keys.split(",") if x.strip()]
 
-    def check_production(self) -> None:
+    def check_startup(self) -> None:
+        if self.environment != "development" and self.hoyolab_private_key_list:
+            raise RuntimeError("MP_HOYOLAB_PRIVATE_KEYS belongs to the HoYoLAB worker only")
         if self.environment != "production":
             return
         problems = []
@@ -100,8 +102,6 @@ class Settings(BaseSettings):
             problems.append("MP_SECRET_KEY must be a random string of 32+ characters")
         if not self.cookie_secure:
             problems.append("MP_COOKIE_SECURE must be true")
-        if self.hoyolab_private_key_list:
-            problems.append("MP_HOYOLAB_PRIVATE_KEYS belongs to the HoYoLAB worker only")
         if problems:
             raise RuntimeError("Unsafe production settings: " + "; ".join(problems))
 

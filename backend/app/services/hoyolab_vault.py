@@ -1,5 +1,7 @@
 import json
+import logging
 import uuid
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from nacl.encoding import URLSafeBase64Encoder
@@ -9,6 +11,8 @@ from nacl.public import PrivateKey, PublicKey, SealedBox
 
 from app.config import get_settings
 from app.services.hoyolab_cookies import CookieError, HoyolabCookies, parse_cookies
+
+logger = logging.getLogger("miracleparade.hoyolab")
 
 KEY_ID_LENGTH = 16
 
@@ -52,14 +56,21 @@ def _public_key() -> PublicKey:
     return _load(PublicKey, text)
 
 
+def _private_keys() -> Iterator[PrivateKey]:
+    for position, text in enumerate(get_settings().hoyolab_private_key_list, start=1):
+        try:
+            yield _load(PrivateKey, text)
+        except VaultError:
+            logger.error("Skipped entry %d of MP_HOYOLAB_PRIVATE_KEYS: not a key", position)
+
+
 def current_key_id() -> str:
     return _key_id(_public_key())
 
 
 def holds_current_key() -> bool:
     current = current_key_id()
-    keys = (_load(PrivateKey, text) for text in get_settings().hoyolab_private_key_list)
-    return any(_key_id(key.public_key) == current for key in keys)
+    return any(_key_id(key.public_key) == current for key in _private_keys())
 
 
 def seal(user_id: uuid.UUID, cookies: HoyolabCookies) -> SealedCookies:
@@ -69,8 +80,7 @@ def seal(user_id: uuid.UUID, cookies: HoyolabCookies) -> SealedCookies:
 
 
 def _decrypt(sealed: SealedCookies) -> bytes:
-    for text in get_settings().hoyolab_private_key_list:
-        key = _load(PrivateKey, text)
+    for key in _private_keys():
         if _key_id(key.public_key) != sealed.key_id:
             continue
         try:
