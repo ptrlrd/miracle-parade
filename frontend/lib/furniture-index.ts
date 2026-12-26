@@ -117,9 +117,9 @@ export function similarFurniture(
   if (!type || !enough(pool)) return null;
   const distance = (other: FurnitureSketch) => [
     Number(other.size !== own.size),
+    Number(!sharesTag(other.materials, own.materials)),
     Number(!sameTags(other.colors, own.colors)),
     Number(!sharesTag(other.colors, own.colors)),
-    Number(!sharesTag(other.materials, own.materials)),
     Math.abs(other.no - own.no),
     other.no,
   ];

@@ -75,7 +75,7 @@ describe("similar furniture", () => {
   const index = (list: FurnitureSketch[]) => new Map(list.map((each) => [each.id, each]));
   const order = (list: FurnitureSketch[]) => similarFurniture(index(list), "f.50")?.others.map((each) => each.no);
 
-  it("puts size before colors, colors before material, and material before the nearest number", () => {
+  it("puts size before material, material before colors, and colors before the nearest number", () => {
     expect(
       order([
         sketch(50),
@@ -86,7 +86,7 @@ describe("similar furniture", () => {
         sketch(90),
         sketch(48),
       ]),
-    ).toEqual([48, 90, 54, 53, 52, 51]);
+    ).toEqual([48, 90, 53, 52, 54, 51]);
   });
 
   it("widens to the broader type when fewer than three others share the exact type", () => {

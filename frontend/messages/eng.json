@@ -1504,8 +1504,7 @@
       "critter": "Shore-dwellers"
     },
     "craft": "Craft",
-    "moreLikeThis": "More {type} like this",
-    "moreLikeThisJump": "More like this",
+    "moreLikeThis": "More like this",
     "usedInTotal": "{count, plural, one {Used in # recipe. Crafting it once takes {total} {name}.} other {Used in # recipes. Crafting each one once takes {total} {name}.}}",
     "setFull": "Full set: {total}",
     "setAllCrafted": "{count, plural, one {The only piece is crafted.} other {All # pieces are crafted.}}",

@@ -135,7 +135,7 @@ import { QuestChoiceTile, QuestTileRow } from "./QuestTiles";
 import { giftPlanHref } from "@/lib/gift-plan";
 import { tasteTag } from "@/lib/gift-tastes";
 import { hasItemList, tagPool, tagThing } from "@/lib/taste-chips";
-import { tagDictionary, tagHref, tagName, tagsOf } from "@/lib/tags";
+import { tagDictionary, tagHref, tagsOf } from "@/lib/tags";
 import { EntityNumbers } from "./EntityNumbers";
 import { SharePage } from "@/app/components/share/SharePage";
 import { DropRows, GrowsHere, MinedHere, Names, ShowOnMap, TreeRows, WhereCard } from "./WhereItGrows";
@@ -2648,8 +2648,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const listHref = tagHref(similar.type, "furniture");
       sections.push({
         id: "more-like-this",
-        title: t("detail.moreLikeThis", { type: tagName(await tagDictionary(), similar.type, locale as Locale) }),
-        jump: t("detail.moreLikeThisJump"),
+        title: t("detail.moreLikeThis"),
         tone: "furniture",
         body: (
           <>
