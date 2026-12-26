@@ -295,7 +295,9 @@ def price_range(
             complete = False
         lowest = min(lows, key=lambda fit: (_price(fit), fit.get("catalogNo") or 0))
         highest = min(highs, key=lambda fit: (-_price(fit), fit.get("catalogNo") or 0))
-        priced = [_price(fit) for _option, fits in options for fit in fits if _price(fit) is not None]
+        priced = [
+            _price(fit) for _option, fits in options for fit in fits if _price(fit) is not None
+        ]
         cheaper = cheaper or min(priced) < _price(lowest)
         dearer = dearer or max(priced) > _price(highest)
         low += _price(lowest) * slot["qty"]
