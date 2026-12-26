@@ -82,6 +82,18 @@ function feastOf(table: DataTable, id: string, locale: Locale): DishFeast | null
   return { type: localize(localized(own.type), locale), feast, isFeast };
 }
 
+export interface FeastFacts {
+  type: string;
+  strength: number | null;
+  price: number | null;
+}
+
+export function feastFacts(table: DataTable | null, id: string, locale: Locale): FeastFacts | null {
+  const row = table && rowsOf(table, FEAST_ROWS).find((each) => items(each.feast).some((item) => item.ref === id));
+  const type = row ? localize(localized(row.type), locale) : "";
+  return row && type ? { type, strength: number(row.strength), price: number(row.price) } : null;
+}
+
 export function dishCooking(table: DataTable | null, id: string, locale: Locale): DishCooking {
   if (!table) return { effect: null, feast: null };
   return { effect: effectOf(table, id, locale), feast: feastOf(table, id, locale) };

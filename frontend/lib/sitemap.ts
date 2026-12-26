@@ -1,4 +1,4 @@
-import { isLocale, LOCALES, type Locale } from "@/i18n/locales";
+import { isLocale, type Locale } from "@/i18n/locales";
 import { backendGetShared, backendUrl, type SlugIndex } from "@/lib/backend";
 import {
   COMMUNITY_ROOT,
@@ -8,11 +8,13 @@ import {
 } from "@/lib/community";
 import { entityPath } from "@/lib/entity-links";
 import { isInspoCard } from "@/lib/inspo";
-import { REDEEM_GUIDE_SLUG } from "@/lib/redeem-codes";
+import { codeListChangedAt, newerDate, REDEEM_GUIDE_SLUG, REDEEM_TABLE } from "@/lib/redeem-codes";
 import { hasOurTake, INDEXED_LOCALES, isIndexedLocale, isIndexedPath } from "@/lib/index-policy";
 import { localePath } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { systemPaths } from "@/lib/systems";
+import { today } from "@/lib/today";
+import type { DataTable } from "@/lib/data-tables";
 
 export const URLS_PER_FILE = 40_000;
 
@@ -118,30 +120,46 @@ interface Stamped {
 
 export const TIMESTAMP_SOURCE_TIMEOUT_MS = 3000;
 
-async function timestampSource<T>(path: string): Promise<T[]> {
+async function promptly<T>(path: string): Promise<T | null> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<null>((resolve) => {
     timer = setTimeout(() => resolve(null), TIMESTAMP_SOURCE_TIMEOUT_MS);
   });
   try {
-    const found = await Promise.race([backendGetShared<T[]>(path), timeout]);
-    return Array.isArray(found) ? found : [];
+    return await Promise.race([backendGetShared<T>(path), timeout]);
   } catch {
-    return [];
+    return null;
   } finally {
     clearTimeout(timer);
   }
 }
 
+async function timestampSource<T>(path: string): Promise<T[]> {
+  const found = await promptly<T[]>(path);
+  return Array.isArray(found) ? found : [];
+}
+
+async function codesTable(): Promise<DataTable | null> {
+  const table = await promptly<DataTable>(`/api/datasets/${REDEEM_TABLE}`);
+  return Array.isArray(table?.sections) ? table : null;
+}
+
 export async function modifiedTimes(): Promise<Map<string, string | undefined>> {
-  const [guides, pages, news] = await Promise.all([
+  const [guides, pages, news, codes, day] = await Promise.all([
     timestampSource<Stamped>("/api/guide"),
     timestampSource<Stamped & { sectionSlug: string }>("/api/page"),
     timestampSource<Stamped>("/api/news"),
+    codesTable(),
+    today(),
   ]);
   const modified = new Map<string, string | undefined>();
+  const codesChanged = codeListChangedAt(codes, day);
   for (const guide of guides) {
-    modified.set(entityPath({ kind: "guide", slug: guide.slug }), guide.contentUpdatedAt);
+    const written = guide.contentUpdatedAt;
+    modified.set(
+      entityPath({ kind: "guide", slug: guide.slug }),
+      guide.slug === REDEEM_GUIDE_SLUG && written && codesChanged ? newerDate(written, codesChanged) : written,
+    );
   }
   for (const post of news) {
     modified.set(`/news/${encodeURIComponent(post.slug)}`, post.updatedAt);
@@ -174,22 +192,16 @@ export async function sitemapPaths(): Promise<string[]> {
   return paths;
 }
 
-export function sitemapFiles(
-  pathCount: number,
-  locales: readonly Locale[] = INDEXED_LOCALES,
-): string[] {
+export function sitemapFiles(pathCount: number): string[] {
   const parts = Math.max(1, Math.ceil(pathCount / URLS_PER_FILE));
-  return locales.flatMap((locale) =>
+  return INDEXED_LOCALES.flatMap((locale) =>
     Array.from({ length: parts }, (_, part) => `${locale}-${part + 1}.xml`),
   );
 }
 
-export function parseSitemapFile(
-  file: string,
-  allLocales = false,
-): { locale: Locale; part: number } | null {
+export function parseSitemapFile(file: string): { locale: Locale; part: number } | null {
   const match = /^([a-z]{3})-([1-9]\d{0,3})\.xml$/.exec(file);
-  if (!match || !isLocale(match[1]) || !(allLocales || isIndexedLocale(match[1]))) return null;
+  if (!match || !isLocale(match[1]) || !isIndexedLocale(match[1])) return null;
   return { locale: match[1], part: Number(match[2]) };
 }
 
@@ -197,10 +209,9 @@ function escapeXml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function sitemapIndexXml(pathCount: number, allLocales = false): string {
-  const directory = allLocales ? "sitemaps-all" : "sitemaps";
-  const entries = sitemapFiles(pathCount, allLocales ? LOCALES : INDEXED_LOCALES)
-    .map((file) => `<sitemap><loc>${SITE_URL}/${directory}/${file}</loc></sitemap>`)
+export function sitemapIndexXml(pathCount: number): string {
+  const entries = sitemapFiles(pathCount)
+    .map((file) => `<sitemap><loc>${SITE_URL}/sitemaps/${file}</loc></sitemap>`)
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>\n`;
 }
@@ -226,6 +237,10 @@ export function sitemapXml(
 export function mainSitemapXml(entries: SitemapEntry[], limit = URLS_PER_FILE): string {
   if (entries.length > limit) return sitemapIndexXml(entries.length);
   return sitemapXml(entries, "eng", 1) ?? sitemapIndexXml(entries.length);
+}
+
+export function retiredSitemap(): Response {
+  return new Response("Gone", { status: 410, headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
 
 export const SITEMAP_HEADERS = {

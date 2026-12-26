@@ -80,6 +80,23 @@ export function lastChecked(codes: readonly RedeemCode[]): string | null {
   );
 }
 
+const CHANGE_DAYS = ["firstSeen", "verified", "claimed"] as const;
+
+export function codeListChangedAt(table: DataTable | null | undefined, today: string): string | null {
+  const startOfToday = Date.parse(`${today}T00:00:00Z`);
+  const rows = table?.sections.find((section) => section.id === "codes")?.rows ?? [];
+  return rows.reduce<string | null>((latest, row) => {
+    if (typeof row.code !== "string" || !CODE.test(row.code.toUpperCase())) return latest;
+    const days = CHANGE_DAYS.flatMap((key) => day(row[key]) ?? []).filter((date) => Date.parse(date) <= startOfToday);
+    const ended = typeof row.until === "string" && Date.parse(row.until) < startOfToday ? [row.until] : [];
+    return [...days, ...ended].reduce(newerDate, latest);
+  }, null);
+}
+
+export function newerDate(known: string | null, other: string): string {
+  return known && Date.parse(known) >= Date.parse(other) ? known : other;
+}
+
 export function monthLabel(today: string, locale: Locale): string {
   return new Intl.DateTimeFormat(HTML_LANG[locale], { month: "long", year: "numeric", timeZone: "UTC" }).format(
     new Date(`${today.slice(0, 7)}-15T00:00:00Z`),

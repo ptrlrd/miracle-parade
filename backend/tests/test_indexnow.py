@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from app.config import get_settings
 from app.models import Entity, SearchSubmission
 from app.services.indexnow import (
+    INDEXED_LOCALES,
     LEFT_OUT_PAGES,
     UNINDEXED_PAGES,
     UNINDEXED_SECTIONS,
@@ -51,7 +52,6 @@ def test_public_pages_are_sent_once_and_again_only_when_they_change(db, seeded, 
     assert sent[0]["host"] == "miracleparade.com"
     assert sent[0]["keyLocation"] == f"https://miracleparade.com/{sent[0]['key']}.txt"
     assert "https://miracleparade.com/gallery/starlit-koi" in urls
-    assert "https://miracleparade.com/jpn/gallery/starlit-koi" in urls
     assert not any("hidden-moon" in url or "void-ray" in url for url in urls)
 
     assert submit_changes(db, send) == {"submitted": 0}
@@ -60,11 +60,8 @@ def test_public_pages_are_sent_once_and_again_only_when_they_change(db, seeded, 
     koi = db.scalar(select(Entity).where(Entity.slug == "starlit-koi"))
     koi.notes = {"eng": "Seen at dusk."}
     db.commit()
-    assert submit_changes(db, send)["submitted"] == 2
-    assert sent[1]["urlList"] == [
-        "https://miracleparade.com/gallery/starlit-koi",
-        "https://miracleparade.com/jpn/gallery/starlit-koi",
-    ]
+    assert submit_changes(db, send)["submitted"] == 1
+    assert sent[1]["urlList"] == ["https://miracleparade.com/gallery/starlit-koi"]
 
 
 def test_a_refused_submission_is_tried_again(db, seeded, monkeypatch):
@@ -96,14 +93,15 @@ def test_changed_paths_skip_left_out_sections(db, seeded):
     assert "/clothing/moon-lamp" not in changed_paths(db, None, db.scalar(select(func.now())))
 
 
-def test_every_locale_is_submitted_for_a_page(db, seeded, monkeypatch):
+def test_only_the_indexed_locales_are_submitted_for_a_page(db, seeded, monkeypatch):
     production(monkeypatch)
     monkeypatch.setattr(get_settings(), "locales", "eng,jpn,fra,chs")
     sent = []
     submit_changes(db, lambda body: sent.append(body) or 200)
     urls = sent[0]["urlList"]
-    for prefix in ["", "/jpn", "/fra", "/chs"]:
-        assert f"https://miracleparade.com{prefix}/gallery/starlit-koi" in urls
+    assert "https://miracleparade.com/gallery/starlit-koi" in urls
+    for prefix in ["/jpn", "/fra", "/chs"]:
+        assert not any(url.startswith(f"https://miracleparade.com{prefix}/") for url in urls)
 
 
 def test_left_out_and_utility_pages_are_never_submitted():
@@ -142,9 +140,13 @@ def site_source(name):
 
 @pytest.mark.parametrize(
     ("name", "ours"),
-    [("UNINDEXED_SECTIONS", UNINDEXED_SECTIONS), ("UNINDEXED_PAGES", UNINDEXED_PAGES)],
+    [
+        ("INDEXED_LOCALES", INDEXED_LOCALES),
+        ("UNINDEXED_SECTIONS", UNINDEXED_SECTIONS),
+        ("UNINDEXED_PAGES", UNINDEXED_PAGES),
+    ],
 )
-def test_left_out_sections_and_pages_match_the_site(name, ours):
+def test_indexed_locales_and_left_out_pages_match_the_site(name, ours):
     block = re.search(rf"{name}[^=]*=\s*\[(.*?)\]", site_source("index-policy.ts"), re.S)
     assert block is not None
     assert tuple(re.findall(r'"([^"]+)"', block.group(1))) == ours

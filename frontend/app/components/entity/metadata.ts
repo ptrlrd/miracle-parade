@@ -17,9 +17,18 @@ import {
   shareMeta,
   twitterCard,
 } from "@/lib/seo";
-import type { Entity, Recipe } from "@/types/game-data";
+import type { Entity, Neighbor, Recipe } from "@/types/game-data";
 import { baseToolOf } from "@/lib/tool-skins";
 import { dishMetaSentences } from "./dish-data";
+import {
+  dishesSentence,
+  feastSentences,
+  forageSentences,
+  isletSentences,
+  meetsOnYourPlanet,
+  plainMarkup as plain,
+  planetoidSentences,
+} from "./lead-facts";
 
 const SOURCE_LABELS = new Set(["How to get", "Obtained from"]);
 const DISH_LABELS = ["Ingredients", "Dish type", "Cooked in", "Base Strength"];
@@ -45,11 +54,23 @@ export function isDish(entity: Entity): boolean {
 const PIECES_NAMED = 4;
 const IDEOGRAPHIC_STOP: ReadonlySet<Locale> = new Set(["chs", "cht", "jpn"]);
 const ENDS_SENTENCE = /[.!?。！？…]$/;
-const plain = { b: (chunks: string) => chunks, i: (chunks: string) => chunks };
 
 function sentence(text: string, stop: string): string {
   const flat = text.replace(/\s+/g, " ").trim();
   return !flat || ENDS_SENTENCE.test(flat) ? flat : `${flat}${stop}`;
+}
+
+function paragraph(texts: readonly string[], locale: Locale): string {
+  const stop = IDEOGRAPHIC_STOP.has(locale) ? "。" : ".";
+  return texts
+    .map((text) => sentence(text, stop))
+    .filter(Boolean)
+    .join(" ");
+}
+
+function leadWithoutBirthday(entity: Neighbor): "npcPlain" | "npcAnywhere" | "neighborPlain" {
+  if (entity.role !== "npc") return "neighborPlain";
+  return meetsOnYourPlanet(entity) ? "npcPlain" : "npcAnywhere";
 }
 
 async function leadSentences(entity: Entity, name: string, locale: Locale): Promise<string[]> {
@@ -77,7 +98,7 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
                 timeZone: "UTC",
               }),
             })
-          : t.markup(entity.role === "npc" ? "detail.lead.npcPlain" : "detail.lead.neighborPlain", { ...plain, name }),
+          : t.markup(`detail.lead.${leadWithoutBirthday(entity)}`, { ...plain, name }),
       ];
     }
     case "critter": {
@@ -106,15 +127,12 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
           : t.markup("detail.lead.crop", { ...plain, name }),
         sells(entity.sellPrice.value),
       ];
-    case "forage": {
-      const places = await placeNames(entity.locations);
+    case "forage":
       return [
-        places
-          ? t.markup("detail.lead.forage", { ...plain, name, places: () => places })
-          : t.markup("detail.lead.foragePlain", { ...plain, name }),
+        paragraph(await forageSentences(entity, name, locale), locale),
         sells(entity.sellPrice.value),
+        await dishesSentence(entity, locale),
       ];
-    }
     case "clothing":
       return [
         t.markup("detail.lead.clothing", {
@@ -141,16 +159,8 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       return [t.markup("detail.lead.shop", { ...plain, name })];
     case "banner":
       return [t.markup("detail.lead.banner", { ...plain, name })];
-    case "islet": {
-      const neighbor =
-        entity.type === "encounter" && entity.neighbor ? await resolveRef(entity.neighbor) : null;
-      const met = neighbor ? localize(neighbor.name, locale) : "";
-      return [
-        met
-          ? t.markup("detail.lead.isletEncounter", { ...plain, name, neighbor: () => met })
-          : t.markup(`detail.lead.islet.${entity.type}`, { ...plain, name }),
-      ];
-    }
+    case "islet":
+      return isletSentences(entity, name, locale);
     case "furniture-set":
     case "outfit-set": {
       const pieces = await resolveRefs(entity.pieces);
@@ -173,28 +183,26 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       ];
     }
     case "recipe": {
+      if (isDish(entity)) return dishLead(entity, name, locale);
       const output = entity.output ? await resolveRef(entity.output) : null;
       const made = output ? localize(output.name, locale) : "";
       return [
-        isDish(entity)
-          ? t.markup("detail.lead.dishPlain", { ...plain, name })
-          : made
-            ? t.markup("detail.lead.recipe", { ...plain, name, output: () => made })
-            : t.markup("detail.lead.recipePlain", { ...plain, name }),
+        made
+          ? t.markup("detail.lead.recipe", { ...plain, name, output: () => made })
+          : t.markup("detail.lead.recipePlain", { ...plain, name }),
         await materialsSentence(entity, locale, t("detail.materialCount")),
       ];
     }
     case "planetoid":
-      return [
-        entity.biome === "unknown"
-          ? t.markup("detail.lead.planetoidPlain", { ...plain, name })
-          : t.markup("detail.lead.planetoid", {
-              ...plain,
-              name,
-              biome: t(`biome.${entity.biome}`).toLowerCase(),
-            }),
-      ];
+      return planetoidSentences(entity, name, locale);
   }
+}
+
+async function dishLead(entity: Recipe, name: string, locale: Locale): Promise<string[]> {
+  const feast = await feastSentences(entity, name, locale);
+  if (feast.length > 0) return feast;
+  const t = await getTranslations();
+  return [t.markup("detail.lead.dishPlain", { ...plain, name })];
 }
 
 function sameShop(value: string, shop: string): boolean {
@@ -277,9 +285,6 @@ const SOURCE_SECTIONS: Record<string, RegExp> = {
   "traffic-quiz": /^prizes$/,
   "rhythm-game": /^after-limit$/,
   "bond-levels": /^bff-gifts$/,
-  islets: /./,
-  "growth-stages": /^(chopping|trees)$/,
-  "crop-grades": /./,
 };
 const MAX_TABLE_SOURCES = 2;
 const DRAWN_FROM_POOL = /^pool-/;
@@ -351,11 +356,7 @@ export async function entityDescription(entity: Entity, locale: Locale): Promise
   const sources = sourceSentences(entity, locale, found.soldBy);
   const kept = withoutRepeats(obtained, sources);
   const written = entity.description[locale] ?? "";
-  const stop = IDEOGRAPHIC_STOP.has(locale) ? "。" : ".";
-  return [first, shop, ...kept, ...withoutStatedSources(sources, kept), ...all, written]
-    .map((text) => sentence(text, stop))
-    .filter(Boolean)
-    .join(" ");
+  return paragraph([first, shop, ...kept, ...withoutStatedSources(sources, kept), ...all, written], locale);
 }
 
 function dishIngredients(entity: Recipe, locale: Locale): string {
@@ -369,9 +370,7 @@ export async function dishDescription(entity: Recipe, name: string, locale: Loca
   const t = await getTranslations();
   const ingredients = dishIngredients(entity, locale);
   return [
-    ingredients
-      ? t("dish.metaLead", { name, ingredients })
-      : t.markup("detail.lead.dishPlain", { ...plain, name }),
+    ...(ingredients ? [t("dish.metaLead", { name, ingredients })] : await dishLead(entity, name, locale)),
     ...(entity.dish ? await dishMetaSentences(entity.dish, locale) : []),
   ].join(IDEOGRAPHIC_STOP.has(locale) ? "" : " ");
 }

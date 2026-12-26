@@ -1,6 +1,6 @@
 import json
 import logging
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -20,6 +20,7 @@ logger = logging.getLogger("miracleparade.indexnow")
 ENDPOINT = "https://api.indexnow.org/indexnow"
 DEFAULT_LOCALE = "eng"
 URLS_PER_REQUEST = 10_000
+INDEXED_LOCALES = ("eng",)
 
 UNINDEXED_SECTIONS = ("clothing", "items", "furniture-sets", "outfit-sets")
 UNINDEXED_PAGES = ("/images", "/developers/icons", "/minicorner/questions")
@@ -36,7 +37,7 @@ SKIPPED_PATHS = frozenset(
 Sender = Callable[[dict[str, Any]], int]
 
 
-def page_urls(site_url: str, locales: list[str], paths: list[str]) -> list[str]:
+def page_urls(site_url: str, locales: Sequence[str], paths: list[str]) -> list[str]:
     base = site_url.rstrip("/")
     return [
         f"{base}{path}" if locale == DEFAULT_LOCALE else f"{base}/{locale}{path}"
@@ -75,7 +76,7 @@ def submit_changes(session: Session, send: Sender = _send) -> dict[str, Any]:
         return {"submitted": 0, "skipped": "off"}
     until = session.scalar(select(func.now()))
     since = session.scalar(select(func.max(SearchSubmission.submitted_at)))
-    urls = page_urls(settings.site_url, settings.locale_list, changed_paths(session, since, until))
+    urls = page_urls(settings.site_url, INDEXED_LOCALES, changed_paths(session, since, until))
     if not urls:
         return {"submitted": 0}
     host = urlsplit(settings.site_url).netloc

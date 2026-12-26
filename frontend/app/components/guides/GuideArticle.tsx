@@ -4,20 +4,37 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { RedeemCodeTable } from "@/app/components/guides/RedeemCodeTable";
 import { guideAppendix } from "@/app/components/guides/GuideTables";
 import { WrittenArticle, writtenMetadata } from "@/app/components/guides/WrittenArticle";
-import { getGuide } from "@/lib/api";
+import { getGuide, type Guide } from "@/lib/api";
 import { getDataTable } from "@/lib/data-tables";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { VIGNETTES_TABLE } from "@/lib/vignettes";
 import { entityPath } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
-import { monthLabel, readRedeemTable, REDEEM_GUIDE_SLUG, REDEEM_TABLE, withoutCodeList } from "@/lib/redeem-codes";
+import {
+  codeListChangedAt,
+  monthLabel,
+  newerDate,
+  readRedeemTable,
+  REDEEM_GUIDE_SLUG,
+  REDEEM_TABLE,
+  withoutCodeList,
+} from "@/lib/redeem-codes";
 import { guideTone } from "@/app/components/guides/guide-tone";
 import { gameName } from "@/lib/seo";
 import { today } from "@/lib/today";
 
-export async function guideMetadata(slug: string): Promise<Metadata> {
+async function datedGuide(slug: string): Promise<Guide | null> {
   const guide = await getGuide(slug);
+  if (guide?.slug !== REDEEM_GUIDE_SLUG) return guide;
+  const [table, day] = await Promise.all([getDataTable(REDEEM_TABLE), today()]);
+  const changed = codeListChangedAt(table, day);
+  const written = guide.contentUpdatedAt ?? guide.updatedAt;
+  return { ...guide, updatedAt: changed ? newerDate(written, changed) : written };
+}
+
+export async function guideMetadata(slug: string): Promise<Metadata> {
+  const guide = await datedGuide(slug);
   if (!guide) return {};
   const t = await getTranslations();
   const heading = guide.slug === REDEEM_GUIDE_SLUG ? await datedHeading(guide.name) : undefined;
@@ -34,7 +51,7 @@ async function datedHeading(name: Parameters<typeof localize>[0]): Promise<strin
 }
 
 export async function GuideArticle({ slug }: { slug: string }) {
-  const guide = await getGuide(slug);
+  const guide = await datedGuide(slug);
   if (!guide) notFound();
   const t = await getTranslations();
   const category = guide.category.value;

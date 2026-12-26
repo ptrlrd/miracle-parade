@@ -98,9 +98,14 @@ describe("table sources in page summaries", () => {
     ]);
   });
 
-  it("says wood comes from chopping", () => {
-    const mentions = [mention("growth-stages", "Growth stages", "chopping", "Chopping drops")];
-    expect(tableSentences(mentions as never, "eng")).toEqual(["Growth stages: Chopping drops"]);
+  it("never prints the name of a facts table as if it were a source", () => {
+    const mentions = [
+      mention("growth-stages", "Growth stages", "chopping", "Chopping drops"),
+      mention("growth-stages", "Growth stages", "trees", "Trees"),
+      mention("crop-grades", "Crop grades", "eggplant", "Eggplant"),
+      mention("islets", "Islets", "hexia-h83", "Hexia Zone H83"),
+    ];
+    expect(tableSentences(mentions as never, "eng")).toEqual([]);
   });
 
   it("ignores tables that do not say how to get an item", () => {
