@@ -13,6 +13,7 @@ from app.services import anonymous_passport, hoyolab_links, hoyolab_vault, index
 from app.services import auth as auth_service
 from app.services.code_feed import CodesSyncError, sync_codes
 from app.services.editing import ALL_SCOPES
+from app.services.hoyolab_cookies import CookieError
 from app.services.importer import ImportError_, import_data
 from app.services.news import NewsSyncError, NewsTakesError, import_takes, sync_news
 from app.services.pool_dates import PoolDatesError, sync_pool_dates
@@ -23,6 +24,22 @@ def _run_hoyolab_worker() -> int:
     from app.services import hoyolab_worker
 
     return hoyolab_worker.serve(SessionLocal)
+
+
+def _try_hoyolab(args: argparse.Namespace) -> int:
+    from app.services import hoyolab_try
+
+    refused = hoyolab_try.refusal(args.discord_id)
+    if refused:
+        print(refused, file=sys.stderr)
+        return 1
+    try:
+        cookies = hoyolab_try.read_cookies(args.cookies_file, redeem=args.redeem is not None)
+    except (CookieError, OSError, ValueError) as exc:
+        reason = exc.reason if isinstance(exc, CookieError) else "the file could not be read"
+        print(f"Nothing was sent: {reason}", file=sys.stderr)
+        return 1
+    return 0 if hoyolab_try.run(cookies, check_in=args.check_in, code=args.redeem) else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -70,6 +87,14 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser(
         "hoyolab-worker", help="run the queued and scheduled HoYoLAB check-ins and codes"
     )
+    trying = commands.add_parser(
+        "hoyolab-try",
+        help="development only: one account lookup and one status read with your own cookies",
+    )
+    trying.add_argument("--discord-id", required=True)
+    trying.add_argument("--cookies-file", type=Path)
+    trying.add_argument("--check-in", action="store_true", help="also check in for today")
+    trying.add_argument("--redeem", metavar="CODE", help="also redeem this one code")
     commands.add_parser(
         "clear-anonymous-photos",
         help="delete stored pictures of passports made without an account (idempotent)",
@@ -86,6 +111,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "hoyolab-worker":
         return _run_hoyolab_worker()
+    if args.command == "hoyolab-try":
+        return _try_hoyolab(args)
     with SessionLocal() as session:
         if args.command == "import-data":
             try:
