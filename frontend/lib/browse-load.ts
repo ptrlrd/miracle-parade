@@ -7,6 +7,8 @@ import { getDataTable } from "@/lib/data-tables";
 import { tagDictionary } from "@/lib/tags";
 import { doughPrices } from "@/lib/shop-listing";
 import { shopShelves, stockSummary, type StockSummary } from "@/lib/shop-stock";
+import { itemFacts } from "@/lib/item-cards";
+import { withIsletRows } from "@/lib/islets";
 import { loadToolSkinGroups } from "@/lib/tool-skins";
 import { buildDishListing } from "@/lib/dish-listing";
 import { BROWSE_KINDS, listedIn, ROUTE_SEGMENTS, type RouteSegment } from "@/lib/entity-links";
@@ -17,6 +19,7 @@ export function isBrowseSegment(value: string): value is RouteSegment {
   return (ROUTE_SEGMENTS as readonly string[]).includes(value);
 }
 
+const ISLETS_TABLE = "islets";
 const INDEX_FILE = /^([a-z-]{3,20})\.([a-z]{3})\.json$/;
 
 export function parseIndexFile(file: string): { segment: RouteSegment; locale: Locale } | null {
@@ -33,7 +36,8 @@ export async function loadBrowseData(segment: RouteSegment, locale: Locale): Pro
     segment === "clothing" || segment === "furniture" ? tagDictionary() : Promise.resolve(undefined),
   ]);
   const translate = createTranslator({ locale, messages });
-  const all: Entity[] = lists.flat();
+  const listed: Entity[] = lists.flat();
+  const all = segment === "islets" ? withIsletRows(listed, await getDataTable(ISLETS_TABLE)) : listed;
   const byId = new Map(all.map((entity) => [entity.id, entity]));
   const toolSkins =
     segment === "items"
@@ -57,7 +61,16 @@ export async function loadBrowseData(segment: RouteSegment, locale: Locale): Pro
           }),
         }
       : {}),
-    ...(segment === "items" ? { shopPrices: doughPrices(shops, locale), toolSkins } : {}),
+    ...(segment === "items" ? {
+          shopPrices: doughPrices(shops, locale),
+          toolSkins,
+          itemFacts: itemFacts(
+            all.filter((entity): entity is Item => entity.kind === "item"),
+            all.filter((entity) => entity.kind === "crop" || entity.kind === "forage"),
+            shops,
+            locale,
+          ),
+        } : {}),
     ...(segment === "shops"
       ? {
           shopStock: new Map<string, StockSummary>(

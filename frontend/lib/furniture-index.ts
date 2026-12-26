@@ -5,7 +5,7 @@ import { BACKEND_TAG, backendGetShared, backendUrl, deferDuringBuild } from "@/l
 import type { DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { DOUGH, listingsFromTable, sellsForNeighbors, SHOP_TABLE, type ShopListing } from "@/lib/shop-listing";
-import { shortSource, type ShortSource } from "@/lib/source-names";
+import { firstSource, shortSource, type ShortSource } from "@/lib/source-names";
 import type { Furniture, Localized, TagId } from "@/types/game-data";
 
 export type WayToGet =
@@ -32,15 +32,9 @@ export interface SimilarFurniture {
 
 const FEWEST_OTHERS = 3;
 const SOURCE_ROWS: ReadonlySet<string> = new Set(["Obtained from", "How to get"]);
-const SEVERAL_SOURCES = /\s*[;；]\s*/;
-const TRAILING_NOTE = /\s*[(（][^()（）]*[)）]\s*$/;
 
 function sourceLabel(piece: Furniture): Localized | undefined {
   return piece.sources?.value?.[0]?.label ?? piece.extra?.find((row) => SOURCE_ROWS.has(row.label.eng ?? ""))?.value;
-}
-
-function firstSource(label: string): string {
-  return label.split(SEVERAL_SOURCES)[0].replace(TRAILING_NOTE, "").trim();
 }
 
 export function wayToGet(piece: Furniture, listings: readonly ShopListing[], locale: Locale): WayToGet | null {

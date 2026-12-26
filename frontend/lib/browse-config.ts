@@ -21,6 +21,8 @@ import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
 import { isletOpening, namedSpecialties } from "@/lib/islet-specialties";
 import { tagName, tagSlug, type TagDictionary } from "@/lib/tags";
+import type { CardPrice, ItemFact } from "@/lib/item-cards";
+import type { ShortSource } from "@/lib/source-names";
 import type { StockSummary } from "@/lib/shop-stock";
 import type { ToolSkinGroups } from "@/lib/tool-skins";
 import {
@@ -107,6 +109,9 @@ export type BrowseMessageKey =
   | `browse.labels.${BrowseLabelKey}`
   | `browse.directories.${RouteSegment}.${"noun" | "intro" | "searchPlaceholder"}`
   | "browse.skinCount"
+  | "browse.itemBox"
+  | "browse.itemGrows"
+  | `detail.sourceShort.${ShortSource["key"]}`
   | "browse.skinOf"
   | "browse.growthDays"
   | "browse.growthRegrows"
@@ -136,6 +141,7 @@ export interface BrowseContext {
   shopStock?: ReadonlyMap<string, StockSummary>;
   tags?: TagDictionary;
   toolSkins?: ToolSkinGroups;
+  itemFacts?: ReadonlyMap<string, ItemFact>;
 }
 
 export interface FacetDef<E> {
@@ -774,6 +780,31 @@ const clothing: DirectoryDef<Clothing> = {
 
 const UNSELLABLE_ITEMS: ReadonlySet<string> = new Set(["tool", "story", "gift-box", "blueprint", "other"]);
 
+function itemPriceText(price: CardPrice, ctx: BrowseContext): string {
+  return ctx.t("shopStock.singlePrice", { price: formatNumber(price.amount, ctx), currency: price.currency });
+}
+
+function sourceText(label: string, short: ShortSource | null, ctx: BrowseContext): string {
+  if (!short) return label;
+  if (!("neighbor" in short)) return ctx.t(`detail.sourceShort.${short.key}`);
+  const giver = ctx.all.find((entity) => entity.kind === "neighbor" && entity.name.eng === short.neighbor);
+  return ctx.t(`detail.sourceShort.${short.key}`, { name: giver ? localize(giver.name, ctx.locale) : short.neighbor });
+}
+
+function itemFactText(item: Item, ctx: BrowseContext): string {
+  const fact = ctx.itemFacts?.get(item.id);
+  if (!fact) return "";
+  if (fact.type === "source") return sourceText(fact.label, fact.short, ctx);
+  const price = fact.price ? itemPriceText(fact.price, ctx) : "";
+  const lead =
+    fact.type === "box"
+      ? ctx.t("browse.itemBox", { count: fact.count })
+      : fact.type === "seed"
+        ? ctx.t("browse.itemGrows", { crop: fact.crop })
+        : fact.price.shop;
+  return [lead, price].filter(Boolean).join(" · ");
+}
+
 const items: DirectoryDef<Item> = {
   segment: "items",
   facets: [
@@ -790,6 +821,14 @@ const items: DirectoryDef<Item> = {
       key: "category",
       label: "category",
       value: (i, ctx) => tags(ctx.t(`itemCategory.${i.category}`)),
+    },
+    {
+      key: "fact",
+      label: "about",
+      value: (i, ctx) => {
+        const fact = itemFactText(i, ctx);
+        return fact ? text(fact) : NONE;
+      },
     },
     {
       key: "skins",
@@ -830,7 +869,7 @@ const items: DirectoryDef<Item> = {
     { key: "price-desc", label: "sortPriceHigh", field: "price", dir: "desc" },
     { key: "price-asc", label: "sortPriceLow", field: "price", dir: "asc" },
   ],
-  plate: [{ left: ["category"], right: "price" }, { left: ["skins", "skinOf"] }],
+  plate: [{ left: ["fact", "category"], wrap: true }, { left: ["skins", "skinOf"] }],
   preview: { tags: ["category"], facts: ["price", "buy"] },
   columns: [
     { field: "category", stack: true },

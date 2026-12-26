@@ -8,6 +8,7 @@ import {
   isletsWithoutRow,
   rowIsletName,
   rowsWithoutPage,
+  withIsletRows,
   withRowRefs,
   zoneCell,
   zoneRow,
@@ -134,5 +135,25 @@ describe("zoneRow", () => {
     expect(zoneRow(section, "Moon Islet")).toBe(section.rows[0]);
     expect(zoneRow(section, "Sun Islet")).toBeUndefined();
     expect(zoneRow(undefined, "Moon Islet")).toBeUndefined();
+  });
+});
+
+describe("withIsletRows", () => {
+  const table: DataTable = {
+    title: {},
+    sections: [{ id: "hexia-h83", title: {}, columns: [], rows: [{ ...row("Lakeheart Islet"), specialties: [{ ref: "forage.1", name: {} }], creatures: [{ ref: "critter.2", name: {} }] }] }],
+  };
+
+  it("gives a listed islet the same specialties and creatures its page reads from the table", () => {
+    const listed = { ...islet("Lakeheart Islet"), zone: { table: "islets", section: "hexia-h83" }, creatures: [{ kind: "critter" as const, id: "critter.2" }] };
+    const [found] = withIsletRows([listed], table) as Islet[];
+    expect(found.specialties).toEqual([{ kind: "forage", id: "forage.1" }]);
+    expect(found.creatures).toEqual([{ kind: "critter", id: "critter.2" }]);
+  });
+
+  it("leaves an islet alone when the table can't be read or has no row for it", () => {
+    const listed = { ...islet("Elsewhere Islet"), zone: { table: "islets", section: "hexia-h83" } };
+    expect(withIsletRows([listed], null)).toEqual([listed]);
+    expect(withIsletRows([listed], table)).toEqual([listed]);
   });
 });

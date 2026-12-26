@@ -27,6 +27,18 @@ const NAMED_SOURCES = [
   { pattern: /^Gift from (.+)$/, key: "gift" },
 ] as const;
 
+const SOURCE_FAMILIES = [
+  { pattern: /^Starsea Call:/, key: "starseaCall" },
+  { pattern: /^Neighbor Keepsakes:/, key: "keepsakes" },
+  { pattern: /^Omnidex reward\b/i, key: "omnidex" },
+] as const;
+const SEVERAL_SOURCES = /\s*[;；]\s*/;
+const TRAILING_NOTE = /\s*[(（][^()（）]*[)）]\s*$/;
+
+export function firstSource(label: string): string {
+  return label.split(SEVERAL_SOURCES)[0].replace(TRAILING_NOTE, "").trim();
+}
+
 export type ShortSource =
   | { key: (typeof SHORT_SOURCES)[keyof typeof SHORT_SOURCES] }
   | { key: (typeof NAMED_SOURCES)[number]["key"]; neighbor: string };
@@ -38,5 +50,6 @@ export function shortSource(english: string | undefined): ShortSource | null {
     const neighbor = pattern.exec(label)?.[1];
     if (neighbor) return { key, neighbor };
   }
-  return null;
+  const family = SOURCE_FAMILIES.find(({ pattern }) => pattern.test(label));
+  return family ? { key: family.key } : null;
 }

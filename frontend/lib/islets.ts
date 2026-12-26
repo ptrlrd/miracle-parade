@@ -77,6 +77,20 @@ export function withRowRefs(own: readonly EntityRef[], cell: DataCell | undefine
   return [...fromRow, ...kept];
 }
 
+export function withIsletRows(entities: readonly Entity[], table: DataTable | null): Entity[] {
+  return entities.map((entity) => {
+    if (entity.kind !== "islet") return entity;
+    const row = zoneRow(zoneSection(table, entity.zone), entity.name.eng);
+    return row
+      ? {
+          ...entity,
+          creatures: withRowRefs(entity.creatures, row.creatures) as Islet["creatures"],
+          specialties: withRowRefs(entity.specialties, row.specialties) as Islet["specialties"],
+        }
+      : entity;
+  });
+}
+
 export function isletPictures(table: DataTable | null, artUrl: string): ReadonlyMap<string, string> {
   const pictures = new Map<string, string>();
   if (!artUrl) return pictures;
