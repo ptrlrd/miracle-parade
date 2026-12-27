@@ -50,6 +50,7 @@ class FeatureStatus(StrEnum):
     NO_ACCOUNT = "no_account"
     LINKED_ELSEWHERE = "linked_elsewhere"
     CONSENT_OUTDATED = "consent_outdated"
+    STOPPED_TOO_OFTEN = "stopped_too_often"
 
 
 class JobKind(StrEnum):
@@ -91,6 +92,8 @@ class NoticeKind(StrEnum):
     NO_COOKIES = "no_cookies"
     LINKED_ELSEWHERE = "linked_elsewhere"
     CONSENT_OUTDATED = "consent_outdated"
+    STOPPED_TOO_OFTEN = "stopped_too_often"
+    ACCESS_WITHDRAWN = "access_withdrawn"
     UNREACHABLE = "unreachable"
     CHECKIN_SKIPPED = "checkin_skipped"
     LINK_CHECKED = "link_checked"
@@ -116,8 +119,10 @@ NEEDS_A_NEW_LINK = frozenset(
         FeatureStatus.COOKIES_REJECTED,
         FeatureStatus.LINKED_ELSEWHERE,
         FeatureStatus.CONSENT_OUTDATED,
+        FeatureStatus.STOPPED_TOO_OFTEN,
     }
 )
+HOLDS_THE_WHOLE_LINK = frozenset({FeatureStatus.CONSENT_OUTDATED, FeatureStatus.STOPPED_TOO_OFTEN})
 RESUMABLE = frozenset(
     {
         FeatureStatus.CAPTCHA,

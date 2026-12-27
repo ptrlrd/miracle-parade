@@ -32,6 +32,7 @@ const RELINKED: ReadonlySet<string> = new Set([
   "no_account",
   "linked_elsewhere",
   "consent_outdated",
+  "stopped_too_often",
 ]);
 
 export type Spot = Feature | "settings" | "resume" | "unlink";

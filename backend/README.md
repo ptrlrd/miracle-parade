@@ -167,8 +167,8 @@ the new private key next to the old one, switch the public key everywhere, run
 
 `python -m app.cli hoyolab-worker` is the only thing that talks to HoYoLAB. In
 production it is the `hoyolab-worker` service, which asks
-`python -m app.cli hoyolab-enabled` once and then sleeps while the feature is
-off. It does not report to Sentry. Only one copy works at a time; a second one waits.
+`python -m app.cli hoyolab-enabled` once and only cleans up while the feature
+is off. It does not report to Sentry. Only one copy works at a time; a second one waits.
 
 - One request at a time for everyone, 4 to 9 seconds apart, and 20 to 40
   seconds between two codes on one account.
@@ -178,7 +178,8 @@ off. It does not report to Sentry. Only one copy works at a time; a second one w
   times linking. In total: 20,000 requests a day. `hoyolab_usage` holds these
   counts and their date, nothing else, and unlinking leaves them in place so
   that linking again does not reset them. The worker deletes them once the day
-  is over.
+  is over, except for an account that is exempt from pauses (below), whose row
+  stays until that ends, two days at most.
 - One HoYoLAB account has one link. That is decided only after HoYoLAB has
   accepted the cookies, by the game accounts it lists, never when someone
   links. The second link then gets the status `linked_elsewhere`, loses its
@@ -205,12 +206,27 @@ off. It does not report to Sentry. Only one copy works at a time; a second one w
   who were put off longest ago or never, so everyone takes turns.
 - A captcha or "too frequent" on three accounts within an hour, if that is at
   least 10% of the accounts tried in it, pauses everything for 2 hours. Of the
-  first five accounts after a pause, two more bring the next pause, twice as
-  long each time, up to 24 hours. The doubling ends after an hour
+  first five accounts after a pause, two more bring the next pause, if they are
+  at least 10% as well, twice as long each time, up to 24 hours. The accounts
+  that brought a pause are left out of this count until 24 hours after it ends
+  (`hoyolab_usage.pause_exempt_until`), so the same few cannot keep everyone
+  waiting. The doubling ends after an hour
   with more than five accounts tried and no new pause, or after a day. `hoyolab_worker` holds the reason and the end time, and the review
   webhook gets a message for each pause. To go on earlier, set `paused_until`
   in that row to `now()`.
+- The third captcha or "too frequent" on one account in a day puts its whole
+  link on hold as `stopped_too_often`. Resume does not lift that, only linking
+  again does, and the count of the day stays after linking again.
 - Finished jobs and old messages are deleted after 7 days.
+- When someone loses access, because the list no longer names them or the
+  feature is switched off, `excluded_since` is set on their link. After a day
+  they get one message with the date, unless they turned messages off, and
+  after 7 days the link and its cookies are deleted. Access that comes back
+  starts it over, and so does a gap of more than 3 hours in which nothing
+  looked. The worker looks every hour. While the feature is off, the
+  `hoyolab-worker` service runs `python -m app.cli hoyolab-cleanup` every hour
+  instead; if that container is stopped, nothing is deleted. The bot gets the
+  message from `GET /notices` even while the feature is off.
 
 The rules for each answer are in `services/hoyolab_outcomes.py`, and every
 status word is in `services/hoyolab_states.py`.
@@ -222,7 +238,7 @@ and `resetsAt`, the start of the next day, next to `detail`.
 
 | Signed in, `/api/editor/hoyolab` | |
 |---|---|
-| `GET` | available or not, switches, last check-in, codes, jobs, problems |
+| `GET` | available or not, switches, last check-in, the newest 50 codes, jobs, problems; 120 a minute per user |
 | `POST /link` | `{cookies, understood, ownAccount, consentVersion, autoCheckin, autoRedeem, notify}` |
 | `POST /settings` | `{autoCheckin, autoRedeem, notify}`, each optional |
 | `POST /checkin`, `POST /redeem` | queue a job now; `redeem` takes an optional `{code}` |
@@ -241,7 +257,7 @@ person's jobs by id. Lookups are limited to 120 a minute per Discord user and
 result `shared_limit`, or `daily_limit` when it was the person's own limit.
 
 `problems` has one entry per stopped feature. While `gameUid` is null, or when
-the terms changed, it has one entry for the whole link instead, with `feature`
+the terms changed or the account was stopped too often, it has one entry for the whole link instead, with `feature`
 set to `link`.
 
 `POST /discord/{discord_id}/link` takes

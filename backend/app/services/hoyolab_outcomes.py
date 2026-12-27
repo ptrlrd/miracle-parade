@@ -7,13 +7,14 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import HoyolabJob, HoyolabLink, HoyolabRedemption
-from app.services import hoyolab_codes, hoyolab_notices, hoyolab_schedule
+from app.services import hoyolab_codes, hoyolab_notices, hoyolab_schedule, hoyolab_usage
 from app.services.hoyolab_notices import WHOLE_LINK
 from app.services.hoyolab_states import (
     FINAL_FOR_CODE,
     SPENT_CODE,
     STOPS,
     SUCCESS,
+    TROUBLE,
     TRY_CODE_LATER,
     UNREACHABLE,
     Feature,
@@ -30,6 +31,7 @@ logger = logging.getLogger("miracleparade.hoyolab")
 
 BACK_OFF = (timedelta(hours=1), timedelta(hours=6), timedelta(hours=24))
 UNKNOWNS_TO_PAUSE = 3
+TROUBLES_PER_DAY = 3
 UNREACHABLE_PER_DAY = 2
 SECOND_TRY = timedelta(hours=1)
 SECOND_VERIFY = timedelta(minutes=10)
@@ -109,6 +111,12 @@ def _back_off(link: HoyolabLink, feature: Feature, now: datetime) -> bool:
 
 def _too_many_unknowns(link: HoyolabLink, feature: Feature) -> bool:
     return _add_strike(link, f"{feature}_unknowns") >= UNKNOWNS_TO_PAUSE
+
+
+def _stopped_too_often(session: Session, link: HoyolabLink, now: datetime) -> bool:
+    usage = hoyolab_usage.lock(session, link.user_id, now)
+    usage.troubles_today += 1
+    return usage.troubles_today >= TROUBLES_PER_DAY
 
 
 def _claim_account(session: Session, link: HoyolabLink, outcome) -> bool:
@@ -273,4 +281,7 @@ def settle(
         job, JobState.DONE if outcome.result in SUCCESS else JobState.FAILED, outcome.result, now
     )
     session.flush()
+    if outcome.result in TROUBLE and _stopped_too_often(session, link, now):
+        pause_link(session, link, FeatureStatus.STOPPED_TOO_OFTEN, now)
+        return False
     return bool(SETTLE[job.kind](session, job, link, outcome, now, rng))

@@ -865,6 +865,8 @@ class HoyolabUsage(Base):
     manual_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     codes_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     links_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    troubles_today: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    pause_exempt_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class HoyolabLink(Base):
@@ -907,6 +909,8 @@ class HoyolabLink(Base):
     source: Mapped[str] = mapped_column(Text, default="site", server_default=text("'site'"))
     consent_version: Mapped[int] = mapped_column(Integer)
     consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    excluded_since: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    excluded_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()

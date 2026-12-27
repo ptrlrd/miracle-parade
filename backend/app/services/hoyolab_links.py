@@ -42,7 +42,9 @@ LINKS_PER_DAY = 5
 BOT_ACTIONS_PER_MINUTE = 10
 BOT_LOOKUPS_PER_MINUTE = 120
 BOT_REQUESTS_PER_MINUTE = 3000
+SITE_LOOKUPS_PER_MINUTE = 120
 JOBS_SHOWN = 20
+CODES_SHOWN = 50
 JOBS_PER_LOOKUP = 50
 WORKER_STALE = timedelta(minutes=5)
 
@@ -342,11 +344,11 @@ def request_redeem(
     if waiting:
         return waiting
     _require_ready(session, link, Feature.REDEEM, now)
-    history = hoyolab_codes.histories(session, [link.user_id])[link.user_id]
     if wanted is None:
         offered = hoyolab_codes.usable_codes(session, now)
     else:
         offered = [wanted] if wanted not in hoyolab_codes.retired(session) else []
+    history = hoyolab_codes.histories(session, [link.user_id], offered)[link.user_id]
     codes = hoyolab_codes.untried(offered, history, now, automatic=False)
     if not codes:
         raise HoyolabRefusal(409, "nothing_to_try", "There is no code left to try.")
@@ -442,7 +444,6 @@ def status(session: Session, user: User | None) -> dict[str, Any]:
         .order_by(unfinished_first, HoyolabJob.created_at.desc(), HoyolabJob.id)
         .limit(JOBS_SHOWN)
     )
-    history = hoyolab_codes.histories(session, [link.user_id])[link.user_id]
     usage = hoyolab_usage.today(session, [link.user_id], now).get(link.user_id)
     spent = usage.manual_today if usage else 0
     statuses = feature_statuses(link)
@@ -476,7 +477,7 @@ def status(session: Session, user: User | None) -> dict[str, Any]:
                     "triedAt": _when(row.tried_at),
                     "nextTryAt": _when(row.next_try_at),
                 }
-                for row in sorted(history, key=lambda row: row.tried_at or now, reverse=True)
+                for row in hoyolab_codes.newest(session, link.user_id, CODES_SHOWN)
             ],
         },
         "problems": hoyolab_notices.problems(statuses, verified=link.game_uid is not None),

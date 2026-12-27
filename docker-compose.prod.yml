@@ -181,7 +181,7 @@ services:
       MP_DISCORD_REVIEW_WEBHOOK_URL: ${MP_DISCORD_REVIEW_WEBHOOK_URL:-}
       <<: *hoyolab
       MP_HOYOLAB_PRIVATE_KEYS: ${MP_HOYOLAB_PRIVATE_KEYS:-}
-    command: sh -c 'python -m app.cli hoyolab-enabled; case $$? in 0) exec python -m app.cli hoyolab-worker;; 3) exec sleep infinity;; *) exit 1;; esac'
+    command: sh -c 'python -m app.cli hoyolab-enabled; case $$? in 0) exec python -m app.cli hoyolab-worker;; 3) while :; do python -m app.cli hoyolab-cleanup; sleep 3600; done;; *) exit 1;; esac'
     depends_on:
       backend:
         condition: service_healthy

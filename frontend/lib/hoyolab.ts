@@ -17,6 +17,7 @@ export const PROBLEM_STATUSES = [
   "no_account",
   "linked_elsewhere",
   "consent_outdated",
+  "stopped_too_often",
 ] as const;
 export type ProblemStatus = (typeof PROBLEM_STATUSES)[number];
 

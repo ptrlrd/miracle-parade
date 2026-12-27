@@ -111,11 +111,12 @@ def _saved(session: Session, user: User | None) -> dict[str, Any]:
 @router.get(
     "",
     description="Whether the signed-in user may link a HoYoLAB account, and the state of their "
-    "link: switches, last check-in, tried codes, recent jobs and anything paused.",
+    "link: switches, last check-in, the newest 50 tried codes, recent jobs and anything paused.",
 )
 def my_status(
     user: User = Depends(_signed_in), db: Session = Depends(get_session)
 ) -> dict[str, Any]:
+    read_limiter.check(f"hoyolab-status:{user.id}", hoyolab_links.SITE_LOOKUPS_PER_MINUTE)
     return hoyolab_links.status(db, user)
 
 

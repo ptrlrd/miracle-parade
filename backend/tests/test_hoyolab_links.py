@@ -2,7 +2,7 @@ import json
 import logging
 import traceback
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 import sentry_sdk
@@ -228,7 +228,16 @@ def test_unlink_deletes_everything_of_that_user_only(db, keys):
     for model in OWNED:
         assert db.scalars(select(model.user_id)).all() == [staying.id]
     kept = {column.name for column in HoyolabUsage.__table__.columns}
-    assert kept == {"user_id", "day", "calls_today", "manual_today", "codes_today", "links_today"}
+    assert kept == {
+        "user_id",
+        "day",
+        "calls_today",
+        "manual_today",
+        "codes_today",
+        "links_today",
+        "troubles_today",
+        "pause_exempt_until",
+    }
     assert db.get(User, leaving.id) is not None
     assert hoyolab_links.unlink(db, leaving.id) is False
 
@@ -238,6 +247,20 @@ def test_unlink_works_while_the_feature_is_off_and_without_keys(db, keys, use_ke
     use_keys("")
     assert get_settings().hoyolab_enabled is False
     assert hoyolab_links.unlink(db, user.id) is True
+
+
+def test_the_cleanup_command_works_while_the_feature_is_off(db, keys, use_keys, capsys):
+    watched, forgotten = add_link(db, "watched"), add_link(db, "forgotten")
+    now = datetime.now(UTC)
+    for user, days in ((watched, 6), (forgotten, 7)):
+        link = db.get(HoyolabLink, user.id)
+        link.notify = "off"
+        link.excluded_since, link.excluded_seen_at = now - timedelta(days=days), now
+    db.commit()
+    use_keys("")
+    assert cli.main(["hoyolab-cleanup"]) == 0
+    assert json.loads(capsys.readouterr().out) == {"deleted": 1}
+    assert db.scalars(select(HoyolabLink.user_id)).all() == [watched.id]
 
 
 def test_deleting_the_account_deletes_the_link(db, keys):

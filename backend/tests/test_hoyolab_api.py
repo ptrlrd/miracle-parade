@@ -567,6 +567,31 @@ def test_redeeming_everything_queues_each_open_code(linked, db):
     assert job["code"] == "RUMOR"
 
 
+def test_the_status_lists_the_newest_codes_only(linked, db):
+    now, user_id = datetime.now(UTC), only_link(db).user_id
+    for age in range(60):
+        db.add(
+            HoyolabRedemption(
+                user_id=user_id,
+                code=f"CODE{age:02}",
+                outcome="ok",
+                tried_at=now - timedelta(days=age),
+            )
+        )
+    db.commit()
+    shown = linked.get(URL).json()["link"]["redeem"]["codes"]
+    assert [row["code"] for row in shown] == [f"CODE{age:02}" for age in range(50)]
+    refused = linked.post(f"{URL}/redeem", json={"code": "CODE59"})
+    assert reason(refused) == (409, "nothing_to_try")
+
+
+def test_the_status_can_be_asked_for_far_more_often_than_the_page_does(linked, login):
+    read_limiter.reset()
+    answers = [linked.get(URL).status_code for _ in range(121)]
+    assert answers == [200] * 120 + [429]
+    assert login("member", "other").get(URL).status_code == 200
+
+
 def test_resume_goes_on_after_a_captcha(linked, db):
     settle_verification(
         db, checkin_status="captcha", checkin_fails=2, checkin_unknowns=2, auto_checkin=True

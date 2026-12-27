@@ -2,6 +2,7 @@ import argparse
 import json
 import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -9,7 +10,15 @@ import httpx
 from app import db as database
 from app.config import get_settings
 from app.security import sign_session
-from app.services import anonymous_passport, hoyolab_links, hoyolab_vault, indexnow, notify, push
+from app.services import (
+    anonymous_passport,
+    hoyolab_cleanup,
+    hoyolab_links,
+    hoyolab_vault,
+    indexnow,
+    notify,
+    push,
+)
 from app.services import auth as auth_service
 from app.services.code_feed import CodesSyncError, sync_codes
 from app.services.editing import ALL_SCOPES
@@ -93,6 +102,11 @@ def main(argv: list[str] | None = None) -> int:
         "hoyolab-enabled",
         help=f"exit with 0 when HoYoLAB links are switched on and {SWITCHED_OFF} when they are off",
     )
+    commands.add_parser(
+        "hoyolab-cleanup",
+        help="delete old HoYoLAB jobs and the links of people without access for 7 days; "
+        "the worker does this itself, so run it every hour only while the feature is off",
+    )
     trying = commands.add_parser(
         "hoyolab-try",
         help="development only: one account lookup and one status read with your own cookies",
@@ -119,6 +133,10 @@ def main(argv: list[str] | None = None) -> int:
         return _run_hoyolab_worker()
     if args.command == "hoyolab-enabled":
         return 0 if get_settings().hoyolab_enabled else SWITCHED_OFF
+    if args.command == "hoyolab-cleanup":
+        deleted = hoyolab_cleanup.run(database.SessionLocal, datetime.now(UTC))
+        print(json.dumps({"deleted": deleted}))
+        return 0
     if args.command == "hoyolab-try":
         return _try_hoyolab(args)
     with database.SessionLocal() as session:

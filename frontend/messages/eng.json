@@ -1875,7 +1875,7 @@
     },
     "hoyolab": {
       "title": "HoYoLAB link",
-      "body": "Linking HoYoLAB is optional. If you link your account, we store the HoYoLAB sign-in cookies you paste, encrypted, along with your UID, server, check-in results, the codes we tried, your settings, where you linked and when you agreed. We use the cookies only to contact HoYoLAB for you: to find your Petit Planet account, check in and redeem codes. Mobai, our Discord bot, sees your link's status and results so it can message you. If you link on this site, Mobai never sees the cookies. If you link in Discord, your three check-in cookies pass through Discord to Mobai, which sends them to our server and keeps no copy. That way covers the daily check-in only, and if you have no Miracle Parade account yet, we make one with your Discord ID and username. No page or message shows the cookies again. We compare UIDs, so one HoYoLAB account can't be linked twice. Google Analytics never loads on the page where you paste your cookies. Unlinking deletes all of this from our database right away, and our database backups leave it out. The only thing that stays is how often you linked and ran things that day, without any other detail, so the daily limits still hold. That is deleted once the day is over."
+      "body": "Linking HoYoLAB is optional. If you link your account, we store the HoYoLAB sign-in cookies you paste, encrypted, along with your UID, server, check-in results, the codes we tried, your settings, where you linked and when you agreed. We use the cookies only to contact HoYoLAB for you: to find your Petit Planet account, check in and redeem codes. Mobai, our Discord bot, sees your link's status and results so it can message you. If you link on this site, Mobai never sees the cookies. If you link in Discord, your three check-in cookies pass through Discord to Mobai, which sends them to our server and keeps no copy. That way covers the daily check-in only, and if you have no Miracle Parade account yet, we make one with your Discord ID and username. No page or message shows the cookies again. We compare UIDs, so one HoYoLAB account can't be linked twice. Google Analytics never loads on the page where you paste your cookies. Unlinking deletes all of this from our database right away, and our database backups leave it out. The only thing that stays is how often you linked, ran things and were stopped by HoYoLAB that day, so the daily limits still hold. That is deleted once the day is over, or after about two days if a stop on your account helped pause check-ins for everyone, so that it isn't counted twice. If you lose access to HoYoLAB links, or we switch them off, we delete your link and its cookies ourselves after 7 days."
     },
     "api": {
       "title": "Rate limits",
@@ -5802,7 +5802,7 @@
     },
     "stopped": {
       "title": "Your link is switched off",
-      "body": "HoYoLAB links aren't open to your account right now, so nothing runs. You can still unlink and delete what we keep."
+      "body": "HoYoLAB links aren't open to your account right now, so nothing runs. If that doesn't change, we delete your link and its cookies after 7 days. You can also unlink now."
     },
     "unavailable": {
       "title": "We couldn't load your link",
@@ -5885,7 +5885,8 @@
       "unknown_answer": "Stopped: unclear answers",
       "no_account": "Stopped: no account found",
       "linked_elsewhere": "Stopped: linked elsewhere",
-      "consent_outdated": "Stopped: terms changed"
+      "consent_outdated": "Stopped: terms changed",
+      "stopped_too_often": "Stopped: too many times in one day"
     },
     "problem": {
       "title": "This needs you",
@@ -5897,7 +5898,8 @@
         "unknown_answer": "HoYoLAB gave answers we don't understand. Press Resume to try again.",
         "no_account": "There's no Petit Planet account on this HoYoLAB account. Once you have one, press Resume. If you meant another HoYoLAB account, link again.",
         "linked_elsewhere": "This HoYoLAB account is already linked to another account here, so we removed your new link and its cookies. Unlink it there first, then link again.",
-        "consent_outdated": "The terms for HoYoLAB links have changed, so nothing runs right now. Please review them and link again."
+        "consent_outdated": "The terms for HoYoLAB links have changed, so nothing runs right now. Please review them and link again.",
+        "stopped_too_often": "HoYoLAB stopped your account three times in one day, so nothing runs right now. To go on, link again the next day or later."
       },
       "checkin": {
         "no_cookies": "Your link has no cookies for the daily check-in. Link again to add them.",
@@ -5907,7 +5909,8 @@
         "unknown_answer": "HoYoLAB gave answers we don't understand, so the daily check-in stopped. Press Resume to try again.",
         "no_account": "HoYoLAB found no Petit Planet account, so the daily check-in stopped. Once you have one, press Resume.",
         "linked_elsewhere": "This HoYoLAB account is already linked to another account here, so we removed your new link and its cookies. Unlink it there first, then link again.",
-        "consent_outdated": "The terms for HoYoLAB links have changed, so nothing runs right now. Please review them and link again."
+        "consent_outdated": "The terms for HoYoLAB links have changed, so nothing runs right now. Please review them and link again.",
+        "stopped_too_often": "HoYoLAB stopped your account three times in one day, so nothing runs right now. To go on, link again the next day or later."
       },
       "redeem": {
         "no_cookies": "Your link has no cookies for codes. Link again to add them.",
@@ -5917,7 +5920,8 @@
         "unknown_answer": "HoYoLAB gave answers we don't understand, so redeeming codes stopped. Press Resume to try again.",
         "no_account": "HoYoLAB found no Petit Planet account, so redeeming codes stopped. Once you have one, press Resume.",
         "linked_elsewhere": "This HoYoLAB account is already linked to another account here, so we removed your new link and its cookies. Unlink it there first, then link again.",
-        "consent_outdated": "The terms for HoYoLAB links have changed, so nothing runs right now. Please review them and link again."
+        "consent_outdated": "The terms for HoYoLAB links have changed, so nothing runs right now. Please review them and link again.",
+        "stopped_too_often": "HoYoLAB stopped your account three times in one day, so nothing runs right now. To go on, link again the next day or later."
       }
     },
     "outcome": {
@@ -5968,6 +5972,7 @@
       "no_account": "HoYoLAB found no Petit Planet account. Once you have one, press Resume.",
       "linked_elsewhere": "This HoYoLAB account is already linked to another account here, so we removed your new link and its cookies. Unlink it there first, then link again.",
       "consent_outdated": "The terms for HoYoLAB links have changed, so nothing runs right now. Please review them and link again.",
+      "stopped_too_often": "HoYoLAB stopped your account three times in one day, so nothing runs right now. To go on, link again the next day or later.",
       "not_available": "Linking HoYoLAB isn't open to your account yet.",
       "not_linked": "No HoYoLAB account is linked. Reload the page to link one.",
       "already_done": "You're already checked in for today.",

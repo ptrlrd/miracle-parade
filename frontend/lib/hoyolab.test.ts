@@ -242,6 +242,7 @@ describe("problems", () => {
     expect(canResume([{ scope: "checkin", status: "cookies_rejected" }])).toBe(false);
     expect(canResume([{ scope: "link", status: "linked_elsewhere" }])).toBe(false);
     expect(canResume([{ scope: "link", status: "consent_outdated" }])).toBe(false);
+    expect(canResume([{ scope: "link", status: "stopped_too_often" }])).toBe(false);
   });
 });
 

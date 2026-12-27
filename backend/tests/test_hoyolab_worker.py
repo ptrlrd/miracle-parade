@@ -20,6 +20,7 @@ from app.models import (
     User,
 )
 from app.services import (
+    hoyolab_cleanup,
     hoyolab_client,
     hoyolab_links,
     hoyolab_notices,
@@ -54,6 +55,7 @@ START = datetime(2026, 12, 27, 18, 0, tzinfo=UTC)
 TODAY = hoyolab_schedule.day_of(START)
 DAY = timedelta(days=1)
 HOUR = timedelta(hours=1)
+LATE = START + 19 * HOUR
 
 
 class FakeClock:
@@ -497,7 +499,8 @@ def test_a_verification_without_an_answer_is_tried_twice_and_then_reported(world
 
 
 def test_too_frequent_backs_off_longer_each_time_and_then_pauses(world):
-    user = world.add(auto_checkin=True, next_checkin_at=START)
+    world.clock.time = LATE
+    user = world.add(auto_checkin=True, next_checkin_at=LATE)
     world.server.reply(SIGN, *[answer(retcode=-110)] * 4)
     world.server.reply(STATUS, *[answer(retcode=-110)] * 4)
     world.run_for(4 * DAY)
@@ -520,6 +523,7 @@ def test_a_back_off_holds_every_request_of_that_account_only(world):
 
 
 def test_too_frequent_codes_back_off_and_then_pause(world):
+    world.clock.time = LATE
     user = world.add(auto_redeem=True)
     world.codes(official("PLANET"), official("SECOND"))
     world.server.reply(REDEEM, *[answer(retcode=-500004)] * 4)
@@ -708,6 +712,131 @@ def test_trouble_on_one_account_does_not_stop_everything(world):
         world.drain()
     assert len(world.server.seen) == 3
     assert the_pause(world) is None
+
+
+def ready_again(world, user):
+    link, usage = world.link(user), world.usage(user)
+    link.checkin_status, link.checkin_fails, link.paused_until = "active", 0, None
+    link.checkin_tried_day = None
+    if usage is not None:
+        usage.calls_today = usage.troubles_today = 0
+    world.db.commit()
+
+
+def test_three_accounts_cannot_keep_everyone_waiting(world):
+    world.drain()
+    slowed = [world.add(f"slowed{number}") for number in range(3)]
+    end = START + 3 * DAY
+    paused, honest, tried_at = timedelta(0), 0, None
+    while world.clock.now() < end:
+        pause = the_pause(world)
+        if pause and pause > timedelta(0):
+            paused += pause
+            world.clock.time += pause
+            tried_at = None
+        if tried_at is None or world.clock.now() - tried_at >= HOUR:
+            tried_at = world.clock.now()
+            for user in slowed:
+                ready_again(world, user)
+                world.ask(user)
+            world.server.reply(SIGN, *[answer(retcode=-110)] * 3)
+            world.drain()
+        if (the_pause(world) or timedelta(0)) <= timedelta(0):
+            honest += 1
+            world.ask(world.add(f"honest{honest}"))
+            signs_in(world.server)
+            world.drain()
+            world.clock.time += timedelta(minutes=10)
+    assert 1 <= len(world.alerts) <= 3
+    assert paused <= 6 * HOUR
+    assert world.results().count("ok") == honest > 350
+
+
+def test_linking_again_does_not_make_an_account_count_twice(world):
+    users = troubled(world, 3, 3)
+    pause = the_pause(world)
+    for user in users:
+        assert hoyolab_links.unlink(world.db, user)
+        world.db.commit()
+        world.paste_again(user)
+    world.clock.time += pause
+    world.server.reply(ACCOUNTS, *[answer(retcode=-110)] * 3)
+    world.drain()
+    assert world.server.paths().count(ACCOUNTS) == 3
+    assert len(world.alerts) == 1 and the_pause(world) <= timedelta(0)
+
+
+def test_an_account_counts_again_a_day_after_the_pause(world):
+    users = troubled(world, 3, 3)
+    world.clock.time += the_pause(world) + 25 * HOUR
+    for user in users:
+        ready_again(world, user)
+        world.ask(user)
+    world.server.reply(SIGN, *[answer(retcode=1034)] * 3)
+    world.drain()
+    assert len(world.alerts) == 2
+
+
+def test_captchas_after_a_pause_also_have_to_be_a_share_of_the_accounts(world):
+    allow(world, captcha_share=0.5)
+    troubled(world, 3, 3)
+    world.clock.time += the_pause(world)
+    for number in range(5):
+        world.ask(world.add(f"later{number}"))
+    signs_in(world.server, 3)
+    world.server.reply(SIGN, *[answer(retcode=1034)] * 2)
+    world.drain()
+    assert world.results().count("captcha") == 5
+    assert len(world.alerts) == 1
+
+
+def stopped_again(world, user, reply):
+    before = len(world.server.seen)
+    world.link(user).checkin_tried_day = None
+    world.ask(user)
+    world.server.reply(SIGN, reply)
+    world.drain()
+    assert len(world.server.seen) == before + 1
+    return world.link(user)
+
+
+def resumed(world, user):
+    hoyolab_links.resume(world.db, world.db.get(User, user), JobSource.SITE)
+    world.link(user).paused_until = None
+    world.db.commit()
+
+
+def test_the_third_stop_in_a_day_needs_a_new_link(world):
+    user = world.add()
+    assert stopped_again(world, user, answer(retcode=1034)).checkin_status == "captcha"
+    resumed(world, user)
+    stopped_again(world, user, answer(retcode=-110))
+    world.link(user).paused_until = None
+    world.db.commit()
+    link = stopped_again(world, user, answer(retcode=1034))
+    assert (link.checkin_status, link.redeem_status) == ("stopped_too_often",) * 2
+    assert world.notices() == [("captcha", "checkin"), ("stopped_too_often", "link")]
+    (problem,) = seen_by(world, user)["problems"]
+    assert (problem["feature"], problem["status"]) == ("link", "stopped_too_often")
+    assert "link again the next day" in problem["text"]
+    with pytest.raises(hoyolab_links.HoyolabRefusal) as refusal:
+        resumed(world, user)
+    assert refusal.value.reason == "relink_needed"
+    world.refresh()
+
+
+def test_a_new_link_keeps_the_stops_of_the_day_and_the_next_day_starts_over(world):
+    user = world.add()
+    world.spend(user, troubles_today=3)
+    hoyolab_links.unlink(world.db, user)
+    world.db.commit()
+    for day in range(2):
+        world.paste_again(user)
+        world.server.reply(ACCOUNTS, answer(retcode=1034))
+        world.drain()
+        wanted = "captcha" if day else "stopped_too_often"
+        assert world.link(user).checkin_status == wanted
+        world.clock.time += DAY
 
 
 def test_trouble_is_remembered_over_a_restart(world):
@@ -1100,6 +1229,93 @@ def test_people_outside_the_list_are_left_alone(world, monkeypatch):
     world.run_for(HOUR)
     assert world.server.seen == []
     assert world.job(job).result == "not_available"
+
+
+def without_access(world, setting="allowed_discord_ids", value="9" * 18):
+    allow(world, **{setting: value})
+
+
+def clean_for(world, length):
+    end = world.clock.now() + length
+    while world.clock.now() < end:
+        world.clock.time += HOUR
+        hoyolab_cleanup.run(world.sessions, world.clock.now())
+    world.refresh()
+
+
+def bot_feed(world):
+    return hoyolab_notices.undelivered(world.db, world.clock.now())
+
+
+@pytest.mark.parametrize(
+    ("setting", "value"),
+    [("allowed_discord_ids", "9" * 18), ("allowed_discord_ids", ""), ("enabled", False)],
+)
+def test_a_link_without_access_is_deleted_after_a_week_and_one_message(world, setting, value):
+    users = [world.add("first"), world.add("second")]
+    world.ask(users[0], "redeem", code="PLANET", state="done", finished_at=START)
+    without_access(world, setting, value)
+    clean_for(world, 23 * HOUR)
+    assert world.notices() == []
+    clean_for(world, 6 * DAY)
+    assert world.notices() == [("access_withdrawn", None)] * 2
+    told = bot_feed(world)
+    assert {notice["discordId"] for notice in told} == {"id-first", "id-second"}
+    deletion = int((START + HOUR + 7 * DAY).timestamp())
+    assert all(f"<t:{deletion}:D>" in notice["text"] for notice in told)
+    clean_for(world, HOUR)
+    assert all(world.link(user).secret for user in users)
+    clean_for(world, HOUR)
+    assert [world.link(user) for user in users] == [None, None]
+    assert list(world.db.scalars(select(HoyolabJob))) == []
+    assert world.notices() == []
+
+
+def test_the_worker_deletes_only_the_links_without_access(world):
+    gone, kept = world.add("gone"), world.add("kept")
+    world.db.get(User, kept).discord_id = "8" * 18
+    world.db.commit()
+    without_access(world, value="8" * 18)
+    world.run_for(7 * DAY + 2 * HOUR)
+    assert world.link(gone) is None
+    assert world.link(kept).excluded_since is None
+
+
+def test_access_that_comes_back_starts_the_week_over(world):
+    user = world.add()
+    without_access(world)
+    clean_for(world, 6 * DAY)
+    assert len(world.notices()) == 1
+    without_access(world, value="*")
+    assert bot_feed(world) == []
+    clean_for(world, HOUR)
+    assert (world.link(user).excluded_since, world.notices()) == (None, [])
+    without_access(world)
+    clean_for(world, 7 * DAY)
+    assert world.link(user) is not None
+    assert len(world.notices()) == 1
+    clean_for(world, HOUR)
+    assert world.link(user) is None
+
+
+def test_time_nobody_watched_does_not_count_toward_the_week(world):
+    user = world.add()
+    without_access(world)
+    clean_for(world, 2 * HOUR)
+    world.clock.time += 8 * DAY
+    clean_for(world, 7 * DAY)
+    assert world.link(user) is not None
+    clean_for(world, HOUR)
+    assert world.link(user) is None
+
+
+def test_someone_who_wants_no_messages_gets_none_before_the_link_is_deleted(world):
+    user = world.add(notify="off")
+    without_access(world)
+    clean_for(world, 7 * DAY)
+    assert (world.notices(), world.link(user) is None) == ([], False)
+    clean_for(world, HOUR)
+    assert world.link(user) is None
 
 
 def test_a_switch_turned_off_stops_jobs_already_in_line(world):

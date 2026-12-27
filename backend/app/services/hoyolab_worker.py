@@ -8,20 +8,20 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any, NamedTuple
 
-from sqlalchemy import Case, and_, case, delete, func, or_, select, text
+from sqlalchemy import Case, and_, case, func, or_, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import get_settings
 from app.models import (
     HoyolabJob,
     HoyolabLink,
-    HoyolabNotice,
     HoyolabRedemption,
     HoyolabUsage,
     User,
 )
 from app.services import (
     hoyolab_budget,
+    hoyolab_cleanup,
     hoyolab_codes,
     hoyolab_links,
     hoyolab_outcomes,
@@ -52,7 +52,6 @@ logger = logging.getLogger("miracleparade.hoyolab")
 IDLE_SECONDS = 5
 PLAN_EVERY = timedelta(seconds=60)
 PURGE_EVERY = timedelta(hours=1)
-KEPT_FOR = timedelta(days=7)
 CODE_GAP_SECONDS = (20.0, 40.0)
 AUTO_CODES_PER_DAY = 10
 OVERDUE = timedelta(minutes=30)
@@ -157,26 +156,13 @@ class Worker:
             held = row.paused_until is not None and row.paused_until > now
         if self._purged_at is None or now - self._purged_at >= PURGE_EVERY:
             self._purged_at = now
-            self._purge(now)
+            hoyolab_cleanup.run(self._sessions, now)
         if held:
             return False
         if self._planned_at is None or now - self._planned_at >= PLAN_EVERY:
             self._planned_at = now
             self._plan(now)
         return await self._run_next()
-
-    def _purge(self, now: datetime) -> None:
-        with self._sessions.begin() as session:
-            session.execute(delete(HoyolabJob).where(HoyolabJob.finished_at < now - KEPT_FOR))
-            session.execute(delete(HoyolabNotice).where(HoyolabNotice.created_at < now - KEPT_FOR))
-            session.execute(
-                delete(HoyolabLink).where(
-                    HoyolabLink.checkin_status == FeatureStatus.LINKED_ELSEWHERE,
-                    HoyolabLink.user_id.not_in(select(HoyolabJob.user_id)),
-                )
-            )
-        with self._sessions.begin() as session:
-            hoyolab_usage.forget_past_days(session, now)
 
     def _plan(self, now: datetime) -> None:
         with self._sessions.begin() as session:
@@ -259,7 +245,7 @@ class Worker:
             HoyolabLink.redeem_status == FeatureStatus.ACTIVE,
         )
         user_ids = [link.user_id for link in ready]
-        history = hoyolab_codes.histories(session, user_ids)
+        history = hoyolab_codes.histories(session, user_ids, usable)
         usage = hoyolab_usage.today(session, user_ids, now)
         for link in ready:
             spent = usage[link.user_id].codes_today if link.user_id in usage else 0
@@ -425,7 +411,7 @@ class Worker:
             return Skipped.PAUSED
         if job.kind == JobKind.CHECKIN:
             return self._reason_to_skip_checkin(session, job, link, now)
-        history = hoyolab_codes.histories(session, [link.user_id])[link.user_id]
+        history = hoyolab_codes.histories(session, [link.user_id], [job.code])[link.user_id]
         offered = hoyolab_codes.usable_codes(session, now) if automatic else [job.code]
         gone = hoyolab_codes.retired(session)
         open_codes = hoyolab_codes.untried(offered, history, now, automatic=automatic)

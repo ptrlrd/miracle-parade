@@ -53,6 +53,8 @@ def upgrade() -> None:
         _count("manual_today"),
         _count("codes_today"),
         _count("links_today"),
+        _count("troubles_today"),
+        _when("pause_exempt_until"),
     )
 
     op.create_table(
@@ -85,6 +87,8 @@ def upgrade() -> None:
         _word("source", "site"),
         sa.Column("consent_version", sa.Integer(), nullable=False),
         _when("consented_at", nullable=False),
+        _when("excluded_since"),
+        _when("excluded_seen_at"),
         _created_at(),
         _when("updated_at", nullable=False, server_default=sa.func.now()),
     )

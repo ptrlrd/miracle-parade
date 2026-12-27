@@ -293,8 +293,8 @@ describe("the linked screen", () => {
     expect(button(html, "Link again")).toBeNull();
   });
 
-  it("shows one panel with Link again when the terms changed or the account is linked elsewhere", () => {
-    for (const status of ["consent_outdated", "linked_elsewhere"] as const) {
+  it("shows one panel with Link again when the terms changed, the account is linked elsewhere or was stopped too often", () => {
+    for (const status of ["consent_outdated", "linked_elsewhere", "stopped_too_often"] as const) {
       const html = linked({
         gameUid: status === "linked_elsewhere" ? null : LINK.gameUid,
         checkin: { ...LINK.checkin, status },

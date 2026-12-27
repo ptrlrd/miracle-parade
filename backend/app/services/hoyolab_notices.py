@@ -3,13 +3,21 @@ from collections.abc import Collection
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import or_, select, update
+from sqlalchemy import and_, not_, or_, select, update
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import HoyolabLink, HoyolabNotice, User
 from app.services import hoyolab_schedule
-from app.services.hoyolab_states import Feature, FeatureStatus, NoticeKind, Notify, Result
+from app.services.hoyolab_access import has_access
+from app.services.hoyolab_states import (
+    HOLDS_THE_WHOLE_LINK,
+    Feature,
+    FeatureStatus,
+    NoticeKind,
+    Notify,
+    Result,
+)
 
 FEED_LIMIT = 50
 ACCOUNT_PAGE = "/account/hoyolab"
@@ -60,6 +68,17 @@ def text(kind: str, details: dict[str, Any]) -> str:
             return (
                 "The terms for HoYoLAB links have changed, so nothing runs for you right now. "
                 f"Please review them and link again: {page}"
+            )
+        case NoticeKind.STOPPED_TOO_OFTEN:
+            return (
+                "HoYoLAB stopped your account three times in one day, so nothing runs for you "
+                f"right now. To go on, link again the next day or later: {page}"
+            )
+        case NoticeKind.ACCESS_WITHDRAWN:
+            return (
+                "HoYoLAB links aren't open to your account right now, so nothing runs for you. If "
+                "that doesn't change, I delete your link and its cookies on "
+                f"<t:{details.get('deletion', 0)}:D>. You don't have to do anything."
             )
         case NoticeKind.NO_COOKIES if feature == WHOLE_LINK:
             return (
@@ -116,7 +135,7 @@ def add(session: Session, link: HoyolabLink, kind: NoticeKind, now: datetime, **
 
 def problems(statuses: dict[Feature, str], *, verified: bool) -> list[dict[str, str]]:
     quiet = {FeatureStatus.PENDING, FeatureStatus.ACTIVE}
-    if verified and statuses[Feature.CHECKIN] != FeatureStatus.CONSENT_OUTDATED:
+    if verified and statuses[Feature.CHECKIN] not in HOLDS_THE_WHOLE_LINK:
         shown = statuses
         quiet.add(FeatureStatus.NO_COOKIES)
     else:
@@ -129,16 +148,15 @@ def problems(statuses: dict[Feature, str], *, verified: bool) -> list[dict[str, 
 
 
 def undelivered(session: Session, now: datetime) -> list[dict[str, Any]]:
-    settings = get_settings()
-    if not settings.hoyolab_enabled:
-        return []
     today = hoyolab_schedule.day_start(hoyolab_schedule.day_of(now))
+    withdrawn = HoyolabNotice.kind == NoticeKind.ACCESS_WITHDRAWN
     query = (
         select(HoyolabNotice, User.discord_id)
         .join(User, User.id == HoyolabNotice.user_id)
         .where(
             HoyolabNotice.delivered_at.is_(None),
             User.discord_id.is_not(None),
+            or_(and_(has_access(), not_(withdrawn)), and_(not_(has_access()), withdrawn)),
             or_(
                 HoyolabNotice.kind != NoticeKind.CHECKIN_SKIPPED, HoyolabNotice.created_at >= today
             ),
@@ -146,9 +164,6 @@ def undelivered(session: Session, now: datetime) -> list[dict[str, Any]]:
         .order_by(HoyolabNotice.created_at, HoyolabNotice.id)
         .limit(FEED_LIMIT)
     )
-    allowed = settings.hoyolab_access
-    if not allowed.everybody:
-        query = query.where(User.discord_id.in_(allowed.discord_ids))
     return [
         {
             "id": str(notice.id),

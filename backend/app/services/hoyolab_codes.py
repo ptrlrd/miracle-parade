@@ -95,13 +95,25 @@ def untried(
 
 
 def histories(
-    session: Session, user_ids: Collection[uuid.UUID]
+    session: Session, user_ids: Collection[uuid.UUID], codes: Collection[str]
 ) -> dict[uuid.UUID, list[HoyolabRedemption]]:
     found: dict[uuid.UUID, list[HoyolabRedemption]] = defaultdict(list)
-    query = select(HoyolabRedemption).where(HoyolabRedemption.user_id.in_(user_ids))
+    query = select(HoyolabRedemption).where(
+        HoyolabRedemption.user_id.in_(user_ids), HoyolabRedemption.code.in_(codes)
+    )
     for row in session.scalars(query):
         found[row.user_id].append(row)
     return found
+
+
+def newest(session: Session, user_id: uuid.UUID, limit: int) -> list[HoyolabRedemption]:
+    query = (
+        select(HoyolabRedemption)
+        .where(HoyolabRedemption.user_id == user_id)
+        .order_by(HoyolabRedemption.tried_at.desc().nulls_first(), HoyolabRedemption.code)
+        .limit(limit)
+    )
+    return list(session.scalars(query))
 
 
 def retire_if_spent(session: Session, code: str, today: date) -> bool:
