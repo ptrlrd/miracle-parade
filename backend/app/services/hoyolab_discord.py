@@ -1,7 +1,8 @@
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import HoyolabLink, User
@@ -14,6 +15,8 @@ from app.services.hoyolab_links import HoyolabRefusal
 from app.services.hoyolab_states import LinkSource, Notify
 
 LINKS_PER_HOUR = 30
+LINKS_WINDOW = timedelta(hours=1)
+LINKS_LOCK = 176_057
 CHECKIN_NAMES = frozenset(name for names in CHECKIN_SETS for name in names)
 
 
@@ -45,6 +48,15 @@ def checkin_cookies(sent: Mapping[str, str]) -> HoyolabCookies:
     return hoyolab_links.cookies_from(sent, redeem=False)
 
 
+def _hold_a_place(session: Session, now: datetime) -> None:
+    session.execute(select(func.pg_advisory_xact_lock(LINKS_LOCK)))
+    recent = select(func.count()).where(
+        HoyolabLink.source == LinkSource.DISCORD, HoyolabLink.consented_at > now - LINKS_WINDOW
+    )
+    if session.scalar(recent) >= LINKS_PER_HOUR:
+        raise too_many_links()
+
+
 def link(
     session: Session,
     discord_id: str,
@@ -52,8 +64,10 @@ def link(
     cookies: HoyolabCookies,
     agreed_version: int,
 ) -> User:
+    now = datetime.now(UTC)
+    _hold_a_place(session, now)
     user = discord_account(session, discord_id, username.strip() or discord_id)
-    hoyolab_usage.lock(session, user.id, datetime.now(UTC))
+    hoyolab_usage.lock(session, user.id, now)
     earlier = session.get(HoyolabLink, user.id, with_for_update=True, populate_existing=True)
     if earlier is not None and earlier.source == LinkSource.SITE:
         raise HoyolabRefusal(

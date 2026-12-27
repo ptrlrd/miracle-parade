@@ -23,6 +23,7 @@ from app.routes import hoyolab as routes
 from app.services import auth as auth_service
 from app.services import hoyolab_links, hoyolab_schedule, hoyolab_vault
 from app.services.editing import ALL_SCOPES, SCOPE_HOYOLAB, SCOPE_MARKET, SCOPE_PROFILE
+from tests.hoyolab_people import IDS, signs_in
 
 SENTINEL = "sentinel-cookie-value"
 CHECKIN = {"ltuid_v2": "4000001", "ltoken_v2": SENTINEL, "ltmid_v2": "mid_hy"}
@@ -45,7 +46,12 @@ def form(**changes):
 
 
 def on_discord(name, path=""):
-    return f"{URL}/discord/id-{name}{path}"
+    return f"{URL}/discord/{IDS[name]}{path}"
+
+
+@pytest.fixture()
+def login(login):
+    return signs_in(login)
 
 
 @pytest.fixture()
@@ -53,7 +59,7 @@ def private_key(monkeypatch):
     public, private = hoyolab_vault.new_keys()
     settings = get_settings()
     monkeypatch.setattr(settings, "hoyolab_enabled", True)
-    monkeypatch.setattr(settings, "hoyolab_allowed_discord_ids", "id-member, id-other")
+    monkeypatch.setattr(settings, "hoyolab_allowed_discord_ids", f"{IDS['member']}, {IDS['other']}")
     monkeypatch.setattr(settings, "hoyolab_public_key", public)
     return private
 
@@ -303,7 +309,7 @@ def test_nobody_reaches_another_persons_link(linked, login, db):
     [
         ("hoyolab_enabled", False),
         ("hoyolab_allowed_discord_ids", ""),
-        ("hoyolab_allowed_discord_ids", "id-other"),
+        ("hoyolab_allowed_discord_ids", IDS["other"]),
         ("hoyolab_public_key", ""),
     ],
 )
@@ -412,7 +418,7 @@ def test_missing_codes_cookies_are_no_problem_once_the_account_is_found(linked, 
 
 def test_the_link_key_opens_nothing_else(bot):
     assert bot.get("/api/editor/naming-queue").status_code == 403
-    assert bot.get("/api/editor/players/discord/id-member").status_code == 403
+    assert bot.get(f"/api/editor/players/discord/{IDS['member']}").status_code == 403
 
 
 def test_the_bot_sees_what_the_site_sees(linked, bot):
@@ -421,6 +427,18 @@ def test_the_bot_sees_what_the_site_sees(linked, bot):
     assert stranger["available"] is True and stranger["link"] is None
     assert bot.get(on_discord("nobody")).json()["available"] is False
     assert reason(bot.post(on_discord("other", "/checkin"))) == (404, "not_linked")
+
+
+@pytest.mark.parametrize("allowed", ["*", "", IDS["admin"]])
+def test_the_answer_does_not_tell_whether_an_account_exists(member, bot, db, monkeypatch, allowed):
+    monkeypatch.setattr(get_settings(), "hoyolab_allowed_discord_ids", allowed)
+    assert db.scalar(select(User).where(User.discord_id == IDS["member"])) is not None
+    assert db.scalar(select(User).where(User.discord_id == IDS["nobody"])) is None
+    has_account = bot.get(on_discord("member"))
+    has_none = bot.get(on_discord("nobody"))
+    assert (has_account.status_code, has_none.status_code) == (200, 200)
+    assert has_account.json() == has_none.json()
+    assert has_none.json()["available"] is (allowed == "*")
 
 
 def test_switches_change_one_at_a_time_and_plan_the_checkin(linked, bot, db):
@@ -558,7 +576,7 @@ def test_notices_are_handed_over_once(linked, bot, db):
     db.add(HoyolabNotice(user_id=user_id, kind="captcha", details={"feature": "checkin"}))
     db.commit()
     (notice,) = bot.get(f"{URL}/notices").json()["notices"]
-    assert notice["discordId"] == "id-member"
+    assert notice["discordId"] == IDS["member"]
     assert notice["text"].startswith("HoYoLAB asked for a captcha, so I stopped automatic")
     assert bot.get(f"{URL}/notices").json()["notices"] == [notice]
     body = {"ids": [notice["id"]]}
@@ -570,7 +588,7 @@ def test_notices_are_handed_over_once(linked, bot, db):
 def test_notices_wait_for_people_who_are_not_on_the_list(linked, bot, db, monkeypatch):
     db.add(HoyolabNotice(user_id=only_link(db).user_id, kind="captcha"))
     db.commit()
-    monkeypatch.setattr(get_settings(), "hoyolab_allowed_discord_ids", "id-other")
+    monkeypatch.setattr(get_settings(), "hoyolab_allowed_discord_ids", IDS["other"])
     assert bot.get(f"{URL}/notices").json() == {"notices": []}
     monkeypatch.setattr(get_settings(), "hoyolab_allowed_discord_ids", "*")
     assert len(bot.get(f"{URL}/notices").json()["notices"]) == 1

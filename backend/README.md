@@ -217,7 +217,13 @@ cookie is refused, so such a link can never redeem codes. It switches the daily
 check-in on and makes a member account when that Discord user has none. A link
 made on the site is never replaced (`linked_on_site`). Besides the 5 links a day
 and the 10 actions a minute per person, all links from Discord together are
-limited to 30 an hour.
+limited to 30 an hour. That is counted from `hoyolab_links`, so a restart or a
+second process changes nothing. The API also keeps its own count in memory,
+because linking again or unlinking removes the earlier row; only that part
+starts over with a restart.
+
+`{discord_id}` has to be 17 to 20 digits. The status of someone without a link
+is the same whether or not they have an account here.
 
 The Discord text and its version are in `services/hoyolab_consent.py`. The bot
 gets both as `discordLink` in the status and shows that text, so it can never

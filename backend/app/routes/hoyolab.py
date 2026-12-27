@@ -22,7 +22,7 @@ from app.services import hoyolab_discord, hoyolab_links, hoyolab_notices
 from app.services.editing import Actor, Forbidden
 from app.services.hoyolab_states import JobSource, Notify
 
-DISCORD_ID = Path(pattern=r"^[A-Za-z0-9_-]{2,40}$")
+DISCORD_ID = Path(pattern=r"^[0-9]{17,20}$")
 SCOPE_NOTE = "Only API keys with the hoyolab:link scope may ask."
 DISCORD_LINKS = "hoyolab-discord-links"
 
