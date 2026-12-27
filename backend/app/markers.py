@@ -36,6 +36,11 @@ def merged_spots(islet_map: dict[str, Any], markers: Marks) -> Marks:
     return merged
 
 
+def marked_counts(islet_map: dict[str, Any], markers: Marks | None) -> dict[str, int]:
+    types = [found["type"] for found in merged_spots(islet_map, markers or {}).values()]
+    return {"stars": types.count("star"), "chests": types.count("chest")}
+
+
 def islet_map_payload(payload: dict[str, Any], markers: Marks, show_held: bool) -> dict[str, Any]:
     islet_map = payload.get("map")
     if not islet_map:

@@ -309,6 +309,17 @@ def naming_queue(
     return editing.naming_queue(db, actor, kind, limit, offset)
 
 
+@router.get(
+    "/islet-maps",
+    description="Every public islet that has a map, with its name and how many stars and chests "
+    "are marked on it, for the picker of the map tool. Editors and admins only.",
+)
+def islet_maps(
+    actor: Actor = Depends(require_actor), db: Session = Depends(get_session)
+) -> list[dict[str, Any]]:
+    return editing.islet_maps(db, actor)
+
+
 @router.get("/entities/{key}")
 def get_entity(
     key: str, actor: Actor = Depends(require_actor), db: Session = Depends(get_session)

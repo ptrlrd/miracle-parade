@@ -30,6 +30,7 @@ from app.markers import (
     MapError,
     clean_markers,
     map_change,
+    marked_counts,
     refuse_overflow,
 )
 from app.models import VISIBILITIES, Entity, Revision, SlugHistory, Update, User
@@ -725,6 +726,20 @@ def naming_queue(
 def get_entity(session: Session, actor: Actor, key: str) -> dict[str, Any]:
     require_reader_of_queue(actor)
     return editor_entity_payload(session, actor, _load_entity(session, actor, key))
+
+
+def islet_maps(session: Session, actor: Actor) -> list[dict[str, Any]]:
+    require_reviewer(actor)
+    rows = session.scalars(
+        select(Entity)
+        .where(Entity.kind == "islet", Entity.visibility == "public", Entity.game.has_key("map"))
+        .order_by(Entity.game["zone"]["section"].astext.nulls_last(), Entity.catalog_no, Entity.key)
+    )
+    return [
+        {"id": entity.key, "name": entity.name, **marked_counts(entity.game["map"], entity.markers)}
+        for entity in rows
+        if entity.game["map"]
+    ]
 
 
 def my_edits(

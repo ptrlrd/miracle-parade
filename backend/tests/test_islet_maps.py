@@ -153,6 +153,21 @@ def test_an_editor_who_saves_a_held_spot_releases_it_and_undo_holds_it_again(ano
     assert "neighbor-1" not in spots(anon)
 
 
+def test_the_picker_lists_mapped_islets_with_fresh_counts_for_editors_only(
+    anon, login, make_bot, mapped
+):
+    editor = login("editor")
+    mark(editor, {STAR: SPOT, CHEST: {**SPOT, "type": "chest"}})
+    assert editor.get("/api/editor/islet-maps").json() == [
+        {"id": KEY, "name": {"eng": "Orchard Islet"}, "stars": 1, "chests": 1}
+    ]
+    mark(editor, {STAR: None})
+    assert editor.get("/api/editor/islet-maps").json()[0]["stars"] == 0
+    assert anon.get("/api/editor/islet-maps").status_code == 401
+    for reader in (login("member"), make_bot("admin", scopes=["queue:read"])):
+        assert reader.get("/api/editor/islet-maps").status_code == 403
+
+
 def test_the_question_box_never_reads_map_data(db, mapped):
     found = retrieval.retrieve(db, "orchard islet", "eng", 12)
     text = " ".join(chunk.text for chunk, *_ in found)
