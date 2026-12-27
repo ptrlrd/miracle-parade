@@ -6,6 +6,20 @@
       {
         "date": "2026-12-26",
         "title": {
+          "eng": "Daily task lists link each task to the page that helps with it and say how to show something off, the Bazaar Jelly and Hat-Trick Magic Ticket pages list where to earn them, Miracle Feast pages list the dishes that can turn into each one, and Vignettes show what their pieces cost"
+        },
+        "href": "/dailies#show-off"
+      },
+      {
+        "date": "2026-12-26",
+        "title": {
+          "eng": "Ore pages say which deposit to break, craftable furniture says which shop sells it too, Msafiri's page shows furniture that counts for his natural-fiber request, and shop, pool, planet, currency, furniture set and item pages open with their main facts"
+        },
+        "href": "/gallery/goldflux-ore"
+      },
+      {
+        "date": "2026-12-26",
+        "title": {
           "eng": "44 islet pages have a map of the ground and water, with where you meet the Neighbor and help for the puzzle where we know it"
         },
         "href": "/islets/orchard-islet#map"
