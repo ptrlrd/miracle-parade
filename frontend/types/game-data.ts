@@ -478,6 +478,7 @@ export interface IsletMap {
   levels: number;
   features: MapFeature[];
   landmarks: IsletLandmark[];
+  puzzleHelp?: Localized;
 }
 
 export interface IsletMapUp {

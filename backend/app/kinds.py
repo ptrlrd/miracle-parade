@@ -528,7 +528,8 @@ _map_record = record(
             )
         ),
         "spots": lambda value: value,
-    }
+    },
+    {"puzzleHelp": localized},
 )
 
 

@@ -2552,13 +2552,15 @@ export async function EntityView({ entity }: { entity: Entity }) {
           });
         }
       }
-      const steps = puzzleSteps(entity.notes ?? {}, locale as Locale);
+      const written = puzzleSteps(entity.notes ?? {}, locale as Locale)?.body;
+      const help = written ? entity.notes : entity.map?.puzzleHelp;
+      const steps = written || localize(help, locale).trim();
       const map = isletMapSection({
         entity,
         name: (spoken) => localize(entity.name, spoken),
         neighbor,
         crops: await resolveRefs(uniqueRefs(entity.map?.landmarks ?? [])),
-        steps: steps?.body ? asWritten(entity.notes, <Markdown>{steps.body}</Markdown>) : null,
+        steps: steps ? asWritten(help, <Markdown>{steps}</Markdown>) : null,
         say,
         locale: locale as Locale,
       });

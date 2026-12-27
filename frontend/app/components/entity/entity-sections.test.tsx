@@ -800,6 +800,43 @@ describe("the map on an islet page", () => {
     expect(text(<div dangerouslySetInnerHTML={{ __html: page.replace(/<details.*?<\/details>/, "") }} />)).not.toMatch(/puzzle/i);
   });
 
+  it("calls every puzzle spot by the same plain name, whatever its note says", async () => {
+    const notes = ["Empty plot for the last fruit", "Flower spot by the sentinel"];
+    const marks = notes.map((note, at) => ({ ...puzzle, id: `puzzle-${at + 1}`, z: at, sure: at === 0, note: { eng: note } }));
+    const over = { ...islet, spots: [...marks, star] };
+    const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...over } as unknown as Entity }));
+    const view = all.find((node) => kindOf(node) === "IsletMapView")!;
+    const labels = (view.props.puzzleSpots as unknown as { label: string }[]).map(({ label }) => label);
+    expect(labels.toSorted()).toEqual(["Puzzle spot", "Puzzle spot, not confirmed yet"]);
+    const names = (view.props.puzzleSpots as unknown as { row: ReactNode }[]).map(({ row }) => html(row).match(/<p[^>]*>(.*?)<\/p>/)?.[1]);
+    expect(names).toEqual(["Puzzle spot", "Puzzle spot"]);
+    expect(text(view.props.legend)).not.toMatch(/puzzle|plot|flower|fruit spot/i);
+    const outside = (await markup(over)).replace(/<details.*?<\/details>/, "");
+    for (const note of notes) expect(outside).not.toContain(note);
+    expect(outside).not.toMatch(/puzzle/i);
+  });
+
+  it("puts imported puzzle help behind the control, and lets the written steps win", async () => {
+    const helped = { map: { ...map, puzzleHelp: { eng: "Move the red piece." } }, spots: [star] };
+    const page = await markup(helped);
+    expect(page).toMatch(/<details id="islet-puzzle"(?:(?!<\/details>).)*Move the red piece\./);
+    expect(page.match(/Move the red piece/g)).toHaveLength(1);
+    expect(page).not.toMatch(/<details[^>]* open/);
+    expect((await titles({ ...helped, spots: [] }))[0]).toBe("Map of Orchard Islet");
+    const written = await markup({ ...helped, notes });
+    expect(written).toContain("Plant the last fruit.");
+    expect(written).not.toContain("Move the red piece");
+  });
+
+  it("marks each unconfirmed star in its row and its name, with its own note", async () => {
+    const stars = ["By the fence", "On the plaza"].map((note, at) => ({ id: `star-${at + 1}`, type: "star", x: at, z: -at, sure: false, note: { eng: note } }));
+    const page = await markup({ spots: stars });
+    expect(page.match(/aria-label="\d\. Wandering Star, not confirmed yet"/g)).toHaveLength(2);
+    expect(page.match(/Not confirmed yet/g)).toHaveLength(2);
+    expect(page).toContain("By the fence");
+    expect(page).toContain("On the plaza");
+  });
+
   it("names the place when a spot has no note, and lists what is known about it", async () => {
     const page = await markup({ spots: [star] });
     expect(page).toContain("Upper left of the map");

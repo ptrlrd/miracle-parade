@@ -111,6 +111,40 @@ def test_an_import_fills_the_map_and_the_public_api_serves_it_without_held_spots
     assert islet["spots"][0]["note"] == {"eng": "Empty plot"}
 
 
+def test_the_puzzle_help_and_an_unconfirmed_star_come_with_the_map(anon, mapped, db):
+    help_text = {"eng": "Plant the last fruit."}
+    star = {**SPOT, "sure": False, "note": {"eng": "Behind the big tree"}}
+    import_data(db, fact_file(puzzleHelp=help_text, spots={"star-1": star}))
+    db.commit()
+    islet = anon.get("/v1/islet/orchard-islet").json()
+    assert islet["map"]["puzzleHelp"] == help_text
+    assert islet["spots"] == [{"id": "star-1", **star}]
+    found = retrieval.retrieve(db, "orchard islet last fruit", "eng", 12)
+    assert "Plant the last" not in " ".join(chunk.text for chunk, *_ in found)
+    import_data(db, fact_file())
+    db.commit()
+    assert "puzzleHelp" not in anon.get("/v1/islet/orchard-islet").json()["map"]
+
+
+@pytest.mark.parametrize("wrong", ["Plant it", {"xxx": "Plant it"}, {"eng": 5}, {}])
+def test_puzzle_help_that_is_not_text_by_language_is_refused(db, mapped, wrong):
+    with pytest.raises(ImportError_, match="puzzleHelp"):
+        import_data(db, fact_file(puzzleHelp=wrong))
+
+
+def test_an_editor_confirms_and_nudges_an_imported_star(anon, login, mapped, db):
+    star = {**SPOT, "sure": False, "note": {"eng": "Behind the big tree"}}
+    import_data(db, fact_file(spots={"star-1": star}))
+    db.commit()
+    editor = login("editor")
+    assert editor.get("/api/editor/islet-maps").json()[0]["stars"] == 1
+    settled = {**star, "x": 1.5, "sure": True}
+    assert mark(editor, {"star-1": settled}).status_code == 201
+    import_data(db, fact_file(spots={"star-1": {**star, "z": 0}}))
+    db.commit()
+    assert spots(anon)["star-1"] == settled
+
+
 def test_an_islet_without_a_map_carries_no_map_keys(anon, mapped):
     bare = anon.get("/v1/islet/bare-islet").json()
     assert not {"map", "mapUp", "spots", "markers"} & bare.keys()
