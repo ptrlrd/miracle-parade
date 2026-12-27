@@ -34,12 +34,12 @@ function PlaceLine({ found, entities }: { found: Whereabouts; entities: WhereEnt
   return <Names list={[...found.places, ...found.planets]} entities={entities} />;
 }
 
-export function ShowOnMap({ href }: { href: string }) {
+export function ShowOnMap({ href, label }: { href: string; label?: string }) {
   const t = useTranslations("where");
   return (
     <Link href={href} className="link inline-flex min-h-11 items-center gap-1.5 text-small font-extrabold">
       <MapPin aria-hidden className="size-4 flex-none" strokeWidth={2.4} />
-      {t("showMap")}
+      {label ?? t("showMap")}
     </Link>
   );
 }

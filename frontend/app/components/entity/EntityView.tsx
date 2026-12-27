@@ -131,6 +131,7 @@ import { GiftRows } from "./GiftRows";
 import { NeighborCard } from "./NeighborCard";
 import { VignetteFits } from "./VignetteFits";
 import { WhatToMake } from "./WhatToMake";
+import { isletMapSection, puzzleSteps } from "@/app/components/islet-map/islet-map-section";
 import { seasonSentence } from "./season-sentence";
 import { YearStrip } from "./YearStrip";
 import { creatureSketches, sameShadow, shadowGroup, whileThere } from "@/lib/creature-index";
@@ -217,6 +218,12 @@ interface Section {
   tone: LeafTone;
   body: ReactNode;
   beside?: string;
+}
+
+const ISLET_MAP = "map";
+
+function uniqueRefs(landmarks: readonly { entity?: EntityRef }[]): EntityRef[] {
+  return [...new Map(landmarks.flatMap(({ entity }) => (entity ? [[entity.id, entity] as const] : []))).values()];
 }
 
 const STARTING_PLANET_ROW = "Starting planet";
@@ -2231,7 +2238,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
         );
       }
       if (entity.zone && zoneEntry && entity.type !== "encounter") {
-        leadBlock = <ShowOnMap href={isletMapHref(entity.zone.section, entity.slug)} />;
+        leadBlock = (
+          <ShowOnMap
+            href={isletMapHref(entity.zone.section, entity.slug)}
+            label={say("isletMap.onStarsea").t("isletMap.onStarsea")}
+          />
+        );
       }
       groups = [
         {
@@ -2326,6 +2338,21 @@ export async function EntityView({ entity }: { entity: Entity }) {
             body: <WhatToMake rows={makes} voice={say("detail.makeGives")} />,
           });
         }
+      }
+      const steps = puzzleSteps(entity.notes ?? {}, locale as Locale);
+      const map = isletMapSection({
+        entity,
+        name: (spoken) => localize(entity.name, spoken),
+        neighbor,
+        crops: await resolveRefs(uniqueRefs(entity.map?.landmarks ?? [])),
+        steps: steps?.body ? asWritten(entity.notes, <Markdown>{steps.body}</Markdown>) : null,
+        say,
+        locale: locale as Locale,
+      });
+      if (map) {
+        const { hasAnswers, title, jump, body } = map;
+        const place = hasAnswers ? 0 : neighbor ? 1 : sections.length;
+        sections.splice(place, 0, { id: ISLET_MAP, title, jump, tone: "gallery", body });
       }
       break;
     }
@@ -3622,6 +3649,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
   }
   if (notes) {
     const written = splitSections(notes);
+    const inTheMap = sections.some((section) => section.id === ISLET_MAP)
+      ? puzzleSteps(entity.notes ?? {}, locale as Locale)?.id
+      : undefined;
     if (written.intro) {
       sections.push({
         id: "notes",
@@ -3631,7 +3661,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       });
     }
     const taken = new Set(sections.map((section) => section.id));
-    for (const section of written.sections.filter((each) => each.body)) {
+    for (const section of written.sections.filter((each) => each.body && each.id !== inTheMap)) {
       let id = section.id;
       for (let n = 2; taken.has(id); n++) id = `${section.id}-${n}`;
       taken.add(id);
@@ -3815,7 +3845,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         {bannerArt && <BannerArt src={entity.icon!} alt={name} priority className="mt-5" />}
         {gameLead && <div className="pt-5 sm:pt-6">{gameLead}</div>}
         {leadBlock && <div className="pt-5 sm:pt-6">{leadBlock}</div>}
-        {sections.length >= 3 && (
+        {(sections.length >= 3 || (sections.length > 1 && sections.some(({ id }) => id === ISLET_MAP))) && (
           <OnThisPage
             items={sections.map(({ id, title, jump }) => ({ id, title: jump ?? title }))}
             phoneItem={hasDetails && entity.kind !== "neighbor" ? { id: "details", title: s.details } : undefined}

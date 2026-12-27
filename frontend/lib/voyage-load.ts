@@ -1,5 +1,6 @@
 import type {
   VoyageEncounter,
+  VoyageIslet,
   VoyageThing,
   VoyageZone,
 } from "@/app/components/tools/VoyageGuide";
@@ -109,9 +110,9 @@ export async function loadVoyage(locale: Locale): Promise<VoyageData> {
       : { name: localize(item.name, locale) };
   };
 
-  const pageHref = (row: Row): string | undefined => {
+  const ownPage = (row: Row): Pick<VoyageIslet, "href" | "mapped"> => {
     const page = isletPage(isletPages, english(row.islet));
-    return page ? entityHref(page) : undefined;
+    return page ? { href: entityHref(page), ...(page.map ? { mapped: true } : {}) } : {};
   };
   const skills = companions?.sections[0];
   const helpers = (kind: string): VoyageZone["islets"][number]["companions"] => {
@@ -139,7 +140,7 @@ export async function loadVoyage(locale: Locale): Promise<VoyageData> {
       map: ZONE_MAP[section.id] ?? null,
       islets: section.rows.map((row) => ({
         name: read(row.islet),
-        href: pageHref(row),
+        ...ownPage(row),
         kind: read(row.kind),
         kindKey: english(row.kind),
         id: typeof row.id === "number" ? row.id : null,

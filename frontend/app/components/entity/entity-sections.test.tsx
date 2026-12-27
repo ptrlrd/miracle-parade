@@ -40,6 +40,7 @@ vi.mock("@/i18n/navigation", () => ({
   useRouter: () => ({}),
   usePathname: () => "/",
 }));
+vi.mock("@/app/components/shell/PageMessages", () => ({ PageMessages: ({ children }: { children: ReactNode }) => <>{children}</> }));
 vi.mock("./HoverCard", () => ({ HoverCard: ({ children }: { children: ReactNode }) => <>{children}</> }));
 vi.mock("@/lib/api", async (original) => ({
   ...(await original<typeof import("@/lib/api")>()),
@@ -734,6 +735,108 @@ describe("sections of an entry page", () => {
     ];
     const { sections } = await page(seeds);
     expect(sections[0].body).toContain("Goal count 1");
+  });
+});
+
+describe("the map on an islet page", () => {
+  const map = {
+    version: 1,
+    art: { light: "islet-maps/v1/light/orchard-islet.svg", dark: "islet-maps/v1/dark/orchard-islet.svg" },
+    size: { w: 320, h: 320 },
+    world: { minX: -10, maxX: 10, minZ: -10, maxZ: 10 },
+    pixelsPerUnit: 16,
+    surfaces: ["ground", "water"],
+    floors: ["path"],
+    levels: 3,
+    features: ["waterfall"],
+    landmarks: [
+      { type: "sentinel", x: 2, z: 2 },
+      { type: "sentinel", x: 2.2, z: 2 },
+      { type: "crop", x: 3, z: 3, entity: { kind: "crop", id: "crop.dragon-fruit" } },
+    ],
+  };
+  const pim = { id: "neighbor.pim", slug: "pim", kind: "neighbor", name: { eng: "Pim" }, description: {}, lovedGifts: [], birthday: { value: null } };
+  const fruit = { id: "crop.dragon-fruit", slug: "dragon-fruit", kind: "crop", name: { eng: "Dragon Fruit", deu: "Drachenfrucht" } };
+  const fish = { id: "critter.carp", slug: "carp", kind: "critter", category: "fish", name: { eng: "Carp" }, description: {}, spawn: [], sellPrice: { value: 5 }, rarity: { value: 1 } };
+  const islet = {
+    id: "islet.orchard-islet", slug: "orchard-islet", kind: "islet", name: { eng: "Orchard Islet", deu: "Obstgarteninsel" }, type: "crop",
+    unlock: { value: null }, creatures: [{ kind: "critter", id: "critter.carp" }], specialties: [], notes: {}, map, spots: [],
+    mapUp: { game: { degrees: 0, confirmed: false }, value: { degrees: 0, confirmed: false } },
+  } as unknown as Partial<Entity>;
+  const puzzle = { id: "puzzle-1", type: "puzzle", x: -5, z: -5, sure: true, note: { eng: "Empty plot" } };
+  const star = { id: "m0123456789", type: "star", x: -8, z: 8, sure: false, tiers: [2, 3], seenOn: "2026-12-26" };
+  const notes = { eng: "Bring a rod.\n\n## Islet puzzle\n\nPlant the last fruit." };
+  const titles = async (over: object) => (await page({ ...islet, ...over } as Partial<Entity>)).sections.map(({ title }) => title);
+  const markup = async (over: object) => {
+    const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...islet, ...over } as unknown as Entity }));
+    return html(all.filter((node) => node.type === "section").map((node, at) => <div key={at}>{(node.props.children as unknown as ReactNode[])[1]}</div>));
+  };
+
+  beforeEach(() => {
+    world.entities = [pim, fruit, fish];
+    world.mentions = [];
+    world.account = "signedOut";
+  });
+
+  it("comes first with an answer, after the Neighbor on an encounter, and last with terrain only", async () => {
+    expect(await titles({ spots: [star] })).toEqual(["Map of Orchard Islet", "Featured creatures"]);
+    expect(await titles({ notes })).toEqual(["Map of Orchard Islet", "Featured creatures", "Notes"]);
+    expect(await titles({ type: "encounter", neighbor: { kind: "neighbor", id: "neighbor.pim" }, creatures: [] })).toEqual(["Meet Pim", "Map of Orchard Islet"]);
+    expect(await titles({})).toEqual(["Featured creatures", "Map of Orchard Islet"]);
+  });
+
+  it("is not there at all for an islet without a map, and the puzzle note then stays a section", async () => {
+    expect(await titles({ map: undefined, spots: undefined, notes })).toEqual(["Featured creatures", "Notes", "Islet puzzle"]);
+  });
+
+  it("keeps the puzzle spot off the map and out of the count until the help is opened", async () => {
+    const page = await markup({ spots: [star, puzzle], notes });
+    expect(page.match(/data-spot="/g)).toHaveLength(1);
+    expect(page).toContain('data-spot="m0123456789"');
+    expect(page.match(/Plant the last fruit\./g)).toHaveLength(1);
+    expect(page).toMatch(/<details id="islet-puzzle"[^>]*>(?:(?!<\/details>).)*Plant the last fruit(?:(?!<\/details>).)*Empty plot/);
+    expect(page).not.toMatch(/<details[^>]* open/);
+    expect(page).not.toContain('aria-label="1. ');
+    expect(text(<div dangerouslySetInnerHTML={{ __html: page.replace(/<details.*?<\/details>/, "") }} />)).not.toMatch(/puzzle/i);
+  });
+
+  it("names the place when a spot has no note, and lists what is known about it", async () => {
+    const page = await markup({ spots: [star] });
+    expect(page).toContain("Upper left of the map");
+    expect(page).toContain("Tier 2 and Tier 3 · Seen on December 26, 2026 · Not confirmed yet");
+    expect(page).toContain('aria-label="Wandering Star, not confirmed yet"');
+    expect(page).toContain('href="#spot-m0123456789"');
+  });
+
+  it("links the Neighbor from the place where you meet them", async () => {
+    const page = await markup({
+      type: "encounter", neighbor: { kind: "neighbor", id: "neighbor.pim" },
+      spots: [{ id: "neighbor-1", type: "neighbor", x: 0, z: 0, sure: true }],
+    });
+    expect(page).toContain('Where you meet <a href="/neighbors/pim">Pim</a>');
+    expect(page).toContain('aria-label="Where you meet Pim"');
+    expect(page).toContain("Middle of the map");
+  });
+
+  it("lists only what the map has, with how many, and warns while its direction is not confirmed", async () => {
+    const page = await markup({});
+    const words = text(<div dangerouslySetInnerHTML={{ __html: page }} />);
+    expect(words).toMatch(/On this map Low to high ground Step up or down Paved floor Fresh water Waterfall Fabled Forest Sentinel ×2 Dragon Fruit/);
+    expect(words).not.toMatch(/Deep sea|Building|Show puzzle help|Mark spots/);
+    expect(words).toContain("This map may be turned");
+    const settled = await markup({ mapUp: { game: null, value: { degrees: 90, confirmed: true } } });
+    expect(settled).not.toContain("This map may be turned");
+    expect(settled).toContain("rotate(90deg)");
+  });
+
+  it("falls back to English for whole sentences and keeps the names the game has", async () => {
+    world.locale = "deu";
+    const german = await markup({ spots: [star] });
+    expect(german).toContain("Drachenfrucht");
+    expect(german).toContain("Legendenwald-Wächter");
+    expect(german).toContain("Map of Orchard Islet, seen from above");
+    expect(german).not.toContain("Map of Obstgarteninsel");
+    world.locale = "eng";
   });
 });
 

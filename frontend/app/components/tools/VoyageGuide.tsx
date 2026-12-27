@@ -14,6 +14,7 @@ import {
   Fish,
   Gamepad2,
   Gem,
+  MapPin,
   Shell,
   Sprout,
   Trees,
@@ -33,6 +34,7 @@ import {
 } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { TierInfoButton, TierInfoProvider } from "@/app/components/tools/VoyageTierInfo";
+import { Hyphenated } from "@/app/components/ui/Hyphenated";
 import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
 import { VOYAGE_ART_URL } from "@/lib/site";
@@ -58,6 +60,7 @@ export interface VoyageThing {
 export interface VoyageIslet {
   name: string;
   href?: string;
+  mapped?: boolean;
   kind: string;
   kindKey: string;
   id: number | null;
@@ -131,7 +134,9 @@ function CreatureTile({ creature }: { creature: VoyageThing }) {
   const body = (
     <>
       <IconTile entity={creature.art} size="fill" className="mb-1" />
-      <span className="line-clamp-3 [overflow-wrap:normal] hyphens-none">{creature.name}</span>
+      <span className="block hyphens-auto [overflow-wrap:anywhere]">
+        <Hyphenated>{creature.name}</Hyphenated>
+      </span>
     </>
   );
   return creature.href ? (
@@ -242,6 +247,15 @@ function Islet({
           <p className="text-small text-muted">
             {islet.kind} · {islet.unlock}
           </p>
+          {islet.href && islet.mapped && (
+            <Link
+              href={`${islet.href}#map`}
+              className="link inline-flex min-h-11 items-center gap-1.5 text-small font-extrabold"
+            >
+              <MapPin aria-hidden className="size-4 flex-none" strokeWidth={2.4} />
+              {t("isletMap")}
+            </Link>
+          )}
         </div>
         {islet.tiers.length > 0 && (
           <Part
@@ -899,7 +913,6 @@ export function VoyageGuide({
   }
 
   useEffect(() => {
-    if (!simple) return;
     const restore = () => {
     const params = new URLSearchParams(window.location.search);
     const wantedZone = zones.find((entry) => entry.id === params.get("zone"));
@@ -919,7 +932,7 @@ export function VoyageGuide({
     };
     const frame = window.requestAnimationFrame(restore);
     return () => window.cancelAnimationFrame(frame);
-  }, [simple, zones, items]);
+  }, [zones, items]);
 
   useEffect(() => {
     if (!simple) return;
@@ -946,7 +959,7 @@ export function VoyageGuide({
     setZoneId(next);
     setKind(null);
     setPicked(shownFirst?.name ?? null);
-    if (simple) remember(next, islet);
+    remember(next, islet);
   }
 
   function showIslet(next: string, islet: VoyageIslet) {
@@ -963,7 +976,7 @@ export function VoyageGuide({
 
   function pick(name: string) {
     setPicked(name);
-    if (simple) remember(zone.id, zone.islets.find((islet) => islet.name === name));
+    remember(zone.id, zone.islets.find((islet) => islet.name === name));
     if (window.matchMedia(WIDE).matches) return;
     window.requestAnimationFrame(() => {
       const box = detail.current?.getBoundingClientRect();
