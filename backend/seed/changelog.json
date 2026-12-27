@@ -6,6 +6,13 @@
       {
         "date": "2026-12-27",
         "title": {
+          "eng": "Garden Islet's three puzzle spots are on its map, and the puzzle help on islet maps says when it also shows Wandering Stars"
+        },
+        "href": "/islets/garden-islet#map"
+      },
+      {
+        "date": "2026-12-27",
+        "title": {
           "eng": "Islet maps use the game's own pictures for Wandering Stars, the Neighbor you meet, sentinels, aquariums, seashells and the waterwheel"
         },
         "href": "/islets/claypot-islet#map"

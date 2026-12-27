@@ -5990,6 +5990,7 @@
       "lower": "a little lower down"
     },
     "showHelp": "Show puzzle help (spoilers)",
+    "showHelpStars": "Show puzzle help and Wandering Stars (spoilers)",
     "hideHelp": "Hide puzzle help",
     "helpShown": "Puzzle spots are now on the map.",
     "helpShownMore": "More spots are now on the map.",
