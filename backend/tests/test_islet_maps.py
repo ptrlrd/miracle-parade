@@ -145,6 +145,29 @@ def test_an_editor_confirms_and_nudges_an_imported_star(anon, login, mapped, db)
     assert spots(anon)["star-1"] == settled
 
 
+def test_a_star_that_gives_the_puzzle_away_says_so_until_an_editor_turns_that_off(
+    anon, login, mapped, db
+):
+    star = {**SPOT, "sure": False, "spoiler": True}
+    import_data(db, fact_file(spots={"star-1": star, "star-2": SPOT}))
+    db.commit()
+    assert spots(anon) == {"star-1": star, "star-2": SPOT}
+    editor = login("editor")
+    assert spots(editor, URL)["star-1"]["spoiler"] is True
+    assert mark(editor, {"star-1": {**SPOT, "x": 2}}).status_code == 201
+    assert spots(anon)["star-1"] == {**SPOT, "x": 2, "spoiler": True}
+    assert mark(editor, {"star-1": {**SPOT, "x": 2, "spoiler": False}}).status_code == 201
+    assert spots(anon)["star-1"]["spoiler"] is False
+    assert mark(editor, {STAR: {**SPOT, "spoiler": True}}).status_code == 201
+    assert spots(anon)[STAR]["spoiler"] is True
+
+
+@pytest.mark.parametrize("wrong", ["yes", 1, {"eng": "yes"}])
+def test_an_import_takes_only_true_or_false_for_a_spoiler(db, mapped, wrong):
+    with pytest.raises(ImportError_, match="spoiler"):
+        import_data(db, fact_file(spots={"star-1": {**SPOT, "spoiler": wrong}}))
+
+
 def test_an_islet_without_a_map_carries_no_map_keys(anon, mapped):
     bare = anon.get("/v1/islet/bare-islet").json()
     assert not {"map", "mapUp", "spots", "markers"} & bare.keys()
@@ -368,6 +391,8 @@ def bad(**changes) -> dict:
         (STAR, bad(x="1")),
         (STAR, bad(x=True)),
         (STAR, bad(sure="yes")),
+        (STAR, bad(spoiler="yes")),
+        (STAR, bad(spoiler=1)),
         (STAR, {"type": "star", "x": 1, "z": 1}),
         (STAR, bad(note={"eng": "x" * 201})),
         (STAR, bad(note={"xxx": "Here"})),

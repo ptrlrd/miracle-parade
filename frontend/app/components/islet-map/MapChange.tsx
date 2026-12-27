@@ -63,6 +63,7 @@ function SpotValue({ islet, marker }: { islet: string; marker: IsletMarker }) {
     marker.seenOn &&
       t("seenOn", { date: format.dateTime(new Date(`${marker.seenOn}T00:00:00Z`), { dateStyle: "long", timeZone: "UTC" }) }),
     !marker.sure && t("notConfirmed"),
+    marker.spoiler && tm("spoiler"),
   ];
   return <>{parts.filter(Boolean).join(", ")}</>;
 }

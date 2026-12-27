@@ -43,7 +43,7 @@ export function newSpotId(random: (bytes: Uint8Array<ArrayBuffer>) => Uint8Array
 }
 
 export function markerOf(spot: IsletMarker): IsletMarker {
-  const { type, x, z, sure, note, tiers, seenOn } = spot;
+  const { type, x, z, sure, note, tiers, seenOn, spoiler } = spot;
   const written = Object.fromEntries(Object.entries(note ?? {}).filter(([, text]) => text));
   return {
     type,
@@ -53,13 +53,14 @@ export function markerOf(spot: IsletMarker): IsletMarker {
     ...(Object.keys(written).length > 0 ? { note: written as IsletMarker["note"] } : {}),
     ...(tiers?.length ? { tiers: [...tiers].sort() } : {}),
     ...(seenOn ? { seenOn } : {}),
+    ...(spoiler === undefined ? {} : { spoiler }),
   };
 }
 
 export function sameMark(a: IsletMarker, b: IsletMarker): boolean {
   const flat = (spot: IsletMarker) => {
     const { note, ...rest } = markerOf(spot);
-    return JSON.stringify([rest, Object.entries(note ?? {}).sort()]);
+    return JSON.stringify([{ ...rest, spoiler: spot.spoiler === true }, Object.entries(note ?? {}).sort()]);
   };
   return flat(a) === flat(b);
 }

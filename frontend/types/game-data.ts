@@ -494,6 +494,7 @@ export interface IsletMarker {
   note?: Localized;
   tiers?: (1 | 2 | 3)[];
   seenOn?: string;
+  spoiler?: boolean;
 }
 
 export interface IsletSpot extends IsletMarker {

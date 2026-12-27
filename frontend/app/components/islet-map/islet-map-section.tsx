@@ -5,7 +5,7 @@ import { PageMessages } from "@/app/components/shell/PageMessages";
 import { GuideImage } from "@/app/components/ui/GuideImage";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import type { Voice, Voices } from "@/i18n/voices";
-import { PUZZLE_ID, orderedSpots, positionOf, shareOf, shownWidth, spreadShares, turnedSize } from "@/lib/islet-map";
+import { PUZZLE_ID, needsHelp, orderedSpots, positionOf, shareOf, shownWidth, spreadShares, turnedSize } from "@/lib/islet-map";
 import { splitSections, type MarkdownSection } from "@/lib/markdown";
 import { inEnglish, localize } from "@/lib/localize";
 import { CDN_URL } from "@/lib/site";
@@ -190,6 +190,7 @@ function shownSpot(
     id: spot.id,
     type: spot.type,
     sure: spot.sure,
+    spoiler: spot.spoiler === true,
     at: shareOf(map, degrees, spot),
     label,
     row: (
@@ -246,8 +247,8 @@ export function isletMapSection({
   const spots = orderedSpots(map, degrees, entity.spots ?? []).map((spot) =>
     shownSpot(spot, map, degrees, neighbor, say, locale),
   );
-  const open = spots.filter((spot) => spot.type !== "puzzle");
-  const puzzles = spots.filter((spot) => spot.type === "puzzle");
+  const open = spots.filter((spot) => !needsHelp(spot));
+  const inHelp = spots.filter(needsHelp);
   const badges = map.landmarks.filter((landmark) => landmark.type !== "crop");
   const shares = spreadShares(map, degrees, badges);
   const landmarks = badges.map((badge, at): ShownLandmark => ({
@@ -263,7 +264,7 @@ export function isletMapSection({
   return {
     title: named("title"),
     jump: plain("jump"),
-    hasAnswers: Boolean(steps) || puzzles.length > 0 || spots.some(({ type }) => type === "star" || type === "chest"),
+    hasAnswers: Boolean(steps) || inHelp.length > 0 || open.some(({ type }) => type === "star" || type === "chest"),
     body: (
       <>
         <IsletMapView
@@ -277,7 +278,7 @@ export function isletMapSection({
             failed: plain("failed"),
             show: plain("showHelp"),
             hide: plain("hideHelp"),
-            revealed: plain("helpShown"),
+            revealed: plain(inHelp.some(({ spoiler }) => spoiler) ? "helpShownMore" : "helpShown"),
           }}
           landmarks={landmarks}
           dots={{
@@ -285,7 +286,7 @@ export function isletMapSection({
             at: map.landmarks.filter(({ type }) => type === "crop").map((place) => shareOf(map, degrees, place)),
           }}
           spots={open}
-          puzzleSpots={puzzles}
+          helpSpots={inHelp}
           steps={steps}
           below={
             <>
@@ -297,7 +298,7 @@ export function isletMapSection({
           }
           legend={<Legend map={map} crops={crops} say={say} locale={locale} />}
         />
-        {(steps || puzzles.length > 0) && <OpenOnHash />}
+        {(steps || inHelp.length > 0) && <OpenOnHash />}
       </>
     ),
   };

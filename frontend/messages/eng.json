@@ -5978,6 +5978,7 @@
     "showHelp": "Show puzzle help (spoilers)",
     "hideHelp": "Hide puzzle help",
     "helpShown": "Puzzle spots are now on the map.",
+    "helpShownMore": "More spots are now on the map.",
     "legend": {
       "title": "On this map",
       "ground": "Low to high ground",
@@ -6048,6 +6049,7 @@
       "less": "Back",
       "tiers": "Which tiers?",
       "unsure": "I'm not sure about this spot",
+      "spoiler": "Only shown with puzzle help",
       "seenOn": "Seen on",
       "turn": "Turn the map",
       "turnLeft": "Turn left",

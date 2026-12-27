@@ -415,7 +415,8 @@ def list_entities(
     "and whether that is `confirmed`. Each of `spots` has an `id`, a `type` (`star`, `chest`, "
     "`puzzle` or `neighbor`), `x`, `z` and `sure`, which is false when nobody has confirmed it. It "
     "may have a `note` in several languages, the `tiers` it was seen on (left out when that is "
-    "not recorded), the day it was `seenOn` and a `picture`, also a path on the CDN.",
+    "not recorded), the day it was `seenOn` and a `picture`, also a path on the CDN. `spoiler` is "
+    "true when the place gives away the answer to the puzzle there, so ask before showing it.",
 )
 def get_entity(
     kind: str,

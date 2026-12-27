@@ -10,16 +10,18 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "@/lib/cn";
-import { PUZZLE_ID, spotTargets, turnedSize, type Share } from "@/lib/islet-map";
+import { PUZZLE_ID, besidePuzzles, spotTargets, turnedSize, type Share } from "@/lib/islet-map";
 import { clipPath } from "@/lib/voyage-hit";
 import type { IsletMap, LandmarkType, SpotType } from "@/types/game-data";
 import { MapArt } from "./MapArt";
 import { LandmarkBadge, SpotSymbol } from "./symbols";
+import { useHelpOpen } from "./use-help-open";
 
 export interface ShownSpot {
   id: string;
   type: SpotType;
   sure: boolean;
+  spoiler: boolean;
   at: Share;
   label: string;
   row: ReactNode;
@@ -71,7 +73,7 @@ export function IsletMapView({
   landmarks,
   dots,
   spots,
-  puzzleSpots,
+  helpSpots,
   steps,
   below,
   legend,
@@ -84,7 +86,7 @@ export function IsletMapView({
   landmarks: readonly ShownLandmark[];
   dots: MapDots;
   spots: readonly ShownSpot[];
-  puzzleSpots: readonly ShownSpot[];
+  helpSpots: readonly ShownSpot[];
   steps: ReactNode;
   below: ReactNode;
   legend: ReactNode;
@@ -93,7 +95,7 @@ export function IsletMapView({
   const help = useRef<HTMLDetailsElement>(null);
   const [drawn, setDrawn] = useState(width);
   const [failed, setFailed] = useState(false);
-  const [revealed, setRevealed] = useState(false);
+  const revealed = useHelpOpen(help);
   const [selected, setSelected] = useState<string | null>(null);
   const fail = useCallback(() => setFailed(true), []);
   const turned = turnedSize({ size }, degrees);
@@ -109,16 +111,7 @@ export function IsletMapView({
     return () => observer.disconnect();
   }, [width]);
 
-  useLayoutEffect(() => {
-    const element = help.current;
-    if (!element) return;
-    const read = () => setRevealed(element.open);
-    read();
-    element.addEventListener("toggle", read);
-    return () => element.removeEventListener("toggle", read);
-  }, []);
-
-  const shown = revealed ? [...spots, ...puzzleSpots] : spots;
+  const shown = revealed ? [...spots, ...besidePuzzles(helpSpots, drawn, drawn / ratio)] : spots;
   const numbered = shown.length > 1;
   const targets = spotTargets(shown, drawn, drawn / ratio);
 
@@ -245,7 +238,7 @@ export function IsletMapView({
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           {spots.length > 0 && rows(spots, 0)}
-          {(steps || puzzleSpots.length > 0) && (
+          {(steps || helpSpots.length > 0) && (
             <details ref={help} id={PUZZLE_ID} className="group/help scroll-mt-32">
               <summary className="link inline-flex min-h-11 cursor-pointer items-center font-extrabold">
                 <span className="group-open/help:hidden">{words.show}</span>
@@ -253,11 +246,11 @@ export function IsletMapView({
               </summary>
               <div className="flex flex-col gap-3 pt-1">
                 {steps}
-                {puzzleSpots.length > 0 && rows(puzzleSpots, spots.length)}
+                {helpSpots.length > 0 && rows(helpSpots, spots.length)}
               </div>
             </details>
           )}
-          {puzzleSpots.length > 0 && (
+          {helpSpots.length > 0 && (
             <p role="status" className="sr-only">
               {revealed ? words.revealed : ""}
             </p>

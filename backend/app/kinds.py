@@ -483,6 +483,7 @@ SPOT_OPTIONAL: dict[str, Validator] = {
     "note": spot_note,
     "tiers": spot_tiers,
     "seenOn": seen_on,
+    "spoiler": boolean,
 }
 IMPORT_SPOT_ID = matching(r"(?:star|chest|puzzle|neighbor)-[1-9][0-9]?", "an id such as puzzle-1")
 

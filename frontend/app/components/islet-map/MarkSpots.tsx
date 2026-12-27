@@ -478,7 +478,8 @@ export default function MarkSpots({
 
   function savedLabel(spot: IsletSpot): string {
     if (!ready) return "";
-    return t("savedSpot", { type: t(`type.${spot.type}`), place: tp(positionOf(ready.map, degrees, spot)) });
+    const label = t("savedSpot", { type: t(`type.${spot.type}`), place: tp(positionOf(ready.map, degrees, spot)) });
+    return spot.spoiler ? `${label} · ${t("spoiler")}` : label;
   }
 
   function saveLeftover() {

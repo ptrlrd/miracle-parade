@@ -806,9 +806,9 @@ describe("the map on an islet page", () => {
     const over = { ...islet, spots: [...marks, star] };
     const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...over } as unknown as Entity }));
     const view = all.find((node) => kindOf(node) === "IsletMapView")!;
-    const labels = (view.props.puzzleSpots as unknown as { label: string }[]).map(({ label }) => label);
+    const labels = (view.props.helpSpots as unknown as { label: string }[]).map(({ label }) => label);
     expect(labels.toSorted()).toEqual(["Puzzle spot", "Puzzle spot, not confirmed yet"]);
-    const names = (view.props.puzzleSpots as unknown as { row: ReactNode }[]).map(({ row }) => html(row).match(/<p[^>]*>(.*?)<\/p>/)?.[1]);
+    const names = (view.props.helpSpots as unknown as { row: ReactNode }[]).map(({ row }) => html(row).match(/<p[^>]*>(.*?)<\/p>/)?.[1]);
     expect(names).toEqual(["Puzzle spot", "Puzzle spot"]);
     expect(text(view.props.legend)).not.toMatch(/puzzle|plot|flower|fruit spot/i);
     const outside = (await markup(over)).replace(/<details.*?<\/details>/, "");
@@ -826,6 +826,23 @@ describe("the map on an islet page", () => {
     const written = await markup({ ...helped, notes });
     expect(written).toContain("Plant the last fruit.");
     expect(written).not.toContain("Move the red piece");
+  });
+
+  it("says nothing about a star that gives the puzzle away outside the help", async () => {
+    const hidden = { ...star, id: "star-1", spoiler: true, note: { eng: "Under the lamp" } };
+    const page = await markup({ spots: [hidden], map: { ...map, puzzleHelp: { eng: "Move the red piece." } } });
+    const help = page.match(/<details id="islet-puzzle".*?<\/details>/)![0];
+    expect(help).toContain("Wandering Star");
+    expect(help).toContain("Under the lamp");
+    expect(help).not.toMatch(/^<details[^>]* open/);
+    expect(page.replace(help, "")).not.toMatch(/wandering|star-1|under the lamp|not confirmed|data-spot/i);
+    expect(await markup({ spots: [hidden] })).toContain('<details id="islet-puzzle"');
+  });
+
+  it("keeps the other stars in the open next to one that waits for the help", async () => {
+    const page = await markup({ spots: [star, { ...star, id: "star-2", x: 5, spoiler: true }, { ...star, id: "star-3", x: 0, spoiler: false }] });
+    expect([...page.matchAll(/data-spot="([^"]*)"/g)].map(([, id]) => id)).toEqual(["m0123456789", "star-3"]);
+    expect(page.replace(/<details.*?<\/details>/, "")).not.toContain("star-2");
   });
 
   it("marks each unconfirmed star in its row and its name, with its own note", async () => {

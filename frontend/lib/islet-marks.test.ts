@@ -192,6 +192,14 @@ describe("one map's spots", () => {
     expect(sameMark(star, { ...star, note: { eng: "By the tree" } })).toBe(false);
   });
 
+  it("sends whether a spot waits for the puzzle help, also when that is turned off", () => {
+    expect(markerOf({ ...star, spoiler: true }).spoiler).toBe(true);
+    expect(markerOf({ ...star, spoiler: false }).spoiler).toBe(false);
+    expect(markerOf(star)).not.toHaveProperty("spoiler");
+    expect(sameMark({ ...star, spoiler: true }, { ...star, spoiler: false })).toBe(false);
+    expect(sameMark(star, { ...star, spoiler: false })).toBe(true);
+  });
+
   it("makes ids the server accepts", () => {
     expect(newSpotId()).toMatch(/^m[0-9a-f]{10}$/);
   });

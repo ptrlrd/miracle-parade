@@ -5,7 +5,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, type LucideIcon } from "luci
 import { useTranslations } from "next-intl";
 import { Button, chipClasses, iconButtonClasses, inputClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
-import type { Share } from "@/lib/islet-map";
+import { needsHelp, type Share } from "@/lib/islet-map";
 import { PACIFIC_ZONE } from "@/lib/pacific";
 import { SPOT_NOTE_MAX, type IsletMapUp, type IsletMarker } from "@/types/game-data";
 import { ZoomBox } from "./ZoomBox";
@@ -188,6 +188,16 @@ export function MarkDetails({
           className={CHECK}
         />
         {t("unsure")}
+      </label>
+      <label className="flex min-h-11 items-center gap-2.5">
+        <input
+          type="checkbox"
+          disabled={!marker || marker.type === "puzzle"}
+          checked={marker ? needsHelp(marker) : false}
+          onChange={(event) => onEdit({ spoiler: event.target.checked })}
+          className={CHECK}
+        />
+        {t("spoiler")}
       </label>
       <label className="flex items-center gap-2.5">
         <span className="flex-none font-extrabold">{t("seenOn")}</span>

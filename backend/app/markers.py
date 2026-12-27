@@ -6,6 +6,7 @@ from app.kinds import SPOTS_MAX, FieldError, spot
 MAP_DIRECTION = "mapUp"
 EDITOR_SPOT_ID = re.compile(r"m[0-9a-f]{10}")
 REMOVED = {"removed": True}
+KEPT_FROM_IMPORT = ("picture", "spoiler")
 
 Marks = dict[str, dict[str, Any]]
 
@@ -31,8 +32,8 @@ def merged_spots(islet_map: dict[str, Any], markers: Marks) -> Marks:
         if marker is None:
             merged[spot_id] = found
         elif not marker.get("removed"):
-            picture = {"picture": found["picture"]} if found and found.get("picture") else {}
-            merged[spot_id] = {**picture, **marker}
+            kept = {key: found[key] for key in KEPT_FROM_IMPORT if found and found.get(key)}
+            merged[spot_id] = {**kept, **marker}
     return merged
 
 
