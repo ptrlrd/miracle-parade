@@ -5395,5 +5395,14 @@
     "hint": "최대 {max}개까지, 카드에 표시할 순서대로 고르세요.",
     "pickedAs": "{name}, {position}번째",
     "saveFailed": "정보는 저장되었지만 취미는 저장되지 않았습니다. 저장을 다시 눌러 주세요."
+  },
+  "isletMap": {
+    "spot": {
+      "star": "여행 표류별"
+    },
+    "landmark": {
+      "game-piece": "놀이 체스 말",
+      "sentinel": "전설의 숲 수호 말뚝"
+    }
   }
 }

@@ -5395,5 +5395,14 @@
     "hint": "Elige hasta {max}, en el orden en que quieres verlas en tu tarjeta.",
     "pickedAs": "{name}, número {position}",
     "saveFailed": "Tus datos se guardaron, pero las aficiones no. Pulsa Guardar para intentarlo de nuevo."
+  },
+  "isletMap": {
+    "spot": {
+      "star": "Estrella viajera"
+    },
+    "landmark": {
+      "game-piece": "Ficha alegre",
+      "sentinel": "Poste guardián del bosque legendario"
+    }
   }
 }

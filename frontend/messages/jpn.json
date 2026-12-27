@@ -5478,5 +5478,14 @@
     "hint": "最大{max}件まで、カードに載せたい順に選んでください。",
     "pickedAs": "{name}、{position}番目",
     "saveFailed": "詳細は保存されましたが、趣味は保存されませんでした。もう一度「保存」を押してください。"
+  },
+  "isletMap": {
+    "spot": {
+      "star": "旅する漂流星"
+    },
+    "landmark": {
+      "game-piece": "ゲームの駒",
+      "sentinel": "伝説の森の守護杭"
+    }
   }
 }

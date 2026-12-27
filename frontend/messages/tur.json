@@ -5395,5 +5395,14 @@
     "hint": "En fazla {max} seç, kartında görünmesini istediğin sırayla.",
     "pickedAs": "{name}, {position}. sıra",
     "saveFailed": "Bilgilerin kaydedildi ama hobilerin kaydedilmedi. Tekrar denemek için Kaydet'e bas."
+  },
+  "isletMap": {
+    "spot": {
+      "star": "Gezgin Yıldız"
+    },
+    "landmark": {
+      "game-piece": "Oyun Taşı",
+      "sentinel": "Efsanevi Orman Muhafızı Direği"
+    }
   }
 }

@@ -5395,5 +5395,14 @@
     "hint": "最多選 {max} 個，依你希望在卡片上出現的順序選。",
     "pickedAs": "{name}，第 {position} 個",
     "saveFailed": "你的資料已儲存，但興趣愛好沒有儲存。請再按一次儲存。"
+  },
+  "isletMap": {
+    "spot": {
+      "star": "旅行漂流星"
+    },
+    "landmark": {
+      "game-piece": "戲遊棋子",
+      "sentinel": "傳說森林守衛樁"
+    }
   }
 }

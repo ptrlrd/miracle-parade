@@ -5478,5 +5478,14 @@
     "hint": "Choisis-en jusqu'à {max}, dans l'ordre où tu veux les voir sur ta carte.",
     "pickedAs": "{name}, numéro {position}",
     "saveFailed": "Tes informations ont été enregistrées, mais pas tes loisirs. Appuie sur Enregistrer pour réessayer."
+  },
+  "isletMap": {
+    "spot": {
+      "star": "Étoile vagabonde voyageuse"
+    },
+    "landmark": {
+      "game-piece": "Pièce de jeu",
+      "sentinel": "Pilier gardien forêt légendaire"
+    }
   }
 }

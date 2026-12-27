@@ -5395,5 +5395,14 @@
     "hint": "Wähle bis zu {max} in der Reihenfolge, in der sie auf deiner Karte stehen sollen.",
     "pickedAs": "{name}, Nummer {position}",
     "saveFailed": "Deine Angaben wurden gespeichert, deine Hobbys aber nicht. Drücke Speichern, um es noch einmal zu versuchen."
+  },
+  "isletMap": {
+    "spot": {
+      "star": "Wandernder Stern"
+    },
+    "landmark": {
+      "game-piece": "Fröhli-Spielfigur",
+      "sentinel": "Legendenwald-Wächter"
+    }
   }
 }

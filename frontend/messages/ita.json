@@ -5395,5 +5395,14 @@
     "hint": "Scegline fino a {max}, nell'ordine in cui vuoi vederli sulla tua carta.",
     "pickedAs": "{name}, numero {position}",
     "saveFailed": "I tuoi dati sono stati salvati, ma gli hobby no. Premi Salva per riprovare."
+  },
+  "isletMap": {
+    "spot": {
+      "star": "Stella alla deriva del viaggio"
+    },
+    "landmark": {
+      "game-piece": "Pedina allegra",
+      "sentinel": "Palo di guardia Bosco leggendario"
+    }
   }
 }

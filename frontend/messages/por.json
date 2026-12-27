@@ -5395,5 +5395,14 @@
     "hint": "Escolha até {max}, na ordem em que quer vê-los no seu cartão.",
     "pickedAs": "{name}, número {position}",
     "saveFailed": "Seus dados foram salvos, mas os hobbies não. Toque em Salvar para tentar de novo."
+  },
+  "isletMap": {
+    "spot": {
+      "star": "Estrela à Deriva Viajante"
+    },
+    "landmark": {
+      "game-piece": "Peça de Jogo",
+      "sentinel": "Poste de Guardião do Bosque Lendário"
+    }
   }
 }

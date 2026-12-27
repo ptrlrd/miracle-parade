@@ -97,6 +97,13 @@ export interface Change {
   game?: unknown;
 }
 
+export interface IsletChoice {
+  id: string;
+  name: Localized;
+  stars: number;
+  chests: number;
+}
+
 export type RevisionStatus = "pending" | "approved" | "rejected" | "reverted";
 
 export interface RevisionUser {
@@ -1078,6 +1085,7 @@ export const editorApi = {
       "GET",
       `/api/editor/naming-queue${query(params)}`,
     ),
+  isletMaps: () => call<IsletChoice[]>("GET", "/api/editor/islet-maps"),
   entity: (key: string) => call<EditorEntity>("GET", `/api/editor/entities/${enc(key)}`),
   history: (key: string) => call<Revision[]>("GET", `/api/editor/entities/${enc(key)}/history`),
   createEntry: (kind: EntityKind | "page", body: EditBody, facts: Record<string, unknown>) =>

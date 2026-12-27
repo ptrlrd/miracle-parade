@@ -5395,5 +5395,14 @@
     "hint": "Chọn tối đa {max}, theo thứ tự bạn muốn hiện trên thẻ.",
     "pickedAs": "{name}, số {position}",
     "saveFailed": "Thông tin của bạn đã được lưu nhưng sở thích thì chưa. Nhấn Lưu để thử lại."
+  },
+  "isletMap": {
+    "spot": {
+      "star": "Ngôi Sao Trôi Dạt Du Hành"
+    },
+    "landmark": {
+      "game-piece": "Quân Cờ Vui Nhộn",
+      "sentinel": "Cọc Gác Rừng Truyền Thuyết"
+    }
   }
 }
