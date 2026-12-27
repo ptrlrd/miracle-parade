@@ -142,8 +142,8 @@ while `MP_HOYOLAB_ENABLED` is false.
 | `MP_HOYOLAB_PUBLIC_KEY` | API and worker | seals the sign-in cookies |
 | `MP_HOYOLAB_PRIVATE_KEYS` | worker only | opens them; several during a rotation, separated by commas |
 | `MP_HOYOLAB_REQUESTS_PER_DAY` | API and worker | requests a day for everyone together, default 20000 |
-| `MP_HOYOLAB_REQUEST_GAP_MIN_SECONDS` | API and worker | the shortest wait between two requests, default 4, at least 1 |
-| `MP_HOYOLAB_REQUEST_GAP_MAX_SECONDS` | API and worker | the longest wait, default 9, not below the shortest |
+| `MP_HOYOLAB_REQUEST_GAP_MIN_SECONDS` | API and worker | the shortest wait between two requests, default 4, from 1 to 3600 |
+| `MP_HOYOLAB_REQUEST_GAP_MAX_SECONDS` | API and worker | the longest wait, default 9, not below the shortest, at most 3600 |
 | `MP_HOYOLAB_CHECKIN_SKIP_STATUS` | API and worker | take a clear answer to the check-in itself as the result instead of reading the status after it, default false |
 | `MP_HOYOLAB_CHECKIN_SHARE` | API and worker | the part of them that only check-ins may use, default 0.5 |
 | `MP_HOYOLAB_VERIFY_SHARE` | API and worker | the part that only checks of new links may use, default 0.05 |
@@ -200,7 +200,8 @@ is off. It does not report to Sentry. Only one copy works at a time; a second on
   The answer to signing says by itself that the day was already signed (-5003)
   or that it is signed now (0, with a risk code and a success field that are
   both 0). An answer of 0 without those two is not clear, so the status is still
-  read after it. Later tries that day stay as above. What this gives up: a day
+  read after it. When the limits leave no request for that, the check-in counts
+  as put off, not as done. Later tries that day stay as above. What this gives up: a day
   that HoYoLAB calls signed when it is not goes unnoticed. To see whether it
   saves anything, compare `hoyolab_worker.checkin_calls_today` with the
   check-ins done that day: close to one each means the answers are clear.

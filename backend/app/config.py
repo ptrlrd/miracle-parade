@@ -8,6 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 DEV_SECRET = "dev-insecure-change-me"
 GAME_LOCALES = "eng,chs,cht,fra,deu,spa,por,rus,jpn,kor,tha,vie,ind,tur,ita"
 EVERYBODY = frozenset({"*", "all"})
+LONGEST_GAP_SECONDS = 3600
 DISCORD_ID = re.compile(r"[0-9]{17,20}")
 BLANKS_AND_QUOTES = " \t\r\n\"'"
 
@@ -57,8 +58,12 @@ class Settings(BaseSettings):
     hoyolab_public_key: str = ""
     hoyolab_private_keys: SecretStr = SecretStr("")
     hoyolab_requests_per_day: int = Field(20_000, ge=1)
-    hoyolab_request_gap_min_seconds: float = Field(4, ge=1, allow_inf_nan=False)
-    hoyolab_request_gap_max_seconds: float = Field(9, ge=1, allow_inf_nan=False)
+    hoyolab_request_gap_min_seconds: float = Field(
+        4, ge=1, le=LONGEST_GAP_SECONDS, allow_inf_nan=False
+    )
+    hoyolab_request_gap_max_seconds: float = Field(
+        9, ge=1, le=LONGEST_GAP_SECONDS, allow_inf_nan=False
+    )
     hoyolab_checkin_skip_status: bool = False
     hoyolab_checkin_share: float = Field(0.5, ge=0, le=1)
     hoyolab_verify_share: float = Field(0.05, ge=0, le=1)

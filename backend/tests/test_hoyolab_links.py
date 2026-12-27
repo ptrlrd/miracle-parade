@@ -371,11 +371,19 @@ def test_the_gap_between_requests_is_a_setting(monkeypatch):
 
 
 @pytest.mark.parametrize("end", ["MIN", "MAX"])
-@pytest.mark.parametrize("written", ["0.9", "0", "-4", "nan", "inf", "soon"])
+@pytest.mark.parametrize("written", ["0.9", "0", "-4", "nan", "inf", "soon", "3601", "1e20"])
 def test_a_gap_that_makes_no_sense_stops_the_start(monkeypatch, end, written):
     monkeypatch.setenv(f"MP_HOYOLAB_REQUEST_GAP_{end}_SECONDS", written)
     with pytest.raises(ValueError):
         Settings()
+
+
+def test_an_hour_is_the_longest_gap(monkeypatch):
+    monkeypatch.setenv("MP_HOYOLAB_REQUEST_GAP_MIN_SECONDS", "3600")
+    monkeypatch.setenv("MP_HOYOLAB_REQUEST_GAP_MAX_SECONDS", "3600")
+    settings = Settings(hoyolab_enabled=True)
+    settings.check_hoyolab()
+    assert settings.hoyolab_request_gap == (3600, 3600)
 
 
 def test_a_longest_gap_below_the_shortest_stops_both_programs(monkeypatch):

@@ -293,6 +293,36 @@ def test_a_full_day_is_not_blamed_on_the_player(linked, bot, db):
     assert linked.post(f"{URL}/checkin").status_code == 200
 
 
+@pytest.mark.parametrize(
+    ("skip_status", "tried", "left", "full"),
+    [
+        (False, False, 1, True),
+        (False, False, 2, False),
+        (False, True, 2, True),
+        (True, False, 0, True),
+        (True, False, 1, False),
+        (True, True, 2, True),
+        (True, True, 3, False),
+    ],
+)
+def test_a_checkin_by_hand_needs_as_much_room_as_the_worker_does(
+    linked, db, monkeypatch, skip_status, tried, left, full
+):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "hoyolab_checkin_skip_status", skip_status)
+    monkeypatch.setattr(settings, "hoyolab_verify_share", 0.0)
+    now = datetime.now(UTC)
+    today = hoyolab_schedule.day_of(now)
+    spent = settings.hoyolab_requests_per_day - left
+    db.add(HoyolabWorker(id=1, calls_day=today, calls_today=spent, heartbeat_at=now))
+    db.scalar(select(HoyolabLink)).checkin_tried_day = today if tried else None
+    db.commit()
+    if not tried:
+        assert ("checkin" in linked.get(URL).json()["worker"]["full"]) is full
+    answer = linked.post(f"{URL}/checkin")
+    assert answer.status_code == (503 if full else 200)
+
+
 def test_unlinking_does_not_give_the_runs_of_the_day_back(linked, db):
     assert linked.post(f"{URL}/checkin").status_code == 200
     spend(db, manual_today=3)

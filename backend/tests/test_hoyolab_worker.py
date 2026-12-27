@@ -309,15 +309,50 @@ def test_without_the_status_a_second_try_still_reads_it_first(world):
     assert world.link(user).last_checkin_day == TODAY
 
 
-def test_without_the_status_an_unclear_claim_has_room_to_be_confirmed(world):
+def test_without_the_status_an_unclear_claim_is_confirmed_while_there_is_room(world):
     allow(world, checkin_skip_status=True, requests_per_day=3, verify_share=0.0)
     for name in ("first", "second"):
         world.ask(world.add(name))
-    world.server.reply(SIGN, answer({}))
+    world.server.reply(SIGN, answer({}), answer(NO_RISK))
     world.server.reply(STATUS, status(True))
     world.drain()
-    assert world.server.paths() == [SIGN, STATUS]
-    assert sorted(world.results()) == ["ok", "shared_limit"]
+    assert world.server.paths() == [SIGN, STATUS, SIGN]
+    assert world.results() == ["ok", "ok"]
+
+
+@pytest.mark.parametrize(("total", "for_links"), [(1, 0.0), (2, 0.5)])
+def test_an_unclear_claim_without_room_to_confirm_it_is_not_done(world, total, for_links):
+    allow(world, checkin_skip_status=True, requests_per_day=total, verify_share=for_links)
+    user = world.add(auto_checkin=True, next_checkin_at=START)
+    world.server.reply(SIGN, answer({}), already_signed())
+    world.run_for(HOUR)
+    assert world.server.paths() == [SIGN]
+    link = world.link(user)
+    assert (link.last_checkin_day, link.checkin_skipped_day) == (None, TODAY)
+    assert world.results() == ["shared_limit"]
+    assert world.notices() == [("checkin_skipped", None)]
+    world.run_for(24 * HOUR)
+    assert world.server.paths() == [SIGN, SIGN]
+    assert world.link(user).last_checkin_day == TODAY + DAY
+
+
+@pytest.mark.parametrize(
+    ("claim", "result", "last_day"), [(NO_RISK, "ok", TODAY), ({}, "daily_limit", None)]
+)
+@pytest.mark.parametrize("by_hand", [False, True])
+def test_the_last_request_of_an_account_only_counts_with_a_clear_answer(
+    world, by_hand, claim, result, last_day
+):
+    allow(world, checkin_skip_status=True)
+    user = world.add(auto_checkin=not by_hand, next_checkin_at=START)
+    world.spend(user, calls_today=39)
+    if by_hand:
+        world.ask(user)
+    world.server.reply(SIGN, answer(claim))
+    world.run_for(HOUR)
+    assert world.server.paths() == [SIGN]
+    assert world.results() == [result]
+    assert world.link(user).last_checkin_day == last_day
 
 
 def test_an_already_claimed_code_counts_as_done(world):
@@ -1067,6 +1102,25 @@ def test_codes_keep_only_as_many_requests_free_as_checkins_need(world, skip_stat
     world.server.reply(REDEEM, *[answer({"msg": "ok"})] * 10)
     world.run_for(2 * HOUR)
     assert world.server.paths().count(REDEEM) == codes
+
+
+@pytest.mark.parametrize(("skip_status", "codes"), [(False, 2), (True, 4)])
+def test_a_tight_day_is_used_up_without_skipping_a_checkin(world, skip_status, codes):
+    allow(world, requests_per_day=6, checkin_share=0.0, verify_share=0.0)
+    allow(world, checkin_skip_status=skip_status)
+    late = [
+        world.add(f"player{number}", auto_checkin=True, next_checkin_at=START + 3 * HOUR)
+        for number in range(2)
+    ]
+    world.add("codes", auto_redeem=True)
+    world.codes(*[official(f"CODE{number:02}") for number in range(10)])
+    world.server.reply(REDEEM, *[answer({"msg": "ok"})] * 10)
+    signs_in(world.server, 2)
+    world.run_for(6 * HOUR)
+    assert world.server.paths().count(REDEEM) == codes
+    assert len(world.server.seen) == 6
+    assert {world.link(user).last_checkin_day for user in late} == {TODAY}
+    assert world.notices() == []
 
 
 def test_checkins_have_a_share_that_codes_never_touch(world):

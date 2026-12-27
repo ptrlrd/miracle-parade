@@ -368,9 +368,7 @@ class Worker:
         tried_today: bool,
     ) -> Skipped | None:
         kind = JobKind(job.kind)
-        cost = hoyolab_budget.COST[kind]
-        if kind == JobKind.CHECKIN and tried_today:
-            cost = hoyolab_budget.COST_AFTER_AN_ATTEMPT
+        cost = hoyolab_budget.cost_of(kind, tried_today=tried_today)
         if usage.calls_today + cost > REQUESTS_PER_DAY:
             return Skipped.DAILY_LIMIT
         if not hoyolab_budget.today(session, now).fits(kind, cost):
@@ -464,6 +462,8 @@ class Worker:
                 raise JobGone
             usage = locked.usage
             row = hoyolab_codes.worker_row(session, lock=True)
+            budget = hoyolab_budget.today(session, now)
+            only_for_links = work.kind == JobKind.CHECKIN and not budget.fits(JobKind.CHECKIN, 1)
             row.heartbeat_at = now
             if row.calls_day != hoyolab_schedule.day_of(now):
                 row.calls_day = hoyolab_schedule.day_of(now)
@@ -472,7 +472,7 @@ class Worker:
                 raise Held
             if usage.calls_today >= REQUESTS_PER_DAY:
                 raise LimitReached(Skipped.DAILY_LIMIT)
-            if row.calls_today >= get_settings().hoyolab_requests_per_day:
+            if only_for_links or row.calls_today >= get_settings().hoyolab_requests_per_day:
                 raise LimitReached(Skipped.SHARED_LIMIT)
             usage.calls_today += 1
             row.calls_today += 1

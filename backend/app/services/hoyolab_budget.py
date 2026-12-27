@@ -19,9 +19,12 @@ def seconds_per_request() -> float:
     return sum(get_settings().hoyolab_request_gap) / 2 + ANSWER_SECONDS
 
 
-def usual_checkin_cost() -> int:
-    skips_status = get_settings().hoyolab_checkin_skip_status
-    return COST_WITHOUT_STATUS if skips_status else COST[JobKind.CHECKIN]
+def cost_of(kind: JobKind, *, tried_today: bool = False) -> int:
+    if kind == JobKind.CHECKIN and tried_today:
+        return COST_AFTER_AN_ATTEMPT
+    if kind == JobKind.CHECKIN and get_settings().hoyolab_checkin_skip_status:
+        return COST_WITHOUT_STATUS
+    return COST[kind]
 
 
 @dataclass(frozen=True)
@@ -39,12 +42,12 @@ class Budget:
         return self.left - self.for_links - self.for_checkins
 
     def fits(self, kind: JobKind, cost: int | None = None) -> bool:
-        return self.room(kind) >= (cost or COST[kind])
+        return self.room(kind) >= (cost or cost_of(kind))
 
     def checkins_before(self, reset: timedelta) -> int:
         in_time = int(reset.total_seconds() / seconds_per_request())
         requests = min(self.room(JobKind.CHECKIN), in_time)
-        return max(0, requests // usual_checkin_cost())
+        return max(0, requests // cost_of(JobKind.CHECKIN))
 
 
 def still_to_check_in(now: datetime) -> list[ColumnElement[bool]]:
@@ -82,7 +85,7 @@ def today(session: Session, now: datetime) -> Budget:
         for_checkins=max(
             0,
             int(total * settings.hoyolab_checkin_share) - on_checkins,
-            waiting * usual_checkin_cost(),
+            waiting * cost_of(JobKind.CHECKIN),
         ),
         for_links=max(0, int(total * settings.hoyolab_verify_share) - on_links),
         waiting=waiting,
