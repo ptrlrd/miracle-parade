@@ -271,11 +271,11 @@ export function ShopStockBrowser({
                 )}
                 <span className={cn("min-w-0", view === "grid" ? "mt-1.5 w-full" : "flex-1")}>
                   {item.href ? (
-                    <Link href={item.href} className={cn("block font-bold text-ink no-underline [overflow-wrap:anywhere] hover:underline", view === "grid" && "line-clamp-2 min-h-[2.8em] leading-snug")}>
+                    <Link href={item.href} className={cn("block font-bold text-ink no-underline [overflow-wrap:anywhere] hover:underline", view === "grid" && "min-h-[2.8em] leading-snug")}>
                       {item.name}
                     </Link>
                   ) : (
-                    <span className={cn("block font-bold [overflow-wrap:anywhere]", view === "grid" && "line-clamp-2 min-h-[2.8em] leading-snug")}>{item.name}</span>
+                    <span className={cn("block font-bold [overflow-wrap:anywhere]", view === "grid" && "min-h-[2.8em] leading-snug")}>{item.name}</span>
                   )}
                   <span className="block text-fine text-muted">
                     {item.temporary ? t("limitedTag") : item.level !== null && item.level > 1 ? t("fromLevel", { level: item.level }) : "\u00a0"}

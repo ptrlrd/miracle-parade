@@ -48,7 +48,7 @@ export function IsletTile({
         <span aria-hidden className="block aspect-video w-full rounded-tag bg-ground-deep" />
       )}
       <span
-        className="line-clamp-2 break-words hyphens-auto text-fine leading-[1.3] font-extrabold"
+        className="break-words hyphens-auto text-fine leading-[1.3] font-extrabold"
       >
         {label}
       </span>

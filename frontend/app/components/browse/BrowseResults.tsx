@@ -183,7 +183,7 @@ export function EntityTile({
           {...mainLinkProps(handlers)}
           aria-label={label ? item.name : undefined}
           title={label ? item.name : undefined}
-          className="tile-name line-clamp-2 h-[2lh] overflow-hidden rounded-[4px] font-display text-lead leading-[1.15] font-semibold text-ink no-underline outline-offset-4 after:absolute after:inset-0 after:rounded-panel hover:underline"
+          className="tile-name min-h-[2lh] rounded-[4px] font-display text-lead leading-[1.15] font-semibold text-ink no-underline outline-offset-4 after:absolute after:inset-0 after:rounded-panel hover:underline"
         >
           {keepClosingQuote(rest)}
         </Link>

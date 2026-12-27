@@ -134,7 +134,7 @@ function NeedsView({
               {need.parts[0]?.art && (
                 <SpecimenArt source={need.parts[0].art} className="size-[1.125rem] shrink-0" />
               )}
-              <span className="truncate">{need.parts.map((part) => part.label).join(t("either"))}</span>
+              <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{need.parts.map((part) => part.label).join(t("either"))}</span>
             </span>
             {need.qty > 1 && <span className="shrink-0 font-extrabold text-ink tabular-nums">×{need.qty}</span>}
           </span>
@@ -282,7 +282,7 @@ export function BrowseValueView({ value, variant = "cell", className }: BrowseVa
           <span className="flex w-full min-w-0 flex-col">
             {shown.map((link) => (
               <span key={link.href} aria-hidden className="flex items-baseline justify-between gap-1.5">
-                <span className="truncate">{link.label}</span>
+                <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{link.label}</span>
                 <span className="shrink-0 font-extrabold text-ink tabular-nums">×{link.qty}</span>
               </span>
             ))}

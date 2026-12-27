@@ -126,7 +126,7 @@ function FormulaTile({ part, big = false }: { part: FormulaPart; big?: boolean }
           </span>
         )}
       </span>
-      <span className="mt-1.5 line-clamp-3 w-full text-fine leading-tight font-extrabold hyphens-auto [overflow-wrap:anywhere]">
+      <span className="mt-1.5 w-full text-fine leading-tight font-extrabold hyphens-auto [overflow-wrap:anywhere]">
         {part.label}
       </span>
     </>
