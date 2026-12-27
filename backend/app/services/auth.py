@@ -2,6 +2,7 @@ import uuid
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import delete, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
@@ -25,6 +26,12 @@ def role_for(discord_roles: list[str] | None, settings: Settings | None = None) 
     return "member"
 
 
+def discord_account(session: Session, discord_id: str, username: str) -> User:
+    new = insert(User).values(discord_id=discord_id, username=username)
+    session.execute(new.on_conflict_do_nothing(index_elements=["discord_id"]))
+    return session.scalars(select(User).where(User.discord_id == discord_id)).one()
+
+
 def login_with_discord(session: Session, client: DiscordClient, code: str) -> tuple[User, str, str]:
     settings = get_settings()
     access_token = client.exchange_code(code)
@@ -35,11 +42,9 @@ def login_with_discord(session: Session, client: DiscordClient, code: str) -> tu
         else None
     )
     discord_id = str(profile["id"])
-    user = session.scalar(select(User).where(User.discord_id == discord_id))
-    if user is None:
-        user = User(discord_id=discord_id, username="")
-        session.add(user)
-    user.username = str(profile.get("username") or discord_id)
+    username = str(profile.get("username") or discord_id)
+    user = discord_account(session, discord_id, username)
+    user.username = username
     user.avatar = profile.get("avatar")
     user.role = role_for(roles, settings)
     user.last_login_at = datetime.now(UTC)

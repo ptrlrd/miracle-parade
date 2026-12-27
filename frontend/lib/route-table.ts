@@ -3,6 +3,7 @@ export const PAGE_ROUTES: readonly string[] = [
   "/about",
   "/account",
   "/account/admin",
+  "/account/hoyolab",
   "/achievements",
   "/beat-boogie",
   "/calendar",

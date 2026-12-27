@@ -14,3 +14,6 @@ sentry-sdk[fastapi]==2.19.2
 pywebpush==2.0.3
 pillow==11.0.0
 tantivy==0.27.0
+aiohttp==3.14.5
+pynacl==1.6.2
+genshin @ https://github.com/thesadru/genshin.py/archive/adf4c0dd1f38298764e999729ebf308bdde05a4f.tar.gz#sha256=8eb32807a5fe3254a95be11bac9a3e456be7d991443f39dd1ba5f9cbfbe97182

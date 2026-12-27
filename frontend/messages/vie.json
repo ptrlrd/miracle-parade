@@ -1748,7 +1748,7 @@
     },
     "none": {
       "title": "Chia sẻ",
-      "body": "Chúng tôi không bán bất cứ thông tin gì về bạn. Số liệu thống kê lượt truy cập do Google xử lý như mô tả ở trên, và chỉ khi phân tích được bật. Những câu hỏi Trixie không trả lời được từ trang web được gửi tới nhà cung cấp AI bên ngoài như mô tả ở mục Hỏi Trixie. Ngoài ra không có gì được chia sẻ với bất kỳ ai."
+      "body": "Chúng tôi không bán bất cứ thông tin gì về bạn. Số liệu thống kê lượt truy cập do Google xử lý như mô tả ở trên, và chỉ khi phân tích được bật. Những câu hỏi Trixie không trả lời được từ trang web được gửi tới nhà cung cấp AI bên ngoài như mô tả ở mục Hỏi Trixie. Nếu bạn dùng tính năng nhập từ UID, UID bạn gõ sẽ được gửi tới dịch vụ tra cứu người chơi bên ngoài để đọc hồ sơ công khai trong game. Nếu bạn liên kết HoYoLAB, cookie của bạn và các mã chúng tôi đổi giúp bạn sẽ được gửi tới máy chủ của HoYoverse. Nếu bạn liên kết HoYoLAB trong Discord, cookie điểm danh của bạn cũng đi qua Discord. Ngoài ra không có gì được chia sẻ với bất kỳ ai."
     },
     "removal": {
       "title": "Xóa dữ liệu",

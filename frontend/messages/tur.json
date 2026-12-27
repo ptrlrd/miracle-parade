@@ -1748,7 +1748,7 @@
     },
     "none": {
       "title": "Paylaşım",
-      "body": "Seninle ilgili hiçbir şeyi satmayız. Ziyaretçi istatistikleri yukarıda anlatıldığı gibi ve yalnızca analiz açıkken Google tarafından işlenir. Trixie'nin siteden yanıtlayamadığı sorular, Trixie'ye sor bölümünde anlatıldığı gibi dışarıdaki yapay zekâ sağlayıcısına gönderilir. Başka hiçbir şey kimseyle paylaşılmaz."
+      "body": "Seninle ilgili hiçbir şeyi satmayız. Ziyaretçi istatistikleri yukarıda anlatıldığı gibi ve yalnızca analiz açıkken Google tarafından işlenir. Trixie'nin siteden yanıtlayamadığı sorular, Trixie'ye sor bölümünde anlatıldığı gibi dışarıdaki yapay zekâ sağlayıcısına gönderilir. UID ile içe aktarmayı kullanırsan, yazdığın UID herkese açık oyun profilini okumak için dışarıdaki bir oyuncu arama hizmetine gönderilir. HoYoLAB hesabını bağlarsan, çerezlerin ve senin için kullandığımız kodlar HoYoverse sunucularına gönderilir. HoYoLAB hesabını Discord içinde bağlarsan, günlük giriş çerezlerin Discord üzerinden de geçer. Başka hiçbir şey kimseyle paylaşılmaz."
     },
     "removal": {
       "title": "Silme",

@@ -117,13 +117,13 @@ else
 fi
 
 log "  deploying $COMPOSE_FILE"
-docker compose -f "$COMPOSE_FILE" pull backend frontend news-sync reset-push >> "$LOG" 2>&1
+docker compose -f "$COMPOSE_FILE" pull backend frontend news-sync reset-push hoyolab-worker >> "$LOG" 2>&1
 HELPER_READY=1
 docker compose -f "$COMPOSE_FILE" pull helper >> "$LOG" 2>&1 || HELPER_READY=0
 keep_previous
 
 docker compose -f "$COMPOSE_FILE" up -d db backup >> "$LOG" 2>&1
-docker compose -f "$COMPOSE_FILE" up -d --force-recreate backend frontend news-sync reset-push >> "$LOG" 2>&1
+docker compose -f "$COMPOSE_FILE" up -d --force-recreate backend frontend news-sync reset-push hoyolab-worker >> "$LOG" 2>&1
 if [ "$HELPER_READY" = "1" ]; then
     docker compose -f "$COMPOSE_FILE" up -d --force-recreate helper >> "$LOG" 2>&1 || true
 else
