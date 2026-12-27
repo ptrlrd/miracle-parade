@@ -2395,7 +2395,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           />
         );
       }
-      if (entity.type !== "other") chips.push(<Tag key="isletType">{type}</Tag>);
+      if (entity.type !== "other") chips.push(<Tag key="isletType" wrap>{type}</Tag>);
       if (galaxy) chips.push(<Tag key="galaxy">{t(`galaxy.${galaxy}`)}</Tag>);
       lead.push(
         entity.type === "encounter" && neighbor

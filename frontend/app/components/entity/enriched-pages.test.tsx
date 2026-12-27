@@ -412,3 +412,14 @@ describe("the facts under the title", () => {
     expect(page.stripMarkup).toContain('href="/neighbors/rebella"');
   });
 });
+
+describe("the tags under an islet's name", () => {
+  it("lets a long islet type break onto a second line on a narrow phone", async () => {
+    const islet = make("islet", "waterwheel", "Waterwheel Islet", { type: "mixed-fish", visibility: "public", notes: {}, unlock: nothing, creatures: [], specialties: [] });
+    const tag = elements(await EntityView({ entity: islet as unknown as Entity })).find(
+      (node) => kindOf(node) === "Tag" && node.props.children === eng.isletType["mixed-fish"],
+    );
+    expect(tag).toBeDefined();
+    expect(html(tag)).not.toContain("whitespace-nowrap");
+  });
+});
