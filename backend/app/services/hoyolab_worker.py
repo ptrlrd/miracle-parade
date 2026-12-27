@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any, NamedTuple
 
-from sqlalchemy import and_, delete, func, or_, select, text
+from sqlalchemy import Case, and_, case, delete, func, or_, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import get_settings
@@ -21,9 +21,11 @@ from app.models import (
     User,
 )
 from app.services import (
+    hoyolab_budget,
     hoyolab_codes,
     hoyolab_links,
     hoyolab_outcomes,
+    hoyolab_safety,
     hoyolab_schedule,
     hoyolab_usage,
     hoyolab_vault,
@@ -34,7 +36,6 @@ from app.services.hoyolab_cookies import HoyolabCookies
 from app.services.hoyolab_links import REQUESTS_PER_DAY, available_to
 from app.services.hoyolab_pace import Clock, Pace
 from app.services.hoyolab_states import (
-    TROUBLE,
     UNFINISHED,
     FeatureStatus,
     JobKind,
@@ -54,10 +55,7 @@ PURGE_EVERY = timedelta(hours=1)
 KEPT_FOR = timedelta(days=7)
 CODE_GAP_SECONDS = (20.0, 40.0)
 AUTO_CODES_PER_DAY = 10
-REQUESTS_PER_DAY_TOTAL = 5000
-TROUBLE_ACCOUNTS = 3
-TROUBLE_WINDOW = timedelta(hours=1)
-STOP_FOR = timedelta(hours=24)
+OVERDUE = timedelta(minutes=30)
 KEY_WAIT = timedelta(hours=1)
 WORKER_LOCK = 176_056
 
@@ -67,7 +65,9 @@ class JobGone(Exception):
 
 
 class LimitReached(Exception):
-    pass
+    def __init__(self, limit: Skipped) -> None:
+        super().__init__(limit.value)
+        self.limit = limit
 
 
 class Held(Exception):
@@ -83,6 +83,7 @@ class Work:
     game_uid: str | None = None
     region: str | None = None
     cookies: HoyolabCookies | None = field(default=None, repr=False)
+    tried_today: bool = False
 
 
 def _message(content: str) -> dict[str, Any]:
@@ -104,6 +105,19 @@ def _lock(session: Session, work: Work, now: datetime) -> Locked | None:
     return Locked(job, link, usage) if job is not None and link is not None else None
 
 
+def _turn(now: datetime) -> Case[int]:
+    by_hand = HoyolabJob.source != JobSource.AUTO
+    checkin = HoyolabJob.kind == JobKind.CHECKIN
+    return case(
+        (HoyolabJob.kind == JobKind.VERIFY, 0),
+        (and_(checkin, by_hand), 1),
+        (and_(checkin, HoyolabJob.created_at < now - OVERDUE), 2),
+        (by_hand, 3),
+        (checkin, 4),
+        else_=5,
+    )
+
+
 class Worker:
     def __init__(
         self,
@@ -119,7 +133,6 @@ class Worker:
         self._pace = Pace(clock, rng)
         self._planned_at: datetime | None = None
         self._purged_at: datetime | None = None
-        self._trouble: dict[uuid.UUID, datetime] = {}
 
     async def run(self) -> None:
         self.recover()
@@ -128,15 +141,7 @@ class Worker:
                 await self._clock.sleep(IDLE_SECONDS)
 
     def recover(self) -> None:
-        now = self._clock.now()
         with self._sessions.begin() as session:
-            recent = select(HoyolabJob).where(
-                HoyolabJob.result.in_(TROUBLE), HoyolabJob.finished_at > now - TROUBLE_WINDOW
-            )
-            for job in session.scalars(recent):
-                self._trouble[job.user_id] = max(
-                    job.finished_at, self._trouble.get(job.user_id, job.finished_at)
-                )
             running = session.scalars(
                 select(HoyolabJob).where(HoyolabJob.state == JobState.RUNNING)
             ).all()
@@ -177,6 +182,7 @@ class Worker:
         with self._sessions.begin() as session:
             self._ask_for_consent(session, now)
             self._plan_checkins(session, now)
+            self._skip_checkins_beyond_today(session, now)
             self._plan_codes(session, now)
 
     def _ask_for_consent(self, session: Session, now: datetime) -> None:
@@ -230,6 +236,17 @@ class Worker:
         for link in sorted(due, key=lambda link: link.next_checkin_at):
             self._queue(session, link, JobKind.CHECKIN, link.next_checkin_at)
 
+    def _skip_checkins_beyond_today(self, session: Session, now: datetime) -> None:
+        budget = hoyolab_budget.today(session, now)
+        places = budget.checkins_before(hoyolab_schedule.next_reset(now) - now)
+        if budget.waiting <= places:
+            return
+        beyond = session.execute(hoyolab_budget.checkins_beyond(places, now)).all()
+        for link, job in beyond:
+            waiting = job or self._queue(session, link, JobKind.CHECKIN, link.next_checkin_at)
+            hoyolab_outcomes.skip_checkin_today(session, waiting, link, now, self._rng)
+        logger.warning("%d check-ins do not fit into today", len(beyond))
+
     def _plan_codes(self, session: Session, now: datetime) -> None:
         usable = hoyolab_codes.usable_codes(session, now)
         if not usable:
@@ -257,16 +274,16 @@ class Worker:
         kind: JobKind,
         since: datetime,
         code: str | None = None,
-    ) -> None:
-        session.add(
-            HoyolabJob(
-                user_id=link.user_id,
-                kind=kind,
-                source=JobSource.AUTO,
-                code=code,
-                created_at=since,
-            )
+    ) -> HoyolabJob:
+        job = HoyolabJob(
+            user_id=link.user_id,
+            kind=kind,
+            source=JobSource.AUTO,
+            code=code,
+            created_at=since,
         )
+        session.add(job)
+        return job
 
     async def _run_next(self) -> bool:
         work = self._take()
@@ -278,8 +295,8 @@ class Worker:
             outcome = await self._perform(work)
         except JobGone:
             logger.info("A %s job ended because its link was removed", work.kind)
-        except LimitReached:
-            self._over_limit(work)
+        except LimitReached as reached:
+            self._over_limit(work, reached.limit)
         except Held:
             self._put_back(work)
         else:
@@ -296,8 +313,7 @@ class Worker:
                     or_(HoyolabJob.not_before.is_(None), HoyolabJob.not_before <= now),
                 )
                 .order_by(
-                    HoyolabJob.source == JobSource.AUTO,
-                    HoyolabJob.kind != JobKind.VERIFY,
+                    _turn(now),
                     HoyolabJob.created_at,
                     HoyolabJob.id,
                 )
@@ -326,6 +342,11 @@ class Worker:
             if free_at is not None:
                 hoyolab_outcomes.postpone(job, free_at)
                 return None
+        tried_today = link.checkin_tried_day == hoyolab_schedule.day_of(now)
+        limit = self._limit_in_the_way(session, job, usage, now, tried_today)
+        if limit is not None:
+            self._put_off(session, locked, limit, now)
+            return None
         try:
             cookies = hoyolab_vault.unseal(link.user_id, SealedCookies(link.key_id, link.secret))
         except VaultError as failure:
@@ -336,10 +357,55 @@ class Worker:
                 rejected = Outcome(Result.COOKIES_REJECTED)
                 hoyolab_outcomes.settle(session, job, link, rejected, now, self._rng)
             return None
-        job.state, job.started_at = JobState.RUNNING, now
+        job.state, job.started_at, job.result = JobState.RUNNING, now, None
+        if job.kind == JobKind.CHECKIN:
+            link.checkin_tried_day = hoyolab_schedule.day_of(now)
         if job.kind == JobKind.REDEEM and job.source == JobSource.AUTO:
             usage.codes_today += 1
-        return Work(job.id, link.user_id, job.kind, job.code, link.game_uid, link.region, cookies)
+        return Work(
+            job.id,
+            link.user_id,
+            job.kind,
+            job.code,
+            link.game_uid,
+            link.region,
+            cookies,
+            tried_today,
+        )
+
+    def _limit_in_the_way(
+        self,
+        session: Session,
+        job: HoyolabJob,
+        usage: HoyolabUsage,
+        now: datetime,
+        tried_today: bool,
+    ) -> Skipped | None:
+        kind = JobKind(job.kind)
+        cost = hoyolab_budget.COST[kind]
+        if kind == JobKind.CHECKIN and tried_today:
+            cost = hoyolab_budget.COST_AFTER_AN_ATTEMPT
+        if usage.calls_today + cost > REQUESTS_PER_DAY:
+            return Skipped.DAILY_LIMIT
+        if not hoyolab_budget.today(session, now).fits(kind, cost):
+            return Skipped.SHARED_LIMIT
+        return None
+
+    def _put_off(self, session: Session, locked: Locked, limit: Skipped, now: datetime) -> None:
+        job, link, usage = locked
+        shared = limit == Skipped.SHARED_LIMIT
+        if job.kind == JobKind.VERIFY:
+            again = hoyolab_schedule.after_reset(now, self._rng)
+            hoyolab_outcomes.postpone(job, again, limit)
+        elif job.source != JobSource.AUTO:
+            hoyolab_outcomes.finish(job, JobState.FAILED, limit, now)
+            if shared and job.kind == JobKind.CHECKIN:
+                usage.manual_today = max(0, usage.manual_today - 1)
+        elif shared and job.kind == JobKind.CHECKIN:
+            hoyolab_outcomes.skip_checkin_today(session, job, link, now, self._rng)
+        else:
+            again = hoyolab_schedule.tomorrow_early(now, self._rng)
+            hoyolab_outcomes.postpone(job, again, limit)
 
     def _reason_to_skip(
         self, session: Session, job: HoyolabJob, link: HoyolabLink, now: datetime
@@ -398,7 +464,7 @@ class Worker:
         if work.kind == JobKind.VERIFY:
             return await client.verify_link()
         if work.kind == JobKind.CHECKIN:
-            return await client.check_in()
+            return await client.check_in(read_first=work.tried_today)
         return await client.redeem(work.code, game_uid=work.game_uid, region=work.region)
 
     def _count_request(self, work: Work) -> None:
@@ -411,13 +477,18 @@ class Worker:
             row = hoyolab_codes.worker_row(session, lock=True)
             row.heartbeat_at = now
             if row.calls_day != hoyolab_schedule.day_of(now):
-                row.calls_day, row.calls_today = hoyolab_schedule.day_of(now), 0
+                row.calls_day = hoyolab_schedule.day_of(now)
+                row.calls_today = row.checkin_calls_today = row.verify_calls_today = 0
             if row.paused_until is not None and row.paused_until > now:
                 raise Held
-            if usage.calls_today >= REQUESTS_PER_DAY or row.calls_today >= REQUESTS_PER_DAY_TOTAL:
-                raise LimitReached
+            if usage.calls_today >= REQUESTS_PER_DAY:
+                raise LimitReached(Skipped.DAILY_LIMIT)
+            if row.calls_today >= get_settings().hoyolab_requests_per_day:
+                raise LimitReached(Skipped.SHARED_LIMIT)
             usage.calls_today += 1
             row.calls_today += 1
+            row.checkin_calls_today += work.kind == JobKind.CHECKIN
+            row.verify_calls_today += work.kind == JobKind.VERIFY
 
     def _put_back(self, work: Work) -> None:
         with self._sessions.begin() as session:
@@ -425,17 +496,12 @@ class Worker:
             if locked is not None:
                 hoyolab_outcomes.postpone(locked.job, None)
 
-    def _over_limit(self, work: Work) -> None:
+    def _over_limit(self, work: Work, limit: Skipped) -> None:
         now = self._clock.now()
         with self._sessions.begin() as session:
             locked = _lock(session, work, now)
-            if locked is None:
-                return
-            job = locked.job
-            if job.source == JobSource.AUTO or job.kind == JobKind.VERIFY:
-                hoyolab_outcomes.postpone(job, hoyolab_schedule.tomorrow_early(now, self._rng))
-            else:
-                hoyolab_outcomes.finish(job, JobState.FAILED, Skipped.DAILY_LIMIT, now)
+            if locked is not None:
+                self._put_off(session, locked, limit, now)
 
     def _settle(self, work: Work, outcome: Outcome) -> None:
         now = self._clock.now()
@@ -450,28 +516,16 @@ class Worker:
                     f"{hoyolab_codes.ACCOUNTS_TO_RETIRE} linked accounts, so it is no longer "
                     "tried for anyone. The codes table was not changed."
                 )
-            if outcome.result in TROUBLE and self._stops_everything(work.user_id, now):
-                self._stop_everything(session, outcome.result, now)
+            pause = hoyolab_safety.review(session, outcome.result, now)
+            if pause is not None:
                 alerts.append(
-                    f"HoYoLAB answered {outcome.result} on {TROUBLE_ACCOUNTS} accounts within an "
-                    "hour, so all check-ins and codes are stopped for 24 hours."
+                    f"HoYoLAB stopped {pause.tally.stopped} of the last {pause.tally.tried} "
+                    f'accounts with a captcha or "too many requests", so all check-ins and codes '
+                    f"are paused for {pause.hours:g} hours."
                 )
         for content in alerts:
             logger.warning(content)
             self._alert(_message(content))
-
-    def _stops_everything(self, user_id: uuid.UUID, now: datetime) -> bool:
-        self._trouble[user_id] = now
-        self._trouble = {
-            user: moment for user, moment in self._trouble.items() if now - moment < TROUBLE_WINDOW
-        }
-        return len(self._trouble) >= TROUBLE_ACCOUNTS
-
-    def _stop_everything(self, session: Session, result: Result, now: datetime) -> None:
-        self._trouble.clear()
-        row = hoyolab_codes.worker_row(session, lock=True)
-        row.paused_until = now + STOP_FOR
-        row.pause_reason = f"{result} on {TROUBLE_ACCOUNTS} accounts within an hour"
 
 
 def _log_to_console() -> None:
@@ -501,8 +555,13 @@ async def _serve(sessions: sessionmaker[Session]) -> None:
 
 def serve(sessions: sessionmaker[Session]) -> int:
     _log_to_console()
+    try:
+        get_settings().check_hoyolab()
+    except RuntimeError as problem:
+        logger.error("%s", problem)
+        return 1
+    logger.info(hoyolab_links.who_can_link())
     if not get_settings().hoyolab_enabled:
-        logger.info("HoYoLAB links are switched off")
         return 0
     try:
         ready = hoyolab_vault.holds_current_key()

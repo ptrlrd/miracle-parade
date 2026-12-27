@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.models import HoyolabJob, HoyolabLink, HoyolabWorker, User
 from app.services import (
+    hoyolab_budget,
     hoyolab_codes,
     hoyolab_notices,
     hoyolab_schedule,
@@ -34,7 +35,6 @@ from app.services.hoyolab_states import (
 )
 from app.services.hoyolab_vault import SealedCookies, VaultError
 
-EVERYONE = "*"
 CONSENT_VERSION = 1
 MANUAL_RUNS_PER_DAY = 3
 REQUESTS_PER_DAY = 40
@@ -61,13 +61,33 @@ class HoyolabRefusal(ServiceError):
         self.status = status
         self.reason = reason
 
+    def details(self) -> dict[str, str]:
+        reset = hoyolab_schedule.next_reset(datetime.now(UTC))
+        return {"reason": self.reason, "resetsAt": reset.isoformat()}
+
 
 def available_to(discord_id: str | None) -> bool:
     settings = get_settings()
     if not (settings.hoyolab_enabled and settings.hoyolab_public_key and discord_id):
         return False
-    allowed = settings.hoyolab_allowed_list
-    return EVERYONE in allowed or discord_id in allowed
+    return settings.hoyolab_access.includes(discord_id)
+
+
+def who_can_link() -> str:
+    settings = get_settings()
+    if not settings.hoyolab_enabled:
+        return "HoYoLAB links are switched off"
+    if not settings.hoyolab_public_key:
+        return "HoYoLAB links are on, but nobody can link: MP_HOYOLAB_PUBLIC_KEY is empty"
+    access = settings.hoyolab_access
+    if access.everybody:
+        who = "everybody can link"
+    elif access.discord_ids:
+        who = f"only listed Discord accounts can link ({len(access.discord_ids)})"
+    else:
+        who = "nobody can link: MP_HOYOLAB_ALLOWED_DISCORD_IDS is empty"
+    ignored = f" ({access.unreadable} unreadable entries ignored)" if access.unreadable else ""
+    return f"HoYoLAB links are on, and {who}{ignored}"
 
 
 def not_available() -> HoyolabRefusal:
@@ -142,7 +162,13 @@ def feature_statuses(link: HoyolabLink) -> dict[Feature, str]:
     return {Feature.CHECKIN: link.checkin_status, Feature.REDEEM: link.redeem_status}
 
 
-CARRIED = ("paused_until", "checkin_fails", "redeem_fails")
+CARRIED = (
+    "paused_until",
+    "checkin_fails",
+    "redeem_fails",
+    "checkin_tried_day",
+    "checkin_skipped_day",
+)
 
 
 def _daily_limit() -> HoyolabRefusal:
@@ -172,10 +198,12 @@ def link_account(
     require_available(user)
     if agreed_version != consent_version(source):
         raise HoyolabRefusal(409, "consent_changed", "The terms changed. Read them again.")
+    if not auto_checkin and not auto_redeem:
+        raise HoyolabRefusal(422, "nothing_chosen", "Turn on the daily check-in or new codes.")
     now = datetime.now(UTC)
     usage = hoyolab_usage.lock(session, user.id, now)
     if usage.links_today >= LINKS_PER_DAY:
-        raise _daily_limit()
+        raise HoyolabRefusal(429, "links_used_up", "You have linked too many times today.")
     usage.links_today += 1
     carried = _replace_earlier(session, user.id)
     sealed = hoyolab_vault.seal(user.id, cookies)
@@ -278,6 +306,8 @@ def _require_ready(session: Session, link: HoyolabLink, feature: Feature, now: d
     worker = session.get(HoyolabWorker, 1)
     if worker is not None and worker.paused_until is not None and worker.paused_until > now:
         raise HoyolabRefusal(503, "all_paused", "Everything is paused for now. Try again later.")
+    if not hoyolab_budget.today(session, now).fits(JobKind(feature)):
+        raise HoyolabRefusal(503, "shared_limit", "The limit for everyone is reached for today.")
 
 
 def _spend_manual_run(session: Session, link: HoyolabLink, now: datetime) -> None:
@@ -376,13 +406,19 @@ def jobs(session: Session, user: User | None, ids: Collection[uuid.UUID]) -> lis
     return [found[job_id] for job_id in dict.fromkeys(ids) if job_id in found]
 
 
+LIMITED = {JobKind.VERIFY: "link", JobKind.CHECKIN: "checkin", JobKind.REDEEM: "redeem"}
+
+
 def _worker_payload(session: Session, now: datetime) -> dict[str, Any]:
     row = session.get(HoyolabWorker, 1, populate_existing=True)
     beat = row.heartbeat_at if row else None
     held = row.paused_until if row and row.paused_until and row.paused_until > now else None
+    budget = hoyolab_budget.today(session, now)
     return {
         "online": beat is not None and now - beat < WORKER_STALE,
         "pausedUntil": _when(held),
+        "full": [name for kind, name in LIMITED.items() if not budget.fits(kind)],
+        "resetsAt": _when(hoyolab_schedule.next_reset(now)),
     }
 
 
@@ -424,6 +460,7 @@ def status(session: Session, user: User | None) -> dict[str, Any]:
             "auto": link.auto_checkin,
             "status": statuses[Feature.CHECKIN],
             "doneToday": link.last_checkin_day == today,
+            "skippedToday": link.checkin_skipped_day == today and link.last_checkin_day != today,
             "lastDay": link.last_checkin_day.isoformat() if link.last_checkin_day else None,
             "nextAt": _when(link.next_checkin_at) if link.auto_checkin else None,
         },

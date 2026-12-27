@@ -219,10 +219,11 @@ class HoyolabClient:
             return outcome
         return Outcome(Result.ALREADY_DONE if info.signed_in else Result.NOT_DONE, 0)
 
-    async def check_in(self) -> Outcome:
-        before = await self.checkin_status()
-        if before.result is not Result.NOT_DONE:
-            return before
+    async def check_in(self, *, read_first: bool = True) -> Outcome:
+        if read_first:
+            before = await self.checkin_status()
+            if before.result is not Result.NOT_DONE:
+                return before
         signed, _ = await self._call(
             self._cookies.checkin, lambda client: client.claim_daily_reward(reward=False)
         )

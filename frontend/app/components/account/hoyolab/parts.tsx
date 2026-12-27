@@ -1,12 +1,15 @@
 "use client";
 
-import type { ReactNode, Ref } from "react";
+import { createContext, useContext, type ReactNode, type Ref } from "react";
 import { useTranslations } from "next-intl";
 import { Tag } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import type { Reason } from "@/lib/hoyolab";
+import { useLocalMoment } from "./local-moment";
 
 export type HeadingRef = Ref<HTMLHeadingElement>;
+
+export const ResetTime = createContext<string | null>(null);
 
 export function StageHeading({ ref, children }: { ref: HeadingRef; children: ReactNode }) {
   return (
@@ -22,9 +25,11 @@ export function Notice({ children }: { children: ReactNode }) {
 
 export function ReasonText({ id, reason, children }: { id?: string; reason: Reason; children?: ReactNode }) {
   const t = useTranslations("hoyolab.reason");
+  const moment = useLocalMoment();
+  const time = moment(useContext(ResetTime));
   return (
     <p id={id} role="alert" className="max-w-measure text-small font-bold text-danger">
-      {t(reason)} {children}
+      {t(reason, { time })} {children}
     </p>
   );
 }

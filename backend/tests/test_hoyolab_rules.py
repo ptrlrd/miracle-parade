@@ -99,12 +99,15 @@ def test_a_missed_slot_runs_soon_and_a_done_day_runs_tomorrow():
     assert hoyolab_schedule.day_of(planned) == date(2026, 12, 28)
 
 
+TRIAL_ID = "1" * 18
+
+
 @pytest.fixture()
 def trial(monkeypatch):
     settings = get_settings()
     monkeypatch.setattr(settings, "environment", "development")
     monkeypatch.setattr(settings, "hoyolab_enabled", True)
-    monkeypatch.setattr(settings, "hoyolab_allowed_discord_ids", "111")
+    monkeypatch.setattr(settings, "hoyolab_allowed_discord_ids", TRIAL_ID)
     monkeypatch.setattr(hoyolab_client, "REQUEST_TIMEOUT_SECONDS", 0.3)
     monkeypatch.setattr(hoyolab_pace, "REQUEST_GAP_SECONDS", (0.0, 0.0))
     return settings
@@ -195,13 +198,13 @@ def test_the_live_check_asks_only_for_the_cookies_it_needs():
         ("environment", "production"),
         ("hoyolab_enabled", False),
         ("hoyolab_allowed_discord_ids", "*"),
-        ("hoyolab_allowed_discord_ids", "222"),
+        ("hoyolab_allowed_discord_ids", "2" * 18),
     ],
 )
 def test_the_live_check_refuses_outside_the_trial(trial, cookie_file, monkeypatch, setting, value):
     monkeypatch.setattr(trial, setting, value)
     monkeypatch.setattr(hoyolab_try, "run", lambda *_args, **_options: pytest.fail("it ran"))
-    arguments = ["hoyolab-try", "--discord-id", "111", "--cookies-file", str(cookie_file)]
+    arguments = ["hoyolab-try", "--discord-id", TRIAL_ID, "--cookies-file", str(cookie_file)]
     assert cli.main(arguments) == 1
 
 
@@ -209,7 +212,7 @@ def test_a_bad_cookie_file_sends_nothing_and_shows_nothing(trial, tmp_path, monk
     file = tmp_path / "cookies.txt"
     file.write_text(f"ltuid_v2=1; stoken={SENTINEL}")
     monkeypatch.setattr(hoyolab_try, "run", lambda *_args, **_options: pytest.fail("it ran"))
-    arguments = ["hoyolab-try", "--discord-id", "111", "--cookies-file"]
+    arguments = ["hoyolab-try", "--discord-id", TRIAL_ID, "--cookies-file"]
     assert cli.main([*arguments, str(file)]) == 1
     assert cli.main([*arguments, str(tmp_path / "missing.txt")]) == 1
     printed = capsys.readouterr()

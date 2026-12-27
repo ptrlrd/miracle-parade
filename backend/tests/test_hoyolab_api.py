@@ -41,6 +41,7 @@ def form(**changes):
         "understood": True,
         "ownAccount": True,
         "consentVersion": 1,
+        "autoCheckin": True,
         **changes,
     }
 
@@ -256,12 +257,40 @@ def test_linking_is_limited_to_a_few_times_a_day(member, db):
         assert member.post(f"{URL}/unlink").json() == {"unlinked": True}
     assert answers == [200] * 5
     write_limiter.reset()
-    assert reason(member.post(f"{URL}/link", json=form())) == (429, "daily_limit")
+    assert reason(member.post(f"{URL}/link", json=form())) == (429, "links_used_up")
     assert count(db, HoyolabLink) == 0
     only_usage(db).day -= timedelta(days=1)
     db.commit()
     assert member.post(f"{URL}/link", json=form()).status_code == 200
     assert only_usage(db).links_today == 1
+
+
+@pytest.mark.parametrize("wanted", [{"autoCheckin": True}, {"autoRedeem": True}])
+def test_a_link_needs_at_least_one_feature(member, db, wanted):
+    neither = member.post(f"{URL}/link", json=form(autoCheckin=False))
+    assert reason(neither) == (422, "nothing_chosen")
+    assert count(db, HoyolabLink) == 0
+    one = form(**{"autoCheckin": False, **wanted})
+    assert member.post(f"{URL}/link", json=one).status_code == 200
+
+
+def test_a_full_day_is_not_blamed_on_the_player(linked, bot, db):
+    now = datetime.now(UTC)
+    today = hoyolab_schedule.day_of(now)
+    db.add(HoyolabWorker(id=1, calls_day=today, calls_today=20_000, heartbeat_at=now))
+    db.commit()
+    shown = linked.get(URL).json()
+    assert shown["worker"]["full"] == ["link", "checkin", "redeem"]
+    assert shown["worker"]["resetsAt"] == hoyolab_schedule.next_reset(now).isoformat()
+    refused = linked.post(f"{URL}/checkin")
+    assert reason(refused) == (503, "shared_limit")
+    assert refused.json()["resetsAt"] == shown["worker"]["resetsAt"]
+    assert reason(bot.post(on_discord("member", "/checkin"))) == (503, "shared_limit")
+    assert linked.get(URL).json()["link"]["manualRunsLeft"] == 3
+    db.scalar(select(HoyolabWorker)).calls_day = today - timedelta(days=1)
+    db.commit()
+    assert linked.get(URL).json()["worker"]["full"] == []
+    assert linked.post(f"{URL}/checkin").status_code == 200
 
 
 def test_unlinking_does_not_give_the_runs_of_the_day_back(linked, db):
@@ -442,6 +471,7 @@ def test_the_answer_does_not_tell_whether_an_account_exists(member, bot, db, mon
 
 
 def test_switches_change_one_at_a_time_and_plan_the_checkin(linked, bot, db):
+    linked.post(f"{URL}/settings", json={"autoCheckin": False})
     shown = linked.post(f"{URL}/settings", json={"autoCheckin": True}).json()["link"]
     assert (shown["checkin"]["auto"], shown["redeem"]["auto"]) == (True, False)
     planned = datetime.fromisoformat(shown["checkin"]["nextAt"])

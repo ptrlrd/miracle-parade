@@ -50,6 +50,7 @@ export const OUTCOMES = [
   "switched_off",
   "paused",
   "daily_limit",
+  "shared_limit",
   "not_usable",
 ] as const;
 export type Outcome = (typeof OUTCOMES)[number];
@@ -70,6 +71,9 @@ export const REASONS = [
   "waiting",
   "all_paused",
   "daily_limit",
+  "shared_limit",
+  "links_used_up",
+  "nothing_chosen",
   "nothing_to_try",
   "nothing_paused",
   "relink_needed",
@@ -112,7 +116,14 @@ export interface HoyolabLink {
   notify: Notify;
   pausedUntil: string | null;
   manualRunsLeft: number;
-  checkin: { auto: boolean; status: string; doneToday: boolean; lastDay: string | null; nextAt: string | null };
+  checkin: {
+    auto: boolean;
+    status: string;
+    doneToday: boolean;
+    skippedToday: boolean;
+    lastDay: string | null;
+    nextAt: string | null;
+  };
   redeem: { auto: boolean; status: string; hasCookies: boolean; codes: TriedCode[] };
   problems: { feature: ProblemScope; status: string }[];
   jobs: HoyolabJob[];
@@ -121,7 +132,7 @@ export interface HoyolabLink {
 export interface HoyolabStatus {
   available: boolean;
   consentVersion: number;
-  worker: { online: boolean; pausedUntil: string | null };
+  worker: { online: boolean; pausedUntil: string | null; full: ProblemScope[]; resetsAt: string };
   link: HoyolabLink | null;
 }
 
@@ -155,21 +166,33 @@ export const NO_CHOICES: LinkChoices = {
   autoRedeem: false,
 };
 
-export type Stage = "closed" | "form" | "checking" | "unreached" | "stopped" | "linked";
+export type Stage = "closed" | "form" | "checking" | "limited" | "unreached" | "stopped" | "linked";
 
 export function consentGiven(choices: LinkChoices): boolean {
   return choices.understood && choices.ownAccount;
+}
+
+export function featureChosen(choices: LinkChoices): boolean {
+  return choices.autoCheckin || choices.autoRedeem;
+}
+
+export function nothingRuns(link: HoyolabLink): boolean {
+  return !link.checkin.auto && !link.redeem.auto;
 }
 
 export function isUnfinished(job: HoyolabJob): boolean {
   return job.state === "queued" || job.state === "running";
 }
 
-export function stageOf({ available, link }: HoyolabStatus): Stage {
+const LIMITS: ReadonlySet<string | null> = new Set(["shared_limit", "daily_limit"]);
+
+export function stageOf({ available, worker, link }: HoyolabStatus): Stage {
   if (!link) return available ? "form" : "closed";
   if (!available) return "stopped";
   if (link.checkin.status !== "pending" && link.redeem.status !== "pending") return "linked";
-  return link.jobs.some((job) => job.kind === "verify" && isUnfinished(job)) ? "checking" : "unreached";
+  const check = link.jobs.find((job) => job.kind === "verify" && isUnfinished(job));
+  if (!check) return "unreached";
+  return LIMITS.has(check.result) || (check.state === "queued" && worker.full.includes("link")) ? "limited" : "checking";
 }
 
 export function shownInSettings(status: HoyolabStatus | null): boolean {
@@ -210,11 +233,13 @@ export function reasonOf(error: unknown): Reason {
 const QUICK_POLL_MS = 3000;
 const CALM_POLL_MS = 10_000;
 const IDLE_POLL_MS = 30_000;
+const LIMITED_POLL_MS = 300_000;
 const QUICK_FOR_MS = 60_000;
 
 export function pollDelay(status: HoyolabStatus, waitedMs: number): number | null {
   const waiting = status.link?.jobs.some((job) => isUnfinished(job) && (job.kind === "verify" || job.source !== "auto"));
   if (!waiting) return null;
+  if (stageOf(status) === "limited") return LIMITED_POLL_MS;
   if (!status.worker.online || status.worker.pausedUntil || status.link?.pausedUntil) return IDLE_POLL_MS;
   return waitedMs < QUICK_FOR_MS ? QUICK_POLL_MS : CALM_POLL_MS;
 }

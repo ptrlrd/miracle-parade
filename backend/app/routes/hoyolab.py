@@ -215,7 +215,7 @@ def _cookie_bot(actor: Actor = Depends(_bot)) -> Actor:
 def _require_room_for_a_link() -> None:
     try:
         write_limiter.check(
-            DISCORD_LINKS, hoyolab_discord.LINKS_PER_HOUR, window=HOUR_SECONDS, record=False
+            DISCORD_LINKS, hoyolab_discord.links_per_hour(), window=HOUR_SECONDS, record=False
         )
     except HTTPException as full:
         raise hoyolab_discord.too_many_links() from full
@@ -341,7 +341,7 @@ def discord_unlink(
     description=f"Direct messages waiting to be sent, oldest first, with their text. {SCOPE_NOTE}",
 )
 def notices(_actor: Actor = Depends(_bot), db: Session = Depends(get_session)) -> dict[str, Any]:
-    return {"notices": hoyolab_notices.undelivered(db)}
+    return {"notices": hoyolab_notices.undelivered(db, datetime.now(UTC))}
 
 
 @router.post(

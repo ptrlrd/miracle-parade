@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AccountLoading } from "@/app/components/account/AccountFrame";
 import { refreshAccount, useAccount } from "@/app/components/account/account-store";
@@ -10,7 +10,6 @@ import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { Button, buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { getPathname } from "@/i18n/navigation";
-import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { editorApi } from "@/lib/editor-api";
 import {
   isUnfinished,
@@ -20,15 +19,16 @@ import {
   stageOf,
   type Feature,
   type HoyolabJob,
+  type HoyolabLink,
   type HoyolabStatus,
   type Reason,
   type Stage,
 } from "@/lib/hoyolab";
-import { pacificMoment } from "@/lib/pacific";
 import { HOYOLAB_PATH } from "@/lib/private-paths";
 import { LinkedView, type Spot } from "./LinkedView";
 import { LinkForm } from "./LinkForm";
-import { Notice, ReasonText, StageHeading, type HeadingRef } from "./parts";
+import { useLocalMoment } from "./local-moment";
+import { Notice, ReasonText, ResetTime, StageHeading, type HeadingRef } from "./parts";
 import { UnlinkSection } from "./UnlinkSection";
 
 type Shown = Stage | "relink" | "unlinked" | "unavailable";
@@ -69,12 +69,24 @@ export function BackLink() {
 
 function WorkerNotices({ status }: { status: HoyolabStatus }) {
   const t = useTranslations("hoyolab.worker");
-  const format = useSiteFormatter();
+  const moment = useLocalMoment();
   const { worker, link } = status;
-  if (worker.pausedUntil) return <Notice>{t("paused", { time: pacificMoment(format, worker.pausedUntil) })}</Notice>;
+  if (worker.pausedUntil) return <Notice>{t("paused", { time: moment(worker.pausedUntil) })}</Notice>;
   if (!worker.online) return <Notice>{t("offline")}</Notice>;
-  if (link?.pausedUntil) return <Notice>{t("linkPaused", { time: pacificMoment(format, link.pausedUntil) })}</Notice>;
+  if (link?.pausedUntil) return <Notice>{t("linkPaused", { time: moment(link.pausedUntil) })}</Notice>;
   return null;
+}
+
+export function LimitedStage({ headingRef, link }: { headingRef: HeadingRef; link: HoyolabLink }) {
+  const t = useTranslations("hoyolab.limited");
+  const moment = useLocalMoment();
+  const resetsAt = useContext(ResetTime);
+  const own = link.jobs.some((job) => job.kind === "verify" && isUnfinished(job) && job.result === "daily_limit");
+  return (
+    <Simple headingRef={headingRef} title={t("title")} body={t(own ? "own" : "shared", { time: moment(resetsAt) })}>
+      {link.notify !== "off" && <p className="max-w-measure">{t("message")}</p>}
+    </Simple>
+  );
 }
 
 function currentJobs(asked: readonly HoyolabJob[], jobs: readonly HoyolabJob[]): HoyolabJob[] {
@@ -200,11 +212,11 @@ export function HoyolabPanel() {
 
   if (!stage) return <AccountLoading label={t("loading")} />;
   return (
-    <>
+    <ResetTime.Provider value={status?.worker.resetsAt ?? null}>
       <p role="status" className={live && stage === "linked" ? "text-small font-bold" : "sr-only"}>
         {live}
       </p>
-      {status && link && (stage === "linked" || stage === "checking") && <WorkerNotices status={status} />}
+      {status && link && (stage === "linked" || stage === "checking" || stage === "limited") && <WorkerNotices status={status} />}
       {stage === "unavailable" && (
         <Simple headingRef={heading} title={t("unavailable.title")} body={t("unavailable.body")}>
           <Button variant="secondary" onClick={() => void load()}>
@@ -251,6 +263,7 @@ export function HoyolabPanel() {
           )}
         </Simple>
       )}
+      {stage === "limited" && link && <LimitedStage headingRef={heading} link={link} />}
       {stage === "unreached" && (
         <Simple headingRef={heading} title={t("unreached.title")} body={t("unreached.body")}>
           <Button
@@ -278,7 +291,7 @@ export function HoyolabPanel() {
         />
       )}
       {link && stage !== "relink" && stage !== "unlinked" && unlinkSection}
-    </>
+    </ResetTime.Provider>
   );
 }
 

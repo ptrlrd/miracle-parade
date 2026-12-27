@@ -30,6 +30,7 @@ class Skipped(StrEnum):
     SWITCHED_OFF = "switched_off"
     PAUSED = "paused"
     DAILY_LIMIT = "daily_limit"
+    SHARED_LIMIT = "shared_limit"
     NOT_USABLE = "not_usable"
 
 
@@ -91,6 +92,8 @@ class NoticeKind(StrEnum):
     LINKED_ELSEWHERE = "linked_elsewhere"
     CONSENT_OUTDATED = "consent_outdated"
     UNREACHABLE = "unreachable"
+    CHECKIN_SKIPPED = "checkin_skipped"
+    LINK_CHECKED = "link_checked"
     CHECKIN_RESULT = "checkin_result"
     CODE_RESULT = "code_result"
 

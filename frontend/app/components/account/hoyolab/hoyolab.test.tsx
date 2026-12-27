@@ -22,18 +22,24 @@ vi.mock("@/i18n/navigation", () => ({
 import { generateMetadata } from "@/app/[locale]/account/hoyolab/page";
 import { PublicPagesOnly } from "@/app/components/shell/PublicPagesOnly";
 import { CookieFields, NO_SHAPES } from "./CookieFields";
-import { BackLink } from "./HoyolabPage";
+import { CookieListPicture } from "./CookieListPicture";
+import { BackLink, LimitedStage } from "./HoyolabPage";
 import { HoyolabSettingRow } from "./HoyolabRow";
 import { LinkedView } from "./LinkedView";
 import { LinkForm } from "./LinkForm";
 import { emptyBoxes } from "./empty-boxes";
+import { localMoment } from "./local-moment";
+import { ReasonText, ResetTime } from "./parts";
+
+const RESETS_AT = "2026-12-28T16:00:00+00:00";
+const RESET_TIME = localMoment("eng", RESETS_AT);
 
 const nothing = () => undefined;
 
 function render(node: ReactNode): string {
   return renderToStaticMarkup(
     <NextIntlClientProvider locale="eng" messages={eng} timeZone="UTC">
-      {node}
+      <ResetTime.Provider value={RESETS_AT}>{node}</ResetTime.Provider>
     </NextIntlClientProvider>,
   );
 }
@@ -53,7 +59,7 @@ const submitTag = (html: string) => /<button type="submit"[^>]*>/.exec(html)?.[0
 const inputs = (html: string) => html.match(/<(?:input|textarea)[^>]*>/g) ?? [];
 
 function status(change: Partial<HoyolabStatus> = {}): HoyolabStatus {
-  return { available: true, consentVersion: 1, worker: { online: true, pausedUntil: null }, link: null, ...change };
+  return { available: true, consentVersion: 1, worker: { online: true, pausedUntil: null, full: [], resetsAt: RESETS_AT }, link: null, ...change };
 }
 
 const LINK: HoyolabLink = {
@@ -65,7 +71,7 @@ const LINK: HoyolabLink = {
   notify: "problems",
   pausedUntil: null,
   manualRunsLeft: 3,
-  checkin: { auto: true, status: "active", doneToday: false, lastDay: "2026-12-26", nextAt: null },
+  checkin: { auto: true, status: "active", doneToday: false, skippedToday: false, lastDay: "2026-12-26", nextAt: null },
   redeem: { auto: false, status: "active", hasCookies: true, codes: [] },
   problems: [],
   jobs: [],
@@ -97,13 +103,18 @@ describe("the link form", () => {
     expect(html).toContain("Tick both required boxes to go on.");
   });
 
-  it("turns the button on only when both boxes are ticked", () => {
+  it("turns the button on only when both boxes are ticked and something is to be turned on", () => {
     expect(submitTag(form({ understood: true }))).toContain("disabled=\"\"");
     expect(submitTag(form({ ownAccount: true }))).toContain("disabled=\"\"");
     expect(submitTag(form({ autoCheckin: true, autoRedeem: true }))).toContain("disabled=\"\"");
-    const ready = submitTag(form({ understood: true, ownAccount: true }));
-    expect(ready).not.toBe("");
-    expect(ready).not.toContain("disabled=\"\"");
+    const nothingOn = form({ understood: true, ownAccount: true });
+    expect(submitTag(nothingOn)).toContain("disabled=\"\"");
+    expect(nothingOn).toContain(eng.hoyolab.form.needFeature);
+    for (const feature of ["autoCheckin", "autoRedeem"] as const) {
+      const ready = submitTag(form({ understood: true, ownAccount: true, [feature]: true }));
+      expect(ready).not.toBe("");
+      expect(ready).not.toContain("disabled=\"\"");
+    }
   });
 
   it("shows the whole consent text before the first cookie box", () => {
@@ -179,7 +190,74 @@ describe("the cookie boxes", () => {
   });
 });
 
+describe("the cookie steps", () => {
+  const text = form().replace(/<[^>]*>/g, "").replaceAll("&#x27;", "'").replaceAll("&gt;", ">").replaceAll("&quot;", '"');
+
+  it("name the one list, the hidden tab, the left column and how to copy a value", () => {
+    for (const said of [
+      "https://www.hoyolab.com",
+      ">> arrow",
+      "left column",
+      "small arrow next to Cookies to expand it",
+      "every cookie you need is in it",
+      "Double-click its value",
+      "Command + C",
+      "Command + Option + I",
+      "Request Headers",
+    ]) {
+      expect(text).toContain(said);
+    }
+  });
+
+  it("have a place for a labeled picture and ship none until there is one", () => {
+    expect(form()).not.toContain("<img");
+    const html = render(<CookieListPicture picture={{ src: "https://cdn.test/list.png", width: 1200, height: 700 }} />);
+    expect(html).toContain('src="https://cdn.test/list.png"');
+    expect(html).toContain("https://www.hoyolab.com selected");
+  });
+});
+
+describe("limits", () => {
+  const words = (html: string) => html.replaceAll("&#x27;", "'");
+  const waiting = (result: string) => ({
+    ...LINK,
+    jobs: [{ id: "1", kind: "verify" as const, source: "site" as const, code: null, state: "queued" as const, result, createdAt: "", finishedAt: null }],
+  });
+
+  it("tell the shared limit from the player's own, with the reset in local time", () => {
+    const shared = words(render(<LimitedStage headingRef={null} link={waiting("shared_limit")} />));
+    const own = words(render(<LimitedStage headingRef={null} link={waiting("daily_limit")} />));
+    expect(shared).toContain("today's limit for everyone");
+    expect(own).not.toContain("everyone");
+    for (const html of [shared, own]) expect(html).toContain(`after the reset at ${RESET_TIME}`);
+    expect(shared).toContain("message on Discord");
+    expect(render(<LimitedStage headingRef={null} link={{ ...waiting("shared_limit"), notify: "off" }} />)).not.toContain("message on Discord");
+  });
+
+  it("are given with the time they end", () => {
+    for (const reason of ["shared_limit", "daily_limit", "links_used_up"] as const) {
+      const html = words(render(<ReasonText reason={reason} />));
+      expect(html).toContain(RESET_TIME);
+      expect(html).not.toContain("tomorrow");
+    }
+  });
+
+  it("show a skipped check-in and what to do today", () => {
+    const html = words(linked({ checkin: { ...LINK.checkin, skippedToday: true } }));
+    expect(html).toContain("Check in yourself on HoYoLAB today");
+    expect(html).toContain(RESET_TIME);
+  });
+});
+
 describe("the linked screen", () => {
+  it("says plainly that nothing runs when both features are off", () => {
+    const off = linked({ checkin: { ...LINK.checkin, auto: false } });
+    expect(off).toContain(eng.hoyolab.linked.nothingRuns);
+    expect(off).not.toContain(">Ready<");
+    expect(linked()).not.toContain(eng.hoyolab.linked.nothingRuns);
+    expect(linked()).toContain(">Ready<");
+  });
+
   it("lets a working link run both features by hand", () => {
     const html = linked();
     expect(button(html, "Check in now")).not.toContain("disabled=\"\"");

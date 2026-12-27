@@ -103,13 +103,14 @@ def test_a_create_only_seed_import_keeps_newer_text_and_retired_guides(
     anon, db, monkeypatch, tmp_path
 ):
     from app import cli
+    from app import db as database
 
     key = "guide.how-to-make-dough-fast"
     retire_by_seed(db)
     assert "guide.neighbor-gift-strategy" not in public_guide_keys(anon)
     import_data(db, newer(key, "Fresh wording from a release import."))
     db.commit()
-    monkeypatch.setattr(cli, "SessionLocal", lambda: db)
+    monkeypatch.setattr(database, "SessionLocal", lambda: db)
     assert cli.main(["import-data", "--create-only", str(SEED)]) == 0
     assert notes_of(anon, "how-to-make-dough-fast") == "Fresh wording from a release import."
     assert "guide.neighbor-gift-strategy" not in public_guide_keys(anon)
@@ -117,8 +118,9 @@ def test_a_create_only_seed_import_keeps_newer_text_and_retired_guides(
 
 def test_a_create_only_seed_import_still_fills_a_fresh_database(anon, db, monkeypatch):
     from app import cli
+    from app import db as database
 
-    monkeypatch.setattr(cli, "SessionLocal", lambda: db)
+    monkeypatch.setattr(database, "SessionLocal", lambda: db)
     assert cli.main(["import-data", "--create-only", str(SEED)]) == 0
     public = [
         row
@@ -131,12 +133,13 @@ def test_a_create_only_seed_import_still_fills_a_fresh_database(anon, db, monkey
 
 def test_a_create_only_seed_import_keeps_tables_changed_since(db, monkeypatch):
     from app import cli
+    from app import db as database
     from app.models import Dataset
 
     import_data(db, json.loads(SEED.read_text(encoding="utf-8")))
     newer_table = {"title": {"eng": "Redeem Codes"}, "sections": []}
     import_data(db, {"format": 1, "datasets": {"redeem-codes": newer_table}})
     db.commit()
-    monkeypatch.setattr(cli, "SessionLocal", lambda: db)
+    monkeypatch.setattr(database, "SessionLocal", lambda: db)
     assert cli.main(["import-data", "--create-only", str(SEED)]) == 0
     assert db.get(Dataset, "redeem-codes").data == newer_table

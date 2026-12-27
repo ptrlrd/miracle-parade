@@ -16,7 +16,7 @@ def refusal(discord_id: str) -> str | None:
     settings = get_settings()
     if settings.environment != "development":
         return "hoyolab-try only runs with MP_ENVIRONMENT=development."
-    if not settings.hoyolab_enabled or discord_id not in settings.hoyolab_allowed_list:
+    if not settings.hoyolab_enabled or discord_id not in settings.hoyolab_access.discord_ids:
         return "Switch the feature on and put this Discord ID in MP_HOYOLAB_ALLOWED_DISCORD_IDS."
     return None
 

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button, RuledList, RuledRow, Segmented } from "@/app/components/ui";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
@@ -8,6 +8,7 @@ import {
   canResume,
   FEATURE_STATUSES,
   isUnfinished,
+  nothingRuns,
   NOTIFY_LEVELS,
   problemsOf,
   serverOf,
@@ -19,9 +20,10 @@ import {
   type Reason,
   type TriedCode,
 } from "@/lib/hoyolab";
-import { pacificDay, pacificMoment } from "@/lib/pacific";
+import { pacificDay } from "@/lib/pacific";
+import { useLocalMoment } from "./local-moment";
 import { useOutcomeText } from "./outcome-text";
-import { ReasonText, StageHeading, StatusTag, type HeadingRef } from "./parts";
+import { Notice, ReasonText, ResetTime, StageHeading, StatusTag, type HeadingRef } from "./parts";
 
 const CODES_SHOWN = 20;
 const RELINKED: ReadonlySet<string> = new Set([
@@ -109,7 +111,9 @@ function FeatureSection({
     <section className="flex min-w-0 flex-col items-start gap-4 border-t border-line-strong pt-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <h3 className="text-subhead">{title}</h3>
-        <StatusTag stopped={known !== "active" && known !== "pending"}>{t(`status.${known}`)}</StatusTag>
+        <StatusTag stopped={known !== "active" && known !== "pending"}>
+          {known === "active" && !auto ? t("linked.idle") : t(`status.${known}`)}
+        </StatusTag>
       </div>
       <p className="max-w-measure text-small text-muted">{lead}</p>
       <div className="flex w-full flex-wrap items-center justify-between gap-3">
@@ -159,6 +163,7 @@ function AskedLines({
 function CodeList({ codes }: { codes: readonly TriedCode[] }) {
   const t = useTranslations("hoyolab.redeem");
   const format = useSiteFormatter();
+  const moment = useLocalMoment();
   const describe = useOutcomeText();
   return (
     <div className="w-full">
@@ -175,7 +180,7 @@ function CodeList({ codes }: { codes: readonly TriedCode[] }) {
               <span>{describe("redeem", row.outcome)}</span>
               <span className="w-full text-fine text-muted">
                 {row.triedAt && pacificDay(format, row.triedAt)}
-                {!row.final && row.nextTryAt && ` · ${t("nextTry", { time: pacificMoment(format, row.nextTryAt) })}`}
+                {!row.final && row.nextTryAt && ` · ${t("nextTry", { time: moment(row.nextTryAt) })}`}
               </span>
             </li>
           ))}
@@ -199,6 +204,8 @@ export function LinkedView({
   const t = useTranslations("hoyolab");
   const server = useTranslations("server.names");
   const format = useSiteFormatter();
+  const moment = useLocalMoment();
+  const resetsAt = useContext(ResetTime);
   const { checkin, redeem } = link;
   const inDiscord = link.source === "discord";
   const place = serverOf(link.region);
@@ -219,6 +226,7 @@ export function LinkedView({
             {link.region && <RuledRow label={t("linked.server")}>{place ? server(place) : link.region}</RuledRow>}
             <RuledRow label={t("linked.since")}>{pacificDay(format, link.linkedAt)}</RuledRow>
           </RuledList>
+          {nothingRuns(link) && <Notice>{t("linked.nothingRuns")}</Notice>}
           <div className="grid gap-x-16 gap-y-8 lg:grid-cols-2 lg:items-start">
             <FeatureSection
               title={t("checkin.title")}
@@ -237,8 +245,11 @@ export function LinkedView({
                         })
                       : t("checkin.never")}
                 </p>
+                {checkin.auto && checkin.skippedToday && (
+                  <p className="font-bold">{t("checkin.skipped", { time: moment(resetsAt) })}</p>
+                )}
                 {checkin.nextAt && checkin.status === "active" && (
-                  <p className="text-muted">{t("checkin.next", { time: pacificMoment(format, checkin.nextAt) })}</p>
+                  <p className="text-muted">{t("checkin.next", { time: moment(checkin.nextAt) })}</p>
                 )}
               </div>
               <Button

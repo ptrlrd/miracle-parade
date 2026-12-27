@@ -3,11 +3,12 @@ from collections.abc import Collection
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import select, update
+from sqlalchemy import or_, select, update
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import HoyolabLink, HoyolabNotice, User
+from app.services import hoyolab_schedule
 from app.services.hoyolab_states import Feature, FeatureStatus, NoticeKind, Notify, Result
 
 FEED_LIMIT = 50
@@ -86,6 +87,17 @@ def text(kind: str, details: dict[str, Any]) -> str:
             )
         case NoticeKind.UNREACHABLE:
             return f"I could not reach HoYoLAB to check your link. To try again, {RESUME}."
+        case NoticeKind.CHECKIN_SKIPPED:
+            return (
+                "We've reached what we can do for everyone in one day, so I couldn't check you in "
+                f"today. Check in yourself on HoYoLAB before <t:{details.get('reset', 0)}:f>. "
+                "Tomorrow you're near the front of the line."
+            )
+        case NoticeKind.LINK_CHECKED:
+            return (
+                "Your HoYoLAB link is checked, and what you turned on now runs by itself. "
+                "See `/hoyolab status`."
+            )
         case NoticeKind.CHECKIN_RESULT:
             if details.get("result") == Result.ALREADY_DONE:
                 return "You were already checked in on HoYoLAB today."
@@ -116,19 +128,27 @@ def problems(statuses: dict[Feature, str], *, verified: bool) -> list[dict[str, 
     ]
 
 
-def undelivered(session: Session) -> list[dict[str, Any]]:
+def undelivered(session: Session, now: datetime) -> list[dict[str, Any]]:
     settings = get_settings()
     if not settings.hoyolab_enabled:
         return []
+    today = hoyolab_schedule.day_start(hoyolab_schedule.day_of(now))
     query = (
         select(HoyolabNotice, User.discord_id)
         .join(User, User.id == HoyolabNotice.user_id)
-        .where(HoyolabNotice.delivered_at.is_(None), User.discord_id.is_not(None))
+        .where(
+            HoyolabNotice.delivered_at.is_(None),
+            User.discord_id.is_not(None),
+            or_(
+                HoyolabNotice.kind != NoticeKind.CHECKIN_SKIPPED, HoyolabNotice.created_at >= today
+            ),
+        )
         .order_by(HoyolabNotice.created_at, HoyolabNotice.id)
         .limit(FEED_LIMIT)
     )
-    if "*" not in settings.hoyolab_allowed_list:
-        query = query.where(User.discord_id.in_(settings.hoyolab_allowed_list))
+    allowed = settings.hoyolab_access
+    if not allowed.everybody:
+        query = query.where(User.discord_id.in_(allowed.discord_ids))
     return [
         {
             "id": str(notice.id),

@@ -5,6 +5,7 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.models import HoyolabLink, User
 from app.services import hoyolab_links, hoyolab_usage
 from app.services.auth import discord_account
@@ -14,10 +15,13 @@ from app.services.hoyolab_cookies import CHECKIN_SETS, REFUSED_PREFIX, HoyolabCo
 from app.services.hoyolab_links import HoyolabRefusal
 from app.services.hoyolab_states import LinkSource, Notify
 
-LINKS_PER_HOUR = 30
 LINKS_WINDOW = timedelta(hours=1)
 LINKS_LOCK = 176_057
 CHECKIN_NAMES = frozenset(name for names in CHECKIN_SETS for name in names)
+
+
+def links_per_hour() -> int:
+    return get_settings().hoyolab_discord_links_per_hour
 
 
 def may_link(actor: Actor) -> bool:
@@ -53,7 +57,7 @@ def _hold_a_place(session: Session, now: datetime) -> None:
     recent = select(func.count()).where(
         HoyolabLink.source == LinkSource.DISCORD, HoyolabLink.consented_at > now - LINKS_WINDOW
     )
-    if session.scalar(recent) >= LINKS_PER_HOUR:
+    if session.scalar(recent) >= links_per_hour():
         raise too_many_links()
 
 

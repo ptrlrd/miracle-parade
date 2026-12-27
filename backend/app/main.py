@@ -1,3 +1,4 @@
+import logging
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
@@ -34,7 +35,7 @@ from app.routes import (
     uid_import,
 )
 from app.services.editing import ServiceError
-from app.services.hoyolab_links import HoyolabRefusal
+from app.services.hoyolab_links import HoyolabRefusal, who_can_link
 
 DESCRIPTION = """
 Read-only game data for Petit Planet, as shown on miracleparade.com.
@@ -122,6 +123,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     settings.check_startup()
     _start_error_reporting(settings.sentry_dsn, settings.environment)
+    logging.getLogger("uvicorn.error").info(who_can_link())
     app = FastAPI(
         title="Miracle Parade API",
         version="1.0.0",
@@ -197,8 +199,8 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(ServiceError)
     def service_error(_request: Request, exc: ServiceError) -> JSONResponse:
-        reason = {"reason": exc.reason} if isinstance(exc, HoyolabRefusal) else {}
-        return JSONResponse({"detail": exc.message, **reason}, status_code=exc.status)
+        details = exc.details() if isinstance(exc, HoyolabRefusal) else {}
+        return JSONResponse({"detail": exc.message, **details}, status_code=exc.status)
 
     app.include_router(auth.router, include_in_schema=False)
     app.include_router(editor.router, include_in_schema=False)

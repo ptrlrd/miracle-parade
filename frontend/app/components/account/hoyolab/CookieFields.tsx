@@ -5,16 +5,15 @@ import { useTranslations } from "next-intl";
 import { Button, TextInput, inputClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import {
-  bestSet,
-  clean,
   COOKIE_SETS,
   looksLikeCookies,
-  readPaste,
+  pasteInto,
   tally,
   type CookieGroup,
   type CookieName,
   type CookieValues,
 } from "@/lib/hoyolab-cookies";
+import { COOKIE_LIST_PICTURE, CookieListPicture } from "./CookieListPicture";
 import { ReasonText } from "./parts";
 
 export const NO_SHAPES: Record<CookieGroup, 0 | 1> = { checkin: 0, redeem: 0 };
@@ -65,6 +64,7 @@ function CookieSteps() {
           </li>
         ))}
       </ol>
+      <CookieListPicture picture={COOKIE_LIST_PICTURE} />
       <p className="font-bold">{t("warning")}</p>
     </>
   );
@@ -149,23 +149,15 @@ export function CookieFields({ values, shapes, error, onChange, onRefused }: Coo
 
   const take = (text: string) => {
     setTyped("");
-    const read = readPaste(text);
-    if (read.refused) {
+    const pasted = pasteInto(values, shapes, text);
+    if (pasted.refused) {
       setHeard("");
       onRefused();
       return;
     }
-    const names = Object.keys(read.cookies);
-    if (names.length === 0) {
-      setHeard(t("pasteNone"));
-      return;
-    }
-    const next = { ...clean(values), ...read.cookies };
-    const sets = { checkin: bestSet(next, "checkin"), redeem: bestSet(next, "redeem") };
-    const total = COOKIE_SETS.checkin[sets.checkin].length + COOKIE_SETS.redeem[sets.redeem].length;
-    const shown = tally(next, "checkin", sets.checkin).found.length + tally(next, "redeem", sets.redeem).found.length;
-    setHeard(t("pasteFound", { found: shown, total }));
-    onChange(next, sets);
+    const { found, total } = pasted;
+    setHeard(total === 0 ? t("pasteNone") : t("pasteFound", { found, total }));
+    onChange(pasted.values, pasted.shapes);
   };
 
   const setValue = (name: CookieName, text: string) => {

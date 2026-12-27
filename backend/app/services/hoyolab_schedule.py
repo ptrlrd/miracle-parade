@@ -9,6 +9,7 @@ FIRST_CHECKIN = timedelta(minutes=30)
 SPREAD = timedelta(hours=14)
 JITTER_SECONDS = 600
 SOON_SECONDS = (60, 600)
+REQUEST_GAP_SECONDS = (4.0, 9.0)
 
 chance = random.SystemRandom()
 
@@ -19,6 +20,10 @@ def day_of(now: datetime) -> date:
 
 def day_start(day: date) -> datetime:
     return datetime.combine(day, time(), ROLLOVER_ZONE)
+
+
+def next_reset(now: datetime) -> datetime:
+    return day_start(day_of(now) + DAY)
 
 
 def slot(user_id: uuid.UUID) -> timedelta:
@@ -44,6 +49,10 @@ def next_checkin(
     return max(checkin_on(user_id, day_of(now), rng), soon)
 
 
+def after_reset(now: datetime, rng: random.Random = chance) -> datetime:
+    return next_reset(now) + timedelta(seconds=rng.uniform(0, JITTER_SECONDS))
+
+
 def tomorrow_early(now: datetime, rng: random.Random = chance) -> datetime:
     jitter = timedelta(seconds=rng.uniform(0, 3600))
-    return day_start(day_of(now) + DAY) + FIRST_CHECKIN + jitter
+    return next_reset(now) + FIRST_CHECKIN + jitter

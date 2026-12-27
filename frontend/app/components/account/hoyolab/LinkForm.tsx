@@ -8,6 +8,7 @@ import { getPathname } from "@/i18n/navigation";
 import { editorApi } from "@/lib/editor-api";
 import {
   consentGiven,
+  featureChosen,
   CONSENT_VERSION,
   NO_CHOICES,
   reasonOf,
@@ -20,6 +21,9 @@ import { cookieProblem, cookiesToSend, type CookieValues } from "@/lib/hoyolab-c
 import { CookieFields, NO_SHAPES, type CookieError } from "./CookieFields";
 import { emptyBoxes } from "./empty-boxes";
 import { Check, ReasonText, StageHeading, type HeadingRef } from "./parts";
+
+const NOT_NOW: ReadonlySet<Reason> = new Set(["links_used_up", "not_available", "consent_changed"]);
+const pasteHelps = (reason: Reason) => !NOT_NOW.has(reason);
 
 const CONSENT_PARTS = ["store", "power", "risk", "stopping"] as const;
 
@@ -76,6 +80,7 @@ export function LinkForm({
   const [failure, setFailure] = useState<Reason | null>(null);
   const [busy, setBusy] = useState(false);
   const agreed = consentGiven(choices);
+  const ready = agreed && featureChosen(choices);
 
   useLayoutEffect(() => {
     const boxes = form.current;
@@ -96,7 +101,7 @@ export function LinkForm({
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!agreed || busy) return;
+    if (!ready || busy) return;
     setFailure(null);
     const problem = cookieProblem(values, choices.autoRedeem);
     setCookieError(problem);
@@ -182,25 +187,27 @@ export function LinkForm({
             setValues(next);
             setShapes(nextShapes);
             setCookieError(null);
+            setFailure(null);
           }}
           onRefused={() => {
             setValues({});
+            setFailure(null);
             setCookieError({ reason: "stoken_refused", names: [] });
           }}
         />
         <div className="flex flex-col gap-3 border-t border-line-strong pt-5">
-          {failure && <ReasonText reason={failure}>{f("pasteAgain")}</ReasonText>}
-          {!agreed && (
+          {failure && <ReasonText reason={failure}>{pasteHelps(failure) && f("pasteAgain")}</ReasonText>}
+          {!ready && (
             <p id={`${id}-gate`} className="text-small text-muted">
-              {f("needBoxes")}
+              {f(agreed ? "needFeature" : "needBoxes")}
             </p>
           )}
           <div className="flex flex-wrap gap-3">
             <Button
               type="submit"
-              disabled={!agreed || busy}
+              disabled={!ready || busy}
               aria-busy={busy}
-              aria-describedby={agreed ? undefined : `${id}-gate`}
+              aria-describedby={ready ? undefined : `${id}-gate`}
               className="max-sm:w-full"
             >
               {busy ? f("linking") : t("submit")}

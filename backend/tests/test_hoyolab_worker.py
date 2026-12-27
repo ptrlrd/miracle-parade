@@ -8,7 +8,7 @@ import pytest
 from pydantic import SecretStr
 from sqlalchemy import func, select
 
-from app.config import get_settings
+from app.config import Settings, get_settings
 from app.models import (
     Dataset,
     HoyolabJob,
@@ -126,7 +126,7 @@ class World:
                 session,
                 session.get(User, user_id),
                 parse_cookies({**CHECKIN_COOKIES, **REDEEM_COOKIES}),
-                auto_checkin=False,
+                auto_checkin=True,
                 auto_redeem=False,
                 notify=notify,
                 agreed_version=consent_version,
@@ -222,8 +222,8 @@ def found(*uids):
 
 def signs_in(server, times=1):
     for _ in range(times):
-        server.reply(STATUS, status(False), status(True))
         server.reply(SIGN, answer(NO_RISK))
+        server.reply(STATUS, status(True))
 
 
 def test_a_new_link_is_verified_and_its_first_checkin_planned(world):
@@ -254,7 +254,7 @@ def test_an_automatic_checkin_runs_once_a_day(world):
     user = world.add(auto_checkin=True, next_checkin_at=START, notify="all")
     signs_in(world.server, 3)
     world.run_for(2 * DAY + 14 * HOUR)
-    assert world.server.paths() == [STATUS, SIGN, STATUS] * 3
+    assert world.server.paths() == [SIGN, STATUS] * 3
     assert {request.cookies["ltoken_v2"] for request in world.server.seen} == {SENTINEL}
     assert world.notices() == [("checkin_result", None)] * 3
     days = {hoyolab_schedule.day_of(moment) for moment in world.times}
@@ -265,14 +265,14 @@ def test_an_automatic_checkin_runs_once_a_day(world):
 def test_already_checked_in_counts_as_done(world):
     user = world.add()
     job = world.ask(user)
-    world.server.reply(STATUS, status(True))
+    world.server.reply(SIGN, answer(retcode=-5003))
     world.drain()
     assert (world.job(job).state, world.job(job).result) == ("done", "already_done")
     assert world.link(user).last_checkin_day == TODAY
     again = world.ask(user)
     world.drain()
     assert world.job(again).result == "already_done"
-    assert world.server.paths() == [STATUS]
+    assert world.server.paths() == [SIGN]
 
 
 def test_an_already_claimed_code_counts_as_done(world):
@@ -297,14 +297,13 @@ def test_an_already_claimed_code_counts_as_done(world):
 def test_a_refused_checkin_pauses_only_checkin_and_tells_the_player_once(world, reply, result):
     user = world.add(auto_checkin=True, auto_redeem=True, next_checkin_at=START)
     world.codes(official("PLANET"))
-    world.server.reply(STATUS, status(False))
     world.server.reply(SIGN, reply)
     world.server.reply(REDEEM, answer({"msg": "ok"}))
     world.run_for(3 * DAY)
     link = world.link(user)
     assert (link.checkin_status, link.redeem_status) == (result, "active")
     assert world.notices() == [(result, "checkin")]
-    assert sorted(world.server.paths()) == sorted([STATUS, SIGN, REDEEM])
+    assert sorted(world.server.paths()) == sorted([SIGN, REDEEM])
 
 
 @pytest.mark.parametrize(
@@ -499,6 +498,7 @@ def test_a_verification_without_an_answer_is_tried_twice_and_then_reported(world
 
 def test_too_frequent_backs_off_longer_each_time_and_then_pauses(world):
     user = world.add(auto_checkin=True, next_checkin_at=START)
+    world.server.reply(SIGN, *[answer(retcode=-110)] * 4)
     world.server.reply(STATUS, *[answer(retcode=-110)] * 4)
     world.run_for(4 * DAY)
     assert len(world.times) == 4
@@ -531,20 +531,21 @@ def test_too_frequent_codes_back_off_and_then_pause(world):
 
 def test_after_a_timeout_the_status_is_read_first(world):
     world.add(auto_checkin=True, next_checkin_at=START)
-    world.server.reply(STATUS, status(False), status(True))
+    world.server.reply(STATUS, status(True))
     world.server.reply(SIGN, "hang")
     world.run_for(12 * HOUR)
-    assert world.server.paths() == [STATUS, SIGN, STATUS]
+    assert world.server.paths() == [SIGN, STATUS]
     assert world.results() == ["timeout", "already_done"]
-    assert world.times[2] - world.times[1] >= HOUR
+    assert world.times[1] - world.times[0] >= HOUR
 
 
 @pytest.mark.parametrize("reply", ["hang", answer(retcode=-1)])
 def test_an_unreachable_site_gets_one_more_try_that_day(world, reply):
     user = world.add(auto_checkin=True, next_checkin_at=START)
-    world.server.reply(STATUS, reply, reply)
+    world.server.reply(SIGN, reply)
+    world.server.reply(STATUS, reply)
     world.run_for(12 * HOUR)
-    assert world.server.paths() == [STATUS] * 2
+    assert world.server.paths() == [SIGN, STATUS]
     by_hand = world.ask(user)
     world.drain()
     assert world.job(by_hand).result == "daily_limit"
@@ -564,15 +565,15 @@ def test_a_code_that_times_out_is_tried_once_more_that_day(world):
     assert world.results() == ["timeout", "timeout", "already_done"]
 
 
-@pytest.mark.parametrize("path", [STATUS, REDEEM])
+@pytest.mark.parametrize("path", [SIGN, REDEEM])
 def test_three_unknown_answers_pause_and_log_only_the_number(world, path, caplog):
     caplog.set_level(logging.INFO)
-    user = world.add(auto_checkin=path == STATUS, auto_redeem=path == REDEEM, next_checkin_at=START)
+    user = world.add(auto_checkin=path == SIGN, auto_redeem=path == REDEEM, next_checkin_at=START)
     world.codes(official("PLANET"))
     world.server.reply(path, *[answer(retcode=-987654, message=SENTINEL)] * 3)
     world.run_for(6 * DAY)
     assert world.server.paths() == [path] * 3
-    feature = "checkin" if path == STATUS else "redeem"
+    feature = "checkin" if path == SIGN else "redeem"
     assert getattr(world.link(user), f"{feature}_status") == "unknown_answer"
     assert world.notices() == [("unknown_answer", feature)]
     assert "-987654" in caplog.text and SENTINEL not in caplog.text
@@ -585,59 +586,141 @@ def test_a_success_forgets_earlier_unknown_answers(world):
     assert world.link(user).checkin_unknowns == 0
 
 
+def troubled(world, accounts, tried):
+    users = [world.add(f"player{number}") for number in range(tried)]
+    for user in users:
+        world.ask(user)
+    signs_in(world.server, tried - accounts)
+    world.server.replies[SIGN][-1:] = [
+        *world.server.replies[SIGN][-1:],
+        *[answer(retcode=1034)] * accounts,
+    ]
+    world.drain()
+    return users
+
+
+def the_pause(world):
+    row = world.db.get(HoyolabWorker, 1, populate_existing=True)
+    return row.paused_until and row.paused_until - world.clock.now()
+
+
+@pytest.mark.parametrize(
+    ("accounts", "tried", "pauses"), [(3, 20, True), (3, 30, True), (3, 31, False), (2, 4, False)]
+)
+def test_captchas_pause_everyone_only_when_they_are_many_and_a_tenth(
+    world, accounts, tried, pauses
+):
+    troubled(world, accounts, tried)
+    assert (the_pause(world) is not None) is pauses
+    assert len(world.alerts) == int(pauses)
+
+
 @pytest.mark.parametrize("retcode", [1034, -110])
-def test_trouble_on_three_accounts_within_an_hour_stops_everything_for_a_day(world, retcode):
+def test_a_pause_lasts_two_hours_and_then_everyone_goes_on(world, retcode):
     users = [world.add(f"player{number}") for number in range(5)]
     for user in users[:4]:
         world.ask(user)
-    world.server.reply(STATUS, *[answer(retcode=retcode)] * 3)
+    world.server.reply(SIGN, *[answer(retcode=retcode)] * 3)
     world.drain()
     assert len(world.server.seen) == 3
-    row = world.db.get(HoyolabWorker, 1)
-    assert timedelta(hours=23, minutes=59) < row.paused_until - world.clock.now() <= DAY
-    assert "3 accounts" in row.pause_reason
-    assert len(world.alerts) == 1 and "stopped for 24 hours" in world.alerts[0]["content"]
+    assert timedelta(minutes=119) < the_pause(world) <= 2 * HOUR
+    assert world.db.get(HoyolabWorker, 1).pause_reason == "3 of 3 accounts were stopped"
+    assert len(world.alerts) == 1 and "paused for 2 hours" in world.alerts[0]["content"]
     world.ask(users[4])
-    world.run_for(23 * HOUR)
+    world.run_for(timedelta(minutes=110))
     assert len(world.server.seen) == 3
     signs_in(world.server, 2)
-    world.run_for(2 * HOUR)
+    world.run_for(HOUR)
     assert world.results().count("ok") == 2
+    assert len(world.alerts) == 1
+
+
+def test_captchas_after_a_pause_bring_longer_ones_up_to_a_day(world):
+    for number in range(12):
+        world.ask(world.add(f"player{number}"))
+    world.server.reply(SIGN, *[answer(retcode=1034)] * 12)
+    lengths = []
+    for _ in range(5):
+        world.drain()
+        pause = the_pause(world)
+        lengths.append(round(pause / HOUR))
+        world.clock.time += pause
+    assert lengths == [2, 4, 8, 16, 24]
+    assert len(world.server.seen) == 3 + 4 * 2
+
+
+def test_one_captcha_among_the_first_after_a_pause_is_not_enough(world):
+    troubled(world, 3, 3)
+    world.clock.time += the_pause(world)
+    for number in range(5):
+        world.ask(world.add(f"later{number}"))
+    world.server.reply(SIGN, answer(retcode=1034))
+    signs_in(world.server, 4)
+    world.drain()
+    assert the_pause(world) <= timedelta(0)
+    assert world.results().count("ok") == 4
+    assert world.db.get(HoyolabWorker, 1).pauses_in_a_row == 1
+
+
+def test_a_quiet_hour_after_a_pause_starts_over_with_two_hours(world):
+    troubled(world, 3, 3)
+    world.clock.time += the_pause(world)
+    for number in range(6):
+        world.ask(world.add(f"later{number}"))
+    signs_in(world.server, 7)
+    world.drain()
+    assert world.db.get(HoyolabWorker, 1).pauses_in_a_row == 1
+    world.clock.time += HOUR
+    world.ask(world.add("calm"))
+    world.drain()
+    assert world.db.get(HoyolabWorker, 1, populate_existing=True).pauses_in_a_row == 0
+
+
+def test_two_captchas_long_after_a_pause_are_no_reason_for_another(world):
+    troubled(world, 3, 3)
+    world.clock.time += the_pause(world) + 26 * HOUR
+    for number in range(2):
+        world.ask(world.add(f"later{number}"))
+    world.server.reply(SIGN, *[answer(retcode=1034)] * 2)
+    world.drain()
+    assert len(world.alerts) == 1
+    assert world.db.get(HoyolabWorker, 1, populate_existing=True).pauses_in_a_row == 0
 
 
 def test_trouble_spread_over_time_does_not_stop_everything(world):
     for number in range(3):
         world.ask(world.add(f"player{number}"))
-        world.server.reply(STATUS, answer(retcode=1034))
+        world.server.reply(SIGN, answer(retcode=1034))
         world.drain()
         world.clock.time += timedelta(minutes=31)
     assert len(world.server.seen) == 3
-    assert world.db.get(HoyolabWorker, 1).paused_until is None
+    assert the_pause(world) is None
 
 
 def test_trouble_on_one_account_does_not_stop_everything(world):
     user = world.add()
     for _ in range(3):
         world.link(user).checkin_status = "active"
+        world.link(user).checkin_tried_day = None
         world.db.commit()
         world.ask(user)
-        world.server.reply(STATUS, answer(retcode=1034))
+        world.server.reply(SIGN, answer(retcode=1034))
         world.drain()
     assert len(world.server.seen) == 3
-    assert world.db.get(HoyolabWorker, 1).paused_until is None
+    assert the_pause(world) is None
 
 
 def test_trouble_is_remembered_over_a_restart(world):
     for number in range(2):
         world.ask(world.add(f"player{number}"))
-        world.server.reply(STATUS, answer(retcode=1034))
+        world.server.reply(SIGN, answer(retcode=1034))
     world.drain()
     world.ask(world.add("third"))
-    world.server.reply(STATUS, answer(retcode=1034))
+    world.server.reply(SIGN, answer(retcode=1034))
     restarted = world.new_worker()
     restarted.recover()
     world.drain(restarted)
-    assert world.db.get(HoyolabWorker, 1).paused_until is not None
+    assert the_pause(world) is not None
 
 
 def test_requests_are_four_to_nine_seconds_apart(world):
@@ -646,7 +729,7 @@ def test_requests_are_four_to_nine_seconds_apart(world):
     signs_in(world.server, 6)
     world.drain()
     gaps = [gap.total_seconds() for gap in world.gaps()]
-    assert len(world.times) == 18
+    assert len(world.times) == 12
     assert world.times[0] - START >= timedelta(seconds=4)
     assert all(4 <= gap <= 9 for gap in gaps)
     assert len({round(gap, 3) for gap in gaps}) > 5
@@ -674,18 +757,16 @@ def test_ten_automatic_codes_a_day(world):
 
 def test_forty_requests_per_account_a_day(world):
     user = world.add(auto_checkin=True, next_checkin_at=START)
-    world.spend(user, calls_today=38)
+    world.spend(user, calls_today=39)
     by_hand = world.ask(user)
-    world.server.reply(STATUS, status(False))
-    world.server.reply(SIGN, answer(NO_RISK))
     world.drain()
-    assert len(world.server.seen) == 2
+    assert world.server.seen == []
     assert world.job(by_hand).result == "daily_limit"
-    world.server.reply(STATUS, status(True))
+    signs_in(world.server)
+    world.run_for(12 * HOUR)
+    assert world.server.seen == []
     world.run_for(12 * HOUR)
     assert len(world.server.seen) == 2
-    world.run_for(12 * HOUR)
-    assert len(world.server.seen) == 3
     assert world.link(user).last_checkin_day == TODAY + DAY
 
 
@@ -715,16 +796,193 @@ def test_counts_are_deleted_once_their_day_is_over(world):
     assert world.usage(user) is None
 
 
-def test_five_thousand_requests_in_total_a_day(world):
-    world.db.add(HoyolabWorker(id=1, calls_day=TODAY, calls_today=4999))
-    jobs = [world.ask(world.add(name), "verify") for name in ("first", "second")]
+def spend_together(world, calls, **counts):
+    world.db.merge(HoyolabWorker(id=1, calls_day=TODAY, calls_today=calls, **counts))
+    world.db.commit()
+
+
+def allow(world, **limits):
+    for name, value in limits.items():
+        world.monkeypatch.setattr(get_settings(), f"hoyolab_{name}", value)
+
+
+def test_the_total_of_the_day_is_twenty_thousand_and_nothing_goes_over_it(world):
+    assert Settings.model_fields["hoyolab_requests_per_day"].default == 20_000
+    spend_together(world, 19_999)
+    jobs = [world.ask(world.add(name, **NEW), "verify") for name in ("first", "second")]
     world.server.reply(ACCOUNTS, found("1700000001"), found("1700000002"))
     world.drain()
     assert len(world.server.seen) == 1
-    assert {world.job(job).state for job in jobs} == {"done", "queued"}
+    assert sorted(world.job(job).state for job in jobs) == ["done", "queued"]
     world.run_for(24 * HOUR)
     assert len(world.server.seen) == 2
     assert world.db.get(HoyolabWorker, 1).calls_today == 1
+
+
+def test_a_new_link_on_a_full_day_says_so_and_is_checked_after_the_reset(world):
+    user = world.add(**NEW)
+    job = world.ask(user, "verify")
+    spend_together(world, 20_000)
+    world.drain()
+    reset = hoyolab_schedule.next_reset(START)
+    assert world.server.seen == [] and world.notices() == []
+    (shown,) = seen_by(world, user)["jobs"]
+    assert (shown["state"], shown["result"]) == ("queued", "shared_limit")
+    waits = world.job(job).not_before - reset
+    assert timedelta(0) <= waits <= timedelta(minutes=10)
+    world.server.reply(ACCOUNTS, found("1700000001"))
+    world.run_for(reset - START + HOUR)
+    assert world.link(user).checkin_status == "active"
+    assert world.notices() == [("link_checked", None)]
+
+
+def test_a_link_checked_right_away_sends_no_message(world):
+    world.ask(world.add(**NEW), "verify")
+    world.server.reply(ACCOUNTS, found("1700000001"))
+    world.drain()
+    assert world.notices() == []
+
+
+def test_a_checkin_by_hand_on_a_full_day_blames_the_shared_limit(world):
+    user = world.add()
+    world.spend(user, manual_today=2)
+    job = world.ask(user)
+    spend_together(world, 20_000)
+    world.drain()
+    assert (world.job(job).state, world.job(job).result) == ("failed", "shared_limit")
+    assert world.usage(user).manual_today == 1
+    with pytest.raises(hoyolab_links.HoyolabRefusal) as refusal:
+        world.monkeypatch.setattr(hoyolab_links, "datetime", FrozenTime(world.clock))
+        hoyolab_links.request_checkin(world.db, world.db.get(User, user), JobSource.SITE)
+    assert refusal.value.reason == "shared_limit"
+
+
+class FrozenTime:
+    def __init__(self, clock):
+        self.clock = clock
+
+    def now(self, _zone):
+        return self.clock.now()
+
+
+def test_codes_leave_enough_for_every_checkin_of_the_day(world):
+    allow(world, requests_per_day=20, checkin_share=0.0, verify_share=0.0)
+    late = [
+        world.add(f"player{number}", auto_checkin=True, next_checkin_at=START + 3 * HOUR)
+        for number in range(6)
+    ]
+    world.add("codes", auto_redeem=True)
+    world.codes(*[official(f"CODE{number:02}") for number in range(10)])
+    world.server.reply(REDEEM, *[answer({"msg": "ok"})] * 10)
+    signs_in(world.server, 6)
+    world.run_for(6 * HOUR)
+    assert world.server.paths().count(REDEEM) == 8
+    assert {world.link(user).last_checkin_day for user in late} == {TODAY}
+
+
+def test_checkins_have_a_share_that_codes_never_touch(world):
+    allow(world, requests_per_day=20, checkin_share=0.5, verify_share=0.1)
+    world.add(auto_redeem=True)
+    world.codes(*[official(f"CODE{number:02}") for number in range(10)])
+    world.server.reply(REDEEM, *[answer({"msg": "ok"})] * 10)
+    world.run_for(HOUR)
+    assert len(world.server.seen) == 8
+
+
+def test_new_links_have_a_share_that_checkins_never_touch(world):
+    allow(world, requests_per_day=10, checkin_share=0.5, verify_share=0.2)
+    for number in range(6):
+        world.ask(world.add(f"player{number}"))
+    signs_in(world.server, 6)
+    world.drain()
+    assert world.server.paths() == [SIGN, STATUS] * 4
+    assert world.results().count("shared_limit") == 2
+    links = [world.ask(world.add(f"new{number}", **NEW), "verify") for number in range(3)]
+    world.server.reply(ACCOUNTS, *[found(str(1700009000 + number)) for number in range(3)])
+    world.drain()
+    assert sorted(world.job(job).state for job in links) == ["done", "done", "queued"]
+
+
+def test_checkins_go_before_codes(world):
+    world.codes(official("PLANET"))
+    world.add("codes", auto_redeem=True)
+    world.add("checkin", auto_checkin=True, next_checkin_at=START)
+    signs_in(world.server)
+    world.server.reply(REDEEM, answer({"msg": "ok"}))
+    world.drain()
+    assert world.server.paths() == [SIGN, STATUS, REDEEM]
+
+
+def test_a_late_checkin_goes_before_codes_by_hand_and_after_other_requests_by_hand(world):
+    late = world.add("late", auto_checkin=True, next_checkin_at=START - HOUR)
+    on_time = world.add("on time", auto_checkin=True, next_checkin_at=START)
+    codes, by_hand = world.add("codes"), world.add("by hand")
+    world.ask(codes, "redeem", code="PLANET")
+    world.ask(by_hand)
+    signs_in(world.server, 3)
+    world.server.reply(REDEEM, answer({"msg": "ok"}))
+    world.drain()
+    jobs = world.db.scalars(select(HoyolabJob).order_by(HoyolabJob.started_at))
+    assert [job.user_id for job in jobs] == [by_hand, late, codes, on_time]
+
+
+def test_players_who_do_not_fit_take_turns_and_hear_it_once(world):
+    allow(world, requests_per_day=8, checkin_share=1.0, verify_share=0.0)
+    users = [
+        world.add(f"player{number}", auto_checkin=True, next_checkin_at=START)
+        for number in range(6)
+    ]
+    signs_in(world.server, 60)
+    missed = []
+    for day in range(6):
+        world.run_for(hoyolab_schedule.next_reset(world.clock.now()) - world.clock.now())
+        today = TODAY + day * DAY
+        missed.append({user for user in users if world.link(user).last_checkin_day != today})
+    assert [len(each) for each in missed] == [2] * 6
+    turns = [sum(user in each for each in missed) for user in users]
+    assert turns == [2] * 6
+    assert all(first.isdisjoint(second) for first, second in zip(missed, missed[1:], strict=False))
+    told = [kind for kind, _feature in world.notices()]
+    assert told == ["checkin_skipped"] * 12
+
+
+def test_a_skipped_player_is_told_what_to_do_while_it_still_helps(world):
+    user = world.add(auto_checkin=True, next_checkin_at=START)
+    spend_together(world, 20_000)
+    world.drain()
+    shown = seen_by(world, user)["checkin"]
+    reset = hoyolab_schedule.next_reset(START)
+    (notice,) = hoyolab_notices.undelivered(world.db, START)
+    assert "check in yourself on hoyolab" in notice["text"].lower()
+    assert f"<t:{int(reset.timestamp())}:f>" in notice["text"]
+    assert datetime.fromisoformat(shown["nextAt"]) > reset
+    assert world.link(user).checkin_skipped_day == TODAY
+    assert hoyolab_notices.undelivered(world.db, reset) == []
+
+
+def test_linking_again_on_a_skipped_day_brings_no_second_message(world):
+    user = world.add(auto_checkin=True, next_checkin_at=START, game_uid="1700000001")
+    spend_together(world, 20_000)
+    world.drain()
+    world.paste_again(user)
+    world.db.query(HoyolabWorker).update({"calls_today": 19_999})
+    world.db.commit()
+    world.server.reply(ACCOUNTS, found("1700000001"))
+    world.run_for(20 * HOUR)
+    assert world.server.paths() == [ACCOUNTS]
+    assert world.notices() == []
+    assert world.link(user).checkin_skipped_day == TODAY
+
+
+def test_time_left_counts_as_much_as_the_total(world):
+    before_reset = hoyolab_schedule.next_reset(START) - timedelta(seconds=60)
+    world.clock.time = before_reset
+    for number in range(8):
+        world.add(f"player{number}", auto_checkin=True, next_checkin_at=START)
+    signs_in(world.server, 8)
+    world.drain()
+    assert world.notices() == [("checkin_skipped", None)] * 4
+    assert world.results().count("ok") == 4
 
 
 @pytest.mark.parametrize("relink", [False, True])
@@ -748,9 +1006,9 @@ def test_unlinking_during_a_job_ends_it_and_nothing_comes_back(world, relink):
                 )
 
     world.server.on_request = leave
-    world.server.reply(STATUS, status(False))
+    world.server.reply(SIGN, answer(NO_RISK))
     world.drain()
-    assert world.server.paths() == [STATUS]
+    assert world.server.paths() == [SIGN]
     for model in (HoyolabJob, HoyolabNotice, HoyolabRedemption):
         assert world.db.scalar(select(func.count()).select_from(model)) == 0
     if relink:
@@ -838,7 +1096,7 @@ def test_people_outside_the_list_are_left_alone(world, monkeypatch):
     user = world.add(auto_checkin=True, auto_redeem=True, next_checkin_at=START)
     world.codes(official("PLANET"))
     job = world.ask(user)
-    monkeypatch.setattr(get_settings(), "hoyolab_allowed_discord_ids", "id-someone-else")
+    monkeypatch.setattr(get_settings(), "hoyolab_allowed_discord_ids", "9" * 18)
     world.run_for(HOUR)
     assert world.server.seen == []
     assert world.job(job).result == "not_available"
@@ -866,7 +1124,7 @@ def test_a_request_by_hand_goes_before_scheduled_ones(world):
 
 
 def test_a_job_cut_short_is_treated_like_a_timeout(world):
-    user = world.add(auto_checkin=True, next_checkin_at=START)
+    user = world.add(auto_checkin=True, next_checkin_at=START, checkin_tried_day=TODAY)
     world.ask(user, source="auto", state="running", started_at=START)
     world.worker.recover()
     world.server.reply(STATUS, status(True))
@@ -881,11 +1139,17 @@ def test_stopping_the_worker_puts_the_job_back(world):
         world.clock.stopping = True
 
     world.server.on_request = stop
-    world.server.reply(STATUS, status(False))
+    world.server.reply(SIGN, answer(NO_RISK))
     world.server.run(world.monkeypatch, world.worker.run)
     world.refresh()
-    assert world.server.paths() == [STATUS]
+    assert world.server.paths() == [SIGN]
     assert (world.job(job).state, world.job(job).started_at) == ("queued", None)
+    world.clock.stopping = False
+    world.server.on_request = lambda _path: None
+    world.server.reply(STATUS, status(True))
+    world.drain(world.new_worker())
+    assert world.server.paths() == [SIGN, STATUS]
+    assert world.job(job).result == "already_done"
 
 
 def test_a_link_sealed_with_a_missing_key_waits(world, monkeypatch):
@@ -902,7 +1166,7 @@ def test_one_bad_key_entry_does_not_hold_up_the_jobs(world, monkeypatch, caplog)
     job = world.ask(world.add())
     good = get_settings().hoyolab_private_keys.get_secret_value()
     monkeypatch.setattr(get_settings(), "hoyolab_private_keys", SecretStr(f"not-a-key,{good}"))
-    world.server.reply(STATUS, status(True))
+    world.server.reply(SIGN, answer(retcode=-5003))
     world.drain()
     assert world.job(job).result == "already_done"
     assert "not-a-key" not in caplog.text and good not in caplog.text

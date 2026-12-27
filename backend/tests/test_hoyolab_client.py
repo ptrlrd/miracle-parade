@@ -3,6 +3,7 @@ import json
 import logging
 import socket
 from asyncio.selector_events import BaseSelectorEventLoop
+from functools import partial
 
 import pytest
 from aiohttp import web
@@ -125,6 +126,21 @@ def test_check_in_does_not_sign_twice(server, monkeypatch):
     server.reply(STATUS, status(True))
     assert run(server, monkeypatch, HoyolabClient.check_in).result is Result.ALREADY_DONE
     assert server.paths() == [STATUS]
+
+
+def test_a_first_try_signs_without_reading_and_still_confirms(server, monkeypatch):
+    server.reply(SIGN, answer(NO_RISK))
+    server.reply(STATUS, status(True))
+    check_in = partial(HoyolabClient.check_in, read_first=False)
+    assert run(server, monkeypatch, check_in) == Outcome(Result.OK, 0)
+    assert server.paths() == [SIGN, STATUS]
+
+
+def test_a_first_try_on_a_signed_day_ends_with_one_request(server, monkeypatch):
+    server.reply(SIGN, answer(retcode=-5003))
+    check_in = partial(HoyolabClient.check_in, read_first=False)
+    assert run(server, monkeypatch, check_in).result is Result.ALREADY_DONE
+    assert server.paths() == [SIGN]
 
 
 @pytest.mark.parametrize(

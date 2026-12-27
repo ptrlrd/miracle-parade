@@ -8,7 +8,7 @@ import pytest
 from pydantic import SecretStr
 from sqlalchemy import func, select
 
-from app.config import get_settings
+from app.config import Settings, get_settings
 from app.deps import write_limiter
 from app.models import HoyolabJob, HoyolabLink, HoyolabUsage, User, UserSession
 from app.services import auth as auth_service
@@ -71,7 +71,7 @@ def bot(make_bot):
 def on_site(client, **changes):
     cookies = "; ".join(f"{name}={value}" for name, value in {**CHECKIN, **REDEEM}.items())
     form = {"cookies": cookies, "understood": True, "ownAccount": True, "consentVersion": 1}
-    return client.post(f"{URL}/link", json={**form, **changes})
+    return client.post(f"{URL}/link", json={**form, "autoCheckin": True, **changes})
 
 
 def only_link(db):
@@ -318,7 +318,7 @@ def test_the_daily_quota_is_shared_with_the_site(bot, login):
         assert member.post(f"{URL}/unlink").status_code == 200
     url = on_discord("member", "/link")
     assert [bot.post(url, json=body()).status_code for _ in range(3)] == [200] * 3
-    assert reason(bot.post(url, json=body())) == (429, "daily_limit")
+    assert reason(bot.post(url, json=body())) == (429, "links_used_up")
 
 
 def test_attempts_are_limited_per_person(bot, monkeypatch):
@@ -328,9 +328,9 @@ def test_attempts_are_limited_per_person(bot, monkeypatch):
     assert bot.post(on_discord("other", "/link"), json=body()).status_code == 200
 
 
-def test_all_links_from_discord_share_a_low_ceiling(bot, make_bot, monkeypatch, db):
-    assert hoyolab_discord.LINKS_PER_HOUR <= 30
-    monkeypatch.setattr(hoyolab_discord, "LINKS_PER_HOUR", 2)
+def test_all_links_from_discord_share_one_ceiling(bot, make_bot, monkeypatch, db):
+    assert Settings.model_fields["hoyolab_discord_links_per_hour"].default == 300
+    monkeypatch.setattr(get_settings(), "hoyolab_discord_links_per_hour", 2)
     assert bot.post(LINK, json=body(cookies={})).status_code == 422
     for name in ("newcomer", "member"):
         assert bot.post(on_discord(name, "/link"), json=body()).status_code == 200
@@ -341,7 +341,7 @@ def test_all_links_from_discord_share_a_low_ceiling(bot, make_bot, monkeypatch, 
 
 
 def test_the_ceiling_outlives_a_restart_and_ends_after_an_hour(bot, monkeypatch, db):
-    monkeypatch.setattr(hoyolab_discord, "LINKS_PER_HOUR", 2)
+    monkeypatch.setattr(get_settings(), "hoyolab_discord_links_per_hour", 2)
     for name in ("newcomer", "member"):
         assert bot.post(on_discord(name, "/link"), json=body()).status_code == 200
     write_limiter.reset()
@@ -355,7 +355,7 @@ def test_the_ceiling_outlives_a_restart_and_ends_after_an_hour(bot, monkeypatch,
 
 
 def test_unlinking_does_not_give_the_ceiling_room_back(bot, monkeypatch):
-    monkeypatch.setattr(hoyolab_discord, "LINKS_PER_HOUR", 2)
+    monkeypatch.setattr(get_settings(), "hoyolab_discord_links_per_hour", 2)
     for name in ("newcomer", "member"):
         assert bot.post(on_discord(name, "/link"), json=body()).status_code == 200
         assert bot.post(on_discord(name, "/unlink")).json() == {"unlinked": True}
@@ -363,13 +363,13 @@ def test_unlinking_does_not_give_the_ceiling_room_back(bot, monkeypatch):
 
 
 def test_links_made_on_the_site_leave_the_ceiling_alone(bot, login, monkeypatch):
-    monkeypatch.setattr(hoyolab_discord, "LINKS_PER_HOUR", 1)
+    monkeypatch.setattr(get_settings(), "hoyolab_discord_links_per_hour", 1)
     assert on_site(login("member")).status_code == 200
     assert bot.post(LINK, json=body()).status_code == 200
 
 
 def test_two_processes_can_not_share_the_last_place(session_factory, monkeypatch):
-    monkeypatch.setattr(hoyolab_discord, "LINKS_PER_HOUR", 1)
+    monkeypatch.setattr(get_settings(), "hoyolab_discord_links_per_hour", 1)
     cookies = parse_cookies(CHECKIN)
     answers = []
 

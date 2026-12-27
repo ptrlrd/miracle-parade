@@ -23,6 +23,7 @@ from app.services.hoyolab_states import (
     JobState,
     NoticeKind,
     Result,
+    Skipped,
 )
 
 logger = logging.getLogger("miracleparade.hoyolab")
@@ -43,8 +44,21 @@ def finish(job: HoyolabJob, state: JobState, result: str, now: datetime) -> None
     job.state, job.result, job.finished_at = state, result, now
 
 
-def postpone(job: HoyolabJob, until: datetime) -> None:
+def postpone(job: HoyolabJob, until: datetime | None, reason: str | None = None) -> None:
     job.state, job.started_at, job.not_before = JobState.QUEUED, None, until
+    job.result = reason
+
+
+def skip_checkin_today(
+    session: Session, job: HoyolabJob, link: HoyolabLink, now: datetime, rng: random.Random
+) -> None:
+    link.next_checkin_at = hoyolab_schedule.tomorrow_early(now, rng)
+    postpone(job, link.next_checkin_at, Skipped.SHARED_LIMIT)
+    today = hoyolab_schedule.day_of(now)
+    if link.checkin_skipped_day != today:
+        link.checkin_skipped_day = today
+        reset = int(hoyolab_schedule.next_reset(now).timestamp())
+        hoyolab_notices.add(session, link, NoticeKind.CHECKIN_SKIPPED, now, reset=reset)
 
 
 def unreachable_today(session: Session, job: HoyolabJob, now: datetime) -> int:
@@ -132,6 +146,8 @@ def _settle_verify(session, job, link, outcome, now, rng) -> None:
             link.next_checkin_at = hoyolab_schedule.next_checkin(
                 link.user_id, now, link.last_checkin_day, rng
             )
+        if job.not_before is not None:
+            hoyolab_notices.add(session, link, NoticeKind.LINK_CHECKED, now)
     elif result in STOPS:
         pause_link(session, link, STOPS[result], now)
     elif result is Result.TOO_FREQUENT:

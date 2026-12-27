@@ -131,16 +131,30 @@ Editors (`/api/editor/...`):
 
 ## HoYoLAB links
 
-Switched off. A player can link their own HoYoLAB account so that the daily
+Switched off until configured. A player can link their own HoYoLAB account so that the daily
 check-in and their redeem codes run for them. Nothing uses these settings
 while `MP_HOYOLAB_ENABLED` is false.
 
 | Setting | Goes to | Meaning |
 |---|---|---|
-| `MP_HOYOLAB_ENABLED` | API and worker | the main switch, default false |
-| `MP_HOYOLAB_ALLOWED_DISCORD_IDS` | API and worker | who may link, separated by commas; empty is nobody, `*` is everybody |
+| `MP_HOYOLAB_ENABLED` | API and worker | the main switch, default false; `true`, `True`, `1`, `yes` and `on` all switch it on, for both |
+| `MP_HOYOLAB_ALLOWED_DISCORD_IDS` | API and worker | who may link: empty is nobody, `*` or `all` is everybody, otherwise Discord IDs separated by commas |
 | `MP_HOYOLAB_PUBLIC_KEY` | API and worker | seals the sign-in cookies |
 | `MP_HOYOLAB_PRIVATE_KEYS` | worker only | opens them; several during a rotation, separated by commas |
+| `MP_HOYOLAB_REQUESTS_PER_DAY` | API and worker | requests a day for everyone together, default 20000 |
+| `MP_HOYOLAB_CHECKIN_SHARE` | API and worker | the part of them that only check-ins may use, default 0.5 |
+| `MP_HOYOLAB_VERIFY_SHARE` | API and worker | the part that only checks of new links may use, default 0.05 |
+| `MP_HOYOLAB_CAPTCHA_ACCOUNTS` | worker | stopped accounts within an hour that pause everyone, default 3 |
+| `MP_HOYOLAB_CAPTCHA_SHARE` | worker | and the least part of the accounts tried in that hour, default 0.1 |
+| `MP_HOYOLAB_CAPTCHA_PAUSE_HOURS` | worker | how long the first pause lasts, default 2 |
+| `MP_HOYOLAB_CAPTCHA_PAUSE_MAX_HOURS` | worker | the longest pause after doubling, default 24 |
+| `MP_HOYOLAB_PROBE_ACCOUNTS` | worker | accounts tried first after a pause, default 5 |
+| `MP_HOYOLAB_PROBE_CAPTCHAS` | worker | stopped accounts among those that pause again, default 2 |
+| `MP_HOYOLAB_DISCORD_LINKS_PER_HOUR` | API | links made in Discord by everyone together, default 300 |
+
+The API and the worker each log one line at the start that says who can link,
+without the IDs. Both refuse to start when the feature is on and
+`MP_HOYOLAB_ALLOWED_DISCORD_IDS` holds something that names nobody.
 
 `python -m app.cli hoyolab-keys` prints a new key pair. Outside development the
 API refuses to start when it is given the private key. An entry in
@@ -152,16 +166,16 @@ the new private key next to the old one, switch the public key everywhere, run
 ### The worker
 
 `python -m app.cli hoyolab-worker` is the only thing that talks to HoYoLAB. In
-production it is the `hoyolab-worker` service, which sleeps without starting
-Python until `MP_HOYOLAB_ENABLED` is exactly `true`. It does not report to
-Sentry. Only one copy works at a time; a second one waits.
+production it is the `hoyolab-worker` service, which asks
+`python -m app.cli hoyolab-enabled` once and then sleeps while the feature is
+off. It does not report to Sentry. Only one copy works at a time; a second one waits.
 
 - One request at a time for everyone, 4 to 9 seconds apart, and 20 to 40
   seconds between two codes on one account.
 - A day starts at midnight UTC+8. Automatic check-ins spread over 14 hours,
   starting half an hour later, and an account keeps its place in that line.
 - Per person and day: 40 requests, 10 automatic codes, 3 requests by hand, 5
-  times linking. In total: 5,000 requests a day. `hoyolab_usage` holds these
+  times linking. In total: 20,000 requests a day. `hoyolab_usage` holds these
   counts and their date, nothing else, and unlinking leaves them in place so
   that linking again does not reset them. The worker deletes them once the day
   is over.
@@ -176,10 +190,26 @@ Sentry. Only one copy works at a time; a second one waits.
   Once three accounts report a code as expired or used up, it is no longer
   tried for anyone (`hoyolab_worker.retired_codes`); the codes table stays as
   it is.
-- A captcha or "too frequent" on three accounts within an hour stops
-  everything for 24 hours. `hoyolab_worker` holds the reason and the end time,
-  and the review webhook gets a message when it is set. To go on earlier, set
-  `paused_until` in that row to null.
+- A check-in is two requests: sign, then read the status to confirm. When the
+  account already had a try that day, the status is read before signing again.
+- The spacing is the real ceiling, not the total: with 4 to 9 seconds between
+  requests and about a second per answer, a day has room for about 11,500
+  requests, or 5,600 check-ins and nothing else.
+- Jobs run in this order: checks of new links, check-ins by hand, automatic
+  check-ins more than half an hour late, codes by hand, other automatic
+  check-ins, automatic codes. Codes also leave enough of the daily total for
+  every check-in that is still to come.
+- Every minute the worker works out how many automatic check-ins still fit
+  before the reset, by the total and by the time left. The rest are put off to
+  the next day, and their owners get one message that day. It picks the people
+  who were put off longest ago or never, so everyone takes turns.
+- A captcha or "too frequent" on three accounts within an hour, if that is at
+  least 10% of the accounts tried in it, pauses everything for 2 hours. Of the
+  first five accounts after a pause, two more bring the next pause, twice as
+  long each time, up to 24 hours. The doubling ends after an hour
+  with more than five accounts tried and no new pause, or after a day. `hoyolab_worker` holds the reason and the end time, and the review
+  webhook gets a message for each pause. To go on earlier, set `paused_until`
+  in that row to `now()`.
 - Finished jobs and old messages are deleted after 7 days.
 
 The rules for each answer are in `services/hoyolab_outcomes.py`, and every
@@ -188,7 +218,7 @@ status word is in `services/hoyolab_states.py`.
 ### Routes
 
 Every answer is `no-store` and none repeats a cookie. A refusal has a `reason`
-next to `detail`.
+and `resetsAt`, the start of the next day, next to `detail`.
 
 | Signed in, `/api/editor/hoyolab` | |
 |---|---|
@@ -206,6 +236,10 @@ with its own kind of `link` (below), plus `GET /notices` and `POST /notices/deli
 person's jobs by id. Lookups are limited to 120 a minute per Discord user and
 3,000 a minute per key, actions to 10 a minute per Discord user.
 
+`worker.full` names what the total of the day has no room for: `link`,
+`checkin`, `redeem`. A job put off for that reason stays `queued` with the
+result `shared_limit`, or `daily_limit` when it was the person's own limit.
+
 `problems` has one entry per stopped feature. While `gameUid` is null, or when
 the terms changed, it has one entry for the whole link instead, with `feature`
 set to `link`.
@@ -217,7 +251,7 @@ cookie is refused, so such a link can never redeem codes. It switches the daily
 check-in on and makes a member account when that Discord user has none. A link
 made on the site is never replaced (`linked_on_site`). Besides the 5 links a day
 and the 10 actions a minute per person, all links from Discord together are
-limited to 30 an hour. That is counted from `hoyolab_links`, so a restart or a
+limited to 300 an hour. That is counted from `hoyolab_links`, so a restart or a
 second process changes nothing. The API also keeps its own count in memory,
 because linking again or unlinking removes the earlier row; only that part
 starts over with a restart.

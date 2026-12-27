@@ -5750,6 +5750,7 @@
     "form": {
       "required": "Both of these are required.",
       "needBoxes": "Tick both required boxes to go on.",
+      "needFeature": "Turn on at least one of the two: Daily check-in or Redeem new codes.",
       "linking": "Linking…",
       "pasteAgain": "For safety, this page doesn't keep your cookies, so paste them again."
     },
@@ -5757,22 +5758,23 @@
       "title": "Your HoYoLAB cookies",
       "phone": "You need a computer for this step. Phone browsers generally can't show you your cookies, so linking from a phone alone doesn't work yet.",
       "steps": {
-        "open": "On your computer, open <site>hoyolab.com</site> and sign in to your own account.",
+        "open": "On your computer, open <site>www.hoyolab.com</site> and sign in to your own account.",
         "tools": "Press F12 to open the developer tools. On a Mac, press Command + Option + I.",
-        "chrome": "In Chrome or Edge, open the Application tab. In Firefox, open the Storage tab.",
-        "find": "Under Cookies, pick hoyolab.com. You get a list of names and values.",
-        "copy": "Copy the value of each cookie named below into its box."
+        "chrome": "In Chrome or Edge, open the Application tab. If you don't see it, click the >> arrow at the end of the row of tabs. In Firefox, open the Storage tab.",
+        "find": "In the left column, click the small arrow next to Cookies to expand it, then click the entry that reads https://www.hoyolab.com. You get one list of names and values, and every cookie you need is in it.",
+        "copy": "Find each name listed below in that list. Double-click its value to select it, copy it with Ctrl + C (Command + C on a Mac), and paste it into the box with that name."
       },
+      "pictureAlt": "The cookie list in a browser's developer tools: Cookies expanded in the left column, https://www.hoyolab.com selected, and the names and values to copy on the right.",
       "warning": "Never give these values to anyone else. Leave out any cookie whose name starts with stoken: we never need it, and we don't accept it.",
-      "pasteLabel": "Paste everything",
-      "pasteHint": "Copied a whole cookie line instead? Paste it here. Your browser keeps only the cookies named below, and nothing is sent until you press Link my account.",
+      "pasteLabel": "Or paste a whole cookie line",
+      "pasteHint": "This is a shortcut if you know the Network tab: open it, reload the page, click the first entry, and copy everything after Cookie: under Request Headers. Your browser keeps only the cookies named below, and nothing is sent until you press Link my account.",
       "pasteButton": "Find my cookies",
       "pasteNone": "None of the cookies we need were in what you pasted. Check that you're signed in to HoYoLAB, then copy it again.",
       "pasteFound": "Found {found} of {total} cookies. The rest of what you pasted was thrown away.",
       "checkin": "For the daily check-in",
       "checkinNote": "Always needed. They also find your Petit Planet account.",
       "redeem": "For redeeming codes",
-      "redeemNote": "Only needed if you want codes redeemed.",
+      "redeemNote": "Only needed if you want codes redeemed. They're in the same list.",
       "older": "My cookie names don't end in _v2",
       "found": "Found: {names}.",
       "missing": "Missing: {names}."
@@ -5782,6 +5784,12 @@
       "body": "We're looking for your Petit Planet account on HoYoLAB. You can leave this page; the check goes on without it.",
       "again": "HoYoLAB hasn't answered yet. We'll try again on our own.",
       "live": "Checking your HoYoLAB link."
+    },
+    "limited": {
+      "title": "Your link is saved",
+      "shared": "We've reached today's limit for everyone, so we can't check your link right now. We'll check it after the reset at {time}. You don't have to do anything.",
+      "own": "Your account has used all its checks for today. We'll check your link after the reset at {time}. You don't have to do anything.",
+      "message": "Mobai sends you a message on Discord once it's done."
     },
     "unreached": {
       "title": "We couldn't check your link",
@@ -5819,6 +5827,8 @@
       "auto": "Do it for me",
       "on": "On",
       "off": "Off",
+      "idle": "Off",
+      "nothingRuns": "Nothing runs on its own right now: Daily check-in and Redeem codes are both off. Turn one on below to start again.",
       "runsLeft": "{count, plural, =0 {You have no manual runs left today.} one {You have # manual run left today.} other {You have # manual runs left today.}}",
       "relink": "Link again",
       "relinkForCodes": "Link again here to add codes",
@@ -5836,6 +5846,7 @@
       "last": "Last check-in: {day}",
       "never": "No check-in yet.",
       "next": "Next one: around {time}",
+      "skipped": "We reached today's limit for everyone before your turn. Check in yourself on HoYoLAB today; we go on after the reset at {time}.",
       "live": "Checking in now."
     },
     "redeem": {
@@ -5943,7 +5954,8 @@
         "not_available": "Not available to your account",
         "switched_off": "Turned off before it ran",
         "paused": "Paused before it ran",
-        "daily_limit": "Daily limit reached",
+        "daily_limit": "Your limit for today is reached",
+        "shared_limit": "Not done: we've reached today's limit for everyone",
         "not_usable": "No longer usable"
       }
     },
@@ -5969,7 +5981,10 @@
       "not_ready": "Your link is still being checked. Try again when the check is done.",
       "waiting": "HoYoLAB asked for a break. Try again later.",
       "all_paused": "Check-ins and codes are paused for everyone. Try again later.",
-      "daily_limit": "That's enough for today. Try again tomorrow.",
+      "daily_limit": "You've used all your runs for today. Try again after the reset at {time}.",
+      "shared_limit": "We've reached today's limit for everyone, and you haven't used up a run. Do it yourself today, or try again here after the reset at {time}.",
+      "links_used_up": "You've linked 5 times today, and that's the most we allow. You can link again after the reset at {time}.",
+      "nothing_chosen": "Turn on at least one of the two: Daily check-in or Redeem new codes.",
       "nothing_to_try": "There are no codes left to try.",
       "nothing_paused": "Nothing is paused.",
       "relink_needed": "Link your account again to go on.",

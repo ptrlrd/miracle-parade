@@ -86,6 +86,30 @@ export function tally(values: CookieValues, group: CookieGroup, set: 0 | 1): { f
   };
 }
 
+export interface Pasted {
+  refused: boolean;
+  values: CookieValues;
+  shapes: Record<CookieGroup, 0 | 1>;
+  found: number;
+  total: number;
+}
+
+export function pasteInto(values: CookieValues, shapes: Pasted["shapes"], text: string): Pasted {
+  const read = readPaste(text);
+  if (read.refused) return { refused: true, values: {}, shapes, found: 0, total: 0 };
+  if (Object.keys(read.cookies).length === 0) return { refused: false, values, shapes, found: 0, total: 0 };
+  const next = { ...clean(values), ...read.cookies };
+  const sets = { checkin: bestSet(next, "checkin"), redeem: bestSet(next, "redeem") };
+  const groups = (["checkin", "redeem"] as const).map((group) => tally(next, group, sets[group]));
+  return {
+    refused: false,
+    values: next,
+    shapes: sets,
+    found: groups.reduce((sum, { found }) => sum + found.length, 0),
+    total: groups.reduce((sum, { found, missing }) => sum + found.length + missing.length, 0),
+  };
+}
+
 function completeSet(values: CookieValues, group: CookieGroup): readonly CookieName[] {
   return COOKIE_SETS[group].find((names) => names.every((name) => values[name])) ?? [];
 }

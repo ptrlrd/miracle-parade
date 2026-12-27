@@ -6,8 +6,8 @@ from pathlib import Path
 
 import httpx
 
+from app import db as database
 from app.config import get_settings
-from app.db import SessionLocal
 from app.security import sign_session
 from app.services import anonymous_passport, hoyolab_links, hoyolab_vault, indexnow, notify, push
 from app.services import auth as auth_service
@@ -19,11 +19,13 @@ from app.services.news import NewsSyncError, NewsTakesError, import_takes, sync_
 from app.services.pool_dates import PoolDatesError, sync_pool_dates
 from app.services.social import SocialSyncError, sync_posts
 
+SWITCHED_OFF = 3
+
 
 def _run_hoyolab_worker() -> int:
     from app.services import hoyolab_worker
 
-    return hoyolab_worker.serve(SessionLocal)
+    return hoyolab_worker.serve(database.SessionLocal)
 
 
 def _try_hoyolab(args: argparse.Namespace) -> int:
@@ -87,6 +89,10 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser(
         "hoyolab-worker", help="run the queued and scheduled HoYoLAB check-ins and codes"
     )
+    commands.add_parser(
+        "hoyolab-enabled",
+        help=f"exit with 0 when HoYoLAB links are switched on and {SWITCHED_OFF} when they are off",
+    )
     trying = commands.add_parser(
         "hoyolab-try",
         help="development only: one account lookup and one status read with your own cookies",
@@ -111,9 +117,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "hoyolab-worker":
         return _run_hoyolab_worker()
+    if args.command == "hoyolab-enabled":
+        return 0 if get_settings().hoyolab_enabled else SWITCHED_OFF
     if args.command == "hoyolab-try":
         return _try_hoyolab(args)
-    with SessionLocal() as session:
+    with database.SessionLocal() as session:
         if args.command == "import-data":
             try:
                 data = json.loads(args.file.read_text(encoding="utf-8"))

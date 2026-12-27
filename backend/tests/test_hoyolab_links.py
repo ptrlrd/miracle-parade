@@ -21,7 +21,7 @@ from app.models import (
     HoyolabUsage,
     User,
 )
-from app.services import hoyolab_links, hoyolab_vault
+from app.services import hoyolab_links, hoyolab_vault, hoyolab_worker
 from app.services.hoyolab_cookies import CookieError, parse_cookies
 from app.services.hoyolab_vault import SealedCookies, VaultError
 
@@ -30,6 +30,7 @@ CHECKIN = {"ltuid_v2": "4000001", "ltoken_v2": SENTINEL, "ltmid_v2": "mid_hy"}
 REDEEM = {"account_id_v2": "4000001", "cookie_token_v2": SENTINEL, "account_mid_v2": "mid_hy"}
 OLD_CHECKIN = {"ltuid": "4000001", "ltoken": "old"}
 OLD_REDEEM = {"account_id": "4000001", "cookie_token": "old-redeem"}
+ONE, TWO = "1" * 18, "2" * 18
 OWNED = (HoyolabLink, HoyolabRedemption, HoyolabJob, HoyolabNotice)
 
 
@@ -249,15 +250,113 @@ def test_the_feature_is_off_until_it_is_switched_on_for_someone(monkeypatch):
     assert Settings.model_fields["hoyolab_enabled"].default is False
     settings = get_settings()
     monkeypatch.setattr(settings, "hoyolab_public_key", "key")
-    monkeypatch.setattr(settings, "hoyolab_allowed_discord_ids", "1, 2")
-    assert not hoyolab_links.available_to("1")
+    monkeypatch.setattr(settings, "hoyolab_allowed_discord_ids", f"{ONE}, {TWO}")
+    assert not hoyolab_links.available_to(ONE)
     monkeypatch.setattr(settings, "hoyolab_enabled", True)
-    assert hoyolab_links.available_to("1") and hoyolab_links.available_to("2")
-    assert not hoyolab_links.available_to("3") and not hoyolab_links.available_to(None)
+    assert hoyolab_links.available_to(ONE) and hoyolab_links.available_to(TWO)
+    assert not hoyolab_links.available_to("3" * 18) and not hoyolab_links.available_to(None)
     monkeypatch.setattr(settings, "hoyolab_allowed_discord_ids", "")
-    assert not hoyolab_links.available_to("1")
+    assert not hoyolab_links.available_to(ONE)
     monkeypatch.setattr(settings, "hoyolab_allowed_discord_ids", "*")
-    assert hoyolab_links.available_to("3")
+    assert hoyolab_links.available_to("3" * 18)
+
+
+@pytest.mark.parametrize(
+    ("written", "enabled"),
+    [
+        ("true", True),
+        ("True", True),
+        ("TRUE", True),
+        (" true ", True),
+        ('"true"', True),
+        ("1", True),
+        ("on", True),
+        ("false", False),
+        ("False", False),
+        ("0", False),
+        ("", False),
+    ],
+)
+def test_the_site_and_the_worker_read_the_switch_the_same_way(monkeypatch, written, enabled):
+    monkeypatch.setenv("MP_HOYOLAB_ENABLED", written)
+    settings = Settings()
+    assert settings.hoyolab_enabled is enabled
+    monkeypatch.setattr(cli, "get_settings", lambda: settings)
+    assert cli.main(["hoyolab-enabled"]) == (0 if enabled else 3)
+
+
+def test_a_switch_that_is_neither_on_nor_off_stops_the_start(monkeypatch):
+    monkeypatch.setenv("MP_HOYOLAB_ENABLED", "maybe")
+    with pytest.raises(ValueError):
+        Settings()
+
+
+@pytest.mark.parametrize(
+    ("written", "everybody", "listed"),
+    [
+        ("", False, set()),
+        ('""', False, set()),
+        ("*", True, set()),
+        ('"*"', True, set()),
+        ("'*'", True, set()),
+        ("all", True, set()),
+        ("ALL", True, set()),
+        (f"{ONE}, {TWO}", False, {ONE, TWO}),
+        (f'"{ONE},{TWO},"', False, {ONE, TWO}),
+        (f"{ONE},*", True, {ONE}),
+    ],
+)
+def test_who_may_link_is_nobody_everybody_or_the_list(written, everybody, listed):
+    settings = Settings(hoyolab_enabled=True, hoyolab_allowed_discord_ids=written)
+    settings.check_hoyolab()
+    access = settings.hoyolab_access
+    assert (access.everybody, access.discord_ids) == (everybody, listed)
+    assert access.includes(ONE) is (everybody or ONE in listed)
+    assert access.includes("3" * 18) is everybody
+
+
+@pytest.mark.parametrize("written", ["everyone", ",", "true", "1234", "@someone"])
+def test_a_list_that_names_nobody_stops_both_programs(monkeypatch, written):
+    settings = Settings(
+        environment="development", hoyolab_enabled=True, hoyolab_allowed_discord_ids=written
+    )
+    with pytest.raises(RuntimeError, match="MP_HOYOLAB_ALLOWED_DISCORD_IDS"):
+        settings.check_startup()
+    monkeypatch.setattr(hoyolab_worker, "get_settings", lambda: settings)
+    monkeypatch.setattr(hoyolab_worker, "_log_to_console", lambda: None)
+    assert hoyolab_worker.serve(None) == 1
+    Settings(environment="development", hoyolab_allowed_discord_ids=written).check_startup()
+
+
+def test_shares_over_the_whole_stop_the_start():
+    with pytest.raises(RuntimeError, match="MP_HOYOLAB_CHECKIN_SHARE"):
+        Settings(
+            hoyolab_enabled=True, hoyolab_checkin_share=0.9, hoyolab_verify_share=0.2
+        ).check_hoyolab()
+
+
+@pytest.mark.parametrize(
+    ("enabled", "key", "allowed", "said"),
+    [
+        (False, "key", "*", "switched off"),
+        (True, "", "*", "MP_HOYOLAB_PUBLIC_KEY is empty"),
+        (True, "key", "", "nobody can link"),
+        (True, "key", "all", "everybody can link"),
+        (True, "key", f"{ONE},{TWO},oops", "can link (2) (1 unreadable entries ignored)"),
+    ],
+)
+def test_the_start_says_who_can_link_without_the_ids(
+    monkeypatch, caplog, enabled, key, allowed, said
+):
+    caplog.set_level(logging.INFO)
+    settings = get_settings()
+    monkeypatch.setattr(settings, "hoyolab_enabled", enabled)
+    monkeypatch.setattr(settings, "hoyolab_public_key", key)
+    monkeypatch.setattr(settings, "hoyolab_allowed_discord_ids", allowed)
+    main.create_app()
+    (line,) = [each.getMessage() for each in caplog.records if "HoYoLAB links" in each.getMessage()]
+    assert said in line
+    assert ONE not in line and "oops" not in line
 
 
 @pytest.mark.parametrize("environment", ["production", "staging", "test", ""])

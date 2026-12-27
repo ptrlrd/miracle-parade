@@ -7,6 +7,7 @@ import {
   cookieProblem,
   cookiesToSend,
   looksLikeCookies,
+  pasteInto,
   readPaste,
   tally,
   type CookieValues,
@@ -104,5 +105,26 @@ describe("the cookie filter in the browser", () => {
     expect(looksLikeCookies(line(CHECKIN))).toBe(true);
     expect(looksLikeCookies("v2_fake-token==")).toBe(false);
     expect(looksLikeCookies("fakevalue=")).toBe(false);
+  });
+});
+
+describe("one paste after another", () => {
+  const NONE = { checkin: 0, redeem: 0 } as const;
+
+  it("is only refused for the paste that held the refused cookie", () => {
+    expect(pasteInto(CHECKIN, NONE, line({ stoken: "fake" }))).toMatchObject({ refused: true, values: {} });
+    expect(pasteInto({}, NONE, "nothing useful")).toMatchObject({ refused: false, values: {}, total: 0 });
+    expect(pasteInto({}, NONE, line(CHECKIN))).toMatchObject({ refused: false, values: CHECKIN, found: 3, total: 6 });
+  });
+
+  it("clears the red message in both cases, because every paste that is not refused reaches the form", () => {
+    const source = (name: string) => readFileSync(new URL(`../app/components/account/hoyolab/${name}`, import.meta.url), "utf8");
+    const take = /const take = [\s\S]*?\n {2}\};/.exec(source("CookieFields.tsx"))?.[0] ?? "";
+    expect(take.match(/return;/g)).toHaveLength(1);
+    expect(take).toMatch(/onRefused\(\);\s+return;/);
+    expect(take).toContain("onChange(pasted.values, pasted.shapes);");
+    const change = /onChange=\{\(next, nextShapes\) => \{([\s\S]*?)\n {10}\}\}/.exec(source("LinkForm.tsx"))?.[1] ?? "";
+    expect(change).toContain("setCookieError(null)");
+    expect(change).toContain("setFailure(null)");
   });
 });

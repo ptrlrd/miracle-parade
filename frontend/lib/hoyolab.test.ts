@@ -8,8 +8,10 @@ import {
   CONSENT_VERSION,
   consentGiven,
   FEATURE_STATUSES,
+  featureChosen,
   LINK_SOURCES,
   NO_CHOICES,
+  nothingRuns,
   NOTIFY_LEVELS,
   OUTCOMES,
   pollDelay,
@@ -62,7 +64,7 @@ function link(change: Partial<HoyolabLink> = {}): HoyolabLink {
     notify: "problems",
     pausedUntil: null,
     manualRunsLeft: 3,
-    checkin: { auto: true, status: "active", doneToday: false, lastDay: null, nextAt: null },
+    checkin: { auto: true, status: "active", doneToday: false, skippedToday: false, lastDay: null, nextAt: null },
     redeem: { auto: false, status: "active", hasCookies: true, codes: [] },
     problems: [],
     jobs: [],
@@ -70,13 +72,15 @@ function link(change: Partial<HoyolabLink> = {}): HoyolabLink {
   };
 }
 
+const WORKER = { online: true, pausedUntil: null, full: [], resetsAt: "2026-12-28T16:00:00+00:00" };
+
 function status(change: Partial<HoyolabStatus> = {}): HoyolabStatus {
-  return { available: true, consentVersion: 1, worker: { online: true, pausedUntil: null }, link: null, ...change };
+  return { available: true, consentVersion: 1, worker: WORKER, link: null, ...change };
 }
 
 const PENDING = {
   gameUid: null,
-  checkin: { auto: true, status: "pending", doneToday: false, lastDay: null, nextAt: null },
+  checkin: { auto: true, status: "pending", doneToday: false, skippedToday: false, lastDay: null, nextAt: null },
   redeem: { auto: false, status: "pending", hasCookies: true, codes: [] },
 };
 
@@ -168,11 +172,30 @@ describe("the consent text", () => {
   });
 });
 
+describe("what runs", () => {
+  it("needs at least one feature to link", () => {
+    expect(featureChosen(NO_CHOICES)).toBe(false);
+    expect(featureChosen({ ...NO_CHOICES, autoCheckin: true })).toBe(true);
+    expect(featureChosen({ ...NO_CHOICES, autoRedeem: true })).toBe(true);
+  });
+
+  it("is nothing once both are off", () => {
+    const off = { checkin: { ...link().checkin, auto: false } };
+    expect(nothingRuns(link(off))).toBe(true);
+    expect(nothingRuns(link())).toBe(false);
+    expect(nothingRuns(link({ ...off, redeem: { ...link().redeem, auto: true } }))).toBe(false);
+  });
+});
+
 describe("which screen shows", () => {
   it.each([
     ["the form for someone who may link", status(), "form"],
     ["not available for everyone else", status({ available: false }), "closed"],
     ["the check while its job waits", status({ link: link({ ...PENDING, jobs: [job()] }) }), "checking"],
+    ["the shared limit once the check is put off", status({ link: link({ ...PENDING, jobs: [job({ result: "shared_limit" })] }) }), "limited"],
+    ["the player's own limit the same way", status({ link: link({ ...PENDING, jobs: [job({ result: "daily_limit" })] }) }), "limited"],
+    ["the shared limit before the check was looked at", status({ worker: { ...WORKER, full: ["link"] }, link: link({ ...PENDING, jobs: [job()] }) }), "limited"],
+    ["the check while only codes are full", status({ worker: { ...WORKER, full: ["redeem"] }, link: link({ ...PENDING, jobs: [job()] }) }), "checking"],
     ["a retry once the check gave up", status({ link: link({ ...PENDING, jobs: [job({ state: "failed" })] }) }), "unreached"],
     ["the link when it is checked", status({ link: link() }), "linked"],
     ["the link when the check found a problem", status({ link: link({ gameUid: null, checkin: { ...PENDING.checkin, status: "captcha" }, redeem: { ...PENDING.redeem, status: "captcha" } }) }), "linked"],
@@ -241,10 +264,15 @@ describe("asking for progress", () => {
     expect(pollDelay(status({ link: link({ jobs: [job({ kind: "redeem", source: "auto" })] }) }), 0)).toBeNull();
   });
 
+  it("asks only now and then while the check waits for the next day", () => {
+    const limited = link({ ...PENDING, jobs: [job({ result: "shared_limit" })] });
+    expect(pollDelay(status({ link: limited }), 0)).toBeGreaterThanOrEqual(60_000);
+  });
+
   it("slows down after a minute, and more while nothing can run", () => {
     const quick = pollDelay(status({ link: busy }), 0)!;
     const calm = pollDelay(status({ link: busy }), 60_000)!;
-    const idle = pollDelay(status({ link: busy, worker: { online: false, pausedUntil: null } }), 0)!;
+    const idle = pollDelay(status({ link: busy, worker: { ...WORKER, online: false } }), 0)!;
     expect(quick).toBeLessThan(calm);
     expect(calm).toBeLessThan(idle);
   });

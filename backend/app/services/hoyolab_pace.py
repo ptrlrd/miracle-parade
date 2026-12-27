@@ -4,8 +4,7 @@ from contextlib import suppress
 from datetime import UTC, datetime, timedelta
 
 from app.services.hoyolab_client import REQUEST_TIMEOUT_SECONDS
-
-REQUEST_GAP_SECONDS = (4.0, 9.0)
+from app.services.hoyolab_schedule import REQUEST_GAP_SECONDS
 
 
 class Clock:
