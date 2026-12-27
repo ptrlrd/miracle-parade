@@ -2,15 +2,19 @@ import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { Voices } from "@/i18n/voices";
-import type { Islet, IsletMap } from "@/types/game-data";
+import type { Islet, IsletMap, IsletSpot } from "@/types/game-data";
 
 vi.mock("@/i18n/navigation", () => ({ Link: () => null, useRouter: () => ({}), usePathname: () => "/" }));
 vi.mock("@/app/components/shell/PageMessages", () => ({ PageMessages: () => null }));
+vi.mock("./use-help-open", () => ({ useHelpOpen: () => true }));
 vi.mock("./MarkSpotsEntry", () => ({ MarkSpotsEntry: () => null }));
 
 import { isletMapSection } from "./islet-map-section";
 
-const say = ((key: string) => ({ t: () => key, locale: "eng" })) as unknown as Voices["say"];
+const say = ((key: string) => ({
+  t: Object.assign(() => key, { markup: () => key }),
+  locale: "eng",
+})) as unknown as Voices["say"];
 const art = { light: "a.webp", dark: "b.webp" };
 const map = {
   art,
@@ -33,9 +37,9 @@ const tilted: IsletMap["tilted"] = {
   ground: { cell: 1, minX: 0, minZ: 0, heights: [0], rows: ["10a"] },
 };
 
-function page(shown: IsletMap): string {
+function page(shown: IsletMap, spots: IsletSpot[] = []): string {
   const section = isletMapSection({
-    entity: { id: "islet.sample", map: shown, spots: [] } as unknown as Islet,
+    entity: { id: "islet.sample", map: shown, spots } as unknown as Islet,
     name: () => "Sample",
     neighbor: null,
     crops: [],
@@ -61,6 +65,21 @@ describe("the islet map legend", () => {
   it("shows only the top-down swatches when there is no tilted map", () => {
     expect(page(map)).toContain("--map-cliff");
     expect(page(map)).not.toMatch(/--map-wall|data-map-view=tilted/);
+  });
+});
+
+describe("a spot nobody has confirmed", () => {
+  const spot = (type: IsletSpot["type"], sure: boolean): IsletSpot => ({ id: `${type}-1`, type, x: 5, z: 5, sure });
+
+  it("says so on its pin and in the list, and a confirmed one does not", () => {
+    for (const type of ["star", "puzzle"] as const) {
+      const open = page(map, [spot(type, false)]);
+      expect(open).toContain("isletMap.unsure");
+      expect(open).toContain("isletMap.notConfirmed");
+      const settled = page(map, [spot(type, true)]);
+      expect(settled).toContain(`isletMap.spot.${type}`);
+      expect(settled).not.toMatch(/isletMap\.(unsure|notConfirmed)/);
+    }
   });
 });
 
