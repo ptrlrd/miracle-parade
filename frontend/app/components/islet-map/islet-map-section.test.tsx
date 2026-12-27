@@ -93,6 +93,34 @@ describe("a spot nobody has confirmed", () => {
   });
 });
 
+describe("the words of a spot", () => {
+  const spot = (id: string, x: number, note?: string, type: IsletSpot["type"] = "star"): IsletSpot => ({
+    id,
+    type,
+    x,
+    z: 5,
+    sure: true,
+    note: note ? { eng: note } : undefined,
+  });
+  const positions = (spots: IsletSpot[]) => page(map, spots).match(/isletMap\.position\.\w+/g) ?? [];
+
+  it("say where it is on the map when another spot of its kind has the same note", () => {
+    const html = page(map, [spot("a", 1, "Part of the puzzle."), spot("b", 9, "Part of the puzzle.")]);
+    expect(html.match(/Part of the puzzle\./g)).toHaveLength(2);
+    expect(html).toContain("isletMap.position.left");
+    expect(html).toContain("isletMap.position.right");
+  });
+
+  it("leave the position out when the note is its own", () => {
+    expect(positions([spot("a", 1, "By the pond."), spot("b", 9, "By the tree.")])).toEqual([]);
+    expect(positions([spot("a", 1, "By the pond."), spot("b", 9, "By the pond.", "puzzle")])).toEqual([]);
+  });
+
+  it("are the position alone when there is no note", () => {
+    expect(positions([spot("a", 1), spot("b", 9, "By the tree.")])).toEqual(["isletMap.position.left"]);
+  });
+});
+
 describe("words that are not translated yet", () => {
   it("are marked as English in the switch and the captions", () => {
     const html = page({ ...map, tilted });

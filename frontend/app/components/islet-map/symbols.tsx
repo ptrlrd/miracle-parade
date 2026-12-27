@@ -3,7 +3,7 @@
 import { MessageCircle, Puzzle } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { LANDMARK_ICONS, SPOT_ICONS } from "@/lib/islet-icons";
-import { BADGE_SIZE, NUMBER_AT } from "@/lib/islet-pins";
+import { BADGE_SIZE, NUMBER_AT, type Line } from "@/lib/islet-pins";
 import type { LandmarkType, SpotType } from "@/types/game-data";
 import { useIcon, type LoadedIcon } from "./use-icon";
 
@@ -125,14 +125,21 @@ export function SpotSymbol({
 
 const FOOT = 3;
 
-export function Stalk({ head, behind, spot }: { head: { x: number; y: number }; behind: boolean; spot: boolean }) {
-  const line = `M0 0L${head.x.toFixed(1)} ${head.y.toFixed(1)}`;
+const path = (lines: readonly Line[]) =>
+  lines.map(([from, to]) => `M${from.x.toFixed(1)} ${from.y.toFixed(1)}L${to.x.toFixed(1)} ${to.y.toFixed(1)}`).join("");
+
+export function Stalk({ lines, behind, spot }: { lines: readonly Line[]; behind: boolean; spot: boolean }) {
   return (
     <svg aria-hidden className="absolute size-px overflow-visible text-ink">
-      <path d={line} fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-paper" />
+      <path d={path(lines)} fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-paper" />
       <circle r={FOOT + 2} className="fill-paper" />
-      <path d={line} fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray={behind ? "4 3" : undefined} />
-      <circle r={FOOT} stroke="currentColor" strokeWidth="1.5" className={behind ? "fill-paper" : spot ? "fill-highlight" : "fill-ink"} />
+      <path d={path(lines)} fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray={behind ? "4 3" : undefined} />
+      <circle
+        r={FOOT}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        className={spot ? "fill-highlight" : behind ? "fill-paper" : "fill-ink"}
+      />
     </svg>
   );
 }

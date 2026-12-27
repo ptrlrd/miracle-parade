@@ -190,7 +190,7 @@ function shownSpot(
   map: IsletMap,
   degrees: number,
   tilted: TiltedPlace | undefined,
-  unnoted: Record<MapView, readonly Share[]>,
+  alike: Record<MapView, readonly Share[]> | null,
   neighbor: Neighbor | null,
   say: Say,
   locale: Locale,
@@ -202,9 +202,11 @@ function shownSpot(
   const label = spot.sure ? plain : unsure.t("isletMap.unsure", { spot: plain });
   const note = localize(spot.note, locale).trim();
   const at = shareOf(map, degrees, spot);
-  const [flatPlace, tiltedPlace] = [placeAmong(at, unnoted.flat), tilted && placeAmong(tilted.at, unnoted.tilted)];
-  const places =
-    !tiltedPlace || (tiltedPlace.position === flatPlace.position && tiltedPlace.nudge === flatPlace.nudge)
+  const flatPlace = alike && placeAmong(at, alike.flat);
+  const tiltedPlace = alike && tilted && placeAmong(tilted.at, alike.tilted);
+  const places = !flatPlace
+    ? []
+    : !tiltedPlace || (tiltedPlace.position === flatPlace.position && tiltedPlace.nudge === flatPlace.nudge)
       ? [{ ...flatPlace, className: undefined }]
       : [
           { ...tiltedPlace, className: ONLY_IN.tilted },
@@ -245,22 +247,21 @@ function shownSpot(
                 })
               : plain}
           </p>
-          {note ? (
+          {note && (
             <p className="text-small [overflow-wrap:anywhere]" lang={inEnglish(spot.note ?? {}, locale) ? "en" : undefined}>
               {note}
             </p>
-          ) : (
-            places.map(({ position, nudge, className }) => {
-              const place = say(`isletMap.position.${position}`);
-              const closer = nudge && spokenWord(`nudge.${nudge}`, say, locale);
-              return (
-                <p key={`${position}-${nudge}`} className={cn("text-small", className)} lang={english(place.locale)}>
-                  {place.t(`isletMap.position.${position}`)}
-                  {closer && <span lang={closer.lang}>, {closer.text}</span>}
-                </p>
-              );
-            })
           )}
+          {places.map(({ position, nudge, className }) => {
+            const place = say(`isletMap.position.${position}`);
+            const closer = nudge && spokenWord(`nudge.${nudge}`, say, locale);
+            return (
+              <p key={`${position}-${nudge}`} className={cn("text-small", className)} lang={english(place.locale)}>
+                {place.t(`isletMap.position.${position}`)}
+                {closer && <span lang={closer.lang}>, {closer.text}</span>}
+              </p>
+            );
+          })}
           {facts.length > 0 && <p className="text-fine text-muted">{facts.join(" · ")}</p>}
         </div>
         {picture && (
@@ -295,13 +296,18 @@ export function isletMapSection({
   const { degrees, confirmed } = entity.mapUp?.value ?? { degrees: 0, confirmed: false };
   const placeTilted = map.tilted && tiltedPlaces(map.tilted);
   const shareInFirstView = placeTilted && ((spot: IsletSpot) => placeTilted(spot).at);
-  const withoutNote = (entity.spots ?? []).filter(({ note }) => !localize(note, locale).trim());
-  const unnoted = {
-    flat: withoutNote.map((spot) => shareOf(map, degrees, spot)),
-    tilted: placeTilted ? withoutNote.map((spot) => placeTilted(spot).at) : [],
+  const sameWords = (one: IsletSpot, two: IsletSpot) =>
+    one.type === two.type && localize(one.note, locale).trim() === localize(two.note, locale).trim();
+  const alikeWith = (spot: IsletSpot) => {
+    const alike = (entity.spots ?? []).filter((other) => sameWords(spot, other));
+    if (alike.length === 1 && localize(spot.note, locale).trim()) return null;
+    return {
+      flat: alike.map((other) => shareOf(map, degrees, other)),
+      tilted: placeTilted ? alike.map((other) => placeTilted(other).at) : [],
+    };
   };
   const spots = orderedSpots(map, degrees, entity.spots ?? [], shareInFirstView).map((spot) =>
-    shownSpot(spot, map, degrees, placeTilted?.(spot), unnoted, neighbor, say, locale),
+    shownSpot(spot, map, degrees, placeTilted?.(spot), alikeWith(spot), neighbor, say, locale),
   );
   const open = spots.filter((spot) => !needsHelp(spot));
   const inHelp = spots.filter(needsHelp);

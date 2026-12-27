@@ -13,7 +13,7 @@ import {
 import { Segmented } from "@/app/components/ui/Segmented";
 import { cn } from "@/lib/cn";
 import { PUZZLE_ID, spotTargets, turnedSize, type Share } from "@/lib/islet-map";
-import { clearHeads, type Mark } from "@/lib/islet-pins";
+import { layoutPins, type Mark, type PinLayout } from "@/lib/islet-pins";
 import { badgeRise, spotRise, type TiltedPlace } from "@/lib/islet-tilt";
 import { clipPath, type Point } from "@/lib/voyage-hit";
 import type { IsletMap, LandmarkType, SpotType } from "@/types/game-data";
@@ -161,32 +161,32 @@ export function IsletMapView({
     foot: angled && place ? place.at : at,
     behind: Boolean(angled && place?.behind),
   }));
-  const heads = useMemo(() => {
+  const { closed, opened } = useMemo(() => {
     const markOf = (kind: Mark["kind"], id: string, { at, tilted: place }: { at: Share; tilted?: TiltedPlace }): Mark =>
       angled && place
         ? { id, kind, foot: place.at, rise: kind === "pin" ? spotRise(place) : badgeRise(place) }
         : { id, kind, foot: at, rise: 0 };
     const pinOf = (spot: ShownSpot) => markOf("pin", spot.id, spot);
-    return clearHeads(
-      [
-        ...spots.map(pinOf),
-        ...landmarks.map((landmark, index) => markOf("badge", badgeId(index), landmark)),
-        ...(revealed ? helpSpots.map(pinOf) : []),
-      ],
-      {
-        width: drawn,
-        height,
-        headRoom: angled?.headRoom ?? 0,
-        numbered: spots.length + helpSpots.length > 1,
-        dots: { size: dots.size * drawn + DOT_RINGS, at: dots.at },
-      },
-    );
-  }, [angled, dots, drawn, height, helpSpots, landmarks, revealed, spots]);
+    const first = [...spots.map(pinOf), ...landmarks.map((landmark, index) => markOf("badge", badgeId(index), landmark))];
+    const space = {
+      width: drawn,
+      height,
+      headRoom: angled?.headRoom ?? 0,
+      numbered: spots.length + helpSpots.length > 1,
+      dots: { size: dots.size * drawn + DOT_RINGS, at: dots.at },
+    };
+    const closed = layoutPins(first, space);
+    let whole: PinLayout | undefined;
+    const opened = () => (whole ??= layoutPins([...first, ...helpSpots.map(pinOf)], space, closed));
+    return { closed, opened };
+  }, [angled, dots, drawn, height, helpSpots, landmarks, spots]);
+  const { heads, stalks } = revealed && helpSpots.length > 0 ? opened() : closed;
   const headFrom = ({ id }: { id: string }) => heads.get(id) as Point;
-  const stalks = [
-    ...badges.map(({ id, foot, behind }) => ({ id, foot, behind, spot: false })),
-    ...shown.map((spot) => ({ id: spot.id, spot: true, foot: footOf(spot), behind: Boolean(angled && spot.tilted?.behind) })),
-  ].filter((mark) => headFrom(mark).x !== 0 || headFrom(mark).y !== 0);
+  const spotIds = new Set(shown.map(({ id }) => id));
+  const behindIds = new Set([
+    ...badges.filter(({ behind }) => behind).map(({ id }) => id),
+    ...shown.filter((spot) => angled && spot.tilted?.behind).map(({ id }) => id),
+  ]);
   const pinned = shown.map((spot) => ({
     id: spot.id,
     at: { left: footOf(spot).left + headFrom(spot).x / drawn, top: footOf(spot).top + headFrom(spot).y / height },
@@ -298,17 +298,20 @@ export function IsletMapView({
                       className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-1 ring-paper"
                     />
                   ))}
-                  {stalks.map((mark) => (
-                    <span
-                      key={mark.id}
-                      aria-hidden
-                      data-stalk={mark.behind ? "behind" : "seen"}
-                      style={{ left: percent(mark.foot.left), top: percent(mark.foot.top) }}
-                      className="pointer-events-none absolute"
-                    >
-                      <Stalk head={headFrom(mark)} behind={mark.behind} spot={mark.spot} />
-                    </span>
-                  ))}
+                  {stalks.map(({ ids, foot, lines }) => {
+                    const behind = ids.some((id) => behindIds.has(id));
+                    return (
+                      <span
+                        key={ids[0]}
+                        aria-hidden
+                        data-stalk={behind ? "behind" : "seen"}
+                        style={{ left: percent(foot.left), top: percent(foot.top) }}
+                        className="pointer-events-none absolute"
+                      >
+                        <Stalk lines={lines} behind={behind} spot={spotIds.has(ids[0])} />
+                      </span>
+                    );
+                  })}
                   {badges.map(({ id, type, foot }) => (
                     <span
                       key={id}

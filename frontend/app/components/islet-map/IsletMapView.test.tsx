@@ -65,7 +65,7 @@ describe("spots that give the puzzle away", () => {
     expect(page.replace(/<details.*<\/details>/, "")).not.toMatch(/star b|puzzle c|spot-b|spot-c|More spots/);
   });
 
-  it("join the map, numbered on, with both pins off the place they share, once the help is open", () => {
+  it("join the map, numbered on, side by side on one stalk to the place they share, once the help is open", () => {
     help.open = true;
     const page = render([plain], inHelp);
     expect(placesOf(page)).toEqual([
@@ -74,7 +74,7 @@ describe("spots that give the puzzle away", () => {
       ["3. puzzle c", 200],
     ]);
     expect(onMap(page).map((pin) => reach(pin) > 24)).toEqual([false, true, true]);
-    expect(page.match(/data-stalk="seen"/g)).toHaveLength(2);
+    expect(page.match(/data-stalk="seen"/g)).toHaveLength(1);
     expect(page).toContain("More spots");
   });
 
@@ -159,9 +159,10 @@ describe("the tilted map", () => {
     expect(closed).not.toMatch(/data-stalk|data-spot|Dashed means behind/);
     help.open = true;
     const open = render([], inHelp, tilted);
-    expect(open.match(/data-stalk=/g)).toHaveLength(2);
+    expect(open.match(/data-stalk=/g)).toHaveLength(1);
+    expect(open).toMatch(/data-stalk="behind"[^]*?<circle r="3"[^>]*class="fill-highlight"/);
     const [star, puzzle] = pins(open) as [string, number, number, number, number][];
     expect([star, puzzle].map((pin) => pin.slice(0, 3))).toEqual([["b", 50, 50], ["c", 50, 50]]);
-    expect(Math.hypot(star[3] - puzzle[3], star[4] - puzzle[4])).toBeGreaterThan(36);
+    expect(Math.hypot(star[3] - puzzle[3], star[4] - puzzle[4])).toBe(44);
   });
 });

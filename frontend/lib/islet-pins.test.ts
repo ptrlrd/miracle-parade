@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { badgeRect, clearHeads, footRect, pinRect, type Mark, type MarkSpace } from "./islet-pins";
+import { badgeRect, footRect, layoutPins, pinRect, type Mark, type MarkSpace } from "./islet-pins";
 import { overlapArea, squareAround, type Point } from "./voyage-hit";
 
 const SIDE = 360;
@@ -7,6 +7,7 @@ const space: MarkSpace = { width: SIDE, height: SIDE, headRoom: 0, numbered: tru
 const mark = (kind: Mark["kind"], id: string, left: number, top: number, rise = 0): Mark => ({ id, kind, foot: { left, top }, rise });
 const pin = mark.bind(null, "pin");
 const badge = mark.bind(null, "badge");
+const clearHeads = (...given: Parameters<typeof layoutPins>) => layoutPins(...given).heads;
 const footOf = ({ foot }: Mark): Point => ({ x: foot.left * SIDE, y: foot.top * SIDE });
 
 function placed(marks: readonly Mark[], heads: Map<string, Point>) {
@@ -86,5 +87,47 @@ describe("where pins and badges stand", () => {
       expect(Math.min(center.x, center.y)).toBeGreaterThanOrEqual(0);
       expect(Math.max(center.x, center.y)).toBeLessThanOrEqual(SIDE);
     }
+  });
+
+  it("gives spots at one place a single stalk, with room for a finger on each pin", () => {
+    const marks = [pin("star", 0.5, 0.5, 32), badge("near", 0.5, 0.505, 22), pin("puzzle", 0.505, 0.51, 48)];
+    const { heads, stalks } = layoutPins(marks, space);
+    expect(stalks.map(({ ids }) => ids)).toEqual([["star", "puzzle"], ["near"]]);
+    expect(stalks[0].foot).toEqual({ left: 0.5, top: 0.5 });
+    const [star, , puzzle] = placed(marks, heads);
+    expect(Math.max(Math.abs(star.center.x - puzzle.center.x), Math.abs(star.center.y - puzzle.center.y))).toBeGreaterThanOrEqual(44);
+  });
+
+  it("ends a shared stalk at the spot that stands clear of the crop squares", () => {
+    const dots = { size: 8, at: [{ left: 0.5, top: 0.47 }] };
+    const { stalks } = layoutPins([pin("star", 0.5, 0.49), pin("puzzle", 0.5, 0.5)], { ...space, dots });
+    expect(stalks.map(({ foot }) => foot)).toEqual([{ left: 0.5, top: 0.5 }]);
+  });
+
+  it("gives spots farther apart a stalk each", () => {
+    const { stalks } = layoutPins([pin("star", 0.5, 0.5), pin("puzzle", 0.5, 0.52)], space);
+    expect(stalks.map(({ ids }) => ids)).toEqual([["star"], ["puzzle"]]);
+  });
+
+  it("leads a stalk out through the only gap in a ring of crop squares", () => {
+    const around = [-1, 0, 1].flatMap((x) => [-1, 0, 1].map((y) => ({ x, y })));
+    const ring = around.filter(({ x, y }) => (x !== 0 || y !== 0) && !(x === 1 && y === 0));
+    const at = ring.map(({ x, y }) => ({ left: 0.5 + x * 0.045, top: 0.5 + y * 0.045 }));
+    const { stalks } = layoutPins([pin("star", 0.5, 0.5)], { ...space, dots: { size: 12, at } });
+    const [, end] = stalks[0].lines[0];
+    expect(end.x).toBeGreaterThan(30);
+    expect(Math.abs(end.y)).toBeLessThan(end.x / 4);
+  });
+
+  it("leaves badges where they were when a pin joins away from them", () => {
+    const badges = [badge("a", 0.3, 0.3, 22), badge("b", 0.32, 0.32, 22), badge("c", 0.34, 0.3, 22)];
+    const before = layoutPins(badges, space);
+    const after = layoutPins([...badges, pin("puzzle", 0.8, 0.8, 32)], space, before);
+    for (const [id, head] of before.heads) expect(after.heads.get(id)).toEqual(head);
+  });
+
+  it("keeps a pin at the edge from widening the page", () => {
+    const [{ center }] = placed([pin("a", 0.99, 0.5, 32)], clearHeads([pin("a", 0.99, 0.5, 32)], space));
+    expect(center.x + 22).toBeLessThanOrEqual(SIDE + 16);
   });
 });
