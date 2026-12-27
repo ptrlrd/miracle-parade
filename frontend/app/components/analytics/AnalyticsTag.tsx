@@ -11,8 +11,18 @@ const FALLBACK_DELAY_MS = 1500;
 
 const INIT_SCRIPT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${ANALYTICS_ID}")`;
 
+let keptOut = false;
+
+export function keepAnalyticsOut() {
+  keptOut = true;
+}
+
+export function mayLoadAnalytics(hostname: string): boolean {
+  return !keptOut && isProductionHost(hostname);
+}
+
 function inject() {
-  if (!isProductionHost(window.location.hostname) || document.getElementById(TAG_ELEMENT_ID)) return;
+  if (!mayLoadAnalytics(window.location.hostname) || document.getElementById(TAG_ELEMENT_ID)) return;
   const init = document.createElement("script");
   init.id = TAG_ELEMENT_ID;
   init.text = INIT_SCRIPT;
@@ -27,7 +37,7 @@ export function AnalyticsTag() {
   const load = useAnalyticsState()?.load ?? false;
 
   useEffect(() => {
-    if (!load || !isProductionHost(window.location.hostname) || document.getElementById(TAG_ELEMENT_ID)) return;
+    if (!load || !mayLoadAnalytics(window.location.hostname) || document.getElementById(TAG_ELEMENT_ID)) return;
     const idle = window.requestIdleCallback as typeof window.requestIdleCallback | undefined;
     if (idle) {
       const handle = idle(inject, { timeout: IDLE_TIMEOUT_MS });

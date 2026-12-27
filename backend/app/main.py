@@ -1,3 +1,4 @@
+import logging
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
@@ -21,6 +22,7 @@ from app.routes import (
     editor,
     feedback,
     friends,
+    hoyolab,
     market,
     overlay,
     posts,
@@ -33,6 +35,7 @@ from app.routes import (
     uid_import,
 )
 from app.services.editing import ServiceError
+from app.services.hoyolab_links import HoyolabRefusal, who_can_link
 
 DESCRIPTION = """
 Read-only game data for Petit Planet, as shown on miracleparade.com.
@@ -60,7 +63,12 @@ def _start_error_reporting(dsn: str, environment: str) -> None:
     import sentry_sdk
 
     sentry_sdk.init(
-        dsn=dsn, environment=environment, send_default_pii=False, traces_sample_rate=0.05
+        dsn=dsn,
+        environment=environment,
+        send_default_pii=False,
+        include_local_variables=False,
+        max_request_body_size="never",
+        traces_sample_rate=0.05,
     )
 
 
@@ -113,8 +121,9 @@ def is_overlay(path: str) -> bool:
 
 def create_app() -> FastAPI:
     settings = get_settings()
-    settings.check_production()
+    settings.check_startup()
     _start_error_reporting(settings.sentry_dsn, settings.environment)
+    logging.getLogger("uvicorn.error").info(who_can_link())
     app = FastAPI(
         title="Miracle Parade API",
         version="1.0.0",
@@ -190,11 +199,13 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(ServiceError)
     def service_error(_request: Request, exc: ServiceError) -> JSONResponse:
-        return JSONResponse({"detail": exc.message}, status_code=exc.status)
+        details = exc.details() if isinstance(exc, HoyolabRefusal) else {}
+        return JSONResponse({"detail": exc.message, **details}, status_code=exc.status)
 
     app.include_router(auth.router, include_in_schema=False)
     app.include_router(editor.router, include_in_schema=False)
     app.include_router(friends.router, include_in_schema=False)
+    app.include_router(hoyolab.router, include_in_schema=False)
     app.include_router(market.router, include_in_schema=False)
     app.include_router(codes.router, include_in_schema=False)
     app.include_router(posts.router, include_in_schema=False)

@@ -2,21 +2,55 @@ import argparse
 import json
 import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
 
+from app import db as database
 from app.config import get_settings
-from app.db import SessionLocal
 from app.security import sign_session
-from app.services import anonymous_passport, indexnow, notify, push
+from app.services import (
+    anonymous_passport,
+    hoyolab_cleanup,
+    hoyolab_links,
+    hoyolab_vault,
+    indexnow,
+    notify,
+    push,
+)
 from app.services import auth as auth_service
 from app.services.code_feed import CodesSyncError, sync_codes
 from app.services.editing import ALL_SCOPES
+from app.services.hoyolab_cookies import CookieError
 from app.services.importer import ImportError_, import_data
 from app.services.news import NewsSyncError, NewsTakesError, import_takes, sync_news
 from app.services.pool_dates import PoolDatesError, sync_pool_dates
 from app.services.social import SocialSyncError, sync_posts
+
+SWITCHED_OFF = 3
+
+
+def _run_hoyolab_worker() -> int:
+    from app.services import hoyolab_worker
+
+    return hoyolab_worker.serve(database.SessionLocal)
+
+
+def _try_hoyolab(args: argparse.Namespace) -> int:
+    from app.services import hoyolab_try
+
+    refused = hoyolab_try.refusal(args.discord_id)
+    if refused:
+        print(refused, file=sys.stderr)
+        return 1
+    try:
+        cookies = hoyolab_try.read_cookies(args.cookies_file, redeem=args.redeem is not None)
+    except (CookieError, OSError, ValueError) as exc:
+        reason = exc.reason if isinstance(exc, CookieError) else "the file could not be read"
+        print(f"Nothing was sent: {reason}", file=sys.stderr)
+        return 1
+    return 0 if hoyolab_try.run(cookies, check_in=args.check_in, code=args.redeem) else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -56,6 +90,31 @@ def main(argv: list[str] | None = None) -> int:
     revoke.add_argument("name")
 
     commands.add_parser("vapid-keys", help="print a new key pair for web push")
+    commands.add_parser("hoyolab-keys", help="print a new key pair for HoYoLAB links")
+    commands.add_parser(
+        "hoyolab-rewrap",
+        help="seal every HoYoLAB link again with the current public key (idempotent)",
+    )
+    commands.add_parser(
+        "hoyolab-worker", help="run the queued and scheduled HoYoLAB check-ins and codes"
+    )
+    commands.add_parser(
+        "hoyolab-enabled",
+        help=f"exit with 0 when HoYoLAB links are switched on and {SWITCHED_OFF} when they are off",
+    )
+    commands.add_parser(
+        "hoyolab-cleanup",
+        help="delete old HoYoLAB jobs and the links of people without access for 7 days; "
+        "the worker does this itself, so run it every hour only while the feature is off",
+    )
+    trying = commands.add_parser(
+        "hoyolab-try",
+        help="development only: one account lookup and one status read with your own cookies",
+    )
+    trying.add_argument("--discord-id", required=True)
+    trying.add_argument("--cookies-file", type=Path)
+    trying.add_argument("--check-in", action="store_true", help="also check in for today")
+    trying.add_argument("--redeem", metavar="CODE", help="also redeem this one code")
     commands.add_parser(
         "clear-anonymous-photos",
         help="delete stored pictures of passports made without an account (idempotent)",
@@ -70,7 +129,17 @@ def main(argv: list[str] | None = None) -> int:
     dev.add_argument("--role", default="editor")
 
     args = parser.parse_args(argv)
-    with SessionLocal() as session:
+    if args.command == "hoyolab-worker":
+        return _run_hoyolab_worker()
+    if args.command == "hoyolab-enabled":
+        return 0 if get_settings().hoyolab_enabled else SWITCHED_OFF
+    if args.command == "hoyolab-cleanup":
+        deleted = hoyolab_cleanup.run(database.SessionLocal, datetime.now(UTC))
+        print(json.dumps({"deleted": deleted}))
+        return 0
+    if args.command == "hoyolab-try":
+        return _try_hoyolab(args)
+    with database.SessionLocal() as session:
         if args.command == "import-data":
             try:
                 data = json.loads(args.file.read_text(encoding="utf-8"))
@@ -149,6 +218,20 @@ def main(argv: list[str] | None = None) -> int:
             public, private = push.new_keys()
             print(f"MP_VAPID_PUBLIC_KEY={public}")
             print(f"MP_VAPID_PRIVATE_KEY={private}")
+        elif args.command == "hoyolab-keys":
+            public, private = hoyolab_vault.new_keys()
+            print(f"MP_HOYOLAB_PUBLIC_KEY={public}")
+            print(f"MP_HOYOLAB_PRIVATE_KEYS={private}")
+        elif args.command == "hoyolab-rewrap":
+            try:
+                report = hoyolab_links.rewrap_all(session)
+            except hoyolab_vault.VaultError as exc:
+                print(f"Rewrap failed, nothing written: {exc}", file=sys.stderr)
+                return 1
+            session.commit()
+            print(json.dumps(report))
+            if report["failed"]:
+                return 1
         elif args.command in ("reset-push", "send-reset-push"):
             hour = None
             if args.command == "reset-push":

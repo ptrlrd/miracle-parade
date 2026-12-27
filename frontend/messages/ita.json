@@ -1749,7 +1749,7 @@
     },
     "none": {
       "title": "Condivisione",
-      "body": "Non vendiamo nulla che ti riguardi. Le statistiche sui visitatori vengono elaborate da Google come descritto sopra, e solo quando le statistiche sono attive. Le domande a cui Trixie non può rispondere a partire dal sito vengono inviate al fornitore di IA esterno, come descritto nella sezione Chiedi a Trixie. Nient'altro viene condiviso con nessuno."
+      "body": "Non vendiamo nulla che ti riguardi. Le statistiche sui visitatori vengono elaborate da Google come descritto sopra, e solo quando le statistiche sono attive. Le domande a cui Trixie non può rispondere a partire dal sito vengono inviate al fornitore di IA esterno, come descritto nella sezione Chiedi a Trixie. Se usi l'importazione da UID, l'UID che scrivi viene inviato a un servizio esterno di ricerca giocatori per leggere il profilo pubblico in gioco. Se colleghi HoYoLAB, i tuoi cookie e i codici che riscattiamo per te vengono inviati ai server di HoYoverse. Se colleghi HoYoLAB in Discord, i tuoi cookie per il check-in passano anche da Discord. Nient'altro viene condiviso con nessuno."
     },
     "removal": {
       "title": "Cancellazione",

@@ -194,9 +194,14 @@ def sign_in(client: TestClient, code: str, next_path: str | None = None):
 
 @pytest.fixture()
 def login(make_client, discord):
-    def do(role: str, name: str | None = None) -> SignedIn:
+    def do(role: str, name: str | None = None, discord_id: str | None = None) -> SignedIn:
         name = name or role
-        discord.register(name, discord_id=f"id-{name}", username=name, roles=ROLE_IDS[role])
+        discord.register(
+            name,
+            discord_id=discord_id or f"id-{name}",
+            username=name,
+            roles=ROLE_IDS[role],
+        )
         client = make_client()
         response = sign_in(client, name)
         assert response.status_code == 302, response.text

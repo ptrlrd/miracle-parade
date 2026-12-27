@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GOOGLE_ONLY_ROBOTS, isIndexedLocale } from "@/lib/index-policy";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -14,6 +15,7 @@ import { PlanetSync } from "@/app/components/account/PlanetSync";
 import { WearingSync } from "@/app/components/account/WearingSync";
 import { TrackPrompt } from "@/app/components/account/TrackPrompt";
 import { AskSite } from "@/app/components/shell/AskSite";
+import { PublicPagesOnly } from "@/app/components/shell/PublicPagesOnly";
 import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
 import { ConsentBar } from "@/app/components/analytics/ConsentBar";
 import { ASSETS_URL, BAR_COLOR, SITE_ICON, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
@@ -86,11 +88,19 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <NextIntlClientProvider locale={locale} messages={clientMessages(messages)} timeZone="UTC">
           <PlanetSync />
           <WearingSync />
-          {process.env.NODE_ENV === "production" && <AnalyticsTag />}
-          <ConsentBar />
+          <Suspense fallback={null}>
+            <PublicPagesOnly>
+              {process.env.NODE_ENV === "production" && <AnalyticsTag />}
+              <ConsentBar />
+            </PublicPagesOnly>
+          </Suspense>
           <TrackPrompt />
           <AppShell>{children}</AppShell>
-          <AskSite />
+          <Suspense fallback={null}>
+            <PublicPagesOnly>
+              <AskSite />
+            </PublicPagesOnly>
+          </Suspense>
         </NextIntlClientProvider>
       </body>
     </html>

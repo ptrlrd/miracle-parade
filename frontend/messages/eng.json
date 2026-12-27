@@ -450,7 +450,11 @@
       "accountTitle": "Discord account",
       "dataTitle": "What we keep",
       "privacyLink": "Read the privacy page",
-      "removalLink": "Ask on Discord"
+      "removalLink": "Ask on Discord",
+      "hoyolabTitle": "HoYoLAB",
+      "hoyolabLead": "Mobai can do your Petit Planet daily check-in and redeem codes for you.",
+      "hoyolabOpen": "Set it up",
+      "hoyolabManage": "Manage your link"
     },
     "adminPage": {
       "title": "Admin",
@@ -1869,13 +1873,17 @@
       "title": "Ask Trixie",
       "body": "Questions typed into Ask Trixie are stored without anything that identifies the asker, together with the answer, so common answers are ready for the next person. Most answers come straight from this site's pages or from saved earlier answers. When those cannot answer, the text of your question and excerpts from this site's pages are sent to an outside AI provider, which writes the answer. No name, account, address or other personal details are sent with it. Please do not type personal information into the chat. Each question and its answer are also kept for up to one year with a random id for the chat, and nothing that identifies you, so we can see what the site is missing. You can report an answer; the reason and optional note you give are stored with that question, without personal details, so please do not put personal information in the note."
     },
+    "hoyolab": {
+      "title": "HoYoLAB link",
+      "body": "Linking HoYoLAB is optional. If you link your account, we store the HoYoLAB sign-in cookies you paste, encrypted, along with your UID, server, check-in results, the codes we tried, your settings, where you linked and when you agreed. We use the cookies only to contact HoYoLAB for you: to find your Petit Planet account, check in and redeem codes. Mobai, our Discord bot, sees your link's status and results so it can message you. If you link on this site, Mobai never sees the cookies. If you link in Discord, your three check-in cookies pass through Discord to Mobai, which sends them to our server and keeps no copy. That way covers the daily check-in only, and if you have no Miracle Parade account yet, we make one with your Discord ID and username. No page or message shows the cookies again. We compare UIDs, so one HoYoLAB account can't be linked twice. Google Analytics never loads on the page where you paste your cookies. Unlinking deletes all of this from our database right away, and our database backups leave it out. The only thing that stays is how often you linked, ran things and were stopped by HoYoLAB that day, so the daily limits still hold. That is deleted once the day is over, or after about two days if a stop on your account helped pause check-ins for everyone, so that it isn't counted twice. If you lose access to HoYoLAB links, or we switch them off, we delete your link and its cookies ourselves after 7 days."
+    },
     "api": {
       "title": "Rate limits",
       "body": "To stop abuse, the server counts requests per network address for one minute at a time. Ordinary server logs may also record addresses for a short time."
     },
     "none": {
       "title": "Sharing",
-      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on. Questions Trixie cannot answer from the site are sent to the outside AI provider as described in the Ask Trixie section. If you use Import from UID, the UID you type is sent to an outside player lookup service to read that player's public in-game profile. Nothing else is shared with anyone."
+      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on. Questions Trixie cannot answer from the site are sent to the outside AI provider as described in the Ask Trixie section. If you use Import from UID, the UID you type is sent to an outside player lookup service to read that player's public in-game profile. If you link HoYoLAB, your cookies, and any code we redeem for you, are sent to HoYoverse's own servers, as described in the HoYoLAB link section. If you link HoYoLAB in Discord, your check-in cookies also pass through Discord. Nothing else is shared with anyone."
     },
     "removal": {
       "title": "Removal",
@@ -5717,5 +5725,277 @@
     "browseAll": "Browse all trees and plants",
     "dropsLine": "Drops {names}",
     "fromLine": "From {names}"
+  },
+  "hoyolab": {
+    "title": "HoYoLAB",
+    "lead": "Daily check-in and redeem codes, done for you by Mobai.",
+    "back": "Your account",
+    "loading": "Opening your HoYoLAB link…",
+    "consent": {
+      "title": "Link your HoYoLAB account",
+      "intro": "Mobai can do your Petit Planet daily check-in and redeem codes for you. To do that, it needs the cookies that keep you signed in to HoYoLAB. Please read this first.",
+      "store": "<b>What we store:</b> your HoYoLAB sign-in cookies, encrypted, plus your UID, server, check-in results and the codes we tried. We never ask for your email or password.",
+      "power": "<b>What the cookies can do:</b> they work like a signed-in browser. Anyone who got hold of them could act as you on HoYoLAB. We use them only to find your Petit Planet account, check in and redeem codes.",
+      "risk": "<b>The risk:</b> this automates your HoYoverse account. HoYoverse has not approved it and could limit or ban accounts that use it. You use it at your own risk.",
+      "stopping": "<b>Stopping:</b> you can turn off each feature or unlink at any time. Unlinking deletes your cookies from our database right away. It does not sign you out of HoYoLAB.",
+      "fans": "Miracle Parade and Mobai are fan projects and are not affiliated with HoYoverse.",
+      "understood": "I understand what is stored, and that this automates my HoYoverse account at my own risk.",
+      "ownAccount": "This is my own account.",
+      "turnOn": "Turn on:",
+      "autoCheckin": "Daily check-in",
+      "autoRedeem": "Redeem new codes",
+      "submit": "Link my account",
+      "cancel": "Cancel"
+    },
+    "form": {
+      "required": "Both of these are required.",
+      "needBoxes": "Tick both required boxes to go on.",
+      "needFeature": "Turn on at least one of the two: Daily check-in or Redeem new codes.",
+      "linking": "Linking…",
+      "pasteAgain": "For safety, this page doesn't keep your cookies, so paste them again."
+    },
+    "cookies": {
+      "title": "Your HoYoLAB cookies",
+      "phone": "You need a computer for this step. Phone browsers generally can't show you your cookies, so linking from a phone alone doesn't work yet.",
+      "steps": {
+        "open": "On your computer, open <site>www.hoyolab.com</site> and sign in to your own account.",
+        "tools": "Press F12 to open the developer tools. On a Mac, press Command + Option + I.",
+        "chrome": "In Chrome or Edge, open the Application tab. If you don't see it, click the >> arrow at the end of the row of tabs. In Firefox, open the Storage tab.",
+        "find": "In the left column, click the small arrow next to Cookies to expand it, then click the entry that reads https://www.hoyolab.com. You get one list of names and values, and every cookie you need is in it.",
+        "copy": "Find each name listed below in that list. Double-click its value to select it, copy it with Ctrl + C (Command + C on a Mac), and paste it into the box with that name."
+      },
+      "pictureAlt": "The cookie list in a browser's developer tools: Cookies expanded in the left column, https://www.hoyolab.com selected, and the names and values to copy on the right.",
+      "warning": "Never give these values to anyone else. Leave out any cookie whose name starts with stoken: we never need it, and we don't accept it.",
+      "pasteLabel": "Or paste a whole cookie line",
+      "pasteHint": "This is a shortcut if you know the Network tab: open it, reload the page, click the first entry, and copy everything after Cookie: under Request Headers. Your browser keeps only the cookies named below, and nothing is sent until you press Link my account.",
+      "pasteButton": "Find my cookies",
+      "pasteNone": "None of the cookies we need were in what you pasted. Check that you're signed in to HoYoLAB, then copy it again.",
+      "pasteFound": "Found {found} of {total} cookies. The rest of what you pasted was thrown away.",
+      "checkin": "For the daily check-in",
+      "checkinNote": "Always needed. They also find your Petit Planet account.",
+      "redeem": "For redeeming codes",
+      "redeemNote": "Only needed if you want codes redeemed. They're in the same list.",
+      "older": "My cookie names don't end in _v2",
+      "found": "Found: {names}.",
+      "missing": "Missing: {names}."
+    },
+    "checking": {
+      "title": "Checking your link",
+      "body": "We're looking for your Petit Planet account on HoYoLAB. You can leave this page; the check goes on without it.",
+      "again": "HoYoLAB hasn't answered yet. We'll try again on our own.",
+      "live": "Checking your HoYoLAB link."
+    },
+    "limited": {
+      "title": "Your link is saved",
+      "shared": "We've reached today's limit for everyone, so we can't check your link right now. We'll check it after the reset at {time}. You don't have to do anything.",
+      "own": "Your account has used all its checks for today. We'll check your link after the reset at {time}. You don't have to do anything.",
+      "message": "Mobai sends you a message on Discord once it's done."
+    },
+    "unreached": {
+      "title": "We couldn't check your link",
+      "body": "HoYoLAB didn't answer. Your link is saved, but nothing runs until the check works.",
+      "retry": "Check again"
+    },
+    "closed": {
+      "title": "Not available yet",
+      "body": "Linking HoYoLAB isn't open to your account yet."
+    },
+    "stopped": {
+      "title": "Your link is switched off",
+      "body": "HoYoLAB links aren't open to your account right now, so nothing runs. If that doesn't change, we delete your link and its cookies after 7 days. You can also unlink now."
+    },
+    "unavailable": {
+      "title": "We couldn't load your link",
+      "body": "The site didn't answer. Try again in a moment.",
+      "retry": "Try again"
+    },
+    "unlinked": {
+      "title": "Your link is gone",
+      "body": "Unlinked. Your HoYoLAB cookies, check-in history and code history are deleted.",
+      "again": "Link again"
+    },
+    "worker": {
+      "offline": "Check-ins and codes aren't running right now. Anything you ask for waits until they're back.",
+      "paused": "Check-ins and codes are paused for everyone until {time}. HoYoLAB asked us to slow down.",
+      "linkPaused": "HoYoLAB asked for a break, so your account waits until {time}."
+    },
+    "linked": {
+      "title": "Your HoYoLAB link",
+      "uid": "UID",
+      "server": "Server",
+      "since": "Linked on",
+      "auto": "Do it for me",
+      "on": "On",
+      "off": "Off",
+      "idle": "Off",
+      "nothingRuns": "Nothing runs on its own right now: Daily check-in and Redeem codes are both off. Turn one on below to start again.",
+      "runsLeft": "{count, plural, =0 {You have no manual runs left today.} one {You have # manual run left today.} other {You have # manual runs left today.}}",
+      "relink": "Link again",
+      "relinkForCodes": "Link again here to add codes",
+      "source": {
+        "site": "Linked on this website.",
+        "discord": "Linked in Discord, check-in only."
+      },
+      "resume": "Resume"
+    },
+    "checkin": {
+      "title": "Daily check-in",
+      "lead": "Checks in on HoYoLAB once a day.",
+      "now": "Check in now",
+      "doneToday": "You're checked in for today.",
+      "last": "Last check-in: {day}",
+      "never": "No check-in yet.",
+      "next": "Next one: around {time}",
+      "skipped": "We reached today's limit for everyone before your turn. Check in yourself on HoYoLAB today; we go on after the reset at {time}.",
+      "live": "Checking in now."
+    },
+    "redeem": {
+      "title": "Redeem codes",
+      "lead": "Tries each new code for you. Rewards come by in-game mail.",
+      "now": "Redeem codes now",
+      "noCookies": "Your link has no cookies for codes. Link again to add them.",
+      "discordOnly": "A link made in Discord can't redeem codes, because Mobai doesn't take the cookies for codes there.",
+      "recent": "Recent codes",
+      "none": "No codes tried yet.",
+      "nextTry": "Next try: {time}",
+      "live": "Redeeming codes now."
+    },
+    "notify": {
+      "title": "Discord messages from Mobai",
+      "problems": "Problems only",
+      "all": "Every result",
+      "off": "Off"
+    },
+    "unlink": {
+      "title": "Unlink",
+      "lead": "Deletes your cookies, check-in history and code history right away. It doesn't sign you out of HoYoLAB.",
+      "button": "Unlink HoYoLAB",
+      "question": "Unlink HoYoLAB now?",
+      "questionBody": "This can't be undone. To use it again, you'd paste your cookies again.",
+      "yes": "Yes, unlink",
+      "no": "Keep it linked"
+    },
+    "status": {
+      "pending": "Being checked",
+      "active": "Ready",
+      "no_cookies": "No cookies for this",
+      "cookies_rejected": "Stopped: cookies no longer work",
+      "captcha": "Stopped: captcha",
+      "too_frequent": "Stopped: too many requests",
+      "unknown_answer": "Stopped: unclear answers",
+      "no_account": "Stopped: no account found",
+      "linked_elsewhere": "Stopped: linked elsewhere",
+      "consent_outdated": "Stopped: terms changed",
+      "stopped_too_often": "Stopped: too many times in one day"
+    },
+    "problem": {
+      "title": "This needs you",
+      "link": {
+        "no_cookies": "Some cookies for the daily check-in are missing. Link again with all of them.",
+        "cookies_rejected": "HoYoLAB doesn't accept these cookies. Sign in to HoYoLAB again, then link with fresh ones.",
+        "captcha": "HoYoLAB asked for a captcha while we checked your link. Open HoYoLAB once yourself, then press Resume.",
+        "too_frequent": "HoYoLAB kept answering that there were too many requests. Press Resume to try again.",
+        "unknown_answer": "HoYoLAB gave answers we don't understand. Press Resume to try again.",
+        "no_account": "There's no Petit Planet account on this HoYoLAB account. Once you have one, press Resume. If you meant another HoYoLAB account, link again.",
+        "linked_elsewhere": "This HoYoLAB account is already linked to another account here, so we removed your new link and its cookies. Unlink it there first, then link again.",
+        "consent_outdated": "The terms for HoYoLAB links have changed, so nothing runs right now. Please review them and link again.",
+        "stopped_too_often": "HoYoLAB stopped your account three times in one day, so nothing runs right now. To go on, link again the next day or later."
+      },
+      "checkin": {
+        "no_cookies": "Your link has no cookies for the daily check-in. Link again to add them.",
+        "cookies_rejected": "HoYoLAB no longer accepts your cookies, so the daily check-in stopped. Link again with fresh ones.",
+        "captcha": "HoYoLAB asked for a captcha, so the daily check-in stopped. Check in once yourself on HoYoLAB, then press Resume.",
+        "too_frequent": "HoYoLAB kept answering that there were too many requests, so the daily check-in stopped. Press Resume to try again.",
+        "unknown_answer": "HoYoLAB gave answers we don't understand, so the daily check-in stopped. Press Resume to try again.",
+        "no_account": "HoYoLAB found no Petit Planet account, so the daily check-in stopped. Once you have one, press Resume.",
+        "linked_elsewhere": "This HoYoLAB account is already linked to another account here, so we removed your new link and its cookies. Unlink it there first, then link again.",
+        "consent_outdated": "The terms for HoYoLAB links have changed, so nothing runs right now. Please review them and link again.",
+        "stopped_too_often": "HoYoLAB stopped your account three times in one day, so nothing runs right now. To go on, link again the next day or later."
+      },
+      "redeem": {
+        "no_cookies": "Your link has no cookies for codes. Link again to add them.",
+        "cookies_rejected": "HoYoLAB no longer accepts your cookies for codes, so redeeming stopped. Link again with fresh ones.",
+        "captcha": "HoYoLAB asked for a captcha, so redeeming codes stopped. Redeem one code yourself on the official website, then press Resume.",
+        "too_frequent": "HoYoLAB kept answering that there were too many requests, so redeeming codes stopped. Press Resume to try again.",
+        "unknown_answer": "HoYoLAB gave answers we don't understand, so redeeming codes stopped. Press Resume to try again.",
+        "no_account": "HoYoLAB found no Petit Planet account, so redeeming codes stopped. Once you have one, press Resume.",
+        "linked_elsewhere": "This HoYoLAB account is already linked to another account here, so we removed your new link and its cookies. Unlink it there first, then link again.",
+        "consent_outdated": "The terms for HoYoLAB links have changed, so nothing runs right now. Please review them and link again.",
+        "stopped_too_often": "HoYoLAB stopped your account three times in one day, so nothing runs right now. To go on, link again the next day or later."
+      }
+    },
+    "outcome": {
+      "checkin": {
+        "ok": "Checked in for today.",
+        "already_done": "You were already checked in for today."
+      },
+      "code": {
+        "ok": "Redeemed",
+        "already_done": "Already redeemed"
+      },
+      "other": {
+        "ok": "Done",
+        "already_done": "Already done",
+        "not_done": "Not done",
+        "unconfirmed": "HoYoLAB didn't confirm it",
+        "cookies_rejected": "Cookies no longer accepted",
+        "cookies_missing": "Cookies missing",
+        "captcha": "Stopped by a captcha",
+        "too_frequent": "Too many requests",
+        "no_account": "No Petit Planet account found",
+        "linked_elsewhere": "Already linked to another account here",
+        "invalid_code": "Not a valid code",
+        "expired": "Expired",
+        "used_up": "Used up",
+        "not_active": "Not active yet",
+        "wrong_region": "Doesn't work on your server",
+        "level_too_low": "Your level is too low",
+        "cooldown": "On cooldown",
+        "timeout": "HoYoLAB didn't answer in time",
+        "unavailable": "HoYoLAB couldn't be reached",
+        "unreadable": "HoYoLAB's answer couldn't be read",
+        "unknown": "HoYoLAB gave an answer we don't know",
+        "not_available": "Not available to your account",
+        "switched_off": "Turned off before it ran",
+        "paused": "Paused before it ran",
+        "daily_limit": "Your limit for today is reached",
+        "shared_limit": "Not done: we've reached today's limit for everyone",
+        "not_usable": "No longer usable"
+      }
+    },
+    "reason": {
+      "no_cookies": "Your link has no cookies for this. Link again to add them.",
+      "cookies_rejected": "HoYoLAB no longer accepts your cookies. Link again with fresh ones.",
+      "captcha": "HoYoLAB asked for a captcha. Follow the note at the top, then press Resume.",
+      "too_frequent": "HoYoLAB answered that there were too many requests. Press Resume to try again.",
+      "unknown_answer": "HoYoLAB gave answers we don't understand. Press Resume to try again.",
+      "no_account": "HoYoLAB found no Petit Planet account. Once you have one, press Resume.",
+      "linked_elsewhere": "This HoYoLAB account is already linked to another account here, so we removed your new link and its cookies. Unlink it there first, then link again.",
+      "consent_outdated": "The terms for HoYoLAB links have changed, so nothing runs right now. Please review them and link again.",
+      "stopped_too_often": "HoYoLAB stopped your account three times in one day, so nothing runs right now. To go on, link again the next day or later.",
+      "not_available": "Linking HoYoLAB isn't open to your account yet.",
+      "not_linked": "No HoYoLAB account is linked. Reload the page to link one.",
+      "already_done": "You're already checked in for today.",
+      "consent_changed": "The text above has changed. Reload the page and read it again.",
+      "stoken_refused": "You pasted a cookie whose name starts with stoken. It can create new sign-ins, so we don't accept it, and nothing was kept. Leave it out and paste again.",
+      "missing_checkin_cookies": "Some cookies for the daily check-in are missing.",
+      "missing_redeem_cookies": "Some cookies for redeeming codes are missing. Add them, or turn off Redeem new codes.",
+      "different_accounts": "These cookies belong to two different accounts. Copy them all again from one.",
+      "invalid_value": "One of the values doesn't look right. Copy it again.",
+      "invalid_code": "That doesn't look like a code.",
+      "not_ready": "Your link is still being checked. Try again when the check is done.",
+      "waiting": "HoYoLAB asked for a break. Try again later.",
+      "all_paused": "Check-ins and codes are paused for everyone. Try again later.",
+      "daily_limit": "You've used all your runs for today. Try again after the reset at {time}.",
+      "shared_limit": "We've reached today's limit for everyone, and you haven't used up a run. Do it yourself today, or try again here after the reset at {time}.",
+      "links_used_up": "You've linked 5 times today, and that's the most we allow. You can link again after the reset at {time}.",
+      "nothing_chosen": "Turn on at least one of the two: Daily check-in or Redeem new codes.",
+      "nothing_to_try": "There are no codes left to try.",
+      "nothing_paused": "Nothing is paused.",
+      "relink_needed": "Link your account again to go on.",
+      "signed_out": "You were signed out. Sign in again and try once more.",
+      "too_many": "You've tried this too many times. Try again later.",
+      "failed": "That didn't work. Reload the page and try again."
+    }
   }
 }
