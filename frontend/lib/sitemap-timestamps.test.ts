@@ -7,10 +7,11 @@ vi.mock("@/lib/backend", () => ({
   backendGetShared: backend.get,
 }));
 
+vi.mock("@/lib/today", () => ({ today: async () => "2026-12-26" }));
+
 import leftOutPages from "@/lib/left-out-pages.json";
 import { GET as indexRoute } from "@/app/sitemap.xml/route";
 import { GET as childRoute } from "@/app/sitemaps/[file]/route";
-import { GET as allIndexRoute } from "@/app/sitemap-all.xml/route";
 import {
   mainSitemapXml,
   modifiedTimes,
@@ -95,6 +96,29 @@ describe("sitemap timestamps", () => {
     expect(entries.length).toBeGreaterThan(50);
   });
 
+  describe("the redeemable codes page", () => {
+    const WRITTEN = "2026-12-22T07:39:27+00:00";
+    const guide = () => [{ slug: "redeem-codes", updatedAt: "2026-12-25T01:00:00Z", contentUpdatedAt: WRITTEN }];
+    const table = (rows: unknown) => () => ({ title: {}, sections: [{ id: "codes", columns: [], rows }] });
+    const lastmod = async (codes: () => unknown) => {
+      respond({ "/api/guide": guide, "/api/datasets/redeem-codes": codes });
+      return (await sitemapEntries()).find((entry) => entry.path === "/redeemable-codes")?.lastmod;
+    };
+
+    it("takes the day a newer code was added", async () => {
+      expect(await lastmod(table([{ code: "9ANAGW395R5Z", firstSeen: "2026-12-26" }]))).toBe("2026-12-26");
+    });
+
+    it("keeps the guide's own date when no code is newer, whenever the list was checked", async () => {
+      expect(await lastmod(table([{ code: "PTPL1204", firstSeen: "2026-12-06", checked: "2026-12-26" }]))).toBe(WRITTEN);
+    });
+
+    it("keeps the guide's own date when the code list does not load", async () => {
+      expect(await lastmod(() => Promise.reject(new Error("500")))).toBe(WRITTEN);
+      expect(await lastmod(() => ({ detail: "nope" }))).toBe(WRITTEN);
+    });
+  });
+
   it("does not let a hanging source hold the sitemap", async () => {
     vi.useFakeTimers();
     respond({ "/api/page": () => new Promise(() => {}) });
@@ -102,14 +126,6 @@ describe("sitemap timestamps", () => {
     await vi.advanceTimersByTimeAsync(TIMESTAMP_SOURCE_TIMEOUT_MS + 1);
     const modified = await pending;
     expect(modified.get("/guides/making-money")).toBe("2026-12-01T08:30:00+00:00");
-  });
-
-  it("builds the all-languages index without asking for timestamps", async () => {
-    respond();
-    await allIndexRoute();
-    const asked = backend.get.mock.calls.map(([path]) => path);
-    expect(asked).not.toContain("/api/guide");
-    expect(asked).not.toContain("/api/page");
   });
 
   it("lists only news pages that have our take, with the time their official text last changed", async () => {

@@ -2,7 +2,9 @@ import re
 import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import date, datetime
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from app import plaintext
 from app.config import get_settings
@@ -114,6 +116,25 @@ ISLET_TYPES = (
     "encounter",
     "other",
 )
+
+MAP_SURFACES = ("ground", "water", "sand", "shallow", "sea")
+MAP_FLOORS = ("path", "pool", "field")
+MAP_FEATURES = ("waterfall", "rim")
+LANDMARK_TYPES = (
+    "building",
+    "stall",
+    "waterwheel",
+    "shells",
+    "aquarium",
+    "game-piece",
+    "sentinel",
+    "crop",
+)
+SPOT_TYPES = ("star", "chest", "puzzle", "neighbor")
+SPOT_NOTE_MAX = 200
+SPOTS_MAX = 60
+PACIFIC = ZoneInfo("America/Los_Angeles")
+MAP_LIMIT = 10_000
 
 GUIDE_CATEGORIES = (
     "basics",
@@ -399,6 +420,139 @@ def plain(validate: Validator, default: Any = None) -> FieldSpec:
     return FieldSpec(validate, default=default)
 
 
+def matching(pattern: str, expected: str) -> Validator:
+    compiled = re.compile(pattern)
+
+    def check(value: Any) -> str:
+        if not isinstance(value, str) or not compiled.fullmatch(value):
+            raise FieldError(f"expected {expected}")
+        return value
+
+    return check
+
+
+def spot_note(value: Any) -> dict[str, str]:
+    if not isinstance(value, dict):
+        raise FieldError("expected an object of locale -> text")
+    locales = get_settings().locale_list
+    out = {}
+    for locale, text in value.items():
+        if locale not in locales:
+            raise FieldError(f"unknown locale '{locale}'")
+        if text is None:
+            continue
+        line = " ".join(text.split()) if isinstance(text, str) else None
+        if line is None or len(line) > SPOT_NOTE_MAX:
+            raise FieldError(f"expected text of at most {SPOT_NOTE_MAX} characters")
+        if plaintext.has_unusable_characters(line):
+            raise FieldError("has characters that cannot be used")
+        if line:
+            out[locale] = line
+    return out
+
+
+def spot_tiers(value: Any) -> list[int]:
+    return sorted(set(list_of(one_of(1, 2, 3))(value)))
+
+
+def seen_on(value: Any) -> str:
+    try:
+        day = date.fromisoformat(value)
+    except (TypeError, ValueError):
+        raise FieldError("expected a date such as 2026-12-26") from None
+    if day > datetime.now(PACIFIC).date():
+        raise FieldError("cannot be in the future")
+    return day.isoformat()
+
+
+def coordinate(value: Any) -> int | float:
+    return round(number(-MAP_LIMIT, MAP_LIMIT)(value), 2)
+
+
+CDN_PICTURE = matching(
+    r"[a-z0-9][a-z0-9_-]*(?:/[A-Za-z0-9_-]+)+\.(?:webp|png|jpg)",
+    "a CDN path to a picture",
+)
+SPOT_REQUIRED: dict[str, Validator] = {
+    "type": one_of(*SPOT_TYPES),
+    "x": coordinate,
+    "z": coordinate,
+    "sure": boolean,
+}
+SPOT_OPTIONAL: dict[str, Validator] = {
+    "note": spot_note,
+    "tiers": spot_tiers,
+    "seenOn": seen_on,
+}
+IMPORT_SPOT_ID = matching(r"(?:star|chest|puzzle|neighbor)-[1-9][0-9]?", "an id such as puzzle-1")
+
+
+def within_world(world: dict[str, float], place: dict[str, Any]) -> None:
+    if not (
+        world["minX"] <= place["x"] <= world["maxX"]
+        and world["minZ"] <= place["z"] <= world["maxZ"]
+    ):
+        raise FieldError("is outside the map")
+
+
+def spot(value: Any, world: dict[str, float], extra: dict[str, Validator] | None = None) -> dict:
+    out = _record(value, SPOT_REQUIRED, {**SPOT_OPTIONAL, **(extra or {})})
+    within_world(world, out)
+    return {key: item for key, item in out.items() if item not in ({}, [])}
+
+
+def map_art(theme: str) -> Validator:
+    return matching(
+        rf"islet-maps/v[1-9][0-9]*/{theme}/[a-z0-9-]+\.svg",
+        f"a path such as islet-maps/v1/{theme}/orchard-islet.svg",
+    )
+
+
+_map_record = record(
+    {
+        "version": integer(1, 9999),
+        "art": record({"light": map_art("light"), "dark": map_art("dark")}),
+        "size": record({"w": integer(1, MAP_LIMIT), "h": integer(1, MAP_LIMIT)}),
+        "world": record(
+            {side: number(-MAP_LIMIT, MAP_LIMIT) for side in ("minX", "maxX", "minZ", "maxZ")}
+        ),
+        "pixelsPerUnit": number(0.01, 1000),
+        "surfaces": list_of(one_of(*MAP_SURFACES)),
+        "floors": list_of(one_of(*MAP_FLOORS)),
+        "levels": integer(1, 100),
+        "features": list_of(one_of(*MAP_FEATURES)),
+        "landmarks": list_of(
+            record(
+                {"type": one_of(*LANDMARK_TYPES), "x": coordinate, "z": coordinate},
+                {"entity": ref("crop")},
+            )
+        ),
+        "spots": lambda value: value,
+    }
+)
+
+
+def islet_map(value: Any) -> dict[str, Any]:
+    out = _map_record(value)
+    world, spots = out["world"], out["spots"]
+    if world["minX"] >= world["maxX"] or world["minZ"] >= world["maxZ"]:
+        raise FieldError("world: the smallest side must come before the largest")
+    for landmark in out["landmarks"]:
+        _nested("landmarks", lambda place: within_world(world, place), landmark)
+    if not isinstance(spots, dict) or len(spots) > SPOTS_MAX:
+        raise FieldError(f"spots: expected an object of at most {SPOTS_MAX} spots")
+    extra = {"picture": CDN_PICTURE, "held": boolean}
+    out["spots"] = {
+        _nested("spots", IMPORT_SPOT_ID, spot_id): _nested(
+            f"spots.{spot_id}", lambda item: spot(item, world, extra), item
+        )
+        for spot_id, item in spots.items()
+    }
+    return out
+
+
+map_up = record({"degrees": integer(0, 359), "confirmed": boolean})
+
 INGREDIENT_KINDS = ("crop", "forage", "item")
 INGREDIENT_FIELDS: dict[str, FieldSpec] = {
     "countsAs": plain(list_of(ingredient_class), default=[]),
@@ -530,6 +684,8 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "creatures": plain(list_of(ref()), default=[]),
         "specialties": plain(list_of(ref()), default=[]),
         "neighbor": plain(ref("neighbor")),
+        "map": plain(islet_map),
+        "mapUp": fact(map_up),
     },
     "guide": {
         "category": fact(one_of(*GUIDE_CATEGORIES)),
@@ -564,6 +720,8 @@ INFO_FIELDS: dict[str, tuple[str, ...]] = {
     "furniture-set": ("sources",),
     "currency": ("gameDescription", "gameHelp", "sources", "usedFor", "seasonEnd"),
 }
+
+KEPT_WHEN_ABSENT: dict[str, tuple[str, ...]] = {"islet": ("map", "mapUp")}
 
 EXTRA = plain(
     list_of(record({"label": localized, "value": localized}, {"href": https_link})),

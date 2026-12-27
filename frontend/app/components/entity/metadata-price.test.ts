@@ -20,7 +20,10 @@ vi.mock("@/lib/api", () => ({
   resolveRefs: async () => [],
   resolveRefsInOrder: async () => [],
 }));
-vi.mock("@/lib/data-tables", () => ({ getDataMentions: async () => mentions.current }));
+vi.mock("@/lib/data-tables", () => ({
+  getDataMentions: async () => mentions.current,
+  getDataTable: async () => null,
+}));
 
 import type { Entity, Recipe } from "@/types/game-data";
 import { dishDescription, entityDescription } from "./metadata";

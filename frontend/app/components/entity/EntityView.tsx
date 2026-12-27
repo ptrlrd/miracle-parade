@@ -155,6 +155,7 @@ import { materialSource } from "@/lib/material-sources";
 import { namesFinishedLevel, seedGrowth, seedUnlockLevel } from "@/lib/seed-facts";
 import { firstSource, shortSource, sourceHref } from "@/lib/source-names";
 import { linkFruit } from "@/lib/shaken-fruit";
+import { meetsOnYourPlanet } from "./lead-facts";
 import { dishSentences } from "./dish-data";
 import { dishCookingSections } from "./DishCooking";
 import { dishCooking } from "@/lib/dish-cooking";
@@ -1006,7 +1007,16 @@ export async function EntityView({ entity }: { entity: Entity }) {
           ),
         });
       }
-      lead.push(t.rich(npc ? "detail.lead.npcPlain" : "detail.lead.neighborPlain", { ...rich, name }));
+      lead.push(
+        t.rich(
+          !npc
+            ? "detail.lead.neighborPlain"
+            : meetsOnYourPlanet(entity)
+              ? "detail.lead.npcPlain"
+              : "detail.lead.npcAnywhere",
+          { ...rich, name },
+        ),
+      );
       groups = [
         {
           title: s.details,

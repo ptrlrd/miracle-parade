@@ -744,6 +744,7 @@ export interface Guide {
   category: { value: GuideCategory | null };
   createdAt: string;
   updatedAt: string;
+  contentUpdatedAt?: string;
   authors: string[];
 }
 

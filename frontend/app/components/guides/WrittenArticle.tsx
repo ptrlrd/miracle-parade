@@ -31,6 +31,8 @@ import {
 import type { Localized } from "@/types/game-data";
 import { SharePage } from "@/app/components/share/SharePage";
 
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
 export interface WrittenPage {
   id: string;
   name: Localized;
@@ -166,7 +168,7 @@ export async function WrittenArticle({
   const faqItems = faq?.items ?? qa?.sections.flatMap((section) => section.items) ?? [];
   const showToc = toc.length > 2;
   const day = (iso: string) =>
-    format.dateTime(new Date(iso), { dateStyle: "long", timeZone: PACIFIC_ZONE });
+    format.dateTime(new Date(iso), { dateStyle: "long", timeZone: DATE_ONLY.test(iso) ? "UTC" : PACIFIC_ZONE });
   const data = [
     {
       "@context": "https://schema.org",

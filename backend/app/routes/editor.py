@@ -62,6 +62,7 @@ class EditIn(StrictModel):
     description: dict[str, str | None] | None = None
     notes: dict[str, str | None] | None = None
     override: dict[str, Any] | None = None
+    markers: dict[str, dict[str, Any] | None] | None = None
     comment: str = Field("", max_length=editing.MAX_COMMENT)
 
 

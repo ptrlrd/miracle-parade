@@ -1,6 +1,7 @@
 import { INDEXED_LOCALES, isIndexedPath } from "@/lib/index-policy";
-import { LOCALES } from "@/i18n/locales";
 import robots from "@/app/robots";
+import { GET as retiredIndex } from "@/app/sitemap-all.xml/route";
+import { GET as retiredFile } from "@/app/sitemaps-all/[file]/route";
 import { describe, expect, it } from "vitest";
 import {
   detailPaths,
@@ -64,15 +65,13 @@ describe("sitemaps", () => {
     expect(xml).not.toContain("/sitemaps/fra-1.xml");
   });
 
-  it("lists every language in the all-languages index", () => {
-    const xml = sitemapIndexXml(10, true);
-    expect(xml.match(/<sitemap>/g)).toHaveLength(LOCALES.length);
-    for (const locale of LOCALES) {
-      expect(xml).toContain(`<loc>https://miracleparade.com/sitemaps-all/${locale}-1.xml</loc>`);
-    }
-    expect(sitemapFiles(URLS_PER_FILE + 1, LOCALES)).toHaveLength(LOCALES.length * 2);
-    expect(parseSitemapFile("fra-1.xml", true)).toEqual({ locale: "fra", part: 1 });
-    expect(parseSitemapFile("xyz-1.xml", true)).toBeNull();
+  it.each([
+    ["/sitemap-all.xml", retiredIndex],
+    ["/sitemaps-all/jpn-1.xml", retiredFile],
+  ])("answers 410 at %s, which listed the languages kept out of search", async (_path, answer) => {
+    const response = answer();
+    expect(response.status).toBe(410);
+    expect(await response.text()).not.toContain("<loc>");
   });
 
   it("leaves left-out article sections out of every language", () => {
