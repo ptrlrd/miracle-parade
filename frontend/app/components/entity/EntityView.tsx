@@ -892,9 +892,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
     );
   };
   const listings = listingsFromMentions(entity.id, ownMentions, locale as Locale);
-  const shopLink = (listing: ShopListing): ReactNode => {
+  const shopLink = (listing: ShopListing, spoken?: Locale): ReactNode => {
     const page = allShops.find((shop) => shop.stock && listing.sectionId.startsWith(shop.stock.prefix));
-    return page ? <EntityLink entity={page} /> : listing.shop;
+    return page ? <EntityLink entity={page} spoken={spoken} /> : listing.shop;
   };
   const listingLine = (listing: ShopListing): ReactNode => {
     return (
@@ -2793,7 +2793,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                       recipes.length > 0 && regularShop ? (
                         <Spoken locale={shopOrCraft.locale}>
                           {shopOrCraft.t.rich("detail.shopOrCraft", {
-                            shop: () => shopLink(regularShop),
+                            shop: () => shopLink(regularShop, shopOrCraft.locale),
                             craft: (chunks) => (
                               <a href={`#${recipes.some(isInspoCard) ? CRAFT_SECTION_ID : "get"}`} className="link tap">
                                 {chunks}

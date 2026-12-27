@@ -161,7 +161,7 @@ describe("an ore page", () => {
   it("marks the sentences as English on a page they are not translated for", async () => {
     world.where = where([mined("Iron Deposit", 100)], ["A"]);
     world.locale = "deu";
-    expect((await view(ore)).leadMarkup).toMatch(/<span lang="en">Break an Iron Deposit/);
+    expect((await view(ore)).leadMarkup).toMatch(/<span lang="en"[^>]*>Break an Iron Deposit/);
   });
 });
 
@@ -187,6 +187,13 @@ describe("how to get a craftable piece", () => {
     expect(page.stripMarkup).toContain('href="#craft"');
     expect(page.lead).toContain("Sold at Glenn's Goods for 720 Dough (from shop level 2). Or craft it with its Inspo Card.");
     expect(page.body("craft")).not.toMatch(/Learned from|Unknown|don't know/);
+  });
+
+  it("keeps the whole line in one language when it is not translated yet", async () => {
+    world.locale = "deu";
+    world.entities = [card(), stone, { ...glenn, name: { eng: "Glenn's Goods", deu: "Glenns Güter" } } as (typeof world.entities)[number]];
+    world.mentions = [sold("glenn-furniture", 720)];
+    expect((await view(cart())).strip[0]).toMatch(/: Glenn's Goods, or craft it$/);
   });
 
   it("does not call a half-price offer the way to get it", async () => {
