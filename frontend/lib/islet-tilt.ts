@@ -3,8 +3,8 @@ import type { Point } from "@/lib/voyage-hit";
 import type { TiltedIsletMap } from "@/types/game-data";
 
 export const SPOT_RISE = { seen: 32, behind: 48 } as const;
-export const BADGE_RISE = { seen: 18, behind: 32 } as const;
-const HEAD_ROOM = 20;
+export const BADGE_RISE = { seen: 22, behind: 36 } as const;
+const HEAD_ROOM = 22;
 const CLIMB = 0.02;
 const CLEARANCE = 0.03;
 const FIRST_LETTER = "a".charCodeAt(0);

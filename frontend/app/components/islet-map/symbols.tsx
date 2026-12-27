@@ -1,12 +1,18 @@
+"use client";
+
 import { MessageCircle, Puzzle } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { LANDMARK_ICONS, SPOT_ICONS } from "@/lib/islet-icons";
+import { BADGE_SIZE, NUMBER_AT } from "@/lib/islet-pins";
 import type { LandmarkType, SpotType } from "@/types/game-data";
+import { useIcon, type LoadedIcon } from "./use-icon";
 
 const REACH = 22;
 const STAR_POINTS = 5;
 const STAR_OUTER = 14.5;
 const STAR_INNER = 7;
 const GLYPH = 15;
+const COIN = "M0-16.5A16.5 16.5 0 1 1 0 16.5A16.5 16.5 0 1 1 0-16.5Z";
 
 const STAR = Array.from({ length: STAR_POINTS * 2 }, (_, at) => {
   const reach = at % 2 === 0 ? STAR_OUTER : STAR_INNER;
@@ -36,60 +42,84 @@ function Glyph({ type }: { type: SpotType }) {
   return <Icon x={-size / 2} y={-size / 2} width={size} height={size} strokeWidth={2.6} />;
 }
 
+function GameIcon({ icon, className }: { icon: LoadedIcon; className: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img {...icon} alt="" draggable={false} className={cn("rounded-full object-contain select-none [grid-area:1/1]", className)} />
+  );
+}
+
 export function SpotSymbol({
   type,
+  icon = SPOT_ICONS[type],
   sure = true,
   selected = false,
   number = null,
   className,
 }: {
   type: SpotType;
+  icon?: string;
   sure?: boolean;
   selected?: boolean;
   number?: number | null;
   className?: string;
 }) {
+  const picture = useIcon(icon);
   const digits = number === null ? "" : String(number);
   const tab = 9 + digits.length * 6;
+  const outline = picture ? COIN : OUTLINE[type];
+  const layer = {
+    viewBox: `${-REACH} ${-REACH} ${REACH * 2} ${REACH * 2}`,
+    className: "size-11 overflow-visible [grid-area:1/1]",
+  };
+  const fill = picture ? "fill-paper" : selected ? "fill-pick" : type === "star" ? "fill-highlight" : "fill-paper";
   return (
-    <svg
+    <span
       aria-hidden
-      viewBox={`${-REACH} ${-REACH} ${REACH * 2} ${REACH * 2}`}
-      className={cn("size-11 flex-none overflow-visible", selected ? "text-pick-ink" : "text-ink", className)}
+      className={cn(
+        "grid size-11 flex-none place-items-center",
+        selected && !picture ? "text-pick-ink" : "text-ink",
+        className,
+      )}
     >
-      {selected && (
-        <>
-          <circle r="20" fill="none" strokeWidth="6" className="stroke-paper" />
-          <circle r="20" fill="none" strokeWidth="3" className="stroke-pick" />
-        </>
-      )}
-      <path d={OUTLINE[type]} strokeWidth="5" strokeLinejoin="round" className="fill-paper stroke-paper" />
-      <path
-        d={OUTLINE[type]}
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinejoin="round"
-        strokeDasharray={sure ? undefined : "4 3"}
-        className={selected ? "fill-pick" : type === "star" ? "fill-highlight" : "fill-paper"}
-      />
-      <Glyph type={type} />
+      <svg {...layer}>
+        {selected && (
+          <>
+            <circle r="20" fill="none" strokeWidth="6" className="stroke-paper" />
+            <circle r="20" fill="none" strokeWidth="3" className="stroke-pick" />
+          </>
+        )}
+        <path d={outline} strokeWidth="5" strokeLinejoin="round" className="fill-paper stroke-paper" />
+        <path
+          d={outline}
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+          strokeDasharray={sure ? undefined : "4 3"}
+          className={fill}
+        />
+        {!picture && <Glyph type={type} />}
+      </svg>
+      {picture && <GameIcon icon={picture} className="size-[30px]" />}
       {digits && (
-        <g transform="translate(12.5 -12)">
-          <rect
-            x={-tab / 2}
-            y="-7.5"
-            width={tab}
-            height="15"
-            rx="5"
-            strokeWidth="1.5"
-            className="fill-ink stroke-paper"
-          />
-          <text textAnchor="middle" y="3.9" className="fill-paper font-sans text-[11px] font-extrabold">
-            {digits}
-          </text>
-        </g>
+        <svg {...layer}>
+          <g transform={`translate(${NUMBER_AT.x} ${NUMBER_AT.y})`}>
+            <rect
+              x={-tab / 2}
+              y="-7.5"
+              width={tab}
+              height="15"
+              rx="5"
+              strokeWidth="1.5"
+              className="fill-ink stroke-paper"
+            />
+            <text textAnchor="middle" y="3.9" className="fill-paper font-sans text-[11px] font-extrabold">
+              {digits}
+            </text>
+          </g>
+        </svg>
       )}
-    </svg>
+    </span>
   );
 }
 
@@ -120,17 +150,27 @@ const BADGE_GLYPH: Record<BadgeType, string> = {
 };
 
 export function LandmarkBadge({ type, className }: { type: BadgeType; className?: string }) {
+  const picture = useIcon(LANDMARK_ICONS[type]);
   return (
-    <svg aria-hidden viewBox="-9 -9 18 18" className={cn("size-[18px] flex-none text-ink", className)}>
-      <circle r="8.4" stroke="currentColor" strokeWidth="1.2" className="fill-paper" />
-      <path
-        d={BADGE_GLYPH[type]}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-    </svg>
+    <span
+      aria-hidden
+      style={{ width: BADGE_SIZE, height: BADGE_SIZE }}
+      className={cn("grid flex-none place-items-center text-ink", className)}
+    >
+      <svg viewBox="-9 -9 18 18" className="size-full [grid-area:1/1]">
+        <circle r="8.4" stroke="currentColor" strokeWidth="1.2" className="fill-paper" />
+        {!picture && (
+          <path
+            d={BADGE_GLYPH[type]}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+        )}
+      </svg>
+      {picture && <GameIcon icon={picture} className="size-5/6" />}
+    </span>
   );
 }

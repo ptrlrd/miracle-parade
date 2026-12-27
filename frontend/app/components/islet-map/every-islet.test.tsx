@@ -3,7 +3,7 @@ import { cloneElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Voices } from "@/i18n/voices";
-import { badgeRect, pinRect } from "@/lib/islet-pins";
+import { badgeRect, NUMBER_AT, pinRect } from "@/lib/islet-pins";
 import { overlapArea, type Point, type Rect } from "@/lib/voyage-hit";
 import type { Islet, IsletMap, IsletSpot } from "@/types/game-data";
 
@@ -81,7 +81,7 @@ function overlaps(element: ViewElement, name: string) {
         const pairs = pins.flatMap((one, at) => pins.slice(at + 1).map((two) => covered(box(one), box(two))));
         const hidden = pins.flatMap((pin) => badges.map(({ at }) => covered(badgeRect(at), box(pin))));
         const stolen = pins.some((pin) => {
-          const number = { x: pin.at.x + 12.5, y: pin.at.y - 12 };
+          const number = { x: pin.at.x + NUMBER_AT.x, y: pin.at.y + NUMBER_AT.y };
           const far = ({ at }: { at: Point }) => Math.hypot(at.x - number.x, at.y - number.y);
           return pins.some((other) => far(other) < far(pin));
         });

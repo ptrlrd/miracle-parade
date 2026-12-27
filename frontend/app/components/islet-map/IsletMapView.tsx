@@ -25,6 +25,7 @@ export type MapView = "tilted" | "flat";
 export interface ShownSpot {
   id: string;
   type: SpotType;
+  icon?: string;
   sure: boolean;
   spoiler: boolean;
   at: Share;
@@ -213,6 +214,7 @@ export function IsletMapView({
         >
           <SpotSymbol
             type={spot.type}
+            icon={spot.icon}
             sure={spot.sure}
             selected={selected === spot.id}
             number={numbered ? from + at + 1 : null}
@@ -342,6 +344,7 @@ export function IsletMapView({
                       >
                         <SpotSymbol
                           type={spot.type}
+                          icon={spot.icon}
                           sure={spot.sure}
                           selected={selected === spot.id}
                           number={numbered ? at + 1 : null}

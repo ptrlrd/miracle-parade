@@ -1,0 +1,17 @@
+import { CDN_URL } from "@/lib/site";
+import type { LandmarkType, SpotType } from "@/types/game-data";
+
+const ICONS = `${CDN_URL}/icons`;
+const MAP_ICONS = `${ICONS}/islet-map`;
+
+export const SPOT_ICONS: Partial<Record<SpotType, string>> = {
+  star: `${MAP_ICONS}/star.webp`,
+  chest: `${MAP_ICONS}/chest.webp`,
+};
+
+export const LANDMARK_ICONS: Partial<Record<LandmarkType, string>> = {
+  waterwheel: `${ICONS}/1592_Furn_603yuanlin_fengjingtingxiliushuiche_b.webp`,
+  shells: `${ICONS}/30050_Item_299Qita_beike_b.webp`,
+  aquarium: `${ICONS}/1818_Furn_302dabaijian_daxingshengtaiyugang_b.webp`,
+  sentinel: `${MAP_ICONS}/sentinel.webp`,
+};

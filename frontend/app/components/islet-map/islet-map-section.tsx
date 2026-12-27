@@ -224,6 +224,7 @@ function shownSpot(
   return {
     id: spot.id,
     type: spot.type,
+    icon: spot.type === "neighbor" ? neighbor?.icon : undefined,
     sure: spot.sure,
     spoiler: spot.spoiler === true,
     at,

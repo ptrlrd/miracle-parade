@@ -1,11 +1,12 @@
 import type { Share } from "@/lib/islet-map";
 import { overlapArea, squareAround, type Point, type Rect } from "@/lib/voyage-hit";
 
-export const BADGE_SIZE = 18;
-const PIN_REACH = 17;
-const NUMBER_REACH = 20;
+export const BADGE_SIZE = 24;
+export const NUMBER_AT: Point = { x: 14, y: -13.5 };
+const PIN_REACH = 19;
+const NUMBER_REACH = 22;
 const FOOT_SIZE = 10;
-const HEAD_ROOM = 20;
+const HEAD_ROOM = 22;
 const SHORTEST = 28;
 const LONGEST = 100;
 const LENGTH_STEP = 6;

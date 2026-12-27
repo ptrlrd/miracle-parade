@@ -4,7 +4,7 @@ import { SPOT_TYPES, type IsletMap, type IsletMarker, type SpotType } from "@/ty
 export const PUZZLE_ID = "islet-puzzle";
 export const MAP_MAX = 440;
 export const NARROW_COLUMN = 324;
-export const BADGE_GAP = 16;
+export const BADGE_GAP = 22;
 const LARGEST_SCALE = 1.6;
 const SPREAD_PASSES = 80;
 const TOUCHING = 0.01;
