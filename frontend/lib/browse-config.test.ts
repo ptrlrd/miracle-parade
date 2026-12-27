@@ -25,6 +25,7 @@ import {
   type BrowseContext,
   type DirectoryDef,
 } from "./browse-config";
+import { toCard } from "./browse-listing";
 import { OMNIDEX_LEGACY_TYPES, OMNIDEX_TABS } from "./omnidex-tabs";
 
 function critter(spawn: Partial<SpawnRule>[]): GalleryEntity {
@@ -145,7 +146,21 @@ describe("set lists", () => {
     expect(sorted("pieces")).toEqual(["large", "middle", "small"]);
     expect(sorted("pieces-asc")).toEqual(["small", "middle", "large"]);
     expect(config.facets).toEqual([]);
-    expect(config.layout).toBe("plates");
+    expect(config.layout).toBe("scenes");
+  });
+
+  it("carries each set's scene picture and piece ids through to its card, and leaves the picture out when there is none", () => {
+    const scene = { card: "https://pictures.test/a-640.webp", full: "https://pictures.test/a.webp" };
+    const data = buildBrowseData(
+      DIRECTORIES["furniture-sets"],
+      [{ ...furnitureSet("pictured", 1, 2), scene }, furnitureSet("plain", 2, 1)],
+      ctx,
+    );
+    const [pictured, plain] = data.items.map((entry) => toCard(entry));
+    expect(pictured.scene).toEqual(scene);
+    expect(pictured.pieceIds).toEqual(["furniture.pictured-1", "furniture.pictured-2"]);
+    expect(plain).not.toHaveProperty("scene");
+    expect(plain.pieceIds).toEqual(["furniture.plain-1"]);
   });
 
   it("shows the number of pieces and links every piece", () => {

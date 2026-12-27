@@ -2,7 +2,7 @@ import { applyState, CHUNK, defaultState } from "@/app/components/browse/state";
 import type { BrowseCard, BrowseConfig, BrowseData, BrowseItem, BrowseListing } from "@/app/components/browse/types";
 
 export function toCard(item: BrowseItem, tabFacet?: string): BrowseCard {
-  const { id, kind, slug, href, name, description, art, catalogNo, rarity, fields } = item;
+  const { id, kind, slug, href, name, description, art, catalogNo, rarity, scene, pieceIds, fields } = item;
   const tab = tabFacet ? item.facets[tabFacet]?.[0] : undefined;
   return {
     id,
@@ -15,6 +15,8 @@ export function toCard(item: BrowseItem, tabFacet?: string): BrowseCard {
     catalogNo,
     ...(rarity === undefined ? {} : { rarity }),
     ...(tab === undefined ? {} : { tab }),
+    ...(scene ? { scene } : {}),
+    ...(pieceIds ? { pieceIds } : {}),
     fields,
   };
 }

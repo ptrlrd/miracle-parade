@@ -36,9 +36,10 @@ import { CreatureFound } from "@/app/components/entity/CreatureFound";
 import { StarPicker } from "@/app/components/found/CreatureStars";
 import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
 import { BannerArt } from "@/app/components/ui/BannerArt";
+import { SceneArt } from "@/app/components/ui/SceneArt";
 import { SetTryOn } from "./SetTryOn";
 import { WhenSignedIn } from "@/app/components/account/WhenSignedIn";
-import { FoundCount, FoundToggle } from "@/app/components/found";
+import { FoundCount, FoundToggle, SetComplete } from "@/app/components/found";
 import { MyPlanetToggle } from "@/app/components/planet/MyPlanetToggle";
 import { FieldValue, InEnglish, LeafHeading, Markdown, Rarity, SECTION_CLASS, Tag, type LeafTone } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
@@ -2717,8 +2718,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
                     label: t("plate.found"),
                     signedIn: true,
                     value: (
-                      <span className="tabular-nums">
-                        <FoundCount ids={pieces.map((piece) => piece.id)} /> / {format.number(pieces.length)}
+                      <span className="inline-flex items-center gap-x-2">
+                        <span className="tabular-nums">
+                          <FoundCount ids={pieces.map((piece) => piece.id)} /> / {format.number(pieces.length)}
+                        </span>
+                        {entity.kind === "furniture-set" && (
+                          <SetComplete ids={pieces.map((piece) => piece.id)} size="sm" />
+                        )}
                       </span>
                     ),
                   },
@@ -4179,6 +4185,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
   );
 
   const bannerArt = entity.kind === "banner" && entity.icon;
+  const scene = entity.kind === "furniture-set" ? entity.scene : undefined;
+  const noHeaderArt = Boolean(bannerArt || scene);
   const customArt = infoArt !== null;
   const hasDetails = infoGroups.some((group) => group.rows.some((row) => !row.signedIn)) || hasModel;
   const signedInDetails = !hasDetails && infoGroups.length > 0;
@@ -4194,14 +4202,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
           <header
             className={cn(
               "mt-1 grid items-center gap-x-4 gap-y-3 sm:mt-3 sm:gap-x-8",
-              bannerArt
+              noHeaderArt
                 ? ""
                 : customArt
                   ? "grid-cols-[6.5rem_minmax(0,1fr)] sm:grid-cols-[13rem_minmax(0,1fr)]"
                   : "grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[10.5rem_minmax(0,1fr)]",
             )}
           >
-            {!bannerArt && (
+            {!noHeaderArt && (
               <div
                 className={cn(
                   "aspect-square w-full",
@@ -4279,6 +4287,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           )}
         >
           <div className="min-w-0">
+            {scene && <SceneArt scene={scene} alt={name} className="mb-6 rounded-panel" />}
             {leadLines.length > 0 && (
               <Para>
                 {leadLines.map((sentence, index) => (

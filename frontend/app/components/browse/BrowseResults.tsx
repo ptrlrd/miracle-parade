@@ -3,7 +3,7 @@
 import { Fragment, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { keepClosingQuote } from "@/lib/closing-quote";
-import { FoundToggle, RadiantToggle, StarsCycle, StarsRow } from "@/app/components/found";
+import { FoundToggle, RadiantToggle, SetComplete, StarsCycle, StarsRow } from "@/app/components/found";
 import {
   IconTile,
   MarkGlyph,
@@ -18,6 +18,7 @@ import { applies, BrowseValueView } from "./BrowseValueView";
 import { CookListButton } from "./CookListButton";
 import type { PreviewHandlers } from "./HoverPreview";
 import { SortArrow } from "./icons";
+import { SceneGrid } from "./SceneGrid";
 import type { BrowseConfig, BrowseCard, BrowseLink, BrowseSort, BrowseValue } from "./types";
 
 interface ResultsProps {
@@ -222,6 +223,7 @@ function phoneMark(index: number, phoneFrom: number | undefined) {
 
 export function BrowseGrid({ items, config, handlersFor, notes, phoneFrom, listButton }: ResultsProps) {
   const labels = useMemo(() => commonLabels(items), [items]);
+  if (config.layout === "scenes") return <SceneGrid items={items} handlersFor={handlersFor} phoneFrom={phoneFrom} />;
   return (
     <ul className="tile-grid">
       {items.map((item, index) => (
@@ -364,6 +366,11 @@ export function BrowseTable({
               <tr key={item.id} {...handlersFor(item)} {...phoneMark(index, phoneFrom)}>
                 <td className="p-0! align-top md:align-middle">
                   <FoundToggle id={item.id} kind={item.kind} name={item.name} />
+                  {item.pieceIds && (
+                    <span className="flex h-11 w-10 items-center justify-center">
+                      <SetComplete ids={item.pieceIds} />
+                    </span>
+                  )}
                 </td>
                 {config.numbered && (
                   <td className="text-fine text-muted tabular-nums">{omnidexNumber(item.catalogNo)}</td>

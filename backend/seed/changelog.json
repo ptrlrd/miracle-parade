@@ -116,6 +116,13 @@
         "href": "/furniture/laneway-streetlamp"
       },
       {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Furniture sets now show a picture of the whole set in place, and each card counts the pieces you have found when you are signed in, with a check mark once you have them all"
+        },
+        "href": "/furniture-sets"
+      },
+      {
         "date": "2026-12-27",
         "title": {
           "eng": "You can link your HoYoLAB account, and Mobai does your Petit Planet daily check-in and redeems new codes for you"

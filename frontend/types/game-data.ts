@@ -387,8 +387,14 @@ export interface Banner extends EntityBase<"banner"> {
   schedule?: BannerSchedule;
 }
 
+export interface ScenePicture {
+  card: string;
+  full: string;
+}
+
 export interface FurnitureSet extends EntityBase<"furniture-set"> {
   pieces: EntityRef[];
+  scene?: ScenePicture;
   sources?: Field<SourceLine[]>;
 }
 
