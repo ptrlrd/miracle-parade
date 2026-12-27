@@ -494,3 +494,45 @@ def test_the_keepsake_dataset_is_replaced_whole_and_reimported_unchanged(anon, d
     assert (first.datasets, second.datasets) == (1, 0)
     served = anon.get("/v1/datasets/neighbor-keepsakes").json()
     assert served["sections"][0]["id"] == "archiboos"
+
+
+SCENE = {
+    "card": "https://pictures.test/floradise-640.webp",
+    "full": "https://pictures.test/floradise.webp",
+}
+
+
+def scene_rows(scene):
+    return {
+        "format": 1,
+        "facts": [
+            {
+                "key": "furniture-set.floradise",
+                "kind": "furniture-set",
+                "game": {"scene": scene},
+            }
+        ],
+    }
+
+
+def test_a_set_scene_is_public_and_survives_the_next_full_import(anon, db, loaded):
+    assert "scene" not in anon.get("/v1/furniture-set/floradise").json()
+    assert import_data(db, scene_rows(SCENE)).facts_updated == 1
+    import_data(db, base_rows())
+    db.commit()
+    shown = anon.get("/v1/furniture-set/floradise").json()
+    assert shown["scene"] == SCENE
+    assert shown["sources"]["value"] == [SOURCE]
+
+
+@pytest.mark.parametrize(
+    "scene",
+    [
+        {"card": SCENE["card"]},
+        {**SCENE, "full": "http://pictures.test/floradise.webp"},
+        SCENE["full"],
+    ],
+)
+def test_a_set_scene_needs_two_https_pictures(db, loaded, scene):
+    with pytest.raises(ImportError_):
+        import_data(db, scene_rows(scene))

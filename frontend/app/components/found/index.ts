@@ -1,2 +1,2 @@
-export { FoundCount, FoundTag, FoundToggle, type FoundToggleProps } from "./FoundToggle";
+export { FoundCount, FoundPieces, FoundTag, FoundToggle, type FoundToggleProps } from "./FoundToggle";
 export { RadiantToggle, StarPicker, StarsCycle, StarsLine, StarsRow } from "./CreatureStars";

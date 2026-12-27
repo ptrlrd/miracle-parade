@@ -1535,6 +1535,7 @@
     "markFound": "Mark {name} as found",
     "unmarkFound": "{name} is marked found. Remove the mark",
     "foundLabel": "found",
+    "foundPieces": "Found {found} of {total}",
     "threeStarsTally": "{count} of {found} at 3 stars",
     "radiantTally": "{count} Radiant",
     "planned": "Planned"

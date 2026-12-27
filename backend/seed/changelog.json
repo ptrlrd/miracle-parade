@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-26",
+        "title": {
+          "eng": "Furniture sets now show a picture of the whole set in place, and each card counts the pieces you have found when you are signed in"
+        },
+        "href": "/furniture-sets"
+      },
+      {
         "date": "2026-12-25",
         "title": {
           "eng": "The Neighbor Hangouts guide now covers shared meals, from unlocking them to each Neighbor's gifts, and the Life Guide explains the yellow warning on a catch"

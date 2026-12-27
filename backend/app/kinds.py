@@ -508,6 +508,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
     },
     "furniture-set": {
         "pieces": plain(list_of(ref()), default=[]),
+        "scene": plain(record({"card": https_link, "full": https_link})),
         "sources": fact(sources),
     },
     "outfit-set": {
@@ -561,7 +562,7 @@ INFO_FIELDS: dict[str, tuple[str, ...]] = {
         "sources",
     ),
     "clothing": ("slot", "subType", "colors", "materials", "styles", "flavor", "sources"),
-    "furniture-set": ("sources",),
+    "furniture-set": ("sources", "scene"),
     "currency": ("gameDescription", "gameHelp", "sources", "usedFor", "seasonEnd"),
 }
 

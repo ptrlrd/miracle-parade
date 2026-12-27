@@ -72,6 +72,7 @@ import {
   type Pronouns,
   type Planetoid,
   type Recipe,
+  type ScenePicture,
   type Season,
   type Shop,
   type TagId,
@@ -162,6 +163,8 @@ export interface DirectoryDef<E extends Entity> {
   stops?: string[];
   rarity?: (entity: E) => number | null | undefined;
   hours?: (entity: E) => HourRange[] | null;
+  scene?: (entity: E) => ScenePicture | undefined;
+  pieceIds?: (entity: E) => string[];
   bar?: (ctx: BrowseContext) => BrowseBar;
   defaultSort?: { key: string; field: string; label?: BrowseLabelKey };
   numbered?: boolean;
@@ -1309,7 +1312,12 @@ export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[
   currencies,
   shops,
   "starsea-call": banners,
-  "furniture-sets": setDirectory<FurnitureSet>("furniture-sets"),
+  "furniture-sets": {
+    ...setDirectory<FurnitureSet>("furniture-sets"),
+    layout: "scenes",
+    scene: (set) => set.scene,
+    pieceIds: (set) => set.pieces.map((piece) => piece.id),
+  },
   "outfit-sets": setDirectory<OutfitSet>("outfit-sets"),
   items,
   islets,
@@ -1330,6 +1338,7 @@ export function buildBrowseData<E extends Entity>(
     const description = localize(entity.description, ctx.locale);
     const sort: BrowseItem["sort"] = { catalog: entity.catalogNo, name };
     const hours = def.hours?.(entity) ?? null;
+    const scene = def.scene?.(entity);
     for (const [field, read] of Object.entries(def.sortValues)) sort[field] = read(entity, ctx);
     return {
       id: entity.id,
@@ -1343,6 +1352,8 @@ export function buildBrowseData<E extends Entity>(
       ...(def.rarity ? { rarity: def.rarity(entity) } : {}),
       ...(hours ? { hours } : {}),
       ...(def.variant?.(entity, ctx) ? { variant: true } : {}),
+      ...(scene ? { scene } : {}),
+      ...(def.pieceIds ? { pieceIds: def.pieceIds(entity) } : {}),
       search: normalize(
         [...Object.values(entity.name), description, ...(def.keywords?.(entity, ctx) ?? [])].join(" "),
       ),

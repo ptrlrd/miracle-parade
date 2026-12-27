@@ -7,7 +7,7 @@ import { useCanTrack, useTracking } from "@/app/components/account/tracking";
 import { cn } from "@/lib/cn";
 import { UNCOLLECTED_KINDS } from "@/lib/entity-links";
 import type { EntityKind } from "@/types/game-data";
-import { useFound, useFoundAmong, useFoundReady } from "./found-store";
+import { useFound, useFoundAmong, useFoundReady, useFoundTally } from "./found-store";
 
 function Tick({ className }: { className?: string }) {
   return (
@@ -116,4 +116,19 @@ export function FoundCount({ ids, className }: { ids: readonly string[]; classNa
   const ready = useFoundReady();
   const count = useFoundAmong(ids);
   return <span className={cn("tabular-nums", className)}>{ready ? count : "–"}</span>;
+}
+
+const PIECE_KINDS: readonly EntityKind[] = ["furniture"];
+
+export function FoundPieces({ ids, className }: { ids: readonly string[]; className?: string }) {
+  const t = useTranslations("plate");
+  const signedIn = useCanTrack();
+  const marked = useFoundTally(PIECE_KINDS);
+  const found = useFoundAmong(ids);
+  if (!signedIn || marked === 0 || ids.length === 0) return null;
+  return (
+    <span data-found-pieces className={cn("tabular-nums", className)}>
+      {t("foundPieces", { found, total: ids.length })}
+    </span>
+  );
 }
