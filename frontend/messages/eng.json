@@ -1875,7 +1875,7 @@
     },
     "hoyolab": {
       "title": "HoYoLAB link",
-      "body": "Linking HoYoLAB is optional. If you link your account, we store the HoYoLAB sign-in cookies you paste, encrypted, along with your UID, server, check-in results, the codes we tried, your settings and when you agreed. We use the cookies only to contact HoYoLAB for you: to find your Petit Planet account, check in and redeem codes. Mobai, our Discord bot, sees your link's status and results so it can message you, but never the cookies, and no page shows them again. We compare UIDs, so one HoYoLAB account can't be linked twice. Google Analytics never loads on the page where you paste your cookies. Unlinking deletes all of this from our database right away, and our database backups leave it out. The only thing that stays is how often you linked and ran things that day, without any other detail, so the daily limits still hold. That is deleted once the day is over."
+      "body": "Linking HoYoLAB is optional. If you link your account, we store the HoYoLAB sign-in cookies you paste, encrypted, along with your UID, server, check-in results, the codes we tried, your settings, where you linked and when you agreed. We use the cookies only to contact HoYoLAB for you: to find your Petit Planet account, check in and redeem codes. Mobai, our Discord bot, sees your link's status and results so it can message you. If you link on this site, Mobai never sees the cookies. If you link in Discord, your three check-in cookies pass through Discord to Mobai, which sends them to our server and keeps no copy. That way covers the daily check-in only, and if you have no Miracle Parade account yet, we make one with your Discord ID and username. No page or message shows the cookies again. We compare UIDs, so one HoYoLAB account can't be linked twice. Google Analytics never loads on the page where you paste your cookies. Unlinking deletes all of this from our database right away, and our database backups leave it out. The only thing that stays is how often you linked and ran things that day, without any other detail, so the daily limits still hold. That is deleted once the day is over."
     },
     "api": {
       "title": "Rate limits",
@@ -1883,7 +1883,7 @@
     },
     "none": {
       "title": "Sharing",
-      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on. Questions Trixie cannot answer from the site are sent to the outside AI provider as described in the Ask Trixie section. If you use Import from UID, the UID you type is sent to an outside player lookup service to read that player's public in-game profile. If you link HoYoLAB, your cookies, and any code we redeem for you, are sent to HoYoverse's own servers, as described in the HoYoLAB link section. Nothing else is shared with anyone."
+      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on. Questions Trixie cannot answer from the site are sent to the outside AI provider as described in the Ask Trixie section. If you use Import from UID, the UID you type is sent to an outside player lookup service to read that player's public in-game profile. If you link HoYoLAB, your cookies, and any code we redeem for you, are sent to HoYoverse's own servers, as described in the HoYoLAB link section. If you link HoYoLAB in Discord, your check-in cookies also pass through Discord. Nothing else is shared with anyone."
     },
     "removal": {
       "title": "Removal",
@@ -5821,6 +5821,11 @@
       "off": "Off",
       "runsLeft": "{count, plural, =0 {You have no manual runs left today.} one {You have # manual run left today.} other {You have # manual runs left today.}}",
       "relink": "Link again",
+      "relinkForCodes": "Link again here to add codes",
+      "source": {
+        "site": "Linked on this website.",
+        "discord": "Linked in Discord, check-in only."
+      },
       "resume": "Resume"
     },
     "checkin": {
@@ -5838,6 +5843,7 @@
       "lead": "Tries each new code for you. Rewards come by in-game mail.",
       "now": "Redeem codes now",
       "noCookies": "Your link has no cookies for codes. Link again to add them.",
+      "discordOnly": "A link made in Discord can't redeem codes, because Mobai doesn't take the cookies for codes there.",
       "recent": "Recent codes",
       "none": "No codes tried yet.",
       "nextTry": "Next try: {time}",

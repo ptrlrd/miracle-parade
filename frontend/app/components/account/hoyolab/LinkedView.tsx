@@ -200,13 +200,17 @@ export function LinkedView({
   const server = useTranslations("server.names");
   const format = useSiteFormatter();
   const { checkin, redeem } = link;
+  const inDiscord = link.source === "discord";
   const place = serverOf(link.region);
   const running = (feature: Feature) => link.jobs.some((job) => job.kind === feature && job.source !== "auto" && isUnfinished(job));
   const held = busy !== null || link.manualRunsLeft === 0 || link.pausedUntil !== null;
 
   return (
     <>
-      <StageHeading ref={headingRef}>{t("linked.title")}</StageHeading>
+      <div className="flex flex-col gap-2">
+        <StageHeading ref={headingRef}>{t("linked.title")}</StageHeading>
+        <p className="text-muted">{t(`linked.source.${link.source}`)}</p>
+      </div>
       <ProblemPanel link={link} busy={busy} failure={failure} onResume={onResume} onRelink={onRelink} />
       {link.gameUid !== null && (
         <>
@@ -269,9 +273,9 @@ export function LinkedView({
                 </Button>
               ) : (
                 <>
-                  <p className="text-small font-bold">{t("redeem.noCookies")}</p>
+                  <p className="text-small font-bold">{t(inDiscord ? "redeem.discordOnly" : "redeem.noCookies")}</p>
                   <Button variant="secondary" className="max-sm:w-full" disabled={busy !== null} onClick={onRelink}>
-                    {t("linked.relink")}
+                    {t(inDiscord ? "linked.relinkForCodes" : "linked.relink")}
                   </Button>
                 </>
               )}

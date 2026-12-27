@@ -8,6 +8,7 @@ import {
   CONSENT_VERSION,
   consentGiven,
   FEATURE_STATUSES,
+  LINK_SOURCES,
   NO_CHOICES,
   NOTIFY_LEVELS,
   OUTCOMES,
@@ -28,6 +29,7 @@ const service = (name: string) =>
   readFileSync(new URL(`../../backend/app/services/${name}.py`, import.meta.url), "utf8");
 const STATES = service("hoyolab_states");
 const LINKS = service("hoyolab_links");
+const DISCORD_CONSENT = service("hoyolab_consent");
 const COOKIES = service("hoyolab_cookies");
 const words = eng.hoyolab;
 
@@ -54,6 +56,7 @@ function link(change: Partial<HoyolabLink> = {}): HoyolabLink {
   return {
     gameUid: "1700000001",
     region: "prod_test",
+    source: "site",
     consentVersion: 1,
     linkedAt: "2026-12-26T18:00:00+00:00",
     notify: "problems",
@@ -116,17 +119,40 @@ describe("every word the server can send has a message", () => {
     expect([...RESUMABLE].sort()).toEqual(sent.sort());
   });
 
+  it("knows where a link can be made", () => {
+    expect([...LINK_SOURCES].sort()).toEqual(Object.values(members("LinkSource")).sort());
+    expect(Object.keys(words.linked.source).sort()).toEqual([...LINK_SOURCES].sort());
+  });
+
   it("knows the notify levels", () => {
     expect([...NOTIFY_LEVELS].sort()).toEqual(Object.values(members("Notify")).sort());
   });
 });
 
 describe("the consent text", () => {
-  it("has a new version number whenever a word of it changes", () => {
+  const digest = (text: string) => createHash("sha256").update(text).digest("hex");
+  const quoted = [...DISCORD_CONSENT.matchAll(/"((?:[^"\\]|\\.)*)"(,?)/g)];
+  const inDiscord = quoted
+    .slice(0, -1)
+    .map(([, text, end]) => text + (end && "\n"))
+    .join("");
+
+  it("exists for the site and for Discord, and both are reviewed whenever a word of either changes", () => {
     const { title, intro, store, power, risk, stopping, fans, understood, ownAccount } = words.consent;
-    const text = [title, intro, store, power, risk, stopping, fans, understood, ownAccount].join("\n");
-    const pinned = { version: 1, digest: "2d836489c2fce331508e9f604e32cb921fd2ba698edf114b42f7bcbd0c8f2d05" };
-    expect({ version: CONSENT_VERSION, digest: createHash("sha256").update(text).digest("hex") }).toEqual(pinned);
+    const onSite = [title, intro, store, power, risk, stopping, fans, understood, ownAccount].join("\n");
+    const discordVersion = Number(/^DISCORD_CONSENT_VERSION = (\d+)$/m.exec(DISCORD_CONSENT)?.[1]);
+    expect({
+      site: { version: CONSENT_VERSION, digest: digest(onSite) },
+      discord: { version: discordVersion, digest: digest(inDiscord) },
+    }).toEqual({
+      site: { version: 1, digest: "2d836489c2fce331508e9f604e32cb921fd2ba698edf114b42f7bcbd0c8f2d05" },
+      discord: { version: 1, digest: "b963994418278c0474e381880a905592ac6539adb35f55d80e7943a03355806e" },
+    });
+  });
+
+  it("states the same risk word for word in both places", () => {
+    expect(inDiscord).toContain(words.consent.risk.replace(/<\/?b>/g, "**"));
+    expect(inDiscord).toContain(words.consent.fans);
   });
 
   it("has the version the server asks for", () => {

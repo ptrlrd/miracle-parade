@@ -55,6 +55,7 @@ function status(change: Partial<HoyolabStatus> = {}): HoyolabStatus {
 const LINK: HoyolabLink = {
   gameUid: "1700000001",
   region: "prod_test",
+  source: "site",
   consentVersion: 1,
   linkedAt: "2026-12-26T18:00:00+00:00",
   notify: "problems",
@@ -185,6 +186,20 @@ describe("the linked screen", () => {
   it("stops manual runs once the day's runs are used or a check-in is done", () => {
     expect(button(linked({ manualRunsLeft: 0 }), "Redeem codes now")).toContain("disabled=\"\"");
     expect(button(linked({ checkin: { ...LINK.checkin, doneToday: true } }), "Check in now")).toContain("disabled=\"\"");
+  });
+
+  it("says where the link was made and offers codes to one made in Discord", () => {
+    const site = linked();
+    expect(site).toContain("Linked on this website.");
+    expect(site).not.toContain("Linked in Discord");
+    const html = linked({
+      source: "discord",
+      redeem: { ...LINK.redeem, status: "no_cookies", hasCookies: false },
+    });
+    expect(html).toContain("Linked in Discord, check-in only.");
+    expect(button(html, "Link again here to add codes")).not.toContain("disabled=\"\"");
+    expect(button(html, "Check in now")).not.toContain("disabled=\"\"");
+    expect(button(html, "Redeem codes now")).toBeNull();
   });
 
   it("offers Resume after a captcha, in our words and not the server's", () => {

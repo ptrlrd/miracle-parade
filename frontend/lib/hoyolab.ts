@@ -98,11 +98,15 @@ export interface TriedCode {
   nextTryAt: string | null;
 }
 
+export const LINK_SOURCES = ["site", "discord"] as const;
+export type LinkSource = (typeof LINK_SOURCES)[number];
+
 export type ProblemScope = Feature | "link";
 
 export interface HoyolabLink {
   gameUid: string | null;
   region: string | null;
+  source: LinkSource;
   consentVersion: number;
   linkedAt: string;
   notify: Notify;

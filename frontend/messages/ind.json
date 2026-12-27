@@ -1749,7 +1749,7 @@
     },
     "none": {
       "title": "Berbagi data",
-      "body": "Kami tidak menjual apa pun tentang dirimu. Statistik pengunjung diproses oleh Google seperti dijelaskan di atas, dan hanya saat analitik menyala. Pertanyaan yang tidak bisa dijawab Trixie dari situs ini dikirim ke penyedia AI luar seperti dijelaskan di bagian Tanya Trixie. Jika Anda memakai impor dari UID, UID yang Anda ketik dikirim ke layanan pencarian pemain luar untuk membaca profil publik dalam game. Jika Anda menautkan HoYoLAB, cookie Anda dan kode yang kami tukarkan untuk Anda dikirim ke server milik HoYoverse. Tidak ada hal lain yang dibagikan kepada siapa pun."
+      "body": "Kami tidak menjual apa pun tentang dirimu. Statistik pengunjung diproses oleh Google seperti dijelaskan di atas, dan hanya saat analitik menyala. Pertanyaan yang tidak bisa dijawab Trixie dari situs ini dikirim ke penyedia AI luar seperti dijelaskan di bagian Tanya Trixie. Jika Anda memakai impor dari UID, UID yang Anda ketik dikirim ke layanan pencarian pemain luar untuk membaca profil publik dalam game. Jika Anda menautkan HoYoLAB, cookie Anda dan kode yang kami tukarkan untuk Anda dikirim ke server milik HoYoverse. Jika Anda menautkan HoYoLAB di Discord, cookie check-in Anda juga melewati Discord. Tidak ada hal lain yang dibagikan kepada siapa pun."
     },
     "removal": {
       "title": "Penghapusan",
