@@ -135,6 +135,7 @@ SPOT_NOTE_MAX = 200
 SPOTS_MAX = 60
 PACIFIC = ZoneInfo("America/Los_Angeles")
 MAP_LIMIT = 10_000
+GROUND_ROWS_MAX = 200
 
 GUIDE_CATEGORIES = (
     "basics",
@@ -509,6 +510,48 @@ def map_art(theme: str) -> Validator:
     )
 
 
+def tilted_map_art(theme: str) -> Validator:
+    return matching(
+        rf"islet-maps/v[1-9][0-9]*-tilted/{theme}/[a-z0-9-]+\.webp",
+        f"a path such as islet-maps/v2-tilted/{theme}/orchard-islet.webp",
+    )
+
+
+_tilted_pictures = record({"light": tilted_map_art("light"), "dark": tilted_map_art("dark")})
+_factor = number(-MAP_LIMIT, MAP_LIMIT)
+_tilted_record = record(
+    {
+        "art": _tilted_pictures,
+        "art2x": _tilted_pictures,
+        "size": record({"w": integer(1, MAP_LIMIT), "h": integer(1, MAP_LIMIT)}),
+        "left": record({"x": _factor, "z": _factor, "at": _factor}),
+        "top": record({"x": _factor, "y": _factor, "z": _factor, "at": _factor}),
+        "sight": record({"x": _factor, "z": _factor}),
+        "ground": record(
+            {
+                "cell": number(0.01, MAP_LIMIT),
+                "minX": _factor,
+                "minZ": _factor,
+                "heights": list_of(_factor),
+                "rows": list_of(
+                    matching(r"(?:(?:[1-9][0-9]{0,2})?[a-z.])+", "a row such as 3.12a")
+                ),
+            }
+        ),
+    }
+)
+
+
+def tilted_map(value: Any) -> dict[str, Any]:
+    out = _tilted_record(value)
+    heights, rows = out["ground"]["heights"], out["ground"]["rows"]
+    if len(rows) > GROUND_ROWS_MAX:
+        raise FieldError(f"ground: expected at most {GROUND_ROWS_MAX} rows")
+    if any(ord(mark) - ord("a") >= len(heights) for row in rows for mark in row if mark.isalpha()):
+        raise FieldError("ground: a row names a height that is not listed")
+    return out
+
+
 _map_record = record(
     {
         "version": integer(1, 9999),
@@ -530,7 +573,7 @@ _map_record = record(
         ),
         "spots": lambda value: value,
     },
-    {"puzzleHelp": localized},
+    {"puzzleHelp": localized, "tilted": tilted_map},
 )
 
 

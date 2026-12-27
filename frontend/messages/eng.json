@@ -5951,6 +5951,14 @@
     "jump": "Map",
     "onStarsea": "Show on the Starsea map",
     "alt": "Map of {name}, seen from above",
+    "altTilted": "Map of {name}, seen at an angle",
+    "view": {
+      "title": "Map view",
+      "tilted": "Tilted",
+      "flat": "Top-down"
+    },
+    "behind": "A dashed stalk means the place is behind higher ground.",
+    "behindSpot": "{spot}, behind higher ground",
     "spots": "Spots on the map",
     "mayBeTurned": "This map may be turned a different way from your view in the game.",
     "failed": "The map didn't load. Reload the page to try again.",

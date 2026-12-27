@@ -88,15 +88,23 @@ export type MapPosition = (typeof POSITIONS)[number][number];
 
 const third = (share: number) => Math.min(2, Math.max(0, Math.floor(share * 3)));
 
-export function positionOf(map: MapGround, degrees: number, place: WorldPoint): MapPosition {
-  const { left, top } = shareOf(map, degrees, place);
+export function positionAt({ left, top }: Share): MapPosition {
   return POSITIONS[third(top)][third(left)];
+}
+
+export function positionOf(map: MapGround, degrees: number, place: WorldPoint): MapPosition {
+  return positionAt(shareOf(map, degrees, place));
 }
 
 const LIST_ORDER: readonly SpotType[] = ["star", "chest", "neighbor", "puzzle"];
 
-export function orderedSpots<S extends IsletMarker>(map: MapGround, degrees: number, spots: readonly S[]): S[] {
-  const at = new Map(spots.map((spot) => [spot, shareOf(map, degrees, spot)]));
+export function orderedSpots<S extends IsletMarker>(
+  map: MapGround,
+  degrees: number,
+  spots: readonly S[],
+  placeOf: (spot: S) => Share = (spot) => shareOf(map, degrees, spot),
+): S[] {
+  const at = new Map(spots.map((spot) => [spot, placeOf(spot)]));
   return [...spots].sort((a, b) => {
     const [one, two] = [at.get(a) as Share, at.get(b) as Share];
     return LIST_ORDER.indexOf(a.type) - LIST_ORDER.indexOf(b.type) || one.top - two.top || one.left - two.left;

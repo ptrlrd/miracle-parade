@@ -93,6 +93,20 @@ export function SpotSymbol({
   );
 }
 
+const FOOT = 3;
+
+export function Stalk({ head, behind }: { head: { x: number; y: number }; behind: boolean }) {
+  const line = `M0 0L${head.x.toFixed(1)} ${head.y.toFixed(1)}`;
+  return (
+    <svg aria-hidden className="absolute size-px overflow-visible text-ink">
+      <path d={line} fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-paper" />
+      <circle r={FOOT + 2} className="fill-paper" />
+      <path d={line} fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray={behind ? "4 3" : undefined} />
+      <circle r={FOOT} stroke="currentColor" strokeWidth="1.5" className={behind ? "fill-paper" : "fill-ink"} />
+    </svg>
+  );
+}
+
 type BadgeType = Exclude<LandmarkType, "crop">;
 
 const BADGE_GLYPH: Record<BadgeType, string> = {

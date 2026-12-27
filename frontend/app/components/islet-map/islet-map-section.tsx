@@ -4,8 +4,10 @@ import { EntityLink } from "@/app/components/entity/sections";
 import { PageMessages } from "@/app/components/shell/PageMessages";
 import { GuideImage } from "@/app/components/ui/GuideImage";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { cn } from "@/lib/cn";
 import type { Voice, Voices } from "@/i18n/voices";
-import { PUZZLE_ID, needsHelp, orderedSpots, positionOf, shareOf, shownWidth, spreadShares, turnedSize } from "@/lib/islet-map";
+import { PUZZLE_ID, needsHelp, orderedSpots, positionAt, shareOf, shownWidth, spreadShares, turnedSize } from "@/lib/islet-map";
+import { badgeHeads, headRoom, tiltedPlaces, tiltedWidth, type TiltedPlace } from "@/lib/islet-tilt";
 import { splitSections, type MarkdownSection } from "@/lib/markdown";
 import { inEnglish, localize } from "@/lib/localize";
 import { CDN_URL } from "@/lib/site";
@@ -22,7 +24,7 @@ import {
   type MapSurface,
   type Neighbor,
 } from "@/types/game-data";
-import { IsletMapView, type ShownLandmark, type ShownSpot } from "./IsletMapView";
+import { IsletMapView, type MapView, type ShownLandmark, type ShownSpot, type TiltedView } from "./IsletMapView";
 import { MarkSpotsEntry } from "./MarkSpotsEntry";
 import { LandmarkBadge } from "./symbols";
 
@@ -31,6 +33,10 @@ type Say = Voices["say"];
 const LAND_TONES = 8;
 const DOT_UNITS = 0.5;
 const SURFACES_LISTED: readonly MapSurface[] = ["water", "sand", "shallow", "sea"];
+const ONLY_IN: Record<MapView, string> = {
+  tilted: "[[data-map-view=flat]_&]:hidden",
+  flat: "[[data-map-view=tilted]_&]:hidden",
+};
 const PICTURE_ROOT = `${CDN_URL}/`;
 
 export interface MapSection {
@@ -162,6 +168,7 @@ function shownSpot(
   spot: IsletSpot,
   map: IsletMap,
   degrees: number,
+  tilted: TiltedPlace | undefined,
   neighbor: Neighbor | null,
   say: Say,
   locale: Locale,
@@ -172,8 +179,16 @@ function shownSpot(
   const unsure = say("isletMap.unsure");
   const label = spot.sure ? plain : unsure.t("isletMap.unsure", { spot: plain });
   const note = localize(spot.note, locale).trim();
-  const position = positionOf(map, degrees, spot);
-  const place = say(`isletMap.position.${position}`);
+  const at = shareOf(map, degrees, spot);
+  const [flatPosition, tiltedPosition] = [positionAt(at), tilted && positionAt(tilted.at)];
+  const positions =
+    !tiltedPosition || tiltedPosition === flatPosition
+      ? [{ position: flatPosition, className: undefined }]
+      : [
+          { position: tiltedPosition, className: ONLY_IN.tilted },
+          { position: flatPosition, className: ONLY_IN.flat },
+        ];
+  const behind = say("isletMap.behindSpot");
   const [tier, seen, open] = [say("voyage.tier"), say("isletMap.seenOn"), say("isletMap.notConfirmed")];
   const facts = [
     spot.tiers?.length ? tier.list(spot.tiers.map((n) => tier.t("voyage.tier", { n }))) : "",
@@ -191,8 +206,12 @@ function shownSpot(
     type: spot.type,
     sure: spot.sure,
     spoiler: spot.spoiler === true,
-    at: shareOf(map, degrees, spot),
+    at,
     label,
+    tilted: tilted && {
+      ...tilted,
+      label: tilted.behind ? behind.t("isletMap.behindSpot", { spot: label }) : label,
+    },
     row: (
       <div className="flex min-w-0 items-start gap-3 pt-2">
         <div className="min-w-0 flex-1">
@@ -208,9 +227,14 @@ function shownSpot(
               {note}
             </p>
           ) : (
-            <p className="text-small" lang={english(place.locale)}>
-              {place.t(`isletMap.position.${position}`)}
-            </p>
+            positions.map(({ position, className }) => {
+              const place = say(`isletMap.position.${position}`);
+              return (
+                <p key={position} className={cn("text-small", className)} lang={english(place.locale)}>
+                  {place.t(`isletMap.position.${position}`)}
+                </p>
+              );
+            })
           )}
           {facts.length > 0 && <p className="text-fine text-muted">{facts.join(" · ")}</p>}
         </div>
@@ -244,23 +268,50 @@ export function isletMapSection({
   const { map } = entity;
   if (!map) return null;
   const { degrees, confirmed } = entity.mapUp?.value ?? { degrees: 0, confirmed: false };
-  const spots = orderedSpots(map, degrees, entity.spots ?? []).map((spot) =>
-    shownSpot(spot, map, degrees, neighbor, say, locale),
+  const placeTilted = map.tilted && tiltedPlaces(map.tilted);
+  const shareInFirstView = placeTilted && ((spot: IsletSpot) => placeTilted(spot).at);
+  const spots = orderedSpots(map, degrees, entity.spots ?? [], shareInFirstView).map((spot) =>
+    shownSpot(spot, map, degrees, placeTilted?.(spot), neighbor, say, locale),
   );
   const open = spots.filter((spot) => !needsHelp(spot));
   const inHelp = spots.filter(needsHelp);
   const badges = map.landmarks.filter((landmark) => landmark.type !== "crop");
   const shares = spreadShares(map, degrees, badges);
+  const badgePlaces = placeTilted ? badges.map(placeTilted) : [];
+  const heads = map.tilted ? badgeHeads(map.tilted, badgePlaces) : [];
   const landmarks = badges.map((badge, at): ShownLandmark => ({
     type: badge.type as ShownLandmark["type"],
     at: shares[at],
+    tilted: badgePlaces[at] && { ...badgePlaces[at], head: heads[at] },
   }));
+  const crop = map.landmarks.filter(({ type }) => type === "crop");
   const plain = (key: string, values?: Record<string, string>) =>
     say(`isletMap.${key}`).t(`isletMap.${key}` as "isletMap.title", values as { name: string });
-  const named = (key: "title" | "alt") => {
+  const named = (key: "title" | "alt" | "altTilted") => {
     const voice = say(`isletMap.${key}`);
     return voice.t(`isletMap.${key}`, { name: name(voice.locale) });
   };
+  const onCdn = ({ light, dark }: IsletMap["art"]) => ({ light: `${CDN_URL}/${light}`, dark: `${CDN_URL}/${dark}` });
+  const tilted: TiltedView | undefined = map.tilted &&
+    placeTilted && {
+      size: map.tilted.size,
+      width: tiltedWidth(map.tilted),
+      headRoom: headRoom(map.tilted, spots.flatMap((spot) => spot.tilted ?? []), badgePlaces),
+      art: onCdn(map.tilted.art),
+      art2x: onCdn(map.tilted.art2x),
+      dots: {
+        size: DOT_UNITS * Math.hypot(map.tilted.left.x, map.tilted.left.z),
+        at: crop.map((place) => placeTilted(place).at),
+      },
+      words: {
+        alt: named("altTilted"),
+        title: plain("view.title"),
+        tilted: plain("view.tilted"),
+        flat: plain("view.flat"),
+        behind: plain("behind"),
+      },
+    };
+  const flatIsRight = confirmed && degrees !== 0;
   return {
     title: named("title"),
     jump: plain("jump"),
@@ -271,7 +322,7 @@ export function isletMapSection({
           size={map.size}
           degrees={degrees}
           width={shownWidth(map, degrees)}
-          art={{ light: `${CDN_URL}/${map.art.light}`, dark: `${CDN_URL}/${map.art.dark}` }}
+          art={onCdn(map.art)}
           words={{
             alt: named("alt"),
             spots: plain("spots"),
@@ -283,14 +334,19 @@ export function isletMapSection({
           landmarks={landmarks}
           dots={{
             size: (DOT_UNITS * map.pixelsPerUnit) / turnedSize(map, degrees).w,
-            at: map.landmarks.filter(({ type }) => type === "crop").map((place) => shareOf(map, degrees, place)),
+            at: crop.map((place) => shareOf(map, degrees, place)),
           }}
+          tilted={tilted}
           spots={open}
           helpSpots={inHelp}
           steps={steps}
           below={
             <>
-              {!confirmed && <p className="mt-2 max-w-measure text-fine text-muted">{plain("mayBeTurned")}</p>}
+              {(!confirmed || (tilted && flatIsRight)) && (
+                <p className={cn("mt-2 max-w-measure text-fine text-muted", flatIsRight && ONLY_IN.tilted)}>
+                  {plain("mayBeTurned")}
+                </p>
+              )}
               <PageMessages names={["isletMap"]}>
                 <MarkSpotsEntry islet={entity.id} />
               </PageMessages>

@@ -90,7 +90,7 @@ All tokens live in `app/globals.css`; components use token utilities only. Raw h
 - **Ink** (`ink`, `ink-soft`, `line`, `line-strong`): text 14.8:1 and secondary text 7.8:1 on `ground`; `line` is a decorative hairline, `line-strong` is the 3:1 edge for controls.
 - **Pick** (`pick`, `pick-ink`): the selected state of chips, segmented controls and tabs (ink fill). Selected never uses gold; gold means "do this".
 
-- **Islet map** (`map-land-0` to `map-land-7`, `map-water`, `map-pool`, `map-sea`, `map-shallow`, `map-sand`, `map-path`, `map-field`, `map-rim`, `map-cliff`, `map-fall`): the ground, water and line colors of the islet maps, mixed from the tokens above. The map pictures carry the same colors flattened, so the legend swatches match them; change both together. Low ground is `map-land-0`, and each step up moves one tone.
+- **Islet map** (`map-land-0` to `map-land-7`, `map-water`, `map-pool`, `map-sea`, `map-shallow`, `map-sand`, `map-path`, `map-field`, `map-rim`, `map-cliff`, `map-fall`): the ground, water and line colors of the islet maps, mixed from the tokens above. The map pictures carry the same colors flattened, so the legend swatches match them; change both together. The tilted pictures shade the same colors and draw walls from `art-clay`, so they need drawing again too. Low ground is `map-land-0`, and each step up moves one tone.
 
 Old token names stay where the role maps cleanly: `ground`, `sheet` (now the raised surface), `paper`, `chip`, `panel`, `line`, `bar` (the night band), `action` (the lantern), `section-*` hues, `tag-*`, `tile-*`, `art-*`. Section hues remain for tool pages and are a phase 2 cleanup.
 

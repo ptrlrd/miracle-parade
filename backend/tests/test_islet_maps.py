@@ -50,6 +50,35 @@ MAP = {
 UP = {"degrees": 0, "confirmed": False}
 
 
+def tilted(**changes) -> dict:
+    def art(end: str) -> dict:
+        return {
+            theme: f"islet-maps/v2-tilted/{theme}/orchard-islet{end}.webp"
+            for theme in ("light", "dark")
+        }
+
+    return {
+        "art": art(""),
+        "art2x": art("-2x"),
+        "size": {"w": 480, "h": 320},
+        "left": {"x": 0.04, "z": 0.018, "at": 0.5},
+        "top": {"x": 0.02, "y": -0.05, "z": -0.05, "at": 0.6},
+        "sight": {"x": 0.36, "z": -0.82},
+        "ground": {
+            "cell": 0.6,
+            "minX": -10,
+            "minZ": -10,
+            "heights": [-0.14, 0, 0.6],
+            "rows": ["3.12ab", "16c"],
+        },
+        **changes,
+    }
+
+
+def ground(**changes) -> dict:
+    return tilted(ground={**tilted()["ground"], **changes})
+
+
 def row(key: str, name: str, game: dict) -> dict:
     return {
         "key": key,
@@ -109,6 +138,43 @@ def test_an_import_fills_the_map_and_the_public_api_serves_it_without_held_spots
     assert [mark["type"] for mark in islet["map"]["landmarks"]] == ["building", "crop"]
     assert [spot["id"] for spot in islet["spots"]] == ["puzzle-1", "puzzle-2"]
     assert islet["spots"][0]["note"] == {"eng": "Empty plot"}
+
+
+def test_a_tilted_map_is_served_as_imported_and_stays_optional(anon, mapped, db):
+    assert "tilted" not in anon.get("/v1/islet/orchard-islet").json()["map"]
+    assert import_data(db, fact_file(tilted=tilted())).facts_updated == 1
+    db.commit()
+    islet = anon.get("/v1/islet/orchard-islet").json()
+    assert islet["map"]["tilted"] == tilted()
+    assert islet["map"]["art"] == MAP["art"]
+    assert [spot["id"] for spot in islet["spots"]] == ["puzzle-1", "puzzle-2"]
+    assert import_data(db, fact_file(tilted=tilted())).facts_unchanged == 1
+
+
+@pytest.mark.parametrize(
+    "wrong",
+    [
+        tilted(art=MAP["art"]),
+        tilted(art={theme: tilted()["art"]["light"] for theme in ("light", "dark")}),
+        tilted(size={"w": 0, "h": 320}),
+        tilted(left={"x": 1, "z": 1}),
+        tilted(extra=1),
+        ground(rows=["3.12d"]),
+        ground(rows=["0a"]),
+        ground(rows=["12"]),
+        ground(rows=[""]),
+        ground(rows=["a"] * 201),
+        ground(heights=["0"]),
+    ],
+)
+def test_a_bad_tilted_map_is_refused_by_the_import(mapped, db, wrong):
+    with pytest.raises(ImportError_, match="tilted"):
+        import_data(db, fact_file(tilted=wrong))
+
+
+def test_the_top_down_picture_cannot_be_a_tilted_one(mapped, db):
+    with pytest.raises(ImportError_, match="art"):
+        import_data(db, fact_file(art=tilted()["art"]))
 
 
 def test_the_puzzle_help_and_an_unconfirmed_star_come_with_the_map(anon, mapped, db):

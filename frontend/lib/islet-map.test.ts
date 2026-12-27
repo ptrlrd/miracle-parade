@@ -149,6 +149,14 @@ describe("spots on the map", () => {
   });
 });
 
+describe("the order of spots on a tilted map", () => {
+  it("follows where each spot is drawn, not where it lies on the ground", () => {
+    const spots = [marker("star", -5, 5), marker("star", 5, 4)];
+    expect(orderedSpots(orchard, 0, spots)).toEqual(spots);
+    expect(orderedSpots(orchard, 0, spots, ({ x }) => ({ left: 0, top: -x }))).toEqual([spots[1], spots[0]]);
+  });
+});
+
 describe("spots that wait for the puzzle help", () => {
   const spot = (id: string, type: IsletMarker["type"], left: number, top = 0.5) => ({ id, type, at: { left, top } });
   const pixels = (a: { at: { left: number; top: number } }, b: { at: { left: number; top: number } }) =>

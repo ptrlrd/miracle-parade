@@ -467,6 +467,16 @@ export interface IsletLandmark {
   entity?: EntityRef<"crop">;
 }
 
+export interface TiltedIsletMap {
+  art: { light: string; dark: string };
+  art2x: { light: string; dark: string };
+  size: { w: number; h: number };
+  left: { x: number; z: number; at: number };
+  top: { x: number; y: number; z: number; at: number };
+  sight: { x: number; z: number };
+  ground: { cell: number; minX: number; minZ: number; heights: number[]; rows: string[] };
+}
+
 export interface IsletMap {
   version: number;
   art: { light: string; dark: string };
@@ -479,6 +489,7 @@ export interface IsletMap {
   features: MapFeature[];
   landmarks: IsletLandmark[];
   puzzleHelp?: Localized;
+  tilted?: TiltedIsletMap;
 }
 
 export interface IsletMapUp {

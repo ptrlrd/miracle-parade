@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const help = vi.hoisted(() => ({ open: false }));
 vi.mock("./use-help-open", () => ({ useHelpOpen: () => help.open }));
 
-import { IsletMapView, type ShownSpot } from "./IsletMapView";
+import { IsletMapView, type ShownSpot, type TiltedView } from "./IsletMapView";
 
 const WIDTH = 400;
 const spot = (id: string, type: ShownSpot["type"], left: number, spoiler = false): ShownSpot => ({
@@ -17,7 +17,7 @@ const spot = (id: string, type: ShownSpot["type"], left: number, spoiler = false
   row: <p>{id}</p>,
 });
 
-function render(spots: ShownSpot[], helpSpots: ShownSpot[]): string {
+function render(spots: ShownSpot[], helpSpots: ShownSpot[], tilted?: TiltedView): string {
   return renderToStaticMarkup(
     <IsletMapView
       size={{ w: WIDTH, h: WIDTH }}
@@ -27,6 +27,7 @@ function render(spots: ShownSpot[], helpSpots: ShownSpot[]): string {
       words={{ alt: "Map", spots: "Spots", failed: "Failed", show: "Show", hide: "Hide", revealed: "More spots" }}
       landmarks={[]}
       dots={{ size: 0, at: [] }}
+      tilted={tilted}
       spots={spots}
       helpSpots={helpSpots}
       steps={null}
@@ -74,5 +75,61 @@ describe("spots that give the puzzle away", () => {
       ["1. star d", 200],
       ["2. puzzle c", 200],
     ]);
+  });
+});
+
+describe("the tilted map", () => {
+  const tilted: TiltedView = {
+    size: { w: WIDTH, h: WIDTH },
+    width: WIDTH,
+    headRoom: 12,
+    art: { light: "/tilted.webp", dark: "/tilted-dark.webp" },
+    art2x: { light: "/tilted-2x.webp", dark: "/tilted-dark-2x.webp" },
+    dots: { size: 0, at: [] },
+    words: { alt: "Angled", title: "Map view", tilted: "Tilted", flat: "Top-down", behind: "Dashed means behind" },
+  };
+  const placed = (id: string, type: ShownSpot["type"], behind: boolean, spoiler = false): ShownSpot => ({
+    ...spot(id, type, 0.1, spoiler),
+    tilted: { at: { left: 0.5, top: 0.5 }, behind, label: `${type} ${id}${behind ? " behind" : ""}` },
+  });
+  const pins = (page: string) =>
+    [...page.matchAll(/data-spot="(\w+)"[^>]*style="left:([\d.]+)%;top:([\d.]+)%;margin-left:([-\d.]+)(?:px)?;margin-top:([-\d.]+)px/g)].map(
+      ([, id, ...numbers]) => [id, ...numbers.map((value) => Math.round(Number(value)))],
+    );
+
+  beforeEach(() => {
+    help.open = false;
+  });
+
+  it("is shown first, with a switch and only its own picture", () => {
+    const page = render([placed("a", "star", false)], [], tilted);
+    expect(page).toMatch(/<input type="radio"[^>]*checked=""[^>]*value="tilted"/);
+    expect(page).toContain('value="flat"');
+    expect(page).toContain("/tilted-2x.webp 2x");
+    expect(page).not.toContain("/light.svg");
+    expect(render([spot("a", "star", 0.5)], [])).not.toContain('type="radio"');
+  });
+
+  it("stands a pin above its place and marks one behind higher ground with a longer dashed stalk", () => {
+    const seen = render([placed("a", "star", false)], [], tilted);
+    expect(pins(seen)).toEqual([["a", 50, 50, 0, -32]]);
+    expect(seen).not.toMatch(/data-stalk="behind"|Dashed means behind/);
+    const behind = render([placed("a", "star", true)], [], tilted);
+    expect(pins(behind)).toEqual([["a", 50, 50, 0, -48]]);
+    expect(behind).toMatch(/data-stalk="behind"[^]*Dashed means behind/);
+    expect(behind).toContain('aria-label="star a behind"');
+  });
+
+  it("gives no sign of a spoiler, not even its stalk, until the help is open", () => {
+    const inHelp = [placed("b", "star", true, true), placed("c", "puzzle", false)];
+    const closed = render([], inHelp, tilted);
+    expect(closed).not.toMatch(/data-stalk|data-spot|Dashed means behind/);
+    help.open = true;
+    const open = render([], inHelp, tilted);
+    expect(open.match(/data-stalk=/g)).toHaveLength(2);
+    const [star, puzzle] = pins(open) as [string, number, number, number, number][];
+    expect(star.slice(0, 3)).toEqual(["b", 50, 50]);
+    expect(Math.abs(star[3])).toBe(34);
+    expect(puzzle).toEqual(["c", 50, 50, 0, -32]);
   });
 });

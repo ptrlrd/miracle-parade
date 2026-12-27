@@ -9,13 +9,17 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { Segmented } from "@/app/components/ui/Segmented";
 import { cn } from "@/lib/cn";
 import { PUZZLE_ID, besidePuzzles, spotTargets, turnedSize, type Share } from "@/lib/islet-map";
-import { clipPath } from "@/lib/voyage-hit";
+import { headOf, type TiltedPlace } from "@/lib/islet-tilt";
+import { clipPath, type Point } from "@/lib/voyage-hit";
 import type { IsletMap, LandmarkType, SpotType } from "@/types/game-data";
 import { MapArt } from "./MapArt";
-import { LandmarkBadge, SpotSymbol } from "./symbols";
+import { LandmarkBadge, SpotSymbol, Stalk } from "./symbols";
 import { useHelpOpen } from "./use-help-open";
+
+export type MapView = "tilted" | "flat";
 
 export interface ShownSpot {
   id: string;
@@ -25,16 +29,28 @@ export interface ShownSpot {
   at: Share;
   label: string;
   row: ReactNode;
+  tilted?: TiltedPlace & { label: string };
 }
 
 export interface ShownLandmark {
   type: Exclude<LandmarkType, "crop">;
   at: Share;
+  tilted?: TiltedPlace & { head: Point };
 }
 
 export interface MapDots {
   size: number;
   at: Share[];
+}
+
+export interface TiltedView {
+  size: IsletMap["size"];
+  width: number;
+  headRoom: number;
+  art: IsletMap["art"];
+  art2x: IsletMap["art"];
+  dots: MapDots;
+  words: { alt: string; title: string; tilted: string; flat: string; behind: string };
 }
 
 export interface MapWords {
@@ -65,13 +81,14 @@ function bringIntoView(row: HTMLElement) {
 }
 
 export function IsletMapView({
-  size,
+  size: flatSize,
   degrees,
-  width,
+  width: flatWidth,
   art,
   words,
   landmarks,
-  dots,
+  dots: flatDots,
+  tilted,
   spots,
   helpSpots,
   steps,
@@ -85,6 +102,7 @@ export function IsletMapView({
   words: MapWords;
   landmarks: readonly ShownLandmark[];
   dots: MapDots;
+  tilted?: TiltedView;
   spots: readonly ShownSpot[];
   helpSpots: readonly ShownSpot[];
   steps: ReactNode;
@@ -93,12 +111,16 @@ export function IsletMapView({
 }) {
   const box = useRef<HTMLDivElement>(null);
   const help = useRef<HTMLDetailsElement>(null);
+  const [view, setView] = useState<MapView>("tilted");
+  const angled = view === "tilted" ? tilted : undefined;
+  const width = angled?.width ?? flatWidth;
+  const dots = angled?.dots ?? flatDots;
   const [drawn, setDrawn] = useState(width);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<MapView | null>(null);
   const revealed = useHelpOpen(help);
   const [selected, setSelected] = useState<string | null>(null);
-  const fail = useCallback(() => setFailed(true), []);
-  const turned = turnedSize({ size }, degrees);
+  const fail = useCallback(() => setFailed(view), [view]);
+  const turned = angled?.size ?? turnedSize({ size: flatSize }, degrees);
   const ratio = turned.w / turned.h;
 
   useLayoutEffect(() => {
@@ -111,9 +133,18 @@ export function IsletMapView({
     return () => observer.disconnect();
   }, [width]);
 
-  const shown = revealed ? [...spots, ...besidePuzzles(helpSpots, drawn, drawn / ratio)] : spots;
+  const height = drawn / ratio;
+  const raised = (list: readonly ShownSpot[]) =>
+    list.map((spot) => (angled && spot.tilted ? { ...spot, at: headOf(spot.tilted, height) } : spot));
+  const shown = revealed ? [...raised(spots), ...besidePuzzles(raised(helpSpots), drawn, height)] : raised(spots);
+  const footOf = (spot: ShownSpot) => (angled && spot.tilted ? spot.tilted.at : spot.at);
+  const headFrom = (spot: ShownSpot): Point => ({
+    x: (spot.at.left - footOf(spot).left) * drawn,
+    y: (spot.at.top - footOf(spot).top) * height,
+  });
+  const someBehind = angled && [...shown, ...landmarks].some((mark) => mark.tilted?.behind);
   const numbered = shown.length > 1;
-  const targets = spotTargets(shown, drawn, drawn / ratio);
+  const targets = spotTargets(shown, drawn, height);
 
   function toggle(event: MouseEvent, id: string) {
     event.preventDefault();
@@ -157,24 +188,47 @@ export function IsletMapView({
   );
 
   return (
-    <div className="@container" onKeyDown={release}>
+    <div className="@container" data-map-view={angled ? "tilted" : "flat"} onKeyDown={release}>
       <div className="grid gap-x-6 gap-y-4 @2xl:grid-cols-[25rem_minmax(0,1fr)]">
         <div className="min-w-0">
+          {tilted && (
+            <Segmented<MapView>
+              legend={tilted.words.title}
+              options={[
+                { value: "tilted", label: tilted.words.tilted },
+                { value: "flat", label: tilted.words.flat },
+              ]}
+              value={view}
+              onChange={setView}
+              className="mb-3 w-fit max-w-full"
+            />
+          )}
           <div
             ref={box}
             role="group"
             aria-label={words.spots}
             data-islet-map
-            style={{ width, aspectRatio: ratio }}
+            style={{ width, aspectRatio: ratio, marginTop: angled?.headRoom }}
             className="relative max-w-full"
           >
-            {failed ? (
+            {failed === view ? (
               <p role="status" className="max-w-measure py-2 font-bold">
                 {words.failed}
               </p>
             ) : (
               <>
-                <MapArt size={size} art={art} degrees={degrees} alt={words.alt} onFail={fail} />
+                {angled ? (
+                  <MapArt
+                    key="tilted"
+                    size={angled.size}
+                    art={angled.art}
+                    art2x={angled.art2x}
+                    alt={angled.words.alt}
+                    onFail={fail}
+                  />
+                ) : (
+                  <MapArt key="flat" size={flatSize} art={art} degrees={degrees} alt={words.alt} onFail={fail} />
+                )}
                 {dots.at.map((at) => (
                   <span
                     key={`${at.left}-${at.top}`}
@@ -184,30 +238,55 @@ export function IsletMapView({
                     className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-1 ring-paper"
                   />
                 ))}
-                {landmarks.map(({ type, at }) => (
-                  <span
-                    key={`${type}-${at.left}-${at.top}`}
-                    aria-hidden
-                    data-landmark={type}
-                    style={{ left: percent(at.left), top: percent(at.top) }}
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                  >
-                    <LandmarkBadge type={type} />
-                  </span>
-                ))}
+                {angled &&
+                  [
+                    ...landmarks.map(({ tilted: place }) => place && { ...place, key: `badge-${place.at.left}-${place.at.top}` }),
+                    ...shown.map((spot) => spot.tilted && { ...spot.tilted, head: headFrom(spot), key: spot.id }),
+                  ].map(
+                    (stalk) =>
+                      stalk && (
+                        <span
+                          key={stalk.key}
+                          aria-hidden
+                          data-stalk={stalk.behind ? "behind" : "seen"}
+                          style={{ left: percent(stalk.at.left), top: percent(stalk.at.top) }}
+                          className="pointer-events-none absolute"
+                        >
+                          <Stalk head={stalk.head} behind={stalk.behind} />
+                        </span>
+                      ),
+                  )}
+                {landmarks.map(({ type, at, tilted: place }) => {
+                  const foot = angled && place ? place.at : at;
+                  const head = angled && place ? place.head : null;
+                  return (
+                    <span
+                      key={`${type}-${at.left}-${at.top}`}
+                      aria-hidden
+                      data-landmark={type}
+                      style={{ left: percent(foot.left), top: percent(foot.top), marginLeft: head?.x, marginTop: head?.y }}
+                      className="absolute -translate-x-1/2 -translate-y-1/2"
+                    >
+                      <LandmarkBadge type={type} />
+                    </span>
+                  );
+                })}
                 {shown.map((spot, at) => {
                   const area = targets.get(spot.id);
                   if (!area) return null;
                   const { rect, center } = area;
+                  const foot = footOf(spot);
+                  const head = headFrom(spot);
+                  const label = (angled && spot.tilted?.label) || spot.label;
                   return (
                     <a
                       key={spot.id}
                       href={`#${anchor(spot.id)}`}
-                      aria-label={numbered ? `${at + 1}. ${spot.label}` : spot.label}
+                      aria-label={numbered ? `${at + 1}. ${label}` : label}
                       aria-current={selected === spot.id ? "true" : undefined}
                       data-spot={spot.id}
                       onClick={(event) => toggle(event, spot.id)}
-                      style={{ left: percent(spot.at.left), top: percent(spot.at.top) }}
+                      style={{ left: percent(foot.left), top: percent(foot.top), marginLeft: head.x, marginTop: head.y }}
                       className="group/spot absolute block size-0 outline-none"
                     >
                       <SpotSymbol
@@ -234,6 +313,7 @@ export function IsletMapView({
               </>
             )}
           </div>
+          {someBehind && <p className="mt-2 max-w-measure text-fine text-muted">{angled.words.behind}</p>}
           {below}
         </div>
         <div className="flex min-w-0 flex-col gap-4">

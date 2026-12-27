@@ -828,6 +828,31 @@ describe("the map on an islet page", () => {
     expect(written).not.toContain("Move the red piece");
   });
 
+  it("shows the tilted map with the place in its own words, and keeps the top-down one behind the switch", async () => {
+    const pictures = (end: string) => ({
+      light: `islet-maps/v2-tilted/light/orchard-islet${end}.webp`,
+      dark: `islet-maps/v2-tilted/dark/orchard-islet${end}.webp`,
+    });
+    const tilted = {
+      art: pictures(""),
+      art2x: pictures("-2x"),
+      size: { w: 480, h: 240 },
+      left: { x: 0, z: 0.05, at: 0.5 },
+      top: { x: 0.05, y: 0, z: 0, at: 0.5 },
+      sight: { x: 0, z: 1 },
+      ground: { cell: 1, minX: -10, minZ: -10, heights: [0], rows: ["20a"] },
+    };
+    const page = await markup({ spots: [star], map: { ...map, tilted } });
+    expect(page).toContain("/islet-maps/v2-tilted/dark/orchard-islet-2x.webp 2x");
+    expect(page).not.toContain("/islet-maps/v1/");
+    expect(page).toContain("Top-down");
+    expect(page).toMatch(/data-map-view="tilted"/);
+    expect(page).toMatch(/\[data-map-view=flat\][^>]*>Upper right of the map/);
+    expect(page).toMatch(/\[data-map-view=tilted\][^>]*>Upper left of the map/);
+    expect(page).toMatch(/data-spot="m0123456789"[^>]*style="left:90.00%;top:10.00%/);
+    expect(await markup({ spots: [star] })).not.toContain("Top-down");
+  });
+
   it("says nothing about a star that gives the puzzle away outside the help", async () => {
     const hidden = { ...star, id: "star-1", spoiler: true, note: { eng: "Under the lamp" } };
     const page = await markup({ spots: [hidden], map: { ...map, puzzleHelp: { eng: "Move the red piece." } } });

@@ -12,14 +12,16 @@ const THEMES = {
 export function MapArt({
   size,
   art,
-  degrees,
+  art2x,
+  degrees = 0,
   alt,
   onLoad,
   onFail,
 }: {
   size: MapSize["size"];
   art: { light: string; dark: string };
-  degrees: number;
+  art2x?: { light: string; dark: string };
+  degrees?: number;
   alt: string;
   onLoad?: () => void;
   onFail?: () => void;
@@ -42,6 +44,7 @@ export function MapArt({
         <img
           key={theme}
           src={art[theme]}
+          srcSet={art2x && `${art[theme]} 1x, ${art2x[theme]} 2x`}
           alt={alt}
           width={size.w}
           height={size.h}
