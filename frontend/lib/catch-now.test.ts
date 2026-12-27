@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TodayEntry } from "@/app/components/home/today";
-import { catchableNow, groupByPlaces, sortCatches } from "./catch-now";
+import { alwaysOut, catchableNow, groupByPlaces, sortCatches } from "./catch-now";
 
 function entry(
   name: string,
@@ -77,6 +77,23 @@ describe("catch now", () => {
       { places: ["Hexia"], weather: ["rain"] },
     ]);
     expect(catchableNow([twice], now)[0].ends).toEqual({ kind: "weather" });
+  });
+
+  it("lists only what has no hour, weather or season limit before the clock is read", () => {
+    const partly = entry("Partly", 8, [
+      { places: ["Hexia"], hours: [[6, 9]] },
+      { places: ["Taffeh"] },
+    ]);
+    const nowhere = entry("Nowhere", 9, [{ places: [] }]);
+    const out = alwaysOut([...entries, partly, nowhere]);
+    expect(out.map((item) => [item.entry.name, item.places, item.ends.kind])).toEqual([
+      ["Always", ["Hexia", "Taffeh"], "any"],
+      ["Partly", ["Taffeh"], "any"],
+    ]);
+    for (const season of ["spring", "summer", "autumn", "winter"] as const) {
+      const live = catchableNow([...entries, partly, nowhere], { ...now, season, hour: 3 });
+      expect(live.map((item) => item.entry.name)).toEqual(expect.arrayContaining(["Always", "Partly"]));
+    }
   });
 
   it("groups by the exact set of places, widest first", () => {

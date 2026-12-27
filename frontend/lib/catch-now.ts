@@ -78,6 +78,24 @@ export function catchableNow(entries: readonly TodayEntry[], now: PlanetConditio
   return found;
 }
 
+const hasLimit = (rule: TodayRule): boolean =>
+  Boolean(rule.hours?.length || rule.weather?.length || rule.seasons?.length);
+
+export function alwaysOut(entries: readonly TodayEntry[]): Catch[] {
+  return entries.flatMap((entry) => {
+    const open = entry.rules.filter((rule) => rule.places.length > 0 && !hasLimit(rule));
+    if (open.length === 0) return [];
+    return [
+      {
+        entry,
+        group: catchGroup(entry),
+        places: [...new Set(open.flatMap((rule) => rule.places))],
+        ends: { kind: "any" } as const,
+      },
+    ];
+  });
+}
+
 export function sortCatches(
   list: readonly Catch[],
   sort: CatchSort,

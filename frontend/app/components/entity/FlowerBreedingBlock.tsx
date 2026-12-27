@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { chartAnchor } from "@/app/components/tools/FlowerChart";
 import { FlowerPicture } from "@/app/components/tools/FlowerPicture";
 import { SeedLine } from "@/app/components/tools/SeedLine";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
@@ -20,7 +21,7 @@ import {
   type EntityRef,
 } from "@/types/game-data";
 
-const CHART_HREF = "/tools/flower-breeding#flower-charts";
+const BREEDING_TOOL = "/tools/flower-breeding";
 
 interface Piece {
   key: string;
@@ -123,7 +124,7 @@ export async function FlowerBreedingBlock({ entity, locale }: { entity: Entity; 
         </div>
       )}
       <p className="text-small">
-        <Link href={CHART_HREF} className="link font-extrabold">
+        <Link href={`${BREEDING_TOOL}#${chartAnchor(species.key)}`} className="link font-extrabold">
           {t("chartLink")}
         </Link>
       </p>
