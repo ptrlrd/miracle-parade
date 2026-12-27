@@ -123,6 +123,13 @@
         "href": "/furniture-sets"
       },
       {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Links you share to a creature, recipe, Neighbor, item or other entry now show that entry's own picture"
+        },
+        "href": "/gallery"
+      },
+      {
         "date": "2026-12-27",
         "title": {
           "eng": "You can link your HoYoLAB account, and Mobai does your Petit Planet daily check-in and redeems new codes for you"
