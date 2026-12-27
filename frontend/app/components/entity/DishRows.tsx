@@ -47,6 +47,18 @@ export function DishesByType({ groups, pages }: { groups: readonly DishTypeGroup
   );
 }
 
+export function DishFactRows({ dishes, pages }: { dishes: readonly DishFacts[]; pages: Pages }) {
+  const source = useSource();
+  return (
+    <FactRows
+      rows={dishes.flatMap((dish) => {
+        const entity = pages.get(dish.id);
+        return entity ? [{ entity, facts: joined([source(dish), dish.effect?.name]) }] : [];
+      })}
+    />
+  );
+}
+
 export function SameEffectRows({ dishes, pages }: { dishes: readonly DishFacts[]; pages: Pages }) {
   const format = useSiteFormatter();
   const source = useSource();

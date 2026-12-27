@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Clock } from "lucide-react";
-import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { IconTile } from "@/app/components/ui";
@@ -9,9 +8,9 @@ import { entityHref } from "@/lib/entity-links";
 import type { CreatureRow } from "@/lib/islet-creatures";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
-import { DOUGH_ICON } from "@/lib/site";
 import type { Critter, Entity } from "@/types/game-data";
 import { CutoffList } from "./CutoffList";
+import { DoughAmount } from "./DoughAmount";
 import { HoverCard } from "./HoverCard";
 import { hourRange, PreviewBody } from "./sections";
 
@@ -22,19 +21,6 @@ export interface FactRow {
 }
 
 export const ROW_CUTOFF = 8;
-
-export function DoughAmount({ amount }: { amount: number }) {
-  const format = useSiteFormatter();
-  const t = useTranslations("profit");
-  return (
-    <span className="inline-flex items-center gap-1 whitespace-nowrap tabular-nums">
-      {format.number(amount)}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={DOUGH_ICON} alt="" loading="lazy" decoding="async" className="size-4 flex-none" />
-      <span className="sr-only">{t("dough")}</span>
-    </span>
-  );
-}
 
 export const FACT_GRID = "grid lg:grid-cols-2 lg:gap-x-8";
 export const FACT_ITEM = "min-w-0 border-b border-line";

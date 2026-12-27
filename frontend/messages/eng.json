@@ -1670,7 +1670,25 @@
     "sameShadowJump": "Same shadow",
     "vignettes": "Works in these Vignettes",
     "countsAsNeed": "Counts as: {need}",
-    "neededByName": "Needs this exact piece"
+    "neededByName": "Needs this exact piece",
+    "shopOrCraft": "<shop></shop>, or <craft>craft it</craft>",
+    "orCraft": "Or craft it with its Inspo Card.",
+    "cardUnknown": "You need its Inspo Card. We don't know where the card comes from yet.",
+    "moreNamed": "{count} more",
+    "strip": {
+      "paysWith": "Pays with",
+      "keptBy": "Kept by",
+      "inStock": "Items in stock",
+      "ended": "Ended",
+      "localFruit": "Local fruit",
+      "creatures": "Creatures",
+      "islets": "Islets",
+      "fullPrice": "Full price",
+      "allCrafted": "All crafted",
+      "chefLevel": "Chef Level",
+      "chefOrHigher": "{level} or higher",
+      "strength": "Strength"
+    }
   },
   "plate": {
     "found": "Found",
@@ -2226,7 +2244,17 @@
     "rules": "Placement",
     "neighbor": "Neighbor",
     "attracts": "Attracts",
-    "reward": "Reward"
+    "reward": "Reward",
+    "totals": "{count, plural, one {The one setup pays} other {All # setups together pay}} {total} Footprints.",
+    "cost": "Cost",
+    "costSold": "{total} Dough",
+    "costSoldCraft": "{total} Dough, plus {crafted} to craft",
+    "costAllCrafted": "All crafted",
+    "costOther": "{other} from other sources",
+    "costSoldOther": "{total} Dough, plus {other} from other sources",
+    "costCraftOther": "{crafted} to craft, plus {other} from other sources",
+    "costMixed": "{total} Dough, plus {crafted} to craft and {other} from other sources",
+    "costNamed": "For the named pieces only."
   },
   "daily": {
     "pageTitle": "Daily tracker",
@@ -2359,7 +2387,10 @@
       "mingle": "The Galactic Bazaar has its own Daily Mingle: {count} tasks, such as <examples></examples>, that pay rewards like {reward}.",
       "minglePlain": "The Galactic Bazaar has its own Daily Mingle: {count} tasks, such as <examples></examples>.",
       "quote": "“{text}”",
-      "fullListBelow": "Every set and task the game lists is below, grouped as in the Footprints Journal. Open a group to read it."
+      "fullListBelow": "Every set and task the game lists is below, grouped as in the Footprints Journal. Open a group to read it.",
+      "showOffTitle": "How to show something off",
+      "showOff": "Open your Backpack, choose the item and show it off. Show it to a Neighbor for tasks that name a Neighbor, or do it at the Galactic Bazaar for Bazaar tasks. The task tells you what kind of item to bring: a fish, an insect, a shore-dweller or a crop.",
+      "sharedReward": "Every task here pays {count} {reward}."
     },
     "taskListsJump": "Jump to a task list"
   },
@@ -3390,7 +3421,10 @@
     "title": "Bond quests and requests",
     "intro": "Each Bond level opens after one Bond Memo story task, and these are the things {name} asks you to bring or do along the way. It isn't known which request belongs to which level.",
     "homes": "The furniture for their Homi Decor requests is listed further down.",
-    "sharedMeal": "Once {name} lives on your planet, you can <link>share a meal</link> at home for +1 Bond and a gift."
+    "sharedMeal": "Once {name} lives on your planet, you can <link>share a meal</link> at home for +1 Bond and a gift.",
+    "requestLine": "Any one of these counts. Glenn's stock changes every day, so take the first one you see, or craft one.",
+    "requestAll": "See all {what}",
+    "requestCounts": "It counts for <neighbor></neighbor>'s request: {request}."
   },
   "profit": {
     "dough": "Dough",
@@ -5770,7 +5804,6 @@
     "jellyTitle": "Team score for each Bazaar Jelly step",
     "tablesTitle": "Full tables",
     "related": "More about Beat Boogie",
-    "earnsLink": "Beat Boogie pays Bazaar Jelly by team score",
     "fromDailies": "Beat Boogie: songs, rank scores and Bazaar Jelly steps"
   },
   "rulesJump": {
@@ -5883,7 +5916,11 @@
     "fromLine": "From {names}",
     "whenChopped": "When you chop it",
     "whenShaken": "When you shake it",
-    "usedInDishes": "{count, plural, one {Used in # dish} other {Used in # dishes}}"
+    "usedInDishes": "{count, plural, one {Used in # dish} other {Used in # dishes}}",
+    "breakAlways": "Break {article, select, an {an} other {a}} {deposits} for <b>{name}</b>: every hit drops it.",
+    "breakChance": "Break {article, select, an {an} other {a}} {deposits} for <b>{name}</b>: each hit has a {chance} chance.",
+    "breakOthers": "Other deposits drop it {chance} of the time at best.",
+    "lookOn": "Look on <islets></islets>."
   },
   "craftPlan": {
     "howMany": "How many?",
@@ -6060,5 +6097,40 @@
         "lowerRight": "lower right of the map"
       }
     }
+  },
+  "earn": {
+    "bazaarLimit": "You can earn 80 Bazaar Jellies a day. Every Bazaar activity shares that limit.",
+    "beatBoogie": "Beat Boogie",
+    "beatBoogieHow": "Sign up with Aleo at the stage. Playing alone, 80 takes at least 4 rounds.",
+    "beatBoogiePays": "Up to 25 a round alone",
+    "interviews": "Street interviews",
+    "interviewsHow": "Ask Goodman for one, or wait for him to ask you.",
+    "storytime": "Storytime",
+    "storytimeHow": "Sit down by the bonfire and join Riffe's games.",
+    "mingle": "Daily Mingle",
+    "mingleHow": "Small tasks at the Bazaar, such as showing off a fish.",
+    "minglePays": "{min} to {max} each",
+    "oneTime": "One-time Bazaar tasks",
+    "oneTimeJelly": "For finishing {first}, then {second} of them.",
+    "oneTimeTicket": "{count, plural, one {# ticket} other {# tickets}} for finishing {first} of them, {more} more for {second}.",
+    "oneTimePays": "{total} in all",
+    "kiosk": "Prize Kiosk",
+    "kioskHow": "The first one each day is free. After that the price climbs from 2 to 8 Bazaar Jelly.",
+    "kioskPays": "Up to 10 a day",
+    "wheel": "Hat-Trick Magic Wheel",
+    "wheelHow": "When anyone in your round wins the Gold Prize, everyone in the round gets tickets. Collect them at the Prize Kiosk.",
+    "wheelPays": "Up to 3 times a day"
+  },
+  "feast": {
+    "lead": "<b>{name}</b> is a Miracle Feast: a rare result when you cook any {type}.",
+    "needsChef": "You need Chef Level {level} or higher.",
+    "cookAny": "Cook any {type}",
+    "howTitle": "How to get it",
+    "how": "Cook any {type} from Chef Level {level} on, and there's a small chance it turns out as this feast.",
+    "howNoLevel": "Cook any {type}, and there's a small chance it turns out as this feast.",
+    "grows": "The chance goes up with your Chef Level, and again once you've cooked the same dish 20 times and 100 times.",
+    "compare": "Compare the chances by Chef Level",
+    "dishesTitle": "Dishes that can become this",
+    "dishesJump": "Dishes"
   }
 }

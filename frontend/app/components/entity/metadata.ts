@@ -27,6 +27,7 @@ import {
   forageSentences,
   isletSentences,
   meetsOnYourPlanet,
+  oreDescription,
   plainMarkup as plain,
   planetoidSentences,
 } from "./lead-facts";
@@ -130,7 +131,7 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       ];
     case "forage":
       return [
-        paragraph(await forageSentences(entity, name, locale), locale),
+        paragraph((await oreDescription(entity, locale)) ?? (await forageSentences(entity, name, locale)), locale),
         sells(entity.sellPrice.value),
         await dishesSentence(entity, locale),
       ];
@@ -371,7 +372,8 @@ export async function entityDescription(entity: Entity, locale: Locale): Promise
     obtainedSentences(entity, locale),
   ]);
   const [shop = "", ...obtained] = found.sentences;
-  const sources = sourceSentences(entity, locale, found.soldBy);
+  const statesDeposits = entity.kind === "forage" && (await oreDescription(entity, locale)) !== null;
+  const sources = statesDeposits ? [] : sourceSentences(entity, locale, found.soldBy);
   const kept = withoutRepeats(obtained, sources);
   const written = entity.description[locale] ?? "";
   return paragraph(

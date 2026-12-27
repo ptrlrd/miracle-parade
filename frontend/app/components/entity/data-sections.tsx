@@ -45,6 +45,7 @@ export interface DataPartContext {
     range: (low: string, high: string) => string;
   };
   radiant?: Row[];
+  request?: { hrefOf: (row: Row) => string | null; body: ReactNode };
 }
 
 const LIST_ROWS = 8;
@@ -664,7 +665,7 @@ function NeighborRequests({ mention, ctx }: { mention: DataMention; ctx: DataPar
     mention.rows,
     (row) => `${text(row, "request", locale)}|${text(row, "details", locale)}`,
   ).map(([, rows]) => rows[0]);
-  return (
+  const table = (
     <PartTable
       columns={["request", "details", "category"].map((key) => ({
         label: label(columns, key, locale),
@@ -675,10 +676,15 @@ function NeighborRequests({ mention, ctx }: { mention: DataMention; ctx: DataPar
           .map((name) => ctx.named?.(name))
           .find(Boolean);
         const details = text(row, "details", locale);
+        const href = ctx.request?.hrefOf(row);
         return [
           request,
           wanted ? (
             <Items list={[{ name: wanted.name, ref: wanted.id }]} ctx={ctx} />
+          ) : href ? (
+            <a href={href} className="link tap">
+              {details}
+            </a>
           ) : details === request ? null : (
             details
           ),
@@ -686,6 +692,12 @@ function NeighborRequests({ mention, ctx }: { mention: DataMention; ctx: DataPar
         ];
       })}
     />
+  );
+  return (
+    <>
+      {table}
+      {ctx.request?.body}
+    </>
   );
 }
 
