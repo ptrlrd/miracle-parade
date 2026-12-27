@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dishTags, giftMatches } from "@/lib/gift-match";
-import type { DishSlot, Neighbor } from "@/types/game-data";
+import { dishTags, giftMatches, giftTags } from "@/lib/gift-match";
+import type { Clothing, DishSlot, Furniture, Neighbor } from "@/types/game-data";
 
 const slot = (...classKeys: string[]) => ({ options: classKeys.map((classKey) => ({ classKey })) }) as unknown as DishSlot;
 const neighbor = (slug: string, no: number, more: Partial<Record<"likedTags" | "dislikedTags" | "lovedGifts" | "likedGifts" | "dislikedGifts", string[]>> = {}) =>
@@ -25,6 +25,22 @@ describe("what a dish is as a gift", () => {
 
   it("makes no claim for a slot that can go without the fruit", () => {
     expect(dishTags("Main Dish", [slot("fruit", "flower"), slot("mushroom")])).toEqual([]);
+  });
+});
+
+const tagged = (kind: string, more: Record<string, unknown>) =>
+  ({ kind, ...Object.fromEntries(Object.entries(more).map(([key, value]) => [key, { value }])) }) as unknown as Furniture & Clothing;
+
+describe("what a piece is as a gift", () => {
+  it("counts its types, colors and materials, but no style on furniture", () => {
+    const bench = { slot: "furniture:seating", leafType: "furniture:bench", colors: ["color:brown"], materials: ["material:wood"], styles: ["style:classic"] };
+    expect(giftTags(tagged("furniture", bench))).toEqual(["furniture:seating", "furniture:bench", "color:brown", "material:wood"]);
+    expect(giftTags(tagged("clothing", { slot: "clothing:headwear", styles: ["style:classic"] }))).toEqual(["clothing:headwear", "style:classic"]);
+  });
+
+  it("never offers a hairstyle or eyes as a gift", () => {
+    expect(giftTags(tagged("clothing", { slot: "clothing:hairstyle", colors: ["color:blue"] }))).toEqual([]);
+    expect(giftTags(tagged("clothing", { slot: "clothing:eyes", colors: ["color:blue"] }))).toEqual([]);
   });
 });
 

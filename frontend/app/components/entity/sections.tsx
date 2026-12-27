@@ -186,7 +186,6 @@ export function Infobox({
   groups,
   hasModel = false,
   lead,
-  after,
   englishNote,
   className,
 }: {
@@ -194,7 +193,6 @@ export function Infobox({
   groups: InfoGroup[];
   hasModel?: boolean;
   lead?: ReactNode;
-  after?: ReactNode;
   englishNote?: string;
   className?: string;
 }) {
@@ -243,7 +241,6 @@ export function Infobox({
             </dl>
           </Fragment>
         ))}
-      {after}
       {englishNote && <EnglishNote className="mt-3 border-t border-line-strong pt-3">{englishNote}</EnglishNote>}
     </aside>
   );
@@ -515,7 +512,7 @@ export function RelTile({
         className="tile tile-lift flex h-full flex-col items-center rounded-[1.125rem]! px-1.5 py-2.5 text-center text-fine leading-tight font-extrabold text-ink"
       >
         <IconTile entity={artSource(entity)} size="lg" className="mb-1.5 size-14" />
-        <span className="line-clamp-4 max-w-full min-w-0 hyphens-auto text-balance [overflow-wrap:anywhere]">
+        <span className="max-w-full min-w-0 hyphens-auto text-balance [overflow-wrap:anywhere]">
           {name && detailed ? (
             <>
               <span aria-hidden>{shown}</span>

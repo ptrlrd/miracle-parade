@@ -1608,6 +1608,19 @@
     "seedUnlock": "They unlock at Farming Skill Lv. {level}.",
     "farmingLevel": "Finish level {level} (reach Lv. {next})",
     "setOneSource": "The whole set comes from <source></source>.",
+    "setCardsFrom": "{count, plural, one {The only piece is crafted; the recipe card comes from <source></source>.} other {All # pieces are crafted; the recipe cards come from <source></source>.}}",
+    "giftTastes": "Gift tastes",
+    "giftWay": {
+      "shop": "{shop}, {price} {currency}",
+      "cook": "Cook: {ingredients}",
+      "craft": "Craft: {materials}",
+      "found": "Found: {places}",
+      "foundMore": "Found: {places}, and {count} more"
+    },
+    "routineNow": {
+      "likely": "Likely now ({time}): {activities}",
+      "usual": "No set plans right now. Most often: {activities}"
+    },
     "sameSource": "Also from this source",
     "sameSourceFrom": "{label}: <source></source>",
     "goesWith": "Goes well with",
@@ -5834,6 +5847,7 @@
   "craftPlan": {
     "howMany": "How many?",
     "seeList": "See your list",
+    "most": "Up to {count} at a time.",
     "full": "Your list is full. Remove something from it first.",
     "notSaved": "This browser won't keep your list after you close the page."
   },

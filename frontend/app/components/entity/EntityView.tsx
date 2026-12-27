@@ -143,7 +143,9 @@ import { creatureGroups, creatureRow } from "@/lib/islet-creatures";
 import { isCut } from "@/lib/cutoff";
 import { fromSameSource, furnitureSketches, setCost, similarFurniture, type FurnitureSketch, type SetCost, type WayToGet } from "@/lib/furniture-index";
 import { dyeAreas, dyeParts, hasDyeCode } from "@/lib/dye-colors";
-import { dishTags, giftMatches } from "@/lib/gift-match";
+import { dishTags, giftMatches, giftTags } from "@/lib/gift-match";
+import { habits } from "@/lib/routine-now";
+import { seasonRunsNow } from "@/lib/season-now";
 import { fittingVignettes } from "@/lib/vignette-fit";
 import { VIGNETTES_TABLE } from "@/lib/vignettes";
 import { boxContents } from "@/lib/box-contents";
@@ -162,7 +164,9 @@ import { materialsWorth } from "@/lib/crafting-cost";
 import { loadSkinRewards, loadToolSkinGroups } from "@/lib/tool-skins";
 import { detailStrings } from "./strings";
 import { currencyFacts, gameInfo } from "./game-info";
+import { giftNotes } from "./gift-notes";
 import { GiftTastesBox } from "./GiftTastes";
+import { RoutineNow } from "./RoutineNow";
 import { QuestChoiceTile, QuestTileRow } from "./QuestTiles";
 import { giftPlanHref } from "@/lib/gift-plan";
 import { tasteTag } from "@/lib/gift-tastes";
@@ -524,6 +528,9 @@ const FEWEST_FROM_SOURCE = 2;
 const SET_SENTENCES = ["Full", "AllCrafted", "Mixed", "Sold", "Crafted", "From", "Elsewhere", "AllFrom"].map(
   (part) => `detail.set${part}`,
 );
+const ONE_SOURCE_SENTENCES = ["detail.setOneSource", "detail.setCardsFrom"];
+const ROUTINE_TABLE = "neighbor-routines";
+const GIFT_TASTES = "gift-tastes";
 const BOX_SECTION = "box-contents";
 const USED_IN_CUTOFF = 10;
 
@@ -678,7 +685,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const lead: ReactNode[] = [];
   let leadBlock: ReactNode = null;
   let leadNote: ReactNode = null;
-  let giftLead: ReactNode = null;
   let infoArt: ReactNode = null;
   let comesFrom: WhereRole | null = null;
   const dough = t("profit.dough");
@@ -784,7 +790,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
         title: t("giftRows.title"),
         jump: t("giftRows.jump"),
         tone: "neighbors",
-        body: <GiftRows matches={matches} dictionary={dictionary} />,
+        body: (
+          <GiftRows
+            matches={matches}
+            dictionary={dictionary}
+            reasons={say("giftRows.likesBecause", "giftRows.dislikesBecause")}
+          />
+        ),
       },
     ];
   };
@@ -961,26 +973,39 @@ export async function EntityView({ entity }: { entity: Entity }) {
           art: artSource(entity),
         }));
       const hasTastes = loved.length + liked.length + disliked.length + likedTags.length + dislikedTags.length > 0;
-      giftLead =
-        npc || !hasTastes ? null : (
-          <>
-            <GiftTastesBox
-              labels={{
-                loves: s.gameInfo.loves,
-                likes: s.gameInfo.likes,
-                dislikes: s.gameInfo.dislikes,
-                furniture: t("kinds.furniture"),
-                clothing: t("kinds.clothing"),
-              }}
-              loves={tiles(loved).map((item, at) => ({ ...item, preview: <PreviewBody entity={loved[at]} /> }))}
-              likes={{ items: tiles(liked), tags: tags(likedTags) }}
-              dislikes={{ items: tiles(disliked), tags: tags(dislikedTags) }}
-            />
-            <Link href={giftPlanHref(entity.slug)} className="link mt-3 inline-flex min-h-11 items-center font-bold">
-              {t("giftPlan.planLink")}
-            </Link>
-          </>
-        );
+      if (!npc && hasTastes) {
+        const lovedNotes = await giftNotes(loved, allShops, say);
+        sections.push({
+          id: GIFT_TASTES,
+          title: t("detail.giftTastes"),
+          jump: t("giftRows.jump"),
+          tone: "neighbors",
+          body: (
+            <>
+              <GiftTastesBox
+                wide
+                labels={{
+                  loves: s.gameInfo.loves,
+                  likes: s.gameInfo.likes,
+                  dislikes: s.gameInfo.dislikes,
+                  furniture: t("kinds.furniture"),
+                  clothing: t("kinds.clothing"),
+                }}
+                loves={tiles(loved).map((item, at) => ({
+                  ...item,
+                  note: lovedNotes.get(item.key),
+                  preview: <PreviewBody entity={loved[at]} />,
+                }))}
+                likes={{ items: tiles(liked), tags: tags(likedTags) }}
+                dislikes={{ items: tiles(disliked), tags: tags(dislikedTags) }}
+              />
+              <Link href={giftPlanHref(entity.slug)} className="link mt-3 inline-flex min-h-11 items-center font-bold">
+                {t("giftPlan.planLink")}
+              </Link>
+            </>
+          ),
+        });
+      }
       lead.push(t.rich(npc ? "detail.lead.npcPlain" : "detail.lead.neighborPlain", { ...rich, name }));
       groups = [
         {
@@ -1886,10 +1911,11 @@ export async function EntityView({ entity }: { entity: Entity }) {
         });
       }
       if (entity.slug === DOUGH_SLUG) {
-        const [sketches, grades, season] = await Promise.all([
+        const [sketches, grades, season, seasonOn] = await Promise.all([
           creatureSketches(),
           getDataTable(CROP_GRADES_TABLE).catch(() => null),
           getDataTable(SEASON_TABLE).catch(() => null),
+          seasonRunsNow(SEASON_TABLE),
         ]);
         const best = topSellers(sketches);
         const cropVoice = say("detail.cropRanges", "detail.cropRange");
@@ -1913,7 +1939,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 groups={groups}
                 crops={gradeRanges(grades, cropVoice.locale)}
                 cropVoice={cropVoice}
-                tracks={doughTracks(season, trackVoice.locale)}
+                tracks={seasonOn ? doughTracks(season, trackVoice.locale) : []}
                 trackVoice={trackVoice}
               />
             ),
@@ -3019,7 +3045,11 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const isletRows = mentions.filter((mention) => mention.key === "islets").flatMap((mention) => mention.rows);
   const setMentions = mentions.filter((mention) => SET_TABLES.has(mention.key));
   const sketches = entity.kind === "furniture" ? await furnitureSketches(locale as Locale) : new Map<string, FurnitureSketch>();
-  const allNeighbors = [...sketches.values()].some(({ way }) => way?.type === "source" && way.short && "neighbor" in way.short)
+  const givenByNeighbor = shortSource(sketches.get(entity.id)?.source ?? "");
+  const namesNeighbors =
+    (givenByNeighbor && "neighbor" in givenByNeighbor) ||
+    [...sketches.values()].some(({ way }) => way?.type === "source" && way.short && "neighbor" in way.short);
+  const allNeighbors = namesNeighbors
     ? await listEntities("neighbor").catch(() => [])
     : [];
   const sourceWords = ({ label, labelKey, short }: Extract<WayToGet, { type: "source" }>, voice: Voice): string => {
@@ -3056,12 +3086,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const setIds = entity.kind === "furniture" ? setMentions.flatMap((mention) => rowRefs(mention.rows)) : [];
   const sameSource = entity.kind === "furniture" ? fromSameSource(sketches, entity.id, setIds) : null;
   const ownSource = entity.kind === "furniture" ? entity.sources?.value?.[0]?.label : undefined;
-  const sourceNode = (spoken: Locale = locale as Locale): ReactNode => {
-    const words = firstSource(localize(ownSource, spoken));
+  const sourceNode = (spoken: Locale = locale as Locale, inSentence = false): ReactNode => {
     const href = sourceHref(sameSource?.source ?? "");
     const short = shortSource(sameSource?.source);
     const giver = short && "neighbor" in short ? allNeighbors.find((each) => each.name.eng === short.neighbor) : undefined;
     const target = giver ? entityHref(giver) : href;
+    const words =
+      inSentence && giver && short?.key === "gift" ? localize(giver.name, spoken) : firstSource(localize(ownSource, spoken));
     return target ? (
       <Link href={target} className="link tap">
         {words}
@@ -3097,7 +3128,15 @@ export async function EntityView({ entity }: { entity: Entity }) {
           return way?.type === "price" && setVoice.locale !== locale ? { ...way, currency: way.currencyKey } : way;
         }),
       );
-      const cost = costWords(total, setVoice);
+      const cardsVoice = say(...ONE_SOURCE_SENTENCES);
+      const oneSource =
+        sameSource?.wholeSet && total.crafted > 0
+          ? cardsVoice.t.rich(total.crafted === total.count ? "detail.setCardsFrom" : "detail.setOneSource", {
+              count: total.count,
+              source: () => sourceNode(cardsVoice.locale, true),
+            })
+          : null;
+      const cost = oneSource && total.sold === 0 ? oneSource : costWords(total, setVoice);
       sections.push({
         id: at === 0 ? "set" : `set-${at + 1}`,
         title,
@@ -3125,8 +3164,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 cutoff={kind === "furniture-set" ? TILE_CUTOFF : undefined}
               />
             )}
-            {sameSource?.wholeSet && total.other < total.count && (
-              <p className="mt-3 text-small">{say("detail.setOneSource").t.rich("detail.setOneSource", { source: () => sourceNode(say("detail.setOneSource").locale) })}</p>
+            {sameSource?.wholeSet && total.sold > 0 && (
+              <p className="mt-3 text-small">
+                {cardsVoice.t.rich("detail.setOneSource", { source: () => sourceNode(cardsVoice.locale, true) })}
+              </p>
             )}
             {kind === "outfit-set" && worn.length > 0 && (
               <p className="mt-3 text-small">
@@ -3270,6 +3311,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
       });
     }
   }
+  if (entity.kind === "furniture" || entity.kind === "clothing") {
+    const gifts = await giftsSection(giftTags(entity));
+    if (gifts.length > 0) {
+      sections.push(...gifts);
+      shown = shown.filter((relation) => relation !== "lovedBy" && relation !== "likedBy");
+    }
+  }
   const usedInRows = async (recipes: readonly Entity[]) => {
     const totals = say("detail.usedInTotal");
     const amounts = recipes.flatMap((recipe) => {
@@ -3379,13 +3427,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
   }
   if (dyeSection) sections.push(dyeSection);
   const routine =
-    entity.kind === "neighbor" ? await getDataTable("neighbor-routines") : null;
+    entity.kind === "neighbor" ? await getDataTable(ROUTINE_TABLE) : null;
   const ownRoutine = routine?.sections.find(
     (section) => section.id === `neighbor-${entity.id.split(".")[1]}`,
   );
   if (routine && ownRoutine) {
     mentions.unshift({
-      key: "neighbor-routines",
+      key: ROUTINE_TABLE,
       title: routine.title,
       section: { id: ownRoutine.id, title: entity.name, columns: ownRoutine.columns },
       rows: ownRoutine.rows,
@@ -3438,6 +3486,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const group = BOND_QUEST_TABLES.has(mention.key) ? BOND_QUESTS_ANCHOR : mention.key;
       tables.set(group, [...(tables.get(group) ?? []), mention]);
     }
+    const routineLine = (parts: DataMention[]): ReactNode => {
+      const spoken = say("detail.routineNow.likely", "detail.routineNow.usual").locale;
+      return <RoutineNow habits={habits(parts.flatMap((part) => part.rows), spoken)} spoken={spoken} />;
+    };
     const oneRow: { key: string; title: string; href?: string; mentions: DataMention[] }[] = [];
     const omit = { ...leadColumns, ...MARKET_OMIT };
     const tableTitle = (key: string, parts: DataMention[]) => {
@@ -3508,7 +3560,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
         id: `data-${key}`,
         title: tableTitle(key, parts),
         tone: KIND_SEGMENT[entity.kind],
-        body: <DataParts mentions={parts} ctx={ctx} more={() => t("data.seeTable")} />,
+        body: (
+          <DataParts
+            mentions={parts}
+            ctx={ctx}
+            more={() => t("data.seeTable")}
+            intro={key === ROUTINE_TABLE ? routineLine(parts) : undefined}
+          />
+        ),
       });
     }
     for (const key of tables.keys()) for (const row of INFOBOX_COVERED_BY[key] ?? []) hiddenRows.add(row);
@@ -3598,12 +3657,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
     : lead;
 
   const hasModel = (await getModelIndex()).has(entity.id);
+  const opensWithGifts = sections[0]?.id === GIFT_TASTES;
   const detailsBox = (
     <Infobox
       entity={entity}
       groups={infoGroups}
-      after={giftLead}
-      className={entity.kind === "neighbor" ? "max-lg:order-first" : undefined}
+      className={
+        opensWithGifts ? "lg:col-start-2 lg:row-span-2 lg:row-start-1" : entity.kind === "neighbor" ? "max-lg:order-first" : undefined
+      }
       englishNote={
         infoGroups.some((group) =>
           group.rows.some((row) => {
@@ -3624,9 +3685,42 @@ export async function EntityView({ entity }: { entity: Entity }) {
     return blocks;
   }, []);
 
+  const showBlock = (block: Section[], at: number): ReactNode => {
+    const margin = at > 0 ? "mt-10" : "mt-8";
+    const own = block.map((section) => (
+      <section
+        key={section.id}
+        id={section.id}
+        aria-labelledby={`${section.id}-title`}
+        className={cn("min-w-0 scroll-mt-[calc(var(--jump-height,3rem)-0.5rem)]", block.length === 1 && margin)}
+      >
+        <LeafHeading
+          id={`${section.id}-title`}
+          title={section.heading ?? section.title}
+          tone={section.tone}
+          variant="article"
+        />
+        {section.body}
+      </section>
+    ));
+    return block.length === 1 ? (
+      own
+    ) : (
+      <div key={block[0].beside} className={cn("grid gap-x-8 gap-y-10 lg:grid-cols-2", margin)}>
+        {own}
+      </div>
+    );
+  };
+  const closing = (
+    <>
+      {BLUEPRINT_PIECE_KINDS.has(entity.kind) && <UsedInBlueprints piece={entity.id} name={name} />}
+      <PrevNext prev={siblings.prev} next={siblings.next} />
+    </>
+  );
+
   const bannerArt = entity.kind === "banner" && entity.icon;
   const customArt = infoArt !== null;
-  const hasDetails = infoGroups.some((group) => group.rows.some((row) => !row.signedIn)) || Boolean(giftLead) || hasModel;
+  const hasDetails = infoGroups.some((group) => group.rows.some((row) => !row.signedIn)) || hasModel;
   const signedInDetails = !hasDetails && infoGroups.length > 0;
 
   return (
@@ -3718,7 +3812,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
             className="mt-5 sm:mt-6"
           />
         )}
-        <div className="grid gap-x-12 gap-y-10 py-8 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:py-10 xl:gap-x-16">
+        <div
+          className={cn(
+            "grid gap-x-12 gap-y-10 py-8 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:py-10 xl:gap-x-16",
+            opensWithGifts && "lg:grid-rows-[auto_1fr]",
+          )}
+        >
           <div className="min-w-0">
             {leadLines.length > 0 && (
               <Para>
@@ -3747,39 +3846,17 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 </Link>
               </p>
             )}
-            {sectionBlocks.map((block, at) => {
-              const margin = at > 0 ? "mt-10" : "mt-8";
-              const own = block.map((section) => (
-                <section
-                  key={section.id}
-                  id={section.id}
-                  aria-labelledby={`${section.id}-title`}
-                  className={cn("min-w-0 scroll-mt-[calc(var(--jump-height,3rem)-0.5rem)]", block.length === 1 && margin)}
-                >
-                  <LeafHeading
-                    id={`${section.id}-title`}
-                    title={section.heading ?? section.title}
-                    tone={section.tone}
-                    variant="article"
-                  />
-                  {section.body}
-                </section>
-              ));
-              return block.length === 1 ? (
-                own
-              ) : (
-                <div key={block[0].beside} className={cn("grid gap-x-8 gap-y-10 lg:grid-cols-2", margin)}>
-                  {own}
-                </div>
-              );
-            })}
-
-            {BLUEPRINT_PIECE_KINDS.has(entity.kind) && <UsedInBlueprints piece={entity.id} name={name} />}
-
-            <PrevNext prev={siblings.prev} next={siblings.next} />
+            {(opensWithGifts ? sectionBlocks.slice(0, 1) : sectionBlocks).map(showBlock)}
+            {!opensWithGifts && closing}
           </div>
 
           {hasDetails ? detailsBox : signedInDetails && <WhenSignedIn>{detailsBox}</WhenSignedIn>}
+          {opensWithGifts && (
+            <div className="-mt-8 min-w-0">
+              {sectionBlocks.slice(1).map(showBlock)}
+              {closing}
+            </div>
+          )}
         </div>
       </div>
     </>

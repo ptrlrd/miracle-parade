@@ -1,5 +1,5 @@
-import { useLocale, useTranslations } from "next-intl";
-import type { Locale } from "@/i18n/locales";
+import { useTranslations } from "next-intl";
+import type { Voice } from "@/i18n/voices";
 import type { GiftMatches } from "@/lib/gift-match";
 import { tagName, type TagDictionary } from "@/lib/tags";
 import { FactRows } from "./FactRows";
@@ -8,8 +8,15 @@ import { SubHeading } from "./sections";
 const GIFT_CUTOFF = 4;
 const FEELINGS = ["loves", "likes", "dislikes"] as const;
 
-export function GiftRows({ matches, dictionary }: { matches: GiftMatches; dictionary: TagDictionary }) {
-  const locale = useLocale() as Locale;
+export function GiftRows({
+  matches,
+  dictionary,
+  reasons,
+}: {
+  matches: GiftMatches;
+  dictionary: TagDictionary;
+  reasons: Voice;
+}) {
   const t = useTranslations("giftRows");
   return (
     <>
@@ -22,7 +29,9 @@ export function GiftRows({ matches, dictionary }: { matches: GiftMatches; dictio
               entity: neighbor,
               facts:
                 tags.length > 0 && feeling !== "loves"
-                  ? t(`${feeling}Because`, { tags: tags.map((id) => tagName(dictionary, id, locale)).join(", ") })
+                  ? reasons.t(`giftRows.${feeling}Because`, {
+                      tags: tags.map((id) => tagName(dictionary, id, reasons.locale)).join(", "),
+                    })
                   : undefined,
             }))}
           />

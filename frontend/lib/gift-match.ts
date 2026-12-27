@@ -1,4 +1,5 @@
-import type { DishSlot, Entity, Neighbor, TagId } from "@/types/game-data";
+import { carriedTags, tagTarget } from "@/lib/tags";
+import type { Clothing, DishSlot, Entity, Furniture, Neighbor, TagId } from "@/types/game-data";
 
 const DISH_TYPE_TAGS: Readonly<Record<string, TagId>> = {
   Stew: "dish:stew",
@@ -26,6 +27,13 @@ export function dishTags(type: string | undefined, slots: readonly DishSlot[]): 
   });
   const own = DISH_TYPE_TAGS[type ?? ""];
   return [...new Set([...(own ? [own] : []), ...always])];
+}
+
+const LOOK_SLOTS: ReadonlySet<TagId> = new Set(["clothing:hairstyle", "clothing:eyes", "clothing:eyebrows"]);
+
+export function giftTags(piece: Furniture | Clothing): TagId[] {
+  if (LOOK_SLOTS.has(piece.slot?.value ?? "")) return [];
+  return carriedTags(piece).filter((id) => tagTarget(id, piece.kind)?.segment === piece.kind);
 }
 
 export interface GiftMatch {

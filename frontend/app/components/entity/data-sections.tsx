@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { windowsOf } from "@/lib/routine-now";
 import { MoreRows } from "./MoreRows";
 import { RowLimit } from "@/app/components/ui/RowLimit";
 import { Reveal } from "@/app/components/entity/Reveal";
@@ -296,15 +297,6 @@ export function PartTable({
 
 export function listed(list: DataItem[], ctx: ItemsContext, everyQty = false): ReactNode {
   return list.length > 0 ? <Items list={list} ctx={ctx} everyQty={everyQty} /> : null;
-}
-
-function windowsOf(hours: string): [number, number][] {
-  return [
-    ...hours.matchAll(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/g),
-  ].map((match) => [
-    Number(match[1]) + Number(match[2]) / 60,
-    Number(match[3]) + Number(match[4]) / 60,
-  ]);
 }
 
 const ROUTINE_COLUMNS = ["activity", "hours", "likes", "avoids", "early", "close"];

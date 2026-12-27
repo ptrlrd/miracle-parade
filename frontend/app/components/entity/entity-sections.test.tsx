@@ -240,7 +240,23 @@ describe("sections of an entry page", () => {
       world.source = chest;
       const { sections } = await page({ ...fence, sources: { value: [{ type: "chest", label: { eng: `${chest} (Chance)` } }] } } as Partial<Entity>);
       expect(sections).toHaveLength(1);
-      expect(sections[0].body).toMatch(/The whole set comes from Hexia Starsea Voyage Surprise Chest \.$/);
+      expect(sections[0].body).toMatch(/^All 3 pieces are crafted; the recipe cards come from Hexia Starsea Voyage Surprise Chest \./);
+      expect(sections[0].body).not.toContain("whole set comes from");
+    });
+
+    it("makes one statement when only some pieces of a one-source set come as recipe cards", async () => {
+      world.source = "Starsea Call";
+      const { sections } = await page({ ...fence, sources: { value: [{ type: "starsea-call", label: { eng: "Starsea Call" } }] } } as Partial<Entity>);
+      expect(sections[0].body).toMatch(/^The whole set comes from Starsea Call \./);
+      expect(sections[0].body).not.toMatch(/crafted|pieces:/);
+    });
+
+    it("names the Neighbor who gives the recipe cards", async () => {
+      world.ways = Object.fromEntries(["furniture.1", "furniture.2", "furniture.3"].map((id) => [id, { type: "craft" }]));
+      world.source = "Gift from Isaki";
+      world.listed = { neighbor: [{ id: "neighbor.1", slug: "isaki", kind: "neighbor", name: { eng: "Isaki" }, lovedGifts: [], likedGifts: [] }] };
+      const { sections } = await page({ ...fence, sources: { value: [{ type: "neighbor", label: { eng: "Gift from Isaki" } }] } } as Partial<Entity>);
+      expect(sections[0].body).toMatch(/^All 3 pieces are crafted; the recipe cards come from Isaki \./);
     });
 
     it("shows the found count to a signed-in player", async () => {
@@ -595,6 +611,55 @@ describe("sections of an entry page", () => {
     expect(feast.lead).toBe("Miracle Feast Stew is a dish you can cook.");
     const card = await page({ ...recipe, id: "recipe.112519", name: { eng: "Inspo Card" } });
     expect(card.lead).toBe("Inspo Card is a crafting recipe.");
+  });
+
+  describe("a Neighbor page", () => {
+    const harpeno = {
+      id: "neighbor.1017", slug: "harpeno", kind: "neighbor", role: "neighbor", name: { eng: "Harpeno" },
+      birthday: { value: null }, unlock: { value: { eng: "Meet Harpeno on Patrol Crossing Islet." } },
+      lovedGifts: [{ id: "furniture.1829", kind: "furniture" }, { id: "recipe.2010068", kind: "recipe" }, { id: "forage.1", kind: "forage" }], likedGifts: [],
+      likedTags: { value: ["material:wood"] }, dislikedTags: { value: ["material:glass"] },
+    } as unknown as Partial<Entity>;
+    const charger = { id: "furniture.1829", slug: "ev-charging-station", kind: "furniture", name: { eng: "EV Charging Station" }, description: {}, sellPrice: { value: null } };
+    const stew = { id: "recipe.2010068", slug: "carapulcra-stew", kind: "recipe", name: { eng: "Carapulcra Stew" }, description: {}, extra: [row("Ingredients", "Meat Dish (Rare) + Grains")] };
+
+    const apple = { id: "forage.1", slug: "apple", kind: "forage", name: { eng: "Apple" }, description: {}, sellPrice: { value: null }, extra: [row("Grows on", "Apple Tree")] };
+
+    it("opens with the loved gifts and one line each on how to get them", async () => {
+      world.entities = [charger, stew, apple] as never;
+      world.listed = { shop: [{ id: "shop.1", slug: "glenn-s-goods", kind: "shop", name: { eng: "Glenn's Goods" }, stock: { table: "shops", prefix: "glenn" } }] };
+      world.tables = {
+        shops: tableOf(mention("shops", "Shops", "glenn-daily", "Glenn's Goods Daily: Furniture", [], [{ item: [{ ref: "furniture.1829", name: {} }], price: 230, currency: { eng: "Dough" } }])),
+      };
+      const { sections } = await page(harpeno);
+      expect(sections.map((section) => section.title)).toEqual(["Gift tastes", "How to meet"]);
+      expect(sections[0].body).toContain("EV Charging Station Glenn's Goods, 230 Dough");
+      expect(sections[0].body).toContain("Carapulcra Stew Cook: Meat Dish (Rare) + Grains");
+      expect(sections[0].body).toContain("Apple Found: Apple Tree");
+    });
+
+    it("has no gift section for a character without tastes", async () => {
+      const { sections } = await page({ ...harpeno, lovedGifts: [], likedTags: { value: [] }, dislikedTags: { value: [] } } as Partial<Entity>);
+      expect(sections.map((section) => section.title)).toEqual(["How to meet"]);
+    });
+  });
+
+  it("puts who would like a piece in one section and drops the plain Loved by list", async () => {
+    world.listed = {
+      neighbor: [
+        { id: "neighbor.1", slug: "fan", kind: "neighbor", catalogNo: 1, name: { eng: "Fan" }, lovedGifts: [{ id: "furniture.7" }], likedGifts: [], likedTags: { value: ["color:white"] }, dislikedTags: { value: ["material:metal"] } },
+        { id: "neighbor.2", slug: "critic", kind: "neighbor", catalogNo: 2, name: { eng: "Critic" }, lovedGifts: [], likedGifts: [], likedTags: { value: ["style:sporty"] }, dislikedTags: { value: ["material:metal"] } },
+        { id: "neighbor.3", slug: "torn", kind: "neighbor", catalogNo: 3, name: { eng: "Torn" }, lovedGifts: [], likedGifts: [], likedTags: { value: ["color:white"] }, dislikedTags: { value: ["material:metal"] } },
+      ],
+    };
+    world.backlinks = [{ relation: "lovedBy", entities: world.listed.neighbor.slice(0, 1) }];
+    const { sections } = await page({
+      id: "furniture.7", slug: "charger", kind: "furniture", name: { eng: "Charger" }, category: "decor", size: { value: null }, sellPrice: { value: null }, setTheme: { value: null },
+      colors: { value: ["color:white"] }, materials: { value: ["material:metal"] }, styles: { value: ["style:sporty"] },
+    } as unknown as Partial<Entity>);
+    expect(sections.map((section) => section.title)).toEqual(["Who would like it as a gift"]);
+    expect(sections[0].body).toMatch(/Loves it 1 Fan Dislikes it 1 Critic Dislikes: metal$/);
+    expect(sections[0].body).not.toContain("Torn");
   });
 
   it("leaves out the Details box when a character has neither facts nor a model", async () => {
