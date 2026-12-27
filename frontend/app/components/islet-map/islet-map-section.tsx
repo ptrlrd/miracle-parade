@@ -24,7 +24,7 @@ import {
   type MapSurface,
   type Neighbor,
 } from "@/types/game-data";
-import { IsletMapView, type MapView, type ShownLandmark, type ShownSpot, type TiltedView } from "./IsletMapView";
+import { IsletMapView, type MapView, type ShownLandmark, type ShownSpot, type SpokenWord, type TiltedView } from "./IsletMapView";
 import { MarkSpotsEntry } from "./MarkSpotsEntry";
 import { LandmarkBadge } from "./symbols";
 
@@ -66,16 +66,28 @@ const flat = (color: string) => (
 );
 
 const LINES = {
-  waterfall: { stroke: "var(--map-fall)", strokeWidth: 2.6, strokeLinecap: "round", strokeDasharray: "0.1 4" },
-  step: { stroke: "var(--map-cliff)", strokeWidth: 2.4 },
+  waterfall: { d: "M0 9H28", stroke: "var(--map-fall)", strokeWidth: 2.6, strokeLinecap: "round", strokeDasharray: "0.1 4" },
+  step: { d: "M0 9H28", stroke: "var(--map-cliff)", strokeWidth: 2.4 },
+  wall: { d: "M0 10H28", stroke: "var(--map-wall)", strokeWidth: 9 },
+  stripes: { d: "M3.5 0V18M10.5 0V18M17.5 0V18M24.5 0V18", stroke: "var(--map-fall)", strokeWidth: 3.5, strokeOpacity: 0.55 },
 } as const;
 
 function lineSwatch(line: keyof typeof LINES, ground: string) {
   return (
     <Swatch>
       <rect width="28" height="18" fill={`var(--map-${ground})`} />
-      <path d="M0 9H28" fill="none" {...LINES[line]} />
+      <path fill="none" {...LINES[line]} />
     </Swatch>
+  );
+}
+
+function byView(map: IsletMap, flatMark: ReactNode, tiltedMark: ReactNode) {
+  if (!map.tilted) return flatMark;
+  return (
+    <>
+      <span className={ONLY_IN.flat}>{flatMark}</span>
+      <span className={ONLY_IN.tilted}>{tiltedMark}</span>
+    </>
   );
 }
 
@@ -96,20 +108,25 @@ function ramp(levels: number) {
   );
 }
 
+function spokenWord(key: string, say: Say, locale: Locale): SpokenWord {
+  const voice = say(`isletMap.${key}`);
+  return {
+    text: voice.t(`isletMap.${key}` as "isletMap.legend.title"),
+    lang: voice.locale === locale ? undefined : HTML_LANG[voice.locale],
+  };
+}
+
 function Legend({ map, crops, say, locale }: {
   map: IsletMap;
   crops: readonly Entity[];
   say: Say;
   locale: Locale;
 }) {
-  const word = (key: string) => {
-    const voice = say(`isletMap.${key}`);
-    return { text: voice.t(`isletMap.${key}` as "isletMap.legend.title"), lang: voice.locale === locale ? undefined : HTML_LANG[voice.locale] };
-  };
+  const word = (key: string) => spokenWord(key, say, locale);
   const entries: { key: string; mark: ReactNode; text: string; lang?: string; count?: number }[] = [];
   if (map.levels > 1) {
     entries.push({ key: "ground", mark: ramp(map.levels), ...word("legend.ground") });
-    entries.push({ key: "step", mark: lineSwatch("step", "land-1"), ...word("legend.step") });
+    entries.push({ key: "step", mark: byView(map, lineSwatch("step", "land-1"), lineSwatch("wall", "land-1")), ...word("legend.step") });
   }
   for (const floor of MAP_FLOORS) {
     if (map.floors.includes(floor)) entries.push({ key: floor, mark: flat(floor), ...word(`legend.${floor}`) });
@@ -119,7 +136,10 @@ function Legend({ map, crops, say, locale }: {
   }
   for (const feature of MAP_FEATURES) {
     if (!map.features.includes(feature)) continue;
-    const mark = feature === "waterfall" ? lineSwatch("waterfall", "water") : flat("rim");
+    const mark =
+      feature === "waterfall"
+        ? byView(map, lineSwatch("waterfall", "water"), lineSwatch("stripes", "water"))
+        : flat("rim");
     entries.push({ key: feature, mark, ...word(`legend.${feature}`) });
   }
   const amount = (type: LandmarkType, id?: string) =>
@@ -305,13 +325,14 @@ export function isletMapSection({
       },
       words: {
         alt: named("altTilted"),
-        title: plain("view.title"),
-        tilted: plain("view.tilted"),
-        flat: plain("view.flat"),
-        behind: plain("behind"),
+        title: spokenWord("view.title", say, locale),
+        tilted: spokenWord("view.tilted", say, locale),
+        flat: spokenWord("view.flat", say, locale),
+        behind: spokenWord("behind", say, locale),
       },
     };
   const flatIsRight = confirmed && degrees !== 0;
+  const mayBeTurned = spokenWord("mayBeTurned", say, locale);
   return {
     title: named("title"),
     jump: plain("jump"),
@@ -340,17 +361,20 @@ export function isletMapSection({
           spots={open}
           helpSpots={inHelp}
           steps={steps}
+          caption={
+            (!confirmed || (tilted && flatIsRight)) && (
+              <p
+                lang={mayBeTurned.lang}
+                className={cn("mt-2 max-w-measure text-fine text-muted", flatIsRight && ONLY_IN.tilted)}
+              >
+                {mayBeTurned.text}
+              </p>
+            )
+          }
           below={
-            <>
-              {(!confirmed || (tilted && flatIsRight)) && (
-                <p className={cn("mt-2 max-w-measure text-fine text-muted", flatIsRight && ONLY_IN.tilted)}>
-                  {plain("mayBeTurned")}
-                </p>
-              )}
-              <PageMessages names={["isletMap"]}>
-                <MarkSpotsEntry islet={entity.id} />
-              </PageMessages>
-            </>
+            <PageMessages names={["isletMap"]}>
+              <MarkSpotsEntry islet={entity.id} />
+            </PageMessages>
           }
           legend={<Legend map={map} crops={crops} say={say} locale={locale} />}
         />

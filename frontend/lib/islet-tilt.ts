@@ -69,9 +69,7 @@ export function badgeHeads(shape: TiltedShape, places: readonly TiltedPlace[]): 
   }));
 }
 
-export function headOf(place: TiltedPlace, height: number): Share {
-  return { left: place.at.left, top: place.at.top - riseOf(SPOT_RISE, place) / height };
-}
+export const spotRise = (place: TiltedPlace) => riseOf(SPOT_RISE, place);
 
 export function headRoom(shape: TiltedShape, spots: readonly TiltedPlace[], badges: readonly TiltedPlace[]): number {
   const { height } = narrowBox(shape);

@@ -212,6 +212,7 @@
   --map-field: color-mix(in srgb, var(--art-sun) 52%, var(--tile-yellow));
   --map-rim: color-mix(in srgb, var(--art-clay) 62%, var(--sheet));
   --map-cliff: color-mix(in srgb, var(--gallery-text) 88%, var(--sheet-ink));
+  --map-wall: color-mix(in srgb, var(--art-stone) 28%, var(--art-line));
   --map-fall: var(--snow);
 
   --mask-hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80V46C150 8 330 6 520 30S900 66 1110 34 1360 14 1440 28V80Z'/%3E%3C/svg%3E");
@@ -328,6 +329,7 @@
   --map-field: color-mix(in srgb, var(--art-amber) 74%, var(--planet-shade));
   --map-rim: color-mix(in srgb, var(--art-clay) 52%, var(--scrim));
   --map-cliff: color-mix(in srgb, var(--scrim) 86%, var(--planet-shade));
+  --map-wall: var(--art-ink);
   --map-fall: var(--art-sky);
 }
 

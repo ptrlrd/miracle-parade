@@ -22,7 +22,7 @@ export function Segmented<T extends string>({
   disabled,
   className,
 }: {
-  legend: string;
+  legend: ReactNode;
   name?: string;
   options: readonly SegmentOption<T>[];
   value: T;

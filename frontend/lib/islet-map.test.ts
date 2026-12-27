@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  besidePuzzles,
   isInside,
   moved,
   orderedSpots,
@@ -154,30 +153,6 @@ describe("the order of spots on a tilted map", () => {
     const spots = [marker("star", -5, 5), marker("star", 5, 4)];
     expect(orderedSpots(orchard, 0, spots)).toEqual(spots);
     expect(orderedSpots(orchard, 0, spots, ({ x }) => ({ left: 0, top: -x }))).toEqual([spots[1], spots[0]]);
-  });
-});
-
-describe("spots that wait for the puzzle help", () => {
-  const spot = (id: string, type: IsletMarker["type"], left: number, top = 0.5) => ({ id, type, at: { left, top } });
-  const pixels = (a: { at: { left: number; top: number } }, b: { at: { left: number; top: number } }) =>
-    Math.hypot((a.at.left - b.at.left) * 360, (a.at.top - b.at.top) * 390);
-
-  it("moves a covered star off its puzzle spot, away from the middle, and leaves the puzzle spot in place", () => {
-    const puzzles = [spot("p1", "puzzle", 0.42), spot("p2", "puzzle", 0.6)];
-    const out = besidePuzzles([spot("s1", "star", 0.42, 0.51), spot("s2", "star", 0.6, 0.49), ...puzzles], 360, 390);
-    expect(out.slice(2)).toEqual(puzzles);
-    expect(out[0].at.left).toBeLessThan(0.42);
-    expect(out[1].at.left).toBeGreaterThan(0.6);
-    for (let a = 0; a < out.length; a += 1) {
-      for (let b = a + 1; b < out.length; b += 1) expect(pixels(out[a], out[b])).toBeGreaterThan(33.9);
-    }
-  });
-
-  it("turns toward the middle when the star would leave the map, and never moves one with room", () => {
-    const edge = besidePuzzles([spot("s1", "star", 0.02), spot("p1", "puzzle", 0.02)], 360, 390);
-    expect(edge[0].at.left).toBeGreaterThan(0.1);
-    const roomy = [spot("s1", "star", 0.2), spot("p1", "puzzle", 0.8)];
-    expect(besidePuzzles(roomy, 360, 390)).toEqual(roomy);
   });
 });
 

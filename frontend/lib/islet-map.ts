@@ -10,7 +10,6 @@ const SPREAD_PASSES = 80;
 const TOUCHING = 0.01;
 const TARGET_SPILL = 16;
 const APART = 0;
-const PUZZLE_CLEARANCE = 34;
 
 export type MapSize = Pick<IsletMap, "size">;
 export type MapGround = Pick<IsletMap, "size" | "world" | "pixelsPerUnit">;
@@ -153,27 +152,6 @@ function clampedTo(rect: Rect, width: number): Rect {
 
 export function needsHelp({ type, spoiler }: Pick<IsletMarker, "type" | "spoiler">): boolean {
   return type === "puzzle" || spoiler === true;
-}
-
-export function besidePuzzles<S extends Pick<IsletMarker, "type"> & { at: Share }>(
-  spots: readonly S[],
-  width: number,
-  height: number,
-): S[] {
-  const puzzles = spots.filter(({ type }) => type === "puzzle");
-  return spots.map((spot) => {
-    if (spot.type === "puzzle") return spot;
-    const covered = puzzles.find(
-      ({ at }) =>
-        Math.hypot((at.left - spot.at.left) * width, (at.top - spot.at.top) * height) < PUZZLE_CLEARANCE,
-    );
-    if (!covered) return spot;
-    const shift = PUZZLE_CLEARANCE / width;
-    const { left, top } = covered.at;
-    const outward = left < 0.5 ? left - shift : left + shift;
-    const inward = left < 0.5 ? left + shift : left - shift;
-    return { ...spot, at: { left: outward < 0 || outward > 1 ? inward : outward, top } };
-  });
 }
 
 export function spotTargets(

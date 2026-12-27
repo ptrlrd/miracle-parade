@@ -31,17 +31,25 @@ function render(spots: ShownSpot[], helpSpots: ShownSpot[], tilted?: TiltedView)
       spots={spots}
       helpSpots={helpSpots}
       steps={null}
-      below={null}
+      caption={<p>May be turned</p>}
+      below={<p>Mark spots</p>}
       legend={null}
     />,
   );
 }
 
 const onMap = (page: string) =>
-  [...page.matchAll(/aria-label="([^"]*)"[^>]*data-spot="[^"]*"[^>]*style="left:([\d.]+)%/g)].map(([, label, left]) => [
+  [
+    ...page.matchAll(
+      /aria-label="([^"]*)"[^>]*data-spot="[^"]*"[^>]*style="left:([\d.]+)%;top:([\d.]+)%;margin-left:([-\d.]+)(?:px)?;margin-top:([-\d.]+)/g,
+    ),
+  ].map(([, label, left, top, x, y]) => ({
     label,
-    (Number(left) / 100) * WIDTH,
-  ]);
+    place: [(Number(left) / 100) * WIDTH, (Number(top) / 100) * WIDTH],
+    head: { x: Number(x), y: Number(y) },
+  }));
+const placesOf = (page: string) => onMap(page).map(({ label, place }) => [label, place[0]]);
+const reach = ({ head }: { head: { x: number; y: number } }) => Math.hypot(head.x, head.y);
 
 describe("spots that give the puzzle away", () => {
   const plain = spot("a", "star", 0.2);
@@ -53,28 +61,35 @@ describe("spots that give the puzzle away", () => {
 
   it("are not on the map, spoken or numbered while the help is closed", () => {
     const page = render([plain], inHelp);
-    expect(onMap(page)).toEqual([["star a", 80]]);
+    expect(placesOf(page)).toEqual([["star a", 80]]);
     expect(page.replace(/<details.*<\/details>/, "")).not.toMatch(/star b|puzzle c|spot-b|spot-c|More spots/);
   });
 
   it("join the map, numbered on, with the star clear of the puzzle spot, once the help is open", () => {
     help.open = true;
     const page = render([plain], inHelp);
-    expect(onMap(page)).toEqual([
+    expect(placesOf(page)).toEqual([
       ["1. star a", 80],
-      ["2. star b", 234],
+      ["2. star b", 200],
       ["3. puzzle c", 200],
     ]);
+    expect(onMap(page).map((pin) => reach(pin) > 30)).toEqual([false, true, false]);
+    expect(page.match(/data-stalk="seen"/g)).toHaveLength(1);
     expect(page).toContain("More spots");
   });
 
-  it("leave a star that hides nothing exactly where it was, even on a puzzle spot", () => {
-    const near = spot("d", "star", 0.5);
+  it("move aside, on a stalk, for a star that was already shown on the same place", () => {
     help.open = true;
-    expect(onMap(render([near], [spot("c", "puzzle", 0.5)]))).toEqual([
-      ["1. star d", 200],
-      ["2. puzzle c", 200],
-    ]);
+    const [star, puzzle] = onMap(render([spot("d", "star", 0.5)], [spot("c", "puzzle", 0.5)]));
+    expect(reach(star)).toBe(0);
+    expect(puzzle.place).toEqual([200, 200]);
+    expect(reach(puzzle)).toBeGreaterThan(36);
+  });
+});
+
+describe("the map picture", () => {
+  it("keeps the pins hidden, with nothing moving, until the picture has loaded", () => {
+    expect(render([spot("a", "star", 0.5)], [])).toMatch(/<div class="absolute inset-0 invisible"><a [^>]*data-spot="a"/);
   });
 });
 
@@ -86,7 +101,13 @@ describe("the tilted map", () => {
     art: { light: "/tilted.webp", dark: "/tilted-dark.webp" },
     art2x: { light: "/tilted-2x.webp", dark: "/tilted-dark-2x.webp" },
     dots: { size: 0, at: [] },
-    words: { alt: "Angled", title: "Map view", tilted: "Tilted", flat: "Top-down", behind: "Dashed means behind" },
+    words: {
+      alt: "Angled",
+      title: { text: "Map view", lang: "en" },
+      tilted: { text: "Tilted", lang: "en" },
+      flat: { text: "Von oben" },
+      behind: { text: "Dashed means behind", lang: "en" },
+    },
   };
   const placed = (id: string, type: ShownSpot["type"], behind: boolean, spoiler = false): ShownSpot => ({
     ...spot(id, type, 0.1, spoiler),
@@ -110,6 +131,14 @@ describe("the tilted map", () => {
     expect(render([spot("a", "star", 0.5)], [])).not.toContain('type="radio"');
   });
 
+  it("marks words that fall back to English, and only those", () => {
+    const page = render([placed("a", "star", true)], [], tilted);
+    expect(page).toContain('<span lang="en">Map view</span></legend>');
+    expect(page).toContain('<span lang="en">Tilted</span>');
+    expect(page).toContain('<span class="break-keep">Von oben</span>');
+    expect(page).toContain('<span lang="en">Dashed means behind</span>');
+  });
+
   it("stands a pin above its place and marks one behind higher ground with a longer dashed stalk", () => {
     const seen = render([placed("a", "star", false)], [], tilted);
     expect(pins(seen)).toEqual([["a", 50, 50, 0, -32]]);
@@ -129,7 +158,7 @@ describe("the tilted map", () => {
     expect(open.match(/data-stalk=/g)).toHaveLength(2);
     const [star, puzzle] = pins(open) as [string, number, number, number, number][];
     expect(star.slice(0, 3)).toEqual(["b", 50, 50]);
-    expect(Math.abs(star[3])).toBe(34);
+    expect(Math.hypot(star[3], star[4] + 32)).toBeGreaterThan(36);
     expect(puzzle).toEqual(["c", 50, 50, 0, -32]);
   });
 });

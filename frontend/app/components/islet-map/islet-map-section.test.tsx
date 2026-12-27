@@ -1,0 +1,75 @@
+import type { ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import type { Voices } from "@/i18n/voices";
+import type { Islet, IsletMap } from "@/types/game-data";
+
+vi.mock("@/i18n/navigation", () => ({ Link: () => null, useRouter: () => ({}), usePathname: () => "/" }));
+vi.mock("@/app/components/shell/PageMessages", () => ({ PageMessages: () => null }));
+vi.mock("./MarkSpotsEntry", () => ({ MarkSpotsEntry: () => null }));
+
+import { isletMapSection } from "./islet-map-section";
+
+const say = ((key: string) => ({ t: () => key, locale: "eng" })) as unknown as Voices["say"];
+const art = { light: "a.webp", dark: "b.webp" };
+const map = {
+  art,
+  size: { w: 100, h: 100 },
+  world: { minX: 0, maxX: 10, minZ: 0, maxZ: 10 },
+  pixelsPerUnit: 10,
+  surfaces: ["ground", "water"],
+  floors: [],
+  levels: 2,
+  features: ["waterfall"],
+  landmarks: [],
+} as unknown as IsletMap;
+const tilted: IsletMap["tilted"] = {
+  art,
+  art2x: art,
+  size: { w: 100, h: 100 },
+  left: { x: 0.1, z: 0, at: 0 },
+  top: { x: 0, y: -0.1, z: -0.1, at: 1 },
+  sight: { x: 0, z: -1 },
+  ground: { cell: 1, minX: 0, minZ: 0, heights: [0], rows: ["10a"] },
+};
+
+function page(shown: IsletMap): string {
+  const section = isletMapSection({
+    entity: { id: "islet.sample", map: shown, spots: [] } as unknown as Islet,
+    name: () => "Sample",
+    neighbor: null,
+    crops: [],
+    steps: null,
+    say,
+    locale: "jpn",
+  });
+  return renderToStaticMarkup(section?.body as ReactElement);
+}
+
+const swatches = (html: string, hiddenIn: string) =>
+  [...html.matchAll(new RegExp(`data-map-view=${hiddenIn}\\]_&amp;\\]:hidden"><svg.*?</svg>`, "g"))].map(([part]) =>
+    [...part.matchAll(/var\(--map-([\w-]+)\)/g)].map(([, token]) => token),
+  );
+
+describe("the islet map legend", () => {
+  it("shows a step and a waterfall the way the chosen view draws them", () => {
+    const html = page({ ...map, tilted });
+    expect(swatches(html, "flat")).toEqual([["land-1", "wall"], ["water", "fall"]]);
+    expect(swatches(html, "tilted")).toEqual([["land-1", "cliff"], ["water", "fall"]]);
+  });
+
+  it("shows only the top-down swatches when there is no tilted map", () => {
+    expect(page(map)).toContain("--map-cliff");
+    expect(page(map)).not.toMatch(/--map-wall|data-map-view=tilted/);
+  });
+});
+
+describe("words that are not translated yet", () => {
+  it("are marked as English in the switch and the captions", () => {
+    const html = page({ ...map, tilted });
+    for (const key of ["view.title", "view.tilted", "view.flat"]) {
+      expect(html).toContain(`<span lang="en">isletMap.${key}</span>`);
+    }
+    expect(html).toMatch(/<p lang="en"[^>]*>isletMap\.mayBeTurned<\/p>/);
+  });
+});
