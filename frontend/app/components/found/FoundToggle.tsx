@@ -120,15 +120,39 @@ export function FoundCount({ ids, className }: { ids: readonly string[]; classNa
 
 const PIECE_KINDS: readonly EntityKind[] = ["furniture"];
 
-export function FoundPieces({ ids, className }: { ids: readonly string[]; className?: string }) {
-  const t = useTranslations("plate");
+export function useFoundPieces(ids: readonly string[]): { found: number; total: number; complete: boolean } | null {
   const signedIn = useCanTrack();
   const marked = useFoundTally(PIECE_KINDS);
   const found = useFoundAmong(ids);
-  if (!signedIn || marked === 0 || ids.length === 0) return null;
+  const total = ids.length;
+  if (!signedIn || marked === 0 || total === 0) return null;
+  return { found, total, complete: found === total };
+}
+
+export function SetComplete({
+  ids,
+  size = "md",
+  className,
+}: {
+  ids: readonly string[];
+  size?: "sm" | "md";
+  className?: string;
+}) {
+  const t = useTranslations("plate");
+  if (!useFoundPieces(ids)?.complete) return null;
   return (
-    <span data-found-pieces className={cn("tabular-nums", className)}>
-      {t("foundPieces", { found, total: ids.length })}
+    <span
+      data-set-complete
+      role="img"
+      aria-label={t("setComplete")}
+      title={t("setComplete")}
+      className={cn(
+        "inline-flex items-center justify-center bg-action text-action-ink",
+        size === "sm" ? "size-5 rounded-tag" : "size-7 rounded-ctl border-2 border-lantern",
+        className,
+      )}
+    >
+      <Tick className="size-3.5" />
     </span>
   );
 }

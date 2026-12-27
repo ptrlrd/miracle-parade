@@ -1,7 +1,8 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
-import { FoundPieces } from "@/app/components/found";
+import { SetComplete, useFoundPieces } from "@/app/components/found";
 import { EntryCard } from "@/app/components/ui/EntryCard";
 import { SceneArt } from "@/app/components/ui/SceneArt";
 import { BrowseValueView } from "./BrowseValueView";
@@ -10,6 +11,25 @@ import type { BrowseCard } from "./types";
 
 const FIRST_ROWS = 4;
 const CARD_SIZES = "(min-width: 80rem) 19rem, (min-width: 64rem) 31vw, 48vw";
+
+const NO_PIECES: string[] = [];
+
+function PieceCount({ item }: { item: BrowseCard }) {
+  const t = useTranslations("plate");
+  const pieces = useFoundPieces(item.pieceIds ?? NO_PIECES);
+  return (
+    <span className="flex flex-wrap gap-x-2 tabular-nums">
+      <span className={pieces ? "max-sm:hidden" : undefined}>
+        <BrowseValueView value={item.fields.count} variant="plate" />
+      </span>
+      {pieces && (
+        <span data-found-pieces className="font-extrabold text-ink">
+          {t("foundPieces", { found: pieces.found, total: pieces.total })}
+        </span>
+      )}
+    </span>
+  );
+}
 
 export function SceneCard({
   item,
@@ -28,18 +48,16 @@ export function SceneCard({
       tone="furniture"
       linkProps={{ ...handlers, "data-browse-main": "" }}
       hero={
-        item.scene ? (
-          <SceneArt scene={item.scene} sizes={CARD_SIZES} eager={eager} />
-        ) : (
-          <SpecimenArt source={item.art} eager={eager} className="h-[82%]" />
-        )
+        <>
+          {item.scene ? (
+            <SceneArt scene={item.scene} sizes={CARD_SIZES} eager={eager} />
+          ) : (
+            <SpecimenArt source={item.art} eager={eager} className="h-[82%]" />
+          )}
+          <SetComplete ids={item.pieceIds ?? NO_PIECES} className="absolute top-2 right-2 ring-2 ring-panel" />
+        </>
       }
-      meta={
-        <span className="flex flex-col tabular-nums sm:flex-row sm:flex-wrap sm:gap-x-2">
-          <BrowseValueView value={item.fields.count} variant="plate" />
-          <FoundPieces ids={item.pieceIds ?? []} className="font-extrabold text-ink" />
-        </span>
-      }
+      meta={<PieceCount item={item} />}
       className="[&_.entry-card-hero]:aspect-[2/1] max-sm:[&_.entry-card-body]:p-2.5 max-sm:[&_.entry-card-title]:text-lead max-sm:[&_.entry-card-title]:leading-tight"
     />
   );

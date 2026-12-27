@@ -34,7 +34,7 @@ import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
 import { BannerArt } from "@/app/components/ui/BannerArt";
 import { SceneArt } from "@/app/components/ui/SceneArt";
 import { SetTryOn } from "./SetTryOn";
-import { FoundCount, FoundToggle } from "@/app/components/found";
+import { FoundCount, FoundToggle, SetComplete } from "@/app/components/found";
 import { MyPlanetToggle } from "@/app/components/planet/MyPlanetToggle";
 import { FieldValue, InEnglish, LeafHeading, Markdown, Rarity, SECTION_CLASS, Tag, type LeafTone } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
@@ -1907,8 +1907,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   {
                     label: t("plate.found"),
                     value: (
-                      <span className="tabular-nums">
-                        <FoundCount ids={pieces.map((piece) => piece.id)} /> / {format.number(pieces.length)}
+                      <span className="inline-flex items-center gap-x-2">
+                        <span className="tabular-nums">
+                          <FoundCount ids={pieces.map((piece) => piece.id)} /> / {format.number(pieces.length)}
+                        </span>
+                        {entity.kind === "furniture-set" && (
+                          <SetComplete ids={pieces.map((piece) => piece.id)} size="sm" />
+                        )}
                       </span>
                     ),
                   },
