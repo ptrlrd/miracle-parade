@@ -9,7 +9,17 @@ import { typedAmount } from "@/lib/recipe-finder";
 export const ROUND =
   "inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-55";
 
-export function Stepper({ name, value, onChange }: { name: string; value: number; onChange: (value: number) => void }) {
+export function Stepper({
+  name,
+  value,
+  onChange,
+  onOver,
+}: {
+  name: string;
+  value: number;
+  onChange: (value: number) => void;
+  onOver?: (over: boolean) => void;
+}) {
   const t = useTranslations("cookList");
   const [draft, setDraft] = useState<string | null>(null);
   return (
@@ -18,7 +28,10 @@ export function Stepper({ name, value, onChange }: { name: string; value: number
         type="button"
         aria-label={t("servingsLess", { name })}
         disabled={value <= 1}
-        onClick={() => onChange(value - 1)}
+        onClick={() => {
+          onOver?.(false);
+          onChange(value - 1);
+        }}
         className={ROUND}
       >
         <Minus aria-hidden className="size-4" strokeWidth={3} />
@@ -35,6 +48,7 @@ export function Stepper({ name, value, onChange }: { name: string; value: number
         onChange={(event) => {
           const typed = typedAmount(event.target.value, MAX_SERVINGS);
           setDraft(typed.text);
+          onOver?.(Number(event.target.value.replace(/\D/g, "")) > MAX_SERVINGS);
           if (typed.amount !== null) onChange(typed.amount);
         }}
         onBlur={() => setDraft(null)}
