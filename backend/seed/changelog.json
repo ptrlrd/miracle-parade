@@ -6,6 +6,13 @@
       {
         "date": "2026-12-26",
         "title": {
+          "eng": "Islet maps mark where to look for Wandering Stars, with a hint for each one and more puzzle help; the spots are not confirmed yet"
+        },
+        "href": "/islets/evenbuzz-islet#map"
+      },
+      {
+        "date": "2026-12-26",
+        "title": {
           "eng": "Daily task lists link each task to the page that helps with it and say how to show something off, the Bazaar Jelly and Hat-Trick Magic Ticket pages list where to earn them, Miracle Feast pages list the dishes that can turn into each one, and Vignettes show what their pieces cost"
         },
         "href": "/dailies#show-off"
