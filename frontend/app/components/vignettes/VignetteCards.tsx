@@ -2,7 +2,11 @@ import type { ReactNode } from "react";
 import { Armchair, Star, X } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { EntryCard, EntryPicture, EntryTag } from "@/app/components/ui/EntryCard";
+import { DoughAmount } from "@/app/components/entity/DoughAmount";
+import { Spoken } from "@/app/components/entity/Spoken";
 import { Link } from "@/i18n/navigation";
+import type { Voice } from "@/i18n/voices";
+import { costKey, vignetteCost, type PieceWay, type VignetteCost } from "@/lib/vignette-cost";
 import {
   compositeIcons,
   pieceCount,
@@ -14,6 +18,18 @@ import {
 } from "@/lib/vignettes";
 
 type Say = Awaited<ReturnType<typeof getTranslations<"vignettes">>>;
+type Voices = (...keys: string[]) => Voice;
+export type WayWords = (way: Exclude<PieceWay, { type: "dough" }>) => string;
+
+function CostWords({ cost, voices }: { cost: VignetteCost; voices: Voices }) {
+  const key = `vignettes.${costKey(cost)}` as const;
+  const voice = voices(key);
+  return (
+    <Spoken locale={voice.locale}>
+      {voice.t(key, { total: voice.format.number(cost.dough), crafted: cost.crafted, other: cost.other })}
+    </Spoken>
+  );
+}
 
 function Stars({ count, say }: { count: number | null; say: Say }) {
   if (count === null) return null;
@@ -26,7 +42,7 @@ function Stars({ count, say }: { count: number | null; say: Say }) {
   );
 }
 
-function ItemList({ items }: { items: TileItem[] }) {
+function ItemList({ items, words }: { items: TileItem[]; words?: WayWords }) {
   return (
     <ul className="flex flex-col gap-1.5">
       {items.map((item, n) => (
@@ -43,6 +59,11 @@ function ItemList({ items }: { items: TileItem[] }) {
             <span className="min-w-0 [overflow-wrap:anywhere]">{item.name}</span>
           )}
           {item.qty !== undefined && <span className="text-muted tabular-nums">×{item.qty}</span>}
+          {words && item.way && (
+            <span className="ms-auto max-w-[45%] flex-none ps-2 text-right text-small font-bold text-balance">
+              {item.way.type === "dough" ? <DoughAmount amount={item.way.each * (item.qty ?? 1)} /> : words(item.way)}
+            </span>
+          )}
         </li>
       ))}
     </ul>
@@ -68,13 +89,48 @@ function Lines({ lines }: { lines: string[] }) {
   );
 }
 
-function Details({ tile, labels, say }: { tile: VignetteTile; labels: Partial<FieldLabels>; say: Say }) {
+function Details({
+  tile,
+  labels,
+  say,
+  voices,
+  words,
+}: {
+  tile: VignetteTile;
+  labels: Partial<FieldLabels>;
+  say: Say;
+  voices: Voices;
+  words: WayWords;
+}) {
+  const cost = vignetteCost(tile.items);
+  const named = voices("vignettes.costNamed");
   return (
     <dl className="flex flex-col gap-4">
       {tile.size && <Fact label={labels.size ?? say("size")}>{vignetteSize(tile)}</Fact>}
+      {(cost || tile.rewards.length > 0) && (
+        <div className="grid gap-4 min-[22.5rem]:grid-cols-2">
+          {cost && (
+            <Fact label={say("cost")}>
+              <span className="font-bold">
+                <CostWords cost={cost} voices={voices} />
+              </span>
+              {tile.needs.length > 0 && (
+                <span className="mt-0.5 block text-fine text-muted">
+                  <Spoken locale={named.locale}>{named.t("vignettes.costNamed")}</Spoken>
+                </span>
+              )}
+            </Fact>
+          )}
+          {tile.rewards.length > 0 && (
+            <Fact label={labels.reward ?? say("reward")}>
+              <ItemList items={tile.rewards} />
+            </Fact>
+          )}
+        </div>
+      )}
       {tile.items.length > 0 && (
         <Fact label={labels.items ?? say("items")}>
-          <ItemList items={tile.items} />
+          <ItemList items={tile.items} words={words} />
         </Fact>
       )}
       {tile.needs.length > 0 && (
@@ -95,11 +151,6 @@ function Details({ tile, labels, say }: { tile: VignetteTile; labels: Partial<Fi
       {tile.attracts.length > 0 && (
         <Fact label={labels.attracts ?? say("attracts")}>
           <ItemList items={tile.attracts} />
-        </Fact>
-      )}
-      {tile.rewards.length > 0 && (
-        <Fact label={labels.reward ?? say("reward")}>
-          <ItemList items={tile.rewards} />
         </Fact>
       )}
     </dl>
@@ -125,11 +176,15 @@ function Detail({
   groupTitle,
   labels,
   say,
+  voices,
+  words,
 }: {
   tile: VignetteTile;
   groupTitle: string;
   labels: Partial<FieldLabels>;
   say: Say;
+  voices: Voices;
+  words: WayWords;
 }) {
   const cardId = `card-${tile.id}`;
   return (
@@ -168,7 +223,7 @@ function Detail({
               <EntryPicture src={tile.image} />
             </div>
           )}
-          <Details tile={tile} labels={labels} say={say} />
+          <Details tile={tile} labels={labels} say={say} voices={voices} words={words} />
         </div>
       </div>
     </section>
@@ -178,9 +233,13 @@ function Detail({
 export async function VignetteCards({
   groups,
   labels,
+  voices,
+  words,
 }: {
   groups: VignetteGroup[];
   labels: Partial<FieldLabels>;
+  voices: Voices;
+  words: WayWords;
 }) {
   const say = await getTranslations("vignettes");
   return (
@@ -199,6 +258,7 @@ export async function VignetteCards({
           <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
             {group.tiles.map((tile) => {
               const pieces = pieceCount(tile);
+              const cost = vignetteCost(tile.items);
               const facts = [
                 tile.size ? vignetteSize(tile) : null,
                 pieces > 0 ? say("pieces", { count: pieces }) : null,
@@ -216,7 +276,13 @@ export async function VignetteCards({
                         <Stars count={tile.stars} say={say} />
                       </>
                     }
-                    meta={facts.join(" · ")}
+                    meta={
+                      <>
+                        {facts.join(" · ")}
+                        {facts.length > 0 && cost && " · "}
+                        {cost && <CostWords cost={cost} voices={voices} />}
+                      </>
+                    }
                     hero={<Hero tile={tile} />}
                     tone="furniture"
                     phone="row"
@@ -229,7 +295,7 @@ export async function VignetteCards({
       ))}
       {groups.flatMap((group) =>
         group.tiles.map((tile) => (
-          <Detail key={tile.id} tile={tile} groupTitle={group.title} labels={labels} say={say} />
+          <Detail key={tile.id} tile={tile} groupTitle={group.title} labels={labels} say={say} voices={voices} words={words} />
         )),
       )}
     </>

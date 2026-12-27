@@ -6,17 +6,22 @@ import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { withMessages } from "@/app/components/shell/withMessages";
 import { DetailKeys } from "@/app/components/vignettes/DetailKeys";
 import { StarFilter } from "@/app/components/vignettes/StarFilter";
-import { VignetteCards } from "@/app/components/vignettes/VignetteCards";
+import { VignetteCards, type WayWords } from "@/app/components/vignettes/VignetteCards";
+import { Spoken } from "@/app/components/entity/Spoken";
 import { JumpRow } from "@/app/components/ui/JumpRow";
 import { LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { voices } from "@/i18n/voices";
 import { listEntities } from "@/lib/api";
 import { getDataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
+import { listingsFromTable, SHOP_TABLE } from "@/lib/shop-listing";
+import { pieceWay } from "@/lib/vignette-cost";
 import {
   fieldLabels,
+  groupTotals,
   shapeVignettes,
   skillLevels,
   VIGNETTES_TABLE,
@@ -54,16 +59,31 @@ function Rewards({ items }: { items: TileItem[] }) {
 }
 
 async function VignettesPage() {
-  const [locale, t, table] = await Promise.all([
+  const [locale, t, table, shops] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
     getDataTable(VIGNETTES_TABLE),
+    getDataTable(SHOP_TABLE).catch(() => null),
   ]);
   const kinds = table ? wantedKinds(table).filter((kind): kind is EntityKind => (ENTITY_KINDS as readonly string[]).includes(kind)) : [];
   const lists = await Promise.all(kinds.map((kind) => listEntities(kind)));
   const byId = new Map<string, Entity>(lists.flat().map((entity) => [entity.id, entity]));
   const lookup = (id: string) => byId.get(id);
-  const groups = table ? shapeVignettes(table, locale, lookup) : [];
+  const listings = listingsFromTable(shops, locale);
+  const groups = table
+    ? shapeVignettes(table, locale, lookup, (entity) => pieceWay(entity, listings.get(entity.id) ?? [], locale))
+    : [];
+  const { say } = await voices(locale);
+  const totals = groupTotals(groups);
+  const total = say("vignettes.totals");
+  const words: WayWords = (way) => {
+    if (way.type === "craft") return t("detail.craft");
+    if (!way.short) return way.label;
+    if (!("neighbor" in way.short)) return t(`detail.sourceShort.${way.short.key}`);
+    const { key, neighbor } = way.short;
+    const giver = lists.flat().find((each) => each.kind === "neighbor" && each.name.eng === neighbor);
+    return t(`detail.sourceShort.${key}`, { name: giver ? localize(giver.name, locale) : neighbor });
+  };
   const levels = table ? skillLevels(table, locale, lookup) : [];
   const labels = table ? fieldLabels(table, locale) : {};
   const skillTitle = table?.sections.find((section) => section.id === "decorating-skill")?.title;
@@ -95,6 +115,13 @@ async function VignettesPage() {
           <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("vignettes.unavailable")}</p>
         ) : (
           <>
+            {totals.footprints > 0 && (
+              <p className="max-w-measure font-bold">
+                <Spoken locale={total.locale}>
+                  {total.t("vignettes.totals", { count: totals.count, total: total.format.number(totals.footprints) })}
+                </Spoken>
+              </p>
+            )}
             <JumpRow
               label={t("vignettes.jumpTo")}
               chips={[
@@ -104,7 +131,7 @@ async function VignettesPage() {
             />
             <StarFilter target="vignette-groups" />
             <div id="vignette-groups" className="flex flex-col gap-6">
-              <VignetteCards groups={groups} labels={labels} />
+              <VignetteCards groups={groups} labels={labels} voices={say} words={words} />
             </div>
             <DetailKeys />
           </>
