@@ -7,13 +7,21 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.models import HoyolabJob, HoyolabLink, HoyolabWorker, User
 from app.services import hoyolab_schedule
-from app.services.hoyolab_schedule import REQUEST_GAP_SECONDS
 from app.services.hoyolab_states import FeatureStatus, JobKind, JobSource, JobState
 
 ANSWER_SECONDS = 1.0
-SECONDS_PER_REQUEST = sum(REQUEST_GAP_SECONDS) / 2 + ANSWER_SECONDS
 COST = {JobKind.VERIFY: 1, JobKind.CHECKIN: 2, JobKind.REDEEM: 1}
 COST_AFTER_AN_ATTEMPT = 3
+COST_WITHOUT_STATUS = 1
+
+
+def seconds_per_request() -> float:
+    return sum(get_settings().hoyolab_request_gap) / 2 + ANSWER_SECONDS
+
+
+def usual_checkin_cost() -> int:
+    skips_status = get_settings().hoyolab_checkin_skip_status
+    return COST_WITHOUT_STATUS if skips_status else COST[JobKind.CHECKIN]
 
 
 @dataclass(frozen=True)
@@ -34,8 +42,9 @@ class Budget:
         return self.room(kind) >= (cost or COST[kind])
 
     def checkins_before(self, reset: timedelta) -> int:
-        requests = min(self.room(JobKind.CHECKIN), int(reset.total_seconds() / SECONDS_PER_REQUEST))
-        return max(0, requests // COST[JobKind.CHECKIN])
+        in_time = int(reset.total_seconds() / seconds_per_request())
+        requests = min(self.room(JobKind.CHECKIN), in_time)
+        return max(0, requests // usual_checkin_cost())
 
 
 def still_to_check_in(now: datetime) -> list[ColumnElement[bool]]:
@@ -73,7 +82,7 @@ def today(session: Session, now: datetime) -> Budget:
         for_checkins=max(
             0,
             int(total * settings.hoyolab_checkin_share) - on_checkins,
-            waiting * COST[JobKind.CHECKIN],
+            waiting * usual_checkin_cost(),
         ),
         for_links=max(0, int(total * settings.hoyolab_verify_share) - on_links),
         waiting=waiting,

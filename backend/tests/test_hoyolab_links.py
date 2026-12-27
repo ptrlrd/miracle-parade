@@ -358,6 +358,37 @@ def test_shares_over_the_whole_stop_the_start():
         ).check_hoyolab()
 
 
+def test_the_gap_between_requests_is_a_setting(monkeypatch):
+    assert Settings().hoyolab_request_gap == (4, 9)
+    assert Settings().hoyolab_checkin_skip_status is False
+    monkeypatch.setenv("MP_HOYOLAB_REQUEST_GAP_MIN_SECONDS", "2.5")
+    monkeypatch.setenv("MP_HOYOLAB_REQUEST_GAP_MAX_SECONDS", "2.5")
+    monkeypatch.setenv("MP_HOYOLAB_CHECKIN_SKIP_STATUS", "true")
+    settings = Settings(hoyolab_enabled=True)
+    settings.check_hoyolab()
+    assert settings.hoyolab_request_gap == (2.5, 2.5)
+    assert settings.hoyolab_checkin_skip_status is True
+
+
+@pytest.mark.parametrize("end", ["MIN", "MAX"])
+@pytest.mark.parametrize("written", ["0.9", "0", "-4", "nan", "inf", "soon"])
+def test_a_gap_that_makes_no_sense_stops_the_start(monkeypatch, end, written):
+    monkeypatch.setenv(f"MP_HOYOLAB_REQUEST_GAP_{end}_SECONDS", written)
+    with pytest.raises(ValueError):
+        Settings()
+
+
+def test_a_longest_gap_below_the_shortest_stops_both_programs(monkeypatch):
+    settings = Settings(
+        environment="development", hoyolab_enabled=True, hoyolab_request_gap_max_seconds=3
+    )
+    with pytest.raises(RuntimeError, match="MP_HOYOLAB_REQUEST_GAP_MAX_SECONDS"):
+        settings.check_startup()
+    monkeypatch.setattr(hoyolab_worker, "get_settings", lambda: settings)
+    monkeypatch.setattr(hoyolab_worker, "_log_to_console", lambda: None)
+    assert hoyolab_worker.serve(None) == 1
+
+
 @pytest.mark.parametrize(
     ("enabled", "key", "allowed", "said"),
     [

@@ -19,6 +19,7 @@ from tests.hoyolab_server import (
     SIGN,
     STATUS,
     FakeHoyolab,
+    already_signed,
     answer,
     status,
 )
@@ -137,13 +138,49 @@ def test_a_first_try_signs_without_reading_and_still_confirms(server, monkeypatc
 
 
 def test_a_first_try_on_a_signed_day_ends_with_one_request(server, monkeypatch):
-    server.reply(SIGN, answer(retcode=-5003))
+    server.reply(SIGN, already_signed())
     check_in = partial(HoyolabClient.check_in, read_first=False)
     assert run(server, monkeypatch, check_in).result is Result.ALREADY_DONE
     assert server.paths() == [SIGN]
 
 
+claim_only = partial(HoyolabClient.check_in, read_first=False, trust_claim=True)
+
+
+@pytest.mark.parametrize("data", [NO_RISK, {"gt_result": NO_RISK}])
+def test_a_clear_claim_is_enough_when_it_is_trusted(server, monkeypatch, data):
+    server.reply(SIGN, answer(data))
+    assert run(server, monkeypatch, claim_only) == Outcome(Result.OK, 0)
+    assert server.paths() == [SIGN]
+    assert server.seen[0].method == "POST" and server.seen[0].cookies == CHECKIN
+
+
+def test_a_trusted_claim_tells_an_already_signed_day_apart(server, monkeypatch):
+    server.reply(SIGN, already_signed())
+    assert run(server, monkeypatch, claim_only) == Outcome(Result.ALREADY_DONE, -5003)
+    assert server.paths() == [SIGN]
+
+
 @pytest.mark.parametrize(
+    "data",
+    [
+        None,
+        {},
+        {"code": "ok"},
+        {"gt_result": None},
+        {**NO_RISK, "success": 1},
+        {key: value for key, value in NO_RISK.items() if key != "risk_code"},
+    ],
+)
+@pytest.mark.parametrize(("signed", "expected"), [(True, Result.OK), (False, Result.UNCONFIRMED)])
+def test_an_unclear_claim_is_still_confirmed(server, monkeypatch, data, signed, expected):
+    server.reply(SIGN, answer(data))
+    server.reply(STATUS, status(signed))
+    assert run(server, monkeypatch, claim_only).result is expected
+    assert server.paths() == [SIGN, STATUS]
+
+
+RISKS = pytest.mark.parametrize(
     "risk",
     [
         {**NO_RISK, "risk_code": 5001},
@@ -153,6 +190,16 @@ def test_a_first_try_on_a_signed_day_ends_with_one_request(server, monkeypatch):
         {"gt_result": {**NO_RISK, "risk_code": 375}},
     ],
 )
+
+
+@RISKS
+def test_a_trusted_claim_still_sees_a_captcha(server, monkeypatch, risk):
+    server.reply(SIGN, answer(risk))
+    assert run(server, monkeypatch, claim_only).result is Result.CAPTCHA
+    assert server.paths() == [SIGN]
+
+
+@RISKS
 def test_a_captcha_dressed_as_success_is_a_captcha(server, monkeypatch, risk):
     server.reply(STATUS, status(False))
     server.reply(SIGN, answer(risk))
@@ -227,16 +274,19 @@ ANSWERS = [
 ]
 
 
+ACTIONS = [redeem, HoyolabClient.verify_link, HoyolabClient.check_in, claim_only]
+
+
 def test_every_known_retcode_is_covered():
     assert {retcode for retcode, _ in ANSWERS} - {-987654} == set(hoyolab_client.RETCODES)
 
 
-@pytest.mark.parametrize("action", [redeem, HoyolabClient.verify_link, HoyolabClient.check_in])
+@pytest.mark.parametrize("action", ACTIONS)
 @pytest.mark.parametrize(("retcode", "expected"), ANSWERS)
 def test_every_answer_maps_to_our_result_in_one_request(
     server, monkeypatch, action, retcode, expected
 ):
-    for path in (REDEEM, ACCOUNTS, STATUS):
+    for path in (REDEEM, ACCOUNTS, STATUS, SIGN):
         server.reply(path, answer(retcode=retcode, message=f"no {SENTINEL}"))
     outcome = run(server, monkeypatch, action)
     assert (outcome.result, outcome.retcode) == (expected, retcode)
@@ -259,12 +309,12 @@ def broken_replies():
     ]
 
 
-@pytest.mark.parametrize("action", [redeem, HoyolabClient.verify_link, HoyolabClient.check_in])
+@pytest.mark.parametrize("action", ACTIONS)
 @pytest.mark.parametrize("case", range(len(broken_replies())))
 def test_broken_replies_are_tried_once(server, monkeypatch, action, case):
     monkeypatch.setattr(hoyolab_client, "REQUEST_TIMEOUT_SECONDS", 0.3)
     reply, expected = broken_replies()[case]
-    for path in (REDEEM, ACCOUNTS, STATUS):
+    for path in (REDEEM, ACCOUNTS, STATUS, SIGN):
         server.reply(path, reply)
     outcome = run(server, monkeypatch, action)
     assert outcome.result == expected

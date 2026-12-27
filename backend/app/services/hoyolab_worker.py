@@ -450,7 +450,10 @@ class Worker:
         if work.kind == JobKind.VERIFY:
             return await client.verify_link()
         if work.kind == JobKind.CHECKIN:
-            return await client.check_in(read_first=work.tried_today)
+            return await client.check_in(
+                read_first=work.tried_today,
+                trust_claim=get_settings().hoyolab_checkin_skip_status and not work.tried_today,
+            )
         return await client.redeem(work.code, game_uid=work.game_uid, region=work.region)
 
     def _count_request(self, work: Work) -> None:

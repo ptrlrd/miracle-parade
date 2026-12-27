@@ -6,7 +6,7 @@ import pytest
 
 from app import cli
 from app.config import get_settings
-from app.services import hoyolab_client, hoyolab_pace, hoyolab_schedule, hoyolab_try
+from app.services import hoyolab_client, hoyolab_schedule, hoyolab_try
 from app.services.hoyolab_codes import usable_in
 from tests.hoyolab_server import (
     ACCOUNTS,
@@ -109,7 +109,8 @@ def trial(monkeypatch):
     monkeypatch.setattr(settings, "hoyolab_enabled", True)
     monkeypatch.setattr(settings, "hoyolab_allowed_discord_ids", TRIAL_ID)
     monkeypatch.setattr(hoyolab_client, "REQUEST_TIMEOUT_SECONDS", 0.3)
-    monkeypatch.setattr(hoyolab_pace, "REQUEST_GAP_SECONDS", (0.0, 0.0))
+    monkeypatch.setattr(settings, "hoyolab_request_gap_min_seconds", 0.0)
+    monkeypatch.setattr(settings, "hoyolab_request_gap_max_seconds", 0.0)
     return settings
 
 
