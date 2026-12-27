@@ -5983,12 +5983,19 @@
       "bottom": "Bottom of the map",
       "lowerRight": "Lower right of the map"
     },
+    "nudge": {
+      "toLeft": "a little to the left",
+      "toRight": "a little to the right",
+      "higher": "a little higher up",
+      "lower": "a little lower down"
+    },
     "showHelp": "Show puzzle help (spoilers)",
     "hideHelp": "Hide puzzle help",
     "helpShown": "Puzzle spots are now on the map.",
     "helpShownMore": "More spots are now on the map.",
     "legend": {
       "title": "On this map",
+      "land": "Ground",
       "ground": "Low to high ground",
       "step": "Step up or down",
       "path": "Paved floor",

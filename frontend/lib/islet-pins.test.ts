@@ -1,61 +1,90 @@
 import { describe, expect, it } from "vitest";
-import { badgeRect, clearHeads, pinRect, type Pin, type PinSpace } from "./islet-pins";
-import { overlapArea, type Point } from "./voyage-hit";
+import { badgeRect, clearHeads, footRect, pinRect, type Mark, type MarkSpace } from "./islet-pins";
+import { overlapArea, squareAround, type Point } from "./voyage-hit";
 
-const space: PinSpace = { width: 360, height: 360, headRoom: 0, numbered: true, badges: [] };
-const pin = (id: string, left: number, top: number, rise = 0): Pin => ({ id, foot: { left, top }, rise });
-const centerOf = ({ foot }: Pin, head: Point) => ({ x: foot.left * 360 + head.x, y: foot.top * 360 + head.y });
+const SIDE = 360;
+const space: MarkSpace = { width: SIDE, height: SIDE, headRoom: 0, numbered: true, dots: { size: 0, at: [] } };
+const mark = (kind: Mark["kind"], id: string, left: number, top: number, rise = 0): Mark => ({ id, kind, foot: { left, top }, rise });
+const pin = mark.bind(null, "pin");
+const badge = mark.bind(null, "badge");
+const footOf = ({ foot }: Mark): Point => ({ x: foot.left * SIDE, y: foot.top * SIDE });
 
-function centers(pins: readonly Pin[], heads: Map<string, Point>): Point[] {
-  return pins.map((each) => centerOf(each, heads.get(each.id) as Point));
-}
-
-function expectClear(points: readonly Point[], badges: readonly Point[] = []) {
-  points.forEach((point, at) => {
-    for (const other of points.slice(at + 1)) expect(overlapArea(pinRect(point, true), pinRect(other, true))).toBeCloseTo(0);
-    for (const badge of badges) expect(overlapArea(pinRect(point, true), badgeRect(badge))).toBeCloseTo(0);
+function placed(marks: readonly Mark[], heads: Map<string, Point>) {
+  return marks.map((each) => {
+    const [foot, head] = [footOf(each), heads.get(each.id) as Point];
+    const center = { x: foot.x + head.x, y: foot.y + head.y };
+    return { center, foot, aside: head.x !== 0 || head.y !== 0, rect: each.kind === "pin" ? pinRect(center, true) : badgeRect(center) };
   });
 }
 
-describe("where pins stand", () => {
-  it("leaves pins with room on their place, or straight above it on the tilted map", () => {
-    const pins = [pin("a", 0.2, 0.5), pin("b", 0.8, 0.5, 32)];
-    expect([...clearHeads(pins, [], space)]).toEqual([
-      ["a", { x: 0, y: -0 }],
+function expectClear(marks: readonly Mark[], heads: Map<string, Point>) {
+  const all = placed(marks, heads);
+  all.forEach(({ rect, aside }, own) => {
+    all.forEach((other, at) => {
+      if (at > own) expect(overlapArea(rect, other.rect)).toBe(0);
+      if (at !== own || aside) expect(overlapArea(rect, footRect(other.foot))).toBe(0);
+    });
+  });
+}
+
+describe("where pins and badges stand", () => {
+  it("leaves marks with room on their place, or straight above it on the tilted map", () => {
+    const marks = [pin("a", 0.2, 0.5), pin("b", 0.8, 0.5, 32), badge("c", 0.5, 0.2), badge("d", 0.5, 0.8, 22)];
+    expect([...clearHeads(marks, space)]).toEqual([
+      ["a", { x: 0, y: 0 }],
       ["b", { x: 0, y: -32 }],
+      ["c", { x: 0, y: 0 }],
+      ["d", { x: 0, y: -22 }],
     ]);
   });
 
-  it.each([0, 32])("moves a pin that joins at a shown pin's place aside, and never the shown one (rise %i)", (rise) => {
-    const shown = pin("star", 0.3, 0.5, rise);
-    const joining = pin("puzzle", 0.3, 0.505, rise);
-    const before = clearHeads([shown], [], space).get("star");
-    const heads = clearHeads([shown], [joining], space);
-    expect(heads.get("star")).toEqual(before);
-    expectClear(centers([shown, joining], heads));
+  it.each([0, 32])("uncovers both places when a pin joins beside a shown one (rise %i)", (rise) => {
+    const [shown, joining] = [pin("star", 0.3, 0.5, rise), pin("puzzle", 0.3, 0.51, rise)];
+    expectClear([shown, joining], clearHeads([shown, joining], space));
   });
 
-  it.each([0, 32])("separates a crowd of pins and keeps them off the badges among them (rise %i)", (rise) => {
-    const pins = [0.4, 0.44, 0.6, 0.63].flatMap((left, at) => [
-      pin(`one-${at}`, left, 0.4, rise),
-      pin(`two-${at}`, left, 0.6, rise),
+  it("does not move a shown pin for one that joins far away", () => {
+    const shown = pin("star", 0.2, 0.5);
+    expect(clearHeads([shown, pin("puzzle", 0.8, 0.5)], space).get("star")).toEqual({ x: 0, y: 0 });
+  });
+
+  it.each([0, 22])("moves a badge off the place of a pin and off the place of another badge (rise %i)", (rise) => {
+    const marks = [pin("star", 0.5, 0.5, rise && 32), badge("one", 0.5, 0.53, rise), badge("two", 0.52, 0.56, rise)];
+    expectClear(marks, clearHeads(marks, space));
+  });
+
+  it("moves a pin off the crop squares around its place", () => {
+    const at = [-1, 0, 1].flatMap((x) => [-1, 0, 1].map((y) => ({ left: 0.5 + x * 0.025, top: 0.5 + y * 0.025 })));
+    const dots = { size: 8, at: at.filter((_, index) => index !== 4) };
+    const star = pin("star", 0.5, 0.5);
+    const [{ rect }] = placed([star], clearHeads([star], { ...space, dots }));
+    for (const { left, top } of dots.at) {
+      expect(overlapArea(rect, squareAround({ x: left * SIDE, y: top * SIDE }, dots.size))).toBe(0);
+    }
+  });
+
+  it.each([0, 32])("separates a crowd of pins and badges (rise %i)", (rise) => {
+    const marks = [0.4, 0.6].flatMap((left, at) => [
+      pin(`north-${at}`, left, 0.4, rise),
+      pin(`south-${at}`, left, 0.6, rise),
+      badge(`above-${at}`, left, 0.37, rise),
+      badge(`below-${at}`, left, 0.57, rise),
     ]);
-    const badges = [0.42, 0.6].flatMap((left) => [0.35, 0.55].map((top) => ({ x: left * 360, y: top * 360 })));
-    expectClear(centers(pins, clearHeads(pins, [], { ...space, badges })), badges);
+    expectClear(marks, clearHeads(marks, space));
   });
 
   it("keeps pins of the tilted map above their places even when several share one", () => {
     const pins = ["a", "b", "c"].map((id) => pin(id, 0.5, 0.5, 32));
-    for (const { y } of clearHeads(pins, [], space).values()) expect(y).toBeLessThan(-10);
+    for (const { y } of clearHeads(pins, space).values()) expect(y).toBeLessThan(-7);
   });
 
   it("stays inside the map when the place is in a corner", () => {
     const pins = [pin("a", 0.02, 0.02), pin("b", 0.02, 0.02), pin("c", 0.98, 0.98), pin("d", 0.98, 0.98)];
-    const points = centers(pins, clearHeads(pins, [], space));
-    expectClear(points);
-    for (const { x, y } of points) {
-      expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
-      expect(Math.max(x, y)).toBeLessThanOrEqual(360);
+    const heads = clearHeads(pins, space);
+    expectClear(pins, heads);
+    for (const { center } of placed(pins, heads)) {
+      expect(Math.min(center.x, center.y)).toBeGreaterThanOrEqual(0);
+      expect(Math.max(center.x, center.y)).toBeLessThanOrEqual(SIDE);
     }
   });
 });

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BADGE_RISE, SPOT_RISE, badgeHeads, headRoom, spotRise, tiltedPlaces, tiltedWidth } from "./islet-tilt";
-import { BADGE_GAP } from "./islet-map";
+import { SPOT_RISE, badgeRise, headRoom, spotRise, tiltedPlaces, tiltedWidth } from "./islet-tilt";
 import type { TiltedIsletMap } from "@/types/game-data";
 
 const map: TiltedIsletMap = {
@@ -49,12 +48,7 @@ describe("pins on the tilted map", () => {
 
   it("stand higher when the place is behind a wall", () => {
     expect(spotRise(behind)).toBeGreaterThan(spotRise(seen));
-  });
-
-  it("push crowded badges apart and leave a lone one upright", () => {
-    expect(badgeHeads(map, [seen])).toEqual([{ x: 0, y: -BADGE_RISE.seen }]);
-    const [one, two] = badgeHeads(map, [seen, seen]);
-    expect(Math.hypot(one.x - two.x, one.y - two.y)).toBeCloseTo(BADGE_GAP, 0);
+    expect(badgeRise(behind)).toBeGreaterThan(badgeRise(seen));
   });
 
   it("get room above the picture only when one would leave it", () => {

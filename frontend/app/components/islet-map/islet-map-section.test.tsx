@@ -68,6 +68,16 @@ describe("the islet map legend", () => {
   });
 });
 
+describe("the ground in the legend", () => {
+  it("has an entry of its own on a map with a single level", () => {
+    const level = page({ ...map, levels: 1 });
+    expect(level).toContain("--map-land-0");
+    expect(level).toContain("isletMap.legend.land");
+    expect(level).not.toContain("isletMap.legend.ground");
+    expect(page(map)).not.toContain("isletMap.legend.land");
+  });
+});
+
 describe("a spot nobody has confirmed", () => {
   const spot = (type: IsletSpot["type"], sure: boolean): IsletSpot => ({ id: `${type}-1`, type, x: 5, z: 5, sure });
 

@@ -3,6 +3,7 @@
 import {
   useCallback,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type KeyboardEvent,
@@ -12,8 +13,8 @@ import {
 import { Segmented } from "@/app/components/ui/Segmented";
 import { cn } from "@/lib/cn";
 import { PUZZLE_ID, spotTargets, turnedSize, type Share } from "@/lib/islet-map";
-import { clearHeads, type Pin } from "@/lib/islet-pins";
-import { spotRise, type TiltedPlace } from "@/lib/islet-tilt";
+import { clearHeads, type Mark } from "@/lib/islet-pins";
+import { badgeRise, spotRise, type TiltedPlace } from "@/lib/islet-tilt";
 import { clipPath, type Point } from "@/lib/voyage-hit";
 import type { IsletMap, LandmarkType, SpotType } from "@/types/game-data";
 import { MapArt } from "./MapArt";
@@ -37,7 +38,7 @@ export interface ShownSpot {
 export interface ShownLandmark {
   type: Exclude<LandmarkType, "crop">;
   at: Share;
-  tilted?: TiltedPlace & { head: Point };
+  tilted?: TiltedPlace;
 }
 
 export interface MapDots {
@@ -69,6 +70,9 @@ export interface MapWords {
   revealed: string;
 }
 
+const DOT_RINGS = 2;
+
+const badgeId = (index: number) => `landmark-${index}`;
 const percent = (share: number) => `${(share * 100).toFixed(2)}%`;
 const anchor = (id: string) => `spot-${id}`;
 
@@ -86,9 +90,6 @@ function bringIntoView(row: HTMLElement) {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   row.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
 }
-
-const puzzlesFirst = (spots: readonly ShownSpot[]) =>
-  [...spots].sort((a, b) => Number(b.type === "puzzle") - Number(a.type === "puzzle"));
 
 function Spoken({ word: { text, lang } }: { word: SpokenWord }) {
   return lang ? <span lang={lang}>{text}</span> : text;
@@ -154,27 +155,38 @@ export function IsletMapView({
   const height = drawn / ratio;
   const shown = revealed ? [...spots, ...helpSpots] : spots;
   const footOf = (spot: ShownSpot) => (angled && spot.tilted ? spot.tilted.at : spot.at);
-  const pinOf = (spot: ShownSpot): Pin => ({
-    id: spot.id,
-    foot: footOf(spot),
-    rise: angled && spot.tilted ? spotRise(spot.tilted) : 0,
-  });
-  const badges = landmarks.map(({ type, at, tilted: place }) => {
-    const [foot, head] = angled && place ? [place.at, place.head] : [at, { x: 0, y: 0 }];
-    return { type, at, foot, head, center: { x: foot.left * drawn + head.x, y: foot.top * height + head.y } };
-  });
-  const heads = clearHeads(spots.map(pinOf), revealed ? puzzlesFirst(helpSpots).map(pinOf) : [], {
-    width: drawn,
-    height,
-    headRoom: angled?.headRoom ?? 0,
-    numbered: spots.length + helpSpots.length > 1,
-    badges: badges.map(({ center }) => center),
-  });
-  const headFrom = (spot: ShownSpot) => heads.get(spot.id) as Point;
-  const aside = ({ id }: ShownSpot) => {
-    const { x, y } = heads.get(id) as Point;
-    return x !== 0 || y !== 0;
-  };
+  const badges = landmarks.map(({ type, at, tilted: place }, index) => ({
+    id: badgeId(index),
+    type,
+    foot: angled && place ? place.at : at,
+    behind: Boolean(angled && place?.behind),
+  }));
+  const heads = useMemo(() => {
+    const markOf = (kind: Mark["kind"], id: string, { at, tilted: place }: { at: Share; tilted?: TiltedPlace }): Mark =>
+      angled && place
+        ? { id, kind, foot: place.at, rise: kind === "pin" ? spotRise(place) : badgeRise(place) }
+        : { id, kind, foot: at, rise: 0 };
+    const pinOf = (spot: ShownSpot) => markOf("pin", spot.id, spot);
+    return clearHeads(
+      [
+        ...spots.map(pinOf),
+        ...landmarks.map((landmark, index) => markOf("badge", badgeId(index), landmark)),
+        ...(revealed ? helpSpots.map(pinOf) : []),
+      ],
+      {
+        width: drawn,
+        height,
+        headRoom: angled?.headRoom ?? 0,
+        numbered: spots.length + helpSpots.length > 1,
+        dots: { size: dots.size * drawn + DOT_RINGS, at: dots.at },
+      },
+    );
+  }, [angled, dots, drawn, height, helpSpots, landmarks, revealed, spots]);
+  const headFrom = ({ id }: { id: string }) => heads.get(id) as Point;
+  const stalks = [
+    ...badges.map(({ id, foot, behind }) => ({ id, foot, behind, spot: false })),
+    ...shown.map((spot) => ({ id: spot.id, spot: true, foot: footOf(spot), behind: Boolean(angled && spot.tilted?.behind) })),
+  ].filter((mark) => headFrom(mark).x !== 0 || headFrom(mark).y !== 0);
   const pinned = shown.map((spot) => ({
     id: spot.id,
     at: { left: footOf(spot).left + headFrom(spot).x / drawn, top: footOf(spot).top + headFrom(spot).y / height },
@@ -286,39 +298,28 @@ export function IsletMapView({
                       className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-1 ring-paper"
                     />
                   ))}
-                  {[
-                    ...(angled ? landmarks : []).map(
-                      ({ tilted: place }) => place && { ...place, key: `badge-${place.at.left}-${place.at.top}` },
-                    ),
-                    ...shown.map(
-                      (spot) =>
-                        ((angled && spot.tilted) || aside(spot)) && {
-                          at: footOf(spot),
-                          head: headFrom(spot),
-                          behind: Boolean(angled && spot.tilted?.behind),
-                          key: spot.id,
-                        },
-                    ),
-                  ].map(
-                    (stalk) =>
-                      stalk && (
-                        <span
-                          key={stalk.key}
-                          aria-hidden
-                          data-stalk={stalk.behind ? "behind" : "seen"}
-                          style={{ left: percent(stalk.at.left), top: percent(stalk.at.top) }}
-                          className="pointer-events-none absolute"
-                        >
-                          <Stalk head={stalk.head} behind={stalk.behind} />
-                        </span>
-                      ),
-                  )}
-                  {badges.map(({ type, at, foot, head }) => (
+                  {stalks.map((mark) => (
                     <span
-                      key={`${type}-${at.left}-${at.top}`}
+                      key={mark.id}
+                      aria-hidden
+                      data-stalk={mark.behind ? "behind" : "seen"}
+                      style={{ left: percent(mark.foot.left), top: percent(mark.foot.top) }}
+                      className="pointer-events-none absolute"
+                    >
+                      <Stalk head={headFrom(mark)} behind={mark.behind} spot={mark.spot} />
+                    </span>
+                  ))}
+                  {badges.map(({ id, type, foot }) => (
+                    <span
+                      key={id}
                       aria-hidden
                       data-landmark={type}
-                      style={{ left: percent(foot.left), top: percent(foot.top), marginLeft: head.x, marginTop: head.y }}
+                      style={{
+                        left: percent(foot.left),
+                        top: percent(foot.top),
+                        marginLeft: headFrom({ id }).x,
+                        marginTop: headFrom({ id }).y,
+                      }}
                       className="absolute -translate-x-1/2 -translate-y-1/2"
                     >
                       <LandmarkBadge type={type} />

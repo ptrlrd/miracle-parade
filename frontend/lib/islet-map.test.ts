@@ -3,17 +3,16 @@ import {
   isInside,
   moved,
   orderedSpots,
+  placeAmong,
   positionOf,
   shareOf,
   shownWidth,
   spotTargets,
-  spread,
-  spreadShares,
   turnedSize,
   worldAt,
   type MapGround,
 } from "./islet-map";
-import { distance, polygonContains } from "./voyage-hit";
+import { polygonContains } from "./voyage-hit";
 import type { IsletMarker } from "@/types/game-data";
 
 const orchard: MapGround = {
@@ -156,21 +155,25 @@ describe("the order of spots on a tilted map", () => {
   });
 });
 
-describe("crowded landmarks", () => {
-  it("pushes badges apart until 16 pixels separate them and leaves the rest alone", () => {
-    const out = spread([{ x: 10, y: 10 }, { x: 17, y: 10 }, { x: 10, y: 10 }, { x: 200, y: 50 }], 16);
-    for (let a = 0; a < out.length; a += 1) {
-      for (let b = a + 1; b < out.length; b += 1) expect(distance(out[a], out[b])).toBeGreaterThanOrEqual(15.9);
-    }
-    expect(out[3]).toEqual({ x: 200, y: 50 });
+describe("words that tell spots apart", () => {
+  const at = (left: number, top: number) => ({ left, top });
+
+  it("adds nothing when a spot has its part of the map to itself", () => {
+    const top = at(0.4, 0.2);
+    expect(placeAmong(top, [top, at(0.4, 0.5), at(0.9, 0.2)])).toEqual({ position: "top" });
+    expect(placeAmong(at(0.53, 0.45), [at(0.53, 0.45)])).toEqual({ position: "middle" });
   });
 
-  it("does not move landmarks that already have room", () => {
-    const places = [
-      { x: -10, z: 0 },
-      { x: 10, z: 0 },
-    ];
-    const shares = spreadShares(orchard, 0, places);
-    places.forEach((place, at) => expect(shares[at].left).toBeCloseTo(shareOf(orchard, 0, place).left));
+  it("says which way two spots in one part of the map lie from each other", () => {
+    const [west, east] = [at(0.35, 0.2), at(0.45, 0.18)];
+    expect(placeAmong(west, [west, east])).toEqual({ position: "top", nudge: "toLeft" });
+    expect(placeAmong(east, [west, east])).toEqual({ position: "top", nudge: "toRight" });
+    const [north, south] = [at(0.9, 0.4), at(0.88, 0.6)];
+    expect(placeAmong(north, [north, south])).toEqual({ position: "right", nudge: "higher" });
+    expect(placeAmong(south, [north, south])).toEqual({ position: "right", nudge: "lower" });
+  });
+
+  it("does not call a spot well off center simply the middle", () => {
+    expect(placeAmong(at(0.35, 0.47), [at(0.35, 0.47)])).toEqual({ position: "middle", nudge: "toLeft" });
   });
 });

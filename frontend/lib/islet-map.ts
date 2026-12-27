@@ -4,10 +4,7 @@ import { SPOT_TYPES, type IsletMap, type IsletMarker, type SpotType } from "@/ty
 export const PUZZLE_ID = "islet-puzzle";
 export const MAP_MAX = 440;
 export const NARROW_COLUMN = 324;
-export const BADGE_GAP = 22;
 const LARGEST_SCALE = 1.6;
-const SPREAD_PASSES = 80;
-const TOUCHING = 0.01;
 const TARGET_SPILL = 16;
 const APART = 0;
 
@@ -95,6 +92,34 @@ export function positionOf(map: MapGround, degrees: number, place: WorldPoint): 
   return positionAt(shareOf(map, degrees, place));
 }
 
+const OFF_CENTER = 0.1;
+const CENTER: Share = { left: 0.5, top: 0.5 };
+export type MapNudge = "toLeft" | "toRight" | "higher" | "lower";
+
+export interface MapPlace {
+  position: MapPosition;
+  nudge?: MapNudge;
+}
+
+function nudgeFrom(from: Share, { left, top }: Share): MapNudge {
+  const [across, down] = [left - from.left, top - from.top];
+  if (Math.abs(across) >= Math.abs(down)) return across < 0 ? "toLeft" : "toRight";
+  return down < 0 ? "higher" : "lower";
+}
+
+function middleOf(shares: readonly Share[]): Share {
+  const between = (values: number[]) => (Math.min(...values) + Math.max(...values)) / 2;
+  return { left: between(shares.map(({ left }) => left)), top: between(shares.map(({ top }) => top)) };
+}
+
+export function placeAmong(at: Share, everywhere: readonly Share[]): MapPlace {
+  const position = positionAt(at);
+  const near = everywhere.filter((other) => positionAt(other) === position);
+  if (near.length > 1) return { position, nudge: nudgeFrom(middleOf(near), at) };
+  const off = Math.max(Math.abs(at.left - CENTER.left), Math.abs(at.top - CENTER.top));
+  return position === "middle" && off > OFF_CENTER ? { position, nudge: nudgeFrom(CENTER, at) } : { position };
+}
+
 const LIST_ORDER: readonly SpotType[] = ["star", "chest", "neighbor", "puzzle"];
 
 export function orderedSpots<S extends IsletMarker>(
@@ -108,38 +133,6 @@ export function orderedSpots<S extends IsletMarker>(
     const [one, two] = [at.get(a) as Share, at.get(b) as Share];
     return LIST_ORDER.indexOf(a.type) - LIST_ORDER.indexOf(b.type) || one.top - two.top || one.left - two.left;
   });
-}
-
-export function spread(points: readonly Point[], gap: number): Point[] {
-  const out = points.map((point) => ({ ...point }));
-  for (let pass = 0; pass < SPREAD_PASSES; pass += 1) {
-    let clear = true;
-    for (let a = 0; a < out.length; a += 1) {
-      for (let b = a + 1; b < out.length; b += 1) {
-        const [dx, dy] = [out[b].x - out[a].x, out[b].y - out[a].y];
-        const apart = Math.hypot(dx, dy);
-        if (apart >= gap - TOUCHING) continue;
-        clear = false;
-        const [ux, uy] = apart < TOUCHING ? [1, 0] : [dx / apart, dy / apart];
-        const push = (gap - apart) / 2;
-        out[a] = { x: out[a].x - ux * push, y: out[a].y - uy * push };
-        out[b] = { x: out[b].x + ux * push, y: out[b].y + uy * push };
-      }
-    }
-    if (clear) break;
-  }
-  return out;
-}
-
-export function spreadShares(map: MapGround, degrees: number, places: readonly WorldPoint[]): Share[] {
-  const { w, h } = turnedSize(map, degrees);
-  const width = Math.min(NARROW_COLUMN, shownWidth(map, degrees));
-  const height = (width * h) / w;
-  const points = places.map((place) => {
-    const share = shareOf(map, degrees, place);
-    return { x: share.left * width, y: share.top * height };
-  });
-  return spread(points, BADGE_GAP).map((point) => ({ left: point.x / width, top: point.y / height }));
 }
 
 function clampedTo(rect: Rect, width: number): Rect {

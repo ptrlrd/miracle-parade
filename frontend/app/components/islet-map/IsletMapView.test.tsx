@@ -65,7 +65,7 @@ describe("spots that give the puzzle away", () => {
     expect(page.replace(/<details.*<\/details>/, "")).not.toMatch(/star b|puzzle c|spot-b|spot-c|More spots/);
   });
 
-  it("join the map, numbered on, with the star clear of the puzzle spot, once the help is open", () => {
+  it("join the map, numbered on, with both pins off the place they share, once the help is open", () => {
     help.open = true;
     const page = render([plain], inHelp);
     expect(placesOf(page)).toEqual([
@@ -73,17 +73,21 @@ describe("spots that give the puzzle away", () => {
       ["2. star b", 200],
       ["3. puzzle c", 200],
     ]);
-    expect(onMap(page).map((pin) => reach(pin) > 30)).toEqual([false, true, false]);
-    expect(page.match(/data-stalk="seen"/g)).toHaveLength(1);
+    expect(onMap(page).map((pin) => reach(pin) > 24)).toEqual([false, true, true]);
+    expect(page.match(/data-stalk="seen"/g)).toHaveLength(2);
     expect(page).toContain("More spots");
   });
 
-  it("move aside, on a stalk, for a star that was already shown on the same place", () => {
+  it("uncover the place of a star that was already shown there, and it uncovers theirs", () => {
     help.open = true;
-    const [star, puzzle] = onMap(render([spot("d", "star", 0.5)], [spot("c", "puzzle", 0.5)]));
-    expect(reach(star)).toBe(0);
+    const spots = [[spot("d", "star", 0.5)], [spot("c", "puzzle", 0.5)]] as const;
+    const [star, puzzle] = onMap(render([...spots[0]], [...spots[1]]));
+    expect(star.place).toEqual([200, 200]);
+    expect(reach(star)).toBeGreaterThan(24);
     expect(puzzle.place).toEqual([200, 200]);
-    expect(reach(puzzle)).toBeGreaterThan(36);
+    expect(reach(puzzle)).toBeGreaterThan(24);
+    help.open = false;
+    expect(reach(onMap(render([...spots[0]], [...spots[1]]))[0])).toBe(0);
   });
 });
 
@@ -157,8 +161,7 @@ describe("the tilted map", () => {
     const open = render([], inHelp, tilted);
     expect(open.match(/data-stalk=/g)).toHaveLength(2);
     const [star, puzzle] = pins(open) as [string, number, number, number, number][];
-    expect(star.slice(0, 3)).toEqual(["b", 50, 50]);
-    expect(Math.hypot(star[3], star[4] + 32)).toBeGreaterThan(36);
-    expect(puzzle).toEqual(["c", 50, 50, 0, -32]);
+    expect([star, puzzle].map((pin) => pin.slice(0, 3))).toEqual([["b", 50, 50], ["c", 50, 50]]);
+    expect(Math.hypot(star[3] - puzzle[3], star[4] - puzzle[4])).toBeGreaterThan(36);
   });
 });

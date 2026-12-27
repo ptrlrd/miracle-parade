@@ -1,5 +1,4 @@
-import { BADGE_GAP, MAP_MAX, NARROW_COLUMN, spread, type Share, type WorldPoint } from "@/lib/islet-map";
-import type { Point } from "@/lib/voyage-hit";
+import { MAP_MAX, NARROW_COLUMN, type Share, type WorldPoint } from "@/lib/islet-map";
 import type { TiltedIsletMap } from "@/types/game-data";
 
 export const SPOT_RISE = { seen: 32, behind: 48 } as const;
@@ -59,17 +58,8 @@ function narrowBox(shape: TiltedShape) {
 const riseOf = (rises: typeof SPOT_RISE | typeof BADGE_RISE, { behind }: TiltedPlace) =>
   behind ? rises.behind : rises.seen;
 
-export function badgeHeads(shape: TiltedShape, places: readonly TiltedPlace[]): Point[] {
-  const { width, height } = narrowBox(shape);
-  const feet = places.map(({ at }) => ({ x: at.left * width, y: at.top * height }));
-  const heads = feet.map(({ x, y }, index) => ({ x, y: y - riseOf(BADGE_RISE, places[index]) }));
-  return spread(heads, BADGE_GAP).map(({ x, y }, index) => ({
-    x: Math.round(x - feet[index].x),
-    y: Math.round(y - feet[index].y),
-  }));
-}
-
 export const spotRise = (place: TiltedPlace) => riseOf(SPOT_RISE, place);
+export const badgeRise = (place: TiltedPlace) => riseOf(BADGE_RISE, place);
 
 export function headRoom(shape: TiltedShape, spots: readonly TiltedPlace[], badges: readonly TiltedPlace[]): number {
   const { height } = narrowBox(shape);
