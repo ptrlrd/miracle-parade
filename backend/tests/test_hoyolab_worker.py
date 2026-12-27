@@ -129,7 +129,7 @@ class World:
                 auto_checkin=False,
                 auto_redeem=False,
                 notify=notify,
-                consent_version=consent_version,
+                agreed_version=consent_version,
             )
         self.refresh()
 
@@ -456,6 +456,16 @@ def test_new_terms_stop_everything_and_ask_once(world, monkeypatch):
     signs_in(world.server)
     world.drain()
     assert world.link(ready).last_checkin_day == hoyolab_schedule.day_of(world.clock.now())
+
+
+def test_new_terms_for_discord_leave_links_from_the_site_alone(world, monkeypatch):
+    here = world.add("here", redeem=False, source="discord")
+    there = world.add("there")
+    monkeypatch.setattr(hoyolab_links, "DISCORD_CONSENT_VERSION", 2)
+    world.run_for(DAY)
+    statuses = [world.link(user).checkin_status for user in (here, there)]
+    assert statuses == [FeatureStatus.CONSENT_OUTDATED, FeatureStatus.ACTIVE]
+    assert world.notices() == [("consent_outdated", "link")]
 
 
 def test_new_terms_stop_a_job_before_the_link_is_marked(world, monkeypatch):

@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any, NamedTuple
 
-from sqlalchemy import delete, func, or_, select, text
+from sqlalchemy import and_, delete, func, or_, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import get_settings
@@ -40,6 +40,7 @@ from app.services.hoyolab_states import (
     JobKind,
     JobSource,
     JobState,
+    LinkSource,
     Result,
     Skipped,
 )
@@ -183,7 +184,15 @@ class Worker:
             select(HoyolabLink, User.discord_id)
             .join(User, User.id == HoyolabLink.user_id)
             .where(
-                HoyolabLink.consent_version < hoyolab_links.CONSENT_VERSION,
+                or_(
+                    *(
+                        and_(
+                            HoyolabLink.source == source,
+                            HoyolabLink.consent_version < hoyolab_links.consent_version(source),
+                        )
+                        for source in LinkSource
+                    )
+                ),
                 HoyolabLink.checkin_status != FeatureStatus.CONSENT_OUTDATED,
             )
             .with_for_update(of=HoyolabLink, skip_locked=True)

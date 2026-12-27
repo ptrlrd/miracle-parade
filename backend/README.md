@@ -169,8 +169,8 @@ Sentry. Only one copy works at a time; a second one waits.
   accepted the cookies, by the game accounts it lists, never when someone
   links. The second link then gets the status `linked_elsewhere`, loses its
   cookies at once and is deleted after 7 days; the first one is not touched.
-- After `CONSENT_VERSION` in `services/hoyolab_links.py` goes up, nothing runs
-  for older links. They get the status `consent_outdated` and one message, and
+- After `CONSENT_VERSION` in `services/hoyolab_links.py` (or, for links made in
+  Discord, `DISCORD_CONSENT_VERSION`) goes up, nothing runs for older links. They get the status `consent_outdated` and one message, and
   go on after linking again.
 - Only official or verified codes that have not ended are tried automatically.
   Once three accounts report a code as expired or used up, it is no longer
@@ -200,7 +200,7 @@ next to `detail`.
 | `POST /unlink` | delete everything, also while the feature is off |
 
 The Discord bot has the same under `/api/editor/hoyolab/discord/{discord_id}`,
-without `link`, plus `GET /notices` and `POST /notices/delivered` with
+with its own kind of `link` (below), plus `GET /notices` and `POST /notices/delivered` with
 `{ids}` for direct messages. The status lists 20 jobs;
 `GET /discord/{discord_id}/jobs?ids=...&ids=...` answers with any 50 of that
 person's jobs by id. Lookups are limited to 120 a minute per Discord user and
@@ -210,10 +210,26 @@ person's jobs by id. Lookups are limited to 120 a minute per Discord user and
 the terms changed, it has one entry for the whole link instead, with `feature`
 set to `link`.
 
-The bot needs its own key:
+`POST /discord/{discord_id}/link` takes
+`{cookies, understood, ownAccount, consentVersion, source: "discord", username}`,
+where `cookies` is an object with the check-in cookies by name. Any other
+cookie is refused, so such a link can never redeem codes. It switches the daily
+check-in on and makes a member account when that Discord user has none. A link
+made on the site is never replaced (`linked_on_site`). Besides the 5 links a day
+and the 10 actions a minute per person, all links from Discord together are
+limited to 30 an hour.
+
+The Discord text and its version are in `services/hoyolab_consent.py`. The bot
+gets both as `discordLink` in the status and shows that text, so it can never
+show an older one. `discordLink` is null for a key that may not link.
+`frontend/lib/hoyolab.test.ts` pins the site's text and the Discord text
+together: when one changes, review the other, then update the versions there.
+
+The bot needs its own key. `hoyolab:link` covers everything but linking, and
+`hoyolab:link-cookies` adds that; leave it out to keep linking on the site only:
 
 ```
-python -m app.cli create-bot mobai-hoyolab --role member --scopes hoyolab:link
+python -m app.cli create-bot mobai-hoyolab --role member --scopes hoyolab:link,hoyolab:link-cookies
 ```
 
 ### Trying it with one account

@@ -902,6 +902,7 @@ class HoyolabLink(Base):
     auto_checkin: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
     auto_redeem: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
     notify: Mapped[str] = mapped_column(Text, default="problems", server_default=text("'problems'"))
+    source: Mapped[str] = mapped_column(Text, default="site", server_default=text("'site'"))
     consent_version: Mapped[int] = mapped_column(Integer)
     consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

@@ -2,12 +2,13 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, Path, Query, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 from sqlalchemy.orm import Session
 
 from app.db import get_session
 from app.deps import (
+    HOUR_SECONDS,
     Principal,
     check_csrf,
     read_limiter,
@@ -17,12 +18,13 @@ from app.deps import (
     write_limiter,
 )
 from app.models import User
-from app.services import hoyolab_links, hoyolab_notices
+from app.services import hoyolab_discord, hoyolab_links, hoyolab_notices
 from app.services.editing import Actor, Forbidden
 from app.services.hoyolab_states import JobSource, Notify
 
 DISCORD_ID = Path(pattern=r"^[A-Za-z0-9_-]{2,40}$")
 SCOPE_NOTE = "Only API keys with the hoyolab:link scope may ask."
+DISCORD_LINKS = "hoyolab-discord-links"
 
 
 def _never_stored(response: Response) -> None:
@@ -46,6 +48,17 @@ class LinkIn(LooseModel):
     auto_checkin: bool = Field(False, alias="autoCheckin")
     auto_redeem: bool = Field(False, alias="autoRedeem")
     notify: Notify = Notify.PROBLEMS
+
+
+class DiscordLinkIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    cookies: dict[str, SecretStr] = Field(max_length=3)
+    understood: Literal[True]
+    own_account: Literal[True] = Field(alias="ownAccount")
+    consent_version: int = Field(alias="consentVersion")
+    source: Literal["discord"]
+    username: str = Field("", max_length=100)
 
 
 class SettingsIn(LooseModel):
@@ -123,7 +136,7 @@ def link(
         auto_checkin=body.auto_checkin,
         auto_redeem=body.auto_redeem,
         notify=body.notify,
-        consent_version=body.consent_version,
+        agreed_version=body.consent_version,
     )
     return _saved(db, user)
 
@@ -194,17 +207,62 @@ def _acting(discord_id: str = DISCORD_ID, user: User | None = Depends(_found)) -
     return user
 
 
+def _cookie_bot(actor: Actor = Depends(_bot)) -> Actor:
+    hoyolab_discord.require_cookie_bot(actor)
+    return actor
+
+
+def _require_room_for_a_link() -> None:
+    try:
+        write_limiter.check(
+            DISCORD_LINKS, hoyolab_discord.LINKS_PER_HOUR, window=HOUR_SECONDS, record=False
+        )
+    except HTTPException as full:
+        raise hoyolab_discord.too_many_links() from full
+
+
 @router.get(
     "/discord/{discord_id}",
     description=f"The link of one Discord user, in the shape the site gets. {SCOPE_NOTE}",
 )
 def discord_status(
     discord_id: str = DISCORD_ID,
+    actor: Actor = Depends(_bot),
     user: User | None = Depends(_found),
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     answer = hoyolab_links.status(db, user)
-    return {**answer, "available": hoyolab_links.available_to(discord_id)}
+    return {
+        **answer,
+        "available": hoyolab_links.available_to(discord_id),
+        "discordLink": hoyolab_discord.offer(actor, discord_id),
+    }
+
+
+@router.post(
+    "/discord/{discord_id}/link",
+    description="Link one Discord user's own HoYoLAB account for the daily check-in only, making "
+    "their account when needed. Takes the three check-in cookies by name and refuses any other. "
+    "A link made on the site is never replaced. The answer never repeats the cookies. Only API "
+    "keys that have the hoyolab:link-cookies scope next to hoyolab:link may ask.",
+)
+def discord_link(
+    body: DiscordLinkIn,
+    discord_id: str = DISCORD_ID,
+    _actor: Actor = Depends(_cookie_bot),
+    _user: User | None = Depends(_acting),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    _require_room_for_a_link()
+    if not hoyolab_links.available_to(discord_id):
+        raise hoyolab_links.not_available()
+    cookies = hoyolab_discord.checkin_cookies(
+        {name: value.get_secret_value() for name, value in body.cookies.items()}
+    )
+    user = hoyolab_discord.link(db, discord_id, body.username, cookies, body.consent_version)
+    answer = _saved(db, user)
+    write_limiter.record(DISCORD_LINKS)
+    return answer
 
 
 @router.get(

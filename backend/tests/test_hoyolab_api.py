@@ -416,7 +416,7 @@ def test_the_link_key_opens_nothing_else(bot):
 
 
 def test_the_bot_sees_what_the_site_sees(linked, bot):
-    assert bot.get(on_discord("member")).json() == linked.get(URL).json()
+    assert bot.get(on_discord("member")).json() == {**linked.get(URL).json(), "discordLink": None}
     stranger = bot.get(on_discord("other")).json()
     assert stranger["available"] is True and stranger["link"] is None
     assert bot.get(on_discord("nobody")).json()["available"] is False
@@ -579,7 +579,7 @@ def test_notices_wait_for_people_who_are_not_on_the_list(linked, bot, db, monkey
 
 
 def test_every_route_is_described():
-    assert len(routes.router.routes) == 16
+    assert len(routes.router.routes) == 17
     assert all(route.description for route in routes.router.routes)
 
 

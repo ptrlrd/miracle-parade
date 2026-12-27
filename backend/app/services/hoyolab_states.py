@@ -63,6 +63,11 @@ class JobSource(StrEnum):
     DISCORD = "discord"
 
 
+class LinkSource(StrEnum):
+    SITE = "site"
+    DISCORD = "discord"
+
+
 class JobState(StrEnum):
     QUEUED = "queued"
     RUNNING = "running"

@@ -1,5 +1,5 @@
 import uuid
-from collections.abc import Collection
+from collections.abc import Collection, Mapping
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -17,6 +17,7 @@ from app.services import (
 )
 from app.services.code_feed import CODE
 from app.services.editing import SCOPE_HOYOLAB, Actor, Forbidden, ServiceError
+from app.services.hoyolab_consent import DISCORD_CONSENT_VERSION
 from app.services.hoyolab_cookies import CookieError, HoyolabCookies, parse_cookies
 from app.services.hoyolab_states import (
     FINAL_FOR_CODE,
@@ -28,6 +29,7 @@ from app.services.hoyolab_states import (
     JobKind,
     JobSource,
     JobState,
+    LinkSource,
     Notify,
 )
 from app.services.hoyolab_vault import SealedCookies, VaultError
@@ -68,9 +70,13 @@ def available_to(discord_id: str | None) -> bool:
     return EVERYONE in allowed or discord_id in allowed
 
 
+def not_available() -> HoyolabRefusal:
+    return HoyolabRefusal(403, "not_available", "HoYoLAB links are not available to you.")
+
+
 def require_available(user: User) -> None:
     if not available_to(user.discord_id):
-        raise HoyolabRefusal(403, "not_available", "HoYoLAB links are not available to you.")
+        raise not_available()
 
 
 def require_link_bot(actor: Actor) -> None:
@@ -107,7 +113,7 @@ def rewrap_all(session: Session) -> dict[str, int]:
     return report
 
 
-def cookies_from(pasted: str, *, redeem: bool) -> HoyolabCookies:
+def cookies_from(pasted: str | Mapping[str, str], *, redeem: bool) -> HoyolabCookies:
     reason = None
     try:
         cookies = parse_cookies(pasted)
@@ -121,9 +127,13 @@ def cookies_from(pasted: str, *, redeem: bool) -> HoyolabCookies:
     return cookies
 
 
+def consent_version(source: str) -> int:
+    return DISCORD_CONSENT_VERSION if source == LinkSource.DISCORD else CONSENT_VERSION
+
+
 def consent_outdated(link: HoyolabLink) -> bool:
     dropped = link.checkin_status == FeatureStatus.LINKED_ELSEWHERE
-    return link.consent_version < CONSENT_VERSION and not dropped
+    return link.consent_version < consent_version(link.source) and not dropped
 
 
 def feature_statuses(link: HoyolabLink) -> dict[Feature, str]:
@@ -156,10 +166,11 @@ def link_account(
     auto_checkin: bool,
     auto_redeem: bool,
     notify: Notify,
-    consent_version: int,
+    agreed_version: int,
+    source: LinkSource = LinkSource.SITE,
 ) -> HoyolabLink:
     require_available(user)
-    if consent_version != CONSENT_VERSION:
+    if agreed_version != consent_version(source):
         raise HoyolabRefusal(409, "consent_changed", "The terms changed. Read them again.")
     now = datetime.now(UTC)
     usage = hoyolab_usage.lock(session, user.id, now)
@@ -176,13 +187,14 @@ def link_account(
         auto_checkin=auto_checkin,
         auto_redeem=auto_redeem,
         notify=notify,
-        consent_version=consent_version,
+        source=source,
+        consent_version=agreed_version,
         consented_at=now,
         **carried,
     )
     session.add(link)
     session.flush()
-    _queue(session, link, JobKind.VERIFY, JobSource.SITE, now)
+    _queue(session, link, JobKind.VERIFY, JobSource(source), now)
     return link
 
 
@@ -402,6 +414,7 @@ def status(session: Session, user: User | None) -> dict[str, Any]:
     link_answer = {
         "gameUid": link.game_uid,
         "region": link.region,
+        "source": link.source,
         "consentVersion": link.consent_version,
         "linkedAt": _when(link.consented_at),
         "notify": link.notify,

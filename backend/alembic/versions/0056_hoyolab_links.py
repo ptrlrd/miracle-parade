@@ -80,6 +80,7 @@ def upgrade() -> None:
         _switch("auto_checkin"),
         _switch("auto_redeem"),
         _word("notify", "problems"),
+        _word("source", "site"),
         sa.Column("consent_version", sa.Integer(), nullable=False),
         _when("consented_at", nullable=False),
         _created_at(),
