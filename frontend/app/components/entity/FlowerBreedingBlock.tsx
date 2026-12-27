@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { chartAnchor } from "@/app/components/tools/FlowerChart";
 import { FlowerPicture } from "@/app/components/tools/FlowerPicture";
 import { SeedLine } from "@/app/components/tools/SeedLine";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
@@ -10,7 +9,7 @@ import { backendUrl } from "@/lib/backend";
 import { getDataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { type BreedingPair, readFlowerBreeding } from "@/lib/flower-breeding";
-import { colorDepths, crossStep } from "@/lib/flower-chart";
+import { chartAnchor, colorDepths, crossStep } from "@/lib/flower-chart";
 import { localize } from "@/lib/localize";
 import { SEED_SENTENCE, seedKind, seedSource, soldNames } from "@/lib/seed-source";
 import { SHOP_TABLE } from "@/lib/shop-listing";

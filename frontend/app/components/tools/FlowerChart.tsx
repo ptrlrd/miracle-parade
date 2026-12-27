@@ -1,15 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { flowLayout } from "@/lib/flower-chart";
+import { CHART_ANCHOR, chartAnchor, flowLayout } from "@/lib/flower-chart";
 import { FlowerPicture } from "./FlowerPicture";
 import type { FlowerSpeciesView, FlowerView } from "./FlowerBreeder";
-
-export function chartAnchor(key: string): string {
-  return `flower-chart-${key.replace(/\W+/g, "-")}`;
-}
 
 const HEAD = "bg-panel p-3 text-start font-display text-fine font-extrabold sm:sticky sm:top-16 sm:z-[1]";
 const CELL = "block px-3 pb-3 align-top sm:table-cell sm:p-4";
@@ -62,6 +59,10 @@ function Card({
 
 export function FlowerChart({ species }: { species: FlowerSpeciesView[] }) {
   const t = useTranslations("flowers");
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id.startsWith(CHART_ANCHOR)) document.getElementById(id)?.scrollIntoView();
+  }, []);
   const stepLabel = (number: number) => t("step", { number });
   const layouts = species.map((entry) => ({ entry, layout: flowLayout(entry.colors, entry.pairs) }));
   const steps = Math.max(0, ...layouts.map(({ layout }) => layout.steps.length));

@@ -1,5 +1,11 @@
 import type { BreedingPair } from "@/lib/flower-breeding";
 
+export const CHART_ANCHOR = "flower-chart-";
+
+export function chartAnchor(key: string): string {
+  return `${CHART_ANCHOR}${key.replace(/\W+/g, "-")}`;
+}
+
 export interface FlowColor {
   key: string;
   seed: boolean;
