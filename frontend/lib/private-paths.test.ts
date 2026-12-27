@@ -20,10 +20,15 @@ describe("private pages", () => {
     expect(JSON.stringify(await sitemapPaths())).not.toContain("hoyolab");
   });
 
-  it("are never stored by a cache", async () => {
+  it("are never stored by a cache and never named to the next page", async () => {
     const rules = (await nextConfig.headers?.()) ?? [];
     const stored = rules.filter(({ source }) => source.endsWith("/account/hoyolab"));
     expect(stored.map(({ source }) => source)).toEqual(["/account/hoyolab", "/:locale([a-z]{3})/account/hoyolab"]);
-    for (const { headers } of stored) expect(headers).toEqual([{ key: "Cache-Control", value: "private, no-store" }]);
+    for (const { headers } of stored) {
+      expect(headers).toEqual([
+        { key: "Cache-Control", value: "private, no-store" },
+        { key: "Referrer-Policy", value: "no-referrer" },
+      ]);
+    }
   });
 });

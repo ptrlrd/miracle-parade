@@ -22,8 +22,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    const neverStored = [{ key: "Cache-Control", value: "private, no-store" }];
-    return [HOYOLAB_PATH, `/:locale([a-z]{3})${HOYOLAB_PATH}`].map((source) => ({ source, headers: neverStored }));
+    const keptPrivate = [
+      { key: "Cache-Control", value: "private, no-store" },
+      { key: "Referrer-Policy", value: "no-referrer" },
+    ];
+    return [HOYOLAB_PATH, `/:locale([a-z]{3})${HOYOLAB_PATH}`].map((source) => ({ source, headers: keptPrivate }));
   },
   async redirects() {
     return [

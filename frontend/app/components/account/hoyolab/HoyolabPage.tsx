@@ -53,11 +53,15 @@ function Simple({
   );
 }
 
-function BackLink() {
+export function BackLink() {
   const t = useTranslations("hoyolab");
   const locale = useLocale() as Locale;
   return (
-    <a href={getPathname({ href: "/account#settings", locale })} className={buttonClasses({ variant: "secondary" })}>
+    <a
+      href={getPathname({ href: "/account#settings", locale })}
+      rel="noreferrer"
+      className={buttonClasses({ variant: "secondary" })}
+    >
       {t("back")}
     </a>
   );

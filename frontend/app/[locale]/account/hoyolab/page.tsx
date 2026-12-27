@@ -5,7 +5,7 @@ import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("hoyolab");
-  return { title: t("title"), robots: { index: false, follow: false } };
+  return { title: t("title"), referrer: "no-referrer", robots: { index: false, follow: false } };
 }
 
 function Page() {

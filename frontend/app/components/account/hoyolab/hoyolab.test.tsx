@@ -12,13 +12,17 @@ vi.mock("next/navigation", async (original) => ({
   ...(await original<typeof import("next/navigation")>()),
   usePathname: () => place.pathname,
 }));
+vi.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) => key }));
+vi.mock("@/app/components/shell/withMessages", () => ({ withMessages: (_: string[], page: unknown) => page }));
 vi.mock("@/i18n/navigation", () => ({
   getPathname: ({ href }: { href: string }) => href,
   Link: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a>,
 }));
 
+import { generateMetadata } from "@/app/[locale]/account/hoyolab/page";
 import { PublicPagesOnly } from "@/app/components/shell/PublicPagesOnly";
 import { CookieFields, NO_SHAPES } from "./CookieFields";
+import { BackLink } from "./HoyolabPage";
 import { HoyolabSettingRow } from "./HoyolabRow";
 import { LinkedView } from "./LinkedView";
 import { LinkForm } from "./LinkForm";
@@ -250,6 +254,20 @@ describe("the settings row", () => {
 
   it("stays for someone who still has a link to remove", () => {
     expect(render(<HoyolabSettingRow status={status({ available: false, link: LINK })} />)).toContain("Manage your link");
+  });
+});
+
+describe("leaving the page", () => {
+  it("does not tell the next page where the visitor came from", () => {
+    for (const html of [render(<BackLink />), form()]) {
+      const back = html.match(/<a [^>]*href="\/account#settings"[^>]*>/g) ?? [];
+      expect(back).toHaveLength(1);
+      expect(back[0]).toContain('rel="noreferrer"');
+    }
+  });
+
+  it("asks the browser for no referrer in the page itself, whatever header a proxy adds", async () => {
+    expect((await generateMetadata()).referrer).toBe("no-referrer");
   });
 });
 

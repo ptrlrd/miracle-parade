@@ -212,6 +212,7 @@ export function LinkForm({
             ) : (
               <a
                 href={getPathname({ href: "/account#settings", locale })}
+                rel="noreferrer"
                 className={`${buttonClasses({ variant: "secondary" })} max-sm:w-full`}
               >
                 {t("cancel")}
