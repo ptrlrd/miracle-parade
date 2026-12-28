@@ -183,7 +183,7 @@ describe("share links in character mode", () => {
     const look = { pieces: { top: 101, shoes: 103 } };
     const search = withWho("manna", fullSearch(MEDIUM, look, null));
     expect(search.startsWith("?who=manna&l=")).toBe(true);
-    const who = readWho(search);
+    const who = readWho(search, DRESS_CHARACTERS);
     expect(who).toEqual({ kind: "character", character: dressCharacterBySlug("manna") });
     const params = studioLinkParams(MEDIUM, search);
     expect(params.ids).toEqual([101, 103]);
@@ -240,7 +240,7 @@ describe("links without a character", () => {
 
   it("treat an unknown who like any link and let the rest decode", () => {
     const search = "?who=nobody&wear=40.50";
-    expect(readWho(search)).toEqual({ kind: "unknown" });
+    expect(readWho(search, DRESS_CHARACTERS)).toEqual({ kind: "unknown" });
     expect(studioLinkParams(PLAYER, search).ids).toEqual([40, 50]);
   });
 });

@@ -1,4 +1,7 @@
+import type { Locale } from "@/i18n/locales";
+import { localize } from "@/lib/localize";
 import { MODELS_URL } from "@/lib/site";
+import type { Neighbor } from "@/types/game-data";
 
 export type DressSize = "small" | "medium" | "big";
 
@@ -49,6 +52,18 @@ export function dressCharacterByEntityId(entityId: string | null | undefined): D
   return DRESS_CHARACTERS.find((character) => neighborEntityId(character) === entityId) ?? null;
 }
 
+export function publicDressPeople(
+  publicNeighbors: readonly Pick<Neighbor, "id" | "name" | "icon">[],
+  locale: Locale,
+): DressPerson[] {
+  const byId = new Map(publicNeighbors.map((neighbor) => [neighbor.id, neighbor]));
+  return DRESS_CHARACTERS.flatMap((character) => {
+    const neighbor = byId.get(neighborEntityId(character));
+    if (!neighbor) return [];
+    return [{ ...character, name: localize(neighbor.name, locale) || character.slug, icon: neighbor.icon ?? null }];
+  });
+}
+
 export function dressManifestUrl(character: DressCharacter): string {
   return `${DRESSUP_URL}/mp/${character.id}.json`;
 }
@@ -58,10 +73,10 @@ export type Who =
   | { kind: "character"; character: DressCharacter }
   | { kind: "unknown" };
 
-export function readWho(search: string): Who {
+export function readWho(search: string, offered: readonly DressCharacter[]): Who {
   const value = new URLSearchParams(search).get(DRESS_PARAM);
   if (value === null) return { kind: "player" };
-  const character = dressCharacterBySlug(value);
+  const character = offered.find((each) => each.slug === value);
   return character ? { kind: "character", character } : { kind: "unknown" };
 }
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { listEntities } from "./api";
 import {
   DRESS_CHARACTERS,
   DRESSUP_URL,
@@ -7,6 +8,7 @@ import {
   dressManifestUrl,
   dressStudioHref,
   neighborEntityId,
+  publicDressPeople,
   readWho,
   withWho,
 } from "./dress-characters";
@@ -52,16 +54,61 @@ describe("the dress-up roster", () => {
   });
 });
 
+describe("the people the studio offers", () => {
+  const everyone = DRESS_CHARACTERS.map((character) => ({
+    id: neighborEntityId(character),
+    name: { eng: `Name of ${character.slug}`, jpn: `${character.slug}の名前` },
+    icon: `/${character.slug}.webp`,
+  }));
+  const hidden = ["neighbor.1005", "neighbor.1015"];
+  const released = everyone.filter((neighbor) => !hidden.includes(neighbor.id));
+
+  it("leaves out a neighbor that is not in the public data", () => {
+    const people = publicDressPeople(released, "eng");
+    expect(people).toHaveLength(16);
+    expect(people.map((person) => neighborEntityId(person)).filter((id) => hidden.includes(id))).toEqual([]);
+    expect(people.map((person) => person.name).filter((name) => !name.startsWith("Name of "))).toEqual([]);
+  });
+
+  it("offers the neighbor with its own settings once it is public", () => {
+    const people = publicDressPeople(everyone, "jpn");
+    expect(people.map((person) => person.slug)).toEqual(DRESS_CHARACTERS.map((character) => character.slug));
+    expect(people.find((person) => person.id === 1015)).toEqual({
+      ...dressCharacterByEntityId("neighbor.1015"),
+      name: "nerinaの名前",
+      icon: "/nerina.webp",
+    });
+  });
+
+  it("does not open a hidden neighbor from an old link", () => {
+    expect(readWho("?who=nerina&l=abc", publicDressPeople(released, "eng"))).toEqual({ kind: "unknown" });
+    expect(readWho("?who=nerina&l=abc", publicDressPeople(everyone, "eng"))).toMatchObject({
+      kind: "character",
+      character: { id: 1015, size: "medium" },
+    });
+  });
+
+  it("skips public neighbors that have no dress-up model", async () => {
+    const fixtures = await listEntities("neighbor");
+    expect(fixtures.length).toBeGreaterThan(0);
+    expect(publicDressPeople(fixtures, "eng")).toEqual([]);
+    expect(publicDressPeople([...fixtures, everyone[0]], "eng").map((person) => person.slug)).toEqual(["glenn"]);
+  });
+});
+
 describe("the who parameter", () => {
   it("means the player when it is absent", () => {
-    expect(readWho("")).toEqual({ kind: "player" });
-    expect(readWho("?l=abc&skin=2")).toEqual({ kind: "player" });
+    expect(readWho("", DRESS_CHARACTERS)).toEqual({ kind: "player" });
+    expect(readWho("?l=abc&skin=2", DRESS_CHARACTERS)).toEqual({ kind: "player" });
   });
 
   it("reads a known slug and flags an unknown one", () => {
-    expect(readWho("?who=tika&wear=1")).toEqual({ kind: "character", character: dressCharacterBySlug("tika") });
-    expect(readWho("?who=nobody")).toEqual({ kind: "unknown" });
-    expect(readWho("?who=")).toEqual({ kind: "unknown" });
+    expect(readWho("?who=tika&wear=1", DRESS_CHARACTERS)).toEqual({
+      kind: "character",
+      character: dressCharacterBySlug("tika"),
+    });
+    expect(readWho("?who=nobody", DRESS_CHARACTERS)).toEqual({ kind: "unknown" });
+    expect(readWho("?who=", DRESS_CHARACTERS)).toEqual({ kind: "unknown" });
   });
 
   it("puts who first and leaves the rest of the link alone", () => {

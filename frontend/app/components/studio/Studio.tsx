@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useCharacterManifest } from "@/app/components/character/manifest-store";
 import { useNeighborManifest } from "@/app/components/character/neighbor-manifest-store";
 import type { Wardrobe } from "@/app/components/character/PiecePicker";
-import { dressCharacterBySlug, readWho, withWho, type DressPerson } from "@/lib/dress-characters";
+import { readWho, withWho, type DressPerson } from "@/lib/dress-characters";
 import { cn } from "@/lib/cn";
 import { RETURN_PARAM, WEAR_EVENT, withReturn } from "@/lib/studio-return";
 import type { SetNames } from "@/lib/wardrobe";
@@ -34,7 +34,7 @@ function StudioSource({ wardrobe, sets, people }: StudioProps) {
   const [arrival] = useState(() => {
     const query = params.toString();
     const search = query ? `?${query}` : "";
-    return { search, who: readWho(search) };
+    return { search, who: readWho(search, people) };
   });
   const [slug, setSlug] = useState<string | null>(
     arrival.who.kind === "character" ? arrival.who.character.slug : null,
@@ -42,10 +42,9 @@ function StudioSource({ wardrobe, sets, people }: StudioProps) {
   const [search, setSearch] = useState(arrival.search);
   const [unknownWho, setUnknownWho] = useState(arrival.who.kind === "unknown");
 
-  const character = dressCharacterBySlug(slug);
-  const person = character ? (people.find((entry) => entry.slug === character.slug) ?? { ...character, name: character.slug, icon: null }) : null;
-  const player = useCharacterManifest(character === null);
-  const neighbor = useNeighborManifest(character);
+  const person = people.find((entry) => entry.slug === slug) ?? null;
+  const player = useCharacterManifest(person === null);
+  const neighbor = useNeighborManifest(person);
 
   const choose = (next: string | null) => {
     if (next === slug) return;
