@@ -8,7 +8,8 @@ import { tagDictionary } from "@/lib/tags";
 import { doughPrices } from "@/lib/shop-listing";
 import { shopShelves, stockSummary, type StockSummary } from "@/lib/shop-stock";
 import { itemFacts } from "@/lib/item-cards";
-import { withIsletRows } from "@/lib/islets";
+import { isletZones, withIsletRows } from "@/lib/islets";
+import { npcRoles } from "@/lib/npc-roles";
 import { loadToolSkinGroups } from "@/lib/tool-skins";
 import { buildDishListing } from "@/lib/dish-listing";
 import { BROWSE_KINDS, listedIn, ROUTE_SEGMENTS, type RouteSegment } from "@/lib/entity-links";
@@ -37,7 +38,9 @@ export async function loadBrowseData(segment: RouteSegment, locale: Locale): Pro
   ]);
   const translate = createTranslator({ locale, messages });
   const listed: Entity[] = lists.flat();
-  const all = segment === "islets" ? withIsletRows(listed, await getDataTable(ISLETS_TABLE)) : listed;
+  const isletTable = segment === "islets" ? await getDataTable(ISLETS_TABLE) : null;
+  const all = segment === "islets" ? withIsletRows(listed, isletTable) : listed;
+  const zones = isletZones(isletTable);
   const byId = new Map(all.map((entity) => [entity.id, entity]));
   const toolSkins =
     segment === "items"
@@ -47,6 +50,8 @@ export async function loadBrowseData(segment: RouteSegment, locale: Locale): Pro
     locale,
     ...((await hasOwnMessage(locale, "detail.islet.meet")) ? {} : { meetLocale: DEFAULT_LOCALE }),
     t: translate as unknown as BrowseContext["t"],
+    ...(zones ? { isletZones: zones } : {}),
+    ...(segment === "npcs" ? { npcRole: await npcRoles(locale) } : {}),
     all,
     ...(tags ? { tags } : {}),
     get: (ref) => {

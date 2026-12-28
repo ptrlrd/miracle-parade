@@ -445,7 +445,7 @@ function BrowseView({
       : changeFinder(() => ({ held: {} }));
   const bar = config.bar;
   const selection = barSelection(state, config);
-  const byTab = bar !== undefined && (state.grouped || state.sort === config.sorts[0]?.key);
+  const byTab = (bar !== undefined || config.groups !== undefined) && (state.grouped || state.sort === config.sorts[0]?.key);
   const groups = useMemo(
     () => (byTab ? groupByTab(visible, config, counts) : null),
     [byTab, visible, config, counts],

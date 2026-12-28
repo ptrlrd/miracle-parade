@@ -118,3 +118,18 @@ export function isletPictures(table: DataTable | null, artUrl: string): Readonly
   }
   return pictures;
 }
+
+export interface IsletZones {
+  zones: { id: string; title: Localized }[];
+  groupOf: (islet: Islet) => string;
+  zoneOf: (islet: Islet) => Localized | undefined;
+}
+
+export function isletZones(table: DataTable | null): IsletZones | undefined {
+  if (!table) return undefined;
+  return {
+    zones: table.sections.map(({ id, title }) => ({ id, title })),
+    groupOf: (islet) => islet.zone?.section ?? "",
+    zoneOf: (islet) => homeZone(table, islet)?.title,
+  };
+}

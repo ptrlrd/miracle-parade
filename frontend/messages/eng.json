@@ -651,6 +651,34 @@
     "hexia": "Hexia Galaxy",
     "taffeh": "Taffeh Galaxy"
   },
+  "npcPlace": {
+    "planet": "On your planet",
+    "bazaar": "At the Galactic Bazaar",
+    "stories": "In Neighbor stories"
+  },
+  "npcRole": {
+    "mobai": "Loomi Co. coordinator who handles your house and hosts events",
+    "glenn": "Runs Glenn's Goods, where you buy and sell",
+    "elsasani": "Looks after the Planet Station and drives you into the Starsea",
+    "mors": "Researcher who runs the Omni-Gallery",
+    "trixie": "Intern news anchor of Shortwave News Buzz",
+    "kookoo": "Trixie's egg-shaped robot assistant",
+    "goodman": "Bazaar guide who does street interviews for Bazaar Jelly",
+    "fella": "Loomix Co. staff who registers your planet and hands out Trading Racks",
+    "nalo": "Barista and owner of Cafe Untamed",
+    "aleo": "Bazaar Stage host of Beat Boogie and Pitch & Profit",
+    "civilla": "Runs the Hat-Trick Magic Wheel",
+    "riffe": "Storyteller who hosts Storytime",
+    "nimue": "Hair Magician at the Spellbound Salon",
+    "melon": "Elderly melon seller on Harpeno's patrol route",
+    "matteo": "Fast-talking merchant in Harpeno's and Tika's stories",
+    "kate": "Co-host of \"Kate & Kathy's Beauty Talk\" who does the video side",
+    "kathy": "Co-host of \"Kate & Kathy's Beauty Talk\" who finds the pretty things",
+    "maxwell": "Young film director in Manna's story",
+    "kylie": "Nurse at Starsea Hospital in Heyu's story",
+    "pablo": "Tika's agriculture professor, heard by phone",
+    "miles": "Self-styled treasure hunter in several stories"
+  },
   "neighborRole": {
     "neighbor": "Neighbors",
     "npc": "NPCs"
@@ -1157,6 +1185,8 @@
       }
     },
     "labels": {
+      "role": "Role",
+      "zone": "Zone",
       "sortCatalog": "Default order",
       "sortOmnidex": "Omnidex order",
       "sortName": "Name (A to Z)",
@@ -2337,265 +2367,6 @@
       "wheneverLead": "Good things to do in a longer session.",
       "count": "{done} of {total}"
     },
-    "howItWorks": "See how it works",
-    "eventNames": {
-      "starry-surprise-day": "Starry Surprise Day"
-    },
-    "tasks": {
-      "glenn": {
-        "title": "Check Glenn's Goods",
-        "hint": "Most of his shelves change every day."
-      },
-      "anchors": {
-        "title": "Buy Star Anchors at Loomix Mart",
-        "hint": "The Daily New shelf changes too."
-      },
-      "footprints": {
-        "title": "Finish your Daily Footprints",
-        "hint": "A new set of tasks arrives every day."
-      },
-      "event": {
-        "title": "Today's event tasks: {event}"
-      },
-      "water": {
-        "title": "Water your crops and flowers",
-        "hint": "Watered crops grade better, and watered flowers can breed overnight."
-      },
-      "neighbors": {
-        "title": "Chat with your Neighbors and give gifts",
-        "hint": "The first chat each day raises Bond, and each Neighbor takes one gift a day."
-      },
-      "perks": {
-        "title": "Use your Neighbors' daily perks",
-        "hint": "Such as Dorjelang's hat draw or Msafiri's expedition, once your Bond is high enough."
-      },
-      "mors": {
-        "title": "Answer Mors's daily trivia",
-        "hint": "Once your Omni-Gallery is built."
-      },
-      "stardash": {
-        "title": "Deliver StarDash orders",
-        "hint": "Your Delivery Skill sets how many you can take a day."
-      },
-      "bazaar": {
-        "title": "Earn Bazaar Jellies at the Galactic Bazaar",
-        "hint": "All Bazaar activities share one daily limit."
-      },
-      "diy": {
-        "title": "Daily DIY for Glenn",
-        "hint": "His daily crafting request."
-      },
-      "pass": {
-        "title": "Claim your daily Lucasprouts",
-        "hint": "If you have the Planet Nurturing Pass."
-      },
-      "market": {
-        "title": "Check Greenmarket prices",
-        "hint": "The Galactic Bazaar's price board shows other planets' prices."
-      },
-      "farm": {
-        "title": "Harvest, replant and fertilize"
-      },
-      "voyage": {
-        "title": "Take a Starsea Voyage",
-        "hint": "Each Islet landing uses one Star Anchor."
-      },
-      "gather": {
-        "title": "Gather wood, stone and flowers",
-        "hint": "Dirt mounds can hold Meteorite Ore."
-      },
-      "stars": {
-        "title": "Look for Shooting Stars and Drifting Stars",
-        "hint": "Catch Shooting Stars with the Insect Net. Drifting Stars are on the beach."
-      },
-      "story": {
-        "title": "Continue your Memos and grow the Luca Arbor",
-        "hint": "Some Memo steps wait for the next reset."
-      },
-      "cook": {
-        "title": "Cook to raise your proficiency",
-        "hint": "A dish sells for more as your proficiency grows."
-      },
-      "visit": {
-        "title": "Visit another planet",
-        "hint": "Shop their Glenn's Goods, check their Trading Rack or leave a Friendship Surprise Box."
-      },
-      "restock": {
-        "title": "Restock your Trading Rack and Welcome Gift Stand"
-      }
-    },
-    "footprints": {
-      "title": "How Daily Footprints work",
-      "intro": "Daily Footprints is a task list in the Footprints Journal. Each day it hands out one set of {perSet} tasks, and every task you finish pays {reward}.",
-      "introPlain": "Daily Footprints is a task list in the Footprints Journal. Each day it hands out one set of {perSet} tasks.",
-      "starter": "The {count} starter sets keep to the basics, such as <examples></examples>.",
-      "sets": "The {count} full sets cover more ground, such as <examples></examples>.",
-      "mingle": "The Galactic Bazaar has its own Daily Mingle: {count} tasks, such as <examples></examples>, that pay rewards like {reward}.",
-      "minglePlain": "The Galactic Bazaar has its own Daily Mingle: {count} tasks, such as <examples></examples>.",
-      "quote": "“{text}”",
-      "fullListBelow": "Every set and task the game lists is below, grouped as in the Footprints Journal. Open a group to read it.",
-      "showOffTitle": "How to show something off",
-      "showOff": "Open your Backpack, choose the item and show it off. Show it to a Neighbor for tasks that name a Neighbor, or do it at the Galactic Bazaar for Bazaar tasks. The task tells you what kind of item to bring: a fish, an insect, a shore-dweller or a crop.",
-      "sharedReward": "Every task here pays {count} <reward></reward>."
-    },
-    "taskListsJump": "Jump to a task list"
-  },
-  "toolsPage": {
-    "title": "Tools",
-    "lead": "Everything you can use on top of the wiki: a daily checklist, planners for your house, outfits and voyages, calculators, quick lookups and boards for meeting other players.",
-    "main": "Start here",
-    "items": {
-      "dailies": {
-        "title": "Daily tracker",
-        "body": "Check off what you have done today, add your own tasks, and get a reminder at the daily reset."
-      },
-      "flowers": {
-        "title": "Flower breeding",
-        "body": "Pick a color and see which seeds you need and what to plant together."
-      },
-      "gifts": {
-        "title": "Gift finder",
-        "body": "What each neighbor loves, likes and dislikes."
-      },
-      "calendar": {
-        "title": "Event Center",
-        "body": "Events, countdowns, birthdays, seasons and market windows."
-      },
-      "systems": {
-        "title": "Game systems",
-        "body": "Each part of the game with its guides, tools and pages."
-      },
-      "greennote": {
-        "title": "GreenNote",
-        "body": "Farming Skill levels, crop grades, fertilizers, flowers and selling in one place."
-      },
-      "codes": {
-        "title": "Redeem codes",
-        "body": "One-tap links to the official redeem page."
-      },
-      "planet": {
-        "title": "Your account",
-        "body": "Your neighbors and what you have found."
-      },
-      "voyage": {
-        "title": "Starsea Voyage",
-        "body": "Every islet, its tier chances, what lives there and who to bring.",
-        "label": "Interactive map"
-      },
-      "studio": {
-        "title": "My Look",
-        "body": "Try on clothes and whole outfit sets in 3D."
-      },
-      "catch": {
-        "title": "What's out right now",
-        "body": "Fish, bugs, animals and forage you can find at this hour, season and weather."
-      },
-      "catchRecords": {
-        "title": "Biggest catches",
-        "body": "The biggest fish, bugs and animals players have recorded."
-      },
-      "planner": {
-        "title": "House planner",
-        "body": "Lay out furniture on your house's floor plan and share it."
-      },
-      "finder": {
-        "title": "Item finder",
-        "body": "Type any item to see where it comes from and what it is used for."
-      },
-      "crafting": {
-        "title": "Crafting calculator",
-        "body": "Pick furniture, a whole set or dishes and get one list of every material you need."
-      },
-      "friends": {
-        "title": "Yoohoo",
-        "body": "Share your Star Code and find players to add on your server."
-      },
-      "codeBoard": {
-        "title": "Codes and groups",
-        "body": "Event invites and team-up posts from other players."
-      },
-      "questions": {
-        "title": "Questions",
-        "body": "Ask other players about the game and answer their questions."
-      },
-      "market": {
-        "title": "Market",
-        "body": "Find the planets paying the most for crops and selling the Glenn's Goods items you want, list your own, and trade items with players."
-      },
-      "discord": {
-        "title": "Discord bot",
-        "body": "Add Mobai to your server to look up anything from the wiki in chat."
-      },
-      "calls": {
-        "title": "Starsea Call tracker",
-        "body": "Count your calls per pool, see the next guarantee and what you still need."
-      },
-      "arbor": {
-        "title": "Luca Arbor planner",
-        "body": "How much Luca to your next unlock, and every level on the way."
-      },
-      "vignettes": {
-        "title": "Vignettes",
-        "body": "Every Vignette setup in a grid: what it needs, the placement rule and the reward, plus the Decorating Skill levels."
-      },
-      "neighborPlanner": {
-        "title": "Neighbor planner",
-        "body": "Which neighbors to bring for each skill, and the Bond talents each one unlocks."
-      },
-      "blueprints": {
-        "title": "MiniCorner",
-        "body": "Blueprint codes from other players, with pictures, every piece each one needs, comments and creators to follow."
-      },
-      "passport": {
-        "title": "Planet Passport",
-        "body": "A picture card with your name, Star Code and best friends to post anywhere."
-      },
-      "achievements": {
-        "title": "Achievements",
-        "body": "Every achievement with its goal, tiers and points, and every title and how to earn it."
-      }
-    },
-    "groups": {
-      "today": "Today",
-      "plan": "Plan your planet",
-      "collect": "Collect",
-      "community": "With other players",
-      "reference": "Look it up"
-    }
-  },
-  "systems": {
-    "lead": "One page for each part of the game: how it works, the guides that teach it, the calculators and trackers for it, and where its details live on the site.",
-    "guides": "Guides",
-    "tools": "Calculators and trackers",
-    "sections": "On the site",
-    "items": {
-      "neighbors": {
-        "name": "Neighbors",
-        "blurb": "Friendship, gifts, requests, routines and Keepsakes.",
-        "body": "Your Bond with a neighbor goes from level 1 to level 8. Each step needs one thing done first: meeting the neighbor again in the Starsea for level 2, then one Bond Memo story task per level, and level 8 makes the neighbor your BFF. Along the way neighbors have gift tastes, requests, daily routines, a four-chapter Story and Keepsakes of their own."
-      },
-      "home": {
-        "name": "Home",
-        "blurb": "House upgrades, Home Rating, Vignettes and furniture dyeing.",
-        "body": "Bigger houses are ordered from Housing Services on Loomix Mart, and each one also raises how much your Storage holds. Once your house is a Small Cottage you can ask for a Home Rating, which looks at the furniture inside: how much there is, how well colors, styles and materials match, how rare it is and which sets it comes from. Higher star levels are needed to order bigger houses, and furniture you own can be recolored with Color Cans at the DIY Bench."
-      },
-      "starsea-voyage": {
-        "name": "Starsea Voyage",
-        "blurb": "Sailing the Starsea, Islets and companions.",
-        "body": "Islets are the small islands you land on during a Starsea Voyage. Each of the three Starsea zones holds twelve of them, and you need a Star Anchor to dock at one. Every Islet has its own featured creatures and local specialties, and the neighbors you bring along each have their own gathering skills."
-      },
-      "money": {
-        "name": "Money and shops",
-        "blurb": "Dough, the other currencies and shops.",
-        "body": "Dough is the everyday money: you earn it by selling what you catch, grow and cook, and it pays for almost everything at Glenn's Goods. Other shops take their own currency: Loomix Mart takes Footprints, the Prize Kiosk at the Galactic Bazaar takes Bazaar Jelly and the Neighbor Wardrobe takes Neighbor Outfit Tokens. A shelf on daily rotation shows only a few of its listed items each day."
-      },
-      "progress": {
-        "name": "Progress",
-        "blurb": "Quests, daily tasks, achievements, titles, ranks and reactions.",
-        "body": "Quests are called Memos, and they run through each neighbor's story and the planet's story. Daily Footprints in the Footprints Journal hand out one set of four tasks a day, and a game day runs from 06:00 to 05:59. Achievements, titles, skill ranks and Reactions are the longer goals, each listed with how it is earned."
-      }
-    },
-    "topics": "Details on the pages",
     "openHub": "Open the overview"
   },
   "greennote": {

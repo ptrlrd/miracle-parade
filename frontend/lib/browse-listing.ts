@@ -3,7 +3,7 @@ import type { BrowseCard, BrowseConfig, BrowseData, BrowseItem, BrowseListing } 
 
 export function toCard(item: BrowseItem, tabFacet?: string): BrowseCard {
   const { id, kind, slug, href, name, description, art, catalogNo, rarity, scene, pieceIds, fields } = item;
-  const tab = tabFacet ? item.facets[tabFacet]?.[0] : undefined;
+  const tab = tabFacet ? item.facets[tabFacet]?.[0] : item.tab;
   return {
     id,
     kind,
