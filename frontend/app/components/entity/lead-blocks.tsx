@@ -68,7 +68,7 @@ export function FactStrip({
   return (
     <dl
       className={cn(
-        "grid grid-cols-2 items-center gap-x-4 gap-y-5 lg:flex lg:flex-wrap lg:gap-x-9 lg:gap-y-4",
+        "grid grid-cols-2 items-start gap-x-4 lg:items-center gap-y-5 lg:flex lg:flex-wrap lg:gap-x-9 lg:gap-y-4",
         className,
       )}
     >

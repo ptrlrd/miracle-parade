@@ -64,7 +64,7 @@ export async function DailyTaskLists() {
               </p>
             )}
             {reward && (
-              <p className="max-w-measure">
+              <p className="prose-links max-w-measure">
                 <Spoken locale={rewardVoice.locale}>
                   {rewardVoice.t.rich("daily.footprints.sharedReward", {
                     count: reward.count,

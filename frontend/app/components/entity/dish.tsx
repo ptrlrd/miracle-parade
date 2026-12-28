@@ -146,7 +146,7 @@ export function DishFills({ dish, say }: { dish: DishDetails; say: Voices["say"]
         const key = FILL_LINE[end][capped ? "capped" : "plain"];
         const { t, locale, format } = say(key);
         return (
-          <p key={end}>
+          <p key={end} className="prose-links">
             {t.rich(key, {
               b: (chunks) => <b className="font-extrabold">{chunks}</b>,
               items: () =>

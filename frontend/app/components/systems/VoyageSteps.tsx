@@ -20,7 +20,7 @@ export async function VoyageSteps() {
   return (
     <section aria-labelledby="system-how">
       <LeafHeading id="system-how" title={t("howItWorks")} tone="starsea" variant="article" />
-      <ol className="flex max-w-measure list-decimal flex-col gap-2 pl-6">
+      <ol className="prose-links flex max-w-measure list-decimal flex-col gap-2 pl-6">
         {STEPS.map(({ key, href }) => {
           const voice = say(`systems.voyageSteps.${key}`);
           return (
