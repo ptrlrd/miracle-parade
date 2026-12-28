@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/locales";
 import { wayToGet, type WayToGet } from "@/lib/furniture-index";
 import { localize } from "@/lib/localize";
-import { DOUGH, sellsForNeighbors, type ShopListing } from "@/lib/shop-listing";
+import { countedIn, DOUGH, sellsForNeighbors, type ShopListing } from "@/lib/shop-listing";
 import { firstSource, shortSource } from "@/lib/source-names";
 import type { Entity, Furniture, Localized, Recipe, RecipeMaterial, SourceLine } from "@/types/game-data";
 
@@ -22,10 +22,19 @@ export function pieceWay(piece: Furniture, listings: readonly ShopListing[], loc
   return {
     type: "price",
     amount: priced.price,
-    currency: localize(priced.currency, locale),
+    currency: countedIn(priced.currency, locale),
     currencyKey: priced.currency.eng ?? "",
     dough: priced.currency.eng === DOUGH,
   };
+}
+
+export function sourceLabels(piece: Pick<Furniture, "sources">): Localized[] {
+  const labels = (piece.sources?.value ?? []).filter((line) => line.type !== CRAFTING && !line.price).map((line) => line.label);
+  return labels.filter((label, at) => labels.findIndex((each) => each.eng === label.eng) === at);
+}
+
+export function allSources(labels: readonly Localized[], locale: Locale): string {
+  return labels.map((label) => firstSource(localize(label, locale))).join("; ");
 }
 
 export function pieceSource(
@@ -36,6 +45,8 @@ export function pieceSource(
 ): string {
   const regular = listings.find((listing) => !listing.temporary && !sellsForNeighbors(listing.sectionId));
   if (regular) return regular.shop;
+  const several = sourceLabels(piece);
+  if (several.length > 1) return allSources(several, locale);
   const lines = piece.sources?.value ?? [];
   const label =
     lines.find((line) => line.type !== CRAFTING)?.label ??

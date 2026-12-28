@@ -6,6 +6,7 @@ import { entitiesById } from "@/lib/data-blocks";
 import type { DataCell, DataSection } from "@/lib/data-tables";
 import { shownTable } from "@/lib/data-view";
 import { localize } from "@/lib/localize";
+import { countedIn } from "@/lib/shop-listing";
 import { shelfTitle, stockSummary, type PriceRange } from "@/lib/shop-stock";
 
 type Translate = (key: "singlePrice" | "priceRange", values: Record<string, string | number>) => string;
@@ -58,7 +59,7 @@ export async function ShopShelves({ shelves }: { shelves: readonly DataSection[]
         ...(first?.href ? { href: first.href } : {}),
         ...(first?.icon ? { icon: first.icon } : {}),
         price: typeof price === "number" ? price : null,
-        currency: typeof currency === "string" ? currency : "",
+        currency: typeof currency === "string" ? countedIn({ [locale]: currency }, locale) : "",
         level: typeof level === "number" ? level : null,
         temporary: isTemporary(shelf.rows[index].restocks),
       });

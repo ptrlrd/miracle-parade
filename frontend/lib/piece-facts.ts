@@ -11,7 +11,7 @@ import type { DataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { shortKey } from "@/lib/profit";
-import { listingsFromTable } from "@/lib/shop-listing";
+import { countedIn, listingsFromTable } from "@/lib/shop-listing";
 import type { Entity, EntityKind, ExtraDetail, Recipe, Shop, SourceLine } from "@/types/game-data";
 
 const CARD_ROW = "Obtained from";
@@ -107,7 +107,7 @@ function shopReader(input: PieceFactsInput): (entity: Entity) => PieceShop[] {
     for (const line of sourcesOf(entity).filter(isPriced)) {
       const shop = localize(line.label, locale);
       if (shop && !named.has(shop)) {
-        named.set(shop, { shop, price: line.price, currency: localize(line.currency, locale) });
+        named.set(shop, { shop, price: line.price, currency: countedIn(line.currency, locale) });
       }
     }
     return [...named.values()];

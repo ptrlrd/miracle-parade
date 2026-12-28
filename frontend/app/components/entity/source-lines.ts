@@ -6,6 +6,7 @@ import { entityHref } from "@/lib/entity-links";
 import { exactSource, type ExactSource, type KeepsakeSource } from "@/lib/exact-source";
 import { KEEPSAKE_ANCHOR } from "@/lib/keepsake-links";
 import { severalOf, type LeadLine, type LineKey, type LineLink, type SaidLine } from "@/lib/lead-line";
+import { counted, isPlural, pluralOf } from "@/lib/plural";
 import { seedUnlockLevel } from "@/lib/seed-facts";
 import { listingsFromTable, sellsForNeighbors, SHOP_TABLE } from "@/lib/shop-listing";
 import { DETAILS_ROW, rowOf } from "@/lib/source-details";
@@ -13,6 +14,8 @@ import { firstSource, sourceHref } from "@/lib/source-names";
 import { getWhere } from "@/lib/where";
 import type { Entity, EntityKind, Forage, Localized, Shop } from "@/types/game-data";
 
+const SERVICES_TABLE = "neighbor-services";
+const RACKS_SECTION = "trading-racks";
 const KEEPSAKES_TABLE = "neighbor-keepsakes";
 const ARCHIBOOS_SECTION = "archiboos";
 const FARMING_TABLE = "farming";
@@ -31,6 +34,7 @@ const GROWS_INTO_ROW = "Grows into";
 const REGULAR = "Regular";
 const WARDROBE = "Neighbor Wardrobe";
 const GALLERY_TYPES: ReadonlySet<string> = new Set(["Flower", "Fruit", "Mushroom", "Seed", "Shrub", "Tree"]);
+const COOKED_TYPES: ReadonlySet<string> = new Set(["Flower", "Fruit", "Mushroom"]);
 const COMPOSTED_TYPES: ReadonlySet<string> = new Set(["Shrub", "Tree"]);
 const CHEST = /^(.+) Starsea Voyage Surprise Chest$/;
 const PLACED_SOURCES: Readonly<Record<string, LineKey>> = {
@@ -45,7 +49,12 @@ const INGREDIENTS: readonly EntityKind[] = ["crop", "forage", "item"];
 const said = (line: SaidLine): SaidLine => line;
 const plain = (text: string | undefined): string => (text ?? "").trim().toLowerCase();
 const linkTo = (entity: Entity, hash = ""): LineLink => ({ text: entity.name, href: `${entityHref(entity)}${hash}` });
-const inBoth = (eng: string, shown: string, locale: Locale): Localized => ({ [locale]: shown, eng });
+const inBoth = (eng: string, shown: string, locale: Locale): Localized => ({ [locale]: shown, eng: counted(eng) });
+
+function severalNamed(name: Localized): { name: Localized; several: "yes" | "no" } {
+  const eng = pluralOf(name.eng ?? "");
+  return name.eng && eng !== name.eng ? { name: { ...name, eng }, several: "yes" } : { name, several: "no" };
+}
 
 async function byName(kinds: readonly EntityKind[], english: string | undefined): Promise<Entity | null> {
   const wanted = plain(english);
@@ -99,17 +108,34 @@ async function keepsakeLines(source: KeepsakeSource): Promise<SourceLead | null>
 export interface SourceLead {
   lines: LeadLine[];
   short: SaidLine;
+  rackSales?: number;
+}
+
+function rackShort(sales: number): SaidLine {
+  return sales === 0 ? { key: "detail.exact.firstRackShort" } : { key: "detail.exact.rackShort", values: { sales } };
+}
+
+export async function rackLines(): Promise<Map<string, SaidLine>> {
+  const table = await getDataTable(SERVICES_TABLE).catch(() => null);
+  const rows = table?.sections.find((section) => section.id === RACKS_SECTION)?.rows ?? [];
+  return new Map(
+    rows.flatMap(({ rack, sales }) =>
+      typeof sales === "number" && Array.isArray(rack)
+        ? rack.flatMap(({ ref }) => (ref ? [[ref, rackShort(sales)] as const] : []))
+        : [],
+    ),
+  );
 }
 
 async function linesFor(source: ExactSource): Promise<SourceLead | null> {
   if (source.type === "keepsake") return keepsakeLines(source);
   if (source.type === "rack") {
-    return source.sales === 0
-      ? { lines: [said({ key: "detail.exact.firstRack" })], short: { key: "detail.exact.firstRackShort" } }
-      : {
-          lines: [said({ key: "detail.exact.rack", values: { sales: source.sales } })],
-          short: { key: "detail.exact.rackShort", values: { sales: source.sales } },
-        };
+    const { sales } = source;
+    return {
+      lines: [said(sales === 0 ? { key: "detail.exact.firstRack" } : { key: "detail.exact.rack", values: { sales } })],
+      short: rackShort(sales),
+      rackSales: sales,
+    };
   }
   const currency = await currencyLink(source.currency);
   const key =
@@ -171,10 +197,14 @@ export async function fruitLines(entity: Entity): Promise<LeadLine[]> {
   const [drops, places] = await Promise.all([getDataTable(DROPS_TABLE).catch(() => null), placesOf(tree)]);
   const chance = shakingChance(drops, tree, entity);
   return [
-    { key: "detail.lead.forageTree", values: { name: entity.name }, links: { tree: linkTo(tree) } },
+    {
+      key: "detail.lead.forageTree",
+      values: severalNamed(entity.name),
+      links: { tree: { ...linkTo(tree), text: severalNamed(tree.name).name } },
+    },
     ...(chance ? [said({ key: "detail.lead.shakeIt", values: { chance } })] : []),
     ...(places.length > 0
-      ? [said({ key: "detail.lead.growsOn", values: { name: tree.name }, links: { places } })]
+      ? [said({ key: "detail.lead.growsOn", values: severalNamed(tree.name), links: { places } })]
       : []),
   ];
 }
@@ -187,7 +217,7 @@ async function wardrobeLines(entity: Entity): Promise<LeadLine[]> {
   const player = await byName(["clothing"], entity.name.eng);
   const sold = player?.kind === "clothing" ? player.sources?.value?.find((line) => line.price && line.currency) : undefined;
   return [
-    { key: "detail.lead.neighborClothing", values: { name: entity.name } },
+    { key: "detail.lead.neighborClothing", values: { name: entity.name, several: isPlural(entity.name.eng ?? "") ? "yes" : "no" } },
     ...(player
       ? [
           said(sold
@@ -230,7 +260,10 @@ export async function plainForageLines(entity: Forage): Promise<LeadLine[]> {
   const opener: SaidLine = plant
     ? { key: "detail.lead.forageSeed", values: { ...values, plant } }
     : GALLERY_TYPES.has(type)
-      ? { key: "detail.lead.forageType", values: { ...values, type: type.toLowerCase() } }
+      ? {
+          key: COOKED_TYPES.has(type) ? "detail.lead.ingredientType" : "detail.lead.forageType",
+          values: { ...values, type: type.toLowerCase() },
+        }
       : isIngredient(entity)
         ? { key: "detail.lead.ingredient", values }
         : (await isMaterial(entity))
@@ -317,7 +350,7 @@ async function seedLines(entity: Entity, table: DataTable | null, shops: readonl
   return [
     { key: "detail.ingredient.noShop", links: { seed } },
     ...(places.length > 0
-      ? [said({ key: "detail.lead.growsOn", values: { name: entity.name }, links: { places } })]
+      ? [said({ key: "detail.lead.growsOn", values: { name: entity.name, several: "no" }, links: { places } })]
       : label
         ? [said({ key: "detail.ingredient.seedLabel", values: { source: label } })]
         : []),
@@ -350,6 +383,6 @@ export async function seedOriginLines(seed: Entity, plant: Entity | undefined): 
     ? []
     : [
         { key: "detail.ingredient.noShop", links: { seed: { text: seed.name } } },
-        { key: "detail.lead.growsOn", values: { name: plant.name }, links: { places } },
+        { key: "detail.lead.growsOn", values: { name: plant.name, several: "no" }, links: { places } },
       ];
 }

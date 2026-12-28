@@ -12,7 +12,7 @@ import { entityPath, isDish as hasDishId } from "@/lib/entity-links";
 import { isInspoCard } from "@/lib/inspo";
 import { pieceNoun } from "@/lib/piece-noun";
 import { localize } from "@/lib/localize";
-import { listingsFromMentions, sellsForNeighbors } from "@/lib/shop-listing";
+import { countedIn, listingsFromMentions, sellsForNeighbors } from "@/lib/shop-listing";
 import {
   alternatesFor,
   clip,
@@ -285,7 +285,7 @@ export function shopOffer(
   const { price, currency } = shelf.rows.find((row) => typeof row.price === "number" && row.price > 0) ?? {};
   const money =
     typeof currency === "object" && currency !== null && !Array.isArray(currency)
-      ? localize(currency as Parameters<typeof localize>[0], locale)
+      ? countedIn(currency as Parameters<typeof countedIn>[0], locale)
       : "";
   return { shop, section: shelf.section.id, price: typeof price === "number" ? price : null, currency: money };
 }

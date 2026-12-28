@@ -5,6 +5,7 @@ import { BACKEND_TAG, backendGetShared, backendUrl, deferDuringBuild } from "@/l
 import type { DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { DOUGH, listingsFromTable, sellsForNeighbors, SHOP_TABLE, type ShopListing } from "@/lib/shop-listing";
+import { DETAILS_ROW, rowOf } from "@/lib/source-details";
 import { firstSource, shortSource, type ShortSource } from "@/lib/source-names";
 import type { Clothing, Furniture, Localized, TagId } from "@/types/game-data";
 
@@ -23,6 +24,7 @@ export interface FurnitureSketch {
   materials: TagId[];
   way: WayToGet | null;
   source: string | null;
+  details: string | null;
   set: string | null;
 }
 
@@ -86,6 +88,7 @@ export function sketchFurniture(
     materials: piece.materials?.value ?? [],
     way: wayToGet(piece, listings.get(piece.id) ?? [], locale),
     source: sharedSource(piece),
+    details: rowOf(piece, DETAILS_ROW)?.value.eng ?? null,
     set: piece.setTheme.value,
   }));
 }
@@ -156,6 +159,13 @@ export interface SharedSource {
   wholeSet: boolean;
 }
 
+function membersOf(sketches: ReadonlyMap<string, FurnitureSketch>, source: string): FurnitureSketch[] {
+  const labeled = [...sketches.values()].filter((each) => each.source === source);
+  const described = labeled.filter((each) => each.details);
+  const sharesText = new Set(described.map((each) => each.details)).size < described.length;
+  return sharesText ? described : labeled;
+}
+
 export function fromSameSource(
   sketches: ReadonlyMap<string, FurnitureSketch>,
   id: string,
@@ -163,9 +173,9 @@ export function fromSameSource(
 ): SharedSource | null {
   const source = sketches.get(id)?.source;
   if (!source) return null;
-  const others = [...sketches.values()].filter(
-    (each) => each.id !== id && each.source === source && !set.includes(each.id),
-  );
+  const members = membersOf(sketches, source);
+  if (!members.some((each) => each.id === id)) return null;
+  const others = members.filter((each) => each.id !== id && !set.includes(each.id));
   const wholeSet = set.length > 1 && others.length === 0 && set.every((piece) => sketches.get(piece)?.source === source);
   return { source, others: others.sort((a, b) => a.no - b.no), wholeSet };
 }

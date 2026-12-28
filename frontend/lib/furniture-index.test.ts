@@ -79,6 +79,7 @@ describe("similar furniture", () => {
     materials: ["material:wood"],
     way: null,
     source: null,
+    details: null,
     set: null,
     ...more,
   });
@@ -143,6 +144,19 @@ describe("pieces from the same source", () => {
   it("lists the others in catalog order and leaves out the piece's own set", () => {
     const sketches = new Map([from(3, chest), from(1, chest), from(2, chest, "Farm"), from(4, "Memo Task Reward")]);
     expect(fromSameSource(sketches, "f.1", ["f.1", "f.2"])).toMatchObject({ others: [{ id: "f.3" }], wholeSet: false });
+  });
+
+  it("lists only the pieces of a described box, not every piece with its label", () => {
+    const boxed = (no: number, details: string | null) => {
+      const [id, sketch] = from(no, "Neighbor Minigames on Islets");
+      return [id, { ...sketch, details }] as const;
+    };
+    const text = "It's one of 3 pieces in the box.";
+    const sketches = new Map([boxed(1, text), boxed(2, text), boxed(3, text), boxed(4, null)]);
+    expect(fromSameSource(sketches, "f.1", [])?.others.map((each) => each.id)).toEqual(["f.2", "f.3"]);
+    expect(fromSameSource(sketches, "f.4", [])).toBeNull();
+    const memos = new Map([boxed(1, "Mobai gives you one."), boxed(2, "Glenn gives you one."), boxed(3, null)]);
+    expect(fromSameSource(memos, "f.1", [])?.others.map((each) => each.id)).toEqual(["f.2", "f.3"]);
   });
 
   it("says the whole set comes from there when nothing else does", () => {

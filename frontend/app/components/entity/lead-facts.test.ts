@@ -162,7 +162,7 @@ describe("tree, wood and crop descriptions", () => {
 
   it("falls back to the plain sentence with nothing to go on", async () => {
     expect(await describeEntry(make("forage", "Pure Snowflake"))).toBe(
-      "Pure Snowflake is a forageable for your Omni-Gallery.",
+      "Pure Snowflake is something you can collect.",
     );
   });
 });

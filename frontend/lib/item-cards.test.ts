@@ -33,7 +33,7 @@ const facts = itemFacts(
 
 describe("the one fact on an item card", () => {
   it("counts what a box can hold and names its price", () => {
-    expect(facts.get("item.box")).toMatchObject({ type: "box", count: 2, price: { amount: 30, currency: "Bazaar Jelly" } });
+    expect(facts.get("item.box")).toMatchObject({ type: "box", count: 2, price: { amount: 30, currency: "Bazaar Jellies" } });
   });
 
   it("names the regular crop a seed grows", () => {

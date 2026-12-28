@@ -1,5 +1,6 @@
 import type { DataCell, DataItem, DataSection, DataTable } from "@/lib/data-tables";
 import type { LeadLine, LineLink } from "@/lib/lead-line";
+import { counted } from "@/lib/plural";
 import type { Banner, Localized } from "@/types/game-data";
 
 export const POOLS_TABLE = "starsea-call-pools";
@@ -13,7 +14,6 @@ export const TERM_TABLES = [POOLS_TABLE, OMNIDEX_TABLE, SEASON_TABLE, SERVICES_T
 const VOUCHER = "Omni-Voucher";
 const KUDOS = "Kudos Jelly";
 const EXPLAINED: ReadonlySet<string> = new Set([VOUCHER, "Yarn", "Block", "Curio Cloth", "Curio Block", KUDOS]);
-const UNCOUNTED: ReadonlySet<string> = new Set(["Yarn", "Curio Cloth", KUDOS]);
 const SET_QUALITIES: ReadonlySet<string> = new Set(["Miracle", "Stellar"]);
 const MINICORNER = "MiniCorner";
 const CARD_PREFIX = "Inspo Card: ";
@@ -52,10 +52,6 @@ function sectionOf(tables: Tables, table: string, id: string): DataSection | und
 
 function amountOf(cell: DataCell, name: string): number {
   return sum(items(cell).filter((item) => item.name.eng === name).map((item) => item.qty ?? 1));
-}
-
-export function counted(name: string): string {
-  return UNCOUNTED.has(name) ? name : `${name}s`;
 }
 
 export function eitherOf(numbers: readonly number[]): string {

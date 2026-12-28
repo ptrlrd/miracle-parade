@@ -64,7 +64,7 @@ describe("page description prices", () => {
   it("names the shop, price and currency of the real listing only", async () => {
     mentions.current = [shelf];
     const text = await entityDescription(wallpaper, "eng");
-    expect(text).toContain("Loomix Mart (600 Footprint)");
+    expect(text).toContain("Loomix Mart (600 Footprints)");
     expect(text).not.toContain("1,090");
   });
 });
@@ -106,7 +106,7 @@ describe("where a piece comes from in the page description", () => {
   it("keeps the player's own shop as the one it names", async () => {
     mentions.current = [wardrobe, sold("glenn-tops", "Glenn's Goods: Tops", 900)];
     const text = await entityDescription(dress, "eng");
-    expect(text).toContain("itemFinder.types.shop: Glenn's Goods (900 Token)");
+    expect(text).toContain("itemFinder.types.shop: Glenn's Goods (900 Tokens)");
     expect(text).not.toContain("soldForNeighbors");
   });
 });

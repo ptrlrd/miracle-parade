@@ -1,4 +1,5 @@
 import type { Voice } from "@/i18n/voices";
+import { counted } from "@/lib/plural";
 import type { Localized } from "@/types/game-data";
 
 export type LineKey = Parameters<Voice["t"]>[0];
@@ -21,5 +22,5 @@ export function isSaid(line: LeadLine): line is SaidLine {
 }
 
 export function severalOf(name: Localized): Localized {
-  return name.eng ? { ...name, eng: `${name.eng}s` } : name;
+  return name.eng ? { ...name, eng: counted(name.eng) } : name;
 }

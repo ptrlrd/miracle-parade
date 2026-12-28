@@ -72,6 +72,7 @@ import { comesForMeals, SHARED_MEALS_HREF } from "@/lib/shared-meals";
 import { known } from "@/lib/known-facts";
 import { CROP_GRADES_TABLE, gradeMention, seedListings } from "@/lib/crop-seeds";
 import { articleFor, getWhere, isletMapHref, whereRefs, whereRole, type WhereRole } from "@/lib/where";
+import { counted } from "@/lib/plural";
 import { listingsFromMentions, listingsFromTable, purchaseTerms, sellsForNeighbors, type ShopListing } from "@/lib/shop-listing";
 import { clothingNumber, STUDIO_PATH, studioHref } from "@/lib/character";
 import { sceneOf, withSetIcon } from "@/lib/set-art";
@@ -141,6 +142,7 @@ import { sayLine } from "./LeadLines";
 import {
   composterLines,
   exactLead,
+  rackLines,
   fruitLines,
   gradeLines,
   ingredientSources,
@@ -181,7 +183,8 @@ import { clothingSketches, goesWith, sameType } from "@/lib/clothing-index";
 import { grownFrom, regularPlant, withItemRefs } from "@/lib/item-cards";
 import { exactSource } from "@/lib/exact-source";
 import { familyOf, furnitureGroups, pairOf } from "@/lib/furniture-families";
-import type { LeadLine } from "@/lib/lead-line";
+import type { LeadLine, SaidLine } from "@/lib/lead-line";
+import { allSources, sourceLabels } from "@/lib/piece-terms";
 import { materialSource } from "@/lib/material-sources";
 import { pieceNoun } from "@/lib/piece-noun";
 import { DETAILS_ROW, EXTRA_COPIES_ROW, MEETING_ROW, rowOf, WORKED_ROW } from "@/lib/source-details";
@@ -794,6 +797,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const exact = entity.kind === "furniture" || entity.kind === "clothing" ? await exactLead(entity, ownMentions) : null;
   const saying = (lines: readonly LeadLine[]): ReactNode[] =>
     lines.map((line, at) => <Fragment key={`said-${at}`}>{sayLine(line, say, locale as Locale)}</Fragment>);
+  const earnedRack = (exact?.rackSales ?? 0) > 0;
+  if (earnedRack) inLead.add(s.gameInfo.sources);
+  const sourceList = entity.kind === "furniture" ? sourceLabels(entity) : [];
   const statedLines = written.length > 0 ? written : (exact?.lines ?? []);
   const offerOf = (mentions: DataMention[]): Offer | null => {
     const offer = shopOffer(mentions, locale as Locale);
@@ -991,7 +997,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       ...craftLead,
       ...saying(statedLines),
       ...(playerListings.length === 0 && obtained && statedLines.length === 0
-        ? [t("detail.sourceLine", { label: s.acquisition.furniture, source: localize(obtained.value, locale) })]
+        ? [t("detail.sourceLine", { label: s.acquisition.furniture, source: sourceList.length > 1 ? allSources(sourceList, locale as Locale) : localize(obtained.value, locale) })]
         : []),
       ...soldLines(neighborListings, "detail.soldForNeighbors"),
     ];
@@ -1079,13 +1085,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
     const traits = familyTraits(terms, family.differs);
     const { t: words } = familyVoice;
     const named = (trait: FamilyTrait) => words(`detail.family.traits.${trait}`);
-    const counted = { count: members.length, complete: family.complete && members.length === family.members.length ? "yes" : "no" };
+    const compares = { count: members.length, complete: family.complete && members.length === family.members.length ? "yes" : "no" };
     for (const { id } of members) compared.add(id);
     return [
       {
         id: FAMILY_ANCHOR,
-        title: words("detail.family.title", { stem: family.stem, ...counted }),
-        jump: words("detail.family.jump", counted),
+        title: words("detail.family.title", { stem: family.stem, ...compares }),
+        jump: words("detail.family.jump", compares),
         tone: "furniture",
         body: (
           <>
@@ -1108,7 +1114,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     const total = setCost(
       terms.map(({ way, source }) => {
         if (way?.type === "source") return { ...way, label: source };
-        return way?.type === "price" && setVoice.locale !== locale ? { ...way, currency: way.currencyKey } : way;
+        return way?.type === "price" && setVoice.locale !== locale ? { ...way, currency: counted(way.currencyKey) } : way;
       }),
     );
     const cost = costWords(total, setVoice);
@@ -1753,7 +1759,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           : planetoids.length > 0
           ? t.rich("detail.lead.forage", { ...rich, name, places: () => <EntityLinks entities={planetoids} /> })
           : tree
-            ? t.rich("detail.lead.forageTree", { ...rich, name, tree: () => <EntityLink entity={tree} /> })
+            ? t.rich("detail.lead.forageTree", { ...rich, name, several: "no", tree: () => <EntityLink entity={tree} /> })
             : t.rich("detail.lead.foragePlain", { ...rich, name }),
       );
       else {
@@ -3082,6 +3088,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
                         furnitureOffer?.page ? <EntityLink entity={furnitureOffer.page} /> : offer.shop
                       ) : exact ? (
                         small(sayLine(exact.short, say, locale as Locale))
+                      ) : sourceList.length > 1 ? (
+                        small(sourceList.map((label, at) => <span key={at} className="block">{sourceName(label)}</span>))
                       ) : (
                         localize(obtained!.value, locale)
                       ),
@@ -3796,7 +3804,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
       name: giver ? localize(giver.name, voice.locale) : short.neighbor,
     });
   };
+  const racks = exact?.rackSales === undefined ? new Map<string, SaidLine>() : await rackLines();
   const wayFact = (id: string): ReactNode => {
+    const rack = racks.get(id);
+    if (rack) return sayLine(rack, say, locale as Locale);
     const way = sketches.get(id)?.way;
     if (!way) return null;
     if (way.type === "craft") return t("detail.craft");
@@ -3804,7 +3815,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     return way.dough ? <DoughAmount amount={way.amount} /> : `${format.number(way.amount)} ${way.currency}`;
   };
   const setIds = entity.kind === "furniture" ? setMentions.flatMap((mention) => rowRefs(mention.rows)) : [];
-  const sameSource = entity.kind === "furniture" ? fromSameSource(sketches, entity.id, setIds) : null;
+  const sameSource = entity.kind === "furniture" && !earnedRack ? fromSameSource(sketches, entity.id, setIds) : null;
   const ownSource = entity.kind === "furniture" ? entity.sources?.value?.[0]?.label : undefined;
   const sourceNode = (spoken: Locale = locale as Locale, inSentence = false): ReactNode => {
     const href = sourceHref(sameSource?.source ?? "");
@@ -3847,7 +3858,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         wholeSet.map((id) => {
           const way = sketches.get(id)?.way;
           if (way?.type === "source") return { ...way, label: sourceWords(way, setVoice) };
-          return way?.type === "price" && setVoice.locale !== locale ? { ...way, currency: way.currencyKey } : way;
+          return way?.type === "price" && setVoice.locale !== locale ? { ...way, currency: counted(way.currencyKey) } : way;
         }),
       );
       const cardsVoice = say(...ONE_SOURCE_SENTENCES);
@@ -4028,7 +4039,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 {costs.t.rich("detail.boxCosts", {
                   box: () => <EntityLink entity={box} spoken={costs.locale} />,
                   price: costs.format.number(price.price),
-                  currency: costs.locale === locale ? price.currency : price.currencyKey,
+                  currency: costs.locale === locale ? price.currency : counted(price.currencyKey),
                 })}
               </p>
             )}

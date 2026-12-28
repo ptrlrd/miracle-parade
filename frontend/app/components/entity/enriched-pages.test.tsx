@@ -501,8 +501,23 @@ describe("where a piece comes from, at the top", () => {
     const racks = (sales: number) => [mentionOf("neighbor-services", "trading-racks", [{ rack: reward, sales }])];
     world.mentions = racks(10);
     expect((await view(piece())).lead).toContain("Sell 10 items through a Trading Rack, then claim this one from Fella at the Galactic Bazaar.");
+    const labeled = { ...piece([row("Obtained from", "Memo Task Reward")]), sources: { value: [{ type: "reward", label: { eng: "Memo Task Reward" } }] } };
+    const large = await view(labeled);
+    expect(large.strip[0]).toBe("How to get: Sell 10 items, then see Fella");
+    expect(large.lead + large.details).not.toContain("Memo Task Reward");
     world.mentions = racks(0);
     expect((await view(piece())).lead).toContain("Fella gives you this first rack at the Galactic Bazaar. You don't have to sell anything first.");
+  });
+
+  it("shows both ways to get a piece that has two", async () => {
+    const label = (eng: string) => ({ type: "reward", label: { eng } });
+    const tile = {
+      ...piece([row("Obtained from", "Reach the daily limit in Beat Boogie")]),
+      sources: { value: [label("Civilla's Prize Wheel"), label("Reach the daily limit in Beat Boogie")] },
+    };
+    const page = await view(tile);
+    expect(page.strip[0]).toBe("How to get: Civilla's Prize Wheel Reach the daily limit in Beat Boogie");
+    expect(page.lead).toContain("How to get: Civilla's Prize Wheel; Reach the daily limit in Beat Boogie.");
   });
 
   it("puts a written source in place of the label and keeps it out of the details", async () => {
@@ -534,8 +549,16 @@ describe("where a gathered thing comes from, at the top", () => {
       ]),
     };
     expect((await view(shoot)).lead).toBe(
-      "Bamboo Shoot drops from Bamboo. Shaking gives you one 99.9% of the time. Bamboo grows on Starsea Islets.",
+      "Bamboo Shoots drop from Bamboo. Shaking gives you one 99.9% of the time. Bamboo grows on Starsea Islets.",
     );
+  });
+
+  it("speaks of fruits and trees in the plural and of a crop in the singular", async () => {
+    const hexia = make("planetoid", "hexia", "Hexia", { biome: "forest", unlock: nothing });
+    const plum = found("Plum");
+    const tree = found("Plum Tree", [row("Bears", "Plum")], { locations: [refOf(hexia)] });
+    world.entities = [plum, tree, hexia];
+    expect((await view(plum)).lead).toBe("Plums drop from Plum Trees. Plum Trees grow on Hexia.");
   });
 
   it("calls Neighbor clothing clothing and points to the version you can wear", async () => {
@@ -547,7 +570,7 @@ describe("where a gathered thing comes from, at the top", () => {
     world.mentions = [bazaar(pair.id, 300, "Neighbor Outfit Token", "wardrobe", "Neighbor Wardrobe")];
     const page = await view(pair);
     expect(page.lead).toBe(
-      "Sunny Sneakers is clothing for your Neighbors, not something you gather. To wear it yourself, buy the player version at Loomix Mart for 900 Footprints. For your Neighbors, it's sold at Neighbor Wardrobe for 300 Neighbor Outfit Token.",
+      "Sunny Sneakers are clothing for your Neighbors, not something you gather. To wear it yourself, buy the player version at Loomix Mart for 900 Footprints. For your Neighbors, it's sold at the Neighbor Wardrobe for 300 Neighbor Outfit Tokens.",
     );
     expect(page.leadMarkup).toContain('href="/clothing/sunny-sneakers"');
   });
@@ -576,7 +599,7 @@ describe("where a gathered thing comes from, at the top", () => {
       row("Obtained from", "Season of Snowfall Starsea Voyage Surprise Chest (Chance)"),
     ]);
     world.entities = [mushroom, seed];
-    expect((await view(mushroom)).lead).toBe("Shiitake is a mushroom for your Omni-Gallery. You pick it up from the ground.");
+    expect((await view(mushroom)).lead).toBe("Shiitake is a mushroom you can cook with. You pick it up from the ground.");
     expect((await view(seed)).lead).toBe(
       "Plant Pine Seed to grow Pine. It's a chance drop from Surprise Chests on Season of Snowfall voyages.",
     );
@@ -629,7 +652,7 @@ describe("a family of near-identical pieces", () => {
     const page = await view(world.entities[0]);
     expect(page.ids[0]).toBe("compare");
     expect(page.body("compare")).toBe(
-      "They differ in size, price, and how you get them. Party Box #1 Glenn's Goods · 1 × 1 tiles 290 Dough Party Box #2 Glenn's Goods · 1 × 1 tiles 290 Dough Party Box #3 Loomix Mart · 2 × 1 tiles 300 Footprint",
+      "They differ in size, price, and how you get them. Party Box #1 Glenn's Goods · 1 × 1 tiles 290 Dough Party Box #2 Glenn's Goods · 1 × 1 tiles 290 Dough Party Box #3 Loomix Mart · 2 × 1 tiles 300 Footprints",
     );
     expect(page.markup("compare")).toContain('href="/furniture/party-box-2"');
   });
@@ -688,9 +711,9 @@ describe("a furniture set page", () => {
     const page = await view(set);
     expect(page.body("pieces")).toBe(
       [
-        "3 pieces: 630 Dough and 600 Footprint for the 2 sold in shops, 1 crafted",
+        "3 pieces: 630 Dough and 600 Footprints for the 2 sold in shops, 1 crafted",
         "Nook Wallpaper Glenn's Goods · 1 × 1 tiles 630 Dough",
-        "Nook Flooring Loomix Mart · 1 × 1 tiles 600 Footprint",
+        "Nook Flooring Loomix Mart · 1 × 1 tiles 600 Footprints",
         "Nook Bed Gift from Medowlyn · 1 × 1 tiles Wood ×10 Craft",
         "Materials for the crafted piece: Wood ×10.",
         "For the room itself, use Nook Wallpaper with Nook Flooring.",
