@@ -134,8 +134,13 @@ SPOT_TYPES = ("star", "chest", "puzzle", "neighbor")
 SPOT_NOTE_MAX = 200
 SPOTS_MAX = 60
 PACIFIC = ZoneInfo("America/Los_Angeles")
-MAP_LIMIT = 10_000
-GROUND_ROWS_MAX = 200
+WORLD_LIMIT = 200
+PICTURE_SIDE_MAX = 2000
+LANDMARKS_MAX = 40
+TILT_LIMIT = 5
+GROUND_SIDE_MAX = 200
+GROUND_HEIGHT_LIMIT = 10
+GROUND_HEIGHTS_MAX = 26
 
 GUIDE_CATEGORIES = (
     "basics",
@@ -266,10 +271,12 @@ def one_of(*allowed: Any) -> Validator:
     return check
 
 
-def list_of(item: Validator) -> Validator:
+def list_of(item: Validator, maximum: int | None = None) -> Validator:
     def check(value: Any) -> list[Any]:
         if not isinstance(value, list):
             raise FieldError("expected a list")
+        if maximum is not None and len(value) > maximum:
+            raise FieldError(f"expected a list of at most {maximum}")
         return [item(x) for x in value]
 
     return check
@@ -467,12 +474,14 @@ def seen_on(value: Any) -> str:
 
 
 def coordinate(value: Any) -> int | float:
-    return round(number(-MAP_LIMIT, MAP_LIMIT)(value), 2)
+    return round(number(-WORLD_LIMIT, WORLD_LIMIT)(value), 2)
 
 
-CDN_PICTURE = matching(
-    r"[a-z0-9][a-z0-9_-]*(?:/[A-Za-z0-9_-]+)+\.(?:webp|png|jpg)",
-    "a CDN path to a picture",
+CDN_PICTURE_PATH = r"[a-z0-9][a-z0-9_-]*(?:/[A-Za-z0-9_-]+)+\.(?:webp|png|jpg)"
+CDN_PICTURE = matching(CDN_PICTURE_PATH, "a CDN path to a picture")
+CDN_PICTURE_LINK = matching(
+    rf"https://cdn\.miracleparade\.com/{CDN_PICTURE_PATH}",
+    "a link to a picture on https://cdn.miracleparade.com/",
 )
 SPOT_REQUIRED: dict[str, Validator] = {
     "type": one_of(*SPOT_TYPES),
@@ -517,25 +526,40 @@ def tilted_map_art(theme: str) -> Validator:
     )
 
 
+GROUND_RUN = re.compile(r"([1-9][0-9]{0,2})?[a-z.]")
+_ground_row_text = matching(rf"(?:{GROUND_RUN.pattern})+", "a row such as 3.12a")
+
+
+def ground_row(value: Any) -> str:
+    if isinstance(value, str) and len(value) > GROUND_SIDE_MAX:
+        raise FieldError(f"expected a row of at most {GROUND_SIDE_MAX} characters")
+    row = _ground_row_text(value)
+    if sum(int(count or 1) for count in GROUND_RUN.findall(row)) > GROUND_SIDE_MAX:
+        raise FieldError(f"expected a row of at most {GROUND_SIDE_MAX} squares")
+    return row
+
+
 _tilted_pictures = record({"light": tilted_map_art("light"), "dark": tilted_map_art("dark")})
-_factor = number(-MAP_LIMIT, MAP_LIMIT)
+_picture_size = record({"w": integer(1, PICTURE_SIDE_MAX), "h": integer(1, PICTURE_SIDE_MAX)})
+_world_side = number(-WORLD_LIMIT, WORLD_LIMIT)
+_factor = number(-TILT_LIMIT, TILT_LIMIT)
 _tilted_record = record(
     {
         "art": _tilted_pictures,
         "art2x": _tilted_pictures,
-        "size": record({"w": integer(1, MAP_LIMIT), "h": integer(1, MAP_LIMIT)}),
+        "size": _picture_size,
         "left": record({"x": _factor, "z": _factor, "at": _factor}),
         "top": record({"x": _factor, "y": _factor, "z": _factor, "at": _factor}),
         "sight": record({"x": _factor, "z": _factor}),
         "ground": record(
             {
-                "cell": number(0.01, MAP_LIMIT),
-                "minX": _factor,
-                "minZ": _factor,
-                "heights": list_of(_factor),
-                "rows": list_of(
-                    matching(r"(?:(?:[1-9][0-9]{0,2})?[a-z.])+", "a row such as 3.12a")
+                "cell": number(0.1, 10),
+                "minX": _world_side,
+                "minZ": _world_side,
+                "heights": list_of(
+                    number(-GROUND_HEIGHT_LIMIT, GROUND_HEIGHT_LIMIT), GROUND_HEIGHTS_MAX
                 ),
+                "rows": list_of(ground_row, GROUND_SIDE_MAX),
             }
         ),
     }
@@ -545,8 +569,6 @@ _tilted_record = record(
 def tilted_map(value: Any) -> dict[str, Any]:
     out = _tilted_record(value)
     heights, rows = out["ground"]["heights"], out["ground"]["rows"]
-    if len(rows) > GROUND_ROWS_MAX:
-        raise FieldError(f"ground: expected at most {GROUND_ROWS_MAX} rows")
     if any(ord(mark) - ord("a") >= len(heights) for row in rows for mark in row if mark.isalpha()):
         raise FieldError("ground: a row names a height that is not listed")
     return out
@@ -556,20 +578,19 @@ _map_record = record(
     {
         "version": integer(1, 9999),
         "art": record({"light": map_art("light"), "dark": map_art("dark")}),
-        "size": record({"w": integer(1, MAP_LIMIT), "h": integer(1, MAP_LIMIT)}),
-        "world": record(
-            {side: number(-MAP_LIMIT, MAP_LIMIT) for side in ("minX", "maxX", "minZ", "maxZ")}
-        ),
-        "pixelsPerUnit": number(0.01, 1000),
-        "surfaces": list_of(one_of(*MAP_SURFACES)),
-        "floors": list_of(one_of(*MAP_FLOORS)),
-        "levels": integer(1, 100),
-        "features": list_of(one_of(*MAP_FEATURES)),
+        "size": _picture_size,
+        "world": record({side: _world_side for side in ("minX", "maxX", "minZ", "maxZ")}),
+        "pixelsPerUnit": number(1, 100),
+        "surfaces": list_of(one_of(*MAP_SURFACES), len(MAP_SURFACES)),
+        "floors": list_of(one_of(*MAP_FLOORS), len(MAP_FLOORS)),
+        "levels": integer(1, 30),
+        "features": list_of(one_of(*MAP_FEATURES), len(MAP_FEATURES)),
         "landmarks": list_of(
             record(
                 {"type": one_of(*LANDMARK_TYPES), "x": coordinate, "z": coordinate},
                 {"entity": ref("crop")},
-            )
+            ),
+            LANDMARKS_MAX,
         ),
         "spots": lambda value: value,
     },
@@ -707,7 +728,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
     },
     "furniture-set": {
         "pieces": plain(list_of(ref()), default=[]),
-        "scene": plain(record({"card": https_link, "full": https_link})),
+        "scene": plain(record({"card": CDN_PICTURE_LINK, "full": CDN_PICTURE_LINK})),
         "sources": fact(sources),
     },
     "outfit-set": {

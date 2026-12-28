@@ -497,8 +497,8 @@ def test_the_keepsake_dataset_is_replaced_whole_and_reimported_unchanged(anon, d
 
 
 SCENE = {
-    "card": "https://pictures.test/floradise-640.webp",
-    "full": "https://pictures.test/floradise.webp",
+    "card": "https://cdn.miracleparade.com/icons/furniture-sets/floradise-640.webp",
+    "full": "https://cdn.miracleparade.com/icons/furniture-sets/floradise.webp",
 }
 
 
@@ -529,10 +529,17 @@ def test_a_set_scene_is_public_and_survives_the_next_full_import(anon, db, loade
     "scene",
     [
         {"card": SCENE["card"]},
-        {**SCENE, "full": "http://pictures.test/floradise.webp"},
+        {**SCENE, "full": SCENE["full"].replace("https:", "http:")},
+        {**SCENE, "full": "https://pictures.test/icons/furniture-sets/floradise.webp"},
+        {**SCENE, "card": "https://cdn.miracleparade.com.pictures.test/icons/floradise.webp"},
+        {**SCENE, "card": "https://cdnxmiracleparade.com/icons/floradise.webp"},
+        {**SCENE, "card": "https://cdn.miracleparade.com/icons/../floradise.webp"},
+        {**SCENE, "card": f"{SCENE['card']}?next=1"},
+        {**SCENE, "card": "https://cdn.miracleparade.com/icons/floradise.svg"},
+        {**SCENE, "card": "icons/furniture-sets/floradise.webp"},
         SCENE["full"],
     ],
 )
-def test_a_set_scene_needs_two_https_pictures(db, loaded, scene):
+def test_a_set_scene_needs_two_pictures_on_our_image_host(db, loaded, scene):
     with pytest.raises(ImportError_):
         import_data(db, scene_rows(scene))

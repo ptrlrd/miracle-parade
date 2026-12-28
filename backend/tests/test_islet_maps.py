@@ -164,12 +164,25 @@ def test_a_tilted_map_is_served_as_imported_and_stays_optional(anon, mapped, db)
         ground(rows=["12"]),
         ground(rows=[""]),
         ground(rows=["a"] * 201),
+        ground(rows=["a" * 201]),
+        ground(rows=["200ab"]),
         ground(heights=["0"]),
+        ground(heights=[0] * 27),
+        ground(heights=[0, 0, 10.01]),
+        ground(cell=0.01),
+        ground(minX=-201),
+        tilted(size={"w": 2001, "h": 320}),
+        tilted(sight={"x": 5.01, "z": 0}),
     ],
 )
 def test_a_bad_tilted_map_is_refused_by_the_import(mapped, db, wrong):
     with pytest.raises(ImportError_, match="tilted"):
         import_data(db, fact_file(tilted=wrong))
+
+
+def test_a_tilted_map_at_every_limit_is_accepted(mapped, db):
+    largest = ground(heights=[10] * 26, rows=["200z", "z" * 200] * 100)
+    assert import_data(db, fact_file(tilted=largest)).facts_updated == 1
 
 
 def test_the_top_down_picture_cannot_be_a_tilted_one(mapped, db):
@@ -620,6 +633,14 @@ def test_an_entry_without_a_map_takes_no_spots(login, mapped, key):
         {"landmarks": [{"type": "building", "x": 11, "z": 0}]},
         {"landmarks": [{"type": "chest", "x": 1, "z": 0}]},
         {"surfaces": ["lava"]},
+        {"surfaces": ["ground"] * 6},
+        {"floors": ["path"] * 4},
+        {"features": ["rim"] * 3},
+        {"landmarks": [{"type": "building", "x": 1, "z": 0}] * 41},
+        {"levels": 31},
+        {"pixelsPerUnit": 101},
+        {"size": {"w": 320, "h": 2001}},
+        {"world": {"minX": -201, "maxX": 10, "minZ": -10, "maxZ": 10}},
         {"spots": {STAR: SPOT}},
         {"spots": {"star-1": {**SPOT, "x": 11}}},
         {"spots": {f"star-{n}": SPOT for n in range(1, 62)}},
