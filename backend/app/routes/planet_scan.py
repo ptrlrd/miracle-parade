@@ -240,7 +240,9 @@ def start(
 
 
 def _limit_polls(request: Request, principal: Principal | None, owners: list[market.Owner]) -> None:
-    if _is_bot(principal):
+    if principal is not None and principal.actor.is_bot:
+        bot = f"planet-scan-poll-bot:{principal.actor.user_id}"
+        read_limiter.check(bot, planet_scan.BOT_POLLS_PER_MINUTE)
         read_limiter.check(f"planet-scan-poll:{_who(owners[0])}", planet_scan.POLLS_PER_MINUTE)
         return
     read_limiter.check(
@@ -273,6 +275,9 @@ def _change(
     owners = _owners(request, principal, owner_ref)
     if not owners:
         raise HTTPException(401, "Send the edit token of the listing.")
+    if principal is not None and principal.actor.is_bot:
+        bot = f"planet-scan-change-bot:{principal.actor.user_id}"
+        write_limiter.check(bot, planet_scan.BOT_CHANGES_PER_MINUTE)
     who = _who(owners[0]) if principal is not None else client_address(request)
     write_limiter.check(f"planet-scan-change:{who}", planet_scan.CHANGES_PER_MINUTE)
     return owners

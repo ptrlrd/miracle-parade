@@ -938,6 +938,25 @@ def test_every_start_is_limited_even_when_it_only_joins(anon, make_bot, db, stoc
     assert bot.post(f"{BASE}/planet-scan", json=body).json()["reason"] == "limit"
 
 
+@pytest.mark.parametrize("action", ["poll", "stop", "keep"])
+def test_a_bot_cannot_escape_its_limit_by_naming_more_people(
+    make_bot, db, stocked, partner, monkeypatch, action
+):
+    monkeypatch.setattr(planet_scan, "BOT_POLLS_PER_MINUTE", 3)
+    monkeypatch.setattr(planet_scan, "BOT_CHANGES_PER_MINUTE", 3)
+    bot = make_bot(name="mobai", scopes=(SCOPE_MARKET,))
+
+    def ask(caller, person):
+        ref = {"ownerRef": f"123456789{person}"}
+        if action == "poll":
+            return caller.get(f"{BASE}/planet-scan", params=ref).status_code
+        body = {**ref, "keep": False} if action == "keep" else ref
+        return change(caller, action, **body).status_code
+
+    assert [ask(bot, person) for person in range(5)] == [200, 200, 200, 429, 429]
+    assert ask(make_bot(name="other", scopes=(SCOPE_MARKET,)), 3) == 200
+
+
 def test_a_slow_partner_does_not_hold_the_request(anon, db, stocked, partner, monkeypatch):
     monkeypatch.setattr(glenns_goods, "DEADLINE_SECONDS", 0.3)
     partner.delay = 1.0
