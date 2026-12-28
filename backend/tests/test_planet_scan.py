@@ -144,7 +144,9 @@ def partner(monkeypatch):
     fake = Partner()
     monkeypatch.setattr(get_settings(), "gg_api_key", SecretStr(KEY))
     monkeypatch.setattr(glenns_goods, "transport", httpx.MockTransport(fake))
-    return fake
+    with ThreadPoolExecutor(glenns_goods.CALLS_AT_ONCE) as calls:
+        monkeypatch.setattr(glenns_goods, "_calls", calls)
+        yield fake
 
 
 @pytest.fixture()
