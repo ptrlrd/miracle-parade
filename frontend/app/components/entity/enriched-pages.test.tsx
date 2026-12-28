@@ -669,6 +669,7 @@ describe("a family of near-identical pieces", () => {
       "They differ in size, price, and how you get them. Party Box #1 Glenn's Goods · 1 × 1 tiles This one 290 Dough Party Box #2 Glenn's Goods · 1 × 1 tiles 290 Dough Party Box #3 Loomix Mart · 2 × 1 tiles 300 Footprints",
     );
     expect(page.markup("compare")).toContain('href="/furniture/party-box-2"');
+    expect(page.markup("compare").match(/@max-md:flex-col/g)).toHaveLength(3);
     expect(page.markup("compare")).not.toContain('href="/furniture/party-box-1"');
   });
 

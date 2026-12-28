@@ -82,6 +82,10 @@ function Price({ way, craft, format }: { way: WayToGet | null; craft: string; fo
   return way.dough ? <DoughAmount amount={way.amount} /> : <>{`${format.number(way.amount)} ${way.currency}`}</>;
 }
 
+function hasWordedPrice(terms: readonly PieceTerms[]): boolean {
+  return terms.some(({ way }) => way?.type === "craft" || (way?.type === "price" && !way.dough));
+}
+
 function Facts({ facts }: { facts: readonly ReactNode[] }) {
   return facts.filter(Boolean).map((fact, at) => (
     <Fragment key={at}>
@@ -105,6 +109,7 @@ export function PieceRows({
   return (
     <FactRows
       compared
+      wideEnds={hasWordedPrice(terms)}
       cutoff={terms.length}
       rows={terms.map((each) => ({
         entity: each.piece,
@@ -162,6 +167,7 @@ export function FamilyRows({
       )}
       <FactRows
         compared
+        wideEnds={differs.price}
         cutoff={terms.length}
         rows={terms.map((each) => {
           const facts = factsOf(each, true).filter(Boolean);
