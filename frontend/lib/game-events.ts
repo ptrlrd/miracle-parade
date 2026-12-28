@@ -4,6 +4,7 @@ import { localize } from "@/lib/localize";
 import type { Localized } from "@/types/game-data";
 
 export const EVENTS_TABLE = "events";
+export const GAME_ZONE = "Asia/Singapore";
 
 const GAME_OFFSET_HOURS = 8;
 const DAY_MS = 86_400_000;

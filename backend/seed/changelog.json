@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Snowspring Archiboo's page gives the date the season ends instead of saying it is both ending and over"
+        },
+        "href": "/currencies/snowspring-archiboo#season-end"
+      },
+      {
         "date": "2026-12-27",
         "title": {
           "eng": "Garden Islet's three puzzle spots are on its map, and the puzzle help on islet maps says when it also shows Wandering Stars"

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { GAME_ZONE, useEventText } from "@/app/components/calendar/event-text";
+import { useEventText } from "@/app/components/calendar/event-text";
 import { useMinute } from "@/app/components/calendar/minute-clock";
 import { useServer } from "@/app/components/server/server-store";
 import { LeafHeading } from "@/app/components/ui";
@@ -12,6 +12,7 @@ import { bannerEnd, type Banner } from "@/lib/banners";
 import { birthdayMarks, packLabels, type BirthdayEntry } from "@/lib/calendar-timeline";
 import { serverTime, type ClockWindow } from "@/lib/event-clock";
 import {
+  GAME_ZONE,
   shownOnTimeline,
   sortEvents,
   timelineRange,

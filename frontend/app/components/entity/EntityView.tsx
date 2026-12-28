@@ -140,7 +140,7 @@ import { Spoken } from "./Spoken";
 import { VignetteFits } from "./VignetteFits";
 import { WhatToMake } from "./WhatToMake";
 import { isletMapSection, puzzleSteps } from "@/app/components/islet-map/islet-map-section";
-import { seasonSentence } from "./season-sentence";
+import { seasonEndSentence, seasonSentence } from "./season-sentence";
 import { YearStrip } from "./YearStrip";
 import { creatureSketches, sameShadow, shadowGroup, whileThere } from "@/lib/creature-index";
 import { dishesByType, dishIndex, sameEffect } from "@/lib/dish-index";
@@ -157,7 +157,7 @@ import { fromSameSource, furnitureSketches, setCost, similarFurniture, type Furn
 import { dyeAreas, dyeParts, hasDyeCode } from "@/lib/dye-colors";
 import { dishTags, giftMatches, giftTags } from "@/lib/gift-match";
 import { habits } from "@/lib/routine-now";
-import { seasonRunsNow } from "@/lib/season-now";
+import { seasonEndingNow, seasonRunsNow } from "@/lib/season-now";
 import { fittingVignettes } from "@/lib/vignette-fit";
 import { VIGNETTES_TABLE } from "@/lib/vignettes";
 import { boxContents } from "@/lib/box-contents";
@@ -2129,7 +2129,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
         }
       }
       const converts = facts.seasonEnd ? await resolveRef(facts.seasonEnd.to) : null;
-      if (facts.seasonEnd) {
+      const ending = entity.seasonEnd?.value ? await seasonEndingNow(entity.seasonEnd.value) : null;
+      if (ending || converts) {
+        const endVoice = say(ending?.over ? "detail.gameInfo.seasonEnded" : "detail.gameInfo.seasonEnds");
         const [before, after = ""] = s.gameInfo.seasonEndConverts.split("{currency}");
         sections.push({
           id: "season-end",
@@ -2137,8 +2139,11 @@ export async function EntityView({ entity }: { entity: Entity }) {
           tone: "currencies",
           body: (
             <>
-              <p className="max-w-measure">{facts.seasonEnd.warning}</p>
-              <p className="max-w-measure">{facts.seasonEnd.message}</p>
+              {ending && (
+                <p className="max-w-measure">
+                  <Spoken locale={endVoice.locale}>{seasonEndSentence(ending, endVoice)}</Spoken>
+                </p>
+              )}
               {converts && (
                 <p className="max-w-measure">
                   {before}

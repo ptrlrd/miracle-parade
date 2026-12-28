@@ -166,7 +166,7 @@ export interface CurrencyFacts {
   help: string[];
   obtain: string[];
   uses: { label: string; entity?: EntityRef }[];
-  seasonEnd: { warning: string; message: string; to: EntityRef } | null;
+  seasonEnd: { to: EntityRef } | null;
 }
 
 function paragraphs(text: string): string[] {
@@ -186,8 +186,6 @@ export function currencyFacts(entity: Currency, locale: Locale): CurrencyFacts {
       label: localize(line.label, locale),
       ...(line.entity ? { entity: line.entity } : {}),
     })),
-    seasonEnd: end
-      ? { warning: localize(end.warning, locale), message: localize(end.message, locale), to: end.convertsTo }
-      : null,
+    seasonEnd: end ? { to: end.convertsTo } : null,
   };
 }

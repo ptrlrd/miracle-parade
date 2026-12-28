@@ -136,8 +136,6 @@ describe("currency facts on a page", () => {
       ...facts.help,
       ...facts.obtain,
       ...facts.uses.map((use) => use.label),
-      facts.seasonEnd?.warning,
-      facts.seasonEnd?.message,
     ].join(" ");
     expect(seen).not.toMatch(/https?:/);
     expect(seen).not.toMatch(/\b[a-z]+\.[0-9]{3,}\b/);
