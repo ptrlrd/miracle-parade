@@ -1662,6 +1662,7 @@ def test_the_public_board_names_a_crop_without_a_page_only_when_it_has_our_pictu
     data = market.market_data(db)
     unpictured = {**data.crops, "pumpkin": replace(data.crops["pumpkin"], icon=None)}
     monkeypatch.setattr(market, "_market_data", replace(data, crops=unpictured))
+    market._boards.clear()
     assert named() == ({"tomato", "wheat"}, [["wheat"], ["wheat", "tomato"]])
 
 

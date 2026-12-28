@@ -11,7 +11,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
-from sqlalchemy import and_, delete, func, or_, select, update
+from sqlalchemy import and_, delete, func, literal_column, or_, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -30,8 +30,10 @@ from app.models import (
     User,
 )
 from app.security import new_device_key, sha256
-from app.serialize import public_condition
+from app.seller_budget import SellerBudget
+from app.serialize import only_locales, public_condition
 from app.services import activities, datatables, glenns_goods, market_feed, uploads
+from app.services.board_cache import BoardCache
 from app.services.editing import (
     SCOPE_MARKET,
     Actor,
@@ -63,8 +65,7 @@ SHOP_LIMIT = 100
 SHOP_LIMIT_MAX = 2000
 OFFERS_PAGE = 25
 OFFERS_PAGE_MAX = 200
-SELLER_LOOKUPS_PER_MINUTE = 40
-SELLER_LOOKUPS_PER_HOUR = 1200
+BOARD_KEPT_FOR = timedelta(minutes=5)
 SAVES_PER_MINUTE = 5
 ANONYMOUS_SAVES_PER_DAY = 30
 ANONYMOUS_NEW_PER_DAY = 5
@@ -1598,7 +1599,7 @@ def _planet(listing: MarketListing) -> dict[str, Any]:
     }
 
 
-def _described(entity: Entity) -> dict[str, Any]:
+def _described(entity: Any) -> dict[str, Any]:
     described: dict[str, Any] = {
         "id": entity.key,
         "kind": entity.kind,
@@ -1725,6 +1726,9 @@ def _cheapest_first(offers: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def _partner_payload(feed: market_feed.Feed, now: datetime) -> dict[str, Any] | None:
     ends = [end for end in feed.planets.until.values() if end > now]
     stock = feed.stock if feed.stock.is_current(now) else None
+    crops_since = max((end for end in feed.planets.ends if end <= now), default=None)
+    restocks = feed.stock.until
+    shop_since = restocks - timedelta(days=1) if stock and restocks else restocks
     if not ends and stock is None:
         return None
 
@@ -1736,9 +1740,11 @@ def _partner_payload(feed: market_feed.Feed, now: datetime) -> dict[str, Any] | 
         "url": glenns_goods.SITE,
         "cropPlanets": len(ends),
         "cropsCheckedAt": checked(feed.planets.checked_at) if ends else None,
+        "cropsSince": checked(crops_since),
         "cropsUntil": _stamp(min(ends)) if ends else None,
         "shopPlanets": stock.planets if stock else 0,
         "shopCheckedAt": checked(stock.checked_at) if stock else None,
+        "shopSince": checked(shop_since),
         "shopUntil": checked(stock.until) if stock else None,
     }
 
@@ -1823,7 +1829,12 @@ def _board_shop(
         )
     rows.sort(key=lambda row: (-row["planets"], row["id"]))
     shown = rows[:limit]
-    entities = _public_entities(session, {row["id"] for row in shown})
+    found = session.execute(
+        select(Entity.key, Entity.kind, Entity.slug, Entity.name, Entity.icon).where(
+            Entity.key.in_([row["id"] for row in shown])
+        )
+    )
+    entities = {entity.key: entity for entity in found}
     return [
         {**_described(entities[row["id"]]), **row} for row in shown if row["id"] in entities
     ], len(rows)
@@ -1880,19 +1891,79 @@ def public_board(session: Session, server: str, shop_limit: int = SHOP_LIMIT) ->
     }
 
 
+_boards = BoardCache()
+
+
+def _listings_version(session: Session, server: str, now: datetime) -> tuple[Any, ...]:
+    row_version = literal_column("market_listings.xmin::text")
+    live = _live(session, server, now).with_only_columns(MarketListing.id, row_version)
+    return tuple(tuple(row) for row in session.execute(live))
+
+
+def _next_board_change(
+    session: Session, server: str, data: MarketData, feed: market_feed.Feed, now: datetime
+) -> datetime:
+    offset = timedelta(hours=SERVER_UTC_OFFSET[server])
+    periods = [
+        moment.replace(tzinfo=UTC) - offset
+        for period in data.periods
+        for moment in (period.start, period.end + timedelta(microseconds=1))
+    ]
+    own = [
+        moment
+        for listing in session.scalars(_live(session, server, now).limit(SCAN_LIMIT))
+        for moment in (listing.crops_until, listing.stock_until)
+        if moment is not None
+    ]
+    changes = [
+        now + BOARD_KEPT_FOR,
+        next_turn(server, PRICE_CHANGE_LOCAL_HOURS, now),
+        next_turn(server, RESET_LOCAL_HOURS, now),
+        *feed.planets.ends,
+        *feed.planets.stock_ends,
+        *([feed.stock.until] if feed.stock.until else []),
+        *periods,
+        *own,
+    ]
+    return min(change for change in changes if change > now)
+
+
+def board_answer(
+    session: Session,
+    server: str,
+    shop_limit: int,
+    *,
+    public: bool,
+    locales: tuple[str, ...] | None,
+    known: frozenset[str],
+) -> bytes:
+    now = datetime.now(UTC)
+    data, feed = market_data(session), market_feed.read(session, server)
+    version = (data.version, feed.version, _listings_version(session, server, now))
+
+    def build() -> tuple[dict[str, Any], datetime]:
+        until = _next_board_change(session, server, data, feed, now)
+        shown = (public_board if public else board)(session, server, shop_limit)
+        shown.pop("now")
+        return only_locales(shown, locales, known) if locales else shown, until
+
+    body = _boards.body(server, (public, shop_limit, locales), version, now, build)
+    return b'{"now":"' + _stamp(now).encode() + b'",' + body[1:]
+
+
 def _shop_sellers(
     session: Session,
     server: str,
     item: str,
     feed: market_feed.Feed,
     now: datetime,
-    may_ask: Callable[[], bool],
+    budget: SellerBudget,
 ) -> tuple[list[dict[str, Any]], int, bool]:
     own = _own_sellers(_listings_by_planet(session, server, now), server, now).get(item, [])
     number = item.split(".", 1)[-1]
     if not number.isdigit():
         return _cheapest_first(own), len(own), True
-    found = market_feed.sellers(session, server, int(number), feed.stock, may_ask)
+    found = market_feed.sellers(session, server, int(number), feed.stock, budget)
     priced = {offer["starCode"] for offer in own if offer["price"] is not None}
     scanned = {seller.star_code for seller in found.sellers}
     kept = [
@@ -1927,7 +1998,7 @@ def offers(
     *,
     offset: int,
     limit: int,
-    may_ask: Callable[[], bool],
+    budget: SellerBudget,
 ) -> dict[str, Any]:
     now = datetime.now(UTC)
     data = market_data(session)
@@ -1948,7 +2019,7 @@ def offers(
         )
         listed = planets
     elif item in data.shop and _public_entities(session, {item}):
-        found, planets, complete = _shop_sellers(session, server, item, feed, now, may_ask)
+        found, planets, complete = _shop_sellers(session, server, item, feed, now, budget)
         listed, shown = len(found), found[page]
     else:
         raise NotFound("The market does not trade this.")

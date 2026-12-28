@@ -4,7 +4,16 @@ import uuid
 from datetime import UTC, datetime
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path, Query, Request
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Depends,
+    HTTPException,
+    Path,
+    Query,
+    Request,
+    Response,
+)
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 from sqlalchemy.orm import Session
 
@@ -25,7 +34,7 @@ from app.deps import (
 from app.routes.auth import CharacterIn, PlayerIn
 from app.routes.public import LANGS
 from app.security import is_device_key
-from app.serialize import only_locales
+from app.seller_budget import SellerBudget
 from app.services import (
     anonymous_passport,
     market,
@@ -213,14 +222,26 @@ def _owners(
     return [token] if token else []
 
 
-def _only(value: Any, langs: str | None) -> Any:
+def _wanted_locales(langs: str | None) -> tuple[str, ...] | None:
     if not langs:
-        return value
+        return None
     known = get_settings().locale_list
-    wanted = [code for code in dict.fromkeys(langs.split(",")) if code in known]
-    if "eng" not in wanted:
-        wanted.append("eng")
-    return only_locales(value, tuple(wanted), frozenset(known))
+    wanted = {*langs.split(","), "eng"}
+    return tuple(code for code in known if code in wanted)
+
+
+def _board(
+    db: Session, server: str, shop_limit: int, langs: str | None, *, public: bool
+) -> Response:
+    body = market.board_answer(
+        db,
+        server,
+        shop_limit,
+        public=public,
+        locales=_wanted_locales(langs),
+        known=frozenset(get_settings().locale_list),
+    )
+    return Response(body, media_type="application/json")
 
 
 @router.get(
@@ -283,18 +304,16 @@ def listing_card(
     "who scanned the planet (`by`, `url`), when (`scannedAt`, null when not known), until when "
     "the prices count (`cropsUntil`) and how many items its shop had (`stockCount`, until "
     "`stockUntil`). `partner` is null, or how many planets the partner's lists have, when we last "
-    "read them and until when they count. `cropsUntil` and `shopUntil` are when the posts of "
-    "players run out.",
+    "read them, since when they count (null when not known) and until when. `cropsUntil` "
+    "and `shopUntil` are when the posts of players run out.",
 )
 def public_board(
-    request: Request,
     server: Server,
     shop_limit: int = SHOP_LIMIT,
     langs: str | None = LANGS,
     db: Session = Depends(get_session),
-) -> dict[str, Any]:
-    _limit_reads(request)
-    return _only(market.public_board(db, server, shop_limit), langs)
+) -> Response:
+    return _board(db, server, shop_limit, langs, public=True)
 
 
 @router.get(
@@ -309,29 +328,16 @@ def board(
     shop_limit: int = SHOP_LIMIT,
     langs: str | None = Query(None, max_length=80),
     db: Session = Depends(get_session),
-) -> dict[str, Any]:
+) -> Response:
     _limit_reads(request)
-    return _only(market.board(db, server, shop_limit), langs)
+    return _board(db, server, shop_limit, langs, public=False)
 
 
 def _offers(
     request: Request, db: Session, server: str, item: str, offset: int, limit: int
 ) -> dict[str, Any]:
-    _limit_reads(request)
-
-    def may_ask() -> bool:
-        try:
-            write_limiter.check(
-                f"market-sellers:{_caller(request)}", market.SELLER_LOOKUPS_PER_MINUTE
-            )
-            write_limiter.check(
-                "market-sellers", market.SELLER_LOOKUPS_PER_HOUR, window=market.HOUR_SECONDS
-            )
-        except HTTPException:
-            return False
-        return True
-
-    return market.offers(db, server, item, offset=offset, limit=limit, may_ask=may_ask)
+    budget = SellerBudget(_caller(request))
+    return market.offers(db, server, item, offset=offset, limit=limit, budget=budget)
 
 
 OFFERS_DESCRIPTION = (
@@ -340,8 +346,9 @@ OFFERS_DESCRIPTION = (
     "/v1/market/board as `item`. `offers` has up to `limit` planets from `offset`, shaped as on "
     "the board; `next` is the offset of the next page or null. `planets` is how many planets "
     "have it and `listed` how many of them can be paged through: the partner names up to 200 "
-    "sellers of an item. `complete` is false when the partner's sellers could not be read just "
-    "now. Unknown items answer 404."
+    "sellers of an item. A list of sellers can be up to half an hour old, or older when a new one "
+    "could not be read: `savedAt` says from when it is. `complete` is false when there is no list "
+    "of the partner's sellers at all just now. Unknown items answer 404."
 )
 
 
@@ -366,6 +373,7 @@ def offers(
     limit: int = Query(market.OFFERS_PAGE, ge=1, le=market.OFFERS_PAGE_MAX),
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
+    _limit_reads(request)
     return _offers(request, db, server, item, offset, limit)
 
 

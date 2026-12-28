@@ -1,7 +1,6 @@
 import logging
 import threading
 import time
-from collections.abc import Callable
 from concurrent.futures import Future
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
@@ -12,15 +11,21 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.models import PartnerMarket, PartnerSellers
+from app.seller_budget import SellerBudget
 from app.services import glenns_goods
 from app.services.friends import STAR_CODE, star_code_server
 
 logger = logging.getLogger("miracleparade.market_feed")
 
 ASK_EVERY = timedelta(minutes=5)
-SELLERS_KEPT_FOR = timedelta(minutes=10)
+SELLERS_KEPT_FOR = timedelta(minutes=30)
 LEAVE_ALONE_FOR = timedelta(seconds=30)
-JOIN_SECONDS = glenns_goods.DEADLINE_SECONDS + 1
+LEAVE_ITEM_ALONE_FOR = timedelta(minutes=2)
+JOIN_SECONDS = glenns_goods.SELLER_SLOT_WAIT_SECONDS + glenns_goods.DEADLINE_SECONDS + 1
+START_SERVERS_FOR_SECONDS = 5.0
+PLANETS_MAX = 20_000
+LAST_END_COUNTS_FOR = timedelta(days=1)
+PAUSES_EVERY_LOOKUP = ("busy", "daily", "unavailable")
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,6 +41,8 @@ class Reading:
 class PartnerPlanets:
     checked_at: datetime | None = None
     until: dict[str, datetime] = field(default_factory=dict)
+    ends: frozenset[datetime] = frozenset()
+    stock_ends: frozenset[datetime] = frozenset()
     buyers: dict[tuple[int, str], tuple[Reading, ...]] = field(default_factory=dict)
 
 
@@ -65,12 +72,17 @@ class SellerList:
     complete: bool = True
 
 
+class NotAsked(Exception):
+    pass
+
+
 NO_FEED = Feed()
 
 _feeds: dict[str, Feed] = {}
 _asking: dict[tuple[str, int], Future] = {}
 _asking_lock = threading.Lock()
 _quiet_until = 0.0
+_item_quiet_until: dict[tuple[str, int], float] = {}
 
 
 def _seconds(moment: datetime | None) -> int | None:
@@ -90,6 +102,9 @@ def _packed(server: str, planets: tuple[glenns_goods.Planet, ...]) -> list[dict[
         has_prices = planet.current and planet.open and planet.crops
         if not has_prices or not belongs or code in seen:
             continue
+        if len(seen) >= PLANETS_MAX:
+            logger.warning("the partner sent more planets for %s than we keep", server)
+            break
         seen.add(code)
         until, stock_until = _seconds(planet.prices_until), _seconds(planet.stock_until)
         kinds = tuple((crop.number, crop.name) for crop in planet.crops)
@@ -124,6 +139,8 @@ def _unpacked(groups: list[dict[str, Any]], checked_at: datetime | None) -> Part
     return PartnerPlanets(
         checked_at,
         until,
+        frozenset(end for group in groups if (end := _moment(group["until"])) is not None),
+        frozenset(end for group in groups if (end := _moment(group["stockUntil"])) is not None),
         {
             crop: tuple(sorted(readings, key=lambda each: (-each.price, each.star_code)))
             for crop, readings in buyers.items()
@@ -187,6 +204,17 @@ def _is_still_good(session: Session, server: str, until: Any, held: Any) -> bool
     return bool(kept) and ends is not None and ends > datetime.now(UTC)
 
 
+def _last_end(session: Session, server: str) -> list[dict[str, Any]]:
+    held = session.scalar(select(PartnerMarket.planets).where(PartnerMarket.server == server))
+    now = datetime.now(UTC)
+    over = [
+        group["until"]
+        for group in held or []
+        if now - LAST_END_COUNTS_FOR < _moment(group["until"]) <= now
+    ]
+    return [{"until": max(over), "stockUntil": None, "crops": [], "rows": []}] if over else []
+
+
 def _refresh_planets(session: Session, server: str) -> None:
     groups = _packed(server, glenns_goods.planets(server))
     if not groups and _is_still_good(
@@ -198,7 +226,7 @@ def _refresh_planets(session: Session, server: str) -> None:
     _save(
         session,
         server,
-        planets=groups,
+        planets=[*groups, *_last_end(session, server)],
         planets_checked_at=datetime.now(UTC),
         planets_until=min(ends, default=None),
     )
@@ -222,11 +250,13 @@ def _refresh_stock(session: Session, server: str) -> None:
 
 
 def refresh(session: Session) -> bool:
-    now = datetime.now(UTC)
+    now, started = datetime.now(UTC), time.monotonic()
     session.execute(delete(PartnerSellers).where(PartnerSellers.until <= now))
     due = _due(session, now)
     session.commit()
     for server in due:
+        if time.monotonic() - started > START_SERVERS_FOR_SECONDS:
+            break
         _save(session, server, asked_at=now)
         try:
             _refresh_planets(session, server)
@@ -236,22 +266,56 @@ def refresh(session: Session) -> bool:
     return bool(due)
 
 
-def _ask_for_sellers(server: str, number: int) -> tuple[glenns_goods.Seller, ...]:
-    key = (server, number)
+def _leave_alone(key: tuple[str, int], refused: glenns_goods.Refused) -> None:
+    global _quiet_until
+    now = time.monotonic()
+    _item_quiet_until[key] = now + LEAVE_ITEM_ALONE_FOR.total_seconds()
+    if isinstance(refused, glenns_goods.Unanswered):
+        _quiet_until = now + LEAVE_ALONE_FOR.total_seconds()
+    elif refused.reason in PAUSES_EVERY_LOOKUP:
+        _quiet_until = now + refused.wait.total_seconds()
+
+
+def _is_left_alone(key: tuple[str, int]) -> bool:
+    return time.monotonic() < max(_quiet_until, _item_quiet_until.get(key, 0.0))
+
+
+def _ask_partner(key: tuple[str, int], budget: SellerBudget) -> tuple[glenns_goods.Seller, ...]:
+    try:
+        return glenns_goods.sellers(*key)
+    except glenns_goods.NoSlot:
+        budget.refund_everyone()
+        budget.refund_visitor()
+        raise
+    except glenns_goods.Refused as refused:
+        budget.refund_everyone()
+        _leave_alone(key, refused)
+        raise
+
+
+def _ask_for_sellers(key: tuple[str, int], budget: SellerBudget) -> tuple[glenns_goods.Seller, ...]:
+    if not budget.charge_visitor():
+        raise NotAsked
     with _asking_lock:
-        answer = _asking.get(key)
-        first = answer is None
-        if answer is None:
+        under_way = _asking.get(key)
+        if under_way is None:
+            if not budget.charge_everyone():
+                budget.refund_visitor()
+                raise NotAsked
             answer = _asking[key] = Future()
-    if first:
+    if under_way is not None:
         try:
-            answer.set_result(glenns_goods.sellers(server, number))
-        except BaseException as failure:
-            answer.set_exception(failure)
+            return under_way.result(timeout=JOIN_SECONDS)
         finally:
-            with _asking_lock:
-                del _asking[key]
-    return answer.result(timeout=JOIN_SECONDS)
+            budget.refund_visitor()
+    try:
+        answer.set_result(_ask_partner(key, budget))
+    except BaseException as failure:
+        answer.set_exception(failure)
+    finally:
+        with _asking_lock:
+            del _asking[key]
+    return answer.result()
 
 
 def _seller_list(row: PartnerSellers | None, now: datetime, *, complete: bool) -> SellerList:
@@ -262,9 +326,8 @@ def _seller_list(row: PartnerSellers | None, now: datetime, *, complete: bool) -
 
 
 def sellers(
-    session: Session, server: str, number: int, stock: PartnerStock, may_ask: Callable[[], bool]
+    session: Session, server: str, number: int, stock: PartnerStock, budget: SellerBudget
 ) -> SellerList:
-    global _quiet_until
     now = datetime.now(UTC)
     if not stock.is_current(now) or all(item.number != number for item in stock.items):
         return SellerList(None, None)
@@ -273,16 +336,11 @@ def sellers(
         return _seller_list(row, now, complete=True)
     held = _seller_list(row, now, complete=row is not None and row.until > now)
     session.commit()
-    if not glenns_goods.enabled() or time.monotonic() < _quiet_until or not may_ask():
+    if not glenns_goods.enabled() or _is_left_alone((server, number)):
         return held
     try:
-        found = _ask_for_sellers(server, number)
-    except (glenns_goods.NoSlot, TimeoutError):
-        return held
-    except glenns_goods.Refused as refused:
-        unanswered = isinstance(refused, glenns_goods.Unanswered)
-        wait = LEAVE_ALONE_FOR if unanswered else refused.wait
-        _quiet_until = time.monotonic() + wait.total_seconds()
+        found = _ask_for_sellers((server, number), budget)
+    except (NotAsked, glenns_goods.NoSlot, glenns_goods.Refused, TimeoutError):
         return held
     fits = [
         [seller.star_code, seller.price]

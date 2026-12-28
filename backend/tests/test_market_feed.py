@@ -1,16 +1,23 @@
+import gzip
+import json
+import threading
+import time
+import tracemalloc
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 
 import httpx
 import pytest
 from pydantic import SecretStr
 from sqlalchemy import select, update
 
-from app import cli
+from app import cli, deps, seller_budget
 from app.config import get_settings
-from app.deps import write_limiter
+from app.deps import RateLimiter, write_limiter
 from app.models import MarketListing, PartnerMarket, PartnerSellers
+from app.seller_budget import SellerBudget
 from app.services import glenns_goods, market, market_feed
 from app.services.importer import import_data
 from tests.test_market import (
@@ -140,6 +147,7 @@ def lists(db, monkeypatch):
     monkeypatch.setattr(glenns_goods, "transport", httpx.MockTransport(fake))
     monkeypatch.setattr(market_feed, "_feeds", {})
     monkeypatch.setattr(market_feed, "_quiet_until", 0.0)
+    monkeypatch.setattr(market_feed, "_item_quiet_until", {})
     with ThreadPoolExecutor(glenns_goods.CALLS_AT_ONCE) as calls:
         monkeypatch.setattr(glenns_goods, "_calls", calls)
         yield fake
@@ -269,6 +277,7 @@ def test_readings_leave_the_board_at_the_reset_of_the_partner(anon, db, lists):
     db.execute(update(PartnerMarket).values(stock_until=datetime.now(UTC) - timedelta(seconds=1)))
     db.commit()
     market_feed._feeds.clear()
+    market._boards.clear()
     assert read_board(anon)["shop"] == []
     assert offers(anon, LAMP)["offers"] == []
 
@@ -375,8 +384,9 @@ def test_old_sellers_stay_while_the_partner_is_down(anon, db, lists):
 
     lists.down.clear()
     market_feed._quiet_until = 0.0
+    market_feed._item_quiet_until.clear()
     assert codes(offers(anon, LAMP)) == [FIRST]
-    old = datetime.now(UTC) - timedelta(minutes=11)
+    old = datetime.now(UTC) - timedelta(minutes=31)
     db.execute(update(PartnerSellers).values(checked_at=old))
     db.commit()
     lists.down.add("/api/market/glenn/item")
@@ -387,7 +397,7 @@ def test_old_sellers_stay_while_the_partner_is_down(anon, db, lists):
 
 
 def test_one_visitor_cannot_make_us_ask_without_end(anon, db, lists, monkeypatch):
-    monkeypatch.setattr(market, "SELLER_LOOKUPS_PER_MINUTE", 1)
+    monkeypatch.setattr(seller_budget, "VISITOR_PER_MINUTE", 1)
     lists.sells(501, 900, (FIRST, 300))
     lists.sells(502, 900, (FIRST, 900))
     refresh(db)
@@ -437,3 +447,327 @@ def test_five_thousand_planets_fit_in_one_small_row(anon, db, lists):
 def test_the_public_offers_route_is_documented(anon):
     paths = anon.get("/openapi.json").json()["paths"]
     assert paths[OFFERS]["get"]["description"]
+
+
+class Clock:
+    def __init__(self, monkeypatch):
+        self.started = datetime.now(UTC)
+        self.seconds = 1000.0
+        clock = SimpleNamespace(monotonic=lambda: self.seconds)
+        monkeypatch.setattr(deps, "time", clock)
+        monkeypatch.setattr(market_feed, "time", clock)
+        monkeypatch.setattr(market_feed, "datetime", self)
+
+    def now(self, _zone=None):
+        return self.started + timedelta(seconds=self.seconds - 1000)
+
+    def fromtimestamp(self, *moment):
+        return datetime.fromtimestamp(*moment)
+
+
+def shelves(items):
+    stocked = tuple(glenns_goods.StockItem(number, 100, 900) for number in range(items))
+    until = datetime.now(UTC) + timedelta(hours=20)
+    return market_feed.PartnerStock(datetime.now(UTC), until, 5000, stocked)
+
+
+@pytest.mark.parametrize(("attackers", "ticks"), [(1, 2400), (6, 800)])
+def test_opening_a_new_item_every_second_and_a_half_never_empties_the_lists_of_others(
+    db, lists, monkeypatch, attackers, ticks
+):
+    asked = []
+
+    def answer(server, number):
+        asked.append(number)
+        return (glenns_goods.Seller(FIRST, 300),)
+
+    monkeypatch.setattr(glenns_goods, "sellers", answer)
+    clock, limiter, stock = Clock(monkeypatch), RateLimiter(), shelves(20_000)
+    refused = 0
+    for tick in range(ticks):
+        clock.seconds += 1.5
+        for attacker in range(attackers):
+            budget = SellerBudget(f"attacker-{attacker}", limiter)
+            number = 100 + attacker * 2400 + tick
+            refused += not market_feed.sellers(db, "europe", number, stock, budget).sellers
+        if tick % 100 == 50:
+            visitor = SellerBudget("somebody-else", limiter)
+            shown = market_feed.sellers(db, "europe", tick // 100, stock, visitor)
+            assert shown.complete and shown.sellers, f"empty after {tick * 1.5:.0f} s"
+    assert refused >= attackers * (ticks - seller_budget.VISITOR_PER_HOUR - 1)
+    assert len(asked) <= seller_budget.EVERYONE_PER_HOUR
+
+
+def test_a_visitor_who_is_refused_still_sees_the_last_list_with_its_age(
+    anon, db, lists, monkeypatch
+):
+    monkeypatch.setattr(seller_budget, "VISITOR_PER_HOUR", 1)
+    lists.sells(501, 900, (FIRST, 300))
+    refresh(db)
+    write_limiter.reset()
+    offers(anon, LAMP)
+    old = datetime.now(UTC) - timedelta(minutes=45)
+    db.execute(update(PartnerSellers).values(checked_at=old))
+    db.commit()
+    shown = offers(anon, LAMP)
+    assert codes(shown) == [FIRST] and shown["complete"] is True
+    assert datetime.fromisoformat(shown["offers"][0]["savedAt"]) == old
+    assert lists.asked["/api/market/glenn/item"] == 1
+
+
+def test_a_cached_list_costs_a_visitor_nothing(anon, db, lists, monkeypatch):
+    monkeypatch.setattr(seller_budget, "VISITOR_PER_MINUTE", 2)
+    lists.sells(501, 900, (FIRST, 300))
+    lists.sells(502, 900, (FIRST, 900))
+    refresh(db)
+    write_limiter.reset()
+    for _ in range(5):
+        assert offers(anon, LAMP)["complete"] is True
+    assert codes(offers(anon, SOFA)) == [FIRST]
+
+
+def test_the_visitor_gets_the_lookup_back_when_everyone_used_the_shared_ones(monkeypatch):
+    monkeypatch.setattr(seller_budget, "EVERYONE_PER_HOUR", 1)
+    limiter = RateLimiter()
+    assert SellerBudget("somebody-else", limiter).charge_everyone()
+    with pytest.raises(market_feed.NotAsked):
+        market_feed._ask_for_sellers(("europe", 1), SellerBudget("visitor", limiter))
+    assert limiter.size() == 1
+
+
+def test_a_failed_lookup_spends_no_shared_budget_and_only_that_item_rests(anon, db, lists):
+    lists.sells(501, 900, (FIRST, 300))
+    lists.sells(502, 900, (FIRST, 900))
+    refresh(db)
+    write_limiter.reset()
+    lists.status = 404
+    for _ in range(3):
+        assert offers(anon, LAMP)["complete"] is False
+    assert lists.asked["/api/market/glenn/item"] == 1
+    assert seller_budget.EVERYONE not in write_limiter._hits
+    lists.status = None
+    assert codes(offers(anon, SOFA)) == [FIRST]
+
+
+def test_a_busy_partner_pauses_every_lookup(anon, db, lists):
+    lists.sells(501, 900, (FIRST, 300))
+    lists.sells(502, 900, (FIRST, 900))
+    refresh(db)
+    lists.status = 429
+    offers(anon, LAMP)
+    lists.status = None
+    assert offers(anon, SOFA)["complete"] is False
+    assert lists.asked["/api/market/glenn/item"] == 1
+
+
+def slowly(monkeypatch, lists, seconds):
+    running, most, lock = [], [], threading.Lock()
+
+    def answer(request):
+        with lock:
+            running.append(request)
+            most.append(len(running))
+        time.sleep(seconds)
+        with lock:
+            running.pop()
+        return lists(request)
+
+    monkeypatch.setattr(glenns_goods, "transport", httpx.MockTransport(answer))
+    return most
+
+
+def test_lookups_wait_for_a_free_place_instead_of_failing(lists, monkeypatch):
+    lists.stock = {}
+    for number in range(8):
+        lists.sells(number, 900, (FIRST, 300))
+    most = slowly(monkeypatch, lists, 0.1)
+    limiter = RateLimiter()
+    budgets = [SellerBudget(f"visitor-{number}", limiter) for number in range(8)]
+    with ThreadPoolExecutor(8) as visitors:
+        found = list(
+            visitors.map(
+                lambda number: market_feed._ask_for_sellers(("europe", number), budgets[number]),
+                range(8),
+            )
+        )
+    assert all(found) and max(most) <= glenns_goods.SELLER_LOOKUPS_AT_ONCE
+
+
+def test_visitors_who_open_the_same_item_together_share_one_lookup(lists, monkeypatch):
+    lists.sells(501, 900, (FIRST, 300))
+    slowly(monkeypatch, lists, 0.3)
+    limiter = RateLimiter()
+    budgets = [SellerBudget(f"visitor-{number}", limiter) for number in range(6)]
+    with ThreadPoolExecutor(6) as visitors:
+        found = list(
+            visitors.map(
+                lambda budget: market_feed._ask_for_sellers(("europe", 501), budget), budgets
+            )
+        )
+    assert all(found) and lists.asked["/api/market/glenn/item"] == 1
+    assert limiter.size() == 3
+
+
+@pytest.mark.parametrize("path", ["board", "offers"])
+def test_a_public_request_counts_once(anon, db, lists, monkeypatch, path):
+    refresh(db)
+    monkeypatch.setattr(get_settings(), "read_rate_limit_per_minute", 6)
+    deps.read_limiter.reset()
+    params = {"server": "europe", **({"item": "tomato"} if path == "offers" else {})}
+    answers = [
+        anon.get(f"/v1/market/{path}", params=params, headers={"x-real-ip": "203.0.113.9"})
+        for _ in range(7)
+    ]
+    assert [answer.status_code for answer in answers] == [200] * 6 + [429]
+
+
+def test_prices_outside_the_range_are_left_out(anon, db, lists):
+    top = glenns_goods.PRICE_MAX
+    lists.sells(501, 900, (FIRST, 0), (SECOND, top + 1), (THIRD, top))
+    lists.stock[501]["price"] = 280
+    lists.sells(502, 900, (FIRST, 900))
+    lists.stock[502]["price"] = 0
+    refresh(db)
+    assert [item["id"] for item in read_board(anon)["shop"]] == [LAMP]
+    assert [(each["starCode"], each["price"]) for each in offers(anon, LAMP)["offers"]] == [
+        (THIRD, top)
+    ]
+
+
+def test_an_end_more_than_two_days_ahead_is_not_believed(anon, db, lists):
+    lists.scanned(FIRST)
+    lists.scanned(SECOND, resets=resets(hours=49, stock_hours=2))
+    lists.scanned(THIRD, resets=resets(hours=1, stock_hours=49))
+    lists.sells(501, 900, (FIRST, 300))
+    lists.restocks_at = in_seconds(49 * 3600)
+    for _ in glenns_goods.SERVER_NAMES:
+        refresh(db)
+    assert codes(crop(anon)) == [FIRST]
+    assert read_board(anon)["shop"] == []
+
+
+def test_only_so_many_planets_are_kept(anon, db, lists, monkeypatch):
+    monkeypatch.setattr(market_feed, "PLANETS_MAX", 2)
+    for code in (FIRST, SECOND, THIRD):
+        lists.scanned(code)
+    refresh(db)
+    assert crop(anon)["planets"] == 2
+
+
+class Packed(httpx.SyncByteStream):
+    def __init__(self, body, piece=65_536):
+        self.pieces = [body[at : at + piece] for at in range(0, len(body), piece)]
+        self.read = 0
+
+    def __iter__(self):
+        for piece in self.pieces:
+            self.read += 1
+            yield piece
+
+
+def packed(body, encoding="gzip"):
+    stream = Packed(gzip.compress(body))
+    headers = {"content-encoding": encoding}
+    return stream, httpx.MockTransport(
+        lambda _request: httpx.Response(200, headers=headers, stream=stream)
+    )
+
+
+def test_a_packed_answer_is_read(lists, monkeypatch):
+    sellers = [{"code": FIRST, "price": 300}]
+    _stream, transport = packed(json.dumps(sellers).encode())
+    monkeypatch.setattr(glenns_goods, "transport", transport)
+    assert glenns_goods.sellers("europe", 501) == (glenns_goods.Seller(FIRST, 300),)
+
+
+def test_a_small_answer_that_unpacks_to_a_huge_one_is_dropped_on_the_way(lists, monkeypatch):
+    stream, transport = packed(b" " * 200_000_000)
+    monkeypatch.setattr(glenns_goods, "transport", transport)
+    tracemalloc.start()
+    try:
+        with pytest.raises(glenns_goods.Unanswered):
+            glenns_goods.sellers("europe", 501)
+        _now, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert stream.read == 1 and peak < 5_000_000
+
+
+def test_an_answer_packed_in_another_way_is_refused(lists, monkeypatch):
+    _stream, transport = packed(b"[]", encoding="br")
+    monkeypatch.setattr(glenns_goods, "transport", transport)
+    with pytest.raises(glenns_goods.Unanswered):
+        glenns_goods.sellers("europe", 501)
+
+
+def test_slow_lists_leave_the_other_servers_for_the_next_pass(anon, db, lists, monkeypatch):
+    seconds = iter(range(0, 1000, 3))
+    monkeypatch.setattr(market_feed, "time", SimpleNamespace(monotonic=lambda: next(seconds)))
+    refresh(db)
+    assert lists.asked["/api/market/planets"] == 1
+    for _ in range(3):
+        refresh(db)
+    assert lists.asked["/api/market/planets"] == 4
+
+
+def test_the_board_says_when_the_partners_prices_and_stock_last_changed(anon, db, lists):
+    over, ahead = in_seconds(-600), in_seconds(3600)
+    lists.scanned(FIRST, resets={"prices": over, "glenn": lists.restocks_at})
+    lists.sells(501, 900, (FIRST, 300))
+    refresh(db)
+    lists.planets.clear()
+    refresh(db, again=True)
+
+    def seconds(moment):
+        return int(datetime.fromisoformat(moment).timestamp())
+
+    partner = read_board(anon)["partner"]
+    assert partner["cropPlanets"] == 0 and partner["cropsUntil"] is None
+    assert seconds(partner["cropsSince"]) == over
+    assert seconds(partner["shopSince"]) == lists.restocks_at - 24 * 3600
+
+    lists.scanned(SECOND, resets={"prices": ahead, "glenn": lists.restocks_at})
+    for _ in range(2):
+        refresh(db, again=True)
+    partner = read_board(anon)["partner"]
+    assert (seconds(partner["cropsSince"]), seconds(partner["cropsUntil"])) == (over, ahead)
+
+
+def test_the_end_of_a_scanned_row_is_the_partners_and_not_our_clock(anon, db, lists):
+    ours = market.next_turn("europe", market.PRICE_CHANGE_LOCAL_HOURS, datetime.now(UTC))
+    later = int(ours.timestamp()) + 61
+    lists.scanned(FIRST, resets={"prices": later, "glenn": later})
+    lists.sells(501, 900, (FIRST, 300))
+    lists.restocks_at = later
+    refresh(db)
+    [offer] = crop(anon)["offers"]
+    [seller] = offers(anon, LAMP)["offers"]
+    partner = read_board(anon)["partner"]
+    for moment in (offer["until"], seller["until"], partner["cropsUntil"], partner["shopUntil"]):
+        assert int(datetime.fromisoformat(moment).timestamp()) == later
+
+
+def test_a_kept_board_answer_follows_every_change(anon, db, lists):
+    lists.scanned(SECOND, tomato=40)
+    refresh(db)
+    before = read_board(anon)
+    again = read_board(anon)
+    assert again["now"] > before["now"]
+    assert {**again, "now": ""} == {**before, "now": ""}
+
+    mine = {"starCode": FIRST, "shop": [], "crops": [{"id": "tomato", "price": 48}]}
+    token = post(anon, **mine).json()["token"]
+    assert codes(crop(anon)) == [FIRST, SECOND]
+    post(anon, token=token, **{**mine, "crops": [{"id": "tomato", "price": 30}]})
+    assert codes(crop(anon)) == [SECOND, FIRST]
+    anon.post("/api/editor/market/mine/delete", json={}, headers={TOKEN: token})
+    assert codes(crop(anon)) == [SECOND]
+
+
+def test_a_kept_board_answer_ends_with_the_first_price_on_it(anon, db, lists):
+    lists.scanned(FIRST, resets={"prices": in_seconds(2), "glenn": lists.restocks_at})
+    lists.scanned(SECOND)
+    refresh(db)
+    assert crop(anon)["planets"] == 2
+    time.sleep(2.1)
+    assert codes(crop(anon)) == [SECOND]
