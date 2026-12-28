@@ -77,7 +77,7 @@ import { passportStamp } from "@/lib/passport-stamp";
 import { marketCardPath } from "@/lib/share-card/market";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
-import { currentBoard, listFillingUp } from "@/lib/market-live";
+import { currentBoard, listFillingUp, quietReadsAfter } from "@/lib/market-live";
 import {
   MARKET_VIEWS,
   PRICE_CHANGE_LOCAL_HOURS,
@@ -128,12 +128,28 @@ interface Loaded {
   data: MarketBoardData | null;
   skew: number;
   failed: boolean;
+  quietReads: number;
   cropsOnly?: boolean;
 }
 
 function afterFailure(held: Loaded | null, server: GameServer, stamp: number): Loaded {
-  const kept = held?.server === server ? held : { server, data: null, skew: 0 };
+  const kept = held?.server === server ? held : { server, data: null, skew: 0, quietReads: 0 };
   return { ...kept, stamp, failed: true };
+}
+
+function afterRead(held: Loaded | null, server: GameServer, stamp: number, data: MarketBoardData, skew: number): Loaded {
+  const before =
+    held?.server === server && held.data && !held.cropsOnly
+      ? { data: held.data, quietReads: held.quietReads }
+      : null;
+  return {
+    server,
+    stamp,
+    data,
+    skew,
+    failed: false,
+    quietReads: quietReadsAfter(before, data),
+  };
 }
 
 function artOf(item: { id: string; kind: EntityKind; icon?: string }) {
@@ -484,7 +500,15 @@ export function MarketBoard({
   const [stamp, setStamp] = useState(0);
   const [loaded, setLoaded] = useState<Loaded | null>(
     firstCrops && isServer(firstCrops.server)
-      ? { server: firstCrops.server, stamp: 0, data: firstCrops, skew: 0, failed: false, cropsOnly: true }
+      ? {
+          server: firstCrops.server,
+          stamp: 0,
+          data: firstCrops,
+          skew: 0,
+          failed: false,
+          quietReads: 0,
+          cropsOnly: true,
+        }
       : null,
   );
   const [own, setOwn] = useState<HeldMarket | null>(null);
@@ -522,8 +546,8 @@ export function MarketBoard({
     editorApi
       .marketBoard(server, locale, EVERY_SHOP_ITEM)
       .then((data) => {
-        if (!current) return;
-        setLoaded({ server, stamp, data, skew: Date.parse(data.now) - Date.now(), failed: false });
+        const skew = Date.parse(data.now) - Date.now();
+        if (current) setLoaded((held) => afterRead(held, server, stamp, data, skew));
       })
       .catch(() => {
         if (current) setLoaded((held) => afterFailure(held, server, stamp));
@@ -602,7 +626,7 @@ export function MarketBoard({
   const held = useMemo<HeldBoard | null>(
     () =>
       loaded?.server === server && loaded.data && (loaded.failed || !loaded.cropsOnly)
-        ? { data: loaded.data, skew: loaded.skew, failed: loaded.failed }
+        ? { data: loaded.data, skew: loaded.skew, failed: loaded.failed, quietReads: loaded.quietReads }
         : null,
     [loaded, server],
   );

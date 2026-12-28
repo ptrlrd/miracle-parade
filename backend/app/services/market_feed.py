@@ -14,6 +14,12 @@ from app.models import PartnerMarket, PartnerSellers
 from app.seller_budget import SellerBudget
 from app.services import glenns_goods
 from app.services.friends import STAR_CODE, star_code_server
+from app.services.market_clock import (
+    PRICE_CHANGE_LOCAL_HOURS,
+    RESET_LOCAL_HOURS,
+    last_reset,
+    next_turn,
+)
 
 logger = logging.getLogger("miracleparade.market_feed")
 
@@ -24,7 +30,6 @@ LEAVE_ITEM_ALONE_FOR = timedelta(minutes=2)
 JOIN_SECONDS = glenns_goods.SELLER_SLOT_WAIT_SECONDS + glenns_goods.DEADLINE_SECONDS + 1
 START_SERVERS_FOR_SECONDS = 5.0
 PLANETS_MAX = 20_000
-LAST_END_COUNTS_FOR = timedelta(days=1)
 PAUSES_EVERY_LOOKUP = ("busy", "daily", "unavailable")
 
 
@@ -33,16 +38,14 @@ class Reading:
     star_code: str
     price: int
     stock_count: int | None
-    until: datetime
-    stock_until: datetime | None
+    prices_read_after: datetime
+    stock_read_after: datetime
 
 
 @dataclass(frozen=True)
 class PartnerPlanets:
     checked_at: datetime | None = None
-    until: dict[str, datetime] = field(default_factory=dict)
-    ends: frozenset[datetime] = frozenset()
-    stock_ends: frozenset[datetime] = frozenset()
+    read_after: dict[str, datetime] = field(default_factory=dict)
     buyers: dict[tuple[int, str], tuple[Reading, ...]] = field(default_factory=dict)
 
 
@@ -85,12 +88,12 @@ _quiet_until = 0.0
 _item_quiet_until: dict[tuple[str, int], float] = {}
 
 
-def _seconds(moment: datetime | None) -> int | None:
-    return int(moment.timestamp()) if moment is not None else None
+def _seconds(moment: datetime) -> int:
+    return int(moment.timestamp())
 
 
-def _moment(seconds: int | None) -> datetime | None:
-    return datetime.fromtimestamp(seconds, UTC) if seconds is not None else None
+def _moment(seconds: int) -> datetime:
+    return datetime.fromtimestamp(seconds, UTC)
 
 
 def _packed(server: str, planets: tuple[glenns_goods.Planet, ...]) -> list[dict[str, Any]]:
@@ -106,41 +109,36 @@ def _packed(server: str, planets: tuple[glenns_goods.Planet, ...]) -> list[dict[
             logger.warning("the partner sent more planets for %s than we keep", server)
             break
         seen.add(code)
-        until, stock_until = _seconds(planet.prices_until), _seconds(planet.stock_until)
+        read_after = _seconds(planet.prices_read_after)
+        stock_read_after = _seconds(planet.stock_read_after)
         kinds = tuple((crop.number, crop.name) for crop in planet.crops)
         group = groups.setdefault(
-            (until, stock_until, kinds),
+            (read_after, stock_read_after, kinds),
             {
-                "until": until,
-                "stockUntil": stock_until,
+                "readAfter": read_after,
+                "stockReadAfter": stock_read_after,
                 "crops": [list(kind) for kind in kinds],
                 "rows": [],
             },
         )
-        prices = [glenns_goods.scanned_price(crop.coin, crop.multiplier) for crop in planet.crops]
-        group["rows"].append([code, planet.stock_count, *prices])
+        group["rows"].append([code, planet.stock_count, *(crop.coin for crop in planet.crops)])
     return list(groups.values())
 
 
 def _unpacked(groups: list[dict[str, Any]], checked_at: datetime | None) -> PartnerPlanets:
-    until: dict[str, datetime] = {}
+    read_after: dict[str, datetime] = {}
     buyers: dict[tuple[int, str], list[Reading]] = {}
     for group in groups:
-        ends, stock_until = _moment(group["until"]), _moment(group["stockUntil"])
-        if ends is None:
-            continue
+        prices_read, stock_read = _moment(group["readAfter"]), _moment(group["stockReadAfter"])
         crops = [(number, name) for number, name in group["crops"]]
         for code, count, *prices in group["rows"]:
-            until[code] = ends
+            read_after[code] = prices_read
             for crop, price in zip(crops, prices, strict=True):
-                if price is not None:
-                    reading = Reading(code, price, count, ends, stock_until)
-                    buyers.setdefault(crop, []).append(reading)
+                reading = Reading(code, price, count, prices_read, stock_read)
+                buyers.setdefault(crop, []).append(reading)
     return PartnerPlanets(
         checked_at,
-        until,
-        frozenset(end for group in groups if (end := _moment(group["until"])) is not None),
-        frozenset(end for group in groups if (end := _moment(group["stockUntil"])) is not None),
+        read_after,
         {
             crop: tuple(sorted(readings, key=lambda each: (-each.price, each.star_code)))
             for crop, readings in buyers.items()
@@ -204,37 +202,29 @@ def _is_still_good(session: Session, server: str, until: Any, held: Any) -> bool
     return bool(kept) and ends is not None and ends > datetime.now(UTC)
 
 
-def _last_end(session: Session, server: str) -> list[dict[str, Any]]:
-    held = session.scalar(select(PartnerMarket.planets).where(PartnerMarket.server == server))
-    now = datetime.now(UTC)
-    over = [
-        group["until"]
-        for group in held or []
-        if now - LAST_END_COUNTS_FOR < _moment(group["until"]) <= now
-    ]
-    return [{"until": max(over), "stockUntil": None, "crops": [], "rows": []}] if over else []
-
-
 def _refresh_planets(session: Session, server: str) -> None:
+    asked = datetime.now(UTC)
     groups = _packed(server, glenns_goods.planets(server))
     if not groups and _is_still_good(
         session, server, PartnerMarket.planets_until, PartnerMarket.planets
     ):
         logger.warning("the partner sent no planets for %s: the last list stays", server)
         return
-    ends = [end for group in groups if (end := _moment(group["until"])) is not None]
     _save(
         session,
         server,
-        planets=[*groups, *_last_end(session, server)],
+        planets=groups,
         planets_checked_at=datetime.now(UTC),
-        planets_until=min(ends, default=None),
+        planets_until=next_turn(server, PRICE_CHANGE_LOCAL_HOURS, asked),
     )
 
 
 def _refresh_stock(session: Session, server: str) -> None:
+    asked = datetime.now(UTC)
     stock = glenns_goods.stock(server)
-    if not stock.items and _is_still_good(
+    is_old = stock.until is not None and stock.until <= last_reset(server, asked)
+    items = () if is_old else stock.items
+    if not items and _is_still_good(
         session, server, PartnerMarket.stock_until, PartnerMarket.stock
     ):
         logger.warning("the partner sent no stock for %s: the last list stays", server)
@@ -242,10 +232,10 @@ def _refresh_stock(session: Session, server: str) -> None:
     _save(
         session,
         server,
-        stock=[[item.number, item.price, item.planets] for item in stock.items],
-        stock_planets=stock.planets,
+        stock=[[item.number, item.price, item.planets] for item in items],
+        stock_planets=stock.planets if items else 0,
         stock_checked_at=datetime.now(UTC),
-        stock_until=stock.until,
+        stock_until=next_turn(server, RESET_LOCAL_HOURS, asked),
     )
 
 
@@ -269,6 +259,8 @@ def refresh(session: Session) -> bool:
 def _leave_alone(key: tuple[str, int], refused: glenns_goods.Refused) -> None:
     global _quiet_until
     now = time.monotonic()
+    for over in [each for each, until in _item_quiet_until.copy().items() if until <= now]:
+        _item_quiet_until.pop(over, None)
     _item_quiet_until[key] = now + LEAVE_ITEM_ALONE_FOR.total_seconds()
     if isinstance(refused, glenns_goods.Unanswered):
         _quiet_until = now + LEAVE_ALONE_FOR.total_seconds()

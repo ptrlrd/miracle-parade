@@ -43,15 +43,20 @@ from app.services.editing import (
     NotFound,
 )
 from app.services.friends import NAME_MAX, SERVERS, clean_star_code, clean_text
+from app.services.market_clock import (
+    PRICE_CHANGE_LOCAL_HOURS,
+    RESET_LOCAL_HOURS,
+    SERVER_UTC_OFFSET,
+    last_price_change,
+    last_reset,
+    next_turn,
+)
 from app.services.stats import require_admin
 
 logger = logging.getLogger("miracleparade.market")
 
 LISTING_HOURS = 24
 PASSPORT_LOOKUPS_PER_MINUTE = 240
-SERVER_UTC_OFFSET = {"america": -5, "europe": 1, "asia": 8, "tw": 8}
-RESET_LOCAL_HOURS = (6,)
-PRICE_CHANGE_LOCAL_HOURS = (12, 20)
 MAX_CROPS = 60
 MAX_SHOP_ITEMS = 40
 SHOP_PRICE_MAX = 9_999_999
@@ -190,32 +195,6 @@ def new_token_owner() -> tuple[str, Owner]:
 def require_market_bot(actor: Actor) -> None:
     if not actor.is_bot or SCOPE_MARKET not in actor.scopes:
         raise Forbidden("This API key lacks the market:write scope.")
-
-
-def _turns(server: str, local_hours: tuple[int, ...], now: datetime) -> list[datetime]:
-    offset = timedelta(hours=SERVER_UTC_OFFSET[server])
-    midnight = (now.astimezone(UTC) + offset).replace(hour=0, minute=0, second=0, microsecond=0)
-    return [
-        midnight + timedelta(days=day, hours=hour) - offset
-        for day in (-1, 0, 1)
-        for hour in local_hours
-    ]
-
-
-def last_turn(server: str, local_hours: tuple[int, ...], now: datetime) -> datetime:
-    return max(turn for turn in _turns(server, local_hours, now) if turn <= now)
-
-
-def next_turn(server: str, local_hours: tuple[int, ...], now: datetime) -> datetime:
-    return min(turn for turn in _turns(server, local_hours, now) if turn > now)
-
-
-def last_reset(server: str, now: datetime | None = None) -> datetime:
-    return last_turn(server, RESET_LOCAL_HOURS, now or datetime.now(UTC))
-
-
-def last_price_change(server: str, now: datetime | None = None) -> datetime:
-    return last_turn(server, PRICE_CHANGE_LOCAL_HOURS, now or datetime.now(UTC))
 
 
 def _whole(value: Any) -> int | None:
@@ -464,13 +443,7 @@ def catalog(session: Session) -> dict[str, Any]:
     }
 
 
-def _price_fits(crop: Crop, price: int, stored: dict[str, int]) -> bool:
-    return crop.low <= price <= crop.high or stored.get(crop.key) == price
-
-
-def _checked_crops(
-    session: Session, crops: list[tuple[str, int]], stored: dict[str, int] | None = None
-) -> list[dict[str, Any]]:
+def _checked_crops(session: Session, crops: list[tuple[str, int]]) -> list[dict[str, Any]]:
     if len(crops) > MAX_CROPS:
         raise Invalid(f"A listing can have up to {MAX_CROPS} crop prices.")
     keys = [key for key, _price in crops]
@@ -482,7 +455,7 @@ def _checked_crops(
         crop = known.get(key)
         if crop is None:
             raise Invalid(f"'{key}' is not a crop the Greenmarket buys.")
-        if not _price_fits(crop, price, stored or {}):
+        if not crop.low <= price <= crop.high:
             raise Invalid(
                 f"The Greenmarket pays {crop.low} to {crop.high} for {crop.name['eng']}, "
                 f"not {price}."
@@ -558,7 +531,6 @@ def check_listing(
     crops: list[tuple[str, int]],
     shop: list[tuple[str, int | None]],
     stored_star_code: str | None = None,
-    stored_prices: dict[str, int] | None = None,
     prices_from_scan: bool = False,
 ) -> CheckedListing:
     if server not in SERVERS:
@@ -567,7 +539,7 @@ def check_listing(
         star_code=clean_star_code(star_code, server, stored_star_code),
         server=server,
         name=clean_text(name, NAME_MAX, "name"),
-        crops=_checked_crops(session, crops, stored_prices),
+        crops=_checked_crops(session, crops),
         shop=_checked_shop(session, shop),
     )
     if not prices_from_scan:
@@ -655,11 +627,8 @@ def store_listing(
     return listing
 
 
-def scan_end(
-    server: str, local_hours: tuple[int, ...], partner_end: datetime | None, now: datetime
-) -> datetime:
-    ours = next_turn(server, local_hours, now)
-    return min(ours, partner_end) if partner_end is not None else ours
+def _held_in_range(crop: Crop, price: int) -> int:
+    return min(max(price, crop.low), crop.high)
 
 
 def _crop_finder(known: dict[str, Crop]) -> Callable[[int, str], Crop | None]:
@@ -679,9 +648,8 @@ def scanned_crops(
     priced: dict[str, int] = {}
     for scanned in found:
         crop = crop_of(scanned.number, scanned.name)
-        price = glenns_goods.scanned_price(scanned.coin, scanned.multiplier)
-        if crop is not None and price is not None and crop.key not in priced:
-            priced[crop.key] = price
+        if crop is not None and crop.key not in priced:
+            priced[crop.key] = _held_in_range(crop, scanned.coin)
     return [{"id": key, "price": price} for key, price in priced.items()][:MAX_CROPS]
 
 
@@ -693,12 +661,10 @@ def store_scan(
     server: str,
     name: str,
     crops: list[dict[str, Any]],
-    prices_until: datetime,
     stock_count: int | None,
-    stock_until: datetime | None,
+    now: datetime,
     linked_user_id: uuid.UUID | None = None,
 ) -> MarketListing:
-    now = datetime.now(UTC)
     listing = _writable_listing(session, owner, now)
     same_planet = listing.star_code == star_code
     if same_planet and listing.shop and _shop_is_current(listing, now):
@@ -711,8 +677,8 @@ def store_scan(
     listing.name = listing.name or name
     listing.crops = crops
     listing.scanned_at = now
-    listing.crops_until = scan_end(server, PRICE_CHANGE_LOCAL_HOURS, prices_until, now)
-    listing.stock_until = scan_end(server, RESET_LOCAL_HOURS, stock_until, now)
+    listing.crops_until = next_turn(server, PRICE_CHANGE_LOCAL_HOURS, now)
+    listing.stock_until = next_turn(server, RESET_LOCAL_HOURS, now)
     listing.stock_count = stock_count
     if owner.ref_hash is not None:
         listing.linked_user_id = linked_user_id
@@ -933,7 +899,12 @@ def _current_crops(
     listing: MarketListing, known: dict[str, Crop], now: datetime
 ) -> list[dict[str, Any]]:
     if listing.scanned_at is not None:
-        return _known_crops(listing.crops, known) if _scan_is_current(listing, now) else []
+        if not _scan_is_current(listing, now):
+            return []
+        return [
+            {**crop, "price": _held_in_range(known[crop["id"]], crop["price"])}
+            for crop in _known_crops(listing.crops, known)
+        ]
     return _fresh_crops(listing.crops, listing.server, listing.saved_at, known, now)
 
 
@@ -1646,15 +1617,26 @@ def _own_sellers(
     return sellers
 
 
+def _partner_planets(feed: market_feed.Feed, server: str, now: datetime) -> set[str]:
+    changed = last_price_change(server, now)
+    return {code for code, read_after in feed.planets.read_after.items() if read_after >= changed}
+
+
 def _partner_buyers(
-    feed: market_feed.Feed, data: MarketData, now: datetime
+    feed: market_feed.Feed, server: str, data: MarketData, now: datetime
 ) -> dict[str, list[market_feed.Reading]]:
-    crop_of = _crop_finder(data.crops)
+    crop_of, changed = _crop_finder(data.crops), last_price_change(server, now)
     buyers: dict[str, list[market_feed.Reading]] = {}
     for (number, name), readings in feed.planets.buyers.items():
         crop = crop_of(number, name)
-        current = [reading for reading in readings if reading.until > now]
-        if crop is not None and current:
+        if crop is None:
+            continue
+        current = [
+            replace(reading, price=_held_in_range(crop, reading.price))
+            for reading in readings
+            if reading.prices_read_after >= changed
+        ]
+        if current:
             buyers.setdefault(crop.key, []).extend(current)
     return buyers
 
@@ -1665,9 +1647,9 @@ def _partner_offer(
     checked_at: datetime | None,
     until: datetime,
     *,
+    stock_until: datetime,
     crops_until: datetime | None = None,
     stock_count: int | None = None,
-    stock_until: datetime | None = None,
 ) -> dict[str, Any]:
     return {
         "listingId": None,
@@ -1683,13 +1665,14 @@ def _partner_offer(
             "scannedAt": None,
             "cropsUntil": _stamp(crops_until) if crops_until else None,
             "stockCount": stock_count,
-            "stockUntil": _stamp(stock_until) if stock_until else None,
+            "stockUntil": _stamp(stock_until),
         },
     }
 
 
 def _ranked_buyers(
     crop: Crop,
+    server: str,
     own: list[dict[str, Any]],
     partner: list[market_feed.Reading],
     checked_at: datetime | None,
@@ -1701,19 +1684,20 @@ def _ranked_buyers(
     buyers += [(each.price, each) for each in partner if each.star_code not in listed]
     ranked = sorted(buyers, key=lambda buyer: (not crop.low <= buyer[0] <= crop.high, -buyer[0]))
     best = ranked[0][0] if ranked and crop.low <= ranked[0][0] <= crop.high else None
+    crops_until = next_turn(server, PRICE_CHANGE_LOCAL_HOURS, now)
+    stock_until, restocked = next_turn(server, RESET_LOCAL_HOURS, now), last_reset(server, now)
 
     def described(found: Any) -> dict[str, Any]:
         if not isinstance(found, market_feed.Reading):
             return found
-        stocked = found.stock_until is not None and found.stock_until > now
         return _partner_offer(
             found.star_code,
             found.price,
             checked_at,
-            found.until,
-            crops_until=found.until,
-            stock_count=found.stock_count if stocked else None,
-            stock_until=found.stock_until,
+            crops_until,
+            crops_until=crops_until,
+            stock_count=found.stock_count if found.stock_read_after >= restocked else None,
+            stock_until=stock_until,
         )
 
     return best, len(ranked), [described(found) for _price, found in ranked[page]]
@@ -1723,13 +1707,11 @@ def _cheapest_first(offers: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(offers, key=lambda offer: (offer["price"] is None, offer["price"] or 0))
 
 
-def _partner_payload(feed: market_feed.Feed, now: datetime) -> dict[str, Any] | None:
-    ends = [end for end in feed.planets.until.values() if end > now]
+def _partner_payload(
+    feed: market_feed.Feed, server: str, crop_planets: int, now: datetime
+) -> dict[str, Any] | None:
     stock = feed.stock if feed.stock.is_current(now) else None
-    crops_since = max((end for end in feed.planets.ends if end <= now), default=None)
-    restocks = feed.stock.until
-    shop_since = restocks - timedelta(days=1) if stock and restocks else restocks
-    if not ends and stock is None:
+    if not crop_planets and stock is None:
         return None
 
     def checked(moment: datetime | None) -> str | None:
@@ -1738,26 +1720,29 @@ def _partner_payload(feed: market_feed.Feed, now: datetime) -> dict[str, Any] | 
     return {
         "by": glenns_goods.NAME,
         "url": glenns_goods.SITE,
-        "cropPlanets": len(ends),
-        "cropsCheckedAt": checked(feed.planets.checked_at) if ends else None,
-        "cropsSince": checked(crops_since),
-        "cropsUntil": _stamp(min(ends)) if ends else None,
+        "cropPlanets": crop_planets,
+        "cropsCheckedAt": checked(feed.planets.checked_at) if crop_planets else None,
+        "cropsSince": _stamp(last_price_change(server, now)),
+        "cropsUntil": checked(next_turn(server, PRICE_CHANGE_LOCAL_HOURS, now))
+        if crop_planets
+        else None,
         "shopPlanets": stock.planets if stock else 0,
         "shopCheckedAt": checked(stock.checked_at) if stock else None,
-        "shopSince": checked(shop_since),
-        "shopUntil": checked(stock.until) if stock else None,
+        "shopSince": _stamp(last_reset(server, now)),
+        "shopUntil": checked(next_turn(server, RESET_LOCAL_HOURS, now)) if stock else None,
     }
 
 
 def _board_crops(
     session: Session,
+    server: str,
     data: MarketData,
     wanted: set[str],
     own: dict[str, list[dict[str, Any]]],
     feed: market_feed.Feed,
     now: datetime,
 ) -> list[dict[str, Any]]:
-    partner = _partner_buyers(feed, data, now)
+    partner = _partner_buyers(feed, server, data, now)
     keys = [*own, *(key for key in partner if key not in own)]
     entities = _crop_entities(session, [data.crops[key] for key in keys])
     crops = []
@@ -1765,6 +1750,7 @@ def _board_crops(
         crop = data.crops[key]
         best, planets, offers = _ranked_buyers(
             crop,
+            server,
             own.get(key, []),
             partner.get(key, []),
             feed.planets.checked_at,
@@ -1805,7 +1791,7 @@ def _board_shop(
         for item in (feed.stock.items if feed.stock.is_current(now) else ())
         if str(item.number) in keys
     }
-    known = feed.planets.until
+    known = feed.planets.read_after
     listed = [key for key in {**own, **stocked} if key in data.shop]
     released = set(
         session.scalars(select(Entity.key).where(Entity.key.in_(listed), public_condition()))
@@ -1848,11 +1834,11 @@ def board(session: Session, server: str, shop_limit: int = SHOP_LIMIT) -> dict[s
     buyers, sellers = _own_buyers(planets, server, data, now), _own_sellers(planets, server, now)
     groups = wanted_groups(data, server, now)
     crops = _board_crops(
-        session, data, {key for group in groups for key in group}, buyers, feed, now
+        session, server, data, {key for group in groups for key in group}, buyers, feed, now
     )
     shop, shop_items = _board_shop(session, data, sellers, feed, now, shop_limit)
-    partner = _partner_payload(feed, now)
-    scanned = {code for code, until in feed.planets.until.items() if until > now}
+    scanned = _partner_planets(feed, server, now)
+    partner = _partner_payload(feed, server, len(scanned), now)
     selling = {offer["starCode"] for offers in sellers.values() for offer in offers}
     return {
         "server": server,
@@ -1863,7 +1849,7 @@ def board(session: Session, server: str, shop_limit: int = SHOP_LIMIT) -> dict[s
         "shopUntil": _stamp(next_turn(server, RESET_LOCAL_HOURS, now)),
         "planets": len(scanned.union(planets)),
         "shopPlanets": (partner["shopPlanets"] if partner else 0)
-        + len(selling.difference(feed.planets.until)),
+        + len(selling.difference(feed.planets.read_after)),
         "wanted": groups,
         "crops": crops,
         "shop": shop,
@@ -1900,9 +1886,7 @@ def _listings_version(session: Session, server: str, now: datetime) -> tuple[Any
     return tuple(tuple(row) for row in session.execute(live))
 
 
-def _next_board_change(
-    session: Session, server: str, data: MarketData, feed: market_feed.Feed, now: datetime
-) -> datetime:
+def _next_board_change(session: Session, server: str, data: MarketData, now: datetime) -> datetime:
     offset = timedelta(hours=SERVER_UTC_OFFSET[server])
     periods = [
         moment.replace(tzinfo=UTC) - offset
@@ -1919,9 +1903,6 @@ def _next_board_change(
         now + BOARD_KEPT_FOR,
         next_turn(server, PRICE_CHANGE_LOCAL_HOURS, now),
         next_turn(server, RESET_LOCAL_HOURS, now),
-        *feed.planets.ends,
-        *feed.planets.stock_ends,
-        *([feed.stock.until] if feed.stock.until else []),
         *periods,
         *own,
     ]
@@ -1942,7 +1923,7 @@ def board_answer(
     version = (data.version, feed.version, _listings_version(session, server, now))
 
     def build() -> tuple[dict[str, Any], datetime]:
-        until = _next_board_change(session, server, data, feed, now)
+        until = _next_board_change(session, server, data, now)
         shown = (public_board if public else board)(session, server, shop_limit)
         shown.pop("now")
         return only_locales(shown, locales, known) if locales else shown, until
@@ -1986,7 +1967,7 @@ def _shop_sellers(
         for each in (feed.stock.items if feed.stock.is_current(now) else ())
         if each.number == int(number)
     ]
-    known = scanned.union(feed.planets.until)
+    known = scanned.union(feed.planets.read_after)
     outside = sum(offer["starCode"] not in known for offer in own)
     return listed, max(len(listed), sum(counts) + outside), found.complete
 
@@ -2011,8 +1992,9 @@ def offers(
         own = _own_buyers(_listings_by_planet(session, server, now), server, data, now)
         _best, planets, shown = _ranked_buyers(
             data.crops[item],
+            server,
             own.get(item, []),
-            _partner_buyers(feed, data, now).get(item, []),
+            _partner_buyers(feed, server, data, now).get(item, []),
             feed.planets.checked_at,
             now,
             page,

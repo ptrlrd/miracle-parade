@@ -4,6 +4,7 @@ import type { MarketItemView } from "@/lib/market-board";
 const JUST_CHANGED_MS = 3_600_000;
 export const FILLING_REFRESH_MS = 5 * 60_000;
 export const RETRY_MS = 60_000;
+const QUIET_READS_TO_STOP = 2;
 
 type Ending = Pick<MarketPlanet, "source" | "until">;
 
@@ -96,10 +97,26 @@ export function listFillingUp(
   return justChanged || listed < elsewhere / 2 ? { since } : null;
 }
 
-export function refreshAfter(board: { data: MarketBoardData; failed: boolean }, nowMs: number): number {
+export function quietReadsAfter(
+  before: { data: MarketBoardData; quietReads: number } | null,
+  data: MarketBoardData,
+): number {
+  const [held, read] = [before?.data.partner, data.partner];
+  if (!before || !held || !read || before.data.server !== data.server) return 0;
+  const startedOver = read.cropsSince !== held.cropsSince || read.shopSince !== held.shopSince;
+  const grew = read.cropPlanets > held.cropPlanets || read.shopPlanets > held.shopPlanets;
+  return startedOver || grew ? 0 : before.quietReads + 1;
+}
+
+export function refreshAfter(
+  board: { data: MarketBoardData; failed: boolean; quietReads: number },
+  nowMs: number,
+): number {
   if (board.failed) return RETRY_MS;
   const { data } = board;
-  const filling = listFillingUp(data.partner, "crops", nowMs) || listFillingUp(data.partner, "goods", nowMs);
+  const filling =
+    board.quietReads < QUIET_READS_TO_STOP &&
+    (listFillingUp(data.partner, "crops", nowMs) || listFillingUp(data.partner, "goods", nowMs));
   const ends = Math.max(0, nextEnd(data, Date.parse(data.now)) - nowMs);
   return filling ? Math.min(ends, FILLING_REFRESH_MS) : ends;
 }

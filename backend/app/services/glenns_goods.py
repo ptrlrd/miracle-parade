@@ -36,11 +36,10 @@ AFTER_NO_JOB = timedelta(minutes=1)
 AFTER_FAILED_JOB = timedelta(minutes=10)
 AFTER_KEY_REFUSED = timedelta(minutes=10)
 LONGEST_WAIT = timedelta(days=1)
-NORMAL_PERCENT = 100
 PRICE_MAX = 9_999_999
 FURTHEST_END = timedelta(hours=48)
-MULTIPLIER_MIN = 1
-MULTIPLIER_MAX = 300
+PRICES_STAND_FOR = timedelta(hours=6)
+STOCK_STANDS_FOR = timedelta(days=1)
 NEVER_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
 UNDER_WAY = {"queued": "waiting", "running": "working", "working": "working"}
 
@@ -110,7 +109,6 @@ class ScannedCrop:
     number: int
     name: str
     coin: int
-    multiplier: int | None
 
 
 @dataclass(frozen=True)
@@ -124,6 +122,16 @@ class Planet:
     prices_until: datetime
     stock_until: datetime | None
 
+    @property
+    def prices_read_after(self) -> datetime:
+        return self.prices_until - PRICES_STAND_FOR
+
+    @property
+    def stock_read_after(self) -> datetime:
+        if self.stock_until is None:
+            return self.prices_read_after
+        return max(self.prices_read_after, self.stock_until - STOCK_STANDS_FOR)
+
 
 @dataclass(frozen=True)
 class StockItem:
@@ -135,7 +143,7 @@ class StockItem:
 @dataclass(frozen=True)
 class Stock:
     planets: int
-    until: datetime
+    until: datetime | None
     items: tuple[StockItem, ...]
 
 
@@ -196,20 +204,8 @@ def _is_near(end: datetime | None) -> bool:
     return end is None or end <= datetime.now(UTC) + FURTHEST_END
 
 
-def _multiplier(change: Any) -> int | None:
-    if isinstance(change, bool) or not isinstance(change, int) or abs(change) >= WHOLE_MAX:
-        return None
-    return NORMAL_PERCENT + change
-
-
-def multiplier_is_likely(multiplier: int | None) -> bool:
-    return multiplier is not None and MULTIPLIER_MIN <= multiplier <= MULTIPLIER_MAX
-
-
-def scanned_price(coin: int, multiplier: int | None) -> int | None:
-    if not multiplier_is_likely(multiplier):
-        return None
-    return coin if 0 < coin <= PRICE_MAX else None
+def _is_whole_change(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
 
 
 def _count(value: Any) -> int | None:
@@ -270,6 +266,9 @@ def _body(response: httpx.Response, reach: Reach, deadline: float) -> bytes:
             raise Unanswered
         if time.monotonic() > deadline:
             raise Unanswered(slow=True)
+    if unpacker and not unpacker.eof:
+        logger.warning("the partner's answer stopped before its end")
+        raise Unanswered
     return bytes(body)
 
 
@@ -361,10 +360,8 @@ def _planet(raw: Any) -> Planet:
     for entry in _items(market.get("crops"))[:CROPS_MAX]:
         crop = _fields(entry)
         number, coin = _whole(crop.get("item_id")), _whole(crop.get("coin"))
-        if number is not None and coin is not None:
-            crops.append(
-                ScannedCrop(number, _text(crop.get("name")), coin, _multiplier(crop.get("pct")))
-            )
+        if number is not None and coin is not None and _is_whole_change(crop.get("pct")):
+            crops.append(ScannedCrop(number, _text(crop.get("name")), coin))
     return Planet(
         star_code=star_code.strip().upper(),
         server=server,
@@ -483,7 +480,7 @@ def stock(server: str) -> Stock:
         planets_selling = _count(entry.get("planets"))
         if number is not None and price is not None and planets_selling:
             items.append(StockItem(number, price, planets_selling))
-    if until is None or not _is_near(until) or (listed and not items):
+    if not _is_near(until) or (listed and (until is None or not items)):
         raise Unanswered
     return Stock(_count(answer.get("planets")) or 0, until, tuple(items))
 
