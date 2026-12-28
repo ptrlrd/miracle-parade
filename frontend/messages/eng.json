@@ -23,7 +23,6 @@
     "onlyBundles": "Calls pay {name} only, and you buy the pieces with it, so no piece has a chance of its own.",
     "chances": "Chance per call",
     "each": "{chance} each, {total} in all",
-    "prices": "Price per piece",
     "all": "{count, plural, one {The only piece costs} other {All # pieces cost}} {total} {name}.",
     "estimate": "Our estimate: a call pays about 10 {name} on average, so the full set takes around 70 to 75 calls."
   },
@@ -1661,7 +1660,9 @@
       "title": "{stem}: {complete, select, yes {{count, plural, =2 {both} other {all #}}} other {{count, number}}} compared",
       "jump": "Compare {complete, select, yes {{count, plural, =2 {both} other {all #}}} other {{count, number}}}",
       "differs": "They differ in {traits}.",
-      "onlyLook": "Only the look differs. The price, size and source are the same.",
+      "onlyLook": "Only the look differs.",
+      "shared": "The same for all:",
+      "thisOne": "This one",
       "oneOf": "{complete, select, yes {It's one of {count, number} in the {stem} family.} other {It belongs to the {stem} family.}} <link>Compare {complete, select, yes {{count, plural, =2 {both} other {all #}}} other {{count, number}}}</link>",
       "traits": {
         "note": "note",
@@ -1808,6 +1809,7 @@
     "orCraft": "Or craft it with its Inspo Card.",
     "cardUnknown": "You need its Inspo Card. We don't know where the card comes from yet.",
     "moreNamed": "{count} more",
+    "lookInGame": "Where to look in the game: {places}.",
     "strip": {
       "paysWith": "Pays with",
       "keptBy": "Kept by",

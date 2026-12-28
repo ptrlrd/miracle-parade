@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import type { SiteFormatter } from "@/i18n/format";
-import type { Voices } from "@/i18n/voices";
+import type { Voice, Voices } from "@/i18n/voices";
 import type { Locale } from "@/i18n/locales";
 import { listEntities, resolveRefs } from "@/lib/api";
 import { getDataMentions } from "@/lib/data-tables";
@@ -10,11 +10,13 @@ import type { SaidLine } from "@/lib/lead-line";
 import { localize } from "@/lib/localize";
 import { materialLines, pieceSource, pieceWay, recipeOf, sumMaterials, type MaterialLine } from "@/lib/piece-terms";
 import { listingsFromMentions } from "@/lib/shop-listing";
+import { NO_BREAK_SPACE, sizeText } from "@/lib/size-text";
 import { tagName, tagsOf, type TagDictionary } from "@/lib/tags";
 import type { Furniture } from "@/types/game-data";
 import { DoughAmount } from "./DoughAmount";
 import { FactRows } from "./FactRows";
 import { sayLine } from "./LeadLines";
+import { Spoken } from "./Spoken";
 import { exactLead } from "./source-lines";
 
 export interface PieceTerms {
@@ -32,6 +34,7 @@ export async function pieceTerms(
   dictionary: TagDictionary,
   say: Voices["say"],
   locale: Locale,
+  tiles: string,
 ): Promise<PieceTerms[]> {
   const [neighbors, mentions, recipes] = await Promise.all([
     listEntities("neighbor").catch(() => []),
@@ -52,7 +55,7 @@ export async function pieceTerms(
         way,
         source: pieceSource(piece, listings, locale, neighbors),
         how: exact ? sayLine({ ...exact.short, links: withoutHrefs(exact.short.links) }, say, locale) : null,
-        size: piece.size.value ? `${piece.size.value.w} × ${piece.size.value.h}` : "",
+        size: piece.size.value ? sizeText(piece.size.value, tiles) : "",
         colors: tagsOf(piece.colors)
           .map((id) => tagName(dictionary, id, locale))
           .join(", "),
@@ -72,53 +75,108 @@ export function materialText(lines: readonly MaterialLine[], locale: Locale, for
   return lines.map(({ name, qty }) => `${localize(name, locale)} ×${format.number(qty)}`).join(", ");
 }
 
-export interface PieceWords {
-  craft: string;
-  tiles: string;
-}
 
-function Price({ way, words, format }: { way: WayToGet | null; words: PieceWords; format: SiteFormatter }) {
-  if (way?.type === "craft") return <>{words.craft}</>;
+function Price({ way, craft, format }: { way: WayToGet | null; craft: string; format: SiteFormatter }) {
+  if (way?.type === "craft") return <>{craft}</>;
   if (way?.type !== "price") return null;
   return way.dough ? <DoughAmount amount={way.amount} /> : <>{`${format.number(way.amount)} ${way.currency}`}</>;
 }
 
+function Facts({ facts }: { facts: readonly ReactNode[] }) {
+  return facts.filter(Boolean).map((fact, at) => (
+    <Fragment key={at}>
+      {at > 0 && `${NO_BREAK_SPACE}· `}
+      {fact}
+    </Fragment>
+  ));
+}
+
 export function PieceRows({
   terms,
-  words,
+  craft,
   locale,
   format,
-  colors = false,
 }: {
   terms: readonly PieceTerms[];
-  words: PieceWords;
+  craft: string;
   locale: Locale;
   format: SiteFormatter;
-  colors?: boolean;
 }) {
   return (
     <FactRows
       compared
       cutoff={terms.length}
-      rows={terms.map((each) => {
-        const facts = [each.how ?? each.source, each.size && `${each.size} ${words.tiles}`, colors && each.colors].filter(Boolean);
-        return {
-          entity: each.piece,
-          facts: (
-            <>
-              {facts.map((fact, at) => (
-                <Fragment key={at}>
-                  {at > 0 && " · "}
-                  {fact}
-                </Fragment>
-              ))}
-              {each.materials.length > 0 && <span className="block">{materialText(each.materials, locale, format)}</span>}
-            </>
-          ),
-          end: <Price way={each.way} words={words} format={format} />,
-        };
-      })}
+      rows={terms.map((each) => ({
+        entity: each.piece,
+        facts: (
+          <>
+            <Facts facts={[each.how ?? each.source, each.size]} />
+            {each.materials.length > 0 && <span className="block">{materialText(each.materials, locale, format)}</span>}
+          </>
+        ),
+        end: <Price way={each.way} craft={craft} format={format} />,
+      }))}
     />
+  );
+}
+
+export function FamilyRows({
+  terms,
+  current,
+  voice,
+  craft,
+  locale,
+  format,
+  colors,
+}: {
+  terms: readonly PieceTerms[];
+  current: string;
+  voice: Voice;
+  craft: string;
+  locale: Locale;
+  format: SiteFormatter;
+  colors: boolean;
+}) {
+  const [first] = terms;
+  const differs = familyDifferences(terms);
+  const factsOf = (each: PieceTerms, wanted: boolean): ReactNode[] => [
+    wanted && colors && each.colors,
+    differs.source === wanted && (each.how ?? each.source),
+    differs.size === wanted && each.size,
+    differs.materials === wanted && materialText(each.materials, locale, format),
+  ];
+  const sharedPrice = !differs.price && first.way !== null && first.way.type !== "source";
+  const shared = [
+    ...factsOf(first, false),
+    sharedPrice && <Price way={first.way} craft={craft} format={format} />,
+  ].filter(Boolean);
+  return (
+    <>
+      {shared.length > 0 && (
+        <p className="mb-2 max-w-measure text-small">
+          <b className="font-extrabold">
+            <Spoken locale={voice.locale}>{voice.t("detail.family.shared")}</Spoken>
+          </b>{" "}
+          <Facts facts={shared} />
+        </p>
+      )}
+      <FactRows
+        compared
+        cutoff={terms.length}
+        rows={terms.map((each) => {
+          const facts = factsOf(each, true).filter(Boolean);
+          return {
+            entity: each.piece,
+            facts: facts.length > 0 ? <Facts facts={facts} /> : undefined,
+            end: differs.price ? <Price way={each.way} craft={craft} format={format} /> : undefined,
+            current:
+              each.piece.id === current ? (
+                <Spoken locale={voice.locale}>{voice.t("detail.family.thisOne")}</Spoken>
+              ) : undefined,
+          };
+        })}
+      />
+    </>
   );
 }
 
@@ -141,16 +199,22 @@ function differInColor(terms: readonly PieceTerms[], differs: FamilyDifference):
   return kinds.size === terms.length && terms.every(({ piece }) => tagsFitTheName(piece));
 }
 
-export function familyTraits(terms: readonly PieceTerms[], differs: FamilyDifference): FamilyTrait[] {
+export function familyDifferences(terms: readonly PieceTerms[]): Record<"size" | "price" | "materials" | "source", boolean> {
   const varies = (read: (each: PieceTerms) => string) => new Set(terms.map(read)).size > 1;
-  const price = (each: PieceTerms) => (each.way?.type === "price" ? `${each.way.amount} ${each.way.currencyKey}` : (each.way?.type ?? ""));
+  return {
+    size: varies((each) => each.size),
+    price: varies(({ way }) => (way?.type === "price" ? `${way.amount} ${way.currencyKey}` : (way?.type ?? ""))),
+    materials: varies((each) => each.materials.map(({ id, qty }) => `${id}:${qty}`).join()),
+    source: varies((each) => each.source) || terms.some((each) => each.how),
+  };
+}
+
+export function familyTraits(terms: readonly PieceTerms[], differs: FamilyDifference): FamilyTrait[] {
+  const varies = familyDifferences(terms);
   return [
     ...(differs === "note" ? (["note"] as const) : []),
     ...(differInColor(terms, differs) ? (["color"] as const) : []),
-    ...(varies((each) => each.size) ? (["size"] as const) : []),
-    ...(varies(price) ? (["price"] as const) : []),
-    ...(varies((each) => each.materials.map(({ id, qty }) => `${id}:${qty}`).join()) ? (["materials"] as const) : []),
-    ...(varies((each) => each.source) || terms.some((each) => each.how) ? (["source"] as const) : []),
+    ...(["size", "price", "materials", "source"] as const).filter((trait) => varies[trait]),
   ];
 }
 

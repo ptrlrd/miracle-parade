@@ -26,6 +26,7 @@ import { tagName, tagSlug, type TagDictionary } from "@/lib/tags";
 import type { CardPrice, ItemFact } from "@/lib/item-cards";
 import type { ShortSource } from "@/lib/source-names";
 import type { StockSummary } from "@/lib/shop-stock";
+import { unbroken } from "@/lib/size-text";
 import type { ToolSkinGroups } from "@/lib/tool-skins";
 import {
   OMNIDEX_CATEGORIES,
@@ -736,7 +737,7 @@ const furniture: DirectoryDef<Furniture> = {
     {
       key: "size",
       label: "size",
-      value: (f) => (f.size.value === null ? NONE : text(`${f.size.value.w} × ${f.size.value.h}`)),
+      value: (f) => (f.size.value === null ? NONE : text(unbroken(`${f.size.value.w} × ${f.size.value.h}`))),
     },
     { key: "price", label: "sellPrice", value: (f, ctx) => priceField(f.sellPrice, ctx) },
     {

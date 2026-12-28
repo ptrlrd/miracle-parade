@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DataSection, DataTable } from "@/lib/data-tables";
-import { exactChances, exchangeRate, poolTerms, withExactChances } from "@/lib/pool-terms";
+import { exactChances, exchangeRate, poolTerms } from "@/lib/pool-terms";
 
 const section = (id: string, rows: object[]) => ({ id, title: {}, columns: [], rows }) as unknown as DataSection;
 const bundle = (qty: number, chance: number) => ({ item: [{ qty, name: { eng: "Yarn" } }], qty, chance });
@@ -13,18 +13,16 @@ describe("the terms of a pool that pays a currency", () => {
     const [, cut] = exactChances(pool.rows);
     expect(cut).toBeCloseTo(8 / 3);
     expect(exactChances(pool.rows).reduce((sum, chance) => sum + chance, 0)).toBeCloseTo(100);
-    expect(withExactChances(pool).rows.map((row) => row.chance)).toEqual([2, 2.67, 2.67, 2.67, 22.5, 22.5, 22.5, 22.5]);
   });
 
   it("leaves chances alone when the rest does not explain the cut", () => {
     expect(exactChances([bundle(1, 2.6), bundle(2, 50)])).toEqual([2.6, 50]);
   });
 
-  it("groups bundles by chance and pieces by price, without the recipe cards", () => {
+  it("groups bundles by chance and adds up the pieces, without the recipe cards", () => {
     const terms = poolTerms(pool, exchange)!;
     expect([terms.min, terms.max, terms.count, terms.total]).toEqual([5, 100, 3, 290]);
     expect(terms.bundles.map(({ amounts, total }) => [amounts, Math.round(total)])).toEqual([[[100], 2], [[24, 22, 20], 8], [[8, 7, 6, 5], 90]]);
-    expect(terms.prices.map(({ price, items }) => [price, items.length])).toEqual([[200, 1], [45, 2]]);
   });
 
   it("has nothing to say about a pool that gives pieces", () => {

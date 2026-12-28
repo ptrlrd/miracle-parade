@@ -157,7 +157,7 @@ export function writtenDetails(entity: Pick<Entity, "extra">): LeadLine[] {
   return row ? [{ text: row.value }] : [];
 }
 
-async function treeOf(entity: Entity): Promise<Entity | null> {
+export async function treeOf(entity: Entity): Promise<Entity | null> {
   const named = rowOf(entity, TREE_ROW)?.value.eng;
   if (named) return byName(["forage", "crop"], named);
   if (entity.kind !== "forage") return null;

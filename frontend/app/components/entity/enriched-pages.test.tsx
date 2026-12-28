@@ -558,7 +558,9 @@ describe("where a gathered thing comes from, at the top", () => {
     const plum = found("Plum");
     const tree = found("Plum Tree", [row("Bears", "Plum")], { locations: [refOf(hexia)] });
     world.entities = [plum, tree, hexia];
-    expect((await view(plum)).lead).toBe("Plums drop from Plum Trees. Plum Trees grow on Hexia.");
+    const page = await view(plum);
+    expect(page.lead).toBe("Plums drop from Plum Trees. Plum Trees grow on Hexia.");
+    expect(page.strip[0]).toBe("Where: Plum Tree");
   });
 
   it("calls Neighbor clothing clothing and points to the version you can wear", async () => {
@@ -573,6 +575,16 @@ describe("where a gathered thing comes from, at the top", () => {
       "Sunny Sneakers are clothing for your Neighbors, not something you gather. To wear it yourself, buy the player version at Loomix Mart for 900 Footprints. For your Neighbors, it's sold at the Neighbor Wardrobe for 300 Neighbor Outfit Tokens.",
     );
     expect(page.leadMarkup).toContain('href="/clothing/sunny-sneakers"');
+    expect(page.strip[0]).toBe("How to get: 300 Neighbor Outfit Tokens at Neighbor Wardrobe");
+    expect(page.strip.join()).not.toContain("Season");
+  });
+
+  it("leads with the price when nothing says where it comes from and the season rules nothing out", async () => {
+    const flake = found("Snowflake", [], { sellPrice: { value: 50 } });
+    world.entities = [flake];
+    expect((await view(flake)).strip.map((fact) => fact.split(":")[0])).toEqual(["Sell price", "Season"]);
+    const spring = await view({ ...flake, seasons: ["spring"] });
+    expect(spring.strip.map((fact) => fact.split(":")[0])).toEqual(["Season", "Sell price"]);
   });
 
   it("opens an ingredient page with the shop that sells it", async () => {
@@ -599,10 +611,12 @@ describe("where a gathered thing comes from, at the top", () => {
       row("Obtained from", "Season of Snowfall Starsea Voyage Surprise Chest (Chance)"),
     ]);
     world.entities = [mushroom, seed];
-    expect((await view(mushroom)).lead).toBe("Shiitake is a mushroom you can cook with. You pick it up from the ground.");
-    expect((await view(seed)).lead).toBe(
-      "Plant Pine Seed to grow Pine. It's a chance drop from Surprise Chests on Season of Snowfall voyages.",
-    );
+    const picked = await view(mushroom);
+    expect(picked.strip[0]).toBe("How to get: You pick it up from the ground.");
+    expect(picked.lead).toBe("Shiitake is a mushroom you can cook with.");
+    const sown = await view(seed);
+    expect(sown.strip[0]).toBe("How to get: It's a chance drop from Surprise Chests on Season of Snowfall voyages.");
+    expect(sown.lead).toBe("Plant Pine Seed to grow Pine.");
   });
 
   it("opens a crop grade with how to grow that grade and when it unlocks", async () => {
@@ -652,9 +666,10 @@ describe("a family of near-identical pieces", () => {
     const page = await view(world.entities[0]);
     expect(page.ids[0]).toBe("compare");
     expect(page.body("compare")).toBe(
-      "They differ in size, price, and how you get them. Party Box #1 Glenn's Goods · 1 × 1 tiles 290 Dough Party Box #2 Glenn's Goods · 1 × 1 tiles 290 Dough Party Box #3 Loomix Mart · 2 × 1 tiles 300 Footprints",
+      "They differ in size, price, and how you get them. Party Box #1 Glenn's Goods · 1 × 1 tiles This one 290 Dough Party Box #2 Glenn's Goods · 1 × 1 tiles 290 Dough Party Box #3 Loomix Mart · 2 × 1 tiles 300 Footprints",
     );
     expect(page.markup("compare")).toContain('href="/furniture/party-box-2"');
+    expect(page.markup("compare")).not.toContain('href="/furniture/party-box-1"');
   });
 
   it("only links to the comparison from the other members", async () => {
@@ -667,7 +682,9 @@ describe("a family of near-identical pieces", () => {
 
   it("says so when only the look differs", async () => {
     world.entities = [box(1), box(2)];
-    expect((await view(world.entities[0])).body("compare")).toMatch(/^Only the look differs\. The price, size and source are the same\./);
+    expect((await view(world.entities[0])).body("compare")).toBe(
+      "Only the look differs. The same for all: Glenn's Goods · 1 × 1 tiles · 290 Dough Party Box #1 This one Party Box #2",
+    );
   });
 
   it("shows what a crafted member takes, and no material that has no page", async () => {
@@ -681,7 +698,7 @@ describe("a family of near-identical pieces", () => {
     const crafted = [1, 2].map((n) => placed(String(n), `Party Box #${n}`, { recipe: { kind: "recipe", id: `recipe.${n}` } }));
     world.entities = [...crafted, wood, card(1), card(2)];
     const body = (await view(crafted[0])).body("compare");
-    expect(body).toContain("Party Box #2 1 × 1 tiles Wood ×4 Craft");
+    expect(body).toContain("The same for all: 1 × 1 tiles · Craft Party Box #1 Wood ×2 This one Party Box #2 Wood ×4");
     expect(body).not.toContain("×7");
   });
 
@@ -692,7 +709,27 @@ describe("a family of near-identical pieces", () => {
     const page = await view(world.entities[0]);
     expect(page.body("compare")).not.toContain("Nerina");
     expect(page.body("compare")).not.toContain(hidden.name.eng);
-    expect(page.body("compare")).toContain("Party Box #2 1 × 1 tiles");
+    expect(page.body("compare")).toContain("The same for all: 1 × 1 tiles Party Box #1 This one Party Box #2");
+  });
+
+  it("lists a piece in one section only, below the comparison or without it", async () => {
+    const wheel = { sources: { value: [{ type: "event", label: { eng: "Civilla's Prize Wheel" } }] } };
+    const tiles = [1, 2, 3, 4].map((n) => box(n, wheel));
+    const others = [7, 8].map((n) => placed(String(n), `Prize ${"AB"[n - 7]}`, wheel));
+    world.entities = [...tiles, ...others];
+    const way = { type: "source", label: "Civilla's Prize Wheel", labelKey: "Civilla's Prize Wheel" };
+    world.sketches = world.entities.map(({ id }, at) => [
+      id,
+      { id, no: at, leaf: at < 4 ? "furniture:tile" : null, sub: null, size: "1 × 1", colors: [], materials: [], way, source: "Civilla's Prize Wheel", details: null, set: null },
+    ]) as never;
+    const first = await view(tiles[0]);
+    expect(first.ids).toContain("compare");
+    expect(first.ids).not.toContain("more-like-this");
+    expect(first.body("same-source")).not.toContain("Party Box");
+    expect(first.body("same-source")).toContain("Prize B");
+    const second = await view(tiles[1]);
+    expect(second.body("more-like-this")).toContain("Party Box #3");
+    expect(second.body("same-source")).not.toContain("Party Box");
   });
 });
 
@@ -820,6 +857,8 @@ describe("currencies and pools", () => {
     expect(page.body("earn")).toBe("Calls on Waltz pay 8 to 100 Yarn each. They pay Yarn, not pieces, so there are no duplicates.");
     expect(page.body("spend")).toContain("A piece costs 200 Yarn, and you can buy each one once. One of each of the 1 piece costs 200 Yarn. It doesn't expire.");
     expect(page.all).not.toContain("Secret Hat");
+    const used = await view({ ...yarn, usedFor: { value: [{ label: { eng: "Curio Emporium" } }] } });
+    expect(used.body("spend")).toContain("Where to look in the game: Curio Emporium.");
   });
 
   it("adds the written price of an extra copy to where it is spent", async () => {
@@ -828,15 +867,16 @@ describe("currencies and pools", () => {
     expect(page.details).not.toContain("Extra copies");
   });
 
-  it("says on the pool page what a call costs, the chance per bundle and the price per piece", async () => {
+  it("says on the pool page what a call costs and lists each chance and each price once", async () => {
     const page = await view(pool);
-    expect(page.ids.indexOf("what-it-takes")).toBeLessThan(page.ids.indexOf("pool-4"));
+    expect(page.ids.filter((id) => /^(what|pool|exchange)-/.test(id))).toEqual(["what-it-takes", "exchange-4"]);
+    expect(page.markup("exchange-4")).toContain("Every pool and exchange counter");
     expect(page.body("what-it-takes")).toBe(
       [
         "Each call costs 1 Sea Whistle (60 Lucasprouts) and pays 8 to 100 Yarn, with 20 or more at least once every 10 calls.",
         "Calls pay Yarn only, and you buy the pieces with it, so no piece has a chance of its own.",
         "Chance per call 100 Yarn 2% 24, 22, or 20 Yarn 2.67% each, 8% in all 8 Yarn 90%",
-        "Price per piece 200 Yarn Waltz Dress The only piece costs 200 Yarn.",
+        "The only piece costs 200 Yarn.",
       ].join(" "),
     );
   });

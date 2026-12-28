@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/locales";
 import type { Voices } from "@/i18n/voices";
 import { listEntities } from "@/lib/api";
@@ -12,7 +11,7 @@ import { exchangeRate, poolTerms, type PoolTerms } from "@/lib/pool-terms";
 import { onlyPublic, tableRows } from "@/lib/public-rows";
 import type { Currency, Entity } from "@/types/game-data";
 import { sayLine } from "./LeadLines";
-import { EntityLink, joinList, SubHeading } from "./sections";
+import { EntityLink, SubHeading } from "./sections";
 import { Spoken } from "./Spoken";
 
 const LUCASPROUT = "Lucasprout";
@@ -36,7 +35,7 @@ export async function loadCurrencyTerms(currency: Currency): Promise<CurrencyTer
 export function TermLines({ lines, say, locale }: { lines: readonly LeadLine[]; say: Voices["say"]; locale: Locale }) {
   if (lines.length === 0) return null;
   return (
-    <ul className="mb-4 flex max-w-measure flex-col gap-1.5 last:mb-0">
+    <ul className="prose-links mb-4 flex max-w-measure flex-col gap-1.5 last:mb-0">
       {lines.map((line, at) => (
         <li key={at}>{sayLine(line, say, locale)}</li>
       ))}
@@ -44,13 +43,13 @@ export function TermLines({ lines, say, locale }: { lines: readonly LeadLine[]; 
   );
 }
 
-function Pairs({ rows }: { rows: readonly { key: string; label: ReactNode; value: ReactNode }[] }) {
+function Pairs({ rows }: { rows: readonly { key: string; label: string; value: string }[] }) {
   return (
     <dl className="grid max-w-[35rem] grid-cols-[minmax(7rem,34%)_minmax(0,1fr)] gap-x-3.5 text-small">
       {rows.map((row, at) => (
         <div key={row.key} className={`col-span-full grid grid-cols-subgrid ${at > 0 ? "border-t border-line" : ""}`}>
           <dt className="min-w-0 py-1.5 font-extrabold text-muted">{row.label}</dt>
-          <dd className="tap-links py-1.5 tabular-nums">{row.value}</dd>
+          <dd className="py-1.5 tabular-nums">{row.value}</dd>
         </div>
       ))}
     </dl>
@@ -60,26 +59,21 @@ function Pairs({ rows }: { rows: readonly { key: string; label: ReactNode; value
 export function QualityRows({ qualities, say, locale }: { qualities: readonly QualityTerms[]; say: Voices["say"]; locale: Locale }) {
   const voice = say("currencyTerms.quality", "currencyTerms.byQuality");
   return (
-    <>
+    <Spoken locale={voice.locale}>
       <SubHeading>{voice.t("currencyTerms.byQuality")}</SubHeading>
       <Pairs
         rows={qualities.map(({ quality, gives, costs }) => ({
           key: quality.eng ?? "",
           label: localize(quality, locale),
-          value: (
-            <Spoken locale={voice.locale}>
-              {voice.t("currencyTerms.quality", { gives: eitherOf(gives), costs: eitherOf(costs) })}
-            </Spoken>
-          ),
+          value: voice.t("currencyTerms.quality", { gives: eitherOf(gives), costs: eitherOf(costs) }),
         }))}
       />
-    </>
+    </Spoken>
   );
 }
 
 export interface LoadedPool {
   terms: PoolTerms;
-  pageOf: (id: string) => Entity | undefined;
   rate: number | null;
 }
 
@@ -91,17 +85,17 @@ export async function loadPoolTerms(sections: readonly DataSection[], cost: Enti
     shown.find(({ id }) => id.startsWith("exchange-")),
   );
   if (!terms) return null;
-  return { terms, pageOf, rate: exchangeRate(await getDataTable(CURRENCIES_TABLE).catch(() => null), cost?.name.eng, LUCASPROUT) };
+  return { terms, rate: exchangeRate(await getDataTable(CURRENCIES_TABLE).catch(() => null), cost?.name.eng, LUCASPROUT) };
 }
 
 export function PoolTermsBody({ loaded, cost, say }: { loaded: LoadedPool; cost: Entity; say: Voices["say"] }) {
-  const { terms, pageOf, rate } = loaded;
-  const voice = say("poolTerms.cost", "poolTerms.chances", "poolTerms.prices");
+  const { terms, rate } = loaded;
+  const voice = say("poolTerms.cost", "poolTerms.chances");
   const name = voice.locale === "eng" ? counted(terms.currency.eng ?? "") : localize(terms.currency, voice.locale);
   const percent = (chance: number) => voice.format.number(chance / 100, { style: "percent", maximumFractionDigits: 2 });
   return (
     <Spoken locale={voice.locale}>
-      <p className="mb-3 max-w-measure text-base leading-[1.6] sm:text-lead">
+      <p className="prose-links mb-3 max-w-measure text-base leading-[1.6] sm:text-lead">
         {voice.t.rich("poolTerms.cost", {
           cost: () => <EntityLink entity={cost} spoken={voice.locale} />,
           rate: rate ?? 0,
@@ -122,27 +116,11 @@ export function PoolTermsBody({ loaded, cost, say }: { loaded: LoadedPool; cost:
               : voice.t("poolTerms.each", { chance: percent(chance), total: percent(total) }),
         }))}
       />
-      {terms.prices.length > 0 && (
-        <>
-          <SubHeading>{voice.t("poolTerms.prices")}</SubHeading>
-          <Pairs
-            rows={terms.prices.map(({ price, items }) => ({
-              key: String(price),
-              label: `${voice.format.number(price)} ${name}`,
-              value: joinList(
-                voice.locale,
-                items.flatMap((item) => {
-                  const page = pageOf(item.ref ?? "");
-                  return page ? [<EntityLink key={page.id} entity={page} spoken={voice.locale} />] : [];
-                }),
-              ),
-            }))}
-          />
-          <p className="mt-3 max-w-measure text-small">
-            {voice.t("poolTerms.all", { count: terms.count, total: terms.total, name })}
-            {terms.total === FULL_YARN_SET && ` ${voice.t("poolTerms.estimate", { name })}`}
-          </p>
-        </>
+      {terms.count > 0 && (
+        <p className="mt-3 max-w-measure text-small">
+          {voice.t("poolTerms.all", { count: terms.count, total: terms.total, name })}
+          {terms.total === FULL_YARN_SET && ` ${voice.t("poolTerms.estimate", { name })}`}
+        </p>
       )}
     </Spoken>
   );

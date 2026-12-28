@@ -3,7 +3,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { Clock } from "lucide-react";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { IconTile } from "@/app/components/ui";
+import { IconTile, Tag } from "@/app/components/ui";
+import { Hyphenated } from "@/app/components/ui/Hyphenated";
+import { cn } from "@/lib/cn";
 import { entityHref } from "@/lib/entity-links";
 import type { CreatureRow } from "@/lib/islet-creatures";
 import { localize } from "@/lib/localize";
@@ -18,27 +20,48 @@ export interface FactRow {
   entity: Entity;
   facts?: ReactNode;
   end?: ReactNode;
+  current?: ReactNode;
 }
+
+const ROW = "flex h-full min-h-14 items-center gap-3 rounded-ctl py-2 text-ink";
 
 export const ROW_CUTOFF = 8;
 
 export const FACT_GRID = "grid lg:grid-cols-2 lg:gap-x-8";
 export const FACT_ITEM = "min-w-0 border-b border-line";
 
-export function FactRowLink({ entity, facts, end }: FactRow) {
+export function FactRowLink({ entity, facts, end, current }: FactRow) {
   const locale = useLocale() as Locale;
-  return (
-    <HoverCard card={<PreviewBody entity={entity} />}>
-      <Link
-        href={entityHref(entity)}
-        className="flex h-full min-h-14 items-center gap-3 rounded-ctl py-2 text-ink no-underline hover:bg-ground-deep"
-      >
-        <IconTile entity={artSource(entity)} size="sm" className="size-10" />
-        <span className="min-w-0 flex-1">
-          <span className="block font-bold leading-snug [overflow-wrap:anywhere]">{localize(entity.name, locale)}</span>
+  const content = (
+    <>
+      <IconTile entity={artSource(entity)} size="sm" className="size-10" />
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-0.5">
+        <span className="min-w-0 flex-[1_1_11rem]">
+          <span className="block font-bold leading-snug hyphens-auto [overflow-wrap:break-word]">
+            <Hyphenated>{localize(entity.name, locale)}</Hyphenated>
+          </span>
           {facts && <span className="mt-0.5 block text-micro text-muted">{facts}</span>}
         </span>
-        {end && <span className="flex-none text-right font-extrabold">{end}</span>}
+        {(current || end) && (
+          <span className="flex max-w-full flex-none items-center gap-2 font-extrabold">
+            {current && <Tag>{current}</Tag>}
+            {end}
+          </span>
+        )}
+      </span>
+    </>
+  );
+  if (current) {
+    return (
+      <div aria-current="true" className={ROW}>
+        {content}
+      </div>
+    );
+  }
+  return (
+    <HoverCard card={<PreviewBody entity={entity} />}>
+      <Link href={entityHref(entity)} className={cn(ROW, "no-underline hover:bg-ground-deep")}>
+        {content}
       </Link>
     </HoverCard>
   );

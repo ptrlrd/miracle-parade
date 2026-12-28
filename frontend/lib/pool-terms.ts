@@ -12,17 +12,11 @@ export interface PoolBundle {
   total: number;
 }
 
-export interface PoolPrice {
-  price: number;
-  items: DataItem[];
-}
-
 export interface PoolTerms {
   currency: Localized;
   min: number;
   max: number;
   bundles: PoolBundle[];
-  prices: PoolPrice[];
   count: number;
   total: number;
 }
@@ -56,28 +50,14 @@ export function poolTerms(pool: DataSection | undefined, exchange: DataSection |
     } else bundles.push({ amounts: [amount], chance, total: chance });
   });
   const pieces = (exchange?.rows ?? []).filter((row) => /^(?:clothing|furniture)\./.test(items(row.item)[0]?.ref ?? ""));
-  const prices = [...new Set(pieces.map((row) => row.price).filter((price) => typeof price === "number"))]
-    .sort((a, b) => b - a)
-    .map((price) => ({ price, items: pieces.filter((row) => row.price === price).flatMap((row) => items(row.item)) }));
   const amounts = paid.map((item) => item.qty!);
   return {
     currency,
     min: Math.min(...amounts),
     max: Math.max(...amounts),
     bundles,
-    prices,
     count: pieces.length,
-    total: prices.reduce((sum, each) => sum + each.price * pieces.filter((row) => row.price === each.price).length, 0),
-  };
-}
-
-export function withExactChances(section: DataSection): DataSection {
-  const chances = exactChances(section.rows);
-  return {
-    ...section,
-    rows: section.rows.map((row, at) =>
-      typeof row.chance === "number" ? { ...row, chance: Math.round(chances[at] * PERCENT) / PERCENT } : row,
-    ),
+    total: pieces.reduce((sum, row) => sum + (typeof row.price === "number" ? row.price : 0), 0),
   };
 }
 
