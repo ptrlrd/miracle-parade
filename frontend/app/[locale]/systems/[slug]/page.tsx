@@ -24,6 +24,7 @@ import {
 } from "@/lib/systems";
 import { toolLink } from "@/lib/tool-links";
 import { SharePage } from "@/app/components/share/SharePage";
+import { VoyageSteps } from "@/app/components/systems/VoyageSteps";
 
 type Props = PageProps<"/[locale]/systems/[slug]">;
 
@@ -96,6 +97,7 @@ export default async function SystemPage({ params }: Props) {
         actions={<SharePage title={t(`systems.items.${system.slug}.name`)} />}
       />
       <PageBody>
+        {system.slug === "starsea-voyage" && <VoyageSteps />}
         {guides.length > 0 && (
           <section aria-labelledby="system-guides">
             <LeafHeading
