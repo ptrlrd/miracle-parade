@@ -17,6 +17,7 @@ const NUMBER = /^#?(\d+)$/;
 const ROMAN = ["I", "II", "III", "IV", "V"];
 const LABEL_END = ":";
 const STEM_WORDS = 2;
+const LONGEST_VARIANT = 2;
 const FEWEST_MEMBERS = 2;
 const LEADS_BY_SEARCH: ReadonlySet<string> = new Set(["music-tile-re", "surprise-gift-box-2"]);
 
@@ -31,6 +32,7 @@ export interface FurnitureFamily {
   differs: FamilyDifference;
   lead: string;
   members: string[];
+  complete: boolean;
 }
 
 export interface FurnitureGroups {
@@ -43,6 +45,16 @@ type Piece = Pick<Furniture, "id" | "slug" | "name" | "catalogNo" | "description
 interface Variant {
   piece: Piece;
   word: string;
+}
+
+interface Pattern {
+  before: string;
+  after: string;
+  word: string;
+}
+
+interface Group extends Omit<Pattern, "word"> {
+  variants: Variant[];
 }
 
 function numberOf(word: string): number | null {
@@ -59,21 +71,46 @@ function differenceOf(word: string): FamilyDifference | null {
   return numberOf(word) === null ? null : "number";
 }
 
-function patterns(name: string): { stem: string; key: string; word: string }[] {
+function phraseDifference(phrase: string): FamilyDifference | null {
+  return differenceOf(phrase) ?? (phrase.split(" ").some((word) => COLORS.has(word)) ? "color" : null);
+}
+
+function patterns(name: string): Pattern[] {
   const labelAt = name.indexOf(`${LABEL_END} `);
-  if (labelAt > 0) {
-    const stem = name.slice(0, labelAt);
-    return [{ stem, key: `${stem}${LABEL_END}`, word: name.slice(labelAt + 2) }];
-  }
+  if (labelAt > 0) return [{ before: name.slice(0, labelAt + 1), after: "", word: name.slice(labelAt + 2) }];
   const words = name.split(/\s+/);
-  return words.map((word, at) => {
-    const rest = words.filter((_, index) => index !== at);
-    return {
-      stem: rest.filter((each) => each !== "No.").join(" "),
-      key: [...words.slice(0, at), "*", ...words.slice(at + 1)].join(" "),
-      word,
-    };
-  });
+  return Array.from({ length: LONGEST_VARIANT }, (_, extra) => extra + 1).flatMap((length) =>
+    words.slice(0, words.length - length + 1).map((_, at) => ({
+      before: words.slice(0, at).join(" "),
+      after: words.slice(at + length).join(" "),
+      word: words.slice(at, at + length).join(" "),
+    })),
+  );
+}
+
+function stemOf({ before, after }: Omit<Pattern, "word">): string {
+  const words = `${before.endsWith(LABEL_END) ? before.slice(0, -1) : before} ${after}`.split(" ");
+  return words.filter((word) => word && word !== "No.").join(" ");
+}
+
+function isSingle({ word }: Variant): boolean {
+  return NOTES.includes(word) || !word.includes(" ");
+}
+
+function hasShape(name: string, { before, after }: Omit<Pattern, "word">): boolean {
+  const longer = name.length > before.length + after.length + 1;
+  return longer && (!before || name.startsWith(`${before} `)) && (!after || name.endsWith(` ${after}`));
+}
+
+function noneMissing(variants: readonly Variant[], differs: FamilyDifference): boolean {
+  if (differs === "note") return NOTES.every((note) => variants.some(({ word }) => word === note));
+  if (differs !== "number") return true;
+  const numbers = new Set(variants.map(({ word }) => numberOf(word)));
+  return variants.every((_, at) => numbers.has(at + 1));
+}
+
+function nameOf(piece: Piece): string {
+  return (piece.name.eng ?? "").trim();
 }
 
 function origins(piece: Piece, listings: readonly ShopListing[]): string[] {
@@ -102,21 +139,36 @@ export function furnitureFamilies(
   pieces: readonly Piece[],
   listings: ReadonlyMap<string, readonly ShopListing[]> = new Map(),
 ): FurnitureFamily[] {
-  const groups = new Map<string, { stem: string; variants: Variant[] }>();
+  const groups = new Map<string, Group>();
   for (const piece of pieces) {
-    for (const { stem, key, word } of patterns((piece.name.eng ?? "").trim())) {
-      if (stem.split(" ").length < STEM_WORDS) continue;
-      const id = `${piece.subCategory ?? ""}|${key}`;
-      const group = groups.get(id) ?? { stem, variants: [] };
+    for (const { before, after, word } of patterns(nameOf(piece))) {
+      if (stemOf({ before, after }).split(" ").length < STEM_WORDS) continue;
+      const id = `${piece.subCategory ?? ""}|${before}*${after}`;
+      const group = groups.get(id) ?? { before, after, variants: [] };
       group.variants.push({ piece, word });
       groups.set(id, group);
     }
   }
   const taken = new Set<string>();
   const families: FurnitureFamily[] = [];
-  for (const { stem, variants } of [...groups.values()].sort((a, b) => b.variants.length - a.variants.length)) {
-    const kinds = variants.flatMap(({ word }) => differenceOf(word) ?? []);
-    if (variants.length < FEWEST_MEMBERS || kinds.length * 2 <= variants.length) continue;
+  const shapes: Omit<Pattern, "word">[] = [];
+  const founded = [...groups.values()].flatMap((group) => {
+    const singles = group.variants.filter(isSingle);
+    const kinds = singles.flatMap(({ word }) => differenceOf(word) ?? []);
+    if (singles.length < FEWEST_MEMBERS || kinds.length * 2 <= singles.length) return [];
+    return [{ ...group, singles, differs: commonest(kinds) }];
+  });
+  const settled = new Set(founded.flatMap(({ singles }) => singles.map(({ piece }) => piece.id)));
+  const candidates = founded.map(({ singles, ...group }) => ({
+    ...group,
+    variants: [
+      ...singles,
+      ...group.variants.filter(
+        (variant) => !isSingle(variant) && !settled.has(variant.piece.id) && phraseDifference(variant.word) === group.differs,
+      ),
+    ],
+  }));
+  for (const { variants, differs, ...shape } of candidates.sort((a, b) => b.variants.length - a.variants.length)) {
     if (variants.some(({ piece }) => taken.has(piece.id))) continue;
     if (!sharedByMost(variants.map(({ piece }) => origins(piece, listings.get(piece.id) ?? [])))) continue;
     const members = [...variants]
@@ -127,9 +179,20 @@ export function furnitureFamilies(
       members.find(({ slug }) => LEADS_BY_SEARCH.has(slug)) ??
       members.find(({ slug }) => isIndexedPath(`/furniture/${slug}`)) ??
       members[0];
-    families.push({ stem, differs: commonest(kinds), lead: lead.id, members: members.map(({ id }) => id) });
+    families.push({
+      stem: stemOf(shape),
+      differs,
+      lead: lead.id,
+      members: members.map(({ id }) => id),
+      complete: noneMissing(variants, differs),
+    });
+    shapes.push(shape);
   }
-  return families;
+  const loose = pieces.filter(({ id }) => !taken.has(id)).map(nameOf);
+  return families.map((family, at) => ({
+    ...family,
+    complete: family.complete && !loose.some((name) => hasShape(name, shapes[at])),
+  }));
 }
 
 type PairKey = (piece: Piece) => string;

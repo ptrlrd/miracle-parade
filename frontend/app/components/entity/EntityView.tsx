@@ -1079,12 +1079,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
     const traits = familyTraits(terms, family.differs);
     const { t: words } = familyVoice;
     const named = (trait: FamilyTrait) => words(`detail.family.traits.${trait}`);
+    const counted = { count: members.length, complete: family.complete && members.length === family.members.length ? "yes" : "no" };
     for (const { id } of members) compared.add(id);
     return [
       {
         id: FAMILY_ANCHOR,
-        title: words("detail.family.title", { stem: family.stem, count: members.length }),
-        jump: words("detail.family.jump", { count: members.length }),
+        title: words("detail.family.title", { stem: family.stem, ...counted }),
+        jump: words("detail.family.jump", counted),
         tone: "furniture",
         body: (
           <>
@@ -1161,6 +1162,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           {familyVoice.t.rich("detail.family.oneOf", {
             stem: family.stem,
             count: family.members.length,
+            complete: family.complete ? "yes" : "no",
             link: (chunks) => (
               <Link href={`${entityHref(lead)}#${FAMILY_ANCHOR}`} className="link tap font-extrabold">
                 {chunks}

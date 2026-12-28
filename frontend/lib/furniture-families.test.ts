@@ -50,6 +50,33 @@ describe("furniture families", () => {
     expect(named(["Mint", "Orange", "Floral"].map((word) => piece(`Fresh Start ${word} Bed`)))).toEqual([["Fresh Start Bed", "color", 3]]);
   });
 
+  const first = (names: readonly string[]) => furnitureFamilies(names.map((name) => piece(name)))[0];
+
+  it("takes variants named with two words and splits off a family of their own", () => {
+    const beds = first(["Mint", "Sky Blue", "Orange", "Green Diamond"].map((word) => `Fresh Start ${word} Bed`));
+    expect(beds).toMatchObject({ stem: "Fresh Start Bed", differs: "color", complete: true });
+    expect(beds.members).toHaveLength(4);
+    const gems = ["Pink", "Green", "Rough Pink", "Rough Green", "Rough Blue"].map((word) => piece(`Amberfall ${word} Gems`));
+    expect(named(gems)).toEqual([
+      ["Amberfall Rough Gems", "color", 3],
+      ["Amberfall Gems", "color", 2],
+    ]);
+    expect(furnitureFamilies(gems).every(({ complete }) => complete)).toBe(true);
+    const plushies = ["Black Cat", "Gray Cat", "Pink Capybara", "Blue Capybara"].map((word) => piece(`Handmade ${word} Plushie`));
+    expect(named(plushies)).toEqual([
+      ["Handmade Cat Plushie", "color", 2],
+      ["Handmade Capybara Plushie", "color", 2],
+    ]);
+  });
+
+  it("is complete only when no other piece fits and no number or note is missing", () => {
+    expect(first(["Fresh Start Mint Bed", "Fresh Start Orange Bed", "Fresh Start Bunk Canopy Bed"])).toMatchObject({ complete: false });
+    expect(first(["Fresh Start Mint Bed", "Fresh Start Orange Bed", "Fresh Start Very Pale Pink Bed"])).toMatchObject({ complete: false });
+    expect(first(["Gift Box #1", "Gift Box #2"]).complete).toBe(true);
+    expect(first(["Gift Box #1", "Gift Box #3"]).complete).toBe(false);
+    expect(first(["Music Tile: Do", "Music Tile: Re"]).complete).toBe(false);
+  });
+
   it("leaves pieces alone when the words, the type or the source do not match", () => {
     expect(named([piece("Red Vending Machine"), piece("Street Vending Machine")])).toEqual([]);
     expect(named([piece("Red Chair"), piece("Blue Chair")])).toEqual([]);

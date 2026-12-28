@@ -125,13 +125,28 @@ export function PieceRows({
 export const FAMILY_TRAITS = ["note", "color", "size", "price", "materials", "source"] as const;
 export type FamilyTrait = (typeof FAMILY_TRAITS)[number];
 
+const PLAIN_COLORS: ReadonlySet<string> = new Set(
+  "white black gray red orange yellow green blue purple pink brown teal gold silver".split(" "),
+);
+
+function tagsFitTheName(piece: Furniture): boolean {
+  const tags = tagsOf(piece.colors);
+  const named = (piece.name.eng ?? "").toLowerCase().split(/\s+/).filter((word) => PLAIN_COLORS.has(word));
+  return tags.length > 0 && named.every((color) => tags.includes(`color:${color}`));
+}
+
+function differInColor(terms: readonly PieceTerms[], differs: FamilyDifference): boolean {
+  if (differs === "number") return false;
+  const kinds = new Set(terms.map(({ piece }) => [...tagsOf(piece.colors)].sort().join()));
+  return kinds.size === terms.length && terms.every(({ piece }) => tagsFitTheName(piece));
+}
+
 export function familyTraits(terms: readonly PieceTerms[], differs: FamilyDifference): FamilyTrait[] {
   const varies = (read: (each: PieceTerms) => string) => new Set(terms.map(read)).size > 1;
   const price = (each: PieceTerms) => (each.way?.type === "price" ? `${each.way.amount} ${each.way.currencyKey}` : (each.way?.type ?? ""));
-  const colors = varies((each) => each.colors);
   return [
     ...(differs === "note" ? (["note"] as const) : []),
-    ...(colors || differs === "color" ? (["color"] as const) : []),
+    ...(differInColor(terms, differs) ? (["color"] as const) : []),
     ...(varies((each) => each.size) ? (["size"] as const) : []),
     ...(varies(price) ? (["price"] as const) : []),
     ...(varies((each) => each.materials.map(({ id, qty }) => `${id}:${qty}`).join()) ? (["materials"] as const) : []),
