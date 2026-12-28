@@ -6,6 +6,13 @@
       {
         "date": "2026-12-28",
         "title": {
+          "eng": "The recipe finder offers the Blender dishes only for ingredients their pages name"
+        },
+        "href": "/recipes#cook"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
           "eng": "Furniture set pages list every piece with its price or materials, where it comes from and the total, and pages in a family such as the Music Tiles compare all the pieces"
         },
         "href": "/furniture/jolly-game-piece-no-1#compare"
