@@ -91,7 +91,7 @@ export function FactStrip({
             <dd
               className={cn(
                 "tap-links pl-9 font-display leading-tight font-semibold break-words",
-                lead ? "mt-1 text-[1.625rem] sm:text-[1.75rem]" : "mt-0.5 text-[1.25rem]",
+                lead ? "mt-1 text-[1.625rem] hyphens-auto [hyphenate-limit-chars:12_5_5] sm:text-[1.75rem]" : "mt-0.5 text-[1.25rem]",
               )}
             >
               {fact.value}

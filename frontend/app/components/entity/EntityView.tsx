@@ -58,6 +58,7 @@ import { scheduleEnd } from "@/lib/banners";
 import { homeZone, isletGalaxy, isletsWithoutRow, rowsWithoutPage, withRowRefs, zoneCell, zoneRow, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { hostedMentions, withoutPlannerRepeats } from "@/lib/hosted-sections";
+import { hyphenateGerman } from "@/lib/hyphenate-de";
 import { entityHref, entitySegment, KIND_SEGMENT, ownSitePath, UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { classHref, creatureClassName, groupByClass, ingredientClasses } from "@/lib/creature-class";
 import { rarityTier } from "@/lib/rarity";
@@ -936,6 +937,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     );
   };
   const listings = listingsFromMentions(entity.id, ownMentions, locale as Locale);
+  const hyphenated = (text: string): string => (locale === "deu" ? hyphenateGerman(text) : text);
   const shopLink = (listing: ShopListing, spoken?: Locale): ReactNode => {
     const page = allShops.find((shop) => shop.stock && listing.sectionId.startsWith(shop.stock.prefix));
     return page ? <EntityLink entity={page} spoken={spoken} /> : listing.shop;
@@ -946,7 +948,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         {t.rich("detail.shopListingLinked", {
           shop: () => shopLink(listing),
           price: format.number(listing.price),
-          currency: listing.currency,
+          currency: hyphenated(listing.currency),
         })}
         {listing.temporary ? ` ${t("detail.shopListingLimited")}` : ""}
       </span>
