@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
 import { ItemFinder } from "@/app/components/tools/ItemFinder";
+import type { Locale } from "@/i18n/locales";
+import { loadFinderStarter } from "@/lib/finder-load";
 import { pageMetadata } from "@/lib/seo";
 import { SharePage } from "@/app/components/share/SharePage";
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
@@ -13,7 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function ItemFinderPage() {
-  const t = await getTranslations();
+  const [t, locale] = await Promise.all([getTranslations(), getLocale() as Promise<Locale>]);
+  const starter = await loadFinderStarter(locale);
 
   return (
     <>
@@ -31,7 +34,7 @@ async function ItemFinderPage() {
         actions={<SharePage title={t("itemFinder.title")} />}
       />
       <PageBody>
-        <ItemFinder />
+        <ItemFinder starter={starter} />
       </PageBody>
     </>
   );

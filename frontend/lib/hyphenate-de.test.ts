@@ -16,6 +16,10 @@ describe("hyphenateWord", () => {
     expect(hyphenateWord("Fangschwierigkeit")).toBe(`Fang${SHY}schwierig${SHY}keit`);
   });
 
+  it("never cuts inside a longer word it knows", () => {
+    expect(hyphenateWord("Nachbarkleidungsmünze")).toBe(`Nachbar${SHY}kleidungs${SHY}münze`);
+  });
+
   it("keeps every piece at least four letters and loses no letter", () => {
     for (const name of NAMES) {
       const out = hyphenateWord(name);

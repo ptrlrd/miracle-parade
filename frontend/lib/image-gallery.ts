@@ -140,7 +140,7 @@ const REACTION_LABELS: Record<string, string> = {
   littleshy: "A little shy",
   love: "",
   music: "",
-  naleina: "Nerina's song",
+  naleina: "Conduct",
   nervous: "",
   nods: "Nod",
   nosetap: "Nose boop",

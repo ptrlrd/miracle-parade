@@ -5,6 +5,7 @@ import { CatchRecords } from "@/app/components/tools/CatchRecords";
 import type { Locale } from "@/i18n/locales";
 import { listEntities } from "@/lib/api";
 import type { RecordCreature } from "@/lib/catch-records";
+import { firstRecords } from "@/lib/first-pages";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
@@ -19,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function CatchRecordsPage() {
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
-  const critters = await listEntities("critter");
+  const [critters, first] = await Promise.all([listEntities("critter"), firstRecords(locale)]);
   const creatures: RecordCreature[] = critters.map((critter) => ({
     id: critter.id,
     slug: critter.slug,
@@ -45,7 +46,7 @@ async function CatchRecordsPage() {
         actions={<SharePage title={t("catchRecords.title")} />}
       />
       <PageBody>
-        <CatchRecords creatures={creatures} />
+        <CatchRecords creatures={creatures} first={first} />
       </PageBody>
     </>
   );

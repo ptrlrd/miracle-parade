@@ -3,6 +3,7 @@ import { Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { localize } from "@/lib/localize";
+import { countedIn } from "@/lib/shop-listing";
 import { tagHref, tagIsShared, tagName, tagsOf, typeLine, type TagDictionary, type TagSegment } from "@/lib/tags";
 import type {
   Clothing,
@@ -99,7 +100,7 @@ export function SourceList({
             ? labels.sourcePrice
                 .replace("{source}", localize(line.label, locale))
                 .replace("{price}", formatNumber(line.price))
-                .replace("{currency}", localize(line.currency, locale))
+                .replace("{currency}", countedIn(line.currency, locale))
             : localize(line.label, locale)}
         </li>
       ))}
@@ -166,7 +167,7 @@ export interface CurrencyFacts {
   help: string[];
   obtain: string[];
   uses: { label: string; entity?: EntityRef }[];
-  seasonEnd: { warning: string; message: string; to: EntityRef } | null;
+  seasonEnd: { to: EntityRef } | null;
 }
 
 function paragraphs(text: string): string[] {
@@ -186,8 +187,6 @@ export function currencyFacts(entity: Currency, locale: Locale): CurrencyFacts {
       label: localize(line.label, locale),
       ...(line.entity ? { entity: line.entity } : {}),
     })),
-    seasonEnd: end
-      ? { warning: localize(end.warning, locale), message: localize(end.message, locale), to: end.convertsTo }
-      : null,
+    seasonEnd: end ? { to: end.convertsTo } : null,
   };
 }

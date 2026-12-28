@@ -21,6 +21,8 @@ import { PassportLink } from "@/app/components/passport/PassportLink";
 import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { MarketItemSheet } from "@/app/components/tools/MarketItemSheet";
 import { MarketListSheet } from "@/app/components/tools/MarketListSheet";
+import { OwnListingLine, ScanLine } from "@/app/components/tools/OwnListingLine";
+import { marketAfterLoad, usePlanetScan, type HeldMarket, type OwnMarket } from "@/app/components/tools/use-planet-scan";
 import { MarketTrading, TradeSearch } from "@/app/components/tools/MarketTrading";
 import {
   GridSkeleton,
@@ -31,6 +33,8 @@ import {
 } from "@/app/components/tools/MarketParts";
 import { MarketSearch } from "@/app/components/tools/MarketSearch";
 import {
+  readMarketMemory,
+  rememberMarketToken,
   saveMarketMemory,
   useMarketMemory,
   useMinuteClock,
@@ -79,6 +83,7 @@ import {
   buildMarketSearch,
   cropArt,
   goodKinds,
+  headlinePrice,
   keptDeviceToken,
   nextTurn,
   readMarketAddress,
@@ -149,12 +154,8 @@ function useMoney(currency: string | null): (amount: number) => string {
   return (amount) => t("amount", { amount: format.number(amount), currency: coin });
 }
 
-function useAge(now: number | null): (savedAt: string) => string {
-  const format = useSiteFormatter();
-  return (savedAt) => {
-    const saved = new Date(savedAt).getTime();
-    return now === null ? "" : format.relativeTime(Math.min(saved, now), now);
-  };
+function isSameVisitor(key: string, userId: string | null): boolean {
+  return key.split("|")[0] === (userId ?? "");
 }
 
 function useSaveErrorText(): (error: unknown) => string {
@@ -335,6 +336,8 @@ function CropsView({
         <ul className="grid gap-2.5 lg:grid-cols-3">
           {wantedCrops.map((crop) => {
             const entry = posted.get(crop.id);
+            const price = entry ? headlinePrice(entry) : null;
+            const best = entry?.best ?? null;
             const body = (
               <>
                 <span className="flex items-center gap-3">
@@ -343,23 +346,19 @@ function CropsView({
                     {crop.name}
                   </span>
                   <span className="flex-none font-display text-headline leading-none font-extrabold tabular-nums">
-                    {entry ? money(entry.best) : ""}
+                    {price === null ? "" : money(price)}
                   </span>
                 </span>
-                {entry && <RangeMeter price={entry.best} min={crop.min} max={crop.max} />}
+                {best !== null && <RangeMeter price={best} min={crop.min} max={crop.max} />}
                 <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-fine text-muted tabular-nums">
                   <span>
-                    {t("board.range", { min: crop.min, max: crop.max })}
-                    {entry && (
-                      <>
-                        <span aria-hidden> · </span>
-                        {t("board.planets", { count: entry.planets })}
-                      </>
-                    )}
+                    {(!entry || best !== null) && t("board.range", { min: crop.min, max: crop.max })}
+                    {best !== null && <span aria-hidden> · </span>}
+                    {entry && t("board.planets", { count: entry.planets })}
                   </span>
                   {!entry ? (
                     <span className="font-bold">{t("crops.noPrice")}</span>
-                  ) : entry.best >= crop.max ? (
+                  ) : best === null ? null : best >= crop.max ? (
                     <Tag className="bg-tag-positive text-tag-positive-ink">{t("board.topPrice")}</Tag>
                   ) : (
                     <span>{t("board.best")}</span>
@@ -389,7 +388,9 @@ function CropsView({
         <section className="flex flex-col gap-2">
           {wantedCrops.length > 0 && <LeafHeading as="h3" title={t("crops.others")} className="mb-0" />}
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((entry) => (
+            {others.map((entry) => {
+              const price = headlinePrice(entry);
+              return (
               <li key={entry.id} className="min-w-0">
                 <button
                   type="button"
@@ -401,17 +402,20 @@ function CropsView({
                     <span className="block leading-tight font-extrabold break-words">
                       {localize(entry.name, locale)}
                     </span>
-                    <span className="block text-fine text-muted tabular-nums">
-                      {t("board.range", { min: entry.min, max: entry.max })}
-                    </span>
+                    {entry.best !== null && (
+                      <span className="block text-fine text-muted tabular-nums">
+                        {t("board.range", { min: entry.min, max: entry.max })}
+                      </span>
+                    )}
                   </span>
                   <span className="flex-none font-display text-lead font-extrabold tabular-nums">
-                    {money(entry.best)}
+                    {price === null ? "" : money(price)}
                   </span>
                   <ChevronRight aria-hidden className="size-4 flex-none text-muted" strokeWidth={3} />
                 </button>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>
       )}
@@ -440,7 +444,6 @@ export function MarketBoard({
   const remembered = useServer();
   const now = useMinuteClock();
   const money = useMoney(currency);
-  const age = useAge(now);
   const saveErrorText = useSaveErrorText();
   const memory = useMarketMemory();
   const player = usePlayer();
@@ -459,13 +462,15 @@ export function MarketBoard({
   const shareHash = useShareHash();
   const [stamp, setStamp] = useState(0);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const [own, setOwn] = useState<{ key: string; listing: OwnMarketListing | null } | null>(null);
+  const [own, setOwn] = useState<HeldMarket | null>(null);
   const [friend, setFriend] = useState<{ userId: string; card: OwnFriendCard | null } | null>(null);
   const [notice, setNotice] = useState<FormNotice | null>(null);
   const [busy, setBusy] = useState(false);
   const [sort, setSort] = useState<GoodSort>("listed");
   const [openReports, setOpenReports] = useState<number | null>(null);
   const router = useRouter();
+  const mayOverwrite = useRef(false);
+  const scanAnswers = useRef(0);
 
   useEffect(() => {
     if (!admin) return;
@@ -506,18 +511,23 @@ export function MarketBoard({
   useEffect(() => {
     if (ownerKey === null) return;
     let current = true;
-    editorApi
-      .myMarketListing(token)
-      .then((mine) => {
-        if (current) setOwn({ key: ownerKey, listing: mine.listing });
-      })
-      .catch(() => {
-        if (current) setOwn({ key: ownerKey, listing: null });
-      });
+    const answersBefore = scanAnswers.current;
+    const settle = (loaded: OwnMarket | null) => {
+      if (!current) return;
+      const answered = scanAnswers.current !== answersBefore;
+      setOwn((held) =>
+        marketAfterLoad(held, loaded, {
+          key: ownerKey,
+          sameVisitor: held !== null && isSameVisitor(held.key, userId),
+          answered,
+        }),
+      );
+    };
+    editorApi.myMarketListing(token).then(settle, () => settle(null));
     return () => {
       current = false;
     };
-  }, [ownerKey, token]);
+  }, [ownerKey, token, userId]);
 
   useEffect(() => {
     if (!userId) return;
@@ -542,17 +552,20 @@ export function MarketBoard({
   };
   const openList = () => {
     setNotice(null);
+    if (scan?.state === "done") scanning.putAway();
     change((current) => ({ ...current, share: true, item: null }));
   };
   const closeList = () => {
+    mayOverwrite.current = false;
     shareHash.clear();
+    scanning.putAway();
     change((current) => ({ ...current, share: false }));
   };
   const openItem = (view: MarketItemView, id: string) =>
     change((current) => ({ ...current, view, item: id, query: "" }));
   const closeItem = () => change((current) => ({ ...current, item: null }));
 
-  const mine = own && own.key === ownerKey ? own : null;
+  const mine = own && settled && isSameVisitor(own.key, userId) ? own : null;
   const friendCard = friend && friend.userId === userId ? friend : null;
   const formReady = mine !== null && memory !== null && (!userId || friendCard !== null);
   const waiting = loaded?.server !== server || loaded.stamp !== stamp;
@@ -569,13 +582,51 @@ export function MarketBoard({
   const rememberTradeCode = (code: string) => {
     if (memory) saveMarketMemory({ ...memory, starCode: code, server });
   };
+  const rememberPlanet = (planet: { starCode: string; name: string; server: string }) => {
+    const held = readMarketMemory();
+    saveMarketMemory({ ...held, ...planet });
+  };
+  const scanning = usePlanetScan({
+    state: mine?.planetScan ?? null,
+    token,
+    signedOut: !userId,
+    change: (update) => {
+      scanAnswers.current += 1;
+      setOwn((held) => held && { ...held, ...update(held) });
+    },
+    onToken: (issued) => {
+      setOwn((held) => held && { ...held, key: `${userId ?? ""}|${issued}` });
+      rememberMarketToken(issued);
+    },
+    onDone: (listing) => {
+      const { starCode, name } = listing;
+      rememberPlanet({ starCode, name, server: listing.server });
+      if (listing.server !== server) change((current) => ({ ...current, server: listing.server }));
+      reload();
+    },
+  });
+  const scan = scanning.state?.scan ?? null;
+  const showScan = () => {
+    setNotice(null);
+    change((current) => ({
+      ...current,
+      view: current.view === "trading" ? "crops" : current.view,
+      share: true,
+      item: null,
+    }));
+  };
+  const scanAgain = (listing: OwnMarketListing) => {
+    showScan();
+    void scanning.start(listing.starCode, listing.name, false);
+  };
   const searchTrades = (query: string) =>
     change((current) => (current.query === query ? current : { ...current, query }));
 
   async function saveListing(fields: MarketListingFields): Promise<string | null> {
     if (!memory || ownerKey === null) return fb("errors.failed");
     try {
-      const saved = await editorApi.saveMarketListing(fields, token);
+      const saved = await editorApi.saveMarketListing(fields, token, mayOverwrite.current);
+      mayOverwrite.current = false;
       const kept = keptDeviceToken(token, saved.token);
       saveMarketMemory({
         starCode: saved.listing.starCode,
@@ -587,13 +638,21 @@ export function MarketBoard({
           fields.shop.map((item) => (typeof item === "string" ? item : item.id)),
         ),
       });
-      setOwn({ key: `${userId ?? ""}|${kept}`, listing: saved.listing });
+      setOwn((held) => ({
+        key: `${userId ?? ""}|${kept}`,
+        listing: saved.listing,
+        planetScan: held?.planetScan ?? null,
+      }));
       setNotice({ tone: "done", text: t("share.saved") });
       closeList();
       if (isServer(saved.listing.server)) pickServer(saved.listing.server);
       reload();
       return null;
     } catch (error) {
+      if (error instanceof ApiError && error.reason === "overwrite") {
+        mayOverwrite.current = true;
+        return t("planetScan.overwriteSave", { code: error.starCode ?? "" });
+      }
       return saveErrorText(error);
     }
   }
@@ -603,7 +662,11 @@ export function MarketBoard({
     setBusy(true);
     try {
       await editorApi.deleteMarketListing(token);
-      setOwn({ key: ownerKey, listing: null });
+      setOwn((held) => ({
+        key: ownerKey,
+        listing: null,
+        planetScan: held?.planetScan ? { ...held.planetScan, scan: null, keep: null } : null,
+      }));
       setNotice({ tone: "done", text: t("share.deleted") });
       closeList();
       reload();
@@ -651,13 +714,14 @@ export function MarketBoard({
   ].filter((part): part is string => part !== null);
 
   const openCrop = view === "crops" ? data?.crops.find((crop) => crop.id === address.item) : undefined;
+  const openPrice = openCrop ? headlinePrice(openCrop) : null;
   const openGood = view === "goods" ? data?.shop.find((good) => good.id === address.item) : undefined;
   const sought =
     address.item && data && !trading && !openCrop && !openGood
       ? (view === "crops" ? catalog.crops : catalog.goods).find((each) => each.id === address.item)
       : undefined;
   const sheetTools = {
-    age,
+    now,
     ownId: mine?.listing?.id ?? null,
     admin,
     onRemove: removeListing,
@@ -743,26 +807,17 @@ export function MarketBoard({
       </div>
       <PageBody tight>
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
-      {mine?.listing && (
-        <p className="-mt-1 text-fine leading-relaxed text-muted sm:-mt-2">
-          {t("own.title")} <b className="font-display text-small tracking-wide text-ink tabular-nums">{mine.listing.starCode}</b>
-          {isServer(mine.listing.server) && <> · {serverName(mine.listing.server)}</>} · {age(mine.listing.savedAt)}
-          {mine.listing.cropsExpired && (
-            <span className="ms-1 box-decoration-clone rounded-tag bg-tag-warning px-2 py-0.5 font-bold text-tag-warning-ink">
-              {t("own.cropsExpired")}
-            </span>
-          )}
-          {mine.listing.shopExpired && (
-            <span className="ms-1 box-decoration-clone rounded-tag bg-tag-warning px-2 py-0.5 font-bold text-tag-warning-ink">
-              {t("own.shopExpired")}
-            </span>
-          )}
-          {mine.listing.hidden && (
-            <span className="ms-1 box-decoration-clone rounded-tag bg-tag-warning px-2 py-0.5 font-bold text-tag-warning-ink">
-              {t("own.hidden")}
-            </span>
-          )}
-        </p>
+      {scan && scan.state !== "done" && !(listing && !trading) ? (
+        <ScanLine scan={scan} onShow={showScan} />
+      ) : (
+        mine && (
+          <OwnListingLine
+            listing={mine.listing}
+            keep={scanning.state?.keep ?? null}
+            now={now}
+            onScanAgain={scanning.state?.available ? scanAgain : null}
+          />
+        )
       )}
 
       <div className="sticky top-[calc(var(--spacing-header)-0.375rem)] z-20 grid gap-1.5 border-b border-line-strong bg-ground py-2 md:grid-cols-2 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:items-center">
@@ -863,6 +918,8 @@ export function MarketBoard({
           onCloseSheet={closeList}
           onRemember={rememberTradeCode}
           onClearQuery={() => change((current) => ({ ...current, query: "" }))}
+          money={money}
+          showsPosts={scanning.state?.available === true}
         />
       )}
       {!trading && !loaded && (view === "goods" ? <GridSkeleton /> : <RowSkeleton />)}
@@ -950,10 +1007,12 @@ export function MarketBoard({
           href={openCrop.entity ? entityHref(openCrop.entity) : undefined}
           price={
             <span className="flex flex-wrap items-baseline gap-x-1.5 tabular-nums">
-              <b className="font-extrabold">{money(openCrop.best)}</b>
-              <span className="text-muted">
-                {t("board.range", { min: openCrop.min, max: openCrop.max })}
-              </span>
+              {openPrice !== null && <b className="font-extrabold">{money(openPrice)}</b>}
+              {openCrop.best !== null && (
+                <span className="text-muted">
+                  {t("board.range", { min: openCrop.min, max: openCrop.max })}
+                </span>
+              )}
               {openCrop.wanted && <Status kind="verified">{t("board.wanted")}</Status>}
             </span>
           }
@@ -993,6 +1052,11 @@ export function MarketBoard({
         <MarketListSheet
           key={`${mine?.listing?.id ?? "new"}:${formReady}`}
           catalog={catalog}
+          listing={mine?.listing ?? null}
+          scanning={scanning}
+          signedOut={!userId}
+          savedServer={remembered}
+          money={money}
           initial={draftOf(mine?.listing ?? null, memory, friendCard?.card ?? null, player, server)}
           ready={formReady}
           updating={Boolean(mine?.listing)}

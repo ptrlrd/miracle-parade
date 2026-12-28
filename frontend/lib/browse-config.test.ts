@@ -12,6 +12,7 @@ import type {
   IsletType,
   Item,
   ItemCategory,
+  Neighbor,
   SpawnRule,
 } from "@/types/game-data";
 import { FIXTURES } from "@/fixtures";
@@ -26,6 +27,8 @@ import {
   type DirectoryDef,
 } from "./browse-config";
 import { toCard } from "./browse-listing";
+import type { DataTable } from "./data-tables";
+import { isletZones } from "./islets";
 import { OMNIDEX_LEGACY_TYPES, OMNIDEX_TABS } from "./omnidex-tabs";
 
 function critter(spawn: Partial<SpawnRule>[]): GalleryEntity {
@@ -272,7 +275,7 @@ describe("islet list", () => {
         get: (ref) => known.get(ref.id),
       },
     );
-    expect(cards.config.plate.map((line) => line.left)).toEqual([["highlight"], ["opens"]]);
+    expect(cards.config.plate.map((line) => line.left)).toEqual([["highlight"], ["encounterZone"], ["opens"]]);
     const shown = cards.items.map(({ fields }) => ["highlight", "opens"].map((key) => (fields[key].type === "text" ? fields[key].text : null)));
     expect(shown).toEqual([
       ["Bamboo", "From the start"],
@@ -280,6 +283,55 @@ describe("islet list", () => {
       ["meet Msafiri", null],
       [null, null],
     ]);
+  });
+});
+
+describe("lists grouped by place", () => {
+  const zoneTable = {
+    sections: [
+      { id: "h84", title: { eng: "Zone H84" }, columns: [], rows: [] },
+      { id: "t31", title: { eng: "Zone T31" }, columns: [], rows: [] },
+      { id: "encounters", title: { eng: "Encounter Islets" }, columns: [], rows: [{ islet: { eng: "Encounter: Lodge" }, zone: { eng: "Zone T31" } }] },
+    ],
+  } as unknown as DataTable;
+  const at = (slug: string, section: string, type: Islet["type"] = "ore") => ({
+    ...islet(slug, type, 0),
+    name: { eng: slug === "lodge" ? "Encounter: Lodge" : slug },
+    zone: { table: "islets", section },
+  });
+  const ctx: BrowseContext = { locale: "eng", t: (key) => key, get: () => undefined, all: [] };
+
+  it("lists the islets zone by zone and says where an encounter islet appears", () => {
+    const { config, items } = buildBrowseData(
+      DIRECTORIES.islets,
+      [at("lodge", "encounters", "encounter"), at("dune", "t31"), at("snow", "h84")],
+      { ...ctx, isletZones: isletZones(zoneTable) },
+    );
+    expect(config.groups?.map(({ label }) => label)).toEqual(["Zone H84", "Zone T31", "Encounter Islets"]);
+    const listed = applyState(items, defaultState(config), config).items;
+    expect(listed.map(({ slug, tab }) => [slug, tab])).toEqual([["snow", "h84"], ["dune", "t31"], ["lodge", "encounters"]]);
+    const zoneOf = (slug: string, key: string) => listed.find((each) => each.slug === slug)?.fields[key];
+    expect(zoneOf("lodge", "encounterZone")).toEqual({ type: "text", text: "Zone T31" });
+    expect(zoneOf("dune", "encounterZone")).toEqual({ type: "none" });
+    expect(zoneOf("dune", "zone")).toEqual({ type: "text", text: "Zone T31" });
+  });
+
+  it("does not group when the zones are unknown", () => {
+    expect(buildBrowseData(DIRECTORIES.islets, [at("dune", "t31")], ctx).config.groups).toBeUndefined();
+  });
+
+  it("gives every NPC a group and a role line", () => {
+    const npc = (slug: string, no: number, description: string) =>
+      ({ id: `neighbor.${no}`, slug, kind: "neighbor", role: "npc", catalogNo: no, name: { eng: slug }, description: { eng: description }, visibility: "public", birthday: { value: null }, unlock: { value: null }, lovedGifts: [], likedGifts: [] }) as unknown as Neighbor;
+    const { config, items } = buildBrowseData(
+      DIRECTORIES.npcs,
+      [npc("kate", 1, "You meet her in a story."), npc("fella", 2, "He works at the Galactic Bazaar."), npc("kookoo", 3, "A robot.")],
+      { ...ctx, npcRole: ({ slug }) => `${slug} does things` },
+    );
+    const listed = applyState(items, defaultState(config), config).items;
+    expect(listed.map(({ slug, tab }) => [slug, tab])).toEqual([["kookoo", "planet"], ["fella", "bazaar"], ["kate", "stories"]]);
+    expect(listed[0].fields.role).toEqual({ type: "text", text: "kookoo does things" });
+    expect(config.plate).toEqual([{ left: ["role"], wrap: true }]);
   });
 });
 

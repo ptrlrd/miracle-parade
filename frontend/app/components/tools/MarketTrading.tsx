@@ -8,6 +8,7 @@ import { Notice } from "@/app/components/contribute/shared";
 import { useShellStrings } from "@/app/components/shell/strings";
 import { ConfirmButton } from "@/app/components/tools/FriendBoard";
 import { ReportButton, ReportForm } from "@/app/components/tools/MarketReport";
+import { OfficialPosts } from "@/app/components/tools/OfficialPosts";
 import { TradeSheet } from "@/app/components/tools/TradeSheet";
 import {
   Button,
@@ -237,6 +238,8 @@ export function MarketTrading({
   onCloseSheet,
   onRemember,
   onClearQuery,
+  money,
+  showsPosts,
 }: {
   server: GameServer;
   query: string;
@@ -246,9 +249,12 @@ export function MarketTrading({
   onCloseSheet: () => void;
   onRemember: (code: string) => void;
   onClearQuery: () => void;
+  money: (amount: number) => string;
+  showsPosts: boolean;
 }) {
   const t = useTranslations("marketBoard.trading");
   const board = useTranslations("marketBoard.board");
+  const posts = useTranslations("marketBoard.officialPosts");
   const trade = useTranslations("tradeBoard");
   const fb = useTranslations("friendBoard");
   const records = useTranslations("catchRecords");
@@ -262,6 +268,7 @@ export function MarketTrading({
   const admin = me?.role === "admin";
   const [filter, setFilter] = useState<TradeFilter>("all");
   const [stamp, setStamp] = useState(0);
+  const [postsOpen, setPostsOpen] = useState(false);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [own, setOwn] = useState<{ key: string; listings: OwnTradeListing[] } | null>(null);
   const [notice, setNotice] = useState<{ tone: "done" | "error"; text: string } | null>(null);
@@ -354,6 +361,11 @@ export function MarketTrading({
           }))}
           className="sm:w-[22rem]"
         />
+        {showsPosts && (
+          <Button variant="secondary" size="compact" onClick={() => setPostsOpen(true)} className="max-sm:w-full">
+            {posts("open")}
+          </Button>
+        )}
         <div className="flex min-w-0 items-center justify-between gap-2 sm:flex-1 sm:justify-end">
           <p role="status" className="text-fine font-bold text-muted tabular-nums">
             {shown && shown.length > 0 && !waiting ? t("status", { count: shown.length, server: serverLabel }) : ""}
@@ -478,6 +490,9 @@ export function MarketTrading({
         </details>
       )}
 
+      {postsOpen && (
+        <OfficialPosts shownServer={server} money={money} onClose={() => setPostsOpen(false)} />
+      )}
       {sheetOpen && (
         <TradeSheet
           key={starCode}

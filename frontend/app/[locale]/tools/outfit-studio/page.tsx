@@ -11,11 +11,9 @@ import type { Locale } from "@/i18n/locales";
 import { listEntities } from "@/lib/api";
 import { LOOK_PARAM, STUDIO_PATH } from "@/lib/character";
 import {
-  DRESS_CHARACTERS,
   DRESS_PARAM,
-  dressCharacterBySlug,
   dressManifestUrl,
-  neighborEntityId,
+  publicDressPeople,
   type DressPerson,
 } from "@/lib/dress-characters";
 import { localize } from "@/lib/localize";
@@ -37,8 +35,9 @@ async function sharedLookMetadata(code: string, generic: Metadata): Promise<Meta
     () => [[], []] as const,
   );
   const { look, characterId } = splitCardCode(code);
-  const character = characterId === null ? null : DRESS_CHARACTERS.find((each) => each.id === characterId) ?? null;
-  const person = character ? (await getPeople(locale)).find((each) => each.id === character.id)?.name ?? null : null;
+  const character = characterId === null ? null : (await getPeople(locale)).find((each) => each.id === characterId);
+  if (character === undefined) return null;
+  const person = character?.name ?? null;
   const worn = lookClothing(look, clothing);
   const setName = matchingSetName(worn, clothing, sets);
   const name = setName ? localize(setName, locale) || t("customLook") : t("customLook");
@@ -78,7 +77,7 @@ async function RequestTime() {
   return null;
 }
 
-async function StudioPreload({ searchParams }: Props) {
+async function StudioPreload({ searchParams, people }: Props & { people: readonly DressPerson[] }) {
   const wanted = (await searchParams).who;
   const who = Array.isArray(wanted) ? wanted[0] : wanted;
   if (!MODELS_URL) return null;
@@ -87,22 +86,13 @@ async function StudioPreload({ searchParams }: Props) {
     preload(`${MODELS_URL}/c/body.glb`, { as: "fetch", crossOrigin: "anonymous" });
     return null;
   }
-  const character = dressCharacterBySlug(who);
+  const character = people.find((person) => person.slug === who);
   if (character) preload(dressManifestUrl(character), { as: "fetch", crossOrigin: "anonymous" });
   return null;
 }
 
 async function getPeople(locale: Locale): Promise<DressPerson[]> {
-  const neighbors = await listEntities("neighbor").catch(() => []);
-  const byId = new Map(neighbors.map((entity) => [entity.id, entity]));
-  return DRESS_CHARACTERS.map((character) => {
-    const entity = byId.get(neighborEntityId(character));
-    return {
-      ...character,
-      name: (entity && localize(entity.name, locale)) || character.slug,
-      icon: entity?.icon ?? null,
-    };
-  });
+  return publicDressPeople(await listEntities("neighbor").catch(() => []), locale);
 }
 
 async function OutfitStudioPage({ searchParams }: Props) {
@@ -121,7 +111,7 @@ async function OutfitStudioPage({ searchParams }: Props) {
       <PageBand
         crumb={{ href: "/tools", label: t("nav.tools") }}
         title={t("studio.title")}
-        actions={<StudioShareButton className="max-sm:hidden" />}
+        actions={<StudioShareButton people={people} className="max-sm:hidden" />}
       />
       <PageBody className="gap-3 sm:gap-4 lg:gap-5">
         <Studio wardrobe={catalog.wardrobe} sets={catalog.sets} people={people} />
@@ -129,7 +119,7 @@ async function OutfitStudioPage({ searchParams }: Props) {
       </PageBody>
       <Suspense fallback={null}>
         <RequestTime />
-        <StudioPreload searchParams={searchParams} />
+        <StudioPreload searchParams={searchParams} people={people} />
       </Suspense>
     </>
   );

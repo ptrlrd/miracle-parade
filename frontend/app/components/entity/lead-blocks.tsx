@@ -68,7 +68,7 @@ export function FactStrip({
   return (
     <dl
       className={cn(
-        "grid grid-cols-2 items-center gap-x-4 gap-y-5 lg:flex lg:flex-wrap lg:gap-x-9 lg:gap-y-4",
+        "grid grid-cols-2 items-start gap-x-4 lg:items-center gap-y-5 lg:flex lg:flex-wrap lg:gap-x-9 lg:gap-y-4",
         className,
       )}
     >
@@ -91,7 +91,7 @@ export function FactStrip({
             <dd
               className={cn(
                 "tap-links pl-9 font-display leading-tight font-semibold break-words",
-                lead ? "mt-1 text-[1.625rem] sm:text-[1.75rem]" : "mt-0.5 text-[1.25rem]",
+                lead ? "mt-1 text-[1.625rem] hyphens-auto [hyphenate-limit-chars:12_5_5] sm:text-[1.75rem]" : "mt-0.5 text-[1.25rem]",
               )}
             >
               {fact.value}

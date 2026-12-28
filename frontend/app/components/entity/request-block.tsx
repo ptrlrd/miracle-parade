@@ -7,6 +7,7 @@ import { furnitureSketches } from "@/lib/furniture-index";
 import { requestAnchor, requestPieces, type FurnitureRequest } from "@/lib/furniture-request";
 import { localize } from "@/lib/localize";
 import { DOUGH, listingsFromTable, SHOP_TABLE } from "@/lib/shop-listing";
+import { unbroken } from "@/lib/size-text";
 import type { Shop } from "@/types/game-data";
 import { DoughAmount } from "./DoughAmount";
 import { RequestPieces } from "./RequestPieces";
@@ -58,7 +59,7 @@ export async function requestBlock(
           return [
             id,
             [
-              size ? `${size} ${words.tiles}` : null,
+              size ? unbroken(`${size} ${words.tiles}`) : null,
               price === undefined ? words.craft : <DoughAmount key="price" amount={price} />,
             ].filter(Boolean),
           ];

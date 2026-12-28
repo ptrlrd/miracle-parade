@@ -4380,8 +4380,6 @@
     "ingredientsTitle": "Ingrédients",
     "needsGrade": "Cet emplacement demande la qualité {grade}.",
     "unknownSlot": "Le wiki ne liste pas encore ce qui compte comme {name}.",
-    "takesProduceMeat": "Un légume convient ici, tout comme la viande, les œufs, le lait, le poisson ou l'oursin.",
-    "takesMeat": "La viande, les œufs, le lait, le poisson et l'oursin conviennent ici.",
     "takesGrade": "L'ingrédient doit être de qualité {grade}.",
     "seeAll": "Voir les {count}",
     "relatedTitle": "Plats similaires",

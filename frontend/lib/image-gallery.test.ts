@@ -33,6 +33,12 @@ describe("emoji tiles", () => {
     );
   });
 
+  it("labels the conducting reaction by what it shows", () => {
+    const conduct = REACTIONS.find((tile) => tile.file === "naleina");
+    expect(conduct).toMatchObject({ label: "Conduct", download: "petit-planet-reaction-conduct.png" });
+    expect(REACTIONS.filter((tile) => /nerina|frostia/i.test(`${tile.label} ${tile.download}`))).toEqual([]);
+  });
+
   it("capitalizes plain file names", () => {
     expect(humanize("stunned")).toBe("Stunned");
     expect(humanize("begging_pose")).toBe("Begging pose");

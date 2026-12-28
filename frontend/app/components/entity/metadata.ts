@@ -5,10 +5,14 @@ import { getSiteFormatter } from "@/i18n/server-format";
 import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@/i18n/locales";
 import { resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import { getDataMentions } from "@/lib/data-tables";
+import { voices } from "@/i18n/voices";
+import type { LeadLine } from "@/lib/lead-line";
+import { DETAILS_ROW, rowOf } from "@/lib/source-details";
 import { entityPath, isDish as hasDishId } from "@/lib/entity-links";
 import { isInspoCard } from "@/lib/inspo";
+import { pieceNoun } from "@/lib/piece-noun";
 import { localize } from "@/lib/localize";
-import { listingsFromMentions, sellsForNeighbors } from "@/lib/shop-listing";
+import { countedIn, listingsFromMentions, sellsForNeighbors } from "@/lib/shop-listing";
 import {
   alternatesFor,
   clip,
@@ -22,10 +26,13 @@ import { entityShareImages } from "@/lib/share-picture";
 import type { Entity, Neighbor, Recipe } from "@/types/game-data";
 import { baseToolOf } from "@/lib/tool-skins";
 import { dishMetaSentences } from "./dish-data";
+import { writeLine } from "./write-line";
+import { exactLead, placedLines, writtenDetails } from "./source-lines";
 import {
   dishesSentence,
   feastSentences,
   forageSentences,
+  gradeSentences,
   isletSentences,
   meetsOnYourPlanet,
   oreDescription,
@@ -119,7 +126,8 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
     }
     case "crop":
       return [
-        entity.seasons.length > 0 && entity.seasons.length < 4
+        (await gradeSentence(entity, name, locale)) ||
+        (entity.seasons.length > 0 && entity.seasons.length < 4
           ? t.markup("detail.lead.cropSeasons", {
               ...plain,
               name,
@@ -127,7 +135,7 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
                 entity.seasons.map((season) => t(`season.${season}`)),
               ),
             })
-          : t.markup("detail.lead.crop", { ...plain, name }),
+          : t.markup("detail.lead.crop", { ...plain, name })),
         sells(entity.sellPrice.value),
       ];
     case "forage":
@@ -174,13 +182,16 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       ];
     }
     case "furniture": {
+      const noun = locale === DEFAULT_LOCALE ? pieceNoun(entity) : null;
       return [
-        t.markup(locale === DEFAULT_LOCALE ? "detail.lead.furnitureKind" : "detail.lead.furniture", {
-          ...plain,
-          name,
-          category: t(`furnitureCategory.${entity.category}`).toLowerCase(),
-          kind: entity.category,
-        }),
+        noun
+          ? t.markup(noun.key, { ...plain, name, noun: noun.noun })
+          : t.markup(locale === DEFAULT_LOCALE ? "detail.lead.furnitureKind" : "detail.lead.furniture", {
+              ...plain,
+              name,
+              category: t(`furnitureCategory.${entity.category}`).toLowerCase(),
+              kind: entity.category,
+            }),
         entity.setTheme.value ? t("detail.lead.set", { set: entity.setTheme.value }) : "",
         sells(entity.sellPrice.value),
       ];
@@ -199,6 +210,11 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
     case "planetoid":
       return planetoidSentences(entity, name, locale);
   }
+}
+
+async function gradeSentence(entity: Entity, name: string, locale: Locale): Promise<string> {
+  const said = await gradeSentences(entity, name, locale);
+  return said ? paragraph(said, locale) : "";
 }
 
 async function dishLead(entity: Recipe, name: string, locale: Locale): Promise<string[]> {
@@ -269,7 +285,7 @@ export function shopOffer(
   const { price, currency } = shelf.rows.find((row) => typeof row.price === "number" && row.price > 0) ?? {};
   const money =
     typeof currency === "object" && currency !== null && !Array.isArray(currency)
-      ? localize(currency as Parameters<typeof localize>[0], locale)
+      ? countedIn(currency as Parameters<typeof countedIn>[0], locale)
       : "";
   return { shop, section: shelf.section.id, price: typeof price === "number" ? price : null, currency: money };
 }
@@ -334,17 +350,36 @@ const WITH_SOURCES: ReadonlySet<Entity["kind"]> = new Set([
   "item",
 ]);
 
+async function writeLines(lines: readonly LeadLine[], locale: Locale): Promise<string[]> {
+  const spoken = await voices(locale);
+  return lines.map((line) => writeLine(line, spoken, locale)).filter(Boolean);
+}
+
+async function exactSentences(
+  entity: Entity,
+  mentions: Awaited<ReturnType<typeof getDataMentions>>,
+  locale: Locale,
+): Promise<string[]> {
+  const details = rowOf(entity, DETAILS_ROW)?.value[locale] ? writtenDetails(entity) : [];
+  if (details.length > 0) return writeLines(details, locale);
+  if (entity.kind === "furniture" || entity.kind === "clothing") {
+    return writeLines((await exactLead(entity, mentions))?.lines ?? [], locale);
+  }
+  return entity.kind === "forage" ? writeLines(placedLines(entity), locale) : [];
+}
+
 async function obtainedSentences(
   entity: Entity,
   locale: Locale,
-): Promise<{ sentences: string[]; soldBy: string; forNeighbors: string }> {
-  if (!WITH_SOURCES.has(entity.kind)) return { sentences: [], soldBy: "", forNeighbors: "" };
+): Promise<{ sentences: string[]; soldBy: string; forNeighbors: string; exact: string[] }> {
+  if (!WITH_SOURCES.has(entity.kind)) return { sentences: [], soldBy: "", forNeighbors: "", exact: [] };
   const [t, format, mentions] = await Promise.all([
     getTranslations(),
     getSiteFormatter(),
     getDataMentions(entity.id),
   ]);
   const soldBy = shopOffer(mentions, locale)?.shop ?? "";
+  const exact = await exactSentences(entity, mentions, locale);
   const neighborLine = soldBy
     ? undefined
     : listingsFromMentions(entity.id, mentions, locale).find((listing) => sellsForNeighbors(listing.sectionId));
@@ -352,9 +387,10 @@ async function obtainedSentences(
     sentences: [
       shopSentence(mentions, t("itemFinder.types.shop"), locale, (value) => format.number(value)),
       await craftedFrom(entity, locale, t("itemFinder.types.craft")),
-      ...tableSentences(mentions, locale),
+      ...(exact.length > 0 ? [] : tableSentences(mentions, locale)),
     ],
     soldBy,
+    exact,
     forNeighbors: neighborLine
       ? t.markup("detail.soldForNeighbors", {
           shop: () => neighborLine.shop,
@@ -374,11 +410,11 @@ export async function entityDescription(entity: Entity, locale: Locale): Promise
   ]);
   const [shop = "", ...obtained] = found.sentences;
   const statesDeposits = entity.kind === "forage" && (await oreDescription(entity, locale)) !== null;
-  const sources = statesDeposits ? [] : sourceSentences(entity, locale, found.soldBy);
+  const sources = statesDeposits || found.exact.length > 0 ? [] : sourceSentences(entity, locale, found.soldBy);
   const kept = withoutRepeats(obtained, sources);
   const written = entity.description[locale] ?? "";
   return paragraph(
-    [first, shop, ...kept, ...withoutStatedSources(sources, kept), found.forNeighbors, ...all, written],
+    [first, shop, ...found.exact, ...kept, ...withoutStatedSources(sources, kept), found.forNeighbors, ...all, written],
     locale,
   );
 }
@@ -396,6 +432,7 @@ export async function dishDescription(entity: Recipe, name: string, locale: Loca
   return [
     ...(ingredients ? [t("dish.metaLead", { name, ingredients })] : await dishLead(entity, name, locale)),
     ...(entity.dish ? await dishMetaSentences(entity.dish, locale) : []),
+    ...(rowOf(entity, DETAILS_ROW)?.value[locale] ? await writeLines(writtenDetails(entity), locale) : []),
   ].join(IDEOGRAPHIC_STOP.has(locale) ? "" : " ");
 }
 

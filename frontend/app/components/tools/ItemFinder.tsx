@@ -15,11 +15,12 @@ import {
   searchFinder,
   type FinderFact,
   type FinderItem,
+  type FinderStarter,
+  SUGGESTED_ITEMS,
 } from "@/lib/item-finder";
 
 const RESULTS = 12;
 const FACTS_AT_FIRST = 8;
-const SUGGESTIONS = 8;
 const QUERY_PARAM = "q";
 
 type Load =
@@ -170,20 +171,23 @@ function Result({
   open,
   onToggle,
   finding,
+  level = 2,
 }: {
   item: FinderItem;
+  level?: 2 | 3;
   open: boolean;
   onToggle: () => void;
   finding: Finding;
 }) {
   const t = useTranslations();
   const uid = useId();
+  const Heading = level === 2 ? "h2" : "h3";
   const art = item.kind
     ? { id: item.key, kind: item.kind, icon: item.icon, category: item.category }
     : undefined;
   return (
     <li className="rounded-ctl border border-line-strong bg-paper">
-      <h2 className="text-base">
+      <Heading className="text-base">
         <button
           type="button"
           aria-expanded={open}
@@ -210,7 +214,7 @@ function Result({
             strokeWidth={2.6}
           />
         </button>
-      </h2>
+      </Heading>
       {open && (
         <div id={`${uid}-facts`} className="flex flex-col gap-4 border-t-2 border-line px-3 py-3">
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
@@ -240,7 +244,7 @@ function Result({
   );
 }
 
-export function ItemFinder() {
+export function ItemFinder({ starter = null }: { starter?: FinderStarter | null }) {
   const t = useTranslations("itemFinder");
   const locale = useLocale();
   const [load, setLoad] = useState<Load>({ status: "loading" });
@@ -267,12 +271,13 @@ export function ItemFinder() {
 
   const items = load.status === "ready" ? load.items : null;
   const index = useMemo(() => (items ? prepareFinder(items) : []), [items]);
-  const suggestions = useMemo(() => (items ? mostUsedMaterials(items, SUGGESTIONS) : []), [items]);
+  const suggestions = useMemo(() => (items ? mostUsedMaterials(items, SUGGESTED_ITEMS) : (starter?.suggestions ?? [])), [items, starter]);
   const matches = useMemo(() => searchFinder(index, query, Infinity), [index, query]);
   const [paging, setPaging] = useState({ query: "", count: RESULTS });
   const limit = paging.query === query ? paging.count : RESULTS;
   const results = matches.slice(0, limit);
   const names = useMemo(() => new Set((items ?? []).map((item) => item.name)), [items]);
+  const [exampleOpen, setExampleOpen] = useState(true);
   const openKey = toggled && toggled.query === query ? toggled.key : (results[0]?.key ?? null);
 
   const find = useCallback((name: string) => {
@@ -304,7 +309,7 @@ export function ItemFinder() {
           className="sm:max-w-96"
         />
         <span role="status" className="text-fine text-muted tabular-nums">
-          {load.status === "loading" && t("loading")}
+          {load.status === "loading" && (query.trim() || !starter) && t("loading")}
           {items &&
             query.trim() &&
             (matches.length > results.length
@@ -329,9 +334,9 @@ export function ItemFinder() {
         </div>
       )}
 
-      {load.status === "loading" && !query.trim() && <div aria-hidden className="panel min-h-32" />}
+      {load.status === "loading" && !query.trim() && !starter && <div aria-hidden className="panel min-h-32" />}
 
-      {items && !query.trim() && suggestions.length > 0 && (
+      {!query.trim() && suggestions.length > 0 && (
         <section className="panel">
           <h2 className="font-display text-lead font-extrabold">{t("tryThese")}</h2>
           <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -346,6 +351,21 @@ export function ItemFinder() {
                 </button>
               </li>
             ))}
+          </ul>
+        </section>
+      )}
+
+      {!query.trim() && starter && (
+        <section className="flex flex-col gap-2">
+          <h2 className="font-display text-lead font-extrabold">{t("example")}</h2>
+          <ul>
+            <Result
+              item={starter.example}
+              level={3}
+              open={exampleOpen}
+              onToggle={() => setExampleOpen(!exampleOpen)}
+              finding={finding}
+            />
           </ul>
         </section>
       )}

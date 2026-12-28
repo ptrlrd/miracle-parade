@@ -1,7 +1,11 @@
 import { normalizeQuery } from "@/lib/search-index";
 
-export const PRODUCE_CLASSES = ["vegetable"] as const;
-export const MEAT_CLASSES = ["meat", "egg", "milk", "fish", "sea urchin"] as const;
+export const PRODUCE_CLASSES = ["vegetable", "bamboo shoot", "fruit", "grain", "mushroom", "flower"] as const;
+export const MEAT_CLASSES = ["meat", "egg", "milk", "fish", "seafood"] as const;
+export const BLENDER = "Blender";
+const CROP_CLASSES = ["vegetable", "fruit", "grain"] as const;
+const GRADED_CLASSES = [...CROP_CLASSES, ...MEAT_CLASSES] as const;
+const BLENDER_CLASSES = [...CROP_CLASSES, "shellfish", "egg", "milk"] as const;
 
 const GRADE_NOTE = /\s*\(\s*(rare|stellar)\s*\)\s*$/;
 const GRADE_VALUE = { rare: 2, stellar: 3 } as const;
@@ -11,7 +15,12 @@ function classKey(plain: string, grade?: number): string {
   return `class:${plain}${grade ? `#${grade}` : ""}`;
 }
 
-export function produceMeatKeys(name: string): string[] {
+function openClasses(blender: boolean, graded: boolean): readonly string[] {
+  if (blender) return graded ? CROP_CLASSES : BLENDER_CLASSES;
+  return graded ? GRADED_CLASSES : [...PRODUCE_CLASSES, ...MEAT_CLASSES];
+}
+
+export function produceMeatKeys(name: string, cookware?: string): string[] {
   const plain = normalizeQuery(name);
   const grade = GRADE_NOTE.exec(plain)?.[1] as keyof typeof GRADE_VALUE | undefined;
   const base = plain.replace(GRADE_NOTE, "");
@@ -19,8 +28,16 @@ export function produceMeatKeys(name: string): string[] {
   const meatOnly = base === "meat dish" || (base === "meat" && grade !== undefined);
   if (!both && !meatOnly) return [];
   const value = grade ? GRADE_VALUE[grade] : undefined;
-  const classes = both ? [...PRODUCE_CLASSES, ...MEAT_CLASSES] : MEAT_CLASSES;
+  const classes = both ? openClasses(cookware === BLENDER, grade !== undefined) : MEAT_CLASSES;
   return classes.map((each) => classKey(each, value));
+}
+
+export function slotClassKeys(names: readonly string[], cookware?: string): string[] {
+  const plain = names.map((name) => normalizeQuery(name));
+  const open = plain.includes("vegetable") && plain.includes("meat dish");
+  return open
+    ? openClasses(cookware === BLENDER, false).map((each) => classKey(each))
+    : names.flatMap((name) => produceMeatKeys(name, cookware));
 }
 
 export function isProduceMeatNeed(need: { options: readonly string[] }): boolean {
@@ -41,7 +58,7 @@ export interface SlotLabels {
 
 export type SlotLabelTable = Readonly<Record<string, SlotLabels>>;
 
-type SlotFamily = { half: "both" | "meat"; grade?: SlotGrade };
+export type SlotFamily = { half: "both" | "meat"; grade?: SlotGrade };
 
 const EITHER_SLOT = /^vegetable\s*\/\s*meat dish$/i;
 const EITHER_GRADED = /^vegetable meat dish\s*\(\s*(rare|stellar)\s*\)$/i;

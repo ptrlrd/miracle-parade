@@ -52,7 +52,7 @@ describe("stockSummary", () => {
     expect(summary.count).toBe(4);
     expect(summary.ranges).toEqual([
       { currency: "Dough", currencyKey: "Dough", min: 5, max: 2700 },
-      { currency: "Footprint", currencyKey: "Footprint", min: 50, max: 50 },
+      { currency: "Footprints", currencyKey: "Footprint", min: 50, max: 50 },
     ]);
   });
 

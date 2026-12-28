@@ -4,6 +4,69 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "The recipe finder offers the Blender dishes only for ingredients their pages name"
+        },
+        "href": "/recipes#cook"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Furniture set pages list every piece with its price or materials, where it comes from and the total, and pages in a family such as the Music Tiles compare all the pieces"
+        },
+        "href": "/furniture/jolly-game-piece-no-1#compare"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Pieces from a set show the whole set in its scene, and walls and floors link to their match"
+        },
+        "href": "/furniture/toasty-wallpaper"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Currency pages say what each one costs and pays, and the standard Starsea Call pools show the chance per bundle and the price per piece"
+        },
+        "href": "/starsea-call/cloud-waltz"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "NPCs are grouped by where you find them with what they do, and Starsea Islets are listed zone by zone"
+        },
+        "href": "/npcs"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Item finder opens with a finished example, and Biggest catches and MiniCorner outfits open without a loading message"
+        },
+        "href": "/tools/item-finder"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Entry pages say exactly where things come from: Keepsake and Giftarium costs, how to grow each crop grade, where a dish's ingredients come from, and what goes in an open cooking slot"
+        },
+        "href": "/furniture/live-display"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Scan your planet to list its crop prices on the Market"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Snowspring Archiboo's page gives the date the season ends instead of saying it is both ending and over"
+        },
+        "href": "/currencies/snowspring-archiboo#season-end"
+      },
+      {
         "date": "2026-12-27",
         "title": {
           "eng": "Garden Islet's three puzzle spots are on its map, and the puzzle help on islet maps says when it also shows Wandering Stars"

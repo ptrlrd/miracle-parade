@@ -43,7 +43,7 @@ export function DoughEarners({
         </p>
       )}
       {tracks.length > 0 && (
-        <p className="mt-3 max-w-measure">
+        <p className="prose-links mt-3 max-w-measure">
           {trackVoice.t.rich("detail.doughTracks", {
             names: trackVoice.list(tracks),
             link: (chunks) => (

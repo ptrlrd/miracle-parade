@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/locales";
 import type { DataCell, DataSection, DataTable } from "@/lib/data-tables";
-import { localize } from "@/lib/localize";
+import { countedIn } from "@/lib/shop-listing";
 import type { ShopStock } from "@/types/game-data";
 
 export function shopShelves(table: DataTable | null, stock: ShopStock | undefined): DataSection[] {
@@ -43,7 +43,7 @@ export interface StockSummary {
 
 function localizedText(cell: DataCell, locale: Locale): { shown: string; key: string } | null {
   if (typeof cell !== "object" || cell === null || Array.isArray(cell)) return null;
-  const shown = localize(cell, locale);
+  const shown = countedIn(cell, locale);
   return shown ? { shown, key: cell.eng ?? shown } : null;
 }
 

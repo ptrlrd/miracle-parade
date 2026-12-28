@@ -255,6 +255,7 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_PUBLIC_CACHE_SECONDS` | Cache lifetime on `/v1` answers |
 | `MP_SENTRY_DSN` | Error reporting. Empty is off |
 | `MP_VAPID_PUBLIC_KEY`, `MP_VAPID_PRIVATE_KEY` | Key pair for daily reset notifications (`python -m app.cli vapid-keys` prints one). Empty is off |
+| `GG_API_KEY` | Partner key for glennsgoods.com, which scans planets for the Market page. Read by the backend and the `planet-scans` container, which runs `python -m app.cli planet-scans` every minute to finish scans and to scan kept planets again. Empty hides scanning |
 
 The site reads one variable, `MP_API_URL`: the backend's address.
 

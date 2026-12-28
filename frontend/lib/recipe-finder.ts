@@ -8,7 +8,7 @@ import { gradeOfGroups, gradeOfName, gradeOfNeed, type FinderGrade } from "@/lib
 import { ingredientGroups } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
 import { dishPrices, shortKey, type PriceRange } from "@/lib/profit";
-import { isProduceMeatNeed, produceMeatKeys } from "@/lib/produce-meat";
+import { isProduceMeatNeed, slotClassKeys } from "@/lib/produce-meat";
 import { normalizeQuery } from "@/lib/search-index";
 import type { Entity, EntityKind, ExtraDetail, Localized, Recipe } from "@/types/game-data";
 
@@ -23,6 +23,7 @@ export const MAX_HELD_KINDS = 400;
 export const COOKING_TABLE = "cooking";
 
 const INGREDIENTS = "ingredients";
+const COOKED_IN = "cooked in";
 const DISHES_SECTION = "dishes";
 const NAMED_KINDS: EntityKind[] = ["crop", "forage", "critter"];
 const GRADE_IN_NAME = /\(\s*(rare|stellar)\s*\)/i;
@@ -369,6 +370,7 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderIndex {
       }
       continue;
     }
+    const cookware = extraValue(recipe.extra, COOKED_IN)?.eng?.split(" · ")[0].trim();
     const local = ingredientGroups(localize(listed, locale));
     const aligned =
       local.length === english.length &&
@@ -388,11 +390,13 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderIndex {
       }
       const classes = [
         ...new Set(
-          group.flatMap((name) => {
-            const grade = GRADE_IN_NAME.exec(name)?.[1].toLowerCase() as keyof typeof GRADE_VALUE | undefined;
-            const key = classKey(classPlain(name), grade ? GRADE_VALUE[grade] : undefined);
-            return [key, ...produceMeatKeys(name)].filter((each) => members.has(each));
-          }),
+          [
+            ...group.map((name) => {
+              const grade = GRADE_IN_NAME.exec(name)?.[1].toLowerCase() as keyof typeof GRADE_VALUE | undefined;
+              return classKey(classPlain(name), grade ? GRADE_VALUE[grade] : undefined);
+            }),
+            ...slotClassKeys(group, cookware),
+          ].filter((each) => members.has(each)),
         ),
       ];
       for (const key of classes) for (const entity of members.get(key) ?? []) countMember(entity);

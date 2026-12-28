@@ -42,7 +42,7 @@ describe("shop listings from an entry's mentions", () => {
   it("keeps a listing in another currency apart from Dough", () => {
     const found = listingsFromMentions(ID, [mention("loomix-trendy-picks", "Loomix Mart", [row(600, FOOTPRINT)])], "eng");
     expect(found).toHaveLength(1);
-    expect(found[0]).toMatchObject({ shop: "Loomix Mart", price: 600, currency: "Footprint" });
+    expect(found[0]).toMatchObject({ shop: "Loomix Mart", price: 600, currency: "Footprints" });
     expect(cheapestDough(found)).toBeNull();
   });
 
@@ -59,7 +59,7 @@ describe("shop listings from an entry's mentions", () => {
     expect(found.map((listing) => `${listing.shop}|${listing.currency}|${listing.price}`)).toEqual([
       "Galactic Bazaar Prize Kiosk|Dough|800",
       "Glenn's Goods|Dough|1090",
-      "Loomix Mart|Footprint|600",
+      "Loomix Mart|Footprints|600",
     ]);
     expect(cheapestDough(found)).toBe(800);
   });
@@ -143,7 +143,7 @@ describe("shop listings from the shops table", () => {
 
   it("groups listings by entry", () => {
     const found = listingsFromTable(table, "eng");
-    expect(found.get(ID)?.map((listing) => listing.currency)).toEqual(["Dough", "Footprint"]);
+    expect(found.get(ID)?.map((listing) => listing.currency)).toEqual(["Dough", "Footprints"]);
     expect(found.get("furniture.9")).toHaveLength(1);
   });
 

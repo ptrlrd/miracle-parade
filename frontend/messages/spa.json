@@ -4297,8 +4297,6 @@
     "ingredientsTitle": "Ingredientes",
     "needsGrade": "Este hueco pide calidad {grade}.",
     "unknownSlot": "La wiki aún no indica qué cuenta como {name}.",
-    "takesProduceMeat": "Aquí valen las verduras, y también la carne, el huevo, la leche, el pescado o el erizo de mar.",
-    "takesMeat": "Aquí valen la carne, el huevo, la leche, el pescado o el erizo de mar.",
     "takesGrade": "El ingrediente debe ser de calidad {grade}.",
     "seeAll": "Ver los {count}",
     "relatedTitle": "Platos parecidos",

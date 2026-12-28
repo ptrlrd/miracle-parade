@@ -20,10 +20,13 @@ import { CHEF_LEVELS_PATH, entityHref, isDish, type RouteSegment } from "@/lib/e
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
 import { isletOpening, namedSpecialties } from "@/lib/islet-specialties";
+import type { IsletZones } from "@/lib/islets";
+import { NPC_PLACES, npcPlace, type NpcPlace } from "@/lib/npc-roles";
 import { tagName, tagSlug, type TagDictionary } from "@/lib/tags";
 import type { CardPrice, ItemFact } from "@/lib/item-cards";
 import type { ShortSource } from "@/lib/source-names";
 import type { StockSummary } from "@/lib/shop-stock";
+import { unbroken } from "@/lib/size-text";
 import type { ToolSkinGroups } from "@/lib/tool-skins";
 import {
   OMNIDEX_CATEGORIES,
@@ -127,6 +130,7 @@ export type BrowseMessageKey =
   | "shopStock.itemCount"
   | "shopStock.priceRange"
   | "shopStock.singlePrice"
+  | `npcPlace.${NpcPlace}`
   | "nav.starsea-call";
 export type Translator = (key: BrowseMessageKey, values?: Record<string, string | number>) => string;
 
@@ -144,6 +148,8 @@ export interface BrowseContext {
   toolSkins?: ToolSkinGroups;
   itemFacts?: ReadonlyMap<string, ItemFact>;
   meetLocale?: Locale;
+  npcRole?: (npc: Neighbor) => string;
+  isletZones?: IsletZones;
 }
 
 export interface FacetDef<E> {
@@ -158,6 +164,11 @@ export interface FieldDef<E> {
   key: string;
   label: BrowseLabelKey;
   value: (entity: E, ctx: BrowseContext) => BrowseValue;
+}
+
+export interface GroupDef<E> {
+  options: (ctx: BrowseContext) => BrowseOption[];
+  value: (entity: E, ctx: BrowseContext) => string;
 }
 
 export interface DirectoryDef<E extends Entity> {
@@ -178,6 +189,7 @@ export interface DirectoryDef<E extends Entity> {
   scene?: (entity: E) => ScenePicture | undefined;
   pieceIds?: (entity: E) => string[];
   bar?: (ctx: BrowseContext) => BrowseBar;
+  groups?: GroupDef<E>;
   defaultSort?: { key: string; field: string; label?: BrowseLabelKey };
   numbered?: boolean;
   keywords?: (entity: E, ctx: BrowseContext) => string[];
@@ -343,17 +355,42 @@ const neighbors: DirectoryDef<Neighbor> = {
   keywords: (n, ctx) => (n.galaxy?.value ? [ctx.t(`galaxy.${n.galaxy.value}`)] : []),
 };
 
+function rankedBy<E extends Entity>(groups: GroupDef<E>): (entity: E, ctx: BrowseContext) => number {
+  return (entity, ctx) => {
+    const options = groups.options(ctx);
+    const at = options.findIndex((option) => option.value === groups.value(entity, ctx));
+    return (at < 0 ? options.length : at) * GROUP_SPAN + entity.catalogNo;
+  };
+}
+
+const GROUP_SPAN = 100_000;
 const NPC_FIELDS = new Set(["pronouns", "birthday"]);
+const npcGroups: GroupDef<Neighbor> = {
+  options: (ctx) => NPC_PLACES.map((place) => ({ value: place, label: ctx.t(`npcPlace.${place}`) })),
+  value: npcPlace,
+};
 
 const npcs: DirectoryDef<Neighbor> = {
   segment: "npcs",
   facets: [],
-  fields: neighbors.fields.filter((field) => NPC_FIELDS.has(field.key)),
-  sortValues: neighbors.sortValues,
+  fields: [
+    {
+      key: "role",
+      label: "role",
+      value: (npc, ctx) => {
+        const role = ctx.npcRole?.(npc) ?? "";
+        return role ? text(role) : NONE;
+      },
+    },
+    ...neighbors.fields.filter((field) => NPC_FIELDS.has(field.key)),
+  ],
+  sortValues: { ...neighbors.sortValues, place: rankedBy(npcGroups) },
+  defaultSort: { key: "catalog", field: "place" },
+  groups: npcGroups,
   sorts: neighbors.sorts,
-  plate: [{ left: ["birthday"] }],
+  plate: [{ left: ["role"], wrap: true }],
   preview: { tags: ["pronouns"], facts: ["birthday"] },
-  columns: [{ field: "pronouns" }, { field: "birthday", sortField: "birthday" }],
+  columns: [{ field: "role", stack: true }, { field: "pronouns", stack: true }, { field: "birthday", sortField: "birthday" }],
   keywords: () => [],
 };
 
@@ -700,7 +737,7 @@ const furniture: DirectoryDef<Furniture> = {
     {
       key: "size",
       label: "size",
-      value: (f) => (f.size.value === null ? NONE : text(`${f.size.value.w} × ${f.size.value.h}`)),
+      value: (f) => (f.size.value === null ? NONE : text(unbroken(`${f.size.value.w} × ${f.size.value.h}`))),
     },
     { key: "price", label: "sellPrice", value: (f, ctx) => priceField(f.sellPrice, ctx) },
     {
@@ -1297,8 +1334,20 @@ function isletOpeningText(islet: Islet, ctx: BrowseContext): string {
     : localize(islet.unlock.value, ctx.locale);
 }
 
+function isletZoneText(islet: Islet, ctx: BrowseContext): BrowseValue {
+  const zone = localize(ctx.isletZones?.zoneOf(islet), ctx.locale);
+  return zone ? text(zone) : NONE;
+}
+
+const isletGroups: GroupDef<Islet> = {
+  options: (ctx) => ctx.isletZones?.zones.map(({ id, title }) => ({ value: id, label: localize(title, ctx.locale) })) ?? [],
+  value: (islet, ctx) => ctx.isletZones?.groupOf(islet) ?? "",
+};
+
 const islets: DirectoryDef<Islet> = {
   segment: "islets",
+  groups: isletGroups,
+  defaultSort: { key: "catalog", field: "zone" },
   facets: [
     {
       key: "type",
@@ -1325,6 +1374,12 @@ const islets: DirectoryDef<Islet> = {
       label: "galaxy",
       value: (islet, ctx) => (islet.galaxy ? tags(ctx.t(`galaxy.${islet.galaxy}`)) : NONE),
     },
+    { key: "zone", label: "zone", value: isletZoneText },
+    {
+      key: "encounterZone",
+      label: "zone",
+      value: (islet, ctx) => (islet.type === "encounter" ? isletZoneText(islet, ctx) : NONE),
+    },
     { key: "unlock", label: "unlock", value: (islet, ctx) => localizedField(islet.unlock, ctx) },
     {
       key: "highlight",
@@ -1350,11 +1405,13 @@ const islets: DirectoryDef<Islet> = {
   ],
   sortValues: {
     critters: (islet) => islet.creatures.length,
+    zone: rankedBy(isletGroups),
   },
   sorts: [{ key: "critters", label: "sortCritters", field: "critters", dir: "desc" }],
-  plate: [{ left: ["highlight"], wrap: true }, { left: ["opens"] }],
-  preview: { tags: ["type", "galaxy"], facts: ["critters", "unlock"] },
+  plate: [{ left: ["highlight"], wrap: true }, { left: ["encounterZone"], wrap: true }, { left: ["opens"] }],
+  preview: { tags: ["type", "galaxy"], facts: ["zone", "critters", "unlock"] },
   columns: [
+    { field: "zone", stack: true },
     { field: "type", stack: true },
     { field: "galaxy", stack: true, nowrap: true },
     { field: "unlock", stack: true },
@@ -1426,6 +1483,7 @@ export function buildBrowseData<E extends Entity>(
     const sort: BrowseItem["sort"] = { catalog: entity.catalogNo, name };
     const hours = def.hours?.(entity) ?? null;
     const scene = def.scene?.(entity);
+    const tab = def.groups?.value(entity, ctx);
     for (const [field, read] of Object.entries(def.sortValues)) sort[field] = read(entity, ctx);
     return {
       id: entity.id,
@@ -1440,6 +1498,7 @@ export function buildBrowseData<E extends Entity>(
       ...(hours ? { hours } : {}),
       ...(def.variant?.(entity, ctx) ? { variant: true } : {}),
       ...(scene ? { scene } : {}),
+      ...(tab ? { tab } : {}),
       ...(def.pieceIds ? { pieceIds: def.pieceIds(entity) } : {}),
       search: normalize(
         [...Object.values(entity.name), description, ...(def.keywords?.(entity, ctx) ?? [])].join(" "),
@@ -1450,6 +1509,7 @@ export function buildBrowseData<E extends Entity>(
     };
   });
 
+  const groups = def.groups?.options(ctx) ?? [];
   const facets = def.facets
     .map((facet) => {
       const used = new Set(items.flatMap((item) => item.facets[facet.key] ?? []));
@@ -1488,6 +1548,7 @@ export function buildBrowseData<E extends Entity>(
     columns: def.columns,
     ...(def.stops ? { stops: def.stops } : {}),
     ...(def.bar ? { bar: def.bar(ctx) } : {}),
+    ...(groups.length > 0 && items.every((item) => item.tab) ? { groups } : {}),
     ...(def.numbered ? { numbered: true } : {}),
     ...(items.some((item) => item.hours) ? { hourFilter: true } : {}),
   };

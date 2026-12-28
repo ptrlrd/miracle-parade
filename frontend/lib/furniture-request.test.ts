@@ -21,6 +21,7 @@ const sketch = (id: string, no: number, more: Partial<FurnitureSketch> = {}): Fu
   materials: [FIBER],
   way: { type: "craft" },
   source: null,
+  details: null,
   set: null,
   ...more,
 });

@@ -1,6 +1,7 @@
 import re
 from functools import lru_cache
 from typing import Any, NamedTuple
+from urllib.parse import urlsplit
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -11,6 +12,7 @@ EVERYBODY = frozenset({"*", "all"})
 LONGEST_GAP_SECONDS = 3600
 DISCORD_ID = re.compile(r"[0-9]{17,20}")
 BLANKS_AND_QUOTES = " \t\r\n\"'"
+THIS_COMPUTER = frozenset({"localhost", "127.0.0.1", "::1"})
 
 
 class HoyolabAccess(NamedTuple):
@@ -52,6 +54,9 @@ class Settings(BaseSettings):
     uid_import_user_agent: str = "MiracleParade/1.0 (+https://miracleparade.com)"
     uid_import_timeout: float = 6.0
     studio_manifest_url: str = "https://cdn.miracleparade.com/icons/models/c/manifest.json"
+
+    gg_api_key: SecretStr = Field(SecretStr(""), validation_alias="GG_API_KEY")
+    glenns_goods_url: str = "https://glennsgoods.com"
 
     hoyolab_enabled: bool = False
     hoyolab_allowed_discord_ids: str = ""
@@ -153,6 +158,19 @@ class Settings(BaseSettings):
                 "MP_HOYOLAB_REQUEST_GAP_MAX_SECONDS is below MP_HOYOLAB_REQUEST_GAP_MIN_SECONDS"
             )
 
+    def check_partner_address(self) -> None:
+        problem = "MP_GLENNS_GOODS_URL must be an https address with a host and nothing else"
+        try:
+            address = urlsplit(self.glenns_goods_url)
+            host, _port = address.hostname, address.port
+        except ValueError:
+            raise RuntimeError(problem) from None
+        local = host in THIS_COMPUTER and self.environment != "production"
+        secure = address.scheme == "https" or (address.scheme == "http" and local)
+        extras = address.path.strip("/") or address.query or address.fragment
+        if not host or not secure or "@" in address.netloc or extras:
+            raise RuntimeError(problem)
+
     @property
     def hoyolab_private_key_list(self) -> list[str]:
         keys = self.hoyolab_private_keys.get_secret_value()
@@ -162,6 +180,7 @@ class Settings(BaseSettings):
         if self.environment != "development" and self.hoyolab_private_key_list:
             raise RuntimeError("MP_HOYOLAB_PRIVATE_KEYS belongs to the HoYoLAB worker only")
         self.check_hoyolab()
+        self.check_partner_address()
         if self.environment != "production":
             return
         problems = []

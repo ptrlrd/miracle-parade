@@ -8,7 +8,7 @@ export function SeedLine({ t, name, source }: { t: FlowerWords; name: string; so
   if (source === "shop") return <p>{t("soldAsSeed", { name })}</p>;
   if (!isChest(source)) return <p>{t("seedUnknown", { name })}</p>;
   return (
-    <p>
+    <p className="prose-links">
       {t.rich("seedFromChest", {
         name,
         chest: () => (

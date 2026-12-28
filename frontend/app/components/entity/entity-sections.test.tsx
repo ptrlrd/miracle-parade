@@ -286,7 +286,7 @@ describe("sections of an entry page", () => {
     const facts = all.find((node) => kindOf(node) === "FactStrip")?.props.facts as unknown as { label: string; value: ReactNode }[];
     expect(facts.map((fact) => [fact.label, text(fact.value)])).toEqual([
       ["How to get", "2 pieces: Giftarium"],
-      ["To dress a Neighbor", "1,070 Neighbor Outfit Token for 1 of the 2 pieces at Neighbor Wardrobe"],
+      ["To dress a Neighbor", "1,070 Neighbor Outfit Tokens for 1 of the 2 pieces at the Neighbor Wardrobe"],
     ]);
   });
 
@@ -575,7 +575,7 @@ describe("sections of an entry page", () => {
     world.mentions = [wardrobe];
     const { lead } = await page({ ...dress, extra: [row("Obtained from", "Loomix Mart")] });
     expect(lead).toContain(
-      "How to get: Loomix Mart. For your Neighbors, it's sold at Neighbor Wardrobe for 1,070 Neighbor Outfit Token (up to 10 per purchase).",
+      "How to get: Loomix Mart. For your Neighbors, it's sold at the Neighbor Wardrobe for 1,070 Neighbor Outfit Tokens (up to 10 per purchase).",
     );
     expect(lead).not.toContain("Sold at Neighbor Wardrobe");
   });
@@ -583,7 +583,7 @@ describe("sections of an entry page", () => {
   it("keeps the player's shop first and does not repeat it as a plain source", async () => {
     world.mentions = [wardrobe, shelf("glenn-tops", "Glenn's Goods: Tops and dresses", 900, "Dough")];
     const { lead } = await page({ ...dress, extra: [row("Obtained from", "Glenn's Goods")] });
-    expect(lead).toMatch(/Sold at Glenn's Goods for 900 Dough.*\. For your Neighbors, it's sold at Neighbor Wardrobe/);
+    expect(lead).toMatch(/Sold at Glenn's Goods for 900 Dough.*\. For your Neighbors, it's sold at the Neighbor Wardrobe/);
     expect(lead).not.toContain("How to get");
   });
 

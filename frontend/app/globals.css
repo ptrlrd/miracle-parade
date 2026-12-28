@@ -980,6 +980,20 @@ body {
   }
 }
 
+@utility tap-flat {
+  @media (max-width: 39.99rem) {
+    margin-block: calc((1lh - 2.75rem) / 2);
+  }
+}
+
+@utility prose-links {
+  & a:not(.inline-flex) {
+    display: inline;
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
 @utility link {
   color: var(--c-link);
   font-weight: 700;

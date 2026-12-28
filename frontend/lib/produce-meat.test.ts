@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import eng from "../messages/eng.json";
 import {
+  APPLE,
   BEET,
   ENTITIES,
   dish,
@@ -8,10 +9,17 @@ import {
   COD,
   CRAB,
   EGG,
+  critter,
+  forage,
   MEAT,
   MILK,
   RARE_BEET,
+  OATS,
   RARE_CARP,
+  ROSE,
+  SHRIMP,
+  STONE,
+  WOOD,
   STAR_CARP,
   URCHIN,
   WHEAT,
@@ -27,7 +35,7 @@ import {
   slotLabel,
   type SlotLabelTable,
 } from "./produce-meat";
-import { buildRecipeFinder, matchRecipe } from "./recipe-finder";
+import { buildRecipeFinder, covers, findRecipes, matchRecipe } from "./recipe-finder";
 
 const finder = buildFixtureFinder();
 const byName = (name: string) => finder.recipes.find((each) => each.name === name)!;
@@ -42,7 +50,7 @@ describe("the Produce/Meat slot", () => {
     expect(byName("Carapulcra").needs.some(isProduceMeatNeed)).toBe(false);
   });
 
-  it("accepts produce and the meat half, and nothing like grains or flowers", () => {
+  it("accepts every kind of produce, seafood and the rest of the meat half, and nothing you cannot cook", () => {
     const need = byName("Homestyle Medley").needs[0];
     const accepted = (key: string) => matchRecipe(
       { ...byName("Homestyle Medley"), needs: [{ ...need, qty: 1 }] },
@@ -50,7 +58,8 @@ describe("the Produce/Meat slot", () => {
       info,
     ).missing.length === 0;
     for (const each of [BEET, MEAT, MILK, EGG, CARP, COD, URCHIN]) expect(accepted(each.id)).toBe(true);
-    for (const each of [WHEAT, CRAB]) expect(accepted(each.id)).toBe(false);
+    for (const each of [WHEAT, OATS, APPLE, ROSE, CRAB, SHRIMP]) expect(accepted(each.id)).toBe(true);
+    for (const each of [WOOD, STONE]) expect(accepted(each.id)).toBe(false);
   });
 
   it("fills a rare slot only with rare items and a stellar slot only with stellar ones", () => {
@@ -61,6 +70,17 @@ describe("the Produce/Meat slot", () => {
     expect(ready("Dreamy Medley", [STAR_CARP.id, MEAT.id])).toBe(true);
   });
 
+  it("changes what fits only for the dishes with an open slot", () => {
+    const fitting = (name: string) =>
+      ENTITIES.filter((each) => byName(name).needs.some((need) => covers(need, each.id, info))).map((each) => each.name.eng);
+    const cookable = ENTITIES.filter((each) => each !== WOOD && each !== STONE && each.name.eng !== "Cheese").map((each) => each.name.eng);
+    expect(fitting("Homestyle Medley")).toEqual(cookable);
+    expect(fitting("Fish Pie")).toEqual(["Wheat", "Oats", "Carp", "Koi", "Rainbow Koi", "Trout"]);
+    expect(fitting("Shell Platter")).toEqual(["Prawn", "Crab", "Urchin"]);
+    expect(fitting("Flower Tart")).toEqual(["Milk", "Rose", "Apple"]);
+    expect(fitting("Milk Toast")).toEqual(["Milk", "Tomato"]);
+  });
+
   it("lets Carapulcra take a rare item of the meat half but not produce", () => {
     expect(ready("Carapulcra", [RARE_CARP.id, WHEAT.id])).toBe(true);
     expect(ready("Carapulcra", [CARP.id, WHEAT.id])).toBe(false);
@@ -69,11 +89,68 @@ describe("the Produce/Meat slot", () => {
   });
 
   it("maps slot names to class keys with the grade", () => {
-    expect(produceMeatKeys("Meat Dish")).toEqual(["class:meat", "class:egg", "class:milk", "class:fish", "class:sea urchin"]);
+    expect(produceMeatKeys("Meat Dish")).toEqual(["class:meat", "class:egg", "class:milk", "class:fish", "class:seafood"]);
     expect(produceMeatKeys("Vegetable Meat Dish (Rare)")).toContain("class:vegetable#2");
+    for (const each of ["fruit", "grain", "mushroom", "flower"]) {
+      expect(produceMeatKeys("Vegetable Meat Dish")).toContain(`class:${each}`);
+      expect(produceMeatKeys("Meat Dish")).not.toContain(`class:${each}`);
+    }
     expect(produceMeatKeys("Meat Dish (Stellar)")).not.toContain("class:vegetable#3");
     expect(produceMeatKeys("Vegetable")).toEqual([]);
     expect(produceMeatKeys("Tomato")).toEqual([]);
+  });
+});
+
+describe("open slots follow the station the dish is cooked at", () => {
+  const MUSHROOM = forage("30", "Enoki Mushroom", ["Mushroom"]);
+  const RARE_ROSE = forage("31", "Violet Rose", ["Flower"], 2);
+  const CLAM = critter("32", "Clam", "Shellfish");
+  const RARE_CLAM = critter("33", "Purple Clam", "Shellfish", 2);
+  const every = [...ENTITIES, MUSHROOM, RARE_ROSE, CLAM, RARE_CLAM];
+  const SLOTS = { Homestyle: "Vegetable / Meat Dish", Rare: "Vegetable Meat Dish (Rare)", Dreamy: "Vegetable Meat Dish (Stellar)" };
+  const at = (cookware: string, name: string, slot: string) => ({
+    ...dish(`${cookware}-${name}`, `${name} ${cookware}`, `${slot} + Vegetable / Meat Dish`),
+    extra: [
+      { label: { eng: "Ingredients" }, value: { eng: `${slot} + Vegetable / Meat Dish` } },
+      { label: { eng: "Cooked in" }, value: { eng: cookware } },
+    ],
+  });
+  const stations = buildRecipeFinder({
+    recipes: ["Blender", "Cooking Pot", "Oven · from Chef Level 4"].flatMap((cookware) =>
+      Object.entries(SLOTS).map(([name, slot]) => at(cookware, name, slot)),
+    ),
+    entities: every,
+    cooking: null,
+    locale: "eng",
+  });
+  const groups = new Map(stations.ingredients.map((item) => [item.key, item]));
+  const offered = (...held: { id: string }[]) =>
+    findRecipes(stations.recipes, {
+      mode: "cooking",
+      held: Object.fromEntries(held.map((each) => [each.id, 1])),
+      chef: null,
+      sort: "name",
+      groups,
+    }).ready.map((each) => each.recipe.name);
+
+  it("leaves meat, fish, mushrooms, flowers and other seafood out of the Blender", () => {
+    for (const each of [MEAT, CARP, COD, MUSHROOM, ROSE, SHRIMP, CRAB, URCHIN]) {
+      expect(offered(each, BEET), each.name.eng).toEqual(["Homestyle Cooking Pot", "Homestyle Oven · from Chef Level 4"]);
+      expect(offered(each, RARE_BEET).filter((name) => name.endsWith("Blender")), each.name.eng).toEqual([]);
+    }
+  });
+
+  it("blends what the dish page names", () => {
+    for (const each of [WHEAT, APPLE, CLAM, EGG, MILK]) {
+      expect(offered(each, BEET), each.name.eng).toContain("Homestyle Blender");
+      expect(offered(each, RARE_BEET), each.name.eng).toContain("Rare Blender");
+    }
+    expect(offered(RARE_CLAM, BEET)).not.toContain("Rare Blender");
+  });
+
+  it("takes crops, fish and shore creatures for a rare slot elsewhere, but no rare flower", () => {
+    for (const each of [RARE_BEET, RARE_CARP, RARE_CLAM]) expect(offered(each, BEET), each.name.eng).toContain("Rare Cooking Pot");
+    expect(offered(RARE_ROSE, BEET)).toEqual(["Homestyle Cooking Pot", "Homestyle Oven · from Chef Level 4"]);
   });
 });
 

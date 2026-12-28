@@ -384,6 +384,7 @@ class Catalog:
     singles: dict[str, dict[str, Any]]
     ranges: dict[str, dict[str, Any]]
     anything: list[dict[str, Any]]
+    naming: dict[str, list[tuple[int | None, str]]]
 
 
 _listed: tuple[tuple[Any, ...], Catalog] | None = None
@@ -398,6 +399,16 @@ def _slotted(
     own = slots(payload)
     fitting = catalog_fitting.get(payload["id"], [])
     return [(slot, slot_fits(slot, own, fitting, singles, anything)) for slot in own]
+
+
+def _naming(every: list[dict[str, Any]]) -> dict[str, list[tuple[int | None, str]]]:
+    found: dict[str, list[tuple[int | None, str]]] = {}
+    for dish in every:
+        for slot in slots(dish):
+            for option in slot["options"]:
+                wanted = RARITY_OF.get(slot["grade"] or "")
+                found.setdefault(_plain(option), []).append((wanted, dish["id"]))
+    return found
 
 
 def _gather(session: Session) -> Catalog:
@@ -432,6 +443,7 @@ def _gather(session: Session) -> Catalog:
             dish["id"]: price_range(_slotted(fitting, singles, dish, anything)) for dish in every
         },
         anything=anything,
+        naming=_naming(every),
     )
 
 
@@ -491,15 +503,27 @@ def seafood_dishes(session: Session) -> list[dict[str, Any]]:
     ]
 
 
-def with_derived_cooks(session: Session, payload: dict[str, Any]) -> dict[str, Any]:
-    if payload.get("kind") != "critter":
-        return payload
+def _dishes_naming(session: Session, payload: dict[str, Any]) -> list[dict[str, Any]]:
+    grade = payload.get("cookingGrade")
+    return [
+        {"kind": "recipe", "id": dish_id}
+        for wanted, dish_id in catalog(session).naming.get(_plain(_english(payload)), [])
+        if wanted is None or wanted == grade
+    ]
+
+
+def _derived_cooks(session: Session, payload: dict[str, Any]) -> list[dict[str, Any]]:
+    if payload.get("kind") in INGREDIENT_KINDS:
+        return _dishes_naming(session, payload)
     name = _plain((payload.get("creatureClass") or {}).get(DEFAULT_LOCALE, ""))
-    if name not in SEAFOOD_CLASSES:
-        return payload
+    return seafood_dishes(session) if name in SEAFOOD_CLASSES else []
+
+
+def with_derived_cooks(session: Session, payload: dict[str, Any]) -> dict[str, Any]:
     own = payload.get("cooksInto") or []
     known = {each.get("id") for each in own if isinstance(each, dict)}
-    more = [ref for ref in seafood_dishes(session) if ref["id"] not in known]
+    derived = {ref["id"]: ref for ref in _derived_cooks(session, payload)}
+    more = [ref for key, ref in derived.items() if key not in known]
     return {**payload, "cooksInto": [*own, *more]} if more else payload
 
 

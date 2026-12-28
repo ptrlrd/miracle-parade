@@ -8,11 +8,13 @@ const PARTS = [
   "fahrt", "reise", "stern", "garten", "baum", "blume", "tisch", "stuhl", "lampe", "ofen", "bett", "schrank",
   "regal", "teppich", "spiegel", "kuchen", "suppe", "salat", "tier", "vogel", "käfer", "falter", "pilz", "beere",
   "wurzel", "blatt", "holz", "erz", "sammel", "fänger", "meister", "stufe", "preis", "daten", "rechner",
-  "planet", "nachbar", "geschenk", "freund", "herstellung", "verkauf", "wachstum", "dauer", "küsten", "lebewesen",
+  "planet", "nachbar", "münze", "geschenk", "freund", "herstellung", "verkauf", "wachstum", "dauer", "küsten", "lebewesen",
   "gegenstand", "dekoration", "einrichtung", "navigation", "ansicht", "änderung", "tabelle", "belohnung",
   "geschichte", "vorliebe", "fortschritt", "bereich", "zeitraum", "schalter", "reihenfolge", "adresse", "status",
   "keit", "heit", "ung", "lich", "isch", "chen", "lein",
 ];
+
+const UNBROKEN = /kleidungs?/g;
 
 function joints(word: string): number[] {
   const lower = word.toLowerCase();
@@ -25,6 +27,11 @@ function joints(word: string): number[] {
       }
       from = lower.indexOf(part, from + 1);
     }
+  }
+  for (const match of lower.matchAll(UNBROKEN)) {
+    const end = match.index + match[0].length;
+    for (let cut = match.index + 1; cut < end; cut += 1) at.delete(cut);
+    if (end >= MIN_SIDE && word.length - end >= MIN_SIDE) at.add(end);
   }
   return [...at].sort((a, b) => a - b);
 }

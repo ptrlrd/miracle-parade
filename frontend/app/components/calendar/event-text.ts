@@ -3,9 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { timeLeft } from "@/lib/event-clock";
-import { lastMoment, type GameEvent, type GameEventPhase } from "@/lib/game-events";
-
-export const GAME_ZONE = "Asia/Singapore";
+import { GAME_ZONE, lastMoment, type GameEvent, type GameEventPhase } from "@/lib/game-events";
 
 export function useEventText(lang: string, now: number) {
   const t = useTranslations("events");

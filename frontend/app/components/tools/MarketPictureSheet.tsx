@@ -48,6 +48,7 @@ export function MarketPictureSheet({
   onRemove,
   removing,
   share,
+  onBack,
   onClose,
 }: {
   catalog: MarketCatalog;
@@ -60,10 +61,12 @@ export function MarketPictureSheet({
   onRemove: (() => Promise<string | null>) | null;
   removing: boolean;
   share: ReactNode;
+  onBack: (() => void) | null;
   onClose: () => void;
 }) {
   const t = useTranslations("marketBoard.share");
   const p = useTranslations("marketBoard.picture");
+  const f = useTranslations("marketBoard.form");
   const fb = useTranslations("friendBoard");
   const serverName = useTranslations("server.names");
   const uid = useId();
@@ -371,8 +374,8 @@ export function MarketPictureSheet({
         <footer className="flex flex-none flex-col gap-2 border-t border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-panel sm:px-5 sm:pb-5">
           {problem && <Notice tone="error">{problem}</Notice>}
           <div className="flex items-center gap-2">
-            <Button variant="secondary" disabled={busy} onClick={onClose} className="min-h-12">
-              {t("cancel")}
+            <Button variant="secondary" disabled={busy} onClick={onBack ?? onClose} className="min-h-12">
+              {onBack ? f("back") : t("cancel")}
             </Button>
             <Button
               type="submit"

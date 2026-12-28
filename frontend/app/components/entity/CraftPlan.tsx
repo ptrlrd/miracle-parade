@@ -73,7 +73,7 @@ export function CraftPlan({
               <span className="min-w-0 font-semibold">{row.name}</span>
               <span className="font-extrabold tabular-nums">×{format.number(row.qty * count)}</span>
             </div>
-            {row.from && <p className="tap-links pb-1 text-small text-muted">{row.from}</p>}
+            {row.from && <p className="prose-links pb-1 text-small text-muted">{row.from}</p>}
           </li>
         ))}
       </ul>

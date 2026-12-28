@@ -4297,8 +4297,6 @@
     "ingredientsTitle": "재료",
     "needsGrade": "이 칸에는 {grade} 품질이 필요합니다.",
     "unknownSlot": "{name}에 해당하는 것은 아직 위키에 없습니다.",
-    "takesProduceMeat": "채소는 물론 고기, 달걀, 우유, 물고기, 성게도 쓸 수 있습니다.",
-    "takesMeat": "고기, 달걀, 우유, 물고기, 성게를 쓸 수 있습니다.",
     "takesGrade": "식재료는 {grade} 품질이어야 합니다.",
     "seeAll": "{count}개 모두 보기",
     "relatedTitle": "비슷한 요리",

@@ -23,6 +23,7 @@ vi.mock("@/lib/api", () => ({
   resolveRefs: async (refs: { id: string }[]) => refs.flatMap((ref) => site.entities.get(ref.id) ?? []),
   resolveRefsInOrder: async () => [],
   getBacklinks: async () => site.backlinks,
+  listEntities: async (kind: string) => [...site.entities.values()].filter((each) => (each as { kind: string }).kind === kind),
 }));
 vi.mock("@/lib/data-tables", () => ({
   getDataTable: async (key: string) => site.tables[key] ?? null,
@@ -161,7 +162,7 @@ describe("tree, wood and crop descriptions", () => {
 
   it("falls back to the plain sentence with nothing to go on", async () => {
     expect(await describeEntry(make("forage", "Pure Snowflake"))).toBe(
-      "Pure Snowflake is a forageable for your Omni-Gallery.",
+      "Pure Snowflake is something you can collect.",
     );
   });
 });

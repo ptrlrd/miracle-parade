@@ -4297,8 +4297,6 @@
     "ingredientsTitle": "Nguyên liệu",
     "needsGrade": "Ô này cần chất lượng {grade}.",
     "unknownSlot": "Wiki chưa liệt kê những gì được tính là {name}.",
-    "takesProduceMeat": "Ở đây dùng được rau củ, và cả thịt, trứng, sữa, cá hoặc nhím biển.",
-    "takesMeat": "Ở đây dùng được thịt, trứng, sữa, cá hoặc nhím biển.",
     "takesGrade": "Nguyên liệu phải có chất lượng {grade}.",
     "seeAll": "Xem tất cả {count}",
     "relatedTitle": "Món tương tự",

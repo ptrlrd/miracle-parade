@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import type { GameServer } from "@/lib/daily-reset";
 import { localize } from "@/lib/localize";
-import { MARKET_PATH, MARKET_SHARE_HREF, cropArt, marketItemHref, type MarketItemView } from "@/lib/market-board";
+import { MARKET_PATH, MARKET_SHARE_HREF, cropArt, headlinePrice, marketItemHref, type MarketItemView } from "@/lib/market-board";
 import type { EntityKind, Localized } from "@/types/game-data";
 import type { MarketToday as MarketState } from "./market-data";
 
@@ -76,11 +76,12 @@ export default function MarketToday({ market }: { market: MarketState }) {
 
   const money = (amount: number) =>
     pt("amount", { amount: format.number(amount), currency: pt("dough") });
+  const headlineNote = (price: number | null) => (price === null ? "" : money(price));
   const crops: Row[] = (data?.crops ?? []).slice(0, ROWS).map((entry) => ({
     id: entry.id,
     name: entry.name,
     art: cropArt(entry),
-    note: money(entry.best),
+    note: headlineNote(headlinePrice(entry)),
   }));
   const goods: Row[] = (data?.shop ?? []).slice(0, ROWS).map((entry) => ({
     id: entry.id,

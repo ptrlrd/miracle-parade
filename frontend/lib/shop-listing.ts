@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/locales";
 import type { DataCell, DataItem, DataMention, DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
+import { counted } from "@/lib/plural";
 import type { Localized } from "@/types/game-data";
 
 export const SHOP_TABLE = "shops";
@@ -8,6 +9,11 @@ export const DOUGH = "Dough";
 const SHOP_NAME_END = /[:：]/;
 const TEMPORARY_SECTION = /offer|event/;
 const NEIGHBOR_SECTION = /^wardrobe(?:-|$)/;
+
+export function countedIn(currency: Localized | undefined, locale: Locale): string {
+  const shown = localize(currency, locale);
+  return locale === "eng" ? counted(shown) : shown;
+}
 
 export function sellsForNeighbors(sectionId: string): boolean {
   return NEIGHBOR_SECTION.test(sectionId);
@@ -50,7 +56,7 @@ function listingFor(
   const price = unitPrice(row, entityId);
   if (price === null || !isLocalized(row.currency)) return null;
   const shop = localize(sectionTitle, locale).split(SHOP_NAME_END)[0].trim();
-  const currency = localize(row.currency, locale);
+  const currency = countedIn(row.currency, locale);
   if (!shop || !currency) return null;
   return {
     shop,

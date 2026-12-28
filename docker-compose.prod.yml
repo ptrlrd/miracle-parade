@@ -76,6 +76,7 @@ services:
       MPU_R2_SECRET_ACCESS: ${MPU_R2_SECRET_ACCESS:-}
       MP_UID_IMPORT_ENABLED: ${MP_UID_IMPORT_ENABLED:-true}
       MP_UID_IMPORT_ANONYMOUS_ENABLED: ${MP_UID_IMPORT_ANONYMOUS_ENABLED:-true}
+      GG_API_KEY: ${GG_API_KEY:-}
       <<: *hoyolab
       MPU_R2_BUCKET: ${MPU_R2_BUCKET:-}
       MPU_R2_PUBLIC_KEY: ${MPU_R2_PUBLIC_KEY:-}
@@ -167,6 +168,23 @@ services:
       MP_VAPID_PUBLIC_KEY: ${MP_VAPID_PUBLIC_KEY:-}
       MP_VAPID_PRIVATE_KEY: ${MP_VAPID_PRIVATE_KEY:-}
     command: sh -c "while true; do python -m app.cli reset-push || sleep 60; done"
+    depends_on:
+      backend:
+        condition: service_healthy
+    logging: *logging
+
+  planet-scans:
+    image: ptrlrd/miracle-parade:backend-latest
+    container_name: miracleparade-planet-scans
+    restart: unless-stopped
+    init: true
+    environment:
+      MP_ENVIRONMENT: production
+      MP_COOKIE_SECURE: "true"
+      MP_DATABASE_URL: postgresql+psycopg://mp:${MP_DB_PASSWORD}@db:5432/miracleparade
+      MP_SECRET_KEY: ${MP_SECRET_KEY}
+      GG_API_KEY: ${GG_API_KEY:-}
+    command: sh -c "while true; do python -m app.cli planet-scans || true; sleep 60; done"
     depends_on:
       backend:
         condition: service_healthy

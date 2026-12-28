@@ -19,6 +19,7 @@ import {
   cropPriceFits,
   goodKinds,
   goodPriceCeiling,
+  headlinePrice,
   meterPosition,
   planetStepError,
   sortGoods,
@@ -307,6 +308,16 @@ describe("a listing draft", () => {
     expect(refusal({ prices: { "tomato": "49" } })).toBe("priceRange");
     expect(refusal({ prices: {}, goods: [] })).toBe("empty");
     expect(refusal({ prices: { "crop.tomato": "20" }, goods: [] })).toBe("empty");
+  });
+
+  it("takes a price outside the usual range only when the listing already holds it", () => {
+    const draft = { ...DRAFT, prices: { wheat: "25" } };
+    const held = [{ id: "wheat", price: 25 }];
+    expect(checkMarketDraft(draft, CATALOG, [], null, held).ok).toBe(true);
+    expect(checkMarketDraft(draft, CATALOG, [], null, [{ id: "wheat", price: 26 }])).toMatchObject({
+      error: "priceRange",
+    });
+    expect(checkMarketDraft(draft, CATALOG, [], null, [{ id: "tomato", price: 25 }]).ok).toBe(false);
   });
 
   it("names the crop whose price is wrong", () => {
@@ -784,5 +795,13 @@ describe("keptDeviceToken", () => {
 
   it("takes a newly issued key", () => {
     expect(keptDeviceToken("", "fresh")).toBe("fresh");
+  });
+});
+
+describe("headlinePrice", () => {
+  it("shows an unranked price when no price is in the usual range", () => {
+    expect(headlinePrice({ best: 30, offers: [{ price: 30 }, { price: 140 }] })).toBe(30);
+    expect(headlinePrice({ best: null, offers: [{ price: 4 }] })).toBe(4);
+    expect(headlinePrice({ best: null, offers: [] })).toBeNull();
   });
 });

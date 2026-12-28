@@ -49,7 +49,7 @@ describe("shop sentence in page summaries", () => {
       },
     ];
     expect(shopSentence(mentions as never, "Sold at", "eng", number)).toBe(
-      "Sold at: Loomix Mart Daily New (300 Footprint)",
+      "Sold at: Loomix Mart Daily New (300 Footprints)",
     );
   });
 

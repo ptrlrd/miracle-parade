@@ -163,7 +163,7 @@ describe("what is known about each piece", () => {
   it("prefers the regular price over a temporary offer and keeps currencies apart", () => {
     expect(facts.pieces[CUP.id].shops).toEqual([
       { shop: "Glenn's Goods", href: "/shops/glenns-goods", price: 120, currency: "Dough" },
-      { shop: "Loomix Mart", href: "/shops/loomix-mart", price: 400, currency: "Footprint" },
+      { shop: "Loomix Mart", href: "/shops/loomix-mart", price: 400, currency: "Footprints" },
     ]);
   });
 
@@ -175,7 +175,7 @@ describe("what is known about each piece", () => {
   });
 
   it("takes a priced shop source when the shop tables do not list the piece", () => {
-    expect(facts.pieces[ROCKET.id].shops).toEqual([{ shop: "Rocket Stand", price: 5, currency: "Star" }]);
+    expect(facts.pieces[ROCKET.id].shops).toEqual([{ shop: "Rocket Stand", price: 5, currency: "Stars" }]);
   });
 
   it("uses the Obtained from row without sources, and the growing rows for plants", () => {
@@ -237,7 +237,7 @@ describe("the order of a checklist", () => {
     );
     expect(arranged.buy.map((group) => [group.shop, group.totals])).toEqual([
       ["Glenn's Goods", [{ currency: "Dough", amount: 120 * 2 + 68 }]],
-      ["Prize Kiosk", [{ currency: "Bazaar Jelly", amount: 1600 }]],
+      ["Prize Kiosk", [{ currency: "Bazaar Jellies", amount: 1600 }]],
     ]);
   });
 

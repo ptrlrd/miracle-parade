@@ -70,7 +70,7 @@ export async function listPassportPrices({
     const saved = await editorApi.saveMarketListing(listingWithPrices(own, identity, crops), token);
     return { ok: true, token: saved.token };
   } catch (error) {
-    return { ok: false, message: error instanceof ApiError && error.status === 422 ? error.message : "" };
+    return { ok: false, message: error instanceof ApiError && (error.status === 422 || error.reason === "overwrite") ? error.message : "" };
   }
 }
 
