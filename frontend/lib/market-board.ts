@@ -261,6 +261,11 @@ export function nextTurn(server: GameServer, localHours: readonly number[], nowM
     .reduce((soonest, turn) => Math.min(soonest, turn));
 }
 
+export function nextBoardChange(ownTurnMs: number, partnerUntil: string | null | undefined, nowMs: number): number {
+  const partner = Date.parse(partnerUntil ?? "");
+  return partner > nowMs ? partner : ownTurnMs;
+}
+
 function turns(server: GameServer, localHours: readonly number[], nowMs: number): number[] {
   const offset = SERVER_UTC_OFFSET[server] * HOUR_MS;
   const midnight = Math.floor((nowMs + offset) / DAY_MS) * DAY_MS;
@@ -627,6 +632,10 @@ export const MARKET_SHARE_HREF = `${MARKET_PATH}#${SHARE_ANCHOR}`;
 
 export const GOOD_SORTS = ["listed", "cheapest", "newest"] as const;
 export type GoodSort = (typeof GOOD_SORTS)[number];
+
+export function goodSorts(withPartnerStock: boolean): readonly GoodSort[] {
+  return withPartnerStock ? GOOD_SORTS.filter((sort) => sort !== "newest") : GOOD_SORTS;
+}
 
 interface SortableGood {
   id: string;

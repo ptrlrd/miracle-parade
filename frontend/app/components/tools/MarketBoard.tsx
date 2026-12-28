@@ -32,6 +32,10 @@ import {
   type PlanetOffer,
 } from "@/app/components/tools/MarketParts";
 import { MarketSearch } from "@/app/components/tools/MarketSearch";
+import { ScanCredit } from "@/app/components/tools/ScanCredit";
+import { useBoardRefresh, type HeldBoard } from "@/app/components/tools/use-board-refresh";
+import { clockTime, useTimedWords } from "@/app/components/tools/scan-words";
+import { useMarketOffers } from "@/app/components/tools/use-market-offers";
 import {
   readMarketMemory,
   rememberMarketToken,
@@ -73,8 +77,8 @@ import { passportStamp } from "@/lib/passport-stamp";
 import { marketCardPath } from "@/lib/share-card/market";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { currentBoard, listFillingUp } from "@/lib/market-live";
 import {
-  GOOD_SORTS,
   MARKET_VIEWS,
   PRICE_CHANGE_LOCAL_HOURS,
   RESET_LOCAL_HOURS,
@@ -83,8 +87,10 @@ import {
   buildMarketSearch,
   cropArt,
   goodKinds,
+  goodSorts,
   headlinePrice,
   keptDeviceToken,
+  nextBoardChange,
   nextTurn,
   readMarketAddress,
   rememberGoods,
@@ -104,6 +110,7 @@ import type { EntityKind } from "@/types/game-data";
 
 const HASH_EVENT = "hashchange";
 const GRID_PAGE = 24;
+const EVERY_SHOP_ITEM = 2_000;
 const VIEW_ICONS = { crops: Sprout, goods: Store, trading: Repeat2 } as const;
 const KIND_LABELS: Partial<Record<EntityKind, "furniture" | "clothing">> = {
   furniture: "furniture",
@@ -119,6 +126,14 @@ interface Loaded {
   server: GameServer;
   stamp: number;
   data: MarketBoardData | null;
+  skew: number;
+  failed: boolean;
+  cropsOnly?: boolean;
+}
+
+function afterFailure(held: Loaded | null, server: GameServer, stamp: number): Loaded {
+  const kept = held?.server === server ? held : { server, data: null, skew: 0 };
+  return { ...kept, stamp, failed: true };
 }
 
 function artOf(item: { id: string; kind: EntityKind; icon?: string }) {
@@ -220,13 +235,15 @@ function useGrowingCount(total: number, key: string): [number, (node: HTMLElemen
 
 function GoodsGrid({
   goods,
-  sort,
+  sorts,
+  sort: chosen,
   onSort,
   locale,
   money,
   onOpen,
 }: {
   goods: readonly MarketShopEntry[];
+  sorts: readonly GoodSort[];
   sort: GoodSort;
   onSort: (sort: GoodSort) => void;
   locale: Locale;
@@ -235,6 +252,7 @@ function GoodsGrid({
 }) {
   const t = useTranslations("marketBoard");
   const nav = useTranslations("nav");
+  const sort = sorts.includes(chosen) ? chosen : sorts[0];
   const [kind, setKind] = useState<EntityKind | null>(null);
   const kinds = useMemo(() => goodKinds(goods), [goods]);
   const active = kind && kinds.includes(kind) ? kind : null;
@@ -276,7 +294,7 @@ function GoodsGrid({
           aria-label={t("sort.label")}
           className="self-start sm:flex-none sm:self-auto"
         >
-          {GOOD_SORTS.map((each) => (
+          {sorts.map((each) => (
             <option key={each} value={each}>
               {t(`sort.${each}`)}
             </option>
@@ -425,11 +443,13 @@ function CropsView({
 
 export function MarketBoard({
   catalog,
+  firstCrops,
   currency,
   title,
   share: shareAction,
 }: {
   catalog: MarketCatalog;
+  firstCrops: MarketBoardData | null;
   currency: string | null;
   title: ReactNode;
   share: ReactNode;
@@ -440,6 +460,7 @@ export function MarketBoard({
   const serverShort = useTranslations("server.short");
   const locale = useLocale() as Locale;
   const format = useSiteFormatter();
+  const { formatFor } = useTimedWords();
   const uid = useId();
   const remembered = useServer();
   const now = useMinuteClock();
@@ -461,7 +482,11 @@ export function MarketBoard({
   const server = address.server ?? remembered;
   const shareHash = useShareHash();
   const [stamp, setStamp] = useState(0);
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [loaded, setLoaded] = useState<Loaded | null>(
+    firstCrops && isServer(firstCrops.server)
+      ? { server: firstCrops.server, stamp: 0, data: firstCrops, skew: 0, failed: false, cropsOnly: true }
+      : null,
+  );
   const [own, setOwn] = useState<HeldMarket | null>(null);
   const [friend, setFriend] = useState<{ userId: string; card: OwnFriendCard | null } | null>(null);
   const [notice, setNotice] = useState<FormNotice | null>(null);
@@ -495,12 +520,13 @@ export function MarketBoard({
     if (address.view === "trading") return;
     let current = true;
     editorApi
-      .marketBoard(server, locale)
+      .marketBoard(server, locale, EVERY_SHOP_ITEM)
       .then((data) => {
-        if (current) setLoaded({ server, stamp, data });
+        if (!current) return;
+        setLoaded({ server, stamp, data, skew: Date.parse(data.now) - Date.now(), failed: false });
       })
       .catch(() => {
-        if (current) setLoaded({ server, stamp, data: null });
+        if (current) setLoaded((held) => afterFailure(held, server, stamp));
       });
     return () => {
       current = false;
@@ -569,9 +595,23 @@ export function MarketBoard({
   const friendCard = friend && friend.userId === userId ? friend : null;
   const formReady = mine !== null && memory !== null && (!userId || friendCard !== null);
   const waiting = loaded?.server !== server || loaded.stamp !== stamp;
-  const data = loaded && loaded.server === server ? loaded.data : null;
-  const failed = loaded !== null && !waiting && loaded.data === null;
   const view = address.view;
+  const usable = loaded?.server === server && !(loaded.cropsOnly && view === "goods");
+  const heldData = usable ? loaded.data : null;
+  const failed = !waiting && loaded.failed && heldData === null;
+  const held = useMemo<HeldBoard | null>(
+    () =>
+      loaded?.server === server && loaded.data && (loaded.failed || !loaded.cropsOnly)
+        ? { data: loaded.data, skew: loaded.skew, failed: loaded.failed }
+        : null,
+    [loaded, server],
+  );
+  const endedAt = useBoardRefresh(view === "trading" ? null : held, () => setStamp((value) => value + 1));
+  const boardNow = now === null ? null : Math.max(now, endedAt) + (loaded?.skew ?? 0);
+  const data = useMemo(
+    () => heldData && (boardNow === null ? heldData : currentBoard(heldData, boardNow)),
+    [heldData, boardNow],
+  );
   const trading = view === "trading";
   const listing = address.share || shareHash.open;
   const tradeCode = memory
@@ -694,8 +734,12 @@ export function MarketBoard({
     [data, catalog, locale],
   );
   const wanted = useMemo(
-    () => [...new Set((now === null ? [] : wantedGroups(catalog.periods, server, now)).flat())],
-    [catalog.periods, server, now],
+    () => [
+      ...new Set(
+        (now === null ? (data?.wanted ?? []) : wantedGroups(catalog.periods, server, now)).flat(),
+      ),
+    ],
+    [catalog.periods, data, server, now],
   );
   const wantedNames = wanted.flatMap(
     (id) => catalog.crops.find((crop) => crop.id === id)?.name ?? [],
@@ -704,36 +748,59 @@ export function MarketBoard({
     now === null
       ? null
       : timeLeft(
-          nextTurn(server, view === "crops" ? PRICE_CHANGE_LOCAL_HOURS : RESET_LOCAL_HOURS, now),
+          nextBoardChange(
+            nextTurn(server, view === "crops" ? PRICE_CHANGE_LOCAL_HOURS : RESET_LOCAL_HOURS, now),
+            view === "crops" ? data?.partner?.cropsUntil : data?.partner?.shopUntil,
+            now,
+          ),
           now,
         );
   const status = [
-    view === "goods" && data ? t("board.items", { count: data.shop.length }) : null,
-    data ? t("board.planets", { count: data.planets }) : null,
+    view === "goods" && data ? t("board.items", { count: data.shopItems }) : null,
+    data ? t("board.planets", { count: view === "goods" ? data.shopPlanets : data.planets }) : null,
     turn ? t(view === "crops" ? "board.pricesChangeIn" : "board.restocksIn", turn) : null,
   ].filter((part): part is string => part !== null);
 
   const openCrop = view === "crops" ? data?.crops.find((crop) => crop.id === address.item) : undefined;
   const openPrice = openCrop ? headlinePrice(openCrop) : null;
   const openGood = view === "goods" ? data?.shop.find((good) => good.id === address.item) : undefined;
+  const openOffers = useMarketOffers(
+    server,
+    trading ? null : (openCrop?.id ?? openGood?.id ?? null),
+    stamp,
+    openCrop ?? openGood,
+    boardNow,
+  );
+  const nothingOffered = { offers: [], planets: 0, state: "ready", more: null, retry: reload } as const;
   const sought =
     address.item && data && !trading && !openCrop && !openGood
       ? (view === "crops" ? catalog.crops : catalog.goods).find((each) => each.id === address.item)
       : undefined;
+  const openEntry = openCrop ?? openGood;
+  const openName = openEntry ? localize(openEntry.name, locale) : (sought?.name ?? "");
+  const nobodyLeft = openOffers.planets === 0 && openOffers.state === "ready";
   const sheetTools = {
     now,
     ownId: mine?.listing?.id ?? null,
+    ownCode: mine?.listing?.starCode ?? null,
     admin,
     onRemove: removeListing,
     onClose: closeItem,
   };
   const offerPrice = (offer: PlanetOffer) =>
     offer.price === null ? null : <b className="text-ink tabular-nums">{money(offer.price)}</b>;
+  const filling = trading ? null : listFillingUp(data?.partner, view, boardNow);
+  const timed = (word: "filling.crops" | "filling.goods" | "filling.noCrop" | "filling.noGood", since: string) =>
+    t(word, { time: clockTime(formatFor(word), since), name: openName });
+  const nobodyYet =
+    filling === null || (view === "crops" && !wanted.includes(address.item ?? ""))
+      ? t("board.notPosted", { name: openName })
+      : filling.since === null
+        ? t("filling.noneUntimed", { name: openName })
+        : timed(view === "crops" ? "filling.noCrop" : "filling.noGood", filling.since);
   const listCta = (
     <div className="flex flex-col items-start gap-2.5 py-2">
-      <p className="text-small text-muted">
-        {t("board.notPosted", { name: sought?.name ?? "" })}
-      </p>
+      <p className="text-small text-muted">{nobodyYet}</p>
       {!mine?.listing && <Button onClick={openList}>{t("share.open")}</Button>}
     </div>
   );
@@ -764,6 +831,7 @@ export function MarketBoard({
       </details>
     ) : null;
   const empty = data !== null && (view === "crops" ? data.crops.length : data.shop.length) === 0;
+  const elsewhere = data === null ? 0 : view === "crops" ? Math.max(data.planets, data.shopPlanets) : data.planets;
 
   return (
     <>
@@ -887,6 +955,24 @@ export function MarketBoard({
                 {t("board.wants", { crops: format.list(wantedNames, { type: "conjunction" }) })}
               </p>
             )}
+            {filling && (
+              <p className="text-fine">
+                {filling.since === null
+                  ? t("filling.untimed")
+                  : timed(view === "crops" ? "filling.crops" : "filling.goods", filling.since)}
+              </p>
+            )}
+            {!waiting && loaded.failed && data && (
+              <p role="status" className="text-fine font-bold">
+                {t("board.refreshFailed")}
+              </p>
+            )}
+            {data?.partner && (
+              <ScanCredit
+                checkedAt={view === "crops" ? data.partner.cropsCheckedAt : data.partner.shopCheckedAt}
+                now={now}
+              />
+            )}
           </div>
           <button
             type="button"
@@ -922,7 +1008,7 @@ export function MarketBoard({
           showsPosts={scanning.state?.available === true}
         />
       )}
-      {!trading && !loaded && (view === "goods" ? <GridSkeleton /> : <RowSkeleton />)}
+      {!trading && !data && !failed && (view === "goods" ? <GridSkeleton /> : <RowSkeleton />)}
       {!trading && failed && (
         <div className="panel flex flex-col items-start gap-2">
           <p role="alert" className="text-small">
@@ -941,6 +1027,7 @@ export function MarketBoard({
           {view === "goods" && !empty && (
             <GoodsGrid
               goods={data.shop}
+              sorts={goodSorts(data.partner !== null && data.partner.shopUntil !== null)}
               sort={sort}
               onSort={setSort}
               locale={locale}
@@ -964,7 +1051,7 @@ export function MarketBoard({
               className="mt-3"
               action={
                 <>
-                  {data.planets > 0 && (
+                  {elsewhere > 0 && (
                     <Button
                       variant="secondary"
                       size="compact"
@@ -987,9 +1074,9 @@ export function MarketBoard({
                 </>
               }
             >
-              {data.planets > 0
+              {elsewhere > 0
                 ? t(view === "crops" ? "board.onlyGoods" : "board.onlyCrops", {
-                    count: data.planets,
+                    count: elsewhere,
                     place: t(view === "crops" ? "views.goods" : "views.crops"),
                   })
                 : view === "crops"
@@ -1007,7 +1094,7 @@ export function MarketBoard({
           href={openCrop.entity ? entityHref(openCrop.entity) : undefined}
           price={
             <span className="flex flex-wrap items-baseline gap-x-1.5 tabular-nums">
-              {openPrice !== null && <b className="font-extrabold">{money(openPrice)}</b>}
+              {openPrice !== null && !nobodyLeft && <b className="font-extrabold">{money(openPrice)}</b>}
               {openCrop.best !== null && (
                 <span className="text-muted">
                   {t("board.range", { min: openCrop.min, max: openCrop.max })}
@@ -1016,8 +1103,9 @@ export function MarketBoard({
               {openCrop.wanted && <Status kind="verified">{t("board.wanted")}</Status>}
             </span>
           }
-          count={t("sheet.buyers", { count: openCrop.planets })}
-          offers={openCrop.offers}
+          count={t("sheet.buyers", { count: openOffers.planets })}
+          failed={t("sheet.buyersFailed")}
+          listed={openOffers}
           offerPrice={offerPrice}
           empty={listCta}
           {...sheetTools}
@@ -1028,9 +1116,10 @@ export function MarketBoard({
           name={localize(openGood.name, locale)}
           art={artOf(openGood)}
           href={entityHref(openGood)}
-          price={<PriceFrom best={openGood.best} usual={openGood.price} money={money} />}
-          count={t("sheet.sellers", { count: openGood.planets })}
-          offers={openGood.offers}
+          price={<PriceFrom best={nobodyLeft ? null : openGood.best} usual={openGood.price} money={money} />}
+          count={t("sheet.sellers", { count: openOffers.planets })}
+          failed={t("sheet.sellersFailed")}
+          listed={openOffers}
           offerPrice={offerPrice}
           empty={listCta}
           {...sheetTools}
@@ -1042,7 +1131,8 @@ export function MarketBoard({
           art={"shelf" in sought ? artOf(sought) : cropArt(sought)}
           price={null}
           count={t("search.notPosted")}
-          offers={[]}
+          failed=""
+          listed={nothingOffered}
           offerPrice={offerPrice}
           empty={listCta}
           {...sheetTools}

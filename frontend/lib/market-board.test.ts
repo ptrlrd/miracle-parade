@@ -22,6 +22,7 @@ import {
   headlinePrice,
   meterPosition,
   planetStepError,
+  goodSorts,
   sortGoods,
   stepPrice,
   missingWanted,
@@ -681,6 +682,11 @@ describe("the goods grid", () => {
     expect(order("listed")).toEqual(["b", "c", "d", "a"]);
     expect(order("cheapest")).toEqual(["d", "b", "a", "c"]);
     expect(order("newest")).toEqual(["c", "d", "a", "b"]);
+  });
+
+  it("offers the latest listing only when every row was posted by a player", () => {
+    expect(goodSorts(false)).toEqual(["listed", "cheapest", "newest"]);
+    expect(goodSorts(true)).toEqual(["listed", "cheapest"]);
   });
 
   it("lists the kinds that are on sale", () => {

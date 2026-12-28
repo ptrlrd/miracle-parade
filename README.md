@@ -106,7 +106,8 @@ Base: `https://api.miracleparade.com/v1`. The always-current list is the OpenAPI
 | `GET /v1/updates` | The wiki's changelog, newest first | `limit` |
 | `GET /v1/news` | Official announcements, one entry per official post | `since`, `limit` |
 | `GET /v1/official-posts` | The newest posts of the game's official X account: title, excerpt, link | `limit` |
-| `GET /v1/market/board` | Today's crop prices and shop items posted by players on one server | `server`, `langs` |
+| `GET /v1/market/board` | Today's crop prices and shop items on one server, from players' posts and from planets our partner Glenn's Goods scanned | `server`, `shopLimit`, `langs` |
+| `GET /v1/market/offers` | Every planet that buys one crop or sells one shop item, best price first | `server`, `item`, `offset`, `limit` |
 | `GET /v1/datasets/calendar` | Season dates and crop market windows | |
 | `GET /v1/export` | Every public entry of every kind in one response | |
 | `GET /v1/rate-limits` | The rate limits currently in force | |
@@ -255,7 +256,7 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_PUBLIC_CACHE_SECONDS` | Cache lifetime on `/v1` answers |
 | `MP_SENTRY_DSN` | Error reporting. Empty is off |
 | `MP_VAPID_PUBLIC_KEY`, `MP_VAPID_PRIVATE_KEY` | Key pair for daily reset notifications (`python -m app.cli vapid-keys` prints one). Empty is off |
-| `GG_API_KEY` | Partner key for glennsgoods.com, which scans planets for the Market page. Read by the backend and the `planet-scans` container, which runs `python -m app.cli planet-scans` every minute to finish scans and to scan kept planets again. Empty hides scanning |
+| `GG_API_KEY` | Partner key for glennsgoods.com, which scans planets for the Market page. Read by the backend and the `planet-scans` container, which runs `python -m app.cli planet-scans` every minute to finish scans, to scan kept planets again and to read the partner's market lists every five minutes. Empty hides scanning and those lists |
 
 The site reads one variable, `MP_API_URL`: the backend's address.
 

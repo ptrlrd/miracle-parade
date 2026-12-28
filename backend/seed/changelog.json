@@ -6,6 +6,13 @@
       {
         "date": "2026-12-28",
         "title": {
+          "eng": "The Market shows thousands of planets our partner Glenn's Goods has scanned: who pays the most for each crop, and who sells each shop item and for how much"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
           "eng": "The recipe finder offers the Blender dishes only for ingredients their pages name"
         },
         "href": "/recipes#cook"

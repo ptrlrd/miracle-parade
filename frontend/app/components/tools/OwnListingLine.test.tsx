@@ -96,3 +96,41 @@ describe("a language without these sentences yet", () => {
     expect(await row("eng", typed)).toContain("Player reported 12 minutes ago");
   });
 });
+
+describe("a planet from the partner's list", () => {
+  const read = {
+    listingId: null,
+    starCode: "USA-9999ZZZZ",
+    name: "",
+    savedAt: "2026-12-28T05:00:00Z",
+    source: "partner",
+    until: "2026-12-28T07:01:00Z",
+    scan: { ...scan, scannedAt: null, stockCount: 50 },
+    price: 20,
+  } as PlanetOffer;
+  const shown = (offer: PlanetOffer, admin = false) =>
+    render(
+      "eng",
+      <StarCodeRow offer={offer} price="20" now={NOW} mine={false} admin={admin} onRemove={() => undefined} />,
+    );
+
+  it("names who scanned it and when its prices end, without a scan time", async () => {
+    const text = await shown(read);
+    expect(text).toMatch(/Goods · Prices until \d{1,2}:01\s[AP]M · 50 items in the shop/);
+    expect(text).not.toMatch(/ago|Invalid/);
+  });
+
+  it("says when the stock changes on a seller", async () => {
+    const seller = { ...read, scan: { ...read.scan!, cropsUntil: null, stockCount: null } };
+    expect(await shown(seller)).toMatch(/Goods · Stock changes at \d{1,2}:01\s[AP]M/);
+  });
+
+  it("offers no report or removal, because no player posted it", async () => {
+    const posted = await shown({ ...read, listingId: "one", source: "scanned" }, true);
+    const partner = await shown(read, true);
+    expect(posted).toContain("Remove");
+    expect(posted).toContain("Report");
+    expect(partner).not.toContain("Remove");
+    expect(partner).not.toContain("Report");
+  });
+});

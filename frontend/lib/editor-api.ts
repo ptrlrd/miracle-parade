@@ -31,7 +31,7 @@ import type { MarketDashboard } from "@/lib/market-admin";
 import type { PlayerProfile } from "@/lib/player-profile";
 import type { PhotoRecipe } from "@/lib/passport-recipe";
 import type { MarketEntity, MarketListingFields, MarketScan } from "@/lib/market-board";
-import type { OfficialPosts, PlanetScanRun, PlanetScanState, PriceSource } from "@/lib/planet-scan";
+import type { OfferSource, OfficialPosts, PlanetScanRun, PlanetScanState, PriceSource } from "@/lib/planet-scan";
 import type { PageKind } from "@/lib/entity-links";
 import type { TradeFields, TradeKind, TradeReportReason } from "@/lib/trade";
 import type { Entity, EntityKind, IsletMarker, Localized, Visibility } from "@/types/game-data";
@@ -648,8 +648,8 @@ export interface OwnCommunityPost extends CommunityPost {
   expiresOn: string;
 }
 
-export interface MarketPlanet extends PriceSource {
-  listingId: string;
+export interface MarketPlanet extends OfferSource {
+  listingId: string | null;
   starCode: string;
   name: string;
   savedAt: string;
@@ -681,6 +681,25 @@ export interface MarketShopEntry extends MarketEntity {
   offers: (MarketPlanet & { price: number | null })[];
 }
 
+export interface MarketPartner {
+  cropPlanets: number;
+  cropsCheckedAt: string | null;
+  cropsSince: string | null;
+  cropsUntil: string | null;
+  shopPlanets: number;
+  shopCheckedAt: string | null;
+  shopSince: string | null;
+  shopUntil: string | null;
+}
+
+export interface MarketOffersPage {
+  planets: number;
+  listed: number;
+  complete: boolean;
+  offers: (MarketPlanet & { price: number | null })[];
+  next: number | null;
+}
+
 export interface MarketBoardData {
   server: string;
   now: string;
@@ -689,9 +708,12 @@ export interface MarketBoardData {
   shopSince: string;
   shopUntil: string;
   planets: number;
+  shopPlanets: number;
   wanted: string[][];
   crops: MarketCropEntry[];
   shop: MarketShopEntry[];
+  shopItems: number;
+  partner: MarketPartner | null;
 }
 
 export interface OwnMarketListing extends Omit<MarketListingFields, "shop">, PriceSource {
@@ -819,8 +841,10 @@ export const editorApi = {
   redeemHoyolab: () => call<{ jobs: HoyolabJob[] }>("POST", "/api/editor/hoyolab/redeem"),
   resumeHoyolab: () => call<HoyolabStatus>("POST", "/api/editor/hoyolab/resume"),
   unlinkHoyolab: () => call<{ unlinked: boolean }>("POST", "/api/editor/hoyolab/unlink"),
-  marketBoard: (server: string, locale: string) =>
-    call<MarketBoardData>("GET", `/api/editor/market/board${query({ server, langs: locale })}`),
+  marketBoard: (server: string, locale: string, shopLimit: number) =>
+    call<MarketBoardData>("GET", `/api/editor/market/board${query({ server, langs: locale, shopLimit })}`),
+  marketOffers: (server: string, item: string, offset: number) =>
+    call<MarketOffersPage>("GET", `/api/editor/market/offers${query({ server, item, offset })}`),
   myMarketListing: (token: string) =>
     call<{ listing: OwnMarketListing | null; planetScan: PlanetScanState }>(
       "GET",

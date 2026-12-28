@@ -7,6 +7,8 @@ import type { Locale } from "@/i18n/locales";
 import type { GameServer } from "@/lib/daily-reset";
 import { editorApi, type MarketBoardData } from "@/lib/editor-api";
 
+const SHOP_ROWS = 3;
+
 export type MarketStatus = "loading" | "posted" | "empty" | "unreachable";
 
 export interface MarketToday {
@@ -31,7 +33,7 @@ export function useMarketToday(enabled: boolean): MarketToday {
     if (!enabled) return;
     let current = true;
     editorApi
-      .marketBoard(server, locale)
+      .marketBoard(server, locale, SHOP_ROWS)
       .then((data) => {
         if (current) setLoaded({ server, data });
       })

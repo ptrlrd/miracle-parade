@@ -1,13 +1,15 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
+import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
 import { useShellStrings } from "@/app/components/shell/strings";
-import { StarCodeRow, type PlanetOffer } from "@/app/components/tools/MarketParts";
+import { RowSkeleton, StarCodeRow, type PlanetOffer } from "@/app/components/tools/MarketParts";
 import { ScanCredit } from "@/app/components/tools/ScanCredit";
-import { IconTile } from "@/app/components/ui";
+import type { MarketOffers } from "@/app/components/tools/use-market-offers";
+import { Button, IconTile } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { EntityKind } from "@/types/game-data";
 
@@ -34,30 +36,59 @@ export function MarketItemSheet({
   href,
   price,
   count,
-  offers,
+  listed,
   offerPrice,
   now,
   ownId,
+  ownCode,
   admin,
   onRemove,
   onClose,
   empty,
+  failed,
 }: {
   name: string;
   art?: { id: string; kind: EntityKind; icon?: string };
   href?: string;
   price: ReactNode;
   count: string;
-  offers: readonly PlanetOffer[];
+  listed: MarketOffers;
   offerPrice: (offer: PlanetOffer) => ReactNode;
   now: number | null;
   ownId: string | null;
+  ownCode: string | null;
   admin: boolean;
   onRemove: (listingId: string) => void;
   onClose: () => void;
   empty: ReactNode;
+  failed: string;
 }) {
   const t = useTranslations("marketBoard.sheet");
+  const fb = useTranslations("friendBoard");
+  const { offers, state } = listed;
+  const left = listed.planets - offers.length;
+  const scanned = offers.find((offer) => offer.source === "partner");
+  const rows = useRef<HTMLUListElement>(null);
+  const more = useRef<HTMLButtonElement>(null);
+  const again = useRef<HTMLButtonElement>(null);
+  const askedAfter = useRef<string | null>(null);
+
+  useEffect(() => {
+    const last = askedAfter.current;
+    if (last === null || state === "loading") return;
+    askedAfter.current = null;
+    const focused = document.activeElement;
+    if (focused !== null && focused !== document.body && focused !== more.current) return;
+    const buttons = [...(rows.current?.querySelectorAll<HTMLButtonElement>(":scope > li > button") ?? [])];
+    const added = buttons[offers.findIndex((offer) => offer.starCode === last) + 1];
+    (added ?? more.current ?? again.current ?? buttons.at(-1))?.focus();
+  }, [offers, state]);
+
+  const showMore = () => {
+    if (state === "loading" || !listed.more) return;
+    askedAfter.current = offers.at(-1)?.starCode ?? null;
+    listed.more();
+  };
   return (
     <Modal onClose={onClose} label={name} className="items-end justify-center sm:items-center sm:p-6">
       <div className={SHEET_FRAME}>
@@ -72,23 +103,55 @@ export function MarketItemSheet({
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-5 sm:pb-5">
           {offers.length === 0 ? (
-            empty
+            state === "loading" ? (
+              <RowSkeleton />
+            ) : (
+              state === "ready" && empty
+            )
           ) : (
-            <ul className="flex flex-col gap-3">
+            <ul ref={rows} className="flex flex-col gap-3">
               {offers.map((offer) => (
                 <StarCodeRow
-                  key={offer.listingId}
+                  key={offer.starCode}
                   offer={offer}
                   price={offerPrice(offer)}
                   now={now}
-                  mine={offer.listingId === ownId}
+                  mine={
+                    offer.listingId === null ? offer.starCode === ownCode : offer.listingId === ownId
+                  }
                   admin={admin}
                   onRemove={onRemove}
                 />
               ))}
             </ul>
           )}
-          {offers.some((offer) => offer.scan !== null) && <ScanCredit className="mt-3" />}
+          {state === "failed" && (
+            <div className="mt-3 flex flex-col items-start gap-2.5">
+              <Notice tone="error">{failed}</Notice>
+              <Button ref={again} variant="secondary" onClick={listed.retry}>
+                {fb("retry")}
+              </Button>
+            </div>
+          )}
+          {listed.more && offers.length > 0 && state !== "failed" && (
+            <Button
+              ref={more}
+              variant="secondary"
+              onClick={showMore}
+              aria-disabled={state === "loading"}
+              className="mt-3 w-full aria-disabled:cursor-not-allowed aria-disabled:opacity-55"
+            >
+              {t("more")}
+            </Button>
+          )}
+          {!listed.more && state === "ready" && left > 0 && offers.length > 0 && (
+            <p className="mt-3 text-fine text-muted">
+              {t("first", { shown: offers.length, count: listed.planets })}
+            </p>
+          )}
+          {offers.some((offer) => offer.scan !== null) && (
+            <ScanCredit checkedAt={scanned?.savedAt ?? null} now={now} className="mt-3" />
+          )}
           {href && (
             <p className="mt-4 text-small">
               <Link href={href} className="link">

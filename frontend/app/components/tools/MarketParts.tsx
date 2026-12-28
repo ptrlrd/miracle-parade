@@ -11,7 +11,7 @@ import { Status } from "@/app/components/ui";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { cn } from "@/lib/cn";
 import { meterPosition } from "@/lib/market-board";
-import type { PriceSource } from "@/lib/planet-scan";
+import type { OfferSource } from "@/lib/planet-scan";
 
 const COPIED_MS = 2000;
 
@@ -59,8 +59,8 @@ export function PriceFrom({
   );
 }
 
-export interface PlanetOffer extends PriceSource {
-  listingId: string;
+export interface PlanetOffer extends OfferSource {
+  listingId: string | null;
   starCode: string;
   name: string;
   savedAt: string;
@@ -86,10 +86,19 @@ export function StarCodeRow({
   const ps = useTranslations("marketBoard.planetScan");
   const fb = useTranslations("friendBoard");
   const { isTranslated, formatFor } = useTimedWords();
-  const { scan } = offer;
+  const { scan, listingId } = offer;
   const agedOnly = scan === null && !isTranslated("planetScan.reported");
   const localAge = relativeAge(useSiteFormatter(), offer.savedAt, now);
   const scannedWords = formatFor("planetScan.scannedUntil");
+  const partnerWord = scan?.cropsUntil ? "partnerPrices" : "partnerStock";
+  const sourceLine = !scan
+    ? ps("reported", { age: localAge })
+    : offer.source !== "partner" && scan.scannedAt && scan.cropsUntil
+      ? ps("scannedUntil", {
+          age: relativeAge(scannedWords, scan.scannedAt, now),
+          time: clockTime(scannedWords, scan.cropsUntil),
+        })
+      : ps(partnerWord, { time: clockTime(formatFor(`planetScan.${partnerWord}`), offer.until) });
   const [copied, setCopied] = useState(false);
   const [reporting, setReporting] = useState(false);
 
@@ -107,19 +116,19 @@ export function StarCodeRow({
         aria-label={fb("copy", { code: offer.starCode })}
         className="flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-ctl border border-line-strong bg-paper py-1.5 pr-2 pl-3.5 text-left transition-colors duration-150 hover:border-line-strong"
       >
-        <span className="min-w-0 flex-1 font-display text-subhead leading-tight font-extrabold tracking-wide break-all tabular-nums">
+        <span className="min-w-0 flex-1 font-display text-subhead leading-tight font-extrabold tracking-wide whitespace-nowrap tabular-nums max-[429px]:text-lead max-[429px]:tracking-normal">
           {offer.starCode}
         </span>
         <span
           className={cn(
-            "inline-flex min-h-10 flex-none items-center gap-1.5 rounded-ctl px-3 font-display text-small font-extrabold",
+            "inline-flex min-h-10 flex-none items-center gap-1.5 rounded-ctl px-3 font-display text-small font-extrabold max-[429px]:px-2.5",
             copied ? "bg-tag-positive text-tag-positive-ink" : "bg-action text-action-ink",
           )}
         >
           {copied ? (
-            <Check aria-hidden className="size-4" strokeWidth={3} />
+            <Check aria-hidden className="size-4 max-[379px]:hidden" strokeWidth={3} />
           ) : (
-            <Copy aria-hidden className="size-4" strokeWidth={2.6} />
+            <Copy aria-hidden className="size-4 max-[379px]:hidden" strokeWidth={2.6} />
           )}
           {copied ? fb("copied") : t("copy")}
         </span>
@@ -127,7 +136,12 @@ export function StarCodeRow({
       <span role="status" aria-live="polite" className="sr-only">
         {copied ? fb("copied") : ""}
       </span>
-      <span className="grid min-h-11 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 pl-1 text-fine text-muted">
+      <span
+        className={cn(
+          "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 pl-1 text-fine text-muted",
+          listingId !== null && "min-h-11",
+        )}
+      >
         <span className="whitespace-nowrap">{price}</span>
         <span className="min-w-0 truncate font-bold text-ink" title={offer.name || undefined}>
           {offer.name}
@@ -135,19 +149,19 @@ export function StarCodeRow({
         <span className="flex items-center gap-2 whitespace-nowrap">
           {agedOnly && <span>{localAge}</span>}
           {mine && <Status kind="added">{fb("mine")}</Status>}
-          {admin && (
+          {admin && listingId !== null && (
             <ConfirmButton
               danger
               label={fb("remove")}
               confirmLabel={fb("removeYes")}
               cancelLabel={fb("keep")}
-              onConfirm={() => onRemove(offer.listingId)}
+              onConfirm={() => onRemove(listingId)}
             />
           )}
-          {!mine && (
+          {!mine && listingId !== null && (
             <ReportButton
-              listingId={offer.listingId}
-              controls={`report-${offer.listingId}`}
+              listingId={listingId}
+              controls={`report-${listingId}`}
               open={reporting}
               onToggle={() => setReporting(!reporting)}
             />
@@ -156,12 +170,7 @@ export function StarCodeRow({
       </span>
       {!agedOnly && (
         <span className="pl-1 text-fine text-muted tabular-nums">
-          {scan
-            ? ps("scannedUntil", {
-                age: relativeAge(scannedWords, scan.scannedAt, now),
-                time: clockTime(scannedWords, scan.cropsUntil),
-              })
-            : ps("reported", { age: localAge })}
+          {sourceLine}
           {scan && scan.stockCount !== null && (
             <>
               <span aria-hidden> · </span>
@@ -170,10 +179,10 @@ export function StarCodeRow({
           )}
         </span>
       )}
-      {reporting && (
+      {reporting && listingId !== null && (
         <ReportForm
-          id={`report-${offer.listingId}`}
-          listingId={offer.listingId}
+          id={`report-${listingId}`}
+          listingId={listingId}
           onClose={() => setReporting(false)}
         />
       )}

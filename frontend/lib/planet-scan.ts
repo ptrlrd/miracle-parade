@@ -30,6 +30,13 @@ export const TIMED_WORDS = [
   "planetScan.ended",
   "planetScan.until",
   "planetScan.keepUntil",
+  "planetScan.partnerPrices",
+  "planetScan.partnerStock",
+  "planetScan.checked",
+  "filling.crops",
+  "filling.goods",
+  "filling.noCrop",
+  "filling.noGood",
   "officialPosts.read",
   "officialPosts.stale",
 ] as const;
@@ -76,6 +83,17 @@ export interface PriceScan {
 export interface PriceSource {
   source: "scanned" | "player";
   scan: PriceScan | null;
+}
+
+export interface OfferScan extends Omit<PriceScan, "scannedAt" | "cropsUntil"> {
+  scannedAt: string | null;
+  cropsUntil: string | null;
+}
+
+export interface OfferSource {
+  source: PriceSource["source"] | "partner";
+  scan: OfferScan | null;
+  until: string;
 }
 
 export interface OfficialPost {
