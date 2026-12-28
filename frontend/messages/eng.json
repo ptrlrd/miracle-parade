@@ -6274,6 +6274,7 @@
     "showHelp": "Show puzzle help (spoilers)",
     "showHelpStars": "Show puzzle help and Wandering Stars (spoilers)",
     "hideHelp": "Hide puzzle help",
+    "hideHelpStars": "Hide puzzle help and Wandering Stars",
     "helpShown": "Puzzle spots are now on the map.",
     "helpShownMore": "More spots are now on the map.",
     "legend": {

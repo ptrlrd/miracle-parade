@@ -864,16 +864,19 @@ describe("the map on an islet page", () => {
     expect(await markup({ spots: [hidden] })).toContain('<details id="islet-puzzle"');
   });
 
-  it("says on the closed help that it holds Wandering Stars, only when it does", async () => {
+  it("names Wandering Stars on the closed and open help, only when it holds them", async () => {
     const puzzleHelp = { eng: "Move the red piece." };
     const link = async (spots: object[]) =>
       (await markup({ spots, map: { ...map, puzzleHelp } })).match(/<summary.*?<\/summary>/)![0];
     const withStars = "Show puzzle help and Wandering Stars (spoilers)";
     const hidden = { ...star, id: "star-1", spoiler: true };
-    expect(await link([puzzle, hidden])).toContain(withStars);
+    const summary = await link([puzzle, hidden]);
+    expect(summary).toContain(withStars);
+    expect(summary).toMatch(/group-open\/help:inline">Hide puzzle help and Wandering Stars</);
     for (const spots of [[], [star], [star, puzzle], [puzzle, { ...hidden, type: "chest" }]]) {
       const words = await link(spots);
       expect(words).toContain("Show puzzle help (spoilers)");
+      expect(words).toMatch(/group-open\/help:inline">Hide puzzle help</);
       expect(words).not.toContain("Wandering Star");
     }
   });

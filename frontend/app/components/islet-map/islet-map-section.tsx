@@ -311,6 +311,7 @@ export function isletMapSection({
   );
   const open = spots.filter((spot) => !needsHelp(spot));
   const inHelp = spots.filter(needsHelp);
+  const helpHasStars = inHelp.some(({ type }) => type === "star");
   const badges = map.landmarks.filter((landmark) => landmark.type !== "crop");
   const landmarks = badges.map((badge): ShownLandmark => ({
     type: badge.type as ShownLandmark["type"],
@@ -361,8 +362,8 @@ export function isletMapSection({
             alt: named("alt"),
             spots: plain("spots"),
             failed: plain("failed"),
-            show: plain(inHelp.some(({ type }) => type === "star") ? "showHelpStars" : "showHelp"),
-            hide: plain("hideHelp"),
+            show: plain(helpHasStars ? "showHelpStars" : "showHelp"),
+            hide: plain(helpHasStars ? "hideHelpStars" : "hideHelp"),
             revealed: plain(inHelp.some(({ spoiler }) => spoiler) ? "helpShownMore" : "helpShown"),
           }}
           landmarks={landmarks}
