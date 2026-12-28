@@ -156,6 +156,12 @@ describe("the sheet that lists a planet", () => {
     expect(html).not.toContain('type="submit"');
   });
 
+  it("locks the Star Code field while the question is open", () => {
+    const field = (html: string) => html.match(/<input type="text"[^>]*>/)?.[0] ?? "";
+    expect(field(sheet({}, listing, { overwrites: "EUR-ZZZZ9999" }))).toContain('disabled=""');
+    expect(field(sheet({}, listing))).not.toContain('disabled=""');
+  });
+
   it("asks only one question about a listing that goes away", () => {
     const other = { ...listing, starCode: "USA-9999ZZZZ" };
     expect(sheet({}, other)).toContain("You have USA-9999ZZZZ listed now. Scanning this planet replaces it.");

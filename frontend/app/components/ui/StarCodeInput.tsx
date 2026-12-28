@@ -30,7 +30,7 @@ export function StarCodeInput({ value, server, onCode, className, ...rest }: Pro
     <span
       className={cn(
         inputClasses(),
-        "flex items-center gap-1 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-focus",
+        "flex items-center gap-1 has-disabled:cursor-not-allowed has-disabled:border-line has-disabled:bg-ground-deep has-disabled:opacity-55 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-focus",
         className,
       )}
     >
@@ -52,7 +52,7 @@ export function StarCodeInput({ value, server, onCode, className, ...rest }: Pro
         autoComplete="off"
         autoCapitalize="characters"
         spellCheck={false}
-        className="min-w-0 flex-1 bg-transparent uppercase text-inherit outline-none placeholder:text-muted"
+        className="min-w-0 flex-1 bg-transparent uppercase text-inherit outline-none placeholder:text-muted disabled:cursor-not-allowed"
         {...rest}
       />
     </span>
