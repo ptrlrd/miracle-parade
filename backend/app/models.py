@@ -451,9 +451,89 @@ class MarketListing(Base):
     linked_user_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL")
     )
+    scanned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    crops_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    stock_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    stock_count: Mapped[int | None] = mapped_column(Integer)
+    shop_saved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class PlanetScan(Base):
+    __tablename__ = "planet_scans"
+    __table_args__ = (
+        CheckConstraint(
+            "num_nonnulls(user_id, token_hash, owner_ref_hash) = 1",
+            name="ck_planet_scans_one_owner",
+        ),
+        Index("ix_planet_scans_state", "state", "checked_at"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), unique=True
+    )
+    token_hash: Mapped[str | None] = mapped_column(Text, unique=True)
+    owner_ref_hash: Mapped[str | None] = mapped_column(Text, unique=True)
+    linked_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
+    star_code: Mapped[str] = mapped_column(Text)
+    server: Mapped[str] = mapped_column(Text)
+    name: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    state: Mapped[str] = mapped_column(Text)
+    keep: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    automatic: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    job_id: Mapped[int | None] = mapped_column(BigInteger)
+    resent: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    position: Mapped[int | None] = mapped_column(Integer)
+    wait_seconds: Mapped[int | None] = mapped_column(Integer)
+    paused: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    reason: Mapped[str | None] = mapped_column(Text)
+    dismissed: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    retry_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PlanetKeep(Base):
+    __tablename__ = "planet_keeps"
+    __table_args__ = (
+        CheckConstraint(
+            "num_nonnulls(user_id, token_hash, owner_ref_hash) = 1",
+            name="ck_planet_keeps_one_owner",
+        ),
+        Index("ix_planet_keeps_next", "next_at"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), unique=True
+    )
+    token_hash: Mapped[str | None] = mapped_column(Text, unique=True)
+    owner_ref_hash: Mapped[str | None] = mapped_column(Text, unique=True)
+    linked_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
+    star_code: Mapped[str] = mapped_column(Text)
+    server: Mapped[str] = mapped_column(Text)
+    name: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    misses: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    kept_since: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    until: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    next_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PlanetKeepFlag(Base):
+    __tablename__ = "planet_keep_flags"
+
+    star_code: Mapped[str] = mapped_column(Text, primary_key=True)
+    set_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
 class AnonymousPassport(Base):

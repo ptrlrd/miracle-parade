@@ -53,6 +53,9 @@ class Settings(BaseSettings):
     uid_import_timeout: float = 6.0
     studio_manifest_url: str = "https://cdn.miracleparade.com/icons/models/c/manifest.json"
 
+    gg_api_key: SecretStr = Field(SecretStr(""), validation_alias="GG_API_KEY")
+    glenns_goods_url: str = "https://glennsgoods.com"
+
     hoyolab_enabled: bool = False
     hoyolab_allowed_discord_ids: str = ""
     hoyolab_public_key: str = ""

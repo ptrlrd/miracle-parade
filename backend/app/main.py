@@ -25,6 +25,7 @@ from app.routes import (
     hoyolab,
     market,
     overlay,
+    planet_scan,
     posts,
     public,
     questions,
@@ -61,6 +62,7 @@ def _start_error_reporting(dsn: str, environment: str) -> None:
     if not dsn:
         return
     import sentry_sdk
+    from sentry_sdk.integrations.httpx import HttpxIntegration
 
     sentry_sdk.init(
         dsn=dsn,
@@ -69,6 +71,7 @@ def _start_error_reporting(dsn: str, environment: str) -> None:
         include_local_variables=False,
         max_request_body_size="never",
         traces_sample_rate=0.05,
+        disabled_integrations=[HttpxIntegration()],
     )
 
 
@@ -207,6 +210,7 @@ def create_app() -> FastAPI:
     app.include_router(friends.router, include_in_schema=False)
     app.include_router(hoyolab.router, include_in_schema=False)
     app.include_router(market.router, include_in_schema=False)
+    app.include_router(planet_scan.router, include_in_schema=False)
     app.include_router(codes.router, include_in_schema=False)
     app.include_router(posts.router, include_in_schema=False)
     app.include_router(blueprint_social.router, include_in_schema=False)

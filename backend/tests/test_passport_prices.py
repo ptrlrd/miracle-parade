@@ -115,7 +115,7 @@ def test_a_member_saves_prices_without_a_listing(login, anon, db, stocked, neigh
     shown = passport_card(anon, token).json()
     assert [crop["id"] for crop in shown["crops"]] == ["wheat", "tomato"]
     assert db.scalars(select(MarketListing)).all() == []
-    assert member.get(f"{BASE}/mine").json() == {"listing": None}
+    assert member.get(f"{BASE}/mine").json()["listing"] is None
 
 
 def test_member_prices_need_a_member_and_valid_prices(login, anon, db, stocked, neighbors):
