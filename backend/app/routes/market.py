@@ -24,8 +24,16 @@ from app.deps import (
 )
 from app.routes.auth import CharacterIn, PlayerIn
 from app.routes.public import LANGS
+from app.security import is_device_key
 from app.serialize import only_locales
-from app.services import anonymous_passport, market, market_scan, notify, uploads
+from app.services import (
+    anonymous_passport,
+    market,
+    market_scan,
+    notify,
+    planet_scan,
+    uploads,
+)
 from app.services.blueprint_scan import ScanUnavailable
 from app.services.editing import Actor, Forbidden, Invalid, NotFound
 
@@ -59,6 +67,7 @@ class ListingIn(StrictModel):
     name: str = Field("", max_length=200)
     crops: list[CropIn] = Field(default_factory=list, max_length=200)
     shop: list[str | ShopItemIn] = Field(default_factory=list, max_length=200)
+    overwrite: bool = False
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
@@ -220,7 +229,9 @@ def catalog(request: Request, db: Session = Depends(get_session)) -> dict[str, A
 @router.get(
     "/listings",
     description="Live listings, newest first. Filter by server, by one entity id, and by "
-    "`since` (an ISO timestamp) to poll for listings saved after it.",
+    "`since` (an ISO timestamp) to poll for listings saved after it. `source` says whether the "
+    "crop prices were `scanned` or reported by a `player`, and `scan` has who scanned them, when, "
+    "until when they count and how many items the shop had.",
 )
 def listings(
     request: Request,
@@ -253,8 +264,12 @@ def listing_card(
     "/board",
     description="One server's Greenmarket and Glenn's Goods today, from what players post on the "
     "Market page. `crops` has each crop with its price range, whether it is `wanted` now, the "
-    "`best` posted price and up to ten `offers`; `shop` has each item with up to 25. An offer "
+    "`best` posted price inside that range (null when every price is outside it) and up to ten "
+    "`offers`; `shop` has each item with up to 25. An offer "
     "is one planet: the Star Code and planet name its owner posted, the `price` and `savedAt`. "
+    "`source` says whether a price was `scanned` or reported by a `player`; `scan` is null, or "
+    "who scanned the planet (`by`, `url`), when (`scannedAt`), until when the prices count "
+    "(`cropsUntil`) and how many items its shop had (`stockCount`, until `stockUntil`). "
     "`cropsUntil` and `shopUntil` are when the posts run out.",
 )
 def public_board(
@@ -283,7 +298,13 @@ def board(
     return _only(market.board(db, server), langs)
 
 
-@router.get("/mine")
+@router.get(
+    "/mine",
+    description="The caller's own live listing or null, and `planetScan`: whether scanning is "
+    "`available`, for how many days a planet can be kept listed (`keepDays`), the caller's "
+    "`scan` that is under way or just finished, and the planet they `keep` listed. API keys send "
+    "an ownerRef.",
+)
 def mine(
     request: Request,
     owner_ref: str | None = Query(None, alias="ownerRef", pattern=OWNER_REF),
@@ -291,8 +312,12 @@ def mine(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     _limit_reads(request)
-    listing = market.live_listing(db, _owners(request, principal, owner_ref))
-    return {"listing": market.own_payload(db, listing) if listing else None}
+    owners = _owners(request, principal, owner_ref)
+    listing = market.live_listing(db, owners)
+    return {
+        "listing": market.own_payload(db, listing) if listing else None,
+        "planetScan": planet_scan.state(db, owners),
+    }
 
 
 def _limit_account_saves(request: Request, principal: Principal) -> None:
@@ -319,7 +344,6 @@ def save(
 ) -> dict[str, Any]:
     token = _token(request)
     issued: str | None = None
-    adopted: list[market.Owner] = []
     if principal is not None and principal.actor.is_bot:
         owner = _bot_owner(principal, body.owner_ref)
         write_limiter.check(f"market:{principal.actor.user_id}", market.BOT_SAVES_PER_MINUTE)
@@ -329,36 +353,47 @@ def save(
     elif principal is not None:
         _limit_account_saves(request, principal)
         owner = market.account_owner(principal.actor.user_id)
-        adopted = [token] if token else []
+        if token:
+            planet_scan.adopt(db, owner, token, overwrite=body.overwrite)
     else:
         _limit_anonymous_saves(request)
         owner = token
 
     current = market.find_listing(db, owner) if owner is not None else None
+    crops = [(crop.id, crop.price) for crop in body.crops]
+    stored_prices = market.stored_prices(db, current, body.star_code)
+    prices_from_scan = market.holds_scanned_prices(current, stored_prices, crops)
     checked = market.check_listing(
         db,
         stored_star_code=current.star_code if current else None,
         star_code=body.star_code,
         server=body.server,
         name=body.name,
-        crops=[(crop.id, crop.price) for crop in body.crops],
+        crops=crops,
         shop=[
             (item, None) if isinstance(item, str) else (item.id, item.price) for item in body.shop
         ],
+        stored_prices=stored_prices,
+        prices_from_scan=prices_from_scan,
     )
-    if owner is None or (principal is None and market.find_listing(db, owner) is None):
+    if owner is None or (
+        principal is None and current is None and not planet_scan.owns_scan_or_keep(db, owner)
+    ):
         write_limiter.check(
             f"market-new:{_caller(request)}",
             market.ANONYMOUS_NEW_PER_DAY,
             window=market.DAY_SECONDS,
         )
-        if owner is None or not anonymous_passport.exists(db, owner.token_hash or ""):
+        if owner is None or not (
+            is_device_key(request.headers.get(TOKEN_HEADER, ""))
+            or anonymous_passport.exists(db, owner.token_hash or "")
+        ):
             issued, owner = market.new_token_owner()
     linked = (
         market.linked_account(db, body.owner_ref) if owner.ref_hash and body.owner_ref else None
     )
-    listing = market.store_listing(db, owner, checked, linked)
-    market.delete_listings(db, adopted)
+    listing = market.store_listing(db, owner, checked, linked, prices_from_scan)
+    planet_scan.drop_other_planet(db, owner, listing.star_code)
     return {"listing": market.own_payload(db, listing), "token": issued}
 
 

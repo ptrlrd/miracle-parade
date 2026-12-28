@@ -13,7 +13,7 @@ import type { Banner } from "@/lib/banners";
 import { countdown, secondsUntilReset } from "@/lib/daily-reset";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
-import { MARKET_PATH, marketItemHref } from "@/lib/market-board";
+import { MARKET_PATH, headlinePrice, marketItemHref } from "@/lib/market-board";
 import { useVisitorClock } from "./clock";
 import { useMarketToday } from "./market-data";
 import { useLiveBanners, useTimeLeft } from "./OngoingBanners";
@@ -188,6 +188,7 @@ export function MarketLine() {
   const phone = usePhoneLayout();
   const { server, status, data } = useMarketToday(phone);
   const crop = data?.crops[0];
+  const price = crop ? headlinePrice(crop) : null;
   return (
     <TodayLine
       href={crop ? marketItemHref("crops", crop.id, server) : MARKET_PATH}
@@ -202,7 +203,7 @@ export function MarketLine() {
               ? mt("board.unreachable")
               : hs("marketNone")
       }
-      aside={crop ? pt("amount", { amount: format.number(crop.best), currency: pt("dough") }) : undefined}
+      aside={price === null ? undefined : pt("amount", { amount: format.number(price), currency: pt("dough") })}
     />
   );
 }

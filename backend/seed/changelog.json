@@ -6,6 +6,13 @@
       {
         "date": "2026-12-28",
         "title": {
+          "eng": "Scan your planet to list its crop prices on the Market"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
           "eng": "Snowspring Archiboo's page gives the date the season ends instead of saying it is both ending and over"
         },
         "href": "/currencies/snowspring-archiboo#season-end"

@@ -445,6 +445,12 @@ function PriceRow({
   );
 }
 
+const CREDIT_GAP = 2;
+
+function creditRoom(model: MarketCardModel, noteSize: number): number {
+  return model.scanned ? Math.ceil(noteSize * 1.1) + CREDIT_GAP : 0;
+}
+
 function Prices({
   model,
   pictures,
@@ -458,9 +464,11 @@ function Prices({
   width,
   chromeCap = 72,
   typeScale = 1,
+  stacksCredit = false,
   c,
 }: {
   model: MarketCardModel;
+  stacksCredit?: boolean;
   width: number;
   chromeCap?: number;
   typeScale?: number;
@@ -474,11 +482,12 @@ function Prices({
   columns: 1 | 2;
   c: CardColors;
 }) {
+  const heads = model.scanned && stacksCredit ? col({ gap: CREDIT_GAP }) : row({ alignItems: "center", justifyContent: "space-between", gap: 12 });
   const lines: MarketCardModel["crops"][] = [];
   for (let at = 0; at < model.crops.length; at += columns) lines.push(model.crops.slice(at, at + columns));
   return (
     <div style={col({ gap: rowGap + 2, minWidth: 0 })}>
-      <div style={row({ alignItems: "center", justifyContent: "space-between", gap: 12 })}>
+      <div style={heads}>
         <div style={{ display: "flex", fontFamily: HEADING, fontWeight: 800, fontSize: heading, lineHeight: 1.1, color: c.ink }}>
           {model.labels.prices}
         </div>
@@ -927,7 +936,7 @@ function WideCard({ model, logo, pictures, theme }: CardProps) {
   const hasPrices = model.crops.length > 0;
   const bodyHeight = model.activities.length > 0 ? 420 : 440;
   const friendsBlock = hasFriends ? 30 + 6 + 100 + 14 : 0;
-  const rowsHeight = bodyHeight - 34 - 8 - friendsBlock - 8;
+  const rowsHeight = bodyHeight - 34 - 8 - friendsBlock - 8 - creditRoom(model, 16);
   const count = Math.max(1, model.crops.length);
   const gap = count > 3 ? 7 : 10;
   const rowHeight = Math.min(hasFriends ? 72 : 88, Math.floor((rowsHeight - gap * (count - 1)) / count));
@@ -962,6 +971,7 @@ function WideCard({ model, logo, pictures, theme }: CardProps) {
               pictures={pictures}
               heading={30}
               noteSize={16}
+              stacksCredit
               rowHeight={rowHeight}
               rowGap={gap}
               columns={1}
@@ -1067,7 +1077,7 @@ function MinimalCard({ model, logo, pictures, theme }: CardProps) {
   const name = nameFit(model.typedName, 500, 52, 34);
   const count = Math.max(1, model.crops.length);
   const gap = count > 3 ? 8 : 12;
-  const rowsHeight = bodyHeight - 56;
+  const rowsHeight = bodyHeight - 56 - creditRoom(model, 19);
   const rowHeight = Math.min(112, Math.floor((rowsHeight - gap * (count - 1)) / count));
   return (
     <Panel width={width} height={height} radius={44} padding="28px 44px 0" theme={theme}>
@@ -1090,6 +1100,7 @@ function MinimalCard({ model, logo, pictures, theme }: CardProps) {
               pictures={pictures}
               heading={36}
               noteSize={19}
+              stacksCredit
               rowHeight={rowHeight}
               rowGap={gap}
               columns={1}

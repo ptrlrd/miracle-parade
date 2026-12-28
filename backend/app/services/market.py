@@ -10,7 +10,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
-from sqlalchemy import and_, delete, func, or_, select
+from sqlalchemy import and_, delete, func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -24,11 +24,13 @@ from app.models import (
     MarketListing,
     MarketObservation,
     MarketReport,
+    PlanetKeep,
+    PlanetScan,
     User,
 )
-from app.security import new_token, sha256
+from app.security import new_device_key, sha256
 from app.serialize import public_condition
-from app.services import activities, datatables, uploads
+from app.services import activities, datatables, glenns_goods, uploads
 from app.services.editing import (
     SCOPE_MARKET,
     Actor,
@@ -50,6 +52,9 @@ PRICE_CHANGE_LOCAL_HOURS = (12, 20)
 MAX_CROPS = 60
 MAX_SHOP_ITEMS = 40
 SHOP_PRICE_MAX = 9_999_999
+SCANNED_PRICE_MAX = 9_999_999
+MULTIPLIER_MIN = 1
+MULTIPLIER_MAX = 300
 SHOP_PRICE_FACTOR = 2
 LIST_LIMIT = 100
 PASSPORT_FRIENDS = 3
@@ -91,6 +96,7 @@ REPORT_LIST_LIMIT = 200
 REPORT_FEED_LIMIT = 50
 REPORT_FEED_MAX = 100
 REPORT_SOURCES = ("site", "bot")
+SCANS_UNDER_WAY = ("waiting", "working")
 DASHBOARD_RANGES = (7, 30, 0)
 DASHBOARD_GOODS = 12
 DASHBOARD_POINTS = 400
@@ -172,7 +178,7 @@ def reference_owner(owner_ref: str) -> Owner:
 
 
 def new_token_owner() -> tuple[str, Owner]:
-    token = new_token()
+    token = new_device_key()
     return token, Owner(token_hash=sha256(token))
 
 
@@ -453,7 +459,13 @@ def catalog(session: Session) -> dict[str, Any]:
     }
 
 
-def _checked_crops(session: Session, crops: list[tuple[str, int]]) -> list[dict[str, Any]]:
+def _price_fits(crop: Crop, price: int, stored: dict[str, int]) -> bool:
+    return crop.low <= price <= crop.high or stored.get(crop.key) == price
+
+
+def _checked_crops(
+    session: Session, crops: list[tuple[str, int]], stored: dict[str, int] | None = None
+) -> list[dict[str, Any]]:
     if len(crops) > MAX_CROPS:
         raise Invalid(f"A listing can have up to {MAX_CROPS} crop prices.")
     keys = [key for key, _price in crops]
@@ -465,7 +477,7 @@ def _checked_crops(session: Session, crops: list[tuple[str, int]]) -> list[dict[
         crop = known.get(key)
         if crop is None:
             raise Invalid(f"'{key}' is not a crop the Greenmarket buys.")
-        if not crop.low <= price <= crop.high:
+        if not _price_fits(crop, price, stored or {}):
             raise Invalid(
                 f"The Greenmarket pays {crop.low} to {crop.high} for {crop.name['eng']}, "
                 f"not {price}."
@@ -541,6 +553,8 @@ def check_listing(
     crops: list[tuple[str, int]],
     shop: list[tuple[str, int | None]],
     stored_star_code: str | None = None,
+    stored_prices: dict[str, int] | None = None,
+    prices_from_scan: bool = False,
 ) -> CheckedListing:
     if server not in SERVERS:
         raise Invalid("Pick a server.")
@@ -548,25 +562,38 @@ def check_listing(
         star_code=clean_star_code(star_code, server, stored_star_code),
         server=server,
         name=clean_text(name, NAME_MAX, "name"),
-        crops=_checked_crops(session, crops),
+        crops=_checked_crops(session, crops, stored_prices),
         shop=_checked_shop(session, shop),
     )
-    _require_wanted(market_data(session), server, checked.crops)
+    if not prices_from_scan:
+        _require_wanted(market_data(session), server, checked.crops)
     if not checked.crops and not checked.shop:
         raise Invalid("Add at least one crop price or shop item.")
     return checked
 
 
-def _owned_by(owner: Owner) -> Any:
+def owned_by(owner: Owner, table: Any = MarketListing) -> Any:
     if owner.user_id is not None:
-        return MarketListing.user_id == owner.user_id
+        return table.user_id == owner.user_id
     if owner.ref_hash is not None:
-        return MarketListing.owner_ref_hash == owner.ref_hash
-    return MarketListing.token_hash == owner.token_hash
+        return table.owner_ref_hash == owner.ref_hash
+    return table.token_hash == owner.token_hash
+
+
+def owner_columns(owner: Owner) -> dict[str, Any]:
+    return {
+        "user_id": owner.user_id,
+        "token_hash": owner.token_hash,
+        "owner_ref_hash": owner.ref_hash,
+    }
+
+
+def owner_of(row: Any) -> Owner:
+    return Owner(row.user_id, row.token_hash, row.owner_ref_hash)
 
 
 def find_listing(session: Session, owner: Owner, *, lock: bool = False) -> MarketListing | None:
-    query = select(MarketListing).where(_owned_by(owner))
+    query = select(MarketListing).where(owned_by(owner))
     return session.scalar(query.with_for_update() if lock else query)
 
 
@@ -585,28 +612,35 @@ def linked_account(session: Session, owner_ref: str) -> uuid.UUID | None:
     )
 
 
+def _writable_listing(session: Session, owner: Owner, now: datetime) -> MarketListing:
+    session.execute(delete(MarketListing).where(MarketListing.expires_at <= now))
+    listing = find_listing(session, owner, lock=True)
+    if listing is None:
+        listing = MarketListing(id=uuid.uuid4(), **owner_columns(owner))
+        session.add(listing)
+    return listing
+
+
 def store_listing(
     session: Session,
     owner: Owner,
     checked: CheckedListing,
     linked_user_id: uuid.UUID | None = None,
+    prices_from_scan: bool = False,
 ) -> MarketListing:
     now = datetime.now(UTC)
-    session.execute(delete(MarketListing).where(MarketListing.expires_at <= now))
-    listing = find_listing(session, owner, lock=True)
-    if listing is None:
-        listing = MarketListing(
-            id=uuid.uuid4(),
-            user_id=owner.user_id,
-            token_hash=owner.token_hash,
-            owner_ref_hash=owner.ref_hash,
-        )
-        session.add(listing)
+    listing = _writable_listing(session, owner, now)
     listing.star_code = checked.star_code
     listing.server = checked.server
     listing.name = checked.name
     listing.crops = checked.crops
     listing.shop = checked.shop
+    listing.shop_saved_at = None
+    if not prices_from_scan:
+        listing.scanned_at = None
+        listing.crops_until = None
+        listing.stock_until = None
+        listing.stock_count = None
     if owner.ref_hash is not None:
         listing.linked_user_id = linked_user_id
     listing.saved_at = now
@@ -614,6 +648,96 @@ def store_listing(
     session.flush()
     _record_history(session, listing)
     return listing
+
+
+def multiplier_is_likely(multiplier: int | None) -> bool:
+    return multiplier is not None and MULTIPLIER_MIN <= multiplier <= MULTIPLIER_MAX
+
+
+def scanned_price(coin: int, multiplier: int | None) -> int | None:
+    if not multiplier_is_likely(multiplier):
+        return None
+    return coin if 0 < coin <= SCANNED_PRICE_MAX else None
+
+
+def scan_end(
+    server: str, local_hours: tuple[int, ...], partner_end: datetime | None, now: datetime
+) -> datetime:
+    ours = next_turn(server, local_hours, now)
+    return min(ours, partner_end) if partner_end is not None else ours
+
+
+def scanned_crops(
+    session: Session, found: tuple[glenns_goods.ScannedCrop, ...]
+) -> list[dict[str, Any]]:
+    known = market_data(session).crops
+    by_number = {
+        crop.entity.split(".", 1)[1]: crop
+        for crop in known.values()
+        if crop.entity and "." in crop.entity
+    }
+    by_name = {crop.name["eng"].strip().lower(): crop for crop in known.values()}
+    priced: dict[str, int] = {}
+    for scanned in found:
+        crop = by_number.get(str(scanned.number)) or by_name.get(scanned.name.lower())
+        price = scanned_price(scanned.coin, scanned.multiplier)
+        if crop is not None and price is not None and crop.key not in priced:
+            priced[crop.key] = price
+    return [{"id": key, "price": price} for key, price in priced.items()][:MAX_CROPS]
+
+
+def store_scan(
+    session: Session,
+    owner: Owner,
+    *,
+    star_code: str,
+    server: str,
+    name: str,
+    crops: list[dict[str, Any]],
+    prices_until: datetime,
+    stock_count: int | None,
+    stock_until: datetime | None,
+    linked_user_id: uuid.UUID | None = None,
+) -> MarketListing:
+    now = datetime.now(UTC)
+    listing = _writable_listing(session, owner, now)
+    same_planet = listing.star_code == star_code
+    if same_planet and listing.shop and _shop_is_current(listing, now):
+        listing.shop_saved_at = _shop_saved_at(listing)
+    else:
+        listing.shop = []
+        listing.shop_saved_at = None
+    listing.star_code = star_code
+    listing.server = server
+    listing.name = listing.name or name
+    listing.crops = crops
+    listing.scanned_at = now
+    listing.crops_until = scan_end(server, PRICE_CHANGE_LOCAL_HOURS, prices_until, now)
+    listing.stock_until = scan_end(server, RESET_LOCAL_HOURS, stock_until, now)
+    listing.stock_count = stock_count
+    if owner.ref_hash is not None:
+        listing.linked_user_id = linked_user_id
+    listing.saved_at = now
+    listing.expires_at = now + timedelta(hours=LISTING_HOURS)
+    session.flush()
+    return listing
+
+
+def stored_prices(
+    session: Session, listing: MarketListing | None, star_code: str
+) -> dict[str, int]:
+    if listing is None or listing.star_code != star_code.strip().upper():
+        return {}
+    current = _current_crops(listing, market_data(session).crops, datetime.now(UTC))
+    return {crop["id"]: crop["price"] for crop in current}
+
+
+def holds_scanned_prices(
+    listing: MarketListing | None, stored: dict[str, int], crops: list[tuple[str, int]]
+) -> bool:
+    if listing is None or not stored or not _scan_is_current(listing, datetime.now(UTC)):
+        return False
+    return len(crops) == len(stored) and dict(crops) == stored
 
 
 def planet_hash(server: str, star_code: str) -> str:
@@ -626,7 +750,8 @@ def planet_hash(server: str, star_code: str) -> str:
 def _record_history(session: Session, listing: MarketListing) -> None:
     server, seen = listing.server, listing.saved_at
     priced, stocked = last_price_change(server, seen), last_reset(server, seen)
-    sightings = [("crop", crop["id"], crop["price"], priced) for crop in listing.crops]
+    typed = [] if listing.scanned_at is not None else listing.crops
+    sightings = [("crop", crop["id"], crop["price"], priced) for crop in typed]
     sightings += [("shop", key, price, stocked) for key, price in _stock(listing)]
     if not sightings:
         return
@@ -753,24 +878,43 @@ def history(
     }
 
 
+def _forget_scans(session: Session, owners: list[Owner]) -> None:
+    session.execute(
+        delete(PlanetKeep).where(or_(*(owned_by(owner, PlanetKeep) for owner in owners)))
+    )
+    session.execute(
+        update(PlanetScan)
+        .where(
+            or_(*(owned_by(owner, PlanetScan) for owner in owners)),
+            PlanetScan.state.in_(SCANS_UNDER_WAY),
+        )
+        .values(state="stopped", finished_at=datetime.now(UTC))
+    )
+
+
 def delete_listings(session: Session, owners: list[Owner]) -> None:
     if owners:
-        session.execute(delete(MarketListing).where(or_(*(_owned_by(owner) for owner in owners))))
+        session.execute(delete(MarketListing).where(or_(*(owned_by(owner) for owner in owners))))
+        _forget_scans(session, owners)
 
 
 def _stamp(moment: datetime) -> str:
     return moment.astimezone(UTC).isoformat()
 
 
+def _shop_saved_at(listing: MarketListing) -> datetime:
+    return listing.shop_saved_at or listing.saved_at
+
+
 def _shop_is_current(listing: MarketListing, now: datetime) -> bool:
-    return listing.saved_at >= last_reset(listing.server, now)
+    return _shop_saved_at(listing) >= last_reset(listing.server, now)
 
 
-def _fresh_crops(
-    crops: list[Any], server: str, saved_at: datetime, known: dict[str, Crop], now: datetime
-) -> list[dict[str, Any]]:
-    if server not in SERVER_UTC_OFFSET or saved_at < last_price_change(server, now):
-        return []
+def _scan_is_current(listing: MarketListing, now: datetime) -> bool:
+    return listing.crops_until is not None and listing.crops_until > now
+
+
+def _known_crops(crops: list[Any], known: dict[str, Crop]) -> list[dict[str, Any]]:
     return [
         {"id": crop["id"], "price": crop["price"]}
         for crop in crops
@@ -778,10 +922,46 @@ def _fresh_crops(
     ]
 
 
+def _fresh_crops(
+    crops: list[Any], server: str, saved_at: datetime, known: dict[str, Crop], now: datetime
+) -> list[dict[str, Any]]:
+    if server not in SERVER_UTC_OFFSET or saved_at < last_price_change(server, now):
+        return []
+    return _known_crops(crops, known)
+
+
 def _current_crops(
     listing: MarketListing, known: dict[str, Crop], now: datetime
 ) -> list[dict[str, Any]]:
+    if listing.scanned_at is not None:
+        return _known_crops(listing.crops, known) if _scan_is_current(listing, now) else []
     return _fresh_crops(listing.crops, listing.server, listing.saved_at, known, now)
+
+
+def _scan_payload(listing: MarketListing, now: datetime) -> dict[str, Any] | None:
+    scanned, crops_until, stock_until = (
+        listing.scanned_at,
+        listing.crops_until,
+        listing.stock_until,
+    )
+    if scanned is None or crops_until is None or stock_until is None:
+        return None
+    return {
+        "by": glenns_goods.NAME,
+        "url": glenns_goods.SITE,
+        "scannedAt": _stamp(scanned),
+        "cropsUntil": _stamp(crops_until),
+        "stockCount": listing.stock_count if stock_until > now else None,
+        "stockUntil": _stamp(stock_until),
+    }
+
+
+def _price_source(listing: MarketListing, now: datetime) -> dict[str, Any]:
+    scan = _scan_payload(listing, now)
+    return {"source": "scanned" if scan else "player", "scan": scan}
+
+
+PLAYER_REPORTED = {"source": "player", "scan": None}
 
 
 def checked_passport_prices(
@@ -835,6 +1015,7 @@ def listing_payload(
         "shopPrices": {key: price for key, price in stock if price is not None},
         "savedAt": _stamp(listing.saved_at),
         "expiresAt": _stamp(listing.expires_at),
+        **_price_source(listing, now),
     }
 
 
@@ -1185,7 +1366,8 @@ def _listing_card(
     priced = payload["crops"]
     newer = _saved_moment(prices)
     if (
-        prices is not None
+        not _scan_is_current(listing, now)
+        and prices is not None
         and newer is not None
         and newer > listing.saved_at
         and prices.get("server") == listing.server
@@ -1222,6 +1404,7 @@ def _listing_card(
         "frame": owner.frame,
         "theme": theme,
         "crops": crops,
+        "scanned": bool(crops) and _scan_is_current(listing, now),
         "shop": shop,
     }
 
@@ -1259,6 +1442,7 @@ def _profile_payload(
         "frame": owner.frame,
         "theme": theme,
         "crops": _card_crops(session, data, priced),
+        "scanned": False,
         "shop": [],
     }
 
@@ -1386,14 +1570,25 @@ def list_listings(
     return {"listings": listings, "limit": limit, "now": _stamp(now)}
 
 
-def _newest_per_planet(session: Session, server: str, now: datetime) -> list[MarketListing]:
-    seen: set[str] = set()
-    newest = []
+def _listings_by_planet(
+    session: Session, server: str, now: datetime
+) -> dict[str, list[MarketListing]]:
+    planets: dict[str, list[MarketListing]] = {}
     for listing in session.scalars(_live(session, server, now).limit(SCAN_LIMIT)):
-        if listing.star_code not in seen:
-            seen.add(listing.star_code)
-            newest.append(listing)
-    return newest
+        planets.setdefault(listing.star_code, []).append(listing)
+    return planets
+
+
+def _priced_listing(newest_first: list[MarketListing], now: datetime) -> MarketListing:
+    scanned = [listing for listing in newest_first if _scan_is_current(listing, now)]
+    return max(scanned, key=lambda listing: listing.scanned_at) if scanned else newest_first[0]
+
+
+def _stocked_listing(newest_first: list[MarketListing], now: datetime) -> MarketListing | None:
+    stocked = [
+        listing for listing in newest_first if listing.shop and _shop_is_current(listing, now)
+    ]
+    return max(stocked, key=_shop_saved_at, default=None)
 
 
 def _planet(listing: MarketListing) -> dict[str, Any]:
@@ -1417,31 +1612,48 @@ def _described(entity: Entity) -> dict[str, Any]:
     return described
 
 
+def _by_usual_price(
+    crop: Crop, offers: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    ranked = sorted(offers, key=lambda offer: -offer["price"])
+    usual = [offer for offer in ranked if crop.low <= offer["price"] <= crop.high]
+    unusual = [offer for offer in ranked if not crop.low <= offer["price"] <= crop.high]
+    return usual, unusual
+
+
 def board(session: Session, server: str) -> dict[str, Any]:
     now = datetime.now(UTC)
     data = market_data(session)
     reset = last_reset(server, now)
-    listings = _newest_per_planet(session, server, now)
+    planets = _listings_by_planet(session, server, now)
     paying: dict[str, list[dict[str, Any]]] = {}
     selling: dict[str, list[dict[str, Any]]] = {}
-    for listing in listings:
-        for crop in _current_crops(listing, data.crops, now):
-            paying.setdefault(crop["id"], []).append({**_planet(listing), "price": crop["price"]})
-        if listing.saved_at >= reset:
-            for key, price in _stock(listing):
-                selling.setdefault(key, []).append({**_planet(listing), "price": price})
+    for listings in planets.values():
+        priced = _priced_listing(listings, now)
+        source = _price_source(priced, now)
+        for crop in _current_crops(priced, data.crops, now):
+            paying.setdefault(crop["id"], []).append(
+                {**_planet(priced), "price": crop["price"], **source}
+            )
+        stocked = _stocked_listing(listings, now)
+        if stocked is not None:
+            planet = {**_planet(stocked), "savedAt": _stamp(_shop_saved_at(stocked))}
+            for key, price in _stock(stocked):
+                selling.setdefault(key, []).append({**planet, "price": price, **PLAYER_REPORTED})
 
     groups = wanted_groups(data, server, now)
     wanted = {key for group in groups for key in group}
     entities = _crop_entities(session, [data.crops[key] for key in paying])
     crops = []
     for key, offers in paying.items():
-        offers.sort(key=lambda offer: -offer["price"])
+        crop = data.crops[key]
+        usual, unusual = _by_usual_price(crop, offers)
+        offers = [*usual, *unusual]
         crops.append(
             {
-                **_crop_payload(entities, data.crops[key]),
+                **_crop_payload(entities, crop),
                 "wanted": key in wanted,
-                "best": offers[0]["price"],
+                "best": usual[0]["price"] if usual else None,
                 "planets": len(offers),
                 "offers": offers[:CROP_OFFERS],
             }
@@ -1449,8 +1661,8 @@ def board(session: Session, server: str) -> dict[str, Any]:
     crops.sort(
         key=lambda crop: (
             not crop["wanted"],
-            -crop["best"] / crop["max"],
-            -crop["best"],
+            -(crop["best"] or 0) / crop["max"],
+            -(crop["best"] or 0),
             crop["id"],
         )
     )
@@ -1478,7 +1690,7 @@ def board(session: Session, server: str) -> dict[str, Any]:
         "cropsUntil": _stamp(next_turn(server, PRICE_CHANGE_LOCAL_HOURS, now)),
         "shopSince": _stamp(reset),
         "shopUntil": _stamp(next_turn(server, RESET_LOCAL_HOURS, now)),
-        "planets": len(listings),
+        "planets": len(planets),
         "wanted": groups,
         "crops": crops,
         "shop": shop,
@@ -1506,12 +1718,13 @@ def remove_listing(session: Session, actor: Actor, listing_id: uuid.UUID) -> Non
     listing = session.get(MarketListing, listing_id)
     if listing is None:
         raise NotFound("No such listing.")
-    owner = Owner(listing.user_id, listing.token_hash, listing.owner_ref_hash)
+    owner = owner_of(listing)
     account = f" {listing.user_id}" if listing.user_id else ""
     star_code = listing.star_code
     _forget_current_history(session, listing.server, star_code)
     session.delete(listing)
     session.flush()
+    _forget_scans(session, [owner])
     logger.warning(
         "market listing %s (Star Code %s, owned by %s%s) removed by admin %s at %s",
         listing_id,
@@ -1586,7 +1799,7 @@ def report_listing(
         raise Invalid("Pick a reason.")
     cleaned = clean_text(note, REPORT_NOTE_MAX, "note")
     listing = _reportable(session, listing_id)
-    mine = Owner(listing.user_id, listing.token_hash, listing.owner_ref_hash)
+    mine = owner_of(listing)
     if mine in owners:
         raise Invalid("You cannot report your own listing.")
     key = reporter_hash(reporter)

@@ -17,6 +17,7 @@ from app.services import (
     hoyolab_vault,
     indexnow,
     notify,
+    planet_scan,
     push,
 )
 from app.services import auth as auth_service
@@ -116,6 +117,11 @@ def main(argv: list[str] | None = None) -> int:
     trying.add_argument("--check-in", action="store_true", help="also check in for today")
     trying.add_argument("--redeem", metavar="CODE", help="also redeem this one code")
     commands.add_parser(
+        "planet-scans",
+        help="finish the planet scans that wait, scan the planets kept listed again after a "
+        "price change and delete old scans; run it every minute",
+    )
+    commands.add_parser(
         "clear-anonymous-photos",
         help="delete stored pictures of passports made without an account (idempotent)",
     )
@@ -136,6 +142,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "hoyolab-cleanup":
         deleted = hoyolab_cleanup.run(database.SessionLocal, datetime.now(UTC))
         print(json.dumps({"deleted": deleted}))
+        return 0
+    if args.command == "planet-scans":
+        get_settings().check_partner_address()
+        planet_scan.run_pass(database.SessionLocal)
         return 0
     if args.command == "hoyolab-try":
         return _try_hoyolab(args)

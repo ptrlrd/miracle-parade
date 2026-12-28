@@ -30,7 +30,10 @@ PUBLIC_FIELDS = {
     "shopPrices",
     "savedAt",
     "expiresAt",
+    "source",
+    "scan",
 }
+OFFER_FIELDS = {"listingId", "starCode", "name", "savedAt", "price", "source", "scan"}
 
 
 def grown(key, name, visibility="public"):
@@ -342,7 +345,7 @@ def test_a_bot_posts_for_a_person_by_owner_reference(make_bot, anon, db, stocked
 
     found = bot.get(f"{BASE}/mine", params={"ownerRef": "1234567890"}).json()["listing"]
     assert found["name"] == "Kiki"
-    assert bot.get(f"{BASE}/mine", params={"ownerRef": "999"}).json() == {"listing": None}
+    assert bot.get(f"{BASE}/mine", params={"ownerRef": "999"}).json()["listing"] is None
     assert "1234567890" not in anon.get(f"{BASE}/listings").text
     assert bot.post(f"{BASE}/mine/delete", json={"ownerRef": "1234567890"}).status_code == 200
     assert [entry["starCode"] for entry in listed(anon)] == ["EUR-OTHER1"]
@@ -632,14 +635,14 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
         ("EUR-AAAA01", 30),
         ("EUR-CCCC03", 12),
     ]
-    assert set(tomato["offers"][0]) == {"listingId", "starCode", "name", "savedAt", "price"}
+    assert set(tomato["offers"][0]) == OFFER_FIELDS
     assert (pumpkin["id"], pumpkin["best"], pumpkin["planets"]) == ("pumpkin", 50, 1)
 
     lamp, sofa = today["shop"]
     assert (lamp["id"], lamp["price"], lamp["planets"]) == ("furniture.star-lamp", 300, 2)
     assert (sofa["id"], sofa["price"], sofa["planets"]) == ("furniture.cloud-sofa", 900, 1)
     assert {offer["starCode"] for offer in lamp["offers"]} == {"EUR-AAAA01", "EUR-BBBB02"}
-    assert set(lamp["offers"][0]) == {"listingId", "starCode", "name", "savedAt", "price"}
+    assert set(lamp["offers"][0]) == OFFER_FIELDS
     assert lamp["best"] is None and lamp["offers"][0]["price"] is None
 
     assert board(anon, server="asia")["planets"] == 1
@@ -1637,9 +1640,8 @@ def test_the_public_board_matches_the_site_and_is_open_to_any_origin(anon, db, s
     site, public = board(anon, langs="jpn"), served.json()
     assert public.pop("now") and site.pop("now")
     assert public == site and public["crops"] and public["shop"]
-    offer = {"listingId", "starCode", "name", "savedAt", "price"}
-    assert all(set(each) == offer for row in public["crops"] for each in row["offers"])
-    assert all(set(each) == offer for row in public["shop"] for each in row["offers"])
+    assert all(set(each) == OFFER_FIELDS for row in public["crops"] for each in row["offers"])
+    assert all(set(each) == OFFER_FIELDS for row in public["shop"] for each in row["offers"])
     assert anon.get(V1_BOARD).status_code == 422
     assert anon.get(V1_BOARD, params={"server": "moon"}).status_code == 422
 

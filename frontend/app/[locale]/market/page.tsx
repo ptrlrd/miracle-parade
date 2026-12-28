@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
 import { MarketBoard } from "@/app/components/tools/MarketBoard";
+import { ScanWords } from "@/app/components/tools/scan-words";
 import type { Locale } from "@/i18n/locales";
+import { hasOwnMessage } from "@/i18n/messages";
 import { getMarketCatalog, getShopCurrencyName } from "@/lib/calculator-data";
+import { TIMED_WORDS, type TimedWord } from "@/lib/planet-scan";
 import { pageMetadata } from "@/lib/seo";
 import { SharePage } from "@/app/components/share/SharePage";
 import { withMessages } from "@/app/components/shell/withMessages";
@@ -13,11 +16,17 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/market", { title: t("pageTitle"), description: t("lead") });
 }
 
+async function translatedWords(locale: Locale): Promise<TimedWord[]> {
+  const own = await Promise.all(TIMED_WORDS.map((word) => hasOwnMessage(locale, `marketBoard.${word}`)));
+  return TIMED_WORDS.filter((_, at) => own[at]);
+}
+
 async function MarketBoardPage() {
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
-  const [catalog, currency] = await Promise.all([
+  const [catalog, currency, translated] = await Promise.all([
     getMarketCatalog(locale),
     getShopCurrencyName(locale),
+    translatedWords(locale),
   ]);
 
   return (
@@ -28,12 +37,14 @@ async function MarketBoardPage() {
         descriptionKey="marketBoard.lead"
         kind="WebApplication"
       />
-      <MarketBoard
-        catalog={catalog}
-        currency={currency}
-        title={t("nav.market")}
-        share={<SharePage title={t("nav.market")} />}
-      />
+      <ScanWords translated={translated}>
+        <MarketBoard
+          catalog={catalog}
+          currency={currency}
+          title={t("nav.market")}
+          share={<SharePage title={t("nav.market")} />}
+        />
+      </ScanWords>
     </>
   );
 }
