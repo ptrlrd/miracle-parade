@@ -748,3 +748,73 @@ describe("a piece that belongs to a room", () => {
     expect((await view(wall)).lead).not.toContain("matching");
   });
 });
+
+describe("a story character's page", () => {
+  it("lists the stories you meet them in and drops one of a hidden Neighbor", async () => {
+    const met = (page: string, text: string) => ({ ...row("Where you meet them", text), href: `https://miracleparade.com/neighbors/${page}` });
+    const kate = make("neighbor", "1", "Kate", {
+      role: "npc",
+      birthday: nothing,
+      unlock: nothing,
+      lovedGifts: [],
+      likedGifts: [],
+      extra: [met("harpeno#data-quests", 'Bond Lv. 8, in the Memo "A Race Against Time".'), met("frostia#data-quests", "Bond Lv. 2.")],
+    });
+    world.entities = [kate, make("neighbor", "2", "Harpeno", { lovedGifts: [], likedGifts: [] })];
+    const page = await view(kate);
+    expect(page.body("stories")).toBe("Harpeno's story: Bond Lv. 8, in the Memo &quot;A Race Against Time&quot;.");
+    expect(page.markup("stories")).toContain('href="/neighbors/harpeno#data-quests"');
+    expect(page.details).not.toContain("Where you meet them");
+    expect(page.all).not.toMatch(/frostia|Bond Lv\. 2/i);
+  });
+});
+
+describe("currencies and pools", () => {
+  const yarn = make("currency", "17", "Yarn");
+  const whistle = make("currency", "29", "Sea Whistle");
+  const dress = make("clothing", "1", "Waltz Dress", { category: "dress", sellPrice: nothing });
+  const sold = (ref: string, name: string, price: number) => ({ item: [{ ref, name: { eng: name } }], price, limit: 1, currency: [{ name: { eng: "Yarn" } }] });
+  const pool = make("banner", "4", "Waltz", {
+    currencies: [refOf(whistle)],
+    tables: ["pool-4", "exchange-4"].map((section) => ({ table: "starsea-call-pools", section })),
+    featured: [],
+    status: "current",
+  });
+
+  beforeEach(() => {
+    world.entities = [yarn, whistle, dress, pool];
+    world.tables = {
+      "starsea-call-pools": table([
+        { id: "pool-4", rows: [[100, 2], [24, 2.6], [22, 2.6], [20, 2.6], [8, 90]].map(([qty, chance]) => ({ item: [{ qty, name: { eng: "Yarn" } }], qty, chance })) },
+        { id: "exchange-4", rows: [sold("clothing.1", "Waltz Dress", 200), sold("clothing.hidden", "Secret Hat", 45)] },
+      ]),
+      currencies: table([{ id: "exchange", rows: [{ from: [{ name: { eng: "Sea Whistle" } }], to: [{ name: { eng: "Lucasprout" } }], rate: 60 }] }]),
+    };
+  });
+
+  it("says on the currency page how it is earned and what it buys", async () => {
+    const page = await view(yarn);
+    expect(page.body("earn")).toBe("Calls on Waltz pay 8 to 100 Yarn each. They pay Yarn, not pieces, so there are no duplicates.");
+    expect(page.body("spend")).toContain("A piece costs 200 Yarn, and you can buy each one once. One of each of the 1 piece costs 200 Yarn. It doesn't expire.");
+    expect(page.all).not.toContain("Secret Hat");
+  });
+
+  it("adds the written price of an extra copy to where it is spent", async () => {
+    const page = await view({ ...yarn, extra: [row("Extra copies", "Another copy costs half.")] });
+    expect(page.body("spend")).toContain("Another copy costs half.");
+    expect(page.details).not.toContain("Extra copies");
+  });
+
+  it("says on the pool page what a call costs, the chance per bundle and the price per piece", async () => {
+    const page = await view(pool);
+    expect(page.ids.indexOf("what-it-takes")).toBeLessThan(page.ids.indexOf("pool-4"));
+    expect(page.body("what-it-takes")).toBe(
+      [
+        "Each call costs 1 Sea Whistle (60 Lucasprouts) and pays 8 to 100 Yarn, with 20 or more at least once every 10 calls.",
+        "Calls pay Yarn only, and you buy the pieces with it, so no piece has a chance of its own.",
+        "Chance per call 100 Yarn 2% 24, 22, or 20 Yarn 2.67% each, 8% in all 8 Yarn 90%",
+        "Price per piece 200 Yarn Waltz Dress The only piece costs 200 Yarn.",
+      ].join(" "),
+    );
+  });
+});

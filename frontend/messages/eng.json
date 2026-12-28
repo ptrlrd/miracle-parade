@@ -1,4 +1,32 @@
 {
+  "currencyTerms": {
+    "callPays": "Calls on <pools></pools> pay {min} to {max} {name} each.",
+    "noDuplicates": "They pay {name}, not pieces, so there are no duplicates.",
+    "pieceOnce": "A piece costs {prices} {name}, and you can buy each one once.",
+    "piece": "A piece costs {prices} {name}.",
+    "oneOfEach": "One of each of the {count, plural, one {# piece} other {# pieces}}{pools, plural, one {} other { in a pool}} costs {total} {name}.",
+    "alsoSold": "Also sold: {items}.",
+    "keeps": "It doesn't expire.",
+    "duplicate": "Duplicates from <pools></pools> turn into {name}.",
+    "set": "The full {count}-piece set costs {total} {name}.",
+    "byQuality": "By quality",
+    "quality": "A duplicate gives {gives}. A piece costs {costs}.",
+    "milestones": "Omnidex milestones pay {total} in all: {list}.",
+    "seasonMilestones": "The Season of Snowfall Omnidex adds {total}, at {steps} entries.",
+    "giftarium": "The Giftarium has {count} gifts for {min} to {max} each, {total} for one of everything.",
+    "likes": "Likes on your MiniCorner event post pay up to {total}: {list}.",
+    "joining": "Joining a MiniCorner event pays {paid}, by mail."
+  },
+  "poolTerms": {
+    "title": "What it takes",
+    "cost": "Each call costs 1 <cost></cost>{rate, plural, =0 {} other { ({rate} Lucasprouts)}} and pays {min} to {max} {name}, with 20 or more at least once every 10 calls.",
+    "onlyBundles": "Calls pay {name} only, and you buy the pieces with it, so no piece has a chance of its own.",
+    "chances": "Chance per call",
+    "each": "{chance} each, {total} in all",
+    "prices": "Price per piece",
+    "all": "{count, plural, one {The only piece costs} other {All # pieces cost}} {total} {name}.",
+    "estimate": "Our estimate: a call pays about 10 {name} on average, so the full set takes around 70 to 75 calls."
+  },
   "site": {
     "name": "Miracle Parade",
     "tagline": "A community wiki and database for Petit Planet",
@@ -1621,6 +1649,10 @@
     },
     "craft": "Craft",
     "moreLikeThis": "More like this",
+    "meeting": {
+      "title": "Where you meet them",
+      "story": "<link>{name}'s story</link>:"
+    },
     "family": {
       "title": "{stem}: {count, plural, =2 {both} other {all #}} compared",
       "jump": "Compare {count, plural, =2 {both} other {all #}}",
