@@ -4297,8 +4297,6 @@
     "ingredientsTitle": "食材",
     "needsGrade": "这一格需要{grade}品质。",
     "unknownSlot": "维基还没有列出哪些东西算作{name}。",
-    "takesProduceMeat": "这里可以用蔬菜，也可以用肉、蛋、奶、鱼或海胆。",
-    "takesMeat": "这里可以用肉、蛋、奶、鱼或海胆。",
     "takesGrade": "食材的品质必须是{grade}。",
     "seeAll": "查看全部{count}种",
     "relatedTitle": "相似菜肴",

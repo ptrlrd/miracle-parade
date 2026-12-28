@@ -4297,8 +4297,6 @@
     "ingredientsTitle": "Bahan",
     "needsGrade": "Slot ini butuh kualitas {grade}.",
     "unknownSlot": "Wiki belum mencantumkan apa saja yang terhitung sebagai {name}.",
-    "takesProduceMeat": "Sayuran bisa dipakai di sini, begitu juga daging, telur, susu, ikan, atau bulu babi.",
-    "takesMeat": "Daging, telur, susu, ikan, atau bulu babi bisa dipakai di sini.",
     "takesGrade": "Bahannya harus berkualitas {grade}.",
     "seeAll": "Lihat semua ({count})",
     "relatedTitle": "Hidangan serupa",

@@ -4297,8 +4297,6 @@
     "ingredientsTitle": "Ingredientes",
     "needsGrade": "Este espaço pede qualidade {grade}.",
     "unknownSlot": "A wiki ainda não lista o que conta como {name}.",
-    "takesProduceMeat": "Aqui servem legumes e verduras, e também carne, ovos, leite, peixe ou ouriço-do-mar.",
-    "takesMeat": "Aqui servem carne, ovos, leite, peixe ou ouriço-do-mar.",
     "takesGrade": "O ingrediente precisa ser de qualidade {grade}.",
     "seeAll": "Ver todos os {count}",
     "relatedTitle": "Pratos semelhantes",

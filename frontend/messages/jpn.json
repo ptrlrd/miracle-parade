@@ -4380,8 +4380,6 @@
     "ingredientsTitle": "材料",
     "needsGrade": "この枠は品質{grade}が必要です。",
     "unknownSlot": "{name}に当てはまるものは、まだウィキに載っていません。",
-    "takesProduceMeat": "野菜のほか、肉・卵・牛乳・魚・ウニも使えます。",
-    "takesMeat": "肉・卵・牛乳・魚・ウニが使えます。",
     "takesGrade": "食材の品質は「{grade}」である必要があります。",
     "seeAll": "{count}件すべて見る",
     "relatedTitle": "似た料理",

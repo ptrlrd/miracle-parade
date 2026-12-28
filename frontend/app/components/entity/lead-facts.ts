@@ -7,15 +7,17 @@ import { getDataTable } from "@/lib/data-tables";
 import { feastFacts } from "@/lib/dish-cooking";
 import { withRowRefs, zoneCell, zoneRow, zoneSection } from "@/lib/islets";
 import { localize } from "@/lib/localize";
+import type { LeadLine } from "@/lib/lead-line";
 import { oreLead } from "@/lib/ore-lead";
 import { articleFor, getWhere, whereRole, type Where } from "@/lib/where";
 import type { Entity, Forage, Islet, Localized, Neighbor, Planetoid, Recipe } from "@/types/game-data";
+import { writeLine } from "./write-line";
+import { fruitLines, plainForageLines } from "./source-lines";
 import { NAMED_ISLETS, ORE_SENTENCES, oreSentences } from "./ore-sentences";
 
 const NAMED = 3;
 const NAMED_CREATURES = 2;
 const REGULAR_GRADE = "Regular";
-const TYPES_WITH_ARTICLE = new Set(["Flower", "Fruit", "Mushroom", "Seed", "Shrub", "Tree"]);
 const OPENS_LATER = /^(after|at|by|during|in|on|once|when|while|with)\b/i;
 const HOME_PLANET = /\byour planet\b/i;
 const COOKING_TABLE = "cooking";
@@ -123,7 +125,7 @@ export async function planetoidSentences(entity: Planetoid, name: string, locale
   ];
 }
 
-async function woodSentence(where: Where, name: string, locale: Locale): Promise<string> {
+export async function woodSentence(where: Where, name: string, locale: Locale): Promise<string> {
   const t = await getTranslations();
   const trees = where.droppedBy.filter((source) => source.method === "chop").map((source) => localize(source.name, locale));
   if (trees.length === 1) {
@@ -157,33 +159,41 @@ async function placeSentence(where: Where, name: string, locale: Locale): Promis
   });
 }
 
+export async function gradeSentences(entity: Entity, name: string, locale: Locale): Promise<string[] | null> {
+  const t = await getTranslations("detail.lead");
+  const crop = factText(entity, "Crop", locale);
+  const grade = factRow(entity, "Grade")?.value;
+  if (!crop || !grade?.eng || grade.eng === REGULAR_GRADE) return null;
+  const how = factRow(entity, "How to grow");
+  const seeds = factText(entity, "Grown from", locale);
+  return [
+    t("forageGrade", { name, grade: localize(grade, locale), crop }),
+    how ? `${localize(how.label, locale)}: ${localize(how.value, locale)}` : "",
+    seeds ? t("forageSeeds", { seeds }) : "",
+  ];
+}
+
 async function ungatheredSentences(entity: Forage, name: string, locale: Locale): Promise<string[]> {
   const t = await getTranslations("detail.lead");
+  const spoken = await voices(locale);
+  const write = (lines: readonly LeadLine[]) => lines.map((line) => writeLine(line, spoken, locale)).filter(Boolean);
+  const crop = factText(entity, "Crop", locale);
+  const fruit = crop ? [] : write(await fruitLines(entity));
+  if (fruit.length > 0) return fruit;
   const tree = factText(entity, "Grows on", locale);
   if (tree) return [t.markup("forageTree", { ...plainMarkup, name, tree: () => tree })];
-  const crop = factText(entity, "Crop", locale);
   const seeds = factText(entity, "Grown from", locale);
   if (crop) {
-    const grade = factRow(entity, "Grade")?.value;
+    const graded = await gradeSentences(entity, name, locale);
+    if (graded) return graded;
     const how = factRow(entity, "How to grow");
-    const graded = grade?.eng && grade.eng !== REGULAR_GRADE;
     return [
-      graded
-        ? t("forageGrade", { name, grade: localize(grade, locale), crop })
-        : seeds
-          ? t("forageCrop", { name, seeds })
-          : t.markup("foragePlain", { ...plainMarkup, name }),
+      seeds ? t("forageCrop", { name, seeds }) : t.markup("foragePlain", { ...plainMarkup, name }),
       how ? `${localize(how.label, locale)}: ${localize(how.value, locale)}` : "",
-      graded && seeds ? t("forageSeeds", { seeds }) : "",
     ];
   }
-  const plant = factText(entity, "Grows into", locale);
-  if (plant) return [t("forageSeed", { name, plant })];
-  const type = factRow(entity, "Type")?.value.eng ?? "";
-  if (locale === DEFAULT_LOCALE && TYPES_WITH_ARTICLE.has(type)) {
-    return [t("forageType", { name, type: type.toLowerCase() })];
-  }
-  return [t.markup("foragePlain", { ...plainMarkup, name })];
+  const said = write(await plainForageLines(entity));
+  return said.length > 0 ? said : [t.markup("foragePlain", { ...plainMarkup, name })];
 }
 
 export async function oreDescription(entity: Forage, locale: Locale): Promise<string[] | null> {

@@ -423,3 +423,174 @@ describe("the tags under an islet's name", () => {
     expect(html(tag)).not.toContain("whitespace-nowrap");
   });
 });
+
+describe("where a piece comes from, at the top", () => {
+  const piece = (extra: object[] = []) =>
+    make("furniture", "2132", "Live Display", { category: "functional", size: nothing, sellPrice: nothing, setTheme: nothing, extra });
+  const harpeno = make("neighbor", "1017", "Harpeno", { lovedGifts: [], likedGifts: [] });
+  const archiboo = make("currency", "200025", "White Archiboo");
+  const mentionOf = (key: string, id: string, rows: object[], title = "Season of Snowfall") => ({
+    key,
+    title: { eng: title },
+    section: { id, title: { eng: "Neighbor Keepsakes" }, columns: [{ key: "cost", label: { eng: "Archiboos" }, type: "number" }] },
+    rows,
+  });
+  const reward = [{ ref: "furniture.2132", name: { eng: "Live Display" } }];
+  const giver = [{ ref: "neighbor.1017", name: { eng: "Harpeno" } }];
+  const keepsake = mentionOf("neighbor-keepsakes", "keepsakes", [{ neighbor: giver, stage: 2, cost: 32, repeat: 16, reward }]);
+
+  beforeEach(() => {
+    world.entities = [harpeno, archiboo];
+    world.tables = {
+      "neighbor-keepsakes": table([{ id: "archiboos", rows: [{ neighbor: giver, archiboo: [{ ref: "currency.200025", name: { eng: "White Archiboo" } }] }] }]),
+    };
+  });
+
+  it("names the neighbor, stage and cost of a Keepsake, links them, and drops the table below", async () => {
+    world.mentions = [keepsake];
+    const page = await view(piece([row("Obtained from", "Neighbor Keepsakes")]));
+    expect(page.lead).toBe(
+      "Live Display is a functional piece for your home. It's Harpeno's Growth Stage 2 Keepsake, for 32 White Archiboos. An extra copy costs 16.",
+    );
+    expect(page.strip[0]).toBe("How to get: Harpeno's Keepsake, Growth Stage 2");
+    expect(page.stripMarkup).toContain('href="/neighbors/harpeno#data-neighbor-keepsakes"');
+    expect(page.ids).not.toContain("extras");
+  });
+
+  it("says when a season Keepsake needs the pass, with the price of an extra copy only", async () => {
+    world.mentions = [
+      mentionOf("season-of-snowfall", "neighbor-keepsakes", [{ neighbor: giver, stage: 4, track: { eng: "Travel Pass" }, repeat: 5, reward }]),
+    ];
+    expect((await view(piece())).lead).toContain(
+      "It's Harpeno's Growth Stage 4 Keepsake in the Season of Snowfall. It's on the Travel Pass track, so you need the pass. An extra copy costs 5 White Archiboos.",
+    );
+  });
+
+  it("never writes a neighbor who has no public page into the source line", async () => {
+    world.entities = [archiboo];
+    world.mentions = [keepsake];
+    const page = await view(piece([row("Obtained from", "Neighbor Keepsakes")]));
+    expect(page.lead).toBe("Live Display is a functional piece for your home. How to get: Neighbor Keepsakes.");
+    expect(page.strip.join(" ")).not.toContain("Harpeno");
+  });
+
+  it("prices a Giftarium piece and says how its stand works", async () => {
+    const giftarium = (stand: string) => [
+      mentionOf("neighbor-services", "giftarium", [{ item: reward, price: [{ name: { eng: "Omni-Voucher" }, qty: 25 }], stand: { eng: stand } }]),
+    ];
+    world.mentions = giftarium("Rotates daily");
+    const page = await view(piece());
+    expect(page.lead).toContain("It costs 25 Omni-Vouchers at the Giftarium in the Omni-Gallery, on a stand that changes daily.");
+    expect(page.strip[0]).toBe("How to get: 25 Omni-Vouchers at the Giftarium");
+    world.mentions = giftarium("Always on display");
+    expect((await view(piece())).lead).toContain("where it's always on display.");
+  });
+
+  it("says how many sales a Trading Rack takes", async () => {
+    const racks = (sales: number) => [mentionOf("neighbor-services", "trading-racks", [{ rack: reward, sales }])];
+    world.mentions = racks(10);
+    expect((await view(piece())).lead).toContain("Sell 10 items through a Trading Rack, then claim this one from Fella at the Galactic Bazaar.");
+    world.mentions = racks(0);
+    expect((await view(piece())).lead).toContain("Fella gives you this first rack at the Galactic Bazaar. You don't have to sell anything first.");
+  });
+
+  it("puts a written source in place of the label and keeps it out of the details", async () => {
+    const page = await view(piece([row("Obtained from", "Memo Task Reward"), row("Source details", "Mobai gives you one.")]));
+    expect(page.lead).toBe("Live Display is a functional piece for your home. Mobai gives you one.");
+    expect(page.strip[0]).toBe("How to get: Memo Task Reward");
+    expect(page.details).not.toContain("Source details");
+  });
+});
+
+describe("where a gathered thing comes from, at the top", () => {
+  const found = (name: string, extra: object[] = [], more: object = {}) =>
+    make("forage", name.toLowerCase().replace(/ /g, "-"), name, { locations: [], seasons: [], sellPrice: nothing, extra, ...more });
+  const bazaar = (id: string, price: number, currency: string, section: string, title: string) => ({
+    key: "shops",
+    title: { eng: "Shops" },
+    section: { id: section, title: { eng: title }, columns: [] },
+    rows: [{ item: [{ ref: id, name: { eng: "x" } }], price, currency: { eng: currency } }],
+  });
+
+  it("finds the tree that bears a fruit even when the fruit does not name it", async () => {
+    const shoot = found("Bamboo Shoot");
+    const starsea = make("planetoid", "starsea", "Starsea Islets", { biome: "unknown", unlock: nothing });
+    const bamboo = found("Bamboo", [row("Bears", "Bamboo Shoot")], { locations: [refOf(starsea)] });
+    world.entities = [shoot, bamboo, starsea];
+    world.tables = {
+      drops: table([
+        { id: "tree-shaking", rows: [{ tree: [{ ref: bamboo.id, name: { eng: "Bamboo" } }], item: [{ name: { eng: "Bamboo Shoot" } }], chance: { eng: "99.9%" } }] },
+      ]),
+    };
+    expect((await view(shoot)).lead).toBe(
+      "Bamboo Shoot drops from Bamboo. Shaking gives you one 99.9% of the time. Bamboo grows on Starsea Islets.",
+    );
+  });
+
+  it("calls Neighbor clothing clothing and points to the version you can wear", async () => {
+    const pair = found("Sunny Sneakers", [row("Obtained from", "Neighbor Wardrobe")]);
+    const own = make("clothing", "1", "Sunny Sneakers", {
+      sources: { value: [{ type: "shop", label: { eng: "Loomix Mart" }, price: 900, currency: { eng: "Footprint" } }] },
+    });
+    world.entities = [pair, own];
+    world.mentions = [bazaar(pair.id, 300, "Neighbor Outfit Token", "wardrobe", "Neighbor Wardrobe")];
+    const page = await view(pair);
+    expect(page.lead).toBe(
+      "Sunny Sneakers is clothing for your Neighbors, not something you gather. To wear it yourself, buy the player version at Loomix Mart for 900 Footprints. For your Neighbors, it's sold at Neighbor Wardrobe for 300 Neighbor Outfit Token.",
+    );
+    expect(page.leadMarkup).toContain('href="/clothing/sunny-sneakers"');
+  });
+
+  it("opens an ingredient page with the shop that sells it", async () => {
+    const egg = found("Egg", [row("How to get", "Glenn's Goods: 10 Dough")], { cooksInto: [{ kind: "recipe", id: "recipe.1" }] });
+    world.entities = [egg];
+    world.mentions = [bazaar(egg.id, 10, "Dough", "glenn-supplies", "Glenn's Goods: Ingredients and supplies")];
+    const page = await view(egg);
+    expect(page.lead).toBe("Egg is a cooking ingredient. Sold at Glenn's Goods for 10 Dough.");
+    expect(page.strip[0]).toBe("How to get: 10 Dough at Glenn's Goods");
+  });
+
+  it("leaves out a dish that has no public page", async () => {
+    const egg = found("Egg", [], { cooksInto: ["1", "2"].map((id) => ({ kind: "recipe", id: `recipe.${id}` })) });
+    world.entities = [egg, make("recipe", "1", "Omelet", { materials: [], unlock: nothing, outputQty: 1 })];
+    const page = await view(egg);
+    expect(page.body("cooks-into")).toBe("Omelet");
+  });
+
+  it("says how to pick a mushroom and what a chest seed grows into", async () => {
+    const mushroom = found("Shiitake", [row("Type", "Mushroom"), row("Obtained from", "Gathering")]);
+    const seed = found("Pine Seed", [
+      row("Type", "Seed"),
+      row("Grows into", "Pine"),
+      row("Obtained from", "Season of Snowfall Starsea Voyage Surprise Chest (Chance)"),
+    ]);
+    world.entities = [mushroom, seed];
+    expect((await view(mushroom)).lead).toBe("Shiitake is a mushroom for your Omni-Gallery. You pick it up from the ground.");
+    expect((await view(seed)).lead).toBe(
+      "Plant Pine Seed to grow Pine. It's a chance drop from Surprise Chests on Season of Snowfall voyages.",
+    );
+  });
+
+  it("opens a crop grade with how to grow that grade and when it unlocks", async () => {
+    world.tables = {
+      farming: table([
+        {
+          id: "grades",
+          rows: [
+            { grade: { eng: "Plump" }, level: 1, how: { eng: "Put the same crop next to it." } },
+            { grade: { eng: "Stunted" }, level: 1, how: { eng: "Comes from poor care." } },
+          ],
+        },
+      ]),
+    };
+    const rows = (grade: string) => [row("Crop", "Carrot"), row("Grade", grade), row("How to grow", "Short form")];
+    const plump = found("Plump Carrot", rows("Plump"), { cookingGrade: 2 });
+    const page = await view(plump);
+    expect(page.lead).toBe(
+      "Plump Carrot is the Plump grade of Carrot. Put the same crop next to it. It can only grow once you reach Farming Skill Lv. 2.",
+    );
+    expect(page.details).not.toContain("How to grow");
+    const stunted = { ...found("Stunted Carrot", rows("Stunted")), kind: "crop", growthDays: nothing, regrows: nothing, seedPrice: nothing };
+    expect((await view(stunted)).lead).toBe("Stunted Carrot is the Stunted grade of Carrot. Comes from poor care.");
+  });
+});
