@@ -179,6 +179,7 @@ export function MarketScanSheet({
   const message = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);
   const running = isScanning(scan);
+  const asking = overwrites !== null;
   const done = scan?.state === "done" && listing !== null;
   const failed = scan?.state === "failed" ? scan : null;
   const code = cleanStarCode(starCode);
@@ -186,14 +187,14 @@ export function MarketScanSheet({
   const minutes = useMinutesUntil(sameAsFailed ? failed.retryAt : null);
   const keepsThis = kept !== null && kept.starCode === code;
   const blocked = sameAsFailed && !mayScanAgain(scanReason(failed.reason));
-  const warnings = running || done || overwrites !== null ? [] : scanWarnings(starCode, savedServer, listing);
+  const warnings = running || done || asking ? [] : scanWarnings(starCode, savedServer, listing);
 
   const stage = scanStage({
     scan,
     hasListing: listing !== null,
     starting,
     stopped,
-    confirming: overwrites !== null,
+    confirming: asking,
   });
   const shownStage = ready ? stage : "form";
 
@@ -213,7 +214,7 @@ export function MarketScanSheet({
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (!ready || starting || running || minutes > 0 || blocked) return;
+    if (!ready || starting || running || asking || minutes > 0 || blocked) return;
     if (starCode.trim() === "") return refuse(t("problems.empty"));
     if (code === null) return refuse(fb(`errors.${starCodeError(starCode) ?? "code"}`));
     setProblem(null);
@@ -270,7 +271,7 @@ export function MarketScanSheet({
             <>
               <div ref={message} tabIndex={-1} className="flex flex-col gap-2 outline-none empty:hidden">
                 {stopped && <Notice>{t("stopped")}</Notice>}
-                {failed && sameAsFailed && overwrites === null && (
+                {failed && sameAsFailed && !asking && (
                   <Notice tone="error">{failure(failed)}</Notice>
                 )}
                 {overwrites !== null && (
@@ -301,7 +302,7 @@ export function MarketScanSheet({
                     }}
                     enterKeyHint="go"
                     placeholder=""
-                    disabled={starting}
+                    disabled={starting || asking}
                     aria-invalid={problem !== null}
                     className="h-12 font-display text-lead font-extrabold tracking-wide sm:h-12 sm:text-lead"
                   />
@@ -393,7 +394,7 @@ export function MarketScanSheet({
                 <Button key="cancel" variant="secondary" onClick={onClose}>
                   {s("cancel")}
                 </Button>
-                {!blocked && (
+                {!blocked && !asking && (
                   <Button
                     key="scan"
                     type="submit"

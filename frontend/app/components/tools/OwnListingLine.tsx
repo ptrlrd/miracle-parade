@@ -15,7 +15,7 @@ const LINE = "-mt-1 text-fine leading-relaxed text-muted sm:-mt-2";
 
 function Mark({ children }: { children: ReactNode }) {
   return (
-    <span className="ms-1 box-decoration-clone rounded-tag bg-tag-warning px-2 py-0.5 font-bold text-tag-warning-ink">
+    <span className="box-decoration-clone max-sm:mt-1 max-sm:block max-sm:w-fit sm:ms-1 rounded-tag bg-tag-warning px-2 py-0.5 font-bold text-tag-warning-ink">
       {children}
     </span>
   );

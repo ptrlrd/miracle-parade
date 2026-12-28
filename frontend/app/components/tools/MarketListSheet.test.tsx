@@ -153,6 +153,7 @@ describe("the sheet that lists a planet", () => {
     expect(html).toContain("This browser also lists EUR-ZZZZ9999 without an account. Scanning now removes that listing.");
     expect(html).toContain("Remove it and scan");
     expect(html).toContain("Keep both");
+    expect(html).not.toContain('type="submit"');
   });
 
   it("asks only one question about a listing that goes away", () => {
