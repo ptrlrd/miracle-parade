@@ -119,7 +119,8 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser(
         "planet-scans",
         help="finish the planet scans that wait, scan the planets kept listed again after a "
-        "price change and delete old scans; run it every minute",
+        "price change, delete old scans and read the partner's market lists when they are more "
+        "than five minutes old; run it every minute",
     )
     commands.add_parser(
         "clear-anonymous-photos",
@@ -145,7 +146,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "planet-scans":
         get_settings().check_partner_address()
-        planet_scan.run_pass(database.SessionLocal)
+        try:
+            planet_scan.run_pass(database.SessionLocal)
+        finally:
+            planet_scan.refresh_market_feed(database.SessionLocal)
         return 0
     if args.command == "hoyolab-try":
         return _try_hoyolab(args)

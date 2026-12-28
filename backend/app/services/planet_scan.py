@@ -25,7 +25,7 @@ from app.models import (
     PlanetScanPause,
 )
 from app.serialize import public_condition
-from app.services import glenns_goods, market
+from app.services import glenns_goods, market, market_feed
 from app.services.editing import Invalid, ServiceError
 from app.services.friends import NAME_MAX, STAR_CODE, clean_star_code, clean_text, star_code_server
 from app.services.market import SCANS_UNDER_WAY, Owner
@@ -907,6 +907,19 @@ def run_pass(sessions: sessionmaker[Session]) -> None:
         session.commit()
         if others_may_ask and _read_again(session, now, out_of_time):
             _settle_flags(session, now, out_of_time)
+
+
+def refresh_market_feed(sessions: sessionmaker[Session]) -> None:
+    with sessions() as session:
+        if not available(session):
+            return
+        try:
+            if market_feed.refresh(session):
+                _key_is_refused(session, None)
+        except glenns_goods.Refused as refused:
+            logger.warning("the market lists of the partner stay as they were: %s", refused.reason)
+            _key_is_refused(session, refused)
+        session.commit()
 
 
 def _posted_item(entity: Entity | None) -> dict[str, Any] | None:

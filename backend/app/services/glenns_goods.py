@@ -22,6 +22,10 @@ CONNECT_SECONDS = 3.0
 DEADLINE_SECONDS = 6.0
 BODY_MAX_BYTES = 512_000
 CALLS_AT_ONCE = 8
+LIST_DEADLINE_SECONDS = 30.0
+LIST_MAX_BYTES = 12_000_000
+SELLER_LOOKUPS_AT_ONCE = 3
+SELLERS_MAX = 200
 CROPS_MAX = 60
 POSTS_MAX = 100
 NAME_MAX = 80
@@ -31,6 +35,9 @@ AFTER_FAILED_JOB = timedelta(minutes=10)
 AFTER_KEY_REFUSED = timedelta(minutes=10)
 LONGEST_WAIT = timedelta(days=1)
 NORMAL_PERCENT = 100
+PRICE_MAX = 9_999_999
+MULTIPLIER_MIN = 1
+MULTIPLIER_MAX = 300
 NEVER_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
 UNDER_WAY = {"queued": "waiting", "running": "working", "working": "working"}
 
@@ -48,9 +55,21 @@ REASONS = {
 
 transport: httpx.BaseTransport | None = None
 _slots = threading.BoundedSemaphore(CALLS_AT_ONCE)
+_seller_lookups = threading.BoundedSemaphore(SELLER_LOOKUPS_AT_ONCE)
 _calls = ThreadPoolExecutor(max_workers=CALLS_AT_ONCE, thread_name_prefix="partner")
 
-Answer = tuple[httpx.Response, dict[str, Any]]
+Answer = tuple[httpx.Response, Any]
+
+
+@dataclass(frozen=True)
+class Reach:
+    seconds: float
+    max_bytes: int
+    answers_with: type = dict
+
+
+WHOLE_SERVER = Reach(LIST_DEADLINE_SECONDS, LIST_MAX_BYTES)
+SELLER_LIST = Reach(DEADLINE_SECONDS, BODY_MAX_BYTES, list)
 
 
 class Refused(Exception):
@@ -104,6 +123,26 @@ class Planet:
 
 
 @dataclass(frozen=True)
+class StockItem:
+    number: int
+    price: int
+    planets: int
+
+
+@dataclass(frozen=True)
+class Stock:
+    planets: int
+    until: datetime
+    items: tuple[StockItem, ...]
+
+
+@dataclass(frozen=True)
+class Seller:
+    star_code: str
+    price: int
+
+
+@dataclass(frozen=True)
 class Job:
     id: int | None
     state: str
@@ -151,6 +190,16 @@ def _multiplier(change: Any) -> int | None:
     return NORMAL_PERCENT + change
 
 
+def multiplier_is_likely(multiplier: int | None) -> bool:
+    return multiplier is not None and MULTIPLIER_MIN <= multiplier <= MULTIPLIER_MAX
+
+
+def scanned_price(coin: int, multiplier: int | None) -> int | None:
+    if not multiplier_is_likely(multiplier):
+        return None
+    return coin if 0 < coin <= PRICE_MAX else None
+
+
 def _count(value: Any) -> int | None:
     number = _whole(value)
     return min(number, 1_000_000) if number is not None else None
@@ -184,18 +233,18 @@ def _retry_after(response: httpx.Response) -> timedelta | None:
     return min(max(wait, timedelta(seconds=1)), LONGEST_WAIT)
 
 
-def _exchange(method: str, path: str, **request: Any) -> Answer:
+def _exchange(method: str, path: str, reach: Reach, **request: Any) -> Answer:
     settings = get_settings()
     key = settings.gg_api_key.get_secret_value().strip()
     headers = {"authorization": f"Bearer {key}", "accept": "application/json"}
-    deadline = time.monotonic() + DEADLINE_SECONDS
+    deadline = time.monotonic() + reach.seconds
     body = bytearray()
     try:
         with (
             httpx.Client(
                 base_url=settings.glenns_goods_url,
                 transport=transport,
-                timeout=httpx.Timeout(DEADLINE_SECONDS, connect=CONNECT_SECONDS),
+                timeout=httpx.Timeout(reach.seconds, connect=CONNECT_SECONDS),
                 follow_redirects=False,
                 headers=headers,
             ) as client,
@@ -203,7 +252,7 @@ def _exchange(method: str, path: str, **request: Any) -> Answer:
         ):
             for chunk in response.iter_bytes():
                 body.extend(chunk)
-                if len(body) > BODY_MAX_BYTES:
+                if len(body) > reach.max_bytes:
                     logger.warning("the partner's answer was too large")
                     raise Unanswered
                 if time.monotonic() > deadline:
@@ -221,29 +270,33 @@ def _exchange(method: str, path: str, **request: Any) -> Answer:
         answer = json.loads(bytes(body))
     except (ValueError, RecursionError):
         answer = None
-    if response.status_code >= 500 or not isinstance(answer, dict):
+    expected = reach.answers_with if response.status_code == 200 else dict
+    if response.status_code >= 500 or not isinstance(answer, expected):
         logger.warning("the partner answered %s", response.status_code)
         raise Unanswered
     return response, answer
 
 
-def _exchange_and_free_the_slot(method: str, path: str, request: dict[str, Any]) -> Answer:
+def _exchange_and_free_the_slot(
+    method: str, path: str, reach: Reach, request: dict[str, Any]
+) -> Answer:
     try:
-        return _exchange(method, path, **request)
+        return _exchange(method, path, reach, **request)
     finally:
         _slots.release()
 
 
-def _send(method: str, path: str, **request: Any) -> Answer:
+def _send(method: str, path: str, reach: Reach | None = None, **request: Any) -> Answer:
+    reach = reach or Reach(DEADLINE_SECONDS, BODY_MAX_BYTES)
     if not _slots.acquire(blocking=False):
         raise NoSlot
     try:
-        call = _calls.submit(_exchange_and_free_the_slot, method, path, request)
+        call = _calls.submit(_exchange_and_free_the_slot, method, path, reach, request)
     except RuntimeError:
         _slots.release()
         raise NoSlot from None
     try:
-        return call.result(timeout=DEADLINE_SECONDS)
+        return call.result(timeout=reach.seconds)
     except TimeoutError:
         logger.warning("the partner took too long to answer")
         raise Unanswered(slow=True) from None
@@ -352,3 +405,69 @@ def posts(server: str, uid: str) -> Posts:
             )
         )
     return Posts(_moment(answer.get("checked_at")), tuple(found))
+
+
+def _server_list(path: str, server: str) -> dict[str, Any]:
+    response, answer = _send("GET", path, WHOLE_SERVER, params={"server": SERVER_NAMES[server]})
+    if response.status_code != 200:
+        raise _refusal(response, answer)
+    if answer.get("server") != SERVER_NAMES[server]:
+        logger.warning("the partner answered for a different server")
+        raise Unanswered
+    return answer
+
+
+def _readable_planet(raw: Any) -> Planet | None:
+    try:
+        return _planet(raw)
+    except Unanswered:
+        return None
+
+
+def planets(server: str) -> tuple[Planet, ...]:
+    answer = _server_list("/api/market/planets", server)
+    if answer.get("more") is True:
+        logger.warning("the partner has more planets for %s than it sent", server)
+    listed = _items(answer.get("planets"))
+    found = [planet for raw in listed if (planet := _readable_planet(raw)) is not None]
+    if listed and not found:
+        raise Unanswered
+    return tuple(found)
+
+
+def stock(server: str) -> Stock:
+    answer = _server_list("/api/market/glenn", server)
+    until = _moment(answer.get("restocks_at"))
+    listed, items = _items(answer.get("stock")), []
+    for raw in listed:
+        entry = _fields(raw)
+        number, price = _whole(entry.get("item_id")), _whole(entry.get("price"))
+        planets_selling = _count(entry.get("planets"))
+        if number is not None and price is not None and planets_selling:
+            items.append(StockItem(number, price, planets_selling))
+    if until is None or (listed and not items):
+        raise Unanswered
+    return Stock(_count(answer.get("planets")) or 0, until, tuple(items))
+
+
+def sellers(server: str, number: int) -> tuple[Seller, ...]:
+    if not _seller_lookups.acquire(blocking=False):
+        raise NoSlot
+    try:
+        response, answer = _send(
+            "GET",
+            "/api/market/glenn/item",
+            SELLER_LIST,
+            params={"server": SERVER_NAMES[server], "item_id": number},
+        )
+    finally:
+        _seller_lookups.release()
+    if response.status_code != 200:
+        raise _refusal(response, answer)
+    found = []
+    for raw in answer[:SELLERS_MAX]:
+        entry = _fields(raw)
+        code, price = entry.get("code"), _whole(entry.get("price"))
+        if isinstance(code, str) and price is not None:
+            found.append(Seller(code.strip().upper(), price))
+    return tuple(found)

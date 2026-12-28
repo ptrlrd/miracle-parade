@@ -33,7 +33,7 @@ PUBLIC_FIELDS = {
     "source",
     "scan",
 }
-OFFER_FIELDS = {"listingId", "starCode", "name", "savedAt", "price", "source", "scan"}
+OFFER_FIELDS = {"listingId", "starCode", "name", "savedAt", "price", "source", "scan", "until"}
 
 
 def grown(key, name, visibility="public"):

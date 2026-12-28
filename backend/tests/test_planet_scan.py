@@ -34,6 +34,7 @@ BASE = "/api/editor/market"
 CODE = "EUR-ABCD1234"
 OTHER = "EUR-ZZZZ9999"
 KEY = "test-partner-key"
+MARKET_LISTS = ("/api/market/planets", "/api/market/glenn")
 THREE_CROPS = {
     "seasons": [],
     "market": [
@@ -105,6 +106,8 @@ class Partner:
 
     def __call__(self, request):
         assert request.headers["authorization"] == f"Bearer {KEY}"
+        if request.url.path in MARKET_LISTS:
+            return httpx.Response(200, json={"server": request.url.params["server"]})
         body = json.loads(request.content) if request.content else None
         self.requests.append((request.method, request.url.path, body))
         if self.delay:
@@ -1222,7 +1225,7 @@ def test_a_price_is_kept_only_with_a_likely_multiplier(anon, db, stocked, partne
     )
     token = scan(anon)["token"]
     assert look(anon, token)["listing"]["crops"] == [{"id": "tomato", "price": 4}]
-    kept = [market.scanned_price(9, percent) for percent in (None, 0, 1, 300, 301)]
+    kept = [glenns_goods.scanned_price(9, percent) for percent in (None, 0, 1, 300, 301)]
     assert kept == [None, None, 9, 9, None]
 
 

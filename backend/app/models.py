@@ -547,6 +547,30 @@ class PlanetScanPause(Base):
     until: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class PartnerMarket(Base):
+    __tablename__ = "partner_markets"
+
+    server: Mapped[str] = mapped_column(Text, primary_key=True)
+    planets: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
+    planets_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    planets_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    stock: Mapped[list[list[int]]] = mapped_column(JSONB, default=list)
+    stock_planets: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    stock_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    stock_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PartnerSellers(Base):
+    __tablename__ = "partner_sellers"
+
+    server: Mapped[str] = mapped_column(Text, primary_key=True)
+    item_number: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=False)
+    sellers: Mapped[list[list[Any]]] = mapped_column(JSONB, default=list)
+    checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    until: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class AnonymousPassport(Base):
     __tablename__ = "anonymous_passports"
     __table_args__ = (Index("ix_anonymous_passports_expires", "expires_at"),)
