@@ -2689,7 +2689,7 @@
     "voyageSteps": {
       "anchors": "<b>Get <link>Star Anchors</link>.</b> Your first 2 are free at Loomix Mart. After that it sells 3 a day for 300 Footprints each, and you can hold 10.",
       "leave": "<b>Leave from the Planet Station.</b> <link>Elsasani</link> drives.",
-      "zone": "<b>Pick a <link>zone</link>.</b> Each one has 12 Islets: 8 from the start, and 4 more after you land on 8 different Islets.",
+      "zone": "<b>Pick a <link>Starsea zone</link>.</b> Each one has 12 Islets: 8 from the start, and 4 more after you land on 8 different Islets.",
       "land": "<b>Land on an Islet.</b> Every landing uses 1 Star Anchor. <link>See what each Islet has</link> before you spend one.",
       "bring": "<b>Bring Neighbors.</b> Each has their own gathering skills. <link>Find the best companions</link> for what you want to gather."
     },

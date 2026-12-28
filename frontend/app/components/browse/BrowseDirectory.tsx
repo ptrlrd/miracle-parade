@@ -755,7 +755,7 @@ function BrowseView({
                   >
                     <h2 id={`${uid}-group-${group.tab}`} className="flex items-baseline gap-2 text-subhead">
                       {group.label}
-                      <span className="text-small font-bold text-muted tabular-nums">{group.count}</span>
+                      <span className="flex-none text-small font-bold text-muted tabular-nums">{group.count}</span>
                     </h2>
                     {state.view === "list" ? (
                       <BrowseTable
