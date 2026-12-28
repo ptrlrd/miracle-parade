@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/locales";
 import type { Voice, Voices } from "@/i18n/voices";
-import { isSaid, type LeadLine, type LineLink, type SaidLine } from "@/lib/lead-line";
+import { isSaid, keyFor, type LeadLine, type LineLink, type SaidLine } from "@/lib/lead-line";
 import { localize } from "@/lib/localize";
 
 export function spokenValues(line: SaidLine, voice: Voice): Record<string, string | number> {
@@ -26,5 +26,5 @@ export function writeLine(line: LeadLine, { say, owns }: Voices, page: Locale): 
           : words(link as LineLink, chunks),
     ]),
   );
-  return voice.t.markup(line.key, { b: (chunks: string) => chunks, ...spokenValues(line, voice), ...links });
+  return voice.t.markup(keyFor(line, voice), { b: (chunks: string) => chunks, ...spokenValues(line, voice), ...links });
 }

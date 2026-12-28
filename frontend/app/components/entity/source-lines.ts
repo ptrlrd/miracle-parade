@@ -196,10 +196,12 @@ export async function fruitLines(entity: Entity): Promise<LeadLine[]> {
   if (!tree) return [];
   const [drops, places] = await Promise.all([getDataTable(DROPS_TABLE).catch(() => null), placesOf(tree)]);
   const chance = shakingChance(drops, tree, entity);
+  const fruit = severalNamed(entity.name);
   return [
     {
       key: "detail.lead.forageTree",
-      values: severalNamed(entity.name),
+      ...(fruit.several === "yes" ? { english: "detail.lead.fruitTrees" } : {}),
+      values: { name: fruit.name },
       links: { tree: { ...linkTo(tree), text: severalNamed(tree.name).name } },
     },
     ...(chance ? [said({ key: "detail.lead.shakeIt", values: { chance } })] : []),

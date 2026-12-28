@@ -1501,7 +1501,8 @@
       "feastWorth": "It has {strength} base Strength and sells for a fixed {price} {currency}.",
       "feastHow": "It's a rare result of cooking that type.",
       "clothingSet": "<b>{name}</b> is {noun} from the <set></set> set.",
-      "forageTree": "<b>{name}</b> {several, select, yes {drop} other {drops}} from <tree></tree>.",
+      "forageTree": "<b>{name}</b> drops from <tree></tree>.",
+      "fruitTrees": "<b>{name}</b> drop from <tree></tree>.",
       "planetoidTerrain": "<b>{name}</b> is a planet of {terrain}, and its signature fruit is {fruit}.",
       "planetoidStart": "It is one of the two planets you can choose to start on.",
       "skin": "{name} is a skin that changes the look of the <tool></tool>."

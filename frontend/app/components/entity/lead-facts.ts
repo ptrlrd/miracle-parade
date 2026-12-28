@@ -181,7 +181,7 @@ async function ungatheredSentences(entity: Forage, name: string, locale: Locale)
   const fruit = crop ? [] : write(await fruitLines(entity));
   if (fruit.length > 0) return fruit;
   const tree = factText(entity, "Grows on", locale);
-  if (tree) return [t.markup("forageTree", { ...plainMarkup, name, several: "no", tree: () => tree })];
+  if (tree) return [t.markup("forageTree", { ...plainMarkup, name, tree: () => tree })];
   const seeds = factText(entity, "Grown from", locale);
   if (crop) {
     const graded = await gradeSentences(entity, name, locale);

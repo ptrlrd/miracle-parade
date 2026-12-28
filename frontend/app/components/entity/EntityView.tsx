@@ -1759,7 +1759,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           : planetoids.length > 0
           ? t.rich("detail.lead.forage", { ...rich, name, places: () => <EntityLinks entities={planetoids} /> })
           : tree
-            ? t.rich("detail.lead.forageTree", { ...rich, name, several: "no", tree: () => <EntityLink entity={tree} /> })
+            ? t.rich("detail.lead.forageTree", { ...rich, name, tree: () => <EntityLink entity={tree} /> })
             : t.rich("detail.lead.foragePlain", { ...rich, name }),
       );
       else {

@@ -3,7 +3,7 @@ import type { Locale } from "@/i18n/locales";
 import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import type { Voices } from "@/i18n/voices";
-import { isSaid, type LeadLine, type LineLink } from "@/lib/lead-line";
+import { isSaid, keyFor, type LeadLine, type LineLink } from "@/lib/lead-line";
 import { inEnglish, localize } from "@/lib/localize";
 import { joinList } from "./sections";
 import { Spoken } from "./Spoken";
@@ -36,5 +36,5 @@ export function sayLine(line: LeadLine, say: Voices["say"], page: Locale): React
           : linkNode(link as LineLink, chunks, voice.locale),
     ]),
   );
-  return <Spoken locale={voice.locale}>{voice.t.rich(line.key, { b: bold, ...spokenValues(line, voice), ...links })}</Spoken>;
+  return <Spoken locale={voice.locale}>{voice.t.rich(keyFor(line, voice), { b: bold, ...spokenValues(line, voice), ...links })}</Spoken>;
 }

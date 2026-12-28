@@ -11,6 +11,7 @@ export interface LineLink {
 
 export interface SaidLine {
   key: LineKey;
+  english?: LineKey;
   values?: Readonly<Record<string, string | number | Localized>>;
   links?: Readonly<Record<string, LineLink | readonly LineLink[]>>;
 }
@@ -19,6 +20,10 @@ export type LeadLine = SaidLine | { text: Localized };
 
 export function isSaid(line: LeadLine): line is SaidLine {
   return "key" in line;
+}
+
+export function keyFor(line: SaidLine, voice: Pick<Voice, "locale">): LineKey {
+  return voice.locale === "eng" ? (line.english ?? line.key) : line.key;
 }
 
 export function severalOf(name: Localized): Localized {
