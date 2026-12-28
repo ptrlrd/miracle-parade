@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
+import { hashOf } from "@/lib/hash";
 
 const DETAIL = ".vignette-detail";
 
 function openDetail(): HTMLElement | null {
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const id = hashOf(window.location.hash);
   const target = id ? document.getElementById(id) : null;
   return target?.matches(DETAIL) ? target : null;
 }

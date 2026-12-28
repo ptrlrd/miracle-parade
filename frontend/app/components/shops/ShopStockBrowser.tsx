@@ -7,6 +7,7 @@ import { Button, Segmented, Select } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { HTML_LANG } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
+import { hashOf } from "@/lib/hash";
 import { inputClasses } from "@/app/components/ui/Field";
 
 export interface StockItem {
@@ -57,7 +58,7 @@ export function ShopStockBrowser({
 
   useEffect(() => {
     const open = () => {
-      const target = decodeURIComponent(window.location.hash.slice(1));
+      const target = hashOf(window.location.hash);
       if (!target || !shelves.some((entry) => entry.id === target)) return;
       setShelf(target);
       setLimit(PAGE);

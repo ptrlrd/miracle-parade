@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { hashOf } from "@/lib/hash";
 
 const STEP_MS = 100;
 const SETTLE_STEPS = 8;
@@ -8,7 +9,7 @@ const GIVE_UP_STEPS = 30;
 
 export function HashSettle() {
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    const id = hashOf(window.location.hash);
     if (!id) return;
     let steps = 0;
     let landed = 0;

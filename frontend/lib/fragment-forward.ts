@@ -1,6 +1,6 @@
 import { RETIRED_SECTIONS, RETIRED_TABLES, retiredHref } from "@/lib/retired-tables";
 
-const FORWARD_SCRIPT = `(function(l,m){function go(){var h=decodeURIComponent(location.hash.slice(1));var t=m[h];if(!t||document.getElementById(h))return;var p=location.pathname;var at=p.indexOf(l);location.replace((at>0?p.slice(0,at):"")+t)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})(`;
+const FORWARD_SCRIPT = `(function(l,m){function go(){var h;try{h=decodeURIComponent(location.hash.slice(1))}catch(x){return}var t=m[h];if(!t||document.getElementById(h))return;var p=location.pathname;var at=p.indexOf(l);location.replace((at>0?p.slice(0,at):"")+t)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})(`;
 
 export function forwardedSections(landing: string): Record<string, string> {
   const found: Record<string, string> = {};
