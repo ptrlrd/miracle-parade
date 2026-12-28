@@ -8,7 +8,7 @@ import { gradeOfGroups, gradeOfName, gradeOfNeed, type FinderGrade } from "@/lib
 import { ingredientGroups } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
 import { dishPrices, shortKey, type PriceRange } from "@/lib/profit";
-import { isProduceMeatNeed, produceMeatKeys } from "@/lib/produce-meat";
+import { isProduceMeatNeed, openGroupKeys, produceMeatKeys } from "@/lib/produce-meat";
 import { normalizeQuery } from "@/lib/search-index";
 import type { Entity, EntityKind, ExtraDetail, Localized, Recipe } from "@/types/game-data";
 
@@ -388,11 +388,13 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderIndex {
       }
       const classes = [
         ...new Set(
-          group.flatMap((name) => {
-            const grade = GRADE_IN_NAME.exec(name)?.[1].toLowerCase() as keyof typeof GRADE_VALUE | undefined;
-            const key = classKey(classPlain(name), grade ? GRADE_VALUE[grade] : undefined);
-            return [key, ...produceMeatKeys(name)].filter((each) => members.has(each));
-          }),
+          [
+            ...group.flatMap((name) => {
+              const grade = GRADE_IN_NAME.exec(name)?.[1].toLowerCase() as keyof typeof GRADE_VALUE | undefined;
+              return [classKey(classPlain(name), grade ? GRADE_VALUE[grade] : undefined), ...produceMeatKeys(name)];
+            }),
+            ...openGroupKeys(group),
+          ].filter((each) => members.has(each)),
         ),
       ];
       for (const key of classes) for (const entity of members.get(key) ?? []) countMember(entity);

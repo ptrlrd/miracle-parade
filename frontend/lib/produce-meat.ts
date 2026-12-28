@@ -1,7 +1,7 @@
 import { normalizeQuery } from "@/lib/search-index";
 
-export const PRODUCE_CLASSES = ["vegetable"] as const;
-export const MEAT_CLASSES = ["meat", "egg", "milk", "fish", "sea urchin"] as const;
+export const PRODUCE_CLASSES = ["vegetable", "bamboo shoot", "fruit", "grain", "mushroom", "flower"] as const;
+export const MEAT_CLASSES = ["meat", "egg", "milk", "fish", "seafood"] as const;
 
 const GRADE_NOTE = /\s*\(\s*(rare|stellar)\s*\)\s*$/;
 const GRADE_VALUE = { rare: 2, stellar: 3 } as const;
@@ -23,6 +23,12 @@ export function produceMeatKeys(name: string): string[] {
   return classes.map((each) => classKey(each, value));
 }
 
+export function openGroupKeys(names: readonly string[]): string[] {
+  const plain = names.map((name) => normalizeQuery(name));
+  const open = plain.includes("vegetable") && plain.includes("meat dish");
+  return open ? PRODUCE_CLASSES.map((each) => classKey(each)) : [];
+}
+
 export function isProduceMeatNeed(need: { options: readonly string[] }): boolean {
   const names = need.options.map((option) => option.replace(/^name:/, ""));
   if (names.some((name) => BOTH_NAMES.has(name.replace(GRADE_NOTE, "")))) return true;
@@ -41,7 +47,7 @@ export interface SlotLabels {
 
 export type SlotLabelTable = Readonly<Record<string, SlotLabels>>;
 
-type SlotFamily = { half: "both" | "meat"; grade?: SlotGrade };
+export type SlotFamily = { half: "both" | "meat"; grade?: SlotGrade };
 
 const EITHER_SLOT = /^vegetable\s*\/\s*meat dish$/i;
 const EITHER_GRADED = /^vegetable meat dish\s*\(\s*(rare|stellar)\s*\)$/i;

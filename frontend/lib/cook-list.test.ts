@@ -12,6 +12,7 @@ import {
   SHRIMP,
   TOMATO,
   WHEAT,
+  WOOD,
   buildFixtureFinder,
 } from "./cook-list-fixtures";
 import {
@@ -212,9 +213,10 @@ describe("taking held ingredients off", () => {
     expect(build(medley, { [CARP.id]: 2 }).things).toBe(0);
     expect(build(medley, {}).things).toBe(2);
     expect(build(medley, { [CARP.id]: 1 }).things).toBe(1);
-    expect(build(medley, { [WHEAT.id]: 5 }).things).toBe(2);
+    expect(build(medley, { [WOOD.id]: 5 }).things).toBe(2);
+    expect(build(medley, { [WHEAT.id]: 5 }).things).toBe(0);
     expect(build(medley, { [TOMATO.id]: 1, [MEAT.id]: 1 }).things).toBe(0);
-    expect(build(medley, { [APPLE.id]: 1, [ROSE.id]: 1 }).things).toBe(2);
+    expect(build(medley, { [APPLE.id]: 1, [ROSE.id]: 1 }).things).toBe(0);
   });
 
   it("does not let a plain fish fill a rare slot, but a rare one fills a plain slot", () => {
