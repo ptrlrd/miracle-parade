@@ -7,7 +7,6 @@ import { roundButtonClasses } from "@/app/components/tools/calculator-parts";
 import { LeafHeading } from "@/app/components/ui";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
-import { cn } from "@/lib/cn";
 import { formatRate, duplicateYield, expectedYield, expectedYieldOf } from "@/lib/starsea-odds";
 import type { CallPool } from "@/lib/starsea-call";
 
@@ -106,7 +105,6 @@ export function OddsPanel({ pool }: { pool: CallPool }) {
   const t = useTranslations("starseaCall");
   const locale = useLocale() as Locale;
   const label = useQualityLabel();
-  const format = useSiteFormatter();
   const uid = useId();
   const rules = pool.rules;
   const number = new Intl.NumberFormat(HTML_LANG[locale]);
