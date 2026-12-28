@@ -2,6 +2,7 @@ import json
 import logging
 import threading
 import time
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
@@ -22,9 +23,10 @@ CONNECT_SECONDS = 3.0
 DEADLINE_SECONDS = 6.0
 BODY_MAX_BYTES = 512_000
 CALLS_AT_ONCE = 8
-LIST_DEADLINE_SECONDS = 30.0
+LIST_DEADLINE_SECONDS = 20.0
 LIST_MAX_BYTES = 12_000_000
 SELLER_LOOKUPS_AT_ONCE = 3
+SELLER_SLOT_WAIT_SECONDS = 3.0
 SELLERS_MAX = 200
 CROPS_MAX = 60
 POSTS_MAX = 100
@@ -36,6 +38,7 @@ AFTER_KEY_REFUSED = timedelta(minutes=10)
 LONGEST_WAIT = timedelta(days=1)
 NORMAL_PERCENT = 100
 PRICE_MAX = 9_999_999
+FURTHEST_END = timedelta(hours=48)
 MULTIPLIER_MIN = 1
 MULTIPLIER_MAX = 300
 NEVER_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
@@ -184,6 +187,15 @@ def _whole(value: Any) -> int | None:
     return value
 
 
+def _price(value: Any) -> int | None:
+    price = _whole(value)
+    return price if price is not None and 0 < price <= PRICE_MAX else None
+
+
+def _is_near(end: datetime | None) -> bool:
+    return end is None or end <= datetime.now(UTC) + FURTHEST_END
+
+
 def _multiplier(change: Any) -> int | None:
     if isinstance(change, bool) or not isinstance(change, int) or abs(change) >= WHOLE_MAX:
         return None
@@ -233,12 +245,43 @@ def _retry_after(response: httpx.Response) -> timedelta | None:
     return min(max(wait, timedelta(seconds=1)), LONGEST_WAIT)
 
 
+def _unpacker(response: httpx.Response) -> Any:
+    packing = response.headers.get("content-encoding", "identity").strip().lower()
+    if packing == "gzip":
+        return zlib.decompressobj(zlib.MAX_WBITS | 16)
+    if packing not in ("", "identity"):
+        logger.warning("the partner packed its answer in a way we did not ask for")
+        raise Unanswered
+    return None
+
+
+def _body(response: httpx.Response, reach: Reach, deadline: float) -> bytes:
+    unpacker = _unpacker(response)
+    body = bytearray()
+    for received in response.stream:
+        room = reach.max_bytes + 1 - len(body)
+        try:
+            body.extend(unpacker.decompress(received, room) if unpacker else received)
+        except zlib.error:
+            logger.warning("the partner's answer could not be unpacked")
+            raise Unanswered from None
+        if len(body) > reach.max_bytes:
+            logger.warning("the partner's answer was too large")
+            raise Unanswered
+        if time.monotonic() > deadline:
+            raise Unanswered(slow=True)
+    return bytes(body)
+
+
 def _exchange(method: str, path: str, reach: Reach, **request: Any) -> Answer:
     settings = get_settings()
     key = settings.gg_api_key.get_secret_value().strip()
-    headers = {"authorization": f"Bearer {key}", "accept": "application/json"}
+    headers = {
+        "authorization": f"Bearer {key}",
+        "accept": "application/json",
+        "accept-encoding": "gzip",
+    }
     deadline = time.monotonic() + reach.seconds
-    body = bytearray()
     try:
         with (
             httpx.Client(
@@ -250,13 +293,7 @@ def _exchange(method: str, path: str, reach: Reach, **request: Any) -> Answer:
             ) as client,
             client.stream(method, path, **request) as response,
         ):
-            for chunk in response.iter_bytes():
-                body.extend(chunk)
-                if len(body) > reach.max_bytes:
-                    logger.warning("the partner's answer was too large")
-                    raise Unanswered
-                if time.monotonic() > deadline:
-                    raise Unanswered(slow=True)
+            body = _body(response, reach, deadline)
     except httpx.HTTPError as failure:
         logger.warning("the partner could not be reached: %s", failure.__class__.__name__)
         raise Unanswered(
@@ -267,7 +304,7 @@ def _exchange(method: str, path: str, reach: Reach, **request: Any) -> Answer:
         logger.warning("the partner refused a call: check GG_API_KEY if this repeats")
         raise KeyRefused
     try:
-        answer = json.loads(bytes(body))
+        answer = json.loads(body)
     except (ValueError, RecursionError):
         answer = None
     expected = reach.answers_with if response.status_code == 200 else dict
@@ -419,9 +456,10 @@ def _server_list(path: str, server: str) -> dict[str, Any]:
 
 def _readable_planet(raw: Any) -> Planet | None:
     try:
-        return _planet(raw)
+        planet = _planet(raw)
     except Unanswered:
         return None
+    return planet if _is_near(planet.prices_until) and _is_near(planet.stock_until) else None
 
 
 def planets(server: str) -> tuple[Planet, ...]:
@@ -441,17 +479,17 @@ def stock(server: str) -> Stock:
     listed, items = _items(answer.get("stock")), []
     for raw in listed:
         entry = _fields(raw)
-        number, price = _whole(entry.get("item_id")), _whole(entry.get("price"))
+        number, price = _whole(entry.get("item_id")), _price(entry.get("price"))
         planets_selling = _count(entry.get("planets"))
         if number is not None and price is not None and planets_selling:
             items.append(StockItem(number, price, planets_selling))
-    if until is None or (listed and not items):
+    if until is None or not _is_near(until) or (listed and not items):
         raise Unanswered
     return Stock(_count(answer.get("planets")) or 0, until, tuple(items))
 
 
 def sellers(server: str, number: int) -> tuple[Seller, ...]:
-    if not _seller_lookups.acquire(blocking=False):
+    if not _seller_lookups.acquire(timeout=SELLER_SLOT_WAIT_SECONDS):
         raise NoSlot
     try:
         response, answer = _send(
@@ -467,7 +505,7 @@ def sellers(server: str, number: int) -> tuple[Seller, ...]:
     found = []
     for raw in answer[:SELLERS_MAX]:
         entry = _fields(raw)
-        code, price = entry.get("code"), _whole(entry.get("price"))
+        code, price = entry.get("code"), _price(entry.get("price"))
         if isinstance(code, str) and price is not None:
             found.append(Seller(code.strip().upper(), price))
     return tuple(found)
