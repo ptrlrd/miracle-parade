@@ -9,7 +9,6 @@ FIRST_CHECKIN = timedelta(minutes=30)
 SPREAD = timedelta(hours=14)
 JITTER_SECONDS = 600
 SOON_SECONDS = (60, 600)
-REQUEST_GAP_SECONDS = (4.0, 9.0)
 
 chance = random.SystemRandom()
 

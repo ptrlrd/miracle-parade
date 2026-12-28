@@ -8,6 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 DEV_SECRET = "dev-insecure-change-me"
 GAME_LOCALES = "eng,chs,cht,fra,deu,spa,por,rus,jpn,kor,tha,vie,ind,tur,ita"
 EVERYBODY = frozenset({"*", "all"})
+LONGEST_GAP_SECONDS = 3600
 DISCORD_ID = re.compile(r"[0-9]{17,20}")
 BLANKS_AND_QUOTES = " \t\r\n\"'"
 
@@ -57,6 +58,13 @@ class Settings(BaseSettings):
     hoyolab_public_key: str = ""
     hoyolab_private_keys: SecretStr = SecretStr("")
     hoyolab_requests_per_day: int = Field(20_000, ge=1)
+    hoyolab_request_gap_min_seconds: float = Field(
+        4, ge=1, le=LONGEST_GAP_SECONDS, allow_inf_nan=False
+    )
+    hoyolab_request_gap_max_seconds: float = Field(
+        9, ge=1, le=LONGEST_GAP_SECONDS, allow_inf_nan=False
+    )
+    hoyolab_checkin_skip_status: bool = False
     hoyolab_checkin_share: float = Field(0.5, ge=0, le=1)
     hoyolab_verify_share: float = Field(0.05, ge=0, le=1)
     hoyolab_captcha_accounts: int = Field(3, ge=1)
@@ -121,6 +129,10 @@ class Settings(BaseSettings):
         unreadable = sum(entry not in found and entry.lower() not in EVERYBODY for entry in entries)
         return HoyolabAccess(everybody, found, unreadable)
 
+    @property
+    def hoyolab_request_gap(self) -> tuple[float, float]:
+        return self.hoyolab_request_gap_min_seconds, self.hoyolab_request_gap_max_seconds
+
     def check_hoyolab(self) -> None:
         if not self.hoyolab_enabled:
             return
@@ -134,6 +146,11 @@ class Settings(BaseSettings):
         if self.hoyolab_checkin_share + self.hoyolab_verify_share > 1:
             raise RuntimeError(
                 "MP_HOYOLAB_CHECKIN_SHARE and MP_HOYOLAB_VERIFY_SHARE add up to more than 1"
+            )
+        shortest, longest = self.hoyolab_request_gap
+        if longest < shortest:
+            raise RuntimeError(
+                "MP_HOYOLAB_REQUEST_GAP_MAX_SECONDS is below MP_HOYOLAB_REQUEST_GAP_MIN_SECONDS"
             )
 
     @property

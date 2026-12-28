@@ -308,7 +308,10 @@ def _require_ready(session: Session, link: HoyolabLink, feature: Feature, now: d
     worker = session.get(HoyolabWorker, 1)
     if worker is not None and worker.paused_until is not None and worker.paused_until > now:
         raise HoyolabRefusal(503, "all_paused", "Everything is paused for now. Try again later.")
-    if not hoyolab_budget.today(session, now).fits(JobKind(feature)):
+    kind = JobKind(feature)
+    tried_today = link.checkin_tried_day == hoyolab_schedule.day_of(now)
+    cost = hoyolab_budget.cost_of(kind, tried_today=tried_today)
+    if not hoyolab_budget.today(session, now).fits(kind, cost):
         raise HoyolabRefusal(503, "shared_limit", "The limit for everyone is reached for today.")
 
 
