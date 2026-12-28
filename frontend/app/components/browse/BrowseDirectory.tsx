@@ -44,6 +44,7 @@ import { shortKey } from "@/lib/profit";
 import { RECIPE_MODES, heldIsUsed } from "@/lib/recipe-finder";
 import { createSearchReporter } from "./search-report";
 import { countSearch } from "@/lib/pulse";
+import { NO_BREAK_SPACE } from "@/lib/size-text";
 import { canShowMore, listPhase, listView, nextShownCount, needsFullList } from "./browse-view";
 import { BrowseGrid, BrowseTable } from "./BrowseResults";
 import { groupByTab } from "./browse-groups";
@@ -741,7 +742,7 @@ function BrowseView({
           <div
             id={BROWSE_LIST_ANCHOR}
             aria-busy={waiting}
-            className={cn("flex scroll-mt-20 flex-col gap-4 transition-opacity", waiting && "opacity-60")}
+            className={cn("flex scroll-mt-20 flex-col transition-opacity", groups ? "gap-14" : "gap-4", waiting && "opacity-60")}
           >
             {listButton && <CookListAddAll items={items} count={matches} ready={everything !== null} found={state.found} />}
             <LinkPreviewContext value={linkHandlersFor}>
@@ -753,9 +754,10 @@ function BrowseView({
                     {...(phoneLimit !== null && groupStarts[at] >= phoneLimit ? { "data-phone-hidden": "" } : {})}
                     className="flex flex-col gap-2.5"
                   >
-                    <h2 id={`${uid}-group-${group.tab}`} className="flex items-baseline gap-2 text-subhead">
-                      {group.label}
-                      <span className="flex-none text-small font-bold text-muted tabular-nums">{group.count}</span>
+                    <h2 id={`${uid}-group-${group.tab}`} className="text-subhead text-balance">
+                      {group.label.replace(" - ", `${NO_BREAK_SPACE}- `)}
+                      {NO_BREAK_SPACE}
+                      <span className="text-small font-bold text-muted tabular-nums">{group.count}</span>
                     </h2>
                     {state.view === "list" ? (
                       <BrowseTable
