@@ -2345,7 +2345,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
       }
       const hasMoreToSpend = spend.length > 0 || spendTerms.length > 0;
       if (hasMoreToSpend || usedText.length > 0) {
-        const lookInGame = say("detail.lookInGame");
         sections.push({
           id: "spend",
           title: t("detail.whereToSpend"),
@@ -2353,13 +2352,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
           body: (
             <>
               <TermLines lines={spendTerms} say={say} locale={locale as Locale} />
-              {usedText.length > 0 && hasMoreToSpend && (
-                <Para>
-                  <Spoken locale={lookInGame.locale}>
-                    {lookInGame.t("detail.lookInGame", { places: lookInGame.list(usedText.map((use) => use.label)) })}
-                  </Spoken>
-                </Para>
-              )}
               {shelved.map(({ shop, shelves }) => (
                 <Fragment key={shop.id}>
                   <SubHeading>
@@ -2372,6 +2364,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 <div className={shelved.length > 0 ? "mt-5" : undefined}>
                   <RelRow entities={otherSpend} />
                 </div>
+              )}
+              {usedText.length > 0 && hasMoreToSpend && (
+                <>
+                  <SubHeading>{s.gameInfo.inGame}</SubHeading>
+                  {usedText.map((use, at) => (
+                    <Para key={at}>{use.label}</Para>
+                  ))}
+                </>
               )}
               {usedText.length > 0 && !hasMoreToSpend && (
                 <ul className="flex flex-col gap-1">

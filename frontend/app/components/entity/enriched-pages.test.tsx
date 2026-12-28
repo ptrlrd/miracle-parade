@@ -859,7 +859,7 @@ describe("currencies and pools", () => {
     expect(page.body("spend")).toContain("A piece costs 200 Yarn, and you can buy each one once. One of each of the 1 piece costs 200 Yarn. It doesn't expire.");
     expect(page.all).not.toContain("Secret Hat");
     const used = await view({ ...yarn, usedFor: { value: [{ label: { eng: "Curio Emporium" } }] } });
-    expect(used.body("spend")).toContain("Where to look in the game: Curio Emporium.");
+    expect(used.markup("spend")).toMatch(/<h3[^>]*>In the game<\/h3><p[^>]*>Curio Emporium<\/p>/);
   });
 
   it("adds the written price of an extra copy to where it is spent", async () => {

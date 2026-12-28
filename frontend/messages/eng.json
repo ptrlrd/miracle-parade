@@ -1809,7 +1809,6 @@
     "orCraft": "Or craft it with its Inspo Card.",
     "cardUnknown": "You need its Inspo Card. We don't know where the card comes from yet.",
     "moreNamed": "{count} more",
-    "lookInGame": "Where to look in the game: {places}.",
     "strip": {
       "paysWith": "Pays with",
       "keptBy": "Kept by",
