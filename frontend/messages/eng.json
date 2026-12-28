@@ -1537,6 +1537,8 @@
       "houseConflict": "The game's text and data disagree here; we list what the quest checks for.",
       "inGame": "In the game",
       "seasonEndTitle": "When the season ends",
+      "seasonEnds": "The season ends {date}. After that you can't claim its Keepsakes.",
+      "seasonEnded": "The season ended {date}. You can no longer claim its Keepsakes.",
       "seasonEndConverts": "Anything left over turns into {currency}."
     },
     "sourceLine": "{label}: {source}.",

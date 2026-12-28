@@ -1,4 +1,6 @@
-import type { Voices } from "@/i18n/voices";
+import type { Voice, Voices } from "@/i18n/voices";
+import { GAME_ZONE } from "@/lib/game-events";
+import type { SeasonEnding } from "@/lib/season-now";
 import { monthDay, seasonSpans, winterRun } from "@/lib/year-strip";
 import type { Season } from "@/types/game-data";
 
@@ -21,4 +23,11 @@ export function seasonSentence(seasons: readonly Season[], say: Voices["say"]): 
       .map(({ first, last }) => t("detail.yearStrip.months", { first: month(first), last: month(last) }))
       .join(", "),
   });
+}
+
+export function seasonEndSentence({ at, over }: SeasonEnding, { t, format }: Pick<Voice, "t" | "format">): string {
+  const day = { month: "long", day: "numeric", timeZone: GAME_ZONE } as const;
+  return over
+    ? t("detail.gameInfo.seasonEnded", { date: format.dateTime(new Date(at), { ...day, year: "numeric" }) })
+    : t("detail.gameInfo.seasonEnds", { date: format.dateTime(new Date(at), day) });
 }
