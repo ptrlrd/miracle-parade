@@ -684,9 +684,11 @@ export interface MarketShopEntry extends MarketEntity {
 export interface MarketPartner {
   cropPlanets: number;
   cropsCheckedAt: string | null;
+  cropsSince: string | null;
   cropsUntil: string | null;
   shopPlanets: number;
   shopCheckedAt: string | null;
+  shopSince: string | null;
   shopUntil: string | null;
 }
 

@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithRef } from "react";
 import { cn } from "@/lib/cn";
 
 export interface ButtonStyle {
@@ -28,7 +28,7 @@ export function buttonClasses({ variant = "primary", size = "md" }: ButtonStyle 
   );
 }
 
-type ButtonProps = ButtonStyle & ComponentPropsWithoutRef<"button">;
+type ButtonProps = ButtonStyle & ComponentPropsWithRef<"button">;
 
 export function Button({ variant, size, className, type = "button", ...rest }: ButtonProps) {
   return (

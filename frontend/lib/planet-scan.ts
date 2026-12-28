@@ -33,6 +33,10 @@ export const TIMED_WORDS = [
   "planetScan.partnerPrices",
   "planetScan.partnerStock",
   "planetScan.checked",
+  "filling.crops",
+  "filling.goods",
+  "filling.noCrop",
+  "filling.noGood",
   "officialPosts.read",
   "officialPosts.stale",
 ] as const;

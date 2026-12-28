@@ -4072,7 +4072,16 @@
       "noPrice": "Price not listed",
       "onlyGoods": "No crop prices yet, but {count, plural, one {# planet has} other {# planets have}} listed {place} stock today.",
       "onlyCrops": "No {place} stock yet, but {count, plural, one {# planet has} other {# planets have}} posted crop prices.",
-      "seeView": "See {place}"
+      "seeView": "See {place}",
+      "refreshFailed": "Couldn't refresh. These are the last prices we loaded."
+    },
+    "filling": {
+      "crops": "Prices reset at {time}. Scans are still coming in, so this list fills up over the next few hours.",
+      "goods": "Glenn's Goods restocked at {time}. Scans are still coming in, so this list fills up over the next few hours.",
+      "untimed": "Scans are still coming in, so this list fills up over the next few hours.",
+      "noCrop": "Prices reset at {time}. No planet has a price for {name} yet, but scans are still coming in.",
+      "noGood": "Glenn's Goods restocked at {time}. No planet sells {name} yet, but scans are still coming in.",
+      "noneUntimed": "No planet has {name} yet, but scans are still coming in."
     },
     "filters": {
       "label": "Item kind",
@@ -4091,7 +4100,8 @@
       "buyers": "{count, plural, one {# planet has a price} other {# planets have a price}}",
       "more": "Show more planets",
       "first": "These are {shown} of the {count, number} planets, cheapest first.",
-      "sellersFailed": "The scanned planets that sell this can't be loaded right now."
+      "sellersFailed": "The scanned planets that sell this can't be loaded right now.",
+      "buyersFailed": "The scanned planets that pay for this can't be loaded right now."
     },
     "crops": {
       "noPrice": "No price yet",

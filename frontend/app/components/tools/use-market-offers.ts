@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { PlanetOffer } from "@/app/components/tools/MarketParts";
 import type { GameServer } from "@/lib/daily-reset";
 import { editorApi, type MarketOffersPage } from "@/lib/editor-api";
+import { currentOffers } from "@/lib/market-live";
 
 export interface MarketOffers {
   offers: readonly PlanetOffer[];
@@ -13,10 +14,14 @@ export interface MarketOffers {
   retry: () => void;
 }
 
-interface Pages {
-  key: string;
+interface OfferList {
   offers: readonly PlanetOffer[];
   planets: number;
+}
+
+interface Pages extends OfferList {
+  key: string;
+  answered: boolean;
   next: number | null;
   state: MarketOffers["state"];
 }
@@ -26,11 +31,21 @@ export function withPage(held: readonly PlanetOffer[], page: Pick<MarketOffersPa
   return [...held, ...page.offers.filter((offer) => !shown.has(offer.starCode))];
 }
 
+export function shownOffers(
+  loaded: (OfferList & { answered: boolean }) | null,
+  board: OfferList | undefined,
+  nowMs: number | null,
+): OfferList {
+  const { offers, planets } = (loaded?.answered ? loaded : board) ?? { offers: [], planets: 0 };
+  return nowMs === null ? { offers, planets } : currentOffers(offers, planets, nowMs);
+}
+
 export function useMarketOffers(
   server: GameServer,
   item: string | null,
   stamp: number,
-  board: { offers: readonly PlanetOffer[]; planets: number } | undefined,
+  board: OfferList | undefined,
+  nowMs: number | null,
 ): MarketOffers {
   const [tries, setTries] = useState(0);
   const [asking, setAsking] = useState<{ key: string; offset: number } | null>(null);
@@ -48,6 +63,7 @@ export function useMarketOffers(
         if (page === null) {
           return {
             key,
+            answered: held?.answered ?? false,
             offers: held?.offers ?? [],
             planets: held?.planets ?? 0,
             next: held?.next ?? null,
@@ -56,6 +72,7 @@ export function useMarketOffers(
         }
         return {
           key,
+          answered: true,
           offers: withPage(held?.offers ?? [], page),
           planets: page.planets,
           next: page.next,
@@ -76,8 +93,7 @@ export function useMarketOffers(
     setTries((count) => count + 1);
   };
   return {
-    offers: loaded && loaded.offers.length > 0 ? loaded.offers : (board?.offers ?? []),
-    planets: loaded?.planets || (board?.planets ?? 0),
+    ...shownOffers(loaded, board, nowMs),
     state: loaded?.state ?? "loading",
     more:
       next === null

@@ -116,12 +116,12 @@ export function StarCodeRow({
         aria-label={fb("copy", { code: offer.starCode })}
         className="flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-ctl border border-line-strong bg-paper py-1.5 pr-2 pl-3.5 text-left transition-colors duration-150 hover:border-line-strong"
       >
-        <span className="min-w-0 flex-1 font-display text-subhead leading-tight font-extrabold tracking-wide break-all tabular-nums">
+        <span className="min-w-0 flex-1 font-display text-subhead leading-tight font-extrabold tracking-wide whitespace-nowrap tabular-nums max-[379px]:text-lead max-[379px]:tracking-normal">
           {offer.starCode}
         </span>
         <span
           className={cn(
-            "inline-flex min-h-10 flex-none items-center gap-1.5 rounded-ctl px-3 font-display text-small font-extrabold",
+            "inline-flex min-h-10 flex-none items-center gap-1.5 rounded-ctl px-3 font-display text-small font-extrabold max-[379px]:px-2.5",
             copied ? "bg-tag-positive text-tag-positive-ink" : "bg-action text-action-ink",
           )}
         >
