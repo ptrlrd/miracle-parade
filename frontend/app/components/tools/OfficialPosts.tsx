@@ -7,10 +7,10 @@ import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
 import { SHEET_FRAME, SheetClose } from "@/app/components/tools/MarketItemSheet";
 import { PartnerLink } from "@/app/components/tools/ScanCredit";
+import { useTimedWords } from "@/app/components/tools/scan-words";
 import { Button, CopyText, IconTile, Select, Tag, TextInput } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { SERVERS, isServer, type GameServer } from "@/lib/daily-reset";
 import { ApiError, editorApi } from "@/lib/editor-api";
 import { entityHref, type PageLink } from "@/lib/entity-links";
@@ -31,7 +31,7 @@ function PostRow({ post, money }: { post: OfficialPost; money: (amount: number) 
   const fb = useTranslations("friendBoard");
   const locale = useLocale() as Locale;
   const { item } = post;
-  const name = item ? localize(item.name, locale) : post.name;
+  const name = item ? localize(item.name, locale) : post.name || t("unnamed");
   const art = item ? { id: item.id, kind: item.kind as EntityKind, ...(item.icon ? { icon: item.icon } : {}) } : null;
   return (
     <li className="flex min-w-0 flex-col gap-1 rounded-ctl border border-line-strong bg-paper p-3">
@@ -64,15 +64,15 @@ function PostRow({ post, money }: { post: OfficialPost; money: (amount: number) 
 function Found({ phase, money }: { phase: Extract<Phase, { kind: "loaded" }>; money: (amount: number) => string }) {
   const t = useTranslations("marketBoard.officialPosts");
   const serverName = useTranslations("server.names");
-  const format = useSiteFormatter();
+  const { formatFor } = useTimedWords();
   const { found, uid, at } = phase;
   const server = serverName(phase.server);
   if (found.readAt === null) return <Notice>{t("notRead", { server })}</Notice>;
   const read = Math.min(Date.parse(found.readAt), at);
-  const age = format.relativeTime(read, at);
+  const ageIn = (word: "officialPosts.read" | "officialPosts.stale") => formatFor(word).relativeTime(read, at);
   return (
     <div className="flex flex-col gap-2.5">
-      {found.posts.length > 0 && at - read > STALE_POSTS_MS && <Notice tone="error">{t("stale", { age })}</Notice>}
+      {found.posts.length > 0 && at - read > STALE_POSTS_MS && <Notice tone="error">{t("stale", { age: ageIn("officialPosts.stale") })}</Notice>}
       {found.posts.length === 0 ? (
         <Notice>{t("none", { uid, server })}</Notice>
       ) : (
@@ -88,7 +88,7 @@ function Found({ phase, money }: { phase: Extract<Phase, { kind: "loaded" }>; mo
           {found.posts.some((post) => post.starCode === null) && <p className="text-small">{t("noCodeHint")}</p>}
         </>
       )}
-      <p className="text-fine text-muted">{t("read", { age })}</p>
+      <p className="text-fine text-muted">{t("read", { age: ageIn("officialPosts.read") })}</p>
     </div>
   );
 }

@@ -67,7 +67,7 @@ export function MarketListSheet({
 }) {
   const status = useImportStatus();
   const [stage, setStage] = useState<Stage>({ name: "scan" });
-  const canScan = !ready || scanning.state?.available === true;
+  const canScan = !ready || scanning.state?.available === true || Boolean(scanning.state?.scan);
   const held = listing?.crops ?? [];
   const back = canScan ? () => setStage({ name: "scan" }) : null;
   if (stage.name === "scan" && canScan) {

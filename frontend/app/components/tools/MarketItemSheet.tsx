@@ -36,7 +36,7 @@ export function MarketItemSheet({
   count,
   offers,
   offerPrice,
-  age,
+  now,
   ownId,
   admin,
   onRemove,
@@ -50,7 +50,7 @@ export function MarketItemSheet({
   count: string;
   offers: readonly PlanetOffer[];
   offerPrice: (offer: PlanetOffer) => ReactNode;
-  age: (savedAt: string) => string;
+  now: number | null;
   ownId: string | null;
   admin: boolean;
   onRemove: (listingId: string) => void;
@@ -80,7 +80,7 @@ export function MarketItemSheet({
                   key={offer.listingId}
                   offer={offer}
                   price={offerPrice(offer)}
-                  age={age}
+                  now={now}
                   mine={offer.listingId === ownId}
                   admin={admin}
                   onRemove={onRemove}

@@ -298,6 +298,13 @@ export function goodPriceCeiling(good: { price?: number }): number {
   return good.price ? good.price * 2 : MAX_GOOD_PRICE;
 }
 
+export function headlinePrice(entry: {
+  best: number | null;
+  offers?: readonly { price: number }[];
+}): number | null {
+  return entry.best ?? entry.offers?.[0]?.price ?? null;
+}
+
 export type HeldPrices = readonly { id: string; price: number }[];
 
 export function cropPriceFits(crop: MarketCrop, typed: string | undefined, held: HeldPrices = []): boolean {
@@ -517,7 +524,8 @@ interface PostedCrop {
   name: Localized;
   entity: MarketEntity | null;
   icon?: string | null;
-  best: number;
+  best: number | null;
+  offers?: readonly { price: number }[];
   planets: number;
 }
 
@@ -536,6 +544,10 @@ function optionalArt(art: MarketHit["art"]): { art?: MarketHit["art"] } {
 
 function artOf(item: { id: string; kind: EntityKind; icon?: string }): MarketHit["art"] {
   return { id: item.id, kind: item.kind, ...(item.icon ? { icon: item.icon } : {}) };
+}
+
+function optionalBest(best: number | null | undefined): { best?: number } {
+  return typeof best === "number" ? { best } : {};
 }
 
 export function buildMarketSearch(input: {
@@ -561,7 +573,7 @@ export function buildMarketSearch(input: {
         name: localize(crop.name, locale),
         ...optionalArt(cropArt(crop)),
         posted: true,
-        best: crop.best,
+        ...optionalBest(headlinePrice(crop)),
         planets: crop.planets,
       },
       crop.name.eng,
@@ -575,7 +587,7 @@ export function buildMarketSearch(input: {
         name: localize(good.name, locale),
         art: artOf(good),
         posted: true,
-        ...(typeof good.best === "number" ? { best: good.best } : {}),
+        ...optionalBest(good.best),
         planets: good.planets,
       },
       good.name.eng,

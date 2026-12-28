@@ -153,6 +153,7 @@ export class ApiError extends Error {
     message: string,
     readonly retryAfter?: number,
     readonly reason?: string,
+    readonly starCode?: string,
   ) {
     super(message);
   }
@@ -223,10 +224,13 @@ async function call<T>(
   if (!response.ok) {
     let message = "";
     let reason: string | undefined;
+    let starCode: string | undefined;
     try {
       const data: unknown = await response.json();
       const given = (data as { reason?: unknown } | null)?.reason;
       if (typeof given === "string") reason = given;
+      const code = (data as { starCode?: unknown } | null)?.starCode;
+      if (typeof code === "string") starCode = code;
       const detail = (data as { detail?: unknown } | null)?.detail;
       if (typeof detail === "string") message = detail;
       else if (Array.isArray(detail)) {
@@ -238,7 +242,8 @@ async function call<T>(
     } catch {
     }
     const waited = Number(response.headers.get("retry-after"));
-    throw new ApiError(response.status, message, Number.isFinite(waited) && waited > 0 ? waited : undefined, reason);
+    const retryAfter = Number.isFinite(waited) && waited > 0 ? waited : undefined;
+    throw new ApiError(response.status, message, retryAfter, reason, starCode);
   }
   if (response.status === 204) return undefined as T;
   return (await response.json()) as T;
@@ -663,7 +668,7 @@ export interface MarketCropEntry {
   min: number;
   max: number;
   wanted: boolean;
-  best: number;
+  best: number | null;
   planets: number;
   offers: MarketPricedPlanet[];
 }
@@ -830,7 +835,11 @@ export const editorApi = {
       undefined,
       marketToken(token),
     ),
-  startPlanetScan: (body: { starCode: string; name: string; keep: boolean }, token: string) =>
+  newDeviceKey: () => call<{ token: string }>("POST", "/api/editor/market/device-key"),
+  startPlanetScan: (
+    body: { starCode: string; name: string; keep: boolean; overwrite: boolean },
+    token: string,
+  ) =>
     call<{ scan: PlanetScanRun; token: string | null }>(
       "POST",
       "/api/editor/market/planet-scan",
@@ -843,11 +852,11 @@ export const editorApi = {
     call<PlanetScanState>("POST", "/api/editor/market/planet-scan/keep", { keep }, marketToken(token)),
   officialPosts: (server: string, uid: string) =>
     call<OfficialPosts>("POST", "/api/editor/market/official-posts", { server, uid }),
-  saveMarketListing: (body: MarketListingFields, token: string) =>
+  saveMarketListing: (body: MarketListingFields, token: string, overwrite = false) =>
     call<{ listing: OwnMarketListing; token: string | null }>(
       "POST",
       "/api/editor/market/mine",
-      body,
+      overwrite ? { ...body, overwrite } : body,
       marketToken(token),
     ),
   setPassportUid: (showUid: boolean) =>

@@ -83,6 +83,7 @@ import {
   buildMarketSearch,
   cropArt,
   goodKinds,
+  headlinePrice,
   keptDeviceToken,
   nextTurn,
   readMarketAddress,
@@ -154,12 +155,8 @@ function useMoney(currency: string | null): (amount: number) => string {
   return (amount) => t("amount", { amount: format.number(amount), currency: coin });
 }
 
-function useAge(now: number | null): (savedAt: string) => string {
-  const format = useSiteFormatter();
-  return (savedAt) => {
-    const saved = new Date(savedAt).getTime();
-    return now === null ? "" : format.relativeTime(Math.min(saved, now), now);
-  };
+function isSameVisitor(key: string, userId: string | null): boolean {
+  return key.split("|")[0] === (userId ?? "");
 }
 
 function useSaveErrorText(): (error: unknown) => string {
@@ -340,6 +337,8 @@ function CropsView({
         <ul className="grid gap-2.5 lg:grid-cols-3">
           {wantedCrops.map((crop) => {
             const entry = posted.get(crop.id);
+            const price = entry ? headlinePrice(entry) : null;
+            const best = entry?.best ?? null;
             const body = (
               <>
                 <span className="flex items-center gap-3">
@@ -348,23 +347,19 @@ function CropsView({
                     {crop.name}
                   </span>
                   <span className="flex-none font-display text-headline leading-none font-extrabold tabular-nums">
-                    {entry ? money(entry.best) : ""}
+                    {price === null ? "" : money(price)}
                   </span>
                 </span>
-                {entry && <RangeMeter price={entry.best} min={crop.min} max={crop.max} />}
+                {best !== null && <RangeMeter price={best} min={crop.min} max={crop.max} />}
                 <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-fine text-muted tabular-nums">
                   <span>
-                    {t("board.range", { min: crop.min, max: crop.max })}
-                    {entry && (
-                      <>
-                        <span aria-hidden> · </span>
-                        {t("board.planets", { count: entry.planets })}
-                      </>
-                    )}
+                    {(!entry || best !== null) && t("board.range", { min: crop.min, max: crop.max })}
+                    {best !== null && <span aria-hidden> · </span>}
+                    {entry && t("board.planets", { count: entry.planets })}
                   </span>
                   {!entry ? (
                     <span className="font-bold">{t("crops.noPrice")}</span>
-                  ) : entry.best >= crop.max ? (
+                  ) : best === null ? null : best >= crop.max ? (
                     <Tag className="bg-tag-positive text-tag-positive-ink">{t("board.topPrice")}</Tag>
                   ) : (
                     <span>{t("board.best")}</span>
@@ -394,7 +389,9 @@ function CropsView({
         <section className="flex flex-col gap-2">
           {wantedCrops.length > 0 && <LeafHeading as="h3" title={t("crops.others")} className="mb-0" />}
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((entry) => (
+            {others.map((entry) => {
+              const price = headlinePrice(entry);
+              return (
               <li key={entry.id} className="min-w-0">
                 <button
                   type="button"
@@ -406,17 +403,20 @@ function CropsView({
                     <span className="block leading-tight font-extrabold break-words">
                       {localize(entry.name, locale)}
                     </span>
-                    <span className="block text-fine text-muted tabular-nums">
-                      {t("board.range", { min: entry.min, max: entry.max })}
-                    </span>
+                    {entry.best !== null && (
+                      <span className="block text-fine text-muted tabular-nums">
+                        {t("board.range", { min: entry.min, max: entry.max })}
+                      </span>
+                    )}
                   </span>
                   <span className="flex-none font-display text-lead font-extrabold tabular-nums">
-                    {money(entry.best)}
+                    {price === null ? "" : money(price)}
                   </span>
                   <ChevronRight aria-hidden className="size-4 flex-none text-muted" strokeWidth={3} />
                 </button>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>
       )}
@@ -445,7 +445,6 @@ export function MarketBoard({
   const remembered = useServer();
   const now = useMinuteClock();
   const money = useMoney(currency);
-  const age = useAge(now);
   const saveErrorText = useSaveErrorText();
   const memory = useMarketMemory();
   const player = usePlayer();
@@ -471,6 +470,7 @@ export function MarketBoard({
   const [sort, setSort] = useState<GoodSort>("listed");
   const [openReports, setOpenReports] = useState<number | null>(null);
   const router = useRouter();
+  const mayOverwrite = useRef(false);
 
   useEffect(() => {
     if (!admin) return;
@@ -559,6 +559,7 @@ export function MarketBoard({
     change((current) => ({ ...current, share: true, item: null }));
   };
   const closeList = () => {
+    mayOverwrite.current = false;
     shareHash.clear();
     scanning.putAway();
     change((current) => ({ ...current, share: false }));
@@ -567,7 +568,7 @@ export function MarketBoard({
     change((current) => ({ ...current, view, item: id, query: "" }));
   const closeItem = () => change((current) => ({ ...current, item: null }));
 
-  const mine = own && own.key === ownerKey ? own : null;
+  const mine = own && settled && isSameVisitor(own.key, userId) ? own : null;
   const friendCard = friend && friend.userId === userId ? friend : null;
   const formReady = mine !== null && memory !== null && (!userId || friendCard !== null);
   const waiting = loaded?.server !== server || loaded.stamp !== stamp;
@@ -591,6 +592,7 @@ export function MarketBoard({
   const scanning = usePlanetScan({
     state: mine?.planetScan ?? null,
     token,
+    signedOut: !userId,
     change: (update) => setOwn((held) => held && { ...held, ...update(held) }),
     onToken: (issued) => {
       setOwn((held) => held && { ...held, key: `${userId ?? ""}|${issued}` });
@@ -623,7 +625,8 @@ export function MarketBoard({
   async function saveListing(fields: MarketListingFields): Promise<string | null> {
     if (!memory || ownerKey === null) return fb("errors.failed");
     try {
-      const saved = await editorApi.saveMarketListing(fields, token);
+      const saved = await editorApi.saveMarketListing(fields, token, mayOverwrite.current);
+      mayOverwrite.current = false;
       const kept = keptDeviceToken(token, saved.token);
       saveMarketMemory({
         starCode: saved.listing.starCode,
@@ -646,6 +649,10 @@ export function MarketBoard({
       reload();
       return null;
     } catch (error) {
+      if (error instanceof ApiError && error.reason === "overwrite") {
+        mayOverwrite.current = true;
+        return t("planetScan.overwriteSave", { code: error.starCode ?? "" });
+      }
       return saveErrorText(error);
     }
   }
@@ -707,13 +714,14 @@ export function MarketBoard({
   ].filter((part): part is string => part !== null);
 
   const openCrop = view === "crops" ? data?.crops.find((crop) => crop.id === address.item) : undefined;
+  const openPrice = openCrop ? headlinePrice(openCrop) : null;
   const openGood = view === "goods" ? data?.shop.find((good) => good.id === address.item) : undefined;
   const sought =
     address.item && data && !trading && !openCrop && !openGood
       ? (view === "crops" ? catalog.crops : catalog.goods).find((each) => each.id === address.item)
       : undefined;
   const sheetTools = {
-    age,
+    now,
     ownId: mine?.listing?.id ?? null,
     admin,
     onRemove: removeListing,
@@ -806,7 +814,7 @@ export function MarketBoard({
           <OwnListingLine
             listing={mine.listing}
             keep={scanning.state?.keep ?? null}
-            age={age}
+            now={now}
             onScanAgain={scanning.state?.available ? scanAgain : null}
           />
         )
@@ -999,10 +1007,12 @@ export function MarketBoard({
           href={openCrop.entity ? entityHref(openCrop.entity) : undefined}
           price={
             <span className="flex flex-wrap items-baseline gap-x-1.5 tabular-nums">
-              <b className="font-extrabold">{money(openCrop.best)}</b>
-              <span className="text-muted">
-                {t("board.range", { min: openCrop.min, max: openCrop.max })}
-              </span>
+              {openPrice !== null && <b className="font-extrabold">{money(openPrice)}</b>}
+              {openCrop.best !== null && (
+                <span className="text-muted">
+                  {t("board.range", { min: openCrop.min, max: openCrop.max })}
+                </span>
+              )}
               {openCrop.wanted && <Status kind="verified">{t("board.wanted")}</Status>}
             </span>
           }

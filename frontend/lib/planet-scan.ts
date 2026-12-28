@@ -16,9 +16,26 @@ export const SCAN_REASONS = [
   "full",
   "lost",
   "limit",
-  "limitDay",
+  "dayScans",
+  "dayCodes",
+  "newListings",
+  "unavailable",
 ] as const;
 export type ScanReason = (typeof SCAN_REASONS)[number];
+
+export const TIMED_WORDS = [
+  "planetScan.reported",
+  "planetScan.scanned",
+  "planetScan.scannedUntil",
+  "planetScan.ended",
+  "planetScan.until",
+  "planetScan.keepUntil",
+  "officialPosts.read",
+  "officialPosts.stale",
+] as const;
+export type TimedWord = (typeof TIMED_WORDS)[number];
+
+const LAST_FOR_TODAY: readonly ScanReason[] = ["daily", "dayScans", "dayCodes", "newListings", "unavailable"];
 
 export interface PlanetScanRun {
   starCode: string;
@@ -82,6 +99,35 @@ export function scanReason(reason: string | null): ScanReason {
   return SCAN_REASONS.find((known) => known === reason) ?? "down";
 }
 
+export function reasonOfRefusal(status: number | null, reason: string | undefined): ScanReason {
+  const known = SCAN_REASONS.find((each) => each === reason);
+  if (known) return known;
+  if (reason === "raced") return "lost";
+  return status === 422 ? "shape" : status === 429 ? "limit" : "down";
+}
+
+export type ScanStage = "form" | "starting" | "running" | "done" | "failed" | "stopped" | "confirm";
+
+export function scanStage(shown: {
+  scan: PlanetScanRun | null;
+  hasListing: boolean;
+  starting: boolean;
+  stopped: boolean;
+  confirming: boolean;
+}): ScanStage {
+  if (isScanning(shown.scan)) return "running";
+  if (shown.scan?.state === "done" && shown.hasListing) return "done";
+  if (shown.starting) return "starting";
+  if (shown.confirming) return "confirm";
+  if (shown.scan?.state === "failed") return "failed";
+  return shown.stopped ? "stopped" : "form";
+}
+
+export function focusAfter(stage: ScanStage): "heading" | "message" | null {
+  if (stage === "running" || stage === "done") return "heading";
+  return stage === "failed" || stage === "stopped" || stage === "confirm" ? "message" : null;
+}
+
 export function failedScan(starCode: string, reason: ScanReason, retryAtMs: number): PlanetScanRun {
   return {
     starCode,
@@ -111,7 +157,7 @@ export function minutesUntil(retryAt: string | null, nowMs: number): number {
 }
 
 export function mayScanAgain(reason: ScanReason): boolean {
-  return reason !== "daily" && reason !== "limitDay";
+  return !LAST_FOR_TODAY.includes(reason);
 }
 
 export type ScanWarning =

@@ -6,7 +6,9 @@ import { Check, Copy } from "lucide-react";
 import { ConfirmButton, copyText } from "@/app/components/tools/FriendBoard";
 import { ReportButton, ReportForm } from "@/app/components/tools/MarketReport";
 import { Notice } from "@/app/components/contribute/shared";
+import { clockTime, relativeAge, useTimedWords } from "@/app/components/tools/scan-words";
 import { Status } from "@/app/components/ui";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { cn } from "@/lib/cn";
 import { meterPosition } from "@/lib/market-board";
 import type { PriceSource } from "@/lib/planet-scan";
@@ -68,14 +70,14 @@ export interface PlanetOffer extends PriceSource {
 export function StarCodeRow({
   offer,
   price,
-  age,
+  now,
   mine,
   admin,
   onRemove,
 }: {
   offer: PlanetOffer;
   price: ReactNode;
-  age: (moment: string) => string;
+  now: number | null;
   mine: boolean;
   admin: boolean;
   onRemove: (listingId: string) => void;
@@ -83,7 +85,11 @@ export function StarCodeRow({
   const t = useTranslations("marketBoard.sheet");
   const ps = useTranslations("marketBoard.planetScan");
   const fb = useTranslations("friendBoard");
+  const { isTranslated, formatFor } = useTimedWords();
   const { scan } = offer;
+  const agedOnly = scan === null && !isTranslated("planetScan.reported");
+  const localAge = relativeAge(useSiteFormatter(), offer.savedAt, now);
+  const scannedWords = formatFor("planetScan.scannedUntil");
   const [copied, setCopied] = useState(false);
   const [reporting, setReporting] = useState(false);
 
@@ -127,6 +133,7 @@ export function StarCodeRow({
           {offer.name}
         </span>
         <span className="flex items-center gap-2 whitespace-nowrap">
+          {agedOnly && <span>{localAge}</span>}
           {mine && <Status kind="added">{fb("mine")}</Status>}
           {admin && (
             <ConfirmButton
@@ -147,17 +154,22 @@ export function StarCodeRow({
           )}
         </span>
       </span>
-      <span className="pl-1 text-fine text-muted tabular-nums">
-        {scan
-          ? ps("scanned", { age: age(scan.scannedAt) })
-          : ps("reported", { age: age(offer.savedAt) })}
-        {scan && scan.stockCount !== null && (
-          <>
-            <span aria-hidden> · </span>
-            {ps(mine ? "ownStock" : "stock", { count: scan.stockCount })}
-          </>
-        )}
-      </span>
+      {!agedOnly && (
+        <span className="pl-1 text-fine text-muted tabular-nums">
+          {scan
+            ? ps("scannedUntil", {
+                age: relativeAge(scannedWords, scan.scannedAt, now),
+                time: clockTime(scannedWords, scan.cropsUntil),
+              })
+            : ps("reported", { age: localAge })}
+          {scan && scan.stockCount !== null && (
+            <>
+              <span aria-hidden> · </span>
+              {ps(mine ? "ownStock" : "stock", { count: scan.stockCount })}
+            </>
+          )}
+        </span>
+      )}
       {reporting && (
         <ReportForm
           id={`report-${offer.listingId}`}

@@ -6,6 +6,7 @@ import { MARKET_CHANGE_EVENT, MARKET_MEMORY_KEY } from "./market-identity";
 
 const HOME_CARD_KEY = "mp-home-card";
 const REPORTED_KEY = "mp-market-reported";
+const DEVICE_KEY_LOCK = "mp-device-key";
 const REPORTED_MAX = 200;
 const MINUTE_MS = 60_000;
 
@@ -61,6 +62,20 @@ export function readMarketToken(): string {
 
 export function rememberMarketToken(token: string): void {
   saveMarketMemory({ ...parseMarketMemory(read(MARKET_MEMORY_KEY)), token });
+}
+
+async function firstDeviceKey(issue: () => Promise<string>): Promise<string> {
+  const known = readMarketToken();
+  if (known) return known;
+  const issued = await issue();
+  const kept = readMarketToken() || issued;
+  if (kept === issued) rememberMarketToken(issued);
+  return kept;
+}
+
+export async function sharedDeviceKey(issue: () => Promise<string>): Promise<string> {
+  const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
+  return locks ? await locks.request(DEVICE_KEY_LOCK, () => firstDeviceKey(issue)) : firstDeviceKey(issue);
 }
 
 export function useHomeCard(): HomeCard {

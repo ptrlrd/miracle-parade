@@ -7,28 +7,24 @@ import Modal from "@/app/components/shell/Modal";
 import { SheetClose } from "@/app/components/tools/MarketItemSheet";
 import { RemoveListing } from "@/app/components/tools/MarketParts";
 import { PartnerLink, ScanCredit } from "@/app/components/tools/ScanCredit";
+import { clockTime, useTimedWords } from "@/app/components/tools/scan-words";
 import { localTime, useMinutesUntil, type PlanetScanControls } from "@/app/components/tools/use-planet-scan";
 import { Button, IconTile } from "@/app/components/ui";
 import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
-import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import type { OwnMarketListing } from "@/lib/editor-api";
 import { cleanStarCode, starCodeError, starCodeServer } from "@/lib/friend-card";
 import { cropArt, type MarketCatalog, type MarketDraft } from "@/lib/market-board";
 import {
+  focusAfter,
   isScanning,
   mayScanAgain,
   scanReason,
+  scanStage,
   scanWarnings,
   shownWait,
   type PlanetScanRun,
   type ScanWarning,
 } from "@/lib/planet-scan";
-
-function useClock(): (moment: string) => string {
-  const format = useSiteFormatter();
-  return (moment) =>
-    format.dateTime(new Date(moment), { hour: "numeric", minute: "2-digit", ...localTime() });
-}
 
 export function useScanFailure(): (scan: PlanetScanRun) => string {
   const t = useTranslations("marketBoard.planetScan.problems");
@@ -97,7 +93,7 @@ function Done({
   money: (amount: number) => string;
 }) {
   const t = useTranslations("marketBoard.planetScan");
-  const clock = useClock();
+  const { formatFor } = useTimedWords();
   const { scan } = listing;
   return (
     <div className="flex flex-col gap-3">
@@ -113,7 +109,7 @@ function Done({
           );
         })}
       </ul>
-      {scan && <p className="text-small">{t("until", { time: clock(scan.cropsUntil) })}</p>}
+      {scan && <p className="text-small">{t("until", { time: clockTime(formatFor("planetScan.until"), scan.cropsUntil) })}</p>}
       {scan && scan.stockCount !== null && (
         <p className="text-small">
           {t("ownStock", { count: scan.stockCount })}{" "}
@@ -168,10 +164,10 @@ export function MarketScanSheet({
   const m = useTranslations("marketBoard.import");
   const s = useTranslations("marketBoard.share");
   const fb = useTranslations("friendBoard");
-  const format = useSiteFormatter();
+  const { formatFor } = useTimedWords();
   const failure = useScanFailure();
   const warningText = useWarningText();
-  const { state, starting, offline, stopped } = controls;
+  const { state, starting, offline, stopped, overwrites } = controls;
   const scan = state?.scan ?? null;
   const kept = state?.keep && !state.keep.ended ? state.keep : null;
   const [starCode, setStarCode] = useState(scan?.starCode || initial.starCode);
@@ -180,6 +176,7 @@ export function MarketScanSheet({
   const [keepNote, setKeepNote] = useState<"off" | "failed" | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const message = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);
   const running = isScanning(scan);
   const done = scan?.state === "done" && listing !== null;
@@ -191,9 +188,19 @@ export function MarketScanSheet({
   const blocked = sameAsFailed && !mayScanAgain(scanReason(failed.reason));
   const warnings = running || done ? [] : scanWarnings(starCode, savedServer, listing);
 
+  const stage = scanStage({
+    scan,
+    hasListing: listing !== null,
+    starting,
+    stopped,
+    confirming: overwrites !== null,
+  });
+  const shownStage = ready ? stage : "form";
+
   useEffect(() => {
-    if (done || running) heading.current?.focus();
-  }, [done, running]);
+    const target = focusAfter(shownStage);
+    if (target) (target === "message" ? message : heading).current?.focus();
+  }, [shownStage]);
 
   function refuse(text: string) {
     setProblem(text);
@@ -257,8 +264,25 @@ export function MarketScanSheet({
           {ready && done && listing && <Done catalog={catalog} listing={listing} money={money} />}
           {ready && !running && !done && (
             <>
-              {stopped && <Notice>{t("stopped")}</Notice>}
-              {failed && sameAsFailed && <Notice tone="error">{failure(failed)}</Notice>}
+              <div ref={message} tabIndex={-1} className="flex flex-col gap-2 outline-none empty:hidden">
+                {stopped && <Notice>{t("stopped")}</Notice>}
+                {failed && sameAsFailed && overwrites === null && (
+                  <Notice tone="error">{failure(failed)}</Notice>
+                )}
+                {overwrites !== null && (
+                  <>
+                    <Notice tone="error">{t("overwrite", { code: overwrites })}</Notice>
+                    <div className="flex flex-wrap gap-2">
+                      <Button disabled={starting} onClick={() => void controls.confirmOverwrite()}>
+                        {t("overwriteYes")}
+                      </Button>
+                      <Button variant="secondary" disabled={starting} onClick={controls.cancelOverwrite}>
+                        {t("overwriteNo")}
+                      </Button>
+                    </div>
+                  </>
+                )}
+              </div>
               <div ref={field} className="flex min-w-0 flex-col gap-1">
                 <label className="flex min-w-0 flex-col gap-1 text-small font-bold">
                   {fb("starCode")}
@@ -272,6 +296,7 @@ export function MarketScanSheet({
                       setKeepNote(null);
                     }}
                     enterKeyHint="go"
+                    placeholder=""
                     disabled={starting}
                     aria-invalid={problem !== null}
                     className="h-12 font-display text-lead font-extrabold tracking-wide sm:h-12 sm:text-lead"
@@ -300,7 +325,7 @@ export function MarketScanSheet({
                   <span className="block text-fine text-muted">
                     {keepsThis
                       ? t("keepUntil", {
-                          date: format.dateTime(new Date(kept.until), {
+                          date: formatFor("planetScan.keepUntil").dateTime(new Date(kept.until), {
                             month: "long",
                             day: "numeric",
                             ...localTime(),

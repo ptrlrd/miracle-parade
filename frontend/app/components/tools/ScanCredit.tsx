@@ -6,7 +6,12 @@ import { PARTNER_SITE } from "@/lib/planet-scan";
 
 export function PartnerLink({ children }: { children: React.ReactNode }) {
   return (
-    <a href={PARTNER_SITE} target="_blank" rel="noopener" className="link">
+    <a
+      href={PARTNER_SITE}
+      target="_blank"
+      rel="noopener"
+      className="link max-sm:py-3.5"
+    >
       {children}
     </a>
   );

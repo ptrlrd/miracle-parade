@@ -2,11 +2,13 @@
 
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { ApiError, editorApi, type OwnMarketListing } from "@/lib/editor-api";
+import { sharedDeviceKey } from "@/app/components/tools/market-store";
 import {
   SCAN_POLL_MS,
   failedScan,
   isScanning,
   minutesUntil,
+  reasonOfRefusal,
   type PlanetScanRun,
   type PlanetScanState,
 } from "@/lib/planet-scan";
@@ -36,11 +38,20 @@ export interface OwnMarket {
   planetScan: PlanetScanState | null;
 }
 
+interface ScanWish {
+  starCode: string;
+  name: string;
+  keep: boolean;
+}
+
 export interface PlanetScanControls {
   state: PlanetScanState | null;
   starting: boolean;
   offline: boolean;
   stopped: boolean;
+  overwrites: string | null;
+  confirmOverwrite: () => Promise<void>;
+  cancelOverwrite: () => void;
   start: (starCode: string, name: string, keep: boolean) => Promise<void>;
   stop: () => Promise<void>;
   putAway: () => void;
@@ -48,25 +59,29 @@ export interface PlanetScanControls {
 }
 
 function withScan(own: OwnMarket, scan: PlanetScanRun | null): OwnMarket {
-  return own.planetScan ? { ...own, planetScan: { ...own.planetScan, scan } } : own;
+  if (!own.planetScan) return own;
+  const available = own.planetScan.available && scan?.reason !== "unavailable";
+  return { ...own, planetScan: { ...own.planetScan, available, scan } };
 }
 
 function scanOfError(error: unknown, starCode: string): PlanetScanRun {
   const status = error instanceof ApiError ? error.status : null;
   const waited = error instanceof ApiError && error.retryAfter ? error.retryAfter * SECOND_MS : MINUTE_MS;
-  const reason = status === 422 ? "shape" : status === 429 ? "limit" : "down";
+  const reason = reasonOfRefusal(status, error instanceof ApiError ? error.reason : undefined);
   return failedScan(starCode, reason, Date.now() + waited);
 }
 
 export function usePlanetScan({
   state,
   token,
+  signedOut,
   change,
   onToken,
   onDone,
 }: {
   state: PlanetScanState | null;
   token: string;
+  signedOut: boolean;
   change: (update: (own: OwnMarket) => OwnMarket) => void;
   onToken: (token: string) => void;
   onDone: (listing: OwnMarketListing) => void;
@@ -74,6 +89,7 @@ export function usePlanetScan({
   const [starting, setStarting] = useState(false);
   const [offline, setOffline] = useState(false);
   const [stopped, setStopped] = useState(false);
+  const [refusedWish, setRefusedWish] = useState<{ wish: ScanWish; listed: string } | null>(null);
   const busy = useRef(false);
   const scanning = isScanning(state?.scan);
 
@@ -111,19 +127,28 @@ export function usePlanetScan({
     };
   }, [scanning, token]);
 
-  async function start(starCode: string, name: string, keep: boolean): Promise<void> {
+  async function send(wish: ScanWish, overwrite: boolean): Promise<void> {
     if (busy.current || scanning) return;
     busy.current = true;
     setStarting(true);
     setStopped(false);
     setOffline(false);
+    setRefusedWish(null);
     try {
-      const { scan, token: issued } = await editorApi.startPlanetScan({ starCode, name, keep }, token);
+      const key = signedOut
+        ? await sharedDeviceKey(async () => (await editorApi.newDeviceKey()).token)
+        : token;
+      if (key !== token) onToken(key);
+      const { scan, token: issued } = await editorApi.startPlanetScan({ ...wish, overwrite }, key);
       if (issued) onToken(issued);
-      if (scan.state === "done") take(await editorApi.planetScan(issued ?? token));
+      if (scan.state === "done") take(await editorApi.planetScan(issued ?? key));
       else change((own) => withScan(own, scan));
     } catch (error) {
-      change((own) => withScan(own, scanOfError(error, starCode)));
+      if (error instanceof ApiError && error.reason === "overwrite") {
+        setRefusedWish({ wish, listed: error.starCode ?? "" });
+      } else {
+        change((own) => withScan(own, scanOfError(error, wish.starCode)));
+      }
     } finally {
       busy.current = false;
       setStarting(false);
@@ -138,6 +163,7 @@ export function usePlanetScan({
 
   function putAway(): void {
     setStopped(false);
+    setRefusedWish(null);
     const scan = state?.scan;
     if (!scan || isScanning(scan)) return;
     change((own) => withScan(own, null));
@@ -146,13 +172,30 @@ export function usePlanetScan({
 
   async function setKeep(keep: boolean): Promise<boolean> {
     try {
-      const next = await editorApi.keepPlanetListed(keep, token);
-      change((own) => ({ ...own, planetScan: { ...next, scan: own.planetScan?.scan ?? null } }));
+      const { available, keepDays, keep: kept } = await editorApi.keepPlanetListed(keep, token);
+      change((own) => ({
+        ...own,
+        planetScan: { available, keepDays, keep: kept, scan: own.planetScan?.scan ?? null },
+      }));
       return true;
     } catch {
       return false;
     }
   }
 
-  return { state, starting, offline, stopped, start, stop, putAway, setKeep };
+  return {
+    state,
+    starting,
+    offline,
+    stopped,
+    overwrites: refusedWish?.listed ?? null,
+    confirmOverwrite: async () => {
+      if (refusedWish) await send(refusedWish.wish, true);
+    },
+    cancelOverwrite: () => setRefusedWish(null),
+    start: (starCode, name, keep) => send({ starCode, name, keep }, false),
+    stop,
+    putAway,
+    setKeep,
+  };
 }

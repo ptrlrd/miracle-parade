@@ -3,10 +3,14 @@ import eng from "@/messages/eng.json";
 import {
   SCAN_REASONS,
   failedScan,
+  focusAfter,
   holdsPrices,
+  mayScanAgain,
   mergeLoadedScan,
   minutesUntil,
+  reasonOfRefusal,
   scanReason,
+  scanStage,
   scanWarnings,
   shownWait,
 } from "./planet-scan";
@@ -90,5 +94,52 @@ describe("mergeLoadedScan", () => {
     expect(mergeLoadedScan(done, done)).toBe(done);
     expect(mergeLoadedScan(null, failed)).toBe(failed);
     expect(mergeLoadedScan(done, null)).toBeNull();
+  });
+});
+
+describe("reasonOfRefusal", () => {
+  it("takes the reason the server names and falls back to the status", () => {
+    expect(reasonOfRefusal(503, "unavailable")).toBe("unavailable");
+    expect(reasonOfRefusal(429, "limit")).toBe("limit");
+    expect(reasonOfRefusal(409, "raced")).toBe("lost");
+    expect(reasonOfRefusal(422, undefined)).toBe("shape");
+    expect(reasonOfRefusal(429, undefined)).toBe("limit");
+    expect(reasonOfRefusal(null, undefined)).toBe("down");
+  });
+
+  it("offers no second try for what is over for today", () => {
+    const over = SCAN_REASONS.filter((reason) => !mayScanAgain(reason));
+    expect(over).toEqual(["daily", "dayScans", "dayCodes", "newListings", "unavailable"]);
+  });
+});
+
+describe("where the keyboard goes", () => {
+  const failed = failedScan("USA-1234ABCD", "down", NOW);
+  const shown = { scan: null, hasListing: false, starting: false, stopped: false, confirming: false };
+  const target = (change: Partial<Parameters<typeof scanStage>[0]>) => focusAfter(scanStage({ ...shown, ...change }));
+
+  it("moves to the message after a failure, a stop and a question", () => {
+    expect(target({ scan: failed })).toBe("message");
+    expect(target({ stopped: true })).toBe("message");
+    expect(target({ confirming: true })).toBe("message");
+  });
+
+  it("moves to the heading while a scan runs and when it is done", () => {
+    expect(target({ scan: { ...failed, state: "waiting" } })).toBe("heading");
+    expect(target({ scan: { ...failed, state: "done" }, hasListing: true })).toBe("heading");
+  });
+
+  it("stays in the form, and moves again when a second try fails", () => {
+    expect(target({})).toBeNull();
+    expect(scanStage({ ...shown, scan: failed, starting: true })).toBe("starting");
+    expect(target({ scan: failed, starting: true })).toBeNull();
+  });
+});
+
+describe("the wording", () => {
+  it("names no way the prices are read", () => {
+    const { planetScan, officialPosts } = eng.marketBoard;
+    const words = JSON.stringify({ planetScan, officialPosts });
+    expect(words).not.toMatch(/get in\b|while you're playing|leave the game|once an hour|within an hour/i);
   });
 });

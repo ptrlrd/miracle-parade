@@ -6,6 +6,7 @@ import { EMPTY_CATALOG, EMPTY_DRAFT } from "@/lib/market-board";
 import { failedScan, type PlanetScanRun, type PlanetScanState } from "@/lib/planet-scan";
 import messages from "@/messages/eng.json";
 import { MarketListSheet } from "./MarketListSheet";
+import type { PlanetScanControls } from "./use-planet-scan";
 
 vi.mock("@/i18n/navigation", () => ({ Link: "a" }));
 vi.mock("@/app/components/ui/UidImport", () => ({
@@ -42,7 +43,11 @@ const listing = {
   },
 } as unknown as OwnMarketListing;
 
-function sheet(state: Partial<PlanetScanState> | null, own: OwnMarketListing | null = null): string {
+function sheet(
+  state: Partial<PlanetScanState> | null,
+  own: OwnMarketListing | null = null,
+  changes: Partial<PlanetScanControls> = {},
+): string {
   const nothing = async () => undefined;
   return renderToStaticMarkup(
     <NextIntlClientProvider locale="eng" messages={messages} timeZone="UTC">
@@ -55,10 +60,14 @@ function sheet(state: Partial<PlanetScanState> | null, own: OwnMarketListing | n
           starting: false,
           offline: false,
           stopped: false,
+          overwrites: null,
+          confirmOverwrite: nothing,
+          cancelOverwrite: () => undefined,
           start: nothing,
           stop: nothing,
           putAway: () => undefined,
           setKeep: async () => true,
+          ...changes,
         }}
         signedOut
         savedServer="america"
@@ -78,13 +87,13 @@ function sheet(state: Partial<PlanetScanState> | null, own: OwnMarketListing | n
 }
 
 const CREDIT =
-  'Our partner <a href="https://glennsgoods.com" target="_blank" rel="noopener" class="link">Glenn&#x27;s Goods</a> does the scanning</p>';
+  /Our partner <a href="https:\/\/glennsgoods\.com" target="_blank" rel="noopener" class="link[^"]* max-sm:py-3\.5">Glenn&#x27;s Goods<\/a> does the scanning<\/p>/;
 
 describe("the sheet that lists a planet", () => {
   it("offers the scan first, with the credit and the other ways", () => {
     const html = sheet({});
     expect(html).toContain("Scan my planet");
-    expect(html).toContain(CREDIT);
+    expect(html).toMatch(CREDIT);
     expect(html).toContain("Your planet is scanned again after every price change, for 7 days.");
     expect(html).toContain("List from a picture");
     expect(html).toContain("Enter prices by hand");
@@ -111,12 +120,12 @@ describe("the sheet that lists a planet", () => {
     expect(html).toContain("4 Dough");
     expect(html).toContain("51 items in your shop");
     expect(html).toContain("Add the items you sell");
-    expect(html).toContain(CREDIT);
+    expect(html).toMatch(CREDIT);
   });
 
   it("explains a failure and leaves the other ways open", () => {
     const html = sheet({ scan: failedScan(CODE, "closed", Date.now() + 540_000) });
-    expect(html).toContain("This happens while you&#x27;re playing.");
+    expect(html).toContain("This planet can&#x27;t be scanned right now.");
     expect(html).toContain("Enter prices by hand");
   });
 
@@ -124,5 +133,29 @@ describe("the sheet that lists a planet", () => {
     const html = sheet({ scan: failedScan(CODE, "daily", Date.now()) });
     expect(html).toContain(`${CODE} has been scanned as often as it can be today.`);
     expect(html).not.toContain('type="submit"');
+  });
+
+  it("keeps the failure on screen when scanning became unavailable", () => {
+    const html = sheet({ available: false, scan: failedScan(CODE, "unavailable", Date.now() + 600_000) });
+    expect(html).toContain("Scanning is unavailable right now.");
+    expect(html).toContain("Enter prices by hand");
+    expect(html).not.toContain('type="submit"');
+  });
+
+  it("puts a failure and a stop in an element that can take the focus", () => {
+    const failed = sheet({ scan: failedScan(CODE, "down", Date.now()) });
+    expect(failed).toMatch(/<div tabindex="-1"[^>]*><p role="alert"/);
+    expect(sheet({}, null, { stopped: true })).toMatch(/<div tabindex="-1"[^>]*><p role="status"/);
+  });
+
+  it("asks before a second listing on this browser is removed", () => {
+    const html = sheet({}, listing, { overwrites: "EUR-ZZZZ9999" });
+    expect(html).toContain("This browser also lists EUR-ZZZZ9999 without an account.");
+    expect(html).toContain("Remove it and scan");
+    expect(html).toContain("Keep both");
+  });
+
+  it("shows no example inside the Star Code field", () => {
+    expect(sheet({})).toContain('placeholder=""');
   });
 });
