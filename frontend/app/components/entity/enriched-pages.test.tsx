@@ -57,6 +57,14 @@ vi.mock("@/lib/furniture-index", async (original) => ({
   ...(await original<typeof import("@/lib/furniture-index")>()),
   furnitureSketches: async () => new Map(world.sketches),
 }));
+vi.mock("@/lib/furniture-families", async (original) => {
+  const families = await original<typeof import("@/lib/furniture-families")>();
+  return {
+    ...families,
+    furnitureGroups: async () =>
+      families.groupFurniture(world.entities.filter((each) => each.kind === "furniture") as never, null),
+  };
+});
 vi.mock("@/lib/creature-index", async (original) => ({
   ...(await original<typeof import("@/lib/creature-index")>()),
   creatureSketches: async () => [],
@@ -99,6 +107,7 @@ async function view(entity: object) {
   const box = all.find((node) => kindOf(node) === "Infobox");
   const groups = (box?.props.groups ?? []) as unknown as { rows: { label: string }[] }[];
   const sections = all.filter((node) => node.type === "section");
+  const allMarkup = html(all.filter((node) => node.type === "section" || node.type === "p").map((node, at) => <div key={at}>{node.props.children}</div>));
   const markup = (id: string) => {
     const section = sections.find((node) => node.props.id === id);
     return section ? html((section.props.children as unknown as ReactNode[])[1]) : "";
@@ -109,6 +118,8 @@ async function view(entity: object) {
     strip: strip.map((fact) => `${fact.label}: ${plain(html(fact.value))}`),
     stripMarkup: strip.map((fact) => html(fact.value)).join(""),
     details: groups.flatMap((group) => group.rows.map((row) => row.label)),
+    allMarkup,
+    all: plain(allMarkup),
     ids: sections.map((node) => node.props.id as string),
     markup,
     body: (id: string) => plain(markup(id)),
@@ -404,7 +415,7 @@ describe("the facts under the title", () => {
   });
 
   it("gives the source, the price and the number of pieces of a furniture set", async () => {
-    const pieces = [1, 2].map((n) => make("furniture", String(n), `Piece ${n}`, { recipe: { kind: "recipe", id: `recipe.${n}` } }));
+    const pieces = [1, 2].map((n) => make("furniture", String(n), `Piece ${n}`, { size: nothing, recipe: { kind: "recipe", id: `recipe.${n}` } }));
     world.entities = [...pieces, make("neighbor", "r", "Rebella", { role: "neighbor" })];
     const set = make("furniture-set", "1", "Amberfall", { pieces: pieces.map(refOf), sources: { value: [{ type: "neighbor", label: { eng: "Rebella's Special Activity" } }] } });
     const page = await view(set);
@@ -592,5 +603,148 @@ describe("where a gathered thing comes from, at the top", () => {
     expect(page.details).not.toContain("How to grow");
     const stunted = { ...found("Stunted Carrot", rows("Stunted")), kind: "crop", growthDays: nothing, regrows: nothing, seedPrice: nothing };
     expect((await view(stunted)).lead).toBe("Stunted Carrot is the Stunted grade of Carrot. Comes from poor care.");
+  });
+});
+
+const placed = (id: string, name: string, more: object = {}) =>
+  make("furniture", id, name, {
+    category: "decor",
+    subCategory: "Decor",
+    size: { value: { w: 1, h: 1 } },
+    sellPrice: nothing,
+    setTheme: nothing,
+    catalogNo: Number(id),
+    ...more,
+  });
+const soldFor = (label: string, price: number, currency = "Dough") => ({
+  sources: { value: [{ type: "shop", label: { eng: label }, price, currency: { eng: currency } }] },
+});
+
+describe("a family of near-identical pieces", () => {
+  const box = (n: number, more: object = {}) => placed(String(n), `Party Box #${n}`, { ...soldFor("Glenn's Goods", 290), ...more });
+
+  it("compares every member on the page that leads the family", async () => {
+    const wide = { size: { value: { w: 2, h: 1 } }, ...soldFor("Loomix Mart", 300, "Footprint") };
+    world.entities = [box(1), box(2), box(3, wide)];
+    const page = await view(world.entities[0]);
+    expect(page.ids[0]).toBe("compare");
+    expect(page.body("compare")).toBe(
+      "They differ in size, price, and how you get them. Party Box #1 Glenn's Goods · 1 × 1 tiles 290 Dough Party Box #2 Glenn's Goods · 1 × 1 tiles 290 Dough Party Box #3 Loomix Mart · 2 × 1 tiles 300 Footprint",
+    );
+    expect(page.markup("compare")).toContain('href="/furniture/party-box-2"');
+  });
+
+  it("only links to the comparison from the other members", async () => {
+    world.entities = [box(1), box(2), box(3)];
+    const page = await view(world.entities[1]);
+    expect(page.ids).not.toContain("compare");
+    expect(page.all).toContain("It's one of 3 in the Party Box family. Compare all 3");
+    expect(page.allMarkup).toContain('href="/furniture/party-box-1#compare"');
+  });
+
+  it("says so when only the look differs", async () => {
+    world.entities = [box(1), box(2)];
+    expect((await view(world.entities[0])).body("compare")).toMatch(/^Only the look differs\. The price, size and source are the same\./);
+  });
+
+  it("shows what a crafted member takes, and no material that has no page", async () => {
+    const wood = make("forage", "1", "Wood");
+    const card = (n: number) =>
+      make("recipe", String(n), `Card ${n}`, {
+        outputQty: 1,
+        unlock: nothing,
+        materials: [{ item: refOf(wood), qty: n * 2 }, { item: { kind: "forage", id: "forage.hidden" }, qty: 7 }],
+      });
+    const crafted = [1, 2].map((n) => placed(String(n), `Party Box #${n}`, { recipe: { kind: "recipe", id: `recipe.${n}` } }));
+    world.entities = [...crafted, wood, card(1), card(2)];
+    const body = (await view(crafted[0])).body("compare");
+    expect(body).toContain("Party Box #2 1 × 1 tiles Wood ×4 Craft");
+    expect(body).not.toContain("×7");
+  });
+
+  it("leaves out a member and a giver that are not public", async () => {
+    const gift = { sources: { value: [{ type: "neighbor", label: { eng: "Gift from Nerina" } }] } };
+    const hidden = box(3, gift);
+    world.entities = [box(1, gift), box(2, gift)];
+    const page = await view(world.entities[0]);
+    expect(page.body("compare")).not.toContain("Nerina");
+    expect(page.body("compare")).not.toContain(hidden.name.eng);
+    expect(page.body("compare")).toContain("Party Box #2 1 × 1 tiles");
+  });
+});
+
+describe("a furniture set page", () => {
+  const wood = make("forage", "1", "Wood");
+  const card = make("recipe", "9", "Inspo Card: Nook Bed", { outputQty: 1, unlock: nothing, materials: [{ item: refOf(wood), qty: 10 }] });
+  const pieces = [
+    placed("1", "Nook Wallpaper", { subCategory: "Wall", setTheme: { value: "Nook" }, ...soldFor("Glenn's Goods", 630) }),
+    placed("2", "Nook Flooring", { subCategory: "Flooring", setTheme: { value: "Nook" }, ...soldFor("Loomix Mart", 600, "Footprint") }),
+    placed("3", "Nook Bed", { recipe: refOf(card), sources: { value: [{ type: "neighbor", label: { eng: "Gift from Medowlyn" } }] } }),
+  ];
+  const set = make("furniture-set", "1", "Nook", { pieces: [...pieces.map(refOf), { kind: "furniture", id: "furniture.hidden" }] });
+
+  it("lists each piece with its price or materials, its source and the total", async () => {
+    world.entities = [...pieces, wood, card, make("neighbor", "12", "Medowlyn")];
+    const page = await view(set);
+    expect(page.body("pieces")).toBe(
+      [
+        "3 pieces: 630 Dough and 600 Footprint for the 2 sold in shops, 1 crafted",
+        "Nook Wallpaper Glenn's Goods · 1 × 1 tiles 630 Dough",
+        "Nook Flooring Loomix Mart · 1 × 1 tiles 600 Footprint",
+        "Nook Bed Gift from Medowlyn · 1 × 1 tiles Wood ×10 Craft",
+        "Materials for the crafted piece: Wood ×10.",
+        "For the room itself, use Nook Wallpaper with Nook Flooring.",
+      ].join(" "),
+    );
+    expect(page.markup("pieces").match(/<li/g)).toHaveLength(3);
+  });
+
+  it("does not name a giver who is not public", async () => {
+    world.entities = [...pieces, wood, card];
+    expect((await view(set)).body("pieces")).not.toContain("Medowlyn");
+  });
+});
+
+describe("a piece that belongs to a room", () => {
+  const scene = { card: "https://cdn.miracleparade.com/icons/nook-640.webp", full: "https://cdn.miracleparade.com/icons/nook.webp" };
+  const wall = placed("1", "Nook Wallpaper", { subCategory: "Wall", ...soldFor("Glenn's Goods", 630) });
+  const floor = placed("2", "Nook Flooring", { subCategory: "Flooring", ...soldFor("Glenn's Goods", 630) });
+  const inSet = (picture: object) => {
+    const set = make("furniture-set", "1", "Nook", { pieces: [refOf(wall), refOf(floor)], scene: picture });
+    world.entities = [wall, floor, set];
+    world.backlinks = [{ relation: "partOf", entities: [set] }];
+    world.mentions = [
+      {
+        key: "furniture-sets",
+        title: { eng: "Sets" },
+        section: { id: "sets", title: { eng: "Sets" }, columns: [] },
+        rows: [{ set: { eng: "Nook" }, pieces: [wall, floor].map((each) => ({ ref: each.id, name: each.name })) }],
+      },
+    ];
+  };
+
+  it("shows the set's scene late and at a fixed size, with a link to the set", async () => {
+    inSet(scene);
+    const markup = (await view(wall)).markup("set");
+    const picture = markup.match(/<img[^>]*nook[^>]*>/)![0];
+    expect(picture).toContain('loading="lazy"');
+    expect(picture).toMatch(/width="1024" height="512"/);
+    expect(picture).toContain(`${scene.card} 640w`);
+    expect(markup).toMatch(/<figcaption[^>]*>The <a href="\/furniture-sets\/nook">Nook<\/a> set together\.<\/figcaption>/);
+  });
+
+  it("shows no picture from another host", async () => {
+    inSet({ ...scene, full: "https://example.com/nook.webp" });
+    expect((await view(wall)).markup("set")).not.toContain("<figure");
+  });
+
+  it("links a wall and its floor to each other", async () => {
+    world.entities = [wall, floor];
+    const onWall = await view(wall);
+    expect(onWall.lead).toContain("Its matching floor is Nook Flooring.");
+    expect(onWall.leadMarkup).toContain('href="/furniture/nook-flooring"');
+    expect((await view(floor)).lead).toContain("Its matching wall is Nook Wallpaper.");
+    world.entities = [wall];
+    expect((await view(wall)).lead).not.toContain("matching");
   });
 });

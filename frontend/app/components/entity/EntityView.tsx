@@ -74,7 +74,7 @@ import { CROP_GRADES_TABLE, gradeMention, seedListings } from "@/lib/crop-seeds"
 import { articleFor, getWhere, isletMapHref, whereRefs, whereRole, type WhereRole } from "@/lib/where";
 import { listingsFromMentions, listingsFromTable, purchaseTerms, sellsForNeighbors, type ShopListing } from "@/lib/shop-listing";
 import { clothingNumber, STUDIO_PATH, studioHref } from "@/lib/character";
-import { withSetIcon } from "@/lib/set-art";
+import { sceneOf, withSetIcon } from "@/lib/set-art";
 import { shelvesFor, shopShelves, stockSummary } from "@/lib/shop-stock";
 import { ENTITY_KINDS, GALAXIES, SEASONS, WEATHERS } from "@/types/game-data";
 import type {
@@ -84,6 +84,7 @@ import type {
   Entity,
   EntityRef,
   Field,
+  Furniture,
   HourRange,
   Localized,
   Planetoid,
@@ -149,6 +150,7 @@ import {
   seedOriginLines,
   writtenDetails,
 } from "./source-lines";
+import { allMaterials, familyTraits, materialText, PieceRows, pieceTerms, type FamilyTrait } from "./piece-table";
 import { Spoken } from "./Spoken";
 import { VignetteFits } from "./VignetteFits";
 import { WhatToMake } from "./WhatToMake";
@@ -177,6 +179,7 @@ import { boxContents } from "@/lib/box-contents";
 import { clothingSketches, goesWith, sameType } from "@/lib/clothing-index";
 import { grownFrom, regularPlant, withItemRefs } from "@/lib/item-cards";
 import { exactSource } from "@/lib/exact-source";
+import { familyOf, furnitureGroups, pairOf } from "@/lib/furniture-families";
 import type { LeadLine } from "@/lib/lead-line";
 import { materialSource } from "@/lib/material-sources";
 import { pieceNoun } from "@/lib/piece-noun";
@@ -607,6 +610,8 @@ function tryOnFallback(pieces: readonly Entity[], label: string): ReactNode {
   );
 }
 
+const FAMILY_ANCHOR = "compare";
+const FLOORING = "Flooring";
 const BLUEPRINT_PIECE_KINDS: ReadonlySet<string> = new Set(["furniture", "forage", "crop"]);
 
 export async function EntityView({ entity }: { entity: Entity }) {
@@ -739,6 +744,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const sections: Section[] = [];
   let groups: InfoGroup[] = [];
   const inLead = new Set<string>();
+  const compared = new Set<string>();
   const leadColumns: Record<string, ReadonlySet<string>> = {};
   const leadFacts = (facts: Fact[]): Fact[] => {
     for (const fact of facts) inLead.add(fact.label);
@@ -1041,6 +1047,138 @@ export async function EntityView({ entity }: { entity: Entity }) {
     if (!sownFrom) return;
     hiddenRows.add(GROWN_FROM_ROW);
     if (sownFrom.hasOffer) hiddenRows.add(SEED_PRICE_ROW);
+  };
+
+  const setVoice = say(...SET_SENTENCES);
+  const costWords = (cost: SetCost, { t, format, list }: Voice): string => {
+    const total = list(cost.prices.map((price) => `${format.number(price.amount)} ${price.currency}`));
+    if (cost.sold === cost.count) return t("detail.setFull", { total });
+    if (cost.crafted === cost.count) return t("detail.setAllCrafted", { count: cost.count });
+    const source = cost.sources.length === 1 ? cost.sources[0] : "";
+    if (cost.other === cost.count) return source ? t("detail.setAllFrom", { count: cost.count, source }) : "";
+    const parts = [
+      ...(cost.sold > 0 ? [t("detail.setSold", { total, count: cost.sold })] : []),
+      ...(cost.crafted > 0 ? [t("detail.setCrafted", { count: cost.crafted })] : []),
+      ...(cost.other > 0
+        ? [source ? t("detail.setFrom", { count: cost.other, source }) : t("detail.setElsewhere", { count: cost.other })]
+        : []),
+    ];
+    return t("detail.setMixed", { count: cost.count, parts: parts.join(", ") });
+  };
+  const familyVoice = say("detail.family.title", "detail.family.differs");
+  const pieceWords = { craft: t("detail.craft"), tiles: s.tiles };
+  const familySection = async (lead: Furniture): Promise<Section[]> => {
+    const family = familyOf(await furnitureGroups(), lead.id);
+    if (family?.lead !== lead.id) return [];
+    const members = await resolveRefs(family.members.map((id) => ({ kind: "furniture" as const, id }))).catch(() => []);
+    if (members.length < 2) return [];
+    const terms = await pieceTerms(members, await tagDictionary(), say, locale as Locale);
+    const traits = familyTraits(terms, family.differs);
+    const { t: words } = familyVoice;
+    const named = (trait: FamilyTrait) => words(`detail.family.traits.${trait}`);
+    for (const { id } of members) compared.add(id);
+    return [
+      {
+        id: FAMILY_ANCHOR,
+        title: words("detail.family.title", { stem: family.stem, count: members.length }),
+        jump: words("detail.family.jump", { count: members.length }),
+        tone: "furniture",
+        body: (
+          <>
+            <Para>
+              <Spoken locale={familyVoice.locale}>
+                {traits.length === 0
+                  ? words("detail.family.onlyLook")
+                  : words("detail.family.differs", { traits: familyVoice.list(traits.map(named)) })}
+              </Spoken>
+            </Para>
+            <PieceRows terms={terms} words={pieceWords} locale={locale as Locale} format={format} colors={traits.includes("color")} />
+          </>
+        ),
+      },
+    ];
+  };
+  const setTable = async (all: readonly Entity[]): Promise<ReactNode> => {
+    const pieces = all.filter((piece) => piece.kind === "furniture");
+    const terms = await pieceTerms(pieces, await tagDictionary(), say, locale as Locale);
+    const total = setCost(
+      terms.map(({ way, source }) => {
+        if (way?.type === "source") return { ...way, label: source };
+        return way?.type === "price" && setVoice.locale !== locale ? { ...way, currency: way.currencyKey } : way;
+      }),
+    );
+    const cost = costWords(total, setVoice);
+    const materials = allMaterials(terms);
+    const groups = await furnitureGroups();
+    const wall = pieces.find((piece) => {
+      const other = pairOf(groups, piece.id);
+      return piece.subCategory !== FLOORING && pieces.some((each) => each.id === other);
+    });
+    const floor = wall && pieces.find((piece) => piece.id === pairOf(groups, wall.id));
+    const words = say("detail.setTable.room", "detail.setTable.materials");
+    return (
+      <>
+        {cost && (
+          <Para>
+            <Spoken locale={setVoice.locale}>{cost}</Spoken>
+          </Para>
+        )}
+        <PieceRows terms={terms} words={pieceWords} locale={locale as Locale} format={format} />
+        {materials.length > 0 && (
+          <p className="mt-4 max-w-measure text-small">
+            <Spoken locale={words.locale}>
+              {words.t("detail.setTable.materials", {
+                count: terms.filter((each) => each.materials.length > 0).length,
+                materials: materialText(materials, words.locale, words.format),
+              })}
+            </Spoken>
+          </p>
+        )}
+        {wall && floor && (
+          <p className="mt-3 max-w-measure text-small">
+            <Spoken locale={words.locale}>
+              {words.t.rich("detail.setTable.room", {
+                wall: () => <EntityLink entity={wall} spoken={words.locale} />,
+                floor: () => <EntityLink entity={floor} spoken={words.locale} />,
+              })}
+            </Spoken>
+          </p>
+        )}
+      </>
+    );
+  };
+  const familyLink = async (piece: Furniture): Promise<ReactNode> => {
+    const family = familyOf(await furnitureGroups(), piece.id);
+    if (!family || family.lead === piece.id) return null;
+    const lead = await resolveRef({ kind: "furniture", id: family.lead });
+    if (!lead) return null;
+    return (
+      <p className="mb-3 max-w-measure text-small">
+        <Spoken locale={familyVoice.locale}>
+          {familyVoice.t.rich("detail.family.oneOf", {
+            stem: family.stem,
+            count: family.members.length,
+            link: (chunks) => (
+              <Link href={`${entityHref(lead)}#${FAMILY_ANCHOR}`} className="link tap font-extrabold">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </Spoken>
+      </p>
+    );
+  };
+  const roomLine = async (id: string): Promise<ReactNode> => {
+    const other = pairOf(await furnitureGroups(), id);
+    const page = other ? await resolveRef({ kind: "furniture", id: other }) : null;
+    if (!page) return null;
+    const key = page.subCategory === FLOORING ? "detail.pair.floor" : "detail.pair.wall";
+    const voice = say(key);
+    return (
+      <Spoken locale={voice.locale}>
+        {voice.t.rich(key, { pair: () => <EntityLink entity={page} spoken={voice.locale} /> })}
+      </Spoken>
+    );
   };
 
   switch (entity.kind) {
@@ -2804,7 +2942,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           id: "pieces",
           title: s.pieces,
           tone: KIND_SEGMENT[entity.kind],
-          body: <RelRow entities={pieces} />,
+          body: entity.kind === "furniture-set" ? await setTable(pieces) : <RelRow entities={pieces} />,
         });
       }
       if (entity.kind === "outfit-set") {
@@ -3067,6 +3205,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 </Fragment>
               )),
       });
+      sections.push(...(await familySection(entity)));
+      leadNote = await familyLink(entity);
+      const room = await roomLine(entity.id);
+      if (room) lead.push(room);
       break;
     }
 
@@ -3607,22 +3749,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
     if (way.type === "source") return sourceWords(way, say(`detail.sourceShort.${way.short?.key ?? "glenn"}`));
     return way.dough ? <DoughAmount amount={way.amount} /> : `${format.number(way.amount)} ${way.currency}`;
   };
-  const setVoice = say(...SET_SENTENCES);
-  const costWords = (cost: SetCost, { t, format, list }: Voice): string => {
-    const total = list(cost.prices.map((price) => `${format.number(price.amount)} ${price.currency}`));
-    if (cost.sold === cost.count) return t("detail.setFull", { total });
-    if (cost.crafted === cost.count) return t("detail.setAllCrafted", { count: cost.count });
-    const source = cost.sources.length === 1 ? cost.sources[0] : "";
-    if (cost.other === cost.count) return source ? t("detail.setAllFrom", { count: cost.count, source }) : "";
-    const parts = [
-      ...(cost.sold > 0 ? [t("detail.setSold", { total, count: cost.sold })] : []),
-      ...(cost.crafted > 0 ? [t("detail.setCrafted", { count: cost.crafted })] : []),
-      ...(cost.other > 0
-        ? [source ? t("detail.setFrom", { count: cost.other, source }) : t("detail.setElsewhere", { count: cost.other })]
-        : []),
-    ];
-    return t("detail.setMixed", { count: cost.count, parts: parts.join(", ") });
-  };
   const setIds = entity.kind === "furniture" ? setMentions.flatMap((mention) => rowRefs(mention.rows)) : [];
   const sameSource = entity.kind === "furniture" ? fromSameSource(sketches, entity.id, setIds) : null;
   const ownSource = entity.kind === "furniture" ? entity.sources?.value?.[0]?.label : undefined;
@@ -3656,6 +3782,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const setName = row.set && typeof row.set === "object" && !Array.isArray(row.set) ? row.set : undefined;
       const title = t("detail.setSection", { set: localize(setName, locale) });
       const page = setPage(linked("partOf"), kind, setName?.eng, setRows.length === 1);
+      const scene = sceneOf(page);
+      const sceneVoice = say("detail.setScene.alt", "detail.setScene.caption");
       const items = Array.isArray(row.pieces) ? row.pieces : [];
       const others = items.flatMap((item) => (item.ref ? (pieceById.get(item.ref) ?? []) : []));
       const worn = items.flatMap((item) => clothingNumber(item.ref) ?? []);
@@ -3688,6 +3816,22 @@ export async function EntityView({ entity }: { entity: Entity }) {
         tone: KIND_SEGMENT[kind],
         body: (
           <>
+            {scene && page && (
+              <figure className="mb-4 max-w-[40rem]">
+                <SceneArt
+                  scene={scene}
+                  alt={sceneVoice.t("detail.setScene.alt", { set: localize(page.name, sceneVoice.locale) })}
+                  sizes="(min-width: 44rem) 40rem, 100vw"
+                  eager={false}
+                  className="rounded-panel"
+                />
+                <figcaption className="mt-1.5 text-small text-muted">
+                  <Spoken locale={sceneVoice.locale}>
+                    {sceneVoice.t.rich("detail.setScene.caption", { set: () => <EntityLink entity={page} spoken={sceneVoice.locale} /> })}
+                  </Spoken>
+                </figcaption>
+              </figure>
+            )}
             {kind === "furniture-set" && sketches.size > 0 && others.length > 0 && (
               <p className="mb-3 text-small">
                 {cost}
@@ -3723,7 +3867,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
   }
   if (entity.kind === "furniture" && setMentions.length === 0 && !entity.setTheme.value && linked("partOf").length === 0) {
     const similar = similarFurniture(sketches, entity.id);
-    const picked = similar?.others.slice(0, isCut(similar.others.length, TILE_CUTOFF) ? TILE_CUTOFF : undefined) ?? [];
+    const unseen = similar?.others.filter((each) => !compared.has(each.id)) ?? [];
+    const picked = unseen.slice(0, isCut(unseen.length, TILE_CUTOFF) ? TILE_CUTOFF : undefined);
     const pieces = await resolveRefs(picked.map((each) => ({ kind: "furniture" as const, id: each.id }))).catch(() => []);
     if (similar && pieces.length > 0) {
       const listHref = tagHref(similar.type, "furniture");
@@ -3742,7 +3887,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 }),
               )}
             />
-            {listHref && isCut(similar.others.length, TILE_CUTOFF) && (
+            {listHref && isCut(unseen.length, TILE_CUTOFF) && (
               <p className="mt-3">
                 <Link href={listHref} className="link inline-flex min-h-11 items-center font-extrabold">
                   {t("dish.seeAll", { count: similar.total })}

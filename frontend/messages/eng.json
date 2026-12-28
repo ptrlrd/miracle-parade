@@ -1621,6 +1621,33 @@
     },
     "craft": "Craft",
     "moreLikeThis": "More like this",
+    "family": {
+      "title": "{stem}: {count, plural, =2 {both} other {all #}} compared",
+      "jump": "Compare {count, plural, =2 {both} other {all #}}",
+      "differs": "They differ in {traits}.",
+      "onlyLook": "Only the look differs. The price, size and source are the same.",
+      "oneOf": "It's one of {count} in the {stem} family. <link>Compare {count, plural, =2 {both} other {all #}}</link>",
+      "traits": {
+        "note": "note",
+        "color": "color",
+        "size": "size",
+        "price": "price",
+        "materials": "materials",
+        "source": "how you get them"
+      }
+    },
+    "pair": {
+      "floor": "Its matching floor is <pair></pair>.",
+      "wall": "Its matching wall is <pair></pair>."
+    },
+    "setTable": {
+      "materials": "{count, plural, one {Materials for the crafted piece} other {Materials for the # crafted pieces}}: {materials}.",
+      "room": "For the room itself, use <wall></wall> with <floor></floor>."
+    },
+    "setScene": {
+      "alt": "The {set} set placed together",
+      "caption": "The <set></set> set together."
+    },
     "usedInTotal": "{count, plural, one {Used in # recipe. Crafting it once takes {total} {name}.} other {Used in # recipes. Crafting each one once takes {total} {name}.}}",
     "sourceShort": {
       "glenn": "Glenn's Goods",
