@@ -9,6 +9,8 @@ import {
   COD,
   CRAB,
   EGG,
+  critter,
+  forage,
   MEAT,
   MILK,
   RARE_BEET,
@@ -33,7 +35,7 @@ import {
   slotLabel,
   type SlotLabelTable,
 } from "./produce-meat";
-import { buildRecipeFinder, covers, matchRecipe } from "./recipe-finder";
+import { buildRecipeFinder, covers, findRecipes, matchRecipe } from "./recipe-finder";
 
 const finder = buildFixtureFinder();
 const byName = (name: string) => finder.recipes.find((each) => each.name === name)!;
@@ -96,6 +98,59 @@ describe("the Produce/Meat slot", () => {
     expect(produceMeatKeys("Meat Dish (Stellar)")).not.toContain("class:vegetable#3");
     expect(produceMeatKeys("Vegetable")).toEqual([]);
     expect(produceMeatKeys("Tomato")).toEqual([]);
+  });
+});
+
+describe("open slots follow the station the dish is cooked at", () => {
+  const MUSHROOM = forage("30", "Enoki Mushroom", ["Mushroom"]);
+  const RARE_ROSE = forage("31", "Violet Rose", ["Flower"], 2);
+  const CLAM = critter("32", "Clam", "Shellfish");
+  const RARE_CLAM = critter("33", "Purple Clam", "Shellfish", 2);
+  const every = [...ENTITIES, MUSHROOM, RARE_ROSE, CLAM, RARE_CLAM];
+  const SLOTS = { Homestyle: "Vegetable / Meat Dish", Rare: "Vegetable Meat Dish (Rare)", Dreamy: "Vegetable Meat Dish (Stellar)" };
+  const at = (cookware: string, name: string, slot: string) => ({
+    ...dish(`${cookware}-${name}`, `${name} ${cookware}`, `${slot} + Vegetable / Meat Dish`),
+    extra: [
+      { label: { eng: "Ingredients" }, value: { eng: `${slot} + Vegetable / Meat Dish` } },
+      { label: { eng: "Cooked in" }, value: { eng: cookware } },
+    ],
+  });
+  const stations = buildRecipeFinder({
+    recipes: ["Blender", "Cooking Pot", "Oven · from Chef Level 4"].flatMap((cookware) =>
+      Object.entries(SLOTS).map(([name, slot]) => at(cookware, name, slot)),
+    ),
+    entities: every,
+    cooking: null,
+    locale: "eng",
+  });
+  const groups = new Map(stations.ingredients.map((item) => [item.key, item]));
+  const offered = (...held: { id: string }[]) =>
+    findRecipes(stations.recipes, {
+      mode: "cooking",
+      held: Object.fromEntries(held.map((each) => [each.id, 1])),
+      chef: null,
+      sort: "name",
+      groups,
+    }).ready.map((each) => each.recipe.name);
+
+  it("leaves meat, fish, mushrooms, flowers and other seafood out of the Blender", () => {
+    for (const each of [MEAT, CARP, COD, MUSHROOM, ROSE, SHRIMP, CRAB, URCHIN]) {
+      expect(offered(each, BEET), each.name.eng).toEqual(["Homestyle Cooking Pot", "Homestyle Oven · from Chef Level 4"]);
+      expect(offered(each, RARE_BEET).filter((name) => name.endsWith("Blender")), each.name.eng).toEqual([]);
+    }
+  });
+
+  it("blends what the dish page names", () => {
+    for (const each of [WHEAT, APPLE, CLAM, EGG, MILK]) {
+      expect(offered(each, BEET), each.name.eng).toContain("Homestyle Blender");
+      expect(offered(each, RARE_BEET), each.name.eng).toContain("Rare Blender");
+    }
+    expect(offered(RARE_CLAM, BEET)).not.toContain("Rare Blender");
+  });
+
+  it("takes crops, fish and shore creatures for a rare slot elsewhere, but no rare flower", () => {
+    for (const each of [RARE_BEET, RARE_CARP, RARE_CLAM]) expect(offered(each, BEET), each.name.eng).toContain("Rare Cooking Pot");
+    expect(offered(RARE_ROSE, BEET)).toEqual(["Homestyle Cooking Pot", "Homestyle Oven · from Chef Level 4"]);
   });
 });
 

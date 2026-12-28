@@ -1,6 +1,5 @@
-import type { SlotFamily } from "@/lib/produce-meat";
+import { BLENDER, type SlotFamily } from "@/lib/produce-meat";
 
-const BLENDER = "Blender";
 const GRADED_SLOTS = {
   both: { rare: "dish.slotRareProduce", stellar: "dish.slotStellarProduce" },
   blender: { rare: "dish.slotRareCrop", stellar: "dish.slotStellarCrop" },
