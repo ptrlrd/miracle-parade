@@ -261,6 +261,11 @@ export function nextTurn(server: GameServer, localHours: readonly number[], nowM
     .reduce((soonest, turn) => Math.min(soonest, turn));
 }
 
+export function nextBoardChange(ownTurnMs: number, partnerUntil: string | null | undefined, nowMs: number): number {
+  const partner = Date.parse(partnerUntil ?? "");
+  return partner > nowMs ? Math.min(ownTurnMs, partner) : ownTurnMs;
+}
+
 function turns(server: GameServer, localHours: readonly number[], nowMs: number): number[] {
   const offset = SERVER_UTC_OFFSET[server] * HOUR_MS;
   const midnight = Math.floor((nowMs + offset) / DAY_MS) * DAY_MS;

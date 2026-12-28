@@ -1,10 +1,12 @@
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { getCalendar, getGuide, listEntities, resolveRefs } from "@/lib/api";
-import { backendUrl } from "@/lib/backend";
+import { backendGetRecent, backendUrl, deferDuringBuild, query } from "@/lib/backend";
 import { BANNER_GUIDE_SLUG, parseBanners, type Banner } from "@/lib/banners";
 import { buildLevelDishes, groupByChefLevel, levelNotes, type ChefLevelGroup } from "@/lib/chef-levels";
 import { buildCraftData, SHOP_CURRENCY, type CraftData } from "@/lib/crafting";
+import type { GameServer } from "@/lib/daily-reset";
 import { getDataTable, type DataCell, type DataTable } from "@/lib/data-tables";
+import type { MarketBoardData } from "@/lib/editor-api";
 import { localize } from "@/lib/localize";
 import { ARBOR_TABLE, buildArborData, type ArborData } from "@/lib/luca-arbor";
 import { buildMarketCatalog, type MarketCatalog } from "@/lib/market-board";
@@ -131,6 +133,18 @@ export async function getMarketCatalog(locale: Locale): Promise<MarketCatalog> {
     wanted: calendar?.market,
     locale,
   });
+}
+
+export async function getMarketCrops(server: GameServer, locale: Locale): Promise<MarketBoardData | null> {
+  if (!backendUrl()) return null;
+  await deferDuringBuild();
+  try {
+    return await backendGetRecent<MarketBoardData>(
+      `/api/editor/market/board${query({ server, langs: locale, shopLimit: 0 })}`,
+    );
+  } catch {
+    return null;
+  }
 }
 
 export async function getArborData(locale: Locale): Promise<ArborData> {

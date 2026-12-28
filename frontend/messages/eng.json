@@ -2160,7 +2160,7 @@
     },
     "marketScan": {
       "title": "Planet scans and official market posts",
-      "body": "If you scan your planet, we send its Star Code to our partner Glenn's Goods, which reads your crop prices and counts the items in your shop. If you choose to keep your planet listed, Glenn's Goods keeps the Star Code until you turn that off or the time runs out. To show your posts from the official market, we send your UID to Glenn's Goods and do not store what you type."
+      "body": "If you scan your planet, we send its Star Code to our partner Glenn's Goods, which reads your crop prices and counts the items in your shop. If you choose to keep your planet listed, Glenn's Goods keeps the Star Code until you turn that off or the time runs out. To show your posts from the official market, we send your UID to Glenn's Goods and do not store what you type. The Market also shows planets our partner Glenn's Goods has already scanned and lists on its own site: the Star Code, the crop prices, how many items the shop has and which of them it sells. We keep a copy until those prices or that stock change, and no name or account comes with it."
     },
     "discordBot": {
       "title": "The Discord bot",
@@ -4088,7 +4088,10 @@
       "copy": "Copy",
       "page": "{name} on the wiki",
       "sellers": "{count, plural, one {# planet sells it today} other {# planets sell it today}}",
-      "buyers": "{count, plural, one {# planet listed a price} other {# planets listed a price}}"
+      "buyers": "{count, plural, one {# planet has a price} other {# planets have a price}}",
+      "more": "Show more planets",
+      "first": "These are {shown} of the {count, number} planets, cheapest first.",
+      "sellersFailed": "The scanned planets that sell this can't be loaded right now."
     },
     "crops": {
       "noPrice": "No price yet",
@@ -4407,6 +4410,9 @@
       "scanned": "Scanned {age}",
       "scannedUntil": "Scanned {age} · Prices until {time}",
       "ended": "The scanned prices ended at {time}.",
+      "partnerPrices": "Scanned by Glenn's Goods · Prices until {time}",
+      "partnerStock": "Scanned by Glenn's Goods · Stock changes at {time}",
+      "checked": "Updated {age}",
       "reported": "Player reported {age}",
       "problems": {
         "empty": "Type your Star Code first.",

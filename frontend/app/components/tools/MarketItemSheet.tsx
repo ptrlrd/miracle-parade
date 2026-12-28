@@ -3,11 +3,13 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
+import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
 import { useShellStrings } from "@/app/components/shell/strings";
-import { StarCodeRow, type PlanetOffer } from "@/app/components/tools/MarketParts";
+import { RowSkeleton, StarCodeRow, type PlanetOffer } from "@/app/components/tools/MarketParts";
 import { ScanCredit } from "@/app/components/tools/ScanCredit";
-import { IconTile } from "@/app/components/ui";
+import type { MarketOffers } from "@/app/components/tools/use-market-offers";
+import { Button, IconTile } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { EntityKind } from "@/types/game-data";
 
@@ -34,10 +36,11 @@ export function MarketItemSheet({
   href,
   price,
   count,
-  offers,
+  listed,
   offerPrice,
   now,
   ownId,
+  ownCode,
   admin,
   onRemove,
   onClose,
@@ -48,16 +51,20 @@ export function MarketItemSheet({
   href?: string;
   price: ReactNode;
   count: string;
-  offers: readonly PlanetOffer[];
+  listed: MarketOffers;
   offerPrice: (offer: PlanetOffer) => ReactNode;
   now: number | null;
   ownId: string | null;
+  ownCode: string | null;
   admin: boolean;
   onRemove: (listingId: string) => void;
   onClose: () => void;
   empty: ReactNode;
 }) {
   const t = useTranslations("marketBoard.sheet");
+  const fb = useTranslations("friendBoard");
+  const { offers, state } = listed;
+  const left = listed.planets - offers.length;
   return (
     <Modal onClose={onClose} label={name} className="items-end justify-center sm:items-center sm:p-6">
       <div className={SHEET_FRAME}>
@@ -72,21 +79,50 @@ export function MarketItemSheet({
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-5 sm:pb-5">
           {offers.length === 0 ? (
-            empty
+            state === "loading" ? (
+              <RowSkeleton />
+            ) : (
+              state === "ready" && empty
+            )
           ) : (
             <ul className="flex flex-col gap-3">
               {offers.map((offer) => (
                 <StarCodeRow
-                  key={offer.listingId}
+                  key={offer.starCode}
                   offer={offer}
                   price={offerPrice(offer)}
                   now={now}
-                  mine={offer.listingId === ownId}
+                  mine={
+                    offer.listingId === null ? offer.starCode === ownCode : offer.listingId === ownId
+                  }
                   admin={admin}
                   onRemove={onRemove}
                 />
               ))}
             </ul>
+          )}
+          {state === "failed" && (
+            <div className="mt-3 flex flex-col items-start gap-2.5">
+              <Notice tone="error">{t("sellersFailed")}</Notice>
+              <Button variant="secondary" onClick={listed.retry}>
+                {fb("retry")}
+              </Button>
+            </div>
+          )}
+          {listed.more && offers.length > 0 && state !== "failed" && (
+            <Button
+              variant="secondary"
+              onClick={listed.more}
+              disabled={state === "loading"}
+              className="mt-3 w-full"
+            >
+              {t("more")}
+            </Button>
+          )}
+          {!listed.more && state === "ready" && left > 0 && offers.length > 0 && (
+            <p className="mt-3 text-fine text-muted">
+              {t("first", { shown: offers.length, count: listed.planets })}
+            </p>
           )}
           {offers.some((offer) => offer.scan !== null) && <ScanCredit className="mt-3" />}
           {href && (
