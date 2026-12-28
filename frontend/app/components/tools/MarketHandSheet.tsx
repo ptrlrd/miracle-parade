@@ -31,6 +31,7 @@ import {
   stepPrice,
   timeLeft,
   wantedGroups,
+  type HeldPrices,
   type MarketCatalog,
   type MarketCrop,
   type MarketDraft,
@@ -44,6 +45,7 @@ import {
   setCustomPrice,
   toggleGood,
 } from "@/lib/market-goods";
+import { holdsPrices, typedPrices } from "@/lib/planet-scan";
 import { matchNames, prepareNames } from "@/lib/profit";
 
 const STEPS = ["planet", "crops", "goods"] as const;
@@ -69,6 +71,9 @@ export function MarketHandSheet({
   share,
   startAt = 0,
   imported = null,
+  held,
+  scanned,
+  onBack,
   onClose,
 }: {
   catalog: MarketCatalog;
@@ -83,6 +88,9 @@ export function MarketHandSheet({
   share: ReactNode;
   startAt?: number;
   imported?: { outcome: ImportOutcome; before: MarketDraft; codeServer: GameServer | null } | null;
+  held: HeldPrices;
+  scanned: boolean;
+  onBack: (() => void) | null;
   onClose: () => void;
 }) {
   const t = useTranslations("marketBoard.share");
@@ -150,7 +158,19 @@ export function MarketHandSheet({
       { type: "conjunction" },
     );
   const typedPrice = (crop: MarketCrop) => (draft.prices[crop.id] ?? "").trim();
-  const badCrop = (crop: MarketCrop) => typedPrice(crop) !== "" && !cropPriceFits(crop, typedPrice(crop));
+  const heldHere = draft.starCode === initial.starCode ? held : [];
+  const badCrop = (crop: MarketCrop) => typedPrice(crop) !== "" && !cropPriceFits(crop, typedPrice(crop), heldHere);
+  const fromScan = scanned && holdsPrices(draft.prices, heldHere);
+  const needed = fromScan ? [] : group;
+  const unpriced = (crop: MarketCrop) => !fromScan && typedPrice(crop) === "";
+  const checkDraft = () =>
+    checkMarketDraft(
+      fromScan ? { ...draft, prices: typedPrices(draft.prices) } : draft,
+      catalog,
+      needed,
+      updating ? initial.starCode : null,
+      heldHere,
+    );
   const badGood = (good: MarketGood) => {
     if (!customOpen.has(good.id)) return false;
     const typed = (draft.goodPrices[good.id] ?? "").trim();
@@ -177,10 +197,10 @@ export function MarketHandSheet({
       return error ? fb(`errors.${error as "code" | "server" | "nameLong" | "characters" | "mention" | "link"}`) : null;
     }
     if (at === 1) {
-      const missing = missingWanted(draft, catalog, group);
+      const missing = missingWanted(draft, catalog, needed);
       if (missing.length > 0) return t("missing", { crops: cropNames(missing.map((crop) => crop.id)) });
       const wrong = [...wantedCrops, ...pickedCrops].find(
-        (crop) => !cropPriceFits(crop, draft.prices[crop.id]),
+        (crop) => unpriced(crop) || badCrop(crop),
       );
       if (!wrong) return null;
       const key = typedPrice(wrong) === "" ? "priceMissing" : "priceRange";
@@ -188,7 +208,7 @@ export function MarketHandSheet({
     }
     const wrong = picked.find(badGood);
     if (wrong) return t("errors.goodPrice", { name: wrong.name, max: goodPriceCeiling(wrong) });
-    const check = checkMarketDraft(draft, catalog, group, updating ? initial.starCode : null);
+    const check = checkDraft();
     if (check.ok) return null;
     if (check.error === "empty") return t("errors.empty");
     if (check.error === "tooMany") return t("errors.tooMany", { max: MAX_MARKET_GOODS });
@@ -221,7 +241,7 @@ export function MarketHandSheet({
       next();
       return;
     }
-    const check = checkMarketDraft(draft, catalog, group, updating ? initial.starCode : null);
+    const check = checkDraft();
     if (stepProblem(step) || !check.ok) {
       setTried(step);
       return;
@@ -285,7 +305,7 @@ export function MarketHandSheet({
   }
 
   const cropRow = (crop: MarketCrop, required: boolean) => {
-    const wrong = badCrop(crop) || (tried >= 1 && typedPrice(crop) === "");
+    const wrong = badCrop(crop) || (tried >= 1 && unpriced(crop));
     const hintId = `${uid}-${crop.id}-hint`;
     return (
       <li
@@ -769,10 +789,10 @@ export function MarketHandSheet({
             <Button
               variant="secondary"
               disabled={busy}
-              onClick={() => (step === 0 ? onClose() : setStep(step - 1))}
+              onClick={() => (step === 0 ? (onBack ?? onClose)() : setStep(step - 1))}
               className="min-h-12"
             >
-              {step === 0 ? t("cancel") : f("back")}
+              {step === 0 && !onBack ? t("cancel") : f("back")}
             </Button>
             <Button
               type="submit"

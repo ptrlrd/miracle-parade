@@ -9,6 +9,7 @@ import { Notice } from "@/app/components/contribute/shared";
 import { Status } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { meterPosition } from "@/lib/market-board";
+import type { PriceSource } from "@/lib/planet-scan";
 
 const COPIED_MS = 2000;
 
@@ -56,7 +57,7 @@ export function PriceFrom({
   );
 }
 
-export interface PlanetOffer {
+export interface PlanetOffer extends PriceSource {
   listingId: string;
   starCode: string;
   name: string;
@@ -74,13 +75,15 @@ export function StarCodeRow({
 }: {
   offer: PlanetOffer;
   price: ReactNode;
-  age: string;
+  age: (moment: string) => string;
   mine: boolean;
   admin: boolean;
   onRemove: (listingId: string) => void;
 }) {
   const t = useTranslations("marketBoard.sheet");
+  const ps = useTranslations("marketBoard.planetScan");
   const fb = useTranslations("friendBoard");
+  const { scan } = offer;
   const [copied, setCopied] = useState(false);
   const [reporting, setReporting] = useState(false);
 
@@ -124,7 +127,6 @@ export function StarCodeRow({
           {offer.name}
         </span>
         <span className="flex items-center gap-2 whitespace-nowrap">
-          <span>{age}</span>
           {mine && <Status kind="added">{fb("mine")}</Status>}
           {admin && (
             <ConfirmButton
@@ -144,6 +146,17 @@ export function StarCodeRow({
             />
           )}
         </span>
+      </span>
+      <span className="pl-1 text-fine text-muted tabular-nums">
+        {scan
+          ? ps("scanned", { age: age(scan.scannedAt) })
+          : ps("reported", { age: age(offer.savedAt) })}
+        {scan && scan.stockCount !== null && (
+          <>
+            <span aria-hidden> · </span>
+            {ps(mine ? "ownStock" : "stock", { count: scan.stockCount })}
+          </>
+        )}
       </span>
       {reporting && (
         <ReportForm

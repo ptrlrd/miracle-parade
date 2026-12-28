@@ -30,6 +30,7 @@ export interface MarketCardSource {
   activities?: string[];
   frame?: boolean;
   theme?: string | null;
+  scanned?: boolean;
   crops: { id: string; name: Record<string, string>; icon?: string | null; price: number }[];
   shop: { id: string; name: Record<string, string>; icon?: string | null; price?: number | null }[];
 }
@@ -62,6 +63,7 @@ export interface MarketCardModel {
     activities: string;
   };
   note: string;
+  scanned: boolean;
   player: string;
   uid: string | null;
   starCode: string;
@@ -159,7 +161,8 @@ export function marketCardModel(
       favorite: t("marketBoard.card.favorite"),
       activities: t("marketBoard.card.activities.label"),
     },
-    note: t("marketBoard.card.note"),
+    note: t(source.scanned ? "marketBoard.planetScan.creditPlain" : "marketBoard.card.note"),
+    scanned: source.scanned === true,
     player: shorten(source.name.trim() || t("marketBoard.card.anonymous"), PLAYER_ROOM),
     uid: UID.test(uid) ? uid : null,
     starCode: source.starCode,

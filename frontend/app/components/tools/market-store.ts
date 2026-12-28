@@ -51,8 +51,12 @@ export function saveMarketMemory(next: MarketMemory): void {
   write(MARKET_MEMORY_KEY, JSON.stringify(next));
 }
 
+export function readMarketMemory(): MarketMemory {
+  return parseMarketMemory(read(MARKET_MEMORY_KEY));
+}
+
 export function readMarketToken(): string {
-  return parseMarketMemory(read(MARKET_MEMORY_KEY)).token;
+  return readMarketMemory().token;
 }
 
 export function rememberMarketToken(token: string): void {

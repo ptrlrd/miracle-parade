@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import Modal from "@/app/components/shell/Modal";
 import { useShellStrings } from "@/app/components/shell/strings";
 import { StarCodeRow, type PlanetOffer } from "@/app/components/tools/MarketParts";
+import { ScanCredit } from "@/app/components/tools/ScanCredit";
 import { IconTile } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { EntityKind } from "@/types/game-data";
@@ -79,7 +80,7 @@ export function MarketItemSheet({
                   key={offer.listingId}
                   offer={offer}
                   price={offerPrice(offer)}
-                  age={age(offer.savedAt)}
+                  age={age}
                   mine={offer.listingId === ownId}
                   admin={admin}
                   onRemove={onRemove}
@@ -87,6 +88,7 @@ export function MarketItemSheet({
               ))}
             </ul>
           )}
+          {offers.some((offer) => offer.scan !== null) && <ScanCredit className="mt-3" />}
           {href && (
             <p className="mt-4 text-small">
               <Link href={href} className="link">

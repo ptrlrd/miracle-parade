@@ -164,6 +164,13 @@ describe("passport and minimal cards", () => {
     expect(cardPhotoUrl("https://x.test/a.jpg")).toBeNull();
   });
 
+  it("credits the partner under the prices only when they were scanned", () => {
+    expect(marketCardModel(listing, t, number).note).toBe(t("marketBoard.card.note"));
+    expect(marketCardModel({ ...listing, scanned: true }, t, number).note).toBe(
+      t("marketBoard.planetScan.creditPlain"),
+    );
+  });
+
   it("counts the typed name and photo in the text the fonts must cover", () => {
     expect(marketCardText(marketCardModel({ ...full, name: "ほしのひかり" }, t, number))).toContain("ほしのひかり");
   });

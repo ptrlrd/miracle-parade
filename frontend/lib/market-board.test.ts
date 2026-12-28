@@ -309,6 +309,16 @@ describe("a listing draft", () => {
     expect(refusal({ prices: { "crop.tomato": "20" }, goods: [] })).toBe("empty");
   });
 
+  it("takes a price outside the usual range only when the listing already holds it", () => {
+    const draft = { ...DRAFT, prices: { wheat: "25" } };
+    const held = [{ id: "wheat", price: 25 }];
+    expect(checkMarketDraft(draft, CATALOG, [], null, held).ok).toBe(true);
+    expect(checkMarketDraft(draft, CATALOG, [], null, [{ id: "wheat", price: 26 }])).toMatchObject({
+      error: "priceRange",
+    });
+    expect(checkMarketDraft(draft, CATALOG, [], null, [{ id: "tomato", price: 25 }]).ok).toBe(false);
+  });
+
   it("names the crop whose price is wrong", () => {
     const result = checkMarketDraft({ ...DRAFT, prices: { "wheat": "25" } }, CATALOG);
     expect(!result.ok && result.crop?.id).toBe("wheat");

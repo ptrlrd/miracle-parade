@@ -21,6 +21,8 @@ import { PassportLink } from "@/app/components/passport/PassportLink";
 import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { MarketItemSheet } from "@/app/components/tools/MarketItemSheet";
 import { MarketListSheet } from "@/app/components/tools/MarketListSheet";
+import { OwnListingLine, ScanLine } from "@/app/components/tools/OwnListingLine";
+import { usePlanetScan, type OwnMarket } from "@/app/components/tools/use-planet-scan";
 import { MarketTrading, TradeSearch } from "@/app/components/tools/MarketTrading";
 import {
   GridSkeleton,
@@ -31,6 +33,8 @@ import {
 } from "@/app/components/tools/MarketParts";
 import { MarketSearch } from "@/app/components/tools/MarketSearch";
 import {
+  readMarketMemory,
+  rememberMarketToken,
   saveMarketMemory,
   useMarketMemory,
   useMinuteClock,
@@ -95,6 +99,7 @@ import {
   type MarketItemView,
   type MarketMemory,
 } from "@/lib/market-board";
+import { mergeLoadedScan } from "@/lib/planet-scan";
 import type { EntityKind } from "@/types/game-data";
 
 const HASH_EVENT = "hashchange";
@@ -459,7 +464,7 @@ export function MarketBoard({
   const shareHash = useShareHash();
   const [stamp, setStamp] = useState(0);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const [own, setOwn] = useState<{ key: string; listing: OwnMarketListing | null } | null>(null);
+  const [own, setOwn] = useState<({ key: string } & OwnMarket) | null>(null);
   const [friend, setFriend] = useState<{ userId: string; card: OwnFriendCard | null } | null>(null);
   const [notice, setNotice] = useState<FormNotice | null>(null);
   const [busy, setBusy] = useState(false);
@@ -509,10 +514,18 @@ export function MarketBoard({
     editorApi
       .myMarketListing(token)
       .then((mine) => {
-        if (current) setOwn({ key: ownerKey, listing: mine.listing });
+        if (!current) return;
+        setOwn((held) => ({
+          key: ownerKey,
+          listing: mine.listing,
+          planetScan: mine.planetScan && {
+            ...mine.planetScan,
+            scan: mergeLoadedScan(held?.planetScan?.scan ?? null, mine.planetScan.scan),
+          },
+        }));
       })
       .catch(() => {
-        if (current) setOwn({ key: ownerKey, listing: null });
+        if (current) setOwn({ key: ownerKey, listing: null, planetScan: null });
       });
     return () => {
       current = false;
@@ -542,10 +555,12 @@ export function MarketBoard({
   };
   const openList = () => {
     setNotice(null);
+    if (scan?.state === "done") scanning.putAway();
     change((current) => ({ ...current, share: true, item: null }));
   };
   const closeList = () => {
     shareHash.clear();
+    scanning.putAway();
     change((current) => ({ ...current, share: false }));
   };
   const openItem = (view: MarketItemView, id: string) =>
@@ -569,6 +584,39 @@ export function MarketBoard({
   const rememberTradeCode = (code: string) => {
     if (memory) saveMarketMemory({ ...memory, starCode: code, server });
   };
+  const rememberPlanet = (planet: { starCode: string; name: string; server: string }) => {
+    const held = readMarketMemory();
+    saveMarketMemory({ ...held, ...planet });
+  };
+  const scanning = usePlanetScan({
+    state: mine?.planetScan ?? null,
+    token,
+    change: (update) => setOwn((held) => held && { ...held, ...update(held) }),
+    onToken: (issued) => {
+      setOwn((held) => held && { ...held, key: `${userId ?? ""}|${issued}` });
+      rememberMarketToken(issued);
+    },
+    onDone: (listing) => {
+      const { starCode, name } = listing;
+      rememberPlanet({ starCode, name, server: listing.server });
+      if (listing.server !== server) change((current) => ({ ...current, server: listing.server }));
+      reload();
+    },
+  });
+  const scan = scanning.state?.scan ?? null;
+  const showScan = () => {
+    setNotice(null);
+    change((current) => ({
+      ...current,
+      view: current.view === "trading" ? "crops" : current.view,
+      share: true,
+      item: null,
+    }));
+  };
+  const scanAgain = (listing: OwnMarketListing) => {
+    showScan();
+    void scanning.start(listing.starCode, listing.name, false);
+  };
   const searchTrades = (query: string) =>
     change((current) => (current.query === query ? current : { ...current, query }));
 
@@ -587,7 +635,11 @@ export function MarketBoard({
           fields.shop.map((item) => (typeof item === "string" ? item : item.id)),
         ),
       });
-      setOwn({ key: `${userId ?? ""}|${kept}`, listing: saved.listing });
+      setOwn((held) => ({
+        key: `${userId ?? ""}|${kept}`,
+        listing: saved.listing,
+        planetScan: held?.planetScan ?? null,
+      }));
       setNotice({ tone: "done", text: t("share.saved") });
       closeList();
       if (isServer(saved.listing.server)) pickServer(saved.listing.server);
@@ -603,7 +655,11 @@ export function MarketBoard({
     setBusy(true);
     try {
       await editorApi.deleteMarketListing(token);
-      setOwn({ key: ownerKey, listing: null });
+      setOwn((held) => ({
+        key: ownerKey,
+        listing: null,
+        planetScan: held?.planetScan ? { ...held.planetScan, scan: null, keep: null } : null,
+      }));
       setNotice({ tone: "done", text: t("share.deleted") });
       closeList();
       reload();
@@ -743,26 +799,17 @@ export function MarketBoard({
       </div>
       <PageBody tight>
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
-      {mine?.listing && (
-        <p className="-mt-1 text-fine leading-relaxed text-muted sm:-mt-2">
-          {t("own.title")} <b className="font-display text-small tracking-wide text-ink tabular-nums">{mine.listing.starCode}</b>
-          {isServer(mine.listing.server) && <> · {serverName(mine.listing.server)}</>} · {age(mine.listing.savedAt)}
-          {mine.listing.cropsExpired && (
-            <span className="ms-1 box-decoration-clone rounded-tag bg-tag-warning px-2 py-0.5 font-bold text-tag-warning-ink">
-              {t("own.cropsExpired")}
-            </span>
-          )}
-          {mine.listing.shopExpired && (
-            <span className="ms-1 box-decoration-clone rounded-tag bg-tag-warning px-2 py-0.5 font-bold text-tag-warning-ink">
-              {t("own.shopExpired")}
-            </span>
-          )}
-          {mine.listing.hidden && (
-            <span className="ms-1 box-decoration-clone rounded-tag bg-tag-warning px-2 py-0.5 font-bold text-tag-warning-ink">
-              {t("own.hidden")}
-            </span>
-          )}
-        </p>
+      {scan && scan.state !== "done" && !(listing && !trading) ? (
+        <ScanLine scan={scan} onShow={showScan} />
+      ) : (
+        mine && (
+          <OwnListingLine
+            listing={mine.listing}
+            keep={scanning.state?.keep ?? null}
+            age={age}
+            onScanAgain={scanning.state?.available ? scanAgain : null}
+          />
+        )
       )}
 
       <div className="sticky top-[calc(var(--spacing-header)-0.375rem)] z-20 grid gap-1.5 border-b border-line-strong bg-ground py-2 md:grid-cols-2 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:items-center">
@@ -863,6 +910,8 @@ export function MarketBoard({
           onCloseSheet={closeList}
           onRemember={rememberTradeCode}
           onClearQuery={() => change((current) => ({ ...current, query: "" }))}
+          money={money}
+          showsPosts={scanning.state?.available === true}
         />
       )}
       {!trading && !loaded && (view === "goods" ? <GridSkeleton /> : <RowSkeleton />)}
@@ -993,6 +1042,11 @@ export function MarketBoard({
         <MarketListSheet
           key={`${mine?.listing?.id ?? "new"}:${formReady}`}
           catalog={catalog}
+          listing={mine?.listing ?? null}
+          scanning={scanning}
+          signedOut={!userId}
+          savedServer={remembered}
+          money={money}
           initial={draftOf(mine?.listing ?? null, memory, friendCard?.card ?? null, player, server)}
           ready={formReady}
           updating={Boolean(mine?.listing)}

@@ -4,8 +4,11 @@ import { useState, type ReactNode } from "react";
 import { MarketHandSheet } from "@/app/components/tools/MarketHandSheet";
 import { MarketImportSheet } from "@/app/components/tools/MarketImportSheet";
 import { MarketPictureSheet } from "@/app/components/tools/MarketPictureSheet";
+import { MarketScanSheet } from "@/app/components/tools/MarketScanSheet";
+import type { PlanetScanControls } from "@/app/components/tools/use-planet-scan";
 import { useImportStatus } from "@/app/components/ui/UidImport";
 import type { GameServer } from "@/lib/daily-reset";
+import type { OwnMarketListing } from "@/lib/editor-api";
 import type { ImportOutcome } from "@/lib/uid-import";
 import {
   planetStepError,
@@ -14,18 +17,27 @@ import {
   type MarketListingFields,
 } from "@/lib/market-board";
 
+const GOODS_STEP = 2;
+
 type Stage =
-  | { name: "import" }
+  | { name: "scan" }
+  | { name: "import"; draft: MarketDraft }
   | { name: "picture"; draft: MarketDraft }
   | {
       name: "hand";
       draft: MarketDraft;
+      startAt?: number;
       imported: { outcome: ImportOutcome; before: MarketDraft; codeServer: GameServer | null } | null;
     };
 
 export function MarketListSheet({
   catalog,
   initial,
+  listing,
+  scanning,
+  signedOut,
+  savedServer,
+  money,
   ready,
   updating,
   recent,
@@ -38,6 +50,11 @@ export function MarketListSheet({
 }: {
   catalog: MarketCatalog;
   initial: MarketDraft;
+  listing: OwnMarketListing | null;
+  scanning: PlanetScanControls;
+  signedOut: boolean;
+  savedServer: string;
+  money: (amount: number) => string;
   ready: boolean;
   updating: boolean;
   recent: readonly string[];
@@ -49,7 +66,34 @@ export function MarketListSheet({
   onClose: () => void;
 }) {
   const status = useImportStatus();
-  const [stage, setStage] = useState<Stage>({ name: "import" });
+  const [stage, setStage] = useState<Stage>({ name: "scan" });
+  const canScan = !ready || scanning.state?.available === true;
+  const held = listing?.crops ?? [];
+  const back = canScan ? () => setStage({ name: "scan" }) : null;
+  if (stage.name === "scan" && canScan) {
+    return (
+      <MarketScanSheet
+        catalog={catalog}
+        initial={initial}
+        listing={listing}
+        controls={scanning}
+        ready={ready}
+        updating={updating}
+        signedOut={signedOut}
+        savedServer={savedServer}
+        canImport={status === "on"}
+        money={money}
+        onImport={(draft) => setStage({ name: "import", draft })}
+        onPicture={(draft) => setStage({ name: "picture", draft })}
+        onByHand={(draft) => setStage({ name: "hand", draft, imported: null })}
+        onAddItems={() => setStage({ name: "hand", draft: initial, startAt: GOODS_STEP, imported: null })}
+        onRemove={onRemove}
+        removing={removing}
+        share={share}
+        onClose={onClose}
+      />
+    );
+  }
   if (stage.name === "hand") {
     const reviewed =
       stage.imported !== null &&
@@ -59,28 +103,32 @@ export function MarketListSheet({
       <MarketHandSheet
         catalog={catalog}
         initial={stage.draft}
-        startAt={reviewed ? 1 : 0}
+        held={held}
+        scanned={listing?.source === "scanned"}
+        startAt={stage.startAt ?? (reviewed ? 1 : 0)}
         imported={stage.imported}
         ready={ready}
         updating={updating}
         recent={recent}
         now={now}
         onSubmit={onSubmit}
-        onRemove={onRemove}
+        onRemove={back ? null : onRemove}
         removing={removing}
-        share={share}
+        share={back ? null : share}
+        onBack={back}
         onClose={onClose}
       />
     );
   }
-  if (stage.name === "import" && status !== "off") {
+  if (stage.name !== "picture" && status !== "off") {
     return (
       <MarketImportSheet
         catalog={catalog}
-        initial={initial}
+        initial={stage.name === "import" ? stage.draft : initial}
         updating={updating}
         pending={status === "unknown"}
-        share={share}
+        share={back ? null : share}
+        onBack={back}
         onImported={(draft, outcome, before, codeServer) =>
           setStage({ name: "hand", draft, imported: { outcome, before, codeServer } })
         }
@@ -98,9 +146,10 @@ export function MarketListSheet({
       updating={updating}
       now={now}
       onSubmit={onSubmit}
-      onRemove={onRemove}
+      onRemove={back ? null : onRemove}
       removing={removing}
-      share={share}
+      share={back ? null : share}
+      onBack={back}
       onByHand={(draft) => setStage({ name: "hand", draft, imported: null })}
       onClose={onClose}
     />

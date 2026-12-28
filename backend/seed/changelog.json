@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Scan your planet to list its crop prices on the Market"
+        },
+        "href": "/market"
+      },
+      {
         "date": "2026-12-27",
         "title": {
           "eng": "Garden Islet's three puzzle spots are on its map, and the puzzle help on islet maps says when it also shows Wandering Stars"

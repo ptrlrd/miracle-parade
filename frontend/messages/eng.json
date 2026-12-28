@@ -2028,6 +2028,10 @@
       "title": "Market board",
       "body": "A market listing stores the Star Code, server, name, crop prices and shop items you post, and is public until it expires after 24 hours or you remove it. Posting needs no account: your browser keeps an edit key for your listing, and we store only a scrambled copy of that key. Posted prices and shop items are also kept without the Star Code or name, so price trends can be studied later. A report on a listing stores the reason and note you give and a scrambled key that stops repeat reports, not your address or name, and is deleted with the listing."
     },
+    "marketScan": {
+      "title": "Planet scans and official market posts",
+      "body": "If you scan your planet, we send its Star Code to our partner Glenn's Goods, which reads your crop prices and counts the items in your shop. If you choose to keep your planet listed, Glenn's Goods keeps the Star Code until you turn that off or the time runs out. To show your posts from the official market, we send your UID to Glenn's Goods and do not store what you type."
+    },
     "discordBot": {
       "title": "The Discord bot",
       "body": "If you use the /collection command of Mobai, our Discord bot, the bot asks this site for the collection totals of the account signed in with your Discord user, and shows them only to you unless you choose to share them in the channel. It receives counts, not the list of what you marked, and nobody else can look up your totals."
@@ -3983,10 +3987,10 @@
       "check": "This price looks off. Check it against your board.",
       "needCrop": "Choose the crop for every row before listing.",
       "duplicateCrop": "Each crop can be on only one row. Change one of the rows.",
-      "readTwice": "The scan read two rows as the same crop. Pick the right crop for this row.",
+      "readTwice": "Two rows were read as the same crop. Pick the right crop for this row.",
       "boardTip": "Take a screenshot in the game with your market board visible.",
       "boardTipDetail": "Stand in front of the Greenmarket stall so the price board is clear and nothing covers it.",
-      "mistakes": "The scan sometimes gets a price wrong. Check the numbers and fix them by hand before posting.",
+      "mistakes": "Picture reading sometimes gets a price wrong. Check the numbers and fix them by hand before posting.",
       "byHand": "Enter prices by hand"
     },
     "card": {
@@ -4215,6 +4219,84 @@
           "title": "Trades"
         }
       }
+    },
+    "planetScan": {
+      "lead": "Scan your planet and its crop prices go on the Market.",
+      "button": "Scan my planet",
+      "starting": "Starting the scan",
+      "credit": "Our partner <link>Glenn's Goods</link> does the scanning",
+      "creditPlain": "Our partner Glenn's Goods does the scanning",
+      "otherServer": "This planet is on {server}. Your saved server is {saved}, and it stays that way.",
+      "replacesOther": "You have {code} listed now. Scanning this planet replaces it.",
+      "replacesTyped": "Scanned prices replace the ones you typed. Your shop items stay.",
+      "keep": "Keep my planet listed",
+      "keepHint": "Your planet is scanned again after every price change, for {days} days. You can turn this off here.",
+      "keepUntil": "Scanned again after every price change until {date}.",
+      "keepOff": "Your planet is no longer scanned again.",
+      "keepEnded": "{code} is no longer scanned again. Scan it to start over.",
+      "otherWays": "Other ways to list",
+      "byUid": "Import from UID",
+      "waiting": "Waiting in line",
+      "place": "Place in line: {position}",
+      "seconds": "About {seconds} seconds",
+      "minutes": "{minutes, plural, one {About # minute} other {About # minutes}}",
+      "working": "Scanning {code} now",
+      "canClose": "You can close this. Your planet goes on the Market when the scan finishes.",
+      "slow": "This is taking longer than usual. The scan is still going.",
+      "paused": "The scanner is taking a short break. Your place in line is kept.",
+      "offline": "You're offline. The scan is still going.",
+      "stop": "Stop the scan",
+      "stopped": "Scan stopped. Nothing was listed.",
+      "close": "Close",
+      "show": "Show",
+      "again": "Scan again",
+      "againIn": "Scan again in {minutes} min",
+      "done": "Your planet is listed",
+      "until": "These prices stay up until {time}.",
+      "ownStock": "{count, plural, one {# item} other {# items}} in your shop",
+      "stock": "{count, plural, one {# item} other {# items}} in the shop",
+      "seeStock": "See them on glennsgoods.com",
+      "addItems": "Add the items you sell",
+      "finish": "Done",
+      "running": "Scanning {code}",
+      "failedLine": "The scan of {code} didn't work.",
+      "missed": "The last scan couldn't get in. The next one is after the next price change.",
+      "scanned": "Scanned {age}",
+      "reported": "Player reported {age}",
+      "problems": {
+        "empty": "Type your Star Code first.",
+        "noPrices": "Your Greenmarket has no prices right now, so there is nothing to list. Your listing was not changed.",
+        "closed": "The scan couldn't get in. This happens while you're playing. Leave the game, then scan again.",
+        "gone": "{code} is not in use. Check your Star Code in the game.",
+        "shape": "{code} is not a Star Code. It looks like USA-1234567908.",
+        "busy": "The scanner has had a lot of requests. Wait for the button, then scan again.",
+        "daily": "{code} has been scanned as often as it can be today. Scan it again tomorrow, or list it another way now.",
+        "down": "The scanner isn't answering right now. Your listing was not changed.",
+        "full": "The line is full right now. Wait for the button, then scan again.",
+        "lost": "The scan didn't finish. Scan again.",
+        "limit": "You've scanned a lot just now. Wait for the button, then scan again.",
+        "limitDay": "You've used today's scans. Scan again tomorrow, or list your planet another way now."
+      }
+    },
+    "officialPosts": {
+      "open": "Show my market posts",
+      "title": "Your posts on the official market",
+      "lead": "Type your UID to see what you have posted.",
+      "uid": "UID",
+      "button": "Show my posts",
+      "again": "Look again",
+      "loading": "Looking for your posts",
+      "count": "{count, plural, one {# post} other {# posts}}",
+      "read": "Read from the official market {age}. It is read once an hour.",
+      "credit": "From our partner <link>Glenn's Goods</link>",
+      "stale": "This is from {age}. Newer posts are missing.",
+      "noCode": "No Star Code",
+      "noCodeHint": "Visitors can't find your planet from a post without a Star Code. Tick the box that shows it when you post.",
+      "notRead": "The official market for {server} has not been read yet. Come back in an hour.",
+      "none": "No posts from UID {uid} on {server}. New posts show up within an hour. Older ones drop off as other players post.",
+      "badUid": "A UID is 9 digits. You can find it on your profile in the game.",
+      "failed": "Your posts can't be loaded right now. Try again in a few minutes.",
+      "limited": "You've looked a lot just now. Wait a minute, then look again."
     }
   },
   "starseaCall": {

@@ -31,6 +31,7 @@ import type { MarketDashboard } from "@/lib/market-admin";
 import type { PlayerProfile } from "@/lib/player-profile";
 import type { PhotoRecipe } from "@/lib/passport-recipe";
 import type { MarketEntity, MarketListingFields, MarketScan } from "@/lib/market-board";
+import type { OfficialPosts, PlanetScanRun, PlanetScanState, PriceSource } from "@/lib/planet-scan";
 import type { PageKind } from "@/lib/entity-links";
 import type { TradeFields, TradeKind, TradeReportReason } from "@/lib/trade";
 import type { Entity, EntityKind, IsletMarker, Localized, Visibility } from "@/types/game-data";
@@ -642,7 +643,7 @@ export interface OwnCommunityPost extends CommunityPost {
   expiresOn: string;
 }
 
-export interface MarketPlanet {
+export interface MarketPlanet extends PriceSource {
   listingId: string;
   starCode: string;
   name: string;
@@ -688,7 +689,7 @@ export interface MarketBoardData {
   shop: MarketShopEntry[];
 }
 
-export interface OwnMarketListing extends Omit<MarketListingFields, "shop"> {
+export interface OwnMarketListing extends Omit<MarketListingFields, "shop">, PriceSource {
   id: string;
   shop: string[];
   shopPrices: Record<string, number>;
@@ -816,12 +817,32 @@ export const editorApi = {
   marketBoard: (server: string, locale: string) =>
     call<MarketBoardData>("GET", `/api/editor/market/board${query({ server, langs: locale })}`),
   myMarketListing: (token: string) =>
-    call<{ listing: OwnMarketListing | null }>(
+    call<{ listing: OwnMarketListing | null; planetScan: PlanetScanState }>(
       "GET",
       "/api/editor/market/mine",
       undefined,
       marketToken(token),
     ),
+  planetScan: (token: string) =>
+    call<PlanetScanState & { listing: OwnMarketListing | null }>(
+      "GET",
+      "/api/editor/market/planet-scan",
+      undefined,
+      marketToken(token),
+    ),
+  startPlanetScan: (body: { starCode: string; name: string; keep: boolean }, token: string) =>
+    call<{ scan: PlanetScanRun; token: string | null }>(
+      "POST",
+      "/api/editor/market/planet-scan",
+      body,
+      marketToken(token),
+    ),
+  stopPlanetScan: (token: string) =>
+    call<PlanetScanState>("POST", "/api/editor/market/planet-scan/stop", {}, marketToken(token)),
+  keepPlanetListed: (keep: boolean, token: string) =>
+    call<PlanetScanState>("POST", "/api/editor/market/planet-scan/keep", { keep }, marketToken(token)),
+  officialPosts: (server: string, uid: string) =>
+    call<OfficialPosts>("POST", "/api/editor/market/official-posts", { server, uid }),
   saveMarketListing: (body: MarketListingFields, token: string) =>
     call<{ listing: OwnMarketListing; token: string | null }>(
       "POST",

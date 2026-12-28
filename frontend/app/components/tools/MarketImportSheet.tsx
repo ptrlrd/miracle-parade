@@ -21,6 +21,7 @@ export function MarketImportSheet({
   updating,
   pending,
   share,
+  onBack,
   onImported,
   onByHand,
   onPicture,
@@ -31,6 +32,7 @@ export function MarketImportSheet({
   updating: boolean;
   pending: boolean;
   share: ReactNode;
+  onBack: (() => void) | null;
   onImported: (
     draft: MarketDraft,
     outcome: ImportOutcome,
@@ -43,6 +45,7 @@ export function MarketImportSheet({
 }) {
   const t = useTranslations("marketBoard.share");
   const m = useTranslations("marketBoard.import");
+  const f = useTranslations("marketBoard.form");
   const fb = useTranslations("friendBoard");
   const player = usePlayer();
   const planet = usePlanetName();
@@ -149,33 +152,35 @@ export function MarketImportSheet({
           </label>
           {codeProblem && <Notice tone="error">{codeProblem}</Notice>}
           <ImportNotice phase={phase} />
-          <div className="flex flex-col gap-1 border-t-2 border-line pt-3">
-            <p className="text-small font-bold">{m("otherWays")}</p>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                type="button"
-                variant="secondary"
-                className="min-h-12"
-                onClick={() => {
-                  cancel();
-                  onByHand(carried());
-                }}
-              >
-                {m("byHand")}
-              </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                className="min-h-12"
-                onClick={() => {
-                  cancel();
-                  onPicture(carried());
-                }}
-              >
-                {m("picture")}
-              </Button>
+          {!onBack && (
+            <div className="flex flex-col gap-1 border-t-2 border-line pt-3">
+              <p className="text-small font-bold">{m("otherWays")}</p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="min-h-12"
+                  onClick={() => {
+                    cancel();
+                    onByHand(carried());
+                  }}
+                >
+                  {m("byHand")}
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="min-h-12"
+                  onClick={() => {
+                    cancel();
+                    onPicture(carried());
+                  }}
+                >
+                  {m("picture")}
+                </Button>
+              </div>
             </div>
-          </div>
+          )}
           {updating && share}
         </div>
 
@@ -184,11 +189,11 @@ export function MarketImportSheet({
             variant="secondary"
             onClick={() => {
               cancel();
-              onClose();
+              (onBack ?? onClose)();
             }}
             className="min-h-12"
           >
-            {t("cancel")}
+            {onBack ? f("back") : t("cancel")}
           </Button>
           <Button type="submit" disabled={running || pending} className="min-h-12 flex-1">
             {running ? m("importing") : m("button")}

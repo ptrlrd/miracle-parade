@@ -298,9 +298,16 @@ export function goodPriceCeiling(good: { price?: number }): number {
   return good.price ? good.price * 2 : MAX_GOOD_PRICE;
 }
 
-export function cropPriceFits(crop: MarketCrop, typed: string | undefined): boolean {
+export type HeldPrices = readonly { id: string; price: number }[];
+
+export function cropPriceFits(crop: MarketCrop, typed: string | undefined, held: HeldPrices = []): boolean {
   const text = (typed ?? "").trim();
-  return /^\d{1,7}$/.test(text) && Number(text) >= crop.min && Number(text) <= crop.max;
+  if (!/^\d{1,7}$/.test(text)) return false;
+  const price = Number(text);
+  return (
+    (price >= crop.min && price <= crop.max) ||
+    held.some((stored) => stored.id === crop.id && stored.price === price)
+  );
 }
 
 export interface MarketListingFields {
@@ -358,6 +365,7 @@ export function checkMarketDraft(
   catalog: MarketCatalog,
   required: readonly string[] = [],
   stored?: string | null,
+  held: HeldPrices = [],
 ): MarketDraftCheck {
   if (!isServer(draft.server)) return { ok: false, error: "server" };
   const codeError = starCodeError(draft.starCode, draft.server, stored);
@@ -374,9 +382,8 @@ export function checkMarketDraft(
     const typed = draft.prices[crop.id];
     if (typed === undefined) continue;
     if (!/^\d{1,7}$/.test(typed.trim())) return { ok: false, error: "priceMissing", crop };
-    const price = Number(typed.trim());
-    if (price < crop.min || price > crop.max) return { ok: false, error: "priceRange", crop };
-    crops.push({ id: crop.id, price });
+    if (!cropPriceFits(crop, typed, held)) return { ok: false, error: "priceRange", crop };
+    crops.push({ id: crop.id, price: Number(typed.trim()) });
   }
   const sold = new Map(catalog.goods.map((good) => [good.id, good]));
   const shop: MarketShopItem[] = [];
