@@ -445,7 +445,7 @@ function BrowseView({
       : changeFinder(() => ({ held: {} }));
   const bar = config.bar;
   const selection = barSelection(state, config);
-  const byTab = bar !== undefined && (state.grouped || state.sort === config.sorts[0]?.key);
+  const byTab = (bar !== undefined || config.groups !== undefined) && (state.grouped || state.sort === config.sorts[0]?.key);
   const groups = useMemo(
     () => (byTab ? groupByTab(visible, config, counts) : null),
     [byTab, visible, config, counts],
@@ -755,7 +755,7 @@ function BrowseView({
                   >
                     <h2 id={`${uid}-group-${group.tab}`} className="flex items-baseline gap-2 text-subhead">
                       {group.label}
-                      <span className="text-small font-bold text-muted tabular-nums">{group.count}</span>
+                      <span className="flex-none text-small font-bold text-muted tabular-nums">{group.count}</span>
                     </h2>
                     {state.view === "list" ? (
                       <BrowseTable

@@ -135,6 +135,7 @@ export interface BrowseConfig {
   stops?: string[];
   hourFilter?: boolean;
   bar?: BrowseBar;
+  groups?: BrowseOption[];
   numbered?: boolean;
 }
 

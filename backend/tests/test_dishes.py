@@ -667,3 +667,36 @@ def test_a_seafood_creature_page_lists_the_seafood_dishes_it_cooks_into(anon, db
     assert carp["cooksInto"] == []
     clam = anon.get("/v1/critter/clam").json()
     assert [each["id"] for each in clam["cooksInto"]] == ["recipe.steamed-seafood"]
+
+
+def test_an_ingredient_page_lists_the_dishes_that_ask_for_it_by_name(anon, db, seeded):
+    def named_dish(key, name, ingredients, visibility="public"):
+        return entity(key, name, {"extra": [row("Ingredients", ingredients)]}, visibility)
+
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                named_dish("recipe.cookie", "Cookie", "Egg + Milk + Wheat"),
+                named_dish("recipe.omelet", "Omelet", "Egg ×2"),
+                named_dish("recipe.stew", "Stew", "Carrot (Rare) + Meat"),
+                named_dish("recipe.blend", "Fruit Blend", "Plum + Fruit"),
+                named_dish("recipe.hidden-pie", "Hidden Pie", "Egg + Plum", "held"),
+                classed("forage.egg", "Egg", 2, ["Egg"], dishes=()),
+                classed("forage.plum", "Plum", 2, ["Plum", "Fruit"], dishes=("recipe.salad",)),
+                classed("forage.plump-carrot", "Plump Carrot", 50, ["Carrot"], 2, dishes=()),
+                classed("forage.carrot", "Carrot", 24, ["Carrot"], dishes=()),
+                named_dish("recipe.salad", "Fruit Salad", "Fruit"),
+            ],
+        },
+    )
+    db.commit()
+
+    def dishes_of(slug):
+        return [each["id"] for each in anon.get(f"/v1/forage/{slug}").json()["cooksInto"]]
+
+    assert dishes_of("egg") == ["recipe.cookie", "recipe.omelet"]
+    assert dishes_of("plum") == ["recipe.salad", "recipe.blend"]
+    assert dishes_of("carrot") == []
+    assert dishes_of("plump-carrot") == []

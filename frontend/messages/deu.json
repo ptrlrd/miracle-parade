@@ -4297,8 +4297,6 @@
     "ingredientsTitle": "Zutaten",
     "needsGrade": "Dieser Platz verlangt die Qualität {grade}.",
     "unknownSlot": "Das Wiki führt noch nicht auf, was als {name} zählt.",
-    "takesProduceMeat": "Hier passt Gemüse, aber auch Fleisch, Ei, Milch, Fisch oder Seeigel.",
-    "takesMeat": "Hier passt Fleisch, Ei, Milch, Fisch oder Seeigel.",
     "takesGrade": "Die Zutat muss die Qualität „{grade}“ haben.",
     "seeAll": "Alle {count} ansehen",
     "relatedTitle": "Ähnliche Gerichte",

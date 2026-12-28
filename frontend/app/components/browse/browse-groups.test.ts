@@ -212,3 +212,30 @@ describe("old type links", () => {
     expect(serializeState(parseState("type=fish", config), config)).toBe("type=aquatic");
   });
 });
+
+describe("lists grouped without a tab bar", () => {
+  const plain: BrowseConfig = {
+    ...config,
+    segment: "npcs",
+    facets: [],
+    bar: undefined,
+    groups: [
+      { value: "planet", label: "On your planet" },
+      { value: "bazaar", label: "At the Bazaar" },
+    ],
+  };
+  const card = (id: string, tab?: string) => ({ id, ...(tab ? { tab } : {}) }) as unknown as BrowseItem;
+
+  it("puts the items under their group's name with a count", () => {
+    const groups = groupByTab([card("a", "planet"), card("b", "planet"), card("c", "bazaar")], plain, {});
+    expect(groups?.map(({ label, count, items }) => [label, count, items.length])).toEqual([
+      ["On your planet", 2, 2],
+      ["At the Bazaar", 1, 1],
+    ]);
+  });
+
+  it("falls back to one plain list when an item has no group or the list has no groups", () => {
+    expect(groupByTab([card("a", "planet"), card("b")], plain, {})).toBeNull();
+    expect(groupByTab([card("a", "planet")], { ...plain, groups: undefined }, {})).toBeNull();
+  });
+});

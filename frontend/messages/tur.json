@@ -4297,8 +4297,6 @@
     "ingredientsTitle": "Malzemeler",
     "needsGrade": "Bu yuva {grade} kalite ister.",
     "unknownSlot": "Viki, {name} yerine neyin sayıldığını henüz listelemiyor.",
-    "takesProduceMeat": "Burada sebze kullanabilirsin; et, yumurta, süt, balık veya deniz kestanesi de olur.",
-    "takesMeat": "Burada et, yumurta, süt, balık veya deniz kestanesi kullanabilirsin.",
     "takesGrade": "Malzeme {grade} kalitesinde olmalı.",
     "seeAll": "Tümünü gör ({count})",
     "relatedTitle": "Benzer yemekler",

@@ -4,6 +4,7 @@ import { getSiteFormatter } from "@/i18n/server-format";
 import { IconTile } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import type { Voices } from "@/i18n/voices";
+import type { LeadLine } from "@/lib/lead-line";
 import { Link } from "@/i18n/navigation";
 import { classHref } from "@/lib/creature-class";
 import { entityHref } from "@/lib/entity-links";
@@ -11,8 +12,11 @@ import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { dishFills } from "@/lib/dish-slots";
 import { slotContents } from "@/lib/produce-meat";
+import { slotSentence } from "@/lib/slot-sentence";
 import { DOUGH_ICON } from "@/lib/site";
+import { sayLine } from "./LeadLines";
 import { joinList } from "./sections";
+import { Spoken } from "./Spoken";
 import type { DishDetails, DishOption, DishSlot, EntryLink } from "@/types/game-data";
 
 function PlainLink({ entry, locale, price }: { entry: EntryLink; locale: Locale; price?: string }) {
@@ -35,15 +39,33 @@ function LinkList({ children }: { children: ReactNode }) {
   return <ul className="flex flex-wrap gap-x-5 gap-y-0.5">{children}</ul>;
 }
 
-export async function DishIngredients({ dish, locale }: { dish: DishDetails; locale: Locale }) {
+export async function DishIngredients({
+  dish,
+  locale,
+  say,
+  sources,
+}: {
+  dish: DishDetails;
+  locale: Locale;
+  say: Voices["say"];
+  sources?: ReadonlyMap<string, readonly LeadLine[]>;
+}) {
   const [t, format] = await Promise.all([getTranslations(), getSiteFormatter()]);
   const body = (slot: DishSlot, option: DishOption) => {
     const takes = option.expandable ? null : slotContents(option.name.eng ?? "");
     if (takes) {
+      const key = slotSentence(takes, dish.cookware?.eng);
+      const [accepts, plain] = [say(key), say("dish.slotAnyGrade")];
       return (
-        <p className="text-muted">
-          {t(takes.half === "both" ? "dish.takesProduceMeat" : "dish.takesMeat")}
-          {takes.grade && ` ${t("dish.takesGrade", { grade: t(`common.tiers.${takes.grade}`) })}`}
+        <p className="max-w-measure text-muted">
+          {takes.grade && `${t("dish.takesGrade", { grade: t(`common.tiers.${takes.grade}`) })} `}
+          <Spoken locale={accepts.locale}>{accepts.t(key)}</Spoken>
+          {!takes.grade && (
+            <>
+              {" "}
+              <Spoken locale={plain.locale}>{plain.t("dish.slotAnyGrade")}</Spoken>
+            </>
+          )}
         </p>
       );
     }
@@ -70,6 +92,16 @@ export async function DishIngredients({ dish, locale }: { dish: DishDetails; loc
             </li>
           )}
         </LinkList>
+        {(sources?.get(option.name.eng ?? "") ?? []).length > 0 && (
+          <p className="mt-1 max-w-measure text-small text-muted">
+            {sources!.get(option.name.eng ?? "")!.map((line, at) => (
+              <Fragment key={at}>
+                {at > 0 && " "}
+                {sayLine(line, say, locale)}
+              </Fragment>
+            ))}
+          </p>
+        )}
         {option.partial && <p className="text-fine text-muted">{t("dish.atLeast")}</p>}
         {slot.grade && option.count === 0 && (
           <p className="text-fine text-muted">

@@ -4297,8 +4297,6 @@
     "ingredientsTitle": "Ingredienti",
     "needsGrade": "Questo spazio richiede qualità {grade}.",
     "unknownSlot": "La wiki non elenca ancora che cosa conta come {name}.",
-    "takesProduceMeat": "Qui va bene una verdura, ma anche carne, uova, latte, pesce o riccio di mare.",
-    "takesMeat": "Qui vanno bene carne, uova, latte, pesce o riccio di mare.",
     "takesGrade": "L'ingrediente deve essere di qualità {grade}.",
     "seeAll": "Vedi tutti e {count}",
     "relatedTitle": "Piatti simili",

@@ -1,4 +1,32 @@
 {
+  "currencyTerms": {
+    "callPays": "Calls on <pools></pools> pay {min} to {max} {name} each.",
+    "noDuplicates": "They pay {name}, not pieces, so there are no duplicates.",
+    "pieceOnce": "A piece costs {prices} {name}, and you can buy each one once.",
+    "piece": "A piece costs {prices} {name}.",
+    "oneOfEach": "One of each of the {count, plural, one {# piece} other {# pieces}}{pools, plural, one {} other { in a pool}} costs {total} {name}.",
+    "alsoSold": "Also sold: {items}.",
+    "keeps": "It doesn't expire.",
+    "duplicate": "Duplicates from <pools></pools> turn into {name}.",
+    "set": "The full {count}-piece set costs {total} {name}.",
+    "byQuality": "By quality",
+    "quality": "A duplicate gives {gives}. A piece costs {costs}.",
+    "milestones": "Omnidex milestones pay {total} in all: {list}.",
+    "seasonMilestones": "The Season of Snowfall Omnidex adds {total}, at {steps} entries.",
+    "giftarium": "The Giftarium has {count} gifts for {min} to {max} each, {total} for one of everything.",
+    "likes": "Likes on your MiniCorner event post pay up to {total}: {list}.",
+    "joining": "Joining a MiniCorner event pays {paid}, by mail."
+  },
+  "poolTerms": {
+    "title": "What it takes",
+    "cost": "Each call costs 1 <cost></cost>{rate, plural, =0 {} other { ({rate} Lucasprouts)}} and pays {min} to {max} {name}, with 20 or more at least once every 10 calls.",
+    "onlyBundles": "Calls pay {name} only, and you buy the pieces with it, so no piece has a chance of its own.",
+    "chances": "Chance per call",
+    "each": "{chance} each, {total} in all",
+    "prices": "Price per piece",
+    "all": "{count, plural, one {The only piece costs} other {All # pieces cost}} {total} {name}.",
+    "estimate": "Our estimate: a call pays about 10 {name} on average, so the full set takes around 70 to 75 calls."
+  },
   "site": {
     "name": "Miracle Parade",
     "tagline": "A community wiki and database for Petit Planet",
@@ -651,6 +679,34 @@
     "hexia": "Hexia Galaxy",
     "taffeh": "Taffeh Galaxy"
   },
+  "npcPlace": {
+    "planet": "On your planet",
+    "bazaar": "At the Galactic Bazaar",
+    "stories": "In Neighbor stories"
+  },
+  "npcRole": {
+    "mobai": "Loomi Co. coordinator who handles your house and hosts events",
+    "glenn": "Runs Glenn's Goods, where you buy and sell",
+    "elsasani": "Looks after the Planet Station and drives you into the Starsea",
+    "mors": "Researcher who runs the Omni-Gallery",
+    "trixie": "Intern news anchor of Shortwave News Buzz",
+    "kookoo": "Trixie's egg-shaped robot assistant",
+    "goodman": "Bazaar guide who does street interviews for Bazaar Jelly",
+    "fella": "Loomix Co. staff who registers your planet and hands out Trading Racks",
+    "nalo": "Barista and owner of Cafe Untamed",
+    "aleo": "Bazaar Stage host of Beat Boogie and Pitch & Profit",
+    "civilla": "Runs the Hat-Trick Magic Wheel",
+    "riffe": "Storyteller who hosts Storytime",
+    "nimue": "Hair Magician at the Spellbound Salon",
+    "melon": "Elderly melon seller on Harpeno's patrol route",
+    "matteo": "Fast-talking merchant in Harpeno's and Tika's stories",
+    "kate": "Co-host of \"Kate & Kathy's Beauty Talk\" who does the video side",
+    "kathy": "Co-host of \"Kate & Kathy's Beauty Talk\" who finds the pretty things",
+    "maxwell": "Young film director in Manna's story",
+    "kylie": "Nurse at Starsea Hospital in Heyu's story",
+    "pablo": "Tika's agriculture professor, heard by phone",
+    "miles": "Self-styled treasure hunter in several stories"
+  },
   "neighborRole": {
     "neighbor": "Neighbors",
     "npc": "NPCs"
@@ -1157,6 +1213,8 @@
       }
     },
     "labels": {
+      "role": "Role",
+      "zone": "Zone",
       "sortCatalog": "Default order",
       "sortOmnidex": "Omnidex order",
       "sortName": "Name (A to Z)",
@@ -1339,12 +1397,27 @@
       "critterPlain": "<b>{name}</b> is {type} for your Omni-Gallery.",
       "forage": "Gather <b>{name}</b> on <places></places>.",
       "foragePlain": "<b>{name}</b> is a forageable for your Omni-Gallery.",
+      "ingredient": "<b>{name}</b> is a cooking ingredient.",
+      "material": "<b>{name}</b> is a crafting material.",
+      "neighborClothing": "<b>{name}</b> is clothing for your Neighbors, not something you gather.",
+      "playerVersion": "To wear it yourself, get the <player>player version</player>.",
+      "playerVersionSold": "To wear it yourself, buy the <player>player version</player> at {shop} for {price} {currency}.",
+      "fromGround": "You pick it up from the ground.",
+      "fromBeach": "You find it on the beach.",
+      "fromChest": "It's a chance drop from Surprise Chests on <voyages></voyages>.",
+      "digUp": "You can dig it up with a shovel and move it.",
+      "shakeIt": "Shaking gives you one {chance} of the time.",
+      "growsOn": "{name} grows on <places></places>.",
+      "gradeUnlock": "It can only grow once you reach Farming Skill Lv. {level}.",
+      "composter": "In the Composter, it favors <fertilizer></fertilizer>.",
       "crop": "<b>{name}</b> grows in any season.",
       "cropSeasons": "Plant <b>{name}</b> in {seasons}.",
       "neighbor": "<b>{name}</b> celebrates a birthday on {date}.",
       "neighborPlain": "<b>{name}</b> is one of the neighbors who can move to your planet.",
       "furniture": "<b>{name}</b> is a {category} piece for your home.",
       "furnitureKind": "<b>{name}</b> is {kind, select, basic {a basic furniture piece} functional {a functional piece} fixtures {an interior fixture} decor {a decor piece} greenery {a greenery piece} outdoor {an outdoor piece} facilities {a facilities piece} plants {a plant} other {a miscellaneous piece}} for your home.",
+      "furniturePlanet": "<b>{name}</b> is {noun, select, path {a path} decal {a ground decal} bridge {a bridge} steps {a set of steps} ramp {a ramp} streetlamp {a streetlamp} fence {a fence} gardenWall {a garden wall} street {a piece of street decor} farm {a piece of farm decor} playground {a piece of playground decor} water {a water feature} afloat {a piece of water decor} rock {a rock feature} landscape {a landscape plant} structure {an outdoor structure} building {a fence or wall} other {an outdoor piece}} for your planet.",
+      "furnitureTool": "<b>{name}</b> is {noun, select, workbench {a workbench} counter {a cooking counter} other {a special tool}} you can place.",
       "clothing": "<b>{name}</b> is {noun} for your wardrobe.",
       "recipe": "<b>{name}</b> lets you craft <output></output>.",
       "recipePlain": "<b>{name}</b> is a crafting recipe.",
@@ -1470,6 +1543,27 @@
     "shopLevelFrom": "from shop level {level}",
     "purchaseLimit": "up to {limit} per purchase",
     "craftedWith": "Crafted with <recipe></recipe>.",
+    "exact": {
+      "keepsake": "It's <neighbor></neighbor>'s Growth Stage {stage} Keepsake{paid, select, yes {, for {cost} <archiboos></archiboos>} other {}}.",
+      "keepsakeSeason": "It's <neighbor></neighbor>'s Growth Stage {stage} Keepsake in the {season}{paid, select, yes {, for {cost} <archiboos></archiboos>} other {}}.",
+      "keepsakeShort": "<neighbor></neighbor>'s Keepsake, Growth Stage {stage}",
+      "needsPass": "It's on the Travel Pass track, so you need the pass.",
+      "extraCopy": "An extra copy costs {cost}.",
+      "extraCopyOf": "An extra copy costs {cost} <archiboos></archiboos>.",
+      "giftarium": "It costs {price} <currency></currency> at the Giftarium in the Omni-Gallery.",
+      "giftariumDaily": "It costs {price} <currency></currency> at the Giftarium in the Omni-Gallery, on a stand that changes daily.",
+      "giftariumFixed": "It costs {price} <currency></currency> at the Giftarium in the Omni-Gallery, where it's always on display.",
+      "giftariumShort": "{price} <currency></currency> at the Giftarium",
+      "firstRack": "Fella gives you this first rack at the Galactic Bazaar. You don't have to sell anything first.",
+      "firstRackShort": "From Fella, no sales needed",
+      "rack": "Sell {sales} items through a Trading Rack, then claim this one from Fella at the Galactic Bazaar.",
+      "rackShort": "Sell {sales} items, then see Fella"
+    },
+    "ingredient": {
+      "seeds": "Grow it from <seed></seed>, sold at <shop></shop> for {price} {currency}.",
+      "noShop": "No shop sells <seed></seed>.",
+      "seedLabel": "Where the seeds come from: {source}."
+    },
     "grownFrom": "Grown from <seed></seed>",
     "seedRotating": "daily rotation or limited offer",
     "seedSource": "<shop></shop>, {price} {currency}",
@@ -1557,6 +1651,37 @@
     },
     "craft": "Craft",
     "moreLikeThis": "More like this",
+    "meeting": {
+      "title": "Where you meet them",
+      "story": "<link>{name}'s story</link>:"
+    },
+    "family": {
+      "title": "{stem}: {count, plural, =2 {both} other {all #}} compared",
+      "jump": "Compare {count, plural, =2 {both} other {all #}}",
+      "differs": "They differ in {traits}.",
+      "onlyLook": "Only the look differs. The price, size and source are the same.",
+      "oneOf": "It's one of {count} in the {stem} family. <link>Compare {count, plural, =2 {both} other {all #}}</link>",
+      "traits": {
+        "note": "note",
+        "color": "color",
+        "size": "size",
+        "price": "price",
+        "materials": "materials",
+        "source": "how you get them"
+      }
+    },
+    "pair": {
+      "floor": "Its matching floor is <pair></pair>.",
+      "wall": "Its matching wall is <pair></pair>."
+    },
+    "setTable": {
+      "materials": "{count, plural, one {Materials for the crafted piece} other {Materials for the # crafted pieces}}: {materials}.",
+      "room": "For the room itself, use <wall></wall> with <floor></floor>."
+    },
+    "setScene": {
+      "alt": "The {set} set placed together",
+      "caption": "The <set></set> set together."
+    },
     "usedInTotal": "{count, plural, one {Used in # recipe. Crafting it once takes {total} {name}.} other {Used in # recipes. Crafting each one once takes {total} {name}.}}",
     "sourceShort": {
       "glenn": "Glenn's Goods",
@@ -2566,6 +2691,14 @@
       }
     },
     "topics": "Details on the pages",
+    "howItWorks": "How it works",
+    "voyageSteps": {
+      "anchors": "<b>Get <link>Star Anchors</link>.</b> Your first 2 are free at Loomix Mart. After that it sells 3 a day for 300 Footprints each, and you can hold 10.",
+      "leave": "<b>Leave from the Planet Station.</b> <link>Elsasani</link> drives.",
+      "zone": "<b>Pick a <link>Starsea zone</link>.</b> Each one has 12 Islets: 8 from the start, and 4 more after you land on 8 different Islets.",
+      "land": "<b>Land on an Islet.</b> Every landing uses 1 Star Anchor. <link>See what each Islet has</link> before you spend one.",
+      "bring": "<b>Bring Neighbors.</b> Each has their own gathering skills. <link>Find the best companions</link> for what you want to gather."
+    },
     "openHub": "Open the overview"
   },
   "greennote": {
@@ -3397,6 +3530,7 @@
     "failed": "The item list could not be loaded.",
     "retry": "Try again",
     "tryThese": "Most used materials",
+    "example": "For example",
     "count": "{count, plural, one {# match} other {# matches}}",
     "noMatch": "No item matches \"{query}\". Check the spelling or try a shorter name.",
     "sources": "Where it comes from",
@@ -4821,8 +4955,15 @@
     "dearestFill": "<b>Sells for the most:</b> <items></items>, about {price} {currency}",
     "needsGrade": "This slot needs {grade} quality.",
     "unknownSlot": "The wiki does not list yet what counts as {name}.",
-    "takesProduceMeat": "Vegetables work here, and so do meat, eggs, milk, fish and sea urchin.",
-    "takesMeat": "Meat, eggs, milk, fish and sea urchin all work here.",
+    "slotProduceMeat": "Vegetables, fruit, grains, mushrooms and flowers all work here, and so do meat, eggs, milk, fish and seafood such as shrimp, crab and shellfish.",
+    "slotBlender": "Vegetables, fruit, grains, shellfish, eggs and milk work here.",
+    "slotMeat": "Meat, eggs, milk, fish and seafood such as shrimp, crab and shellfish all work here.",
+    "slotAnyGrade": "This slot doesn't ask for a grade.",
+    "slotRareProduce": "That means a Strange or Plump crop, or a purple fish or shore creature.",
+    "slotStellarProduce": "That means a Dreamcrown or Radiant Crown crop, or a gold fish.",
+    "slotRareCrop": "That means a Strange or Plump crop.",
+    "slotStellarCrop": "That means a Dreamcrown or Radiant Crown crop.",
+    "slotRareMeat": "That means a purple fish or shore creature.",
     "takesGrade": "The ingredient must be {grade} quality.",
     "seeAll": "See all {count}",
     "relatedTitle": "Similar dishes",
@@ -5385,6 +5526,8 @@
     "searchOutfits": "Search outfits"
   },
   "outfitPosts": {
+    "ideas": "Sets to start from",
+    "ideasLead": "Nobody has shared a look yet. Open a full set to try it on, then share your own version.",
     "title": "Outfits",
     "pageTitle": "Petit Planet MiniCorner outfits: OOTD looks shared by players",
     "lead": "Outfits of the day from Petit Planet players. See what they're wearing, open a look in My Look, and share your own.",
