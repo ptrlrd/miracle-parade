@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import delete, func, or_, select, update
+from sqlalchemy import ColumnElement, delete, func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
@@ -50,6 +50,8 @@ PASS_BATCH = 100
 FLAGS_PER_PASS = 20
 FLAG_RETRY_MAX = timedelta(hours=1)
 FLAG_DOUBLINGS_MAX = 6
+REFUSALS_TO_PAUSE = 3
+REFUSALS_COUNT_FOR = timedelta(minutes=5)
 
 TEN_MINUTES = 600
 POLLS_PER_MINUTE = 60
@@ -127,6 +129,37 @@ def _pause(session: Session, wait: timedelta) -> None:
         .values(key_mark=_key_mark(), until=until)
         .on_conflict_do_update(index_elements=["key_mark"], set_={"until": until})
     )
+
+
+def _refusals_of(key_mark: str) -> ColumnElement[bool]:
+    return PlanetScanPause.key_mark.startswith(f"{key_mark}:")
+
+
+def _count_refusal(session: Session, refused: glenns_goods.KeyRefused) -> bool:
+    now, key_mark = datetime.now(UTC), _key_mark()
+    session.add(
+        PlanetScanPause(key_mark=f"{key_mark}:{uuid.uuid4().hex}", until=now + REFUSALS_COUNT_FOR)
+    )
+    session.flush()
+    in_a_row = session.scalar(
+        select(func.count())
+        .select_from(PlanetScanPause)
+        .where(_refusals_of(key_mark), PlanetScanPause.until > now)
+    )
+    if (in_a_row or 0) < REFUSALS_TO_PAUSE:
+        return False
+    logger.error("the partner keeps refusing the key: GG_API_KEY needs to be replaced")
+    session.execute(delete(PlanetScanPause).where(_refusals_of(key_mark)))
+    _pause(session, refused.wait)
+    return True
+
+
+def _key_is_refused(session: Session, refused: glenns_goods.Refused | None) -> bool:
+    if isinstance(refused, glenns_goods.KeyRefused):
+        return _count_refusal(session, refused)
+    if not isinstance(refused, glenns_goods.Unanswered):
+        session.execute(delete(PlanetScanPause).where(_refusals_of(_key_mark())))
+    return False
 
 
 def available(session: Session) -> bool:
@@ -454,9 +487,11 @@ def advance(session: Session, scan_id: uuid.UUID) -> bool:
     except glenns_goods.Refused as failure:
         refused = failure
     now = datetime.now(UTC)
-    if isinstance(refused, glenns_goods.KeyRefused) and paused is None:
-        _pause(session, refused.wait)
+    if paused is None:
+        key_is_refused = _key_is_refused(session, refused)
         session.commit()
+        if isinstance(refused, glenns_goods.KeyRefused) and not key_is_refused:
+            refused = glenns_goods.Unanswered()
     lock_owners(session, [market.owner_of(claimed)])
     scan = _running(session, scan_id)
     others_may_ask = paused is not None or _others_may_ask(refused)
@@ -720,6 +755,7 @@ def adopt(session: Session, account: Owner, device: Owner, *, overwrite: bool = 
 
 
 def _tidy(session: Session, now: datetime) -> None:
+    session.execute(delete(PlanetScanPause).where(PlanetScanPause.until <= now))
     session.execute(delete(PlanetScan).where(PlanetScan.finished_at <= now - FORGET_AFTER))
     session.execute(
         delete(PlanetKeep).where(
@@ -798,6 +834,7 @@ def _tell_partner(session: Session, flag: PlanetKeepFlag, listed: bool) -> bool:
     try:
         job = glenns_goods.submit(flag.star_code, keep_listed=listed)
         settled = job.state == "done"
+        _key_is_refused(session, None)
         wait = timedelta(seconds=job.wait_seconds or 0)
     except glenns_goods.NoSlot:
         others_may_ask = False
@@ -809,8 +846,7 @@ def _tell_partner(session: Session, flag: PlanetKeepFlag, listed: bool) -> bool:
         may_have_arrived = isinstance(refused, glenns_goods.Unanswered) and refused.sent
         if first_time and not may_have_arrived:
             flag.asked_on = False
-        if isinstance(refused, glenns_goods.KeyRefused):
-            _pause(session, refused.wait)
+        _key_is_refused(session, refused)
     if settled and not listed:
         session.delete(flag)
     elif settled:
@@ -934,10 +970,11 @@ def _shown_posts(
 def official_posts(session: Session, server: str, uid: str) -> dict[str, Any]:
     try:
         found = glenns_goods.posts(server, uid)
-    except glenns_goods.KeyRefused as refused:
-        _pause(session, refused.wait)
+    except glenns_goods.Refused as refused:
+        _key_is_refused(session, refused)
         session.commit()
         raise
+    _key_is_refused(session, None)
     return {
         "server": server,
         "readAt": _stamp(found.read_at),

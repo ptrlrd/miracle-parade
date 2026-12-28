@@ -8,6 +8,7 @@ from datetime import UTC, datetime, timedelta
 import httpx
 import pytest
 import sentry_sdk
+from fastapi import HTTPException
 from pydantic import SecretStr
 from sqlalchemy import select, text, update
 
@@ -20,6 +21,7 @@ from app.models import (
     PlanetKeep,
     PlanetKeepFlag,
     PlanetScan,
+    PlanetScanPause,
     User,
 )
 from app.services import glenns_goods, market, planet_scan
@@ -306,7 +308,7 @@ def test_a_failed_scan_leaves_the_listing_and_is_remembered(
         ((409, {"status": "failed", "why": "many"}, {}), "full", 60),
         ((429, {"status": "failed", "why": "cooldown"}, {"Retry-After": "300"}), "busy", 300),
         ((422, "Send a Star Code.", {}), "shape", 60),
-        ((401, "No.", {}), "unavailable", 600),
+        ((401, "No.", {}), "down", 60),
         ((503, "No.", {}), "down", 60),
     ],
 )
@@ -983,9 +985,10 @@ def test_a_refused_key_stops_the_calls_until_it_is_replaced(
     waiting = scan(anon, ip="10.0.0.1", keep=True)["token"]
     scan(anon, OTHER, ip="10.0.0.2")
     partner.refuse_polls = partner.refuse = (401, "No.", {})
-    rested(db)
-    refused = look(anon, waiting)
-    assert refused["available"] is False
+    for refusals in range(1, planet_scan.REFUSALS_TO_PAUSE + 1):
+        rested(db)
+        refused = look(anon, waiting)
+        assert refused["available"] is (refusals < planet_scan.REFUSALS_TO_PAUSE)
     assert refused["scan"]["reason"] == "unavailable"
     asked = len(partner.requests)
     rested(db)
@@ -1000,6 +1003,66 @@ def test_a_refused_key_stops_the_calls_until_it_is_replaced(
 
     monkeypatch.setattr(get_settings(), "gg_api_key", SecretStr("another-key"))
     assert anon.get(f"{BASE}/mine").json()["planetScan"]["available"] is True
+
+
+@pytest.mark.parametrize("status", [401, 403])
+def test_one_refused_answer_pauses_nobody_and_loses_no_scan(anon, db, stocked, partner, status):
+    partner.queued = True
+    waiting = scan(anon, ip="10.0.0.1")["token"]
+    for _ in range(planet_scan.REFUSALS_TO_PAUSE + 1):
+        partner.refuse_polls = (status, "No.", {})
+        rested(db)
+        refused = look(anon, waiting)
+        assert refused["available"] is True and refused["scan"]["state"] == "waiting"
+        partner.refuse_polls = None
+        rested(db)
+        assert look(anon, waiting)["scan"]["state"] == "waiting"
+    partner.queued = False
+    assert scan(anon, OTHER, ip="10.0.0.2")["scan"]["state"] == "done"
+
+
+def test_old_refusals_do_not_add_up_and_a_pause_ends_by_itself(anon, db, stocked, partner):
+    def refuse(code):
+        partner.refuse = (403, "No.", {})
+        failed = scan(anon, code)["scan"]
+        partner.refuse = None
+        return failed["reason"]
+
+    def later(minutes):
+        change = {"until": PlanetScanPause.until - timedelta(minutes=minutes)}
+        db.execute(update(PlanetScanPause).values(change))
+        db.commit()
+
+    assert [refuse("EUR-AAAA0001"), refuse("EUR-AAAA0002")] == ["down", "down"]
+    later(6)
+    assert refuse("EUR-AAAA0003") == "down"
+    assert look(anon)["available"] is True
+    assert [refuse("EUR-AAAA0004"), refuse("EUR-AAAA0005")] == ["down", "unavailable"]
+    assert look(anon)["available"] is False
+    later(11)
+    assert look(anon)["available"] is True
+    assert scan(anon, ip="10.0.0.3")["scan"]["state"] == "done"
+    passes()
+    assert db.scalars(select(PlanetScanPause)).all() == []
+
+
+@pytest.mark.parametrize("action", ["stop", "keep"])
+def test_made_up_device_keys_cannot_push_out_the_limits_of_others(
+    anon, db, stocked, partner, monkeypatch, action
+):
+    monkeypatch.setattr(write_limiter, "MAX_KEYS", 10)
+    write_limiter.check("someone-else", 1)
+    before = write_limiter.size()
+    answers = [
+        change(anon, action, token=f"made-up-{number}", keep=False)
+        if action == "keep"
+        else change(anon, action, token=f"made-up-{number}")
+        for number in range(planet_scan.CHANGES_PER_MINUTE + 20)
+    ]
+    assert answers[-1].status_code == 429
+    assert write_limiter.size() == before + 1
+    with pytest.raises(HTTPException):
+        write_limiter.check("someone-else", 1)
 
 
 def test_the_device_owns_its_first_scan_before_the_partner_answers(

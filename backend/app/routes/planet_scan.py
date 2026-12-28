@@ -273,7 +273,8 @@ def _change(
     owners = _owners(request, principal, owner_ref)
     if not owners:
         raise HTTPException(401, "Send the edit token of the listing.")
-    write_limiter.check(f"planet-scan-change:{_who(owners[0])}", planet_scan.CHANGES_PER_MINUTE)
+    who = _who(owners[0]) if principal is not None else client_address(request)
+    write_limiter.check(f"planet-scan-change:{who}", planet_scan.CHANGES_PER_MINUTE)
     return owners
 
 

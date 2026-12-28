@@ -215,7 +215,7 @@ def _exchange(method: str, path: str, **request: Any) -> Answer:
             sent=not isinstance(failure, NEVER_SENT),
         ) from failure
     if response.status_code in (401, 403):
-        logger.error("the partner refused the key: GG_API_KEY needs to be replaced")
+        logger.warning("the partner refused a call: check GG_API_KEY if this repeats")
         raise KeyRefused
     try:
         answer = json.loads(bytes(body))
