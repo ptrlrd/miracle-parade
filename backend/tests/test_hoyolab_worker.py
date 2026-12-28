@@ -73,6 +73,14 @@ class FakeClock:
         await asyncio.sleep(0)
 
 
+class FrozenTime:
+    def __init__(self, clock):
+        self.clock = clock
+
+    def now(self, _zone):
+        return self.clock.now()
+
+
 class World:
     def __init__(self, db, sessions, monkeypatch):
         self.db = db
@@ -213,7 +221,9 @@ def world(db, session_factory, monkeypatch):
     monkeypatch.setattr(settings, "hoyolab_public_key", public)
     monkeypatch.setattr(settings, "hoyolab_private_keys", SecretStr(private))
     monkeypatch.setattr(hoyolab_client, "REQUEST_TIMEOUT_SECONDS", 0.3)
-    return World(db, session_factory, monkeypatch)
+    world = World(db, session_factory, monkeypatch)
+    monkeypatch.setattr(hoyolab_links, "datetime", FrozenTime(world.clock))
+    return world
 
 
 def official(code, **more):
@@ -1063,17 +1073,8 @@ def test_a_checkin_by_hand_on_a_full_day_blames_the_shared_limit(world):
     assert (world.job(job).state, world.job(job).result) == ("failed", "shared_limit")
     assert world.usage(user).manual_today == 1
     with pytest.raises(hoyolab_links.HoyolabRefusal) as refusal:
-        world.monkeypatch.setattr(hoyolab_links, "datetime", FrozenTime(world.clock))
         hoyolab_links.request_checkin(world.db, world.db.get(User, user), JobSource.SITE)
     assert refusal.value.reason == "shared_limit"
-
-
-class FrozenTime:
-    def __init__(self, clock):
-        self.clock = clock
-
-    def now(self, _zone):
-        return self.clock.now()
 
 
 def test_codes_leave_enough_for_every_checkin_of_the_day(world):
