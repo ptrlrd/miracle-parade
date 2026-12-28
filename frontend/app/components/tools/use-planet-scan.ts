@@ -7,6 +7,7 @@ import {
   SCAN_POLL_MS,
   failedScan,
   isScanning,
+  mergeLoadedScan,
   minutesUntil,
   reasonOfRefusal,
   type PlanetScanRun,
@@ -36,6 +37,22 @@ export function localTime(): { timeZone: string } {
 export interface OwnMarket {
   listing: OwnMarketListing | null;
   planetScan: PlanetScanState | null;
+}
+
+export interface HeldMarket extends OwnMarket {
+  key: string;
+}
+
+export function marketAfterLoad(
+  held: HeldMarket | null,
+  loaded: OwnMarket | null,
+  { key, sameVisitor, answered }: { key: string; sameVisitor: boolean; answered: boolean },
+): HeldMarket {
+  if (held && sameVisitor && (answered || !loaded)) return { ...held, key };
+  if (!loaded) return { key, listing: null, planetScan: null };
+  const { listing, planetScan } = loaded;
+  const scan = planetScan && mergeLoadedScan(held?.planetScan?.scan ?? null, planetScan.scan);
+  return { key, listing, planetScan: planetScan && { ...planetScan, scan } };
 }
 
 interface ScanWish {

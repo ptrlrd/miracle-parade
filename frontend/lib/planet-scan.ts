@@ -123,8 +123,9 @@ export function scanStage(shown: {
   return shown.stopped ? "stopped" : "form";
 }
 
-export function focusAfter(stage: ScanStage): "heading" | "message" | null {
-  if (stage === "running" || stage === "done") return "heading";
+export function focusAfter(stage: ScanStage, before: ScanStage = "form"): "heading" | "message" | "field" | null {
+  if (stage === "starting" || stage === "running" || stage === "done") return "heading";
+  if (stage === "form") return before === "form" ? null : "field";
   return stage === "failed" || stage === "stopped" || stage === "confirm" ? "message" : null;
 }
 

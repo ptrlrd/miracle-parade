@@ -22,7 +22,7 @@ import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { MarketItemSheet } from "@/app/components/tools/MarketItemSheet";
 import { MarketListSheet } from "@/app/components/tools/MarketListSheet";
 import { OwnListingLine, ScanLine } from "@/app/components/tools/OwnListingLine";
-import { usePlanetScan, type OwnMarket } from "@/app/components/tools/use-planet-scan";
+import { marketAfterLoad, usePlanetScan, type HeldMarket, type OwnMarket } from "@/app/components/tools/use-planet-scan";
 import { MarketTrading, TradeSearch } from "@/app/components/tools/MarketTrading";
 import {
   GridSkeleton,
@@ -100,7 +100,6 @@ import {
   type MarketItemView,
   type MarketMemory,
 } from "@/lib/market-board";
-import { mergeLoadedScan } from "@/lib/planet-scan";
 import type { EntityKind } from "@/types/game-data";
 
 const HASH_EVENT = "hashchange";
@@ -463,7 +462,7 @@ export function MarketBoard({
   const shareHash = useShareHash();
   const [stamp, setStamp] = useState(0);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const [own, setOwn] = useState<({ key: string } & OwnMarket) | null>(null);
+  const [own, setOwn] = useState<HeldMarket | null>(null);
   const [friend, setFriend] = useState<{ userId: string; card: OwnFriendCard | null } | null>(null);
   const [notice, setNotice] = useState<FormNotice | null>(null);
   const [busy, setBusy] = useState(false);
@@ -471,6 +470,7 @@ export function MarketBoard({
   const [openReports, setOpenReports] = useState<number | null>(null);
   const router = useRouter();
   const mayOverwrite = useRef(false);
+  const scanAnswers = useRef(0);
 
   useEffect(() => {
     if (!admin) return;
@@ -511,26 +511,23 @@ export function MarketBoard({
   useEffect(() => {
     if (ownerKey === null) return;
     let current = true;
-    editorApi
-      .myMarketListing(token)
-      .then((mine) => {
-        if (!current) return;
-        setOwn((held) => ({
+    const answersBefore = scanAnswers.current;
+    const settle = (loaded: OwnMarket | null) => {
+      if (!current) return;
+      const answered = scanAnswers.current !== answersBefore;
+      setOwn((held) =>
+        marketAfterLoad(held, loaded, {
           key: ownerKey,
-          listing: mine.listing,
-          planetScan: mine.planetScan && {
-            ...mine.planetScan,
-            scan: mergeLoadedScan(held?.planetScan?.scan ?? null, mine.planetScan.scan),
-          },
-        }));
-      })
-      .catch(() => {
-        if (current) setOwn({ key: ownerKey, listing: null, planetScan: null });
-      });
+          sameVisitor: held !== null && isSameVisitor(held.key, userId),
+          answered,
+        }),
+      );
+    };
+    editorApi.myMarketListing(token).then(settle, () => settle(null));
     return () => {
       current = false;
     };
-  }, [ownerKey, token]);
+  }, [ownerKey, token, userId]);
 
   useEffect(() => {
     if (!userId) return;
@@ -593,7 +590,10 @@ export function MarketBoard({
     state: mine?.planetScan ?? null,
     token,
     signedOut: !userId,
-    change: (update) => setOwn((held) => held && { ...held, ...update(held) }),
+    change: (update) => {
+      scanAnswers.current += 1;
+      setOwn((held) => held && { ...held, ...update(held) });
+    },
     onToken: (issued) => {
       setOwn((held) => held && { ...held, key: `${userId ?? ""}|${issued}` });
       rememberMarketToken(issued);

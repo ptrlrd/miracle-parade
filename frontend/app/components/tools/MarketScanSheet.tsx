@@ -186,7 +186,7 @@ export function MarketScanSheet({
   const minutes = useMinutesUntil(sameAsFailed ? failed.retryAt : null);
   const keepsThis = kept !== null && kept.starCode === code;
   const blocked = sameAsFailed && !mayScanAgain(scanReason(failed.reason));
-  const warnings = running || done ? [] : scanWarnings(starCode, savedServer, listing);
+  const warnings = running || done || overwrites !== null ? [] : scanWarnings(starCode, savedServer, listing);
 
   const stage = scanStage({
     scan,
@@ -197,9 +197,13 @@ export function MarketScanSheet({
   });
   const shownStage = ready ? stage : "form";
 
+  const stageBefore = useRef(shownStage);
+
   useEffect(() => {
-    const target = focusAfter(shownStage);
-    if (target) (target === "message" ? message : heading).current?.focus();
+    const target = focusAfter(shownStage, stageBefore.current);
+    stageBefore.current = shownStage;
+    if (target === "field") field.current?.querySelector("input")?.focus();
+    else if (target) (target === "message" ? message : heading).current?.focus();
   }, [shownStage]);
 
   function refuse(text: string) {

@@ -150,9 +150,15 @@ describe("the sheet that lists a planet", () => {
 
   it("asks before a second listing on this browser is removed", () => {
     const html = sheet({}, listing, { overwrites: "EUR-ZZZZ9999" });
-    expect(html).toContain("This browser also lists EUR-ZZZZ9999 without an account.");
+    expect(html).toContain("This browser also lists EUR-ZZZZ9999 without an account. Scanning now removes that listing.");
     expect(html).toContain("Remove it and scan");
     expect(html).toContain("Keep both");
+  });
+
+  it("asks only one question about a listing that goes away", () => {
+    const other = { ...listing, starCode: "USA-9999ZZZZ" };
+    expect(sheet({}, other)).toContain("You have USA-9999ZZZZ listed now. Scanning this planet replaces it.");
+    expect(sheet({}, other, { overwrites: "EUR-ZZZZ9999" })).not.toContain("replaces it");
   });
 
   it("shows no example inside the Star Code field", () => {

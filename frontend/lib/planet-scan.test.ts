@@ -129,10 +129,18 @@ describe("where the keyboard goes", () => {
     expect(target({ scan: { ...failed, state: "done" }, hasListing: true })).toBe("heading");
   });
 
-  it("stays in the form, and moves again when a second try fails", () => {
+  it("leaves the form alone when it opens", () => {
     expect(target({})).toBeNull();
+  });
+
+  it("goes to the Star Code after a question is put away", () => {
+    expect(focusAfter("form", "confirm")).toBe("field");
+    expect(focusAfter("failed", "confirm")).toBe("message");
+  });
+
+  it("holds on to the heading while a scan starts, and moves again when a second try fails", () => {
     expect(scanStage({ ...shown, scan: failed, starting: true })).toBe("starting");
-    expect(target({ scan: failed, starting: true })).toBeNull();
+    expect(target({ scan: failed, starting: true })).toBe("heading");
   });
 });
 
