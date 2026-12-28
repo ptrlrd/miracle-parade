@@ -17,15 +17,25 @@ export function mergeMessages(base: MessageTree, over: MessageTree): MessageTree
   return out;
 }
 
+const ENGLISH_ONE = /((?:,\s*plural\s*,|\})\s*)one(?=\s*\{)/g;
+
+export function englishFallback(tree: MessageTree): MessageTree {
+  return Object.fromEntries(
+    Object.entries(tree).map(([key, value]) => [
+      key,
+      typeof value === "object"
+        ? englishFallback(value)
+        : /,\s*plural\s*,/.test(value)
+          ? value.replace(ENGLISH_ONE, "$1=1")
+          : value,
+    ]),
+  );
+}
+
 const catalogs = new Map<Locale, Promise<Messages>>();
 
 async function load(locale: Locale): Promise<Messages> {
-  try {
-    const own = (await import(`@/messages/${locale}.json`)).default as MessageTree;
-    return mergeMessages(eng, own) as Messages;
-  } catch {
-    return eng;
-  }
+  return mergeMessages(englishFallback(eng), await ownMessages(locale)) as Messages;
 }
 
 export function messagesFor(locale: Locale): Promise<Messages> {

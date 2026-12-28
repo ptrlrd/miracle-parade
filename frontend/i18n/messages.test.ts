@@ -3,8 +3,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import eng from "@/messages/eng.json";
 import { catalogProblems, flatten, missingEntries } from "@/scripts/message-catalog.mjs";
-import { DEFAULT_LOCALE, HTML_LANG, isLocale, LOCALE_NAMES, LOCALES, OG_LOCALE } from "./locales";
-import { mergeMessages, messagesFor, type MessageTree } from "./messages";
+import { DEFAULT_LOCALE, HTML_LANG, isLocale, LOCALE_NAMES, LOCALES, OG_LOCALE, type Locale } from "./locales";
+import { createTranslator } from "next-intl";
+import { englishFallback, mergeMessages, messagesFor, type MessageTree } from "./messages";
 
 const FOLDER = join(__dirname, "..", "messages");
 const REQUIRED = ["site", "nav", "theme", "home", "kinds", "kindsPlural", "notFound"];
@@ -42,6 +43,32 @@ describe("locales", () => {
 describe("English message catalog", () => {
   it("has well-formed placeholders, plurals and tags", () => {
     expect(catalogProblems(eng, eng)).toEqual([]);
+  });
+});
+
+describe("an English sentence in a language that lacks it", () => {
+  const plurals = Object.entries(flatten(eng) as Record<string, string>).filter(([, text]) =>
+    /,\s*plural\s*,/.test(text),
+  );
+
+  it("follows the English plural rules, not those of the page", async () => {
+    const messages = await messagesFor("rus");
+    const t = createTranslator({ locale: "ru" as Locale, messages, namespace: "marketBoard.planetScan" });
+    expect([1, 21, 51].map((count) => t("stock", { count }))).toEqual([
+      "1 item in the shop",
+      "21 items in the shop",
+      "51 items in the shop",
+    ]);
+  });
+
+  it("keeps no plural that another language would read differently", () => {
+    const fallback = flatten(englishFallback(eng)) as Record<string, string>;
+    expect(plurals.length).toBeGreaterThan(100);
+    for (const [key, text] of plurals) {
+      expect(fallback[key], key).not.toMatch(/(?:,\s*plural\s*,|\})\s*one\s*\{/);
+      expect(fallback[key].match(/=1\s*\{/g)?.length, key).toBe(text.match(/(?:one|=1)\s*\{/g)?.length);
+    }
+    expect(catalogProblems(eng, englishFallback(eng))).toEqual([]);
   });
 });
 
