@@ -53,10 +53,10 @@ describe("a list of daily tasks", () => {
   });
 
   it("says a reward once only when every task pays the same", () => {
-    expect(sharedReward(rewarded([1, 1, 1]), "eng")).toEqual({ name: "Archiboo", count: 1 });
-    expect(sharedReward(rewarded([5, 8]), "eng")).toBeNull();
-    expect(sharedReward(rewarded([1, 1], ["Archiboo", "Ticket"]), "eng")).toBeNull();
-    expect(sharedReward({ source: { id: "x", title: {}, columns: [], rows: [{}, {}] } }, "eng")).toBeNull();
+    expect(sharedReward(rewarded([1, 1, 1]))).toEqual({ name: { eng: "Archiboo" }, count: 1 });
+    expect(sharedReward(rewarded([5, 8]))).toBeNull();
+    expect(sharedReward(rewarded([1, 1], ["Archiboo", "Ticket"]))).toBeNull();
+    expect(sharedReward({ source: { id: "x", title: {}, columns: [], rows: [{}, {}] } })).toBeNull();
   });
 
   it("then leaves the reward column out", () => {

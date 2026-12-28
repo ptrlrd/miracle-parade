@@ -2400,7 +2400,7 @@
       "fullListBelow": "Every set and task the game lists is below, grouped as in the Footprints Journal. Open a group to read it.",
       "showOffTitle": "How to show something off",
       "showOff": "Open your Backpack, choose the item and show it off. Show it to a Neighbor for tasks that name a Neighbor, or do it at the Galactic Bazaar for Bazaar tasks. The task tells you what kind of item to bring: a fish, an insect, a shore-dweller or a crop.",
-      "sharedReward": "Every task here pays {count} {reward}."
+      "sharedReward": "Every task here pays {count} <reward></reward>."
     },
     "taskListsJump": "Jump to a task list"
   },

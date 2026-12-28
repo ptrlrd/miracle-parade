@@ -1,7 +1,6 @@
 import type { LoadedSection } from "@/lib/data-blocks";
 import type { DataCell } from "@/lib/data-tables";
-import { localize } from "@/lib/localize";
-import type { Locale, Localized } from "@/types/game-data";
+import type { Localized } from "@/types/game-data";
 
 export const SHOW_OFF_ID = "show-off";
 const GLENN = "/shops/glenns-goods";
@@ -53,7 +52,7 @@ export function linkGoals(section: LoadedSection, key: string, hrefOf: (englishN
 
 const REWARD = "reward";
 
-export function sharedReward(section: Pick<LoadedSection, "source">, locale: Locale): { name: string; count: number } | null {
+export function sharedReward(section: Pick<LoadedSection, "source">): { name: Localized; count: number } | null {
   const rewards = section.source.rows.map((row) => row[REWARD]);
   const first = rewards[0];
   if (rewards.length < 2 || !Array.isArray(first) || first.length !== 1) return null;
@@ -61,7 +60,7 @@ export function sharedReward(section: Pick<LoadedSection, "source">, locale: Loc
   const same = rewards.every(
     (cell) => Array.isArray(cell) && cell.length === 1 && cell[0].name.eng === name.eng && cell[0].qty === qty,
   );
-  return same ? { name: localize(name, locale), count: qty ?? 1 } : null;
+  return same ? { name, count: qty ?? 1 } : null;
 }
 
 export function withoutReward(section: LoadedSection): LoadedSection {

@@ -10,6 +10,7 @@ import { voices } from "@/i18n/voices";
 import { DAILY_TABLE } from "@/lib/daily-footprints";
 import { linkGoals, sharedReward, withoutReward } from "@/lib/daily-goals";
 import { entityHref } from "@/lib/entity-links";
+import { localize } from "@/lib/localize";
 
 const BEAT_BOOGIE_TASK = /Beat Boogie|stage activity/i;
 
@@ -43,7 +44,9 @@ export async function DailyTaskLists() {
       />
       {table.sections.map((raw) => {
         const lead = LEAD_COLUMN[raw.id] ?? "task";
-        const reward = sharedReward(raw, rewardVoice.locale);
+        const reward = sharedReward(raw);
+        const rewardPage = reward && hrefOf(reward.name.eng ?? "");
+        const rewardName = reward && localize(reward.name, rewardVoice.locale);
         const linked = linkGoals(linkNamed(raw, named), lead, hrefOf);
         const section = reward ? withoutReward(linked) : linked;
         const { columns, rows } = leadWith(section, lead);
@@ -63,7 +66,17 @@ export async function DailyTaskLists() {
             {reward && (
               <p className="max-w-measure">
                 <Spoken locale={rewardVoice.locale}>
-                  {rewardVoice.t("daily.footprints.sharedReward", { count: reward.count, reward: reward.name })}
+                  {rewardVoice.t.rich("daily.footprints.sharedReward", {
+                    count: reward.count,
+                    reward: () =>
+                      rewardPage ? (
+                        <Link href={rewardPage} className="link tap">
+                          {rewardName}
+                        </Link>
+                      ) : (
+                        rewardName
+                      ),
+                  })}
                 </Spoken>
               </p>
             )}
