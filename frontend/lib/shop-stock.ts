@@ -8,6 +8,14 @@ export function shopShelves(table: DataTable | null, stock: ShopStock | undefine
   return table.sections.filter((section) => section.id.startsWith(stock.prefix));
 }
 
+export function shelvesFor(shelves: readonly DataSection[], currency: string | undefined): DataSection[] {
+  const paysWith = (cell: DataCell) =>
+    typeof cell === "object" && cell !== null && !Array.isArray(cell) && cell.eng === currency;
+  return shelves
+    .map((shelf) => ({ ...shelf, rows: shelf.rows.filter((row) => paysWith(row.currency)) }))
+    .filter((shelf) => shelf.rows.length > 0);
+}
+
 function sentenceCase(title: string): string {
   return title
     .replace(/\s+&\s+/g, " and ")

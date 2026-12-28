@@ -5,7 +5,10 @@ const mentions = vi.hoisted(() => ({ current: [] as unknown[] }));
 vi.mock("next-intl/server", () => {
   const t = Object.assign(
     (key: string, values?: { ingredients?: string }) => (values?.ingredients ? `${key}: ${values.ingredients}.` : key),
-    { markup: (key: string) => key },
+    {
+      markup: (key: string, values?: { shop?: () => string; price?: string }) =>
+        values?.shop ? `${key}: ${values.shop()} ${values.price}` : key,
+    },
   );
   return { getTranslations: async () => t, getLocale: async () => "eng" };
 });
@@ -63,6 +66,48 @@ describe("page description prices", () => {
     const text = await entityDescription(wallpaper, "eng");
     expect(text).toContain("Loomix Mart (600 Footprint)");
     expect(text).not.toContain("1,090");
+  });
+});
+
+describe("where a piece comes from in the page description", () => {
+  const dress = {
+    ...wallpaper,
+    id: "clothing.60328",
+    kind: "clothing",
+    extra: [{ label: { eng: "Obtained from" }, value: { eng: "Loomix Mart" } }],
+  } as unknown as Entity;
+  const sold = (id: string, title: string, price: number | null) => ({
+    ...shelf,
+    section: { id, title: { eng: title }, columns: [] },
+    rows: [
+      {
+        item: [{ ref: "clothing.60328", name: { eng: "Dress" } }],
+        ...(price === null ? { chance: 7.1 } : { price, currency: { eng: "Token" } }),
+      },
+    ],
+  });
+  const wardrobe = sold("wardrobe", "Neighbor Wardrobe", 1070);
+  const box = sold("box-contents", "Gift and apparel boxes: what is inside", null);
+
+  it("names the player's source and says the wardrobe is for Neighbors", async () => {
+    mentions.current = [wardrobe, box];
+    const text = await entityDescription(dress, "eng");
+    expect(text).toContain("Obtained from: Loomix Mart. detail.soldForNeighbors: Neighbor Wardrobe 1,070");
+    expect(text).not.toContain("itemFinder.types.shop");
+  });
+
+  it("does not call the list of box contents a shop", async () => {
+    mentions.current = [box];
+    const text = await entityDescription(dress, "eng");
+    expect(text).toContain("Obtained from: Loomix Mart");
+    expect(text).not.toContain("Gift and apparel boxes");
+  });
+
+  it("keeps the player's own shop as the one it names", async () => {
+    mentions.current = [wardrobe, sold("glenn-tops", "Glenn's Goods: Tops", 900)];
+    const text = await entityDescription(dress, "eng");
+    expect(text).toContain("itemFinder.types.shop: Glenn's Goods (900 Token)");
+    expect(text).not.toContain("soldForNeighbors");
   });
 });
 

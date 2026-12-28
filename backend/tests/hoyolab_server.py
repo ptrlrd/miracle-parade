@@ -33,6 +33,10 @@ def status(signed: bool) -> dict[str, Any]:
     return answer({"is_sign": signed, "total_sign_day": 3})
 
 
+def already_signed() -> dict[str, Any]:
+    return answer(retcode=-5003, message="You have already checked in today")
+
+
 @dataclass
 class Seen:
     path: str

@@ -160,7 +160,14 @@ function useValueText(): (path: string, value: unknown) => string {
   };
 }
 
-export function ChangeTable({ changes }: { changes: Change[] }) {
+export interface OwnChange {
+  label: ReactNode;
+  value: (value: unknown) => ReactNode;
+}
+
+export type OwnChanges = (path: string, entity: string) => OwnChange | null;
+
+export function ChangeTable({ changes, entity, own }: { changes: Change[]; entity: string; own?: OwnChanges }) {
   const t = useTranslations("editor.diff");
   const label = usePathLabel();
   const text = useValueText();
@@ -176,19 +183,21 @@ export function ChangeTable({ changes }: { changes: Change[] }) {
           </tr>
         </thead>
         <tbody>
-          {changes.map((change) => (
-            <tr key={change.path}>
-              <th scope="row" className="w-1/4 min-w-28 font-semibold">
-                {label(change.path)}
-              </th>
-              <td className="w-[37.5%] min-w-32 whitespace-pre-wrap text-muted">
-                {text(change.path, change.before ?? change.game)}
-              </td>
-              <td className="min-w-32 font-bold whitespace-pre-wrap">
-                {text(change.path, change.after ?? change.game)}
-              </td>
-            </tr>
-          ))}
+          {changes.map((change) => {
+            const special = own?.(change.path, entity);
+            const shown = (value: unknown) => (special ? special.value(value) : text(change.path, value));
+            return (
+              <tr key={change.path}>
+                <th scope="row" className="w-1/4 min-w-28 font-semibold">
+                  {special ? special.label : label(change.path)}
+                </th>
+                <td className="w-[37.5%] min-w-32 whitespace-pre-wrap text-muted">
+                  {shown(change.before ?? change.game)}
+                </td>
+                <td className="min-w-32 font-bold whitespace-pre-wrap">{shown(change.after ?? change.game)}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
@@ -199,8 +208,10 @@ export function RevisionCard({
   revision,
   showEntry = true,
   actions,
+  own,
 }: {
   revision: Revision;
+  own?: OwnChanges;
   showEntry?: boolean;
   actions?: ReactNode;
 }) {
@@ -248,7 +259,7 @@ export function RevisionCard({
           <b className="font-extrabold">{t("revision.summary")}</b> {revision.comment}
         </p>
       )}
-      <ChangeTable changes={revision.diff} />
+      <ChangeTable changes={revision.diff} entity={entity.id} own={own} />
       {revision.reviewNote && (
         <p className="text-small">
           <b className="font-extrabold">

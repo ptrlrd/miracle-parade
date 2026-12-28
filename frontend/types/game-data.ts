@@ -289,10 +289,18 @@ export type DishSource =
   | { type: "obtained"; text: Localized }
   | { type: "secret" };
 
+export interface DishPick {
+  entry: EntryLink;
+  qty: number;
+}
+
 export interface DishPriceRange {
   min: number | null;
   max: number | null;
   complete: boolean;
+  cheapest?: DishPick[];
+  dearest?: DishPick[];
+  leavesOut?: { cheaper: boolean; dearer: boolean };
 }
 
 export interface DishDetails {
@@ -379,8 +387,14 @@ export interface Banner extends EntityBase<"banner"> {
   schedule?: BannerSchedule;
 }
 
+export interface ScenePicture {
+  card: string;
+  full: string;
+}
+
 export interface FurnitureSet extends EntityBase<"furniture-set"> {
   pieces: EntityRef[];
+  scene?: ScenePicture;
   sources?: Field<SourceLine[]>;
 }
 
@@ -430,6 +444,82 @@ export interface IsletZone {
   section: string;
 }
 
+export const MAP_SURFACES = ["ground", "water", "sand", "shallow", "sea"] as const;
+export type MapSurface = (typeof MAP_SURFACES)[number];
+export const MAP_FLOORS = ["path", "pool", "field"] as const;
+export type MapFloor = (typeof MAP_FLOORS)[number];
+export const MAP_FEATURES = ["waterfall", "rim"] as const;
+export type MapFeature = (typeof MAP_FEATURES)[number];
+export const LANDMARK_TYPES = [
+  "building",
+  "stall",
+  "waterwheel",
+  "shells",
+  "aquarium",
+  "game-piece",
+  "sentinel",
+  "crop",
+] as const;
+export type LandmarkType = (typeof LANDMARK_TYPES)[number];
+export const SPOT_TYPES = ["star", "chest", "puzzle", "neighbor"] as const;
+export type SpotType = (typeof SPOT_TYPES)[number];
+export const SPOT_NOTE_MAX = 200;
+export const SPOTS_MAX = 60;
+
+export interface IsletLandmark {
+  type: LandmarkType;
+  x: number;
+  z: number;
+  entity?: EntityRef<"crop">;
+}
+
+export interface TiltedIsletMap {
+  art: { light: string; dark: string };
+  art2x: { light: string; dark: string };
+  size: { w: number; h: number };
+  left: { x: number; z: number; at: number };
+  top: { x: number; y: number; z: number; at: number };
+  sight: { x: number; z: number };
+  ground: { cell: number; minX: number; minZ: number; heights: number[]; rows: string[] };
+}
+
+export interface IsletMap {
+  version: number;
+  art: { light: string; dark: string };
+  size: { w: number; h: number };
+  world: { minX: number; maxX: number; minZ: number; maxZ: number };
+  pixelsPerUnit: number;
+  surfaces: MapSurface[];
+  floors: MapFloor[];
+  levels: number;
+  features: MapFeature[];
+  landmarks: IsletLandmark[];
+  puzzleHelp?: Localized;
+  tilted?: TiltedIsletMap;
+}
+
+export interface IsletMapUp {
+  degrees: number;
+  confirmed: boolean;
+}
+
+export interface IsletMarker {
+  type: SpotType;
+  x: number;
+  z: number;
+  sure: boolean;
+  note?: Localized;
+  tiers?: (1 | 2 | 3)[];
+  seenOn?: string;
+  spoiler?: boolean;
+}
+
+export interface IsletSpot extends IsletMarker {
+  id: string;
+  picture?: string;
+  held?: boolean;
+}
+
 export interface Islet extends EntityBase<"islet"> {
   zone?: IsletZone;
   galaxy?: Galaxy;
@@ -439,6 +529,9 @@ export interface Islet extends EntityBase<"islet"> {
   creatures: EntityRef[];
   specialties: EntityRef[];
   neighbor?: EntityRef<"neighbor">;
+  map?: IsletMap;
+  mapUp?: Field<IsletMapUp>;
+  spots?: IsletSpot[];
 }
 
 export interface EntityByKind {

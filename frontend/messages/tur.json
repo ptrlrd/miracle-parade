@@ -1127,7 +1127,8 @@
       "material": "Malzeme",
       "style": "Stil",
       "kind": "Oyun kategorisi",
-      "request": "Ev düzenleme isteği"
+      "request": "Ev düzenleme isteği",
+      "spentAt": "Harcandığı yer"
     },
     "showMore": "Daha fazla göster ({count} kaldı)",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "ve {count} yer daha",
     "searchWiki": "Tüm vikide “{q}” ara",
-    "spentAt": "Harcandığı yer: {place}",
     "skinCount": "{count, plural, one {# kılıf} other {# kılıf}}",
     "skinOf": "{name} kılıfı",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "sınırlı süreli teklif",
     "shopLevelFrom": "mağaza seviyesi {level} ve üzeri",
     "purchaseLimit": "satın alma başına en fazla {limit}",
-    "obtainedFrom": "Kaynağı: {source}.",
     "craftedWith": "<recipe></recipe> ile yapılır.",
     "grownFrom": "<seed></seed> tohumundan yetişir",
     "seedRotating": "günlük döngü ya da sınırlı teklif",
@@ -2288,7 +2287,6 @@
     "step": "Adım {number}",
     "plus": "artı",
     "gives": "verir",
-    "seedsToBuy": "Alınacak tohumlar",
     "missingParent": "{name} için melezleme yolunu henüz kimse yayınlamadı; bu yüzden bu yol ancak elinde zaten bir tane varsa işe yarar.",
     "parentA": "Birinci ebeveyn",
     "parentB": "İkinci ebeveyn",
@@ -2308,7 +2306,6 @@
     },
     "credit": "Çiftler topluluk rehberlerinden derlenmiştir.",
     "chartsTitle": "Yetiştirme tabloları",
-    "chartsLead": "Her çiçek, tohum olarak satılan temel renklerle başlar. Aynı çiçeğin iki rengini çaprazlamak yeni bir renk verir. Soldan sağa oku: her kart, onu oluşturan iki rengi adlandırır.",
     "jumpLabel": "Bir çiçeğe git",
     "cheatSheetTitle": "Hazır özet: ekim düzenleri ve üç adımlı çaprazlamalar",
     "cheatSheetLink": "Hazır özeti kendi rehberi olarak aç",
@@ -2330,11 +2327,9 @@
         "a": "Resmi bir sayı yayınlanmadı. Çiçeklerini bir ziyaretçinin veya komşunun sulaması, yeni bir renk çıkma şansını artırır."
       }
     },
-    "seedColumn": "Tohum olarak satılır",
     "unroutedColumn": "Henüz bilinen çaprazlama yok",
     "noCrosses": "Henüz bilinen çaprazlama yok.",
-    "flowerColumn": "Çiçek",
-    "chartCaption": "Her çiçek için yetiştirme tablosu. Her satır bir çiçek: tohum olarak satılan temel renkleri, ardından adım adım çaprazlamalar; her kart, geldiği iki ebeveyn rengini adlandırır."
+    "flowerColumn": "Çiçek"
   },
   "gifts": {
     "title": "Hediye bulucu",
@@ -5255,7 +5250,6 @@
     "previewUnsaved": "Yalnızca önizleme: Bu, karakterinin yerleştirildiği örnek kart. Kendi kartın olması için aşağıya adını yaz ve kaydet. Kaydedene kadar hiçbir şey saklanmaz."
   },
   "flowerPage": {
-    "sold": "Tohum olarak satılır. Tohumları satın al ve ek; yetiştirmeye gerek yok.",
     "neverBred": "Bu renk için henüz kayıtlı bir çaprazlama yok.",
     "howTitle": "Nasıl elde edilir",
     "makesTitle": "Diğer renklerle ne yapar",
@@ -5315,7 +5309,6 @@
     "jellyTitle": "Çarşı Jölesi'nin her adımı için takım puanı",
     "tablesTitle": "Tüm tablolar",
     "related": "Ritim Kapışması hakkında daha fazlası",
-    "earnsLink": "Ritim Kapışması, takım puanına göre Çarşı Jölesi verir",
     "fromDailies": "Ritim Kapışması: şarkılar, derece puanları ve Çarşı Jölesi adımları"
   },
   "rulesJump": {
@@ -5401,5 +5394,14 @@
     "hint": "En fazla {max} seç, kartında görünmesini istediğin sırayla.",
     "pickedAs": "{name}, {position}. sıra",
     "saveFailed": "Bilgilerin kaydedildi ama hobilerin kaydedilmedi. Tekrar denemek için Kaydet'e bas."
+  },
+  "isletMap": {
+    "spot": {
+      "star": "Gezgin Yıldız"
+    },
+    "landmark": {
+      "game-piece": "Oyun Taşı",
+      "sentinel": "Efsanevi Orman Muhafızı Direği"
+    }
   }
 }

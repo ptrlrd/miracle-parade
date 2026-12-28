@@ -9,6 +9,15 @@ import { DialogClose } from "@/app/components/ui/DialogClose";
 const NOTES = ["creatures", "crops", "flowers", "ore"] as const;
 const SECTION_ID = "how-tiers-work";
 
+const isAsked = () => window.location.hash === `#${SECTION_ID}`;
+const ASK_EVENTS = ["hashchange", "popstate"] as const;
+const onAsked = (notify: () => void) => {
+  for (const event of ASK_EVENTS) window.addEventListener(event, notify);
+  return () => {
+    for (const event of ASK_EVENTS) window.removeEventListener(event, notify);
+  };
+};
+
 const OpenTiers = createContext<(() => void) | null>(null);
 
 const never = () => () => {};
@@ -39,8 +48,16 @@ function TierBody() {
 
 export function TierInfoProvider({ children }: { children: ReactNode }) {
   const t = useTranslations("voyage.tierGuide");
-  const [open, setOpen] = useState(false);
+  const [opened, setOpen] = useState(false);
+  const asked = useSyncExternalStore(onAsked, isAsked, () => false);
   const script = useScripted();
+  const open = opened || asked;
+  const close = () => {
+    setOpen(false);
+    if (!isAsked()) return;
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  };
   return (
     <OpenTiers value={script ? () => setOpen(true) : null}>
       {children}
@@ -52,14 +69,14 @@ export function TierInfoProvider({ children }: { children: ReactNode }) {
       </section>
       {open && (
         <Modal
-          onClose={() => setOpen(false)}
+          onClose={close}
           label={t("summary")}
           className="items-end justify-center sm:items-center sm:p-6"
         >
           <div className="on-sheet flex max-h-[90dvh] w-full flex-col bg-sheet text-ink sm:max-w-[40rem] sm:rounded-panel sm:border sm:border-line sm:shadow-pop">
             <header className="flex flex-none items-center justify-between gap-3 px-3.5 pt-3.5 pb-2 sm:px-5 sm:pt-5">
               <h2 className="font-display text-headline leading-tight font-extrabold">{t("summary")}</h2>
-              <DialogClose onClose={() => setOpen(false)} />
+              <DialogClose onClose={close} />
             </header>
             <div className="overflow-y-auto overscroll-contain px-3.5 pb-5 sm:px-5">
               <TierBody />

@@ -47,11 +47,14 @@ export function hasOwnValue(tree: MessageTree, path: string): boolean {
   return typeof node === "string" && node !== "";
 }
 
-export async function hasOwnMessage(locale: Locale, path: string): Promise<boolean> {
-  if (locale === DEFAULT_LOCALE) return true;
+export async function ownMessages(locale: Locale): Promise<MessageTree> {
   try {
-    return hasOwnValue((await import(`@/messages/${locale}.json`)).default as MessageTree, path);
+    return (await import(`@/messages/${locale}.json`)).default as MessageTree;
   } catch {
-    return false;
+    return {};
   }
+}
+
+export async function hasOwnMessage(locale: Locale, path: string): Promise<boolean> {
+  return locale === DEFAULT_LOCALE || hasOwnValue(await ownMessages(locale), path);
 }

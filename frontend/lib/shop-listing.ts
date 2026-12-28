@@ -7,6 +7,11 @@ export const SHOP_TABLE = "shops";
 export const DOUGH = "Dough";
 const SHOP_NAME_END = /[:：]/;
 const TEMPORARY_SECTION = /offer|event/;
+const NEIGHBOR_SECTION = /^wardrobe(?:-|$)/;
+
+export function sellsForNeighbors(sectionId: string): boolean {
+  return NEIGHBOR_SECTION.test(sectionId);
+}
 
 export interface ShopListing {
   shop: string;

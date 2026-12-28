@@ -68,8 +68,8 @@ export function whereRefs(where: Where): EntityRef[] {
   return [...refs.values()];
 }
 
-export function isletMapHref(zone: string, slug: string): string {
-  return `/starsea?${new URLSearchParams({ zone, islet: slug })}`;
+export function isletMapHref(zone: string, slug: string, item?: string): string {
+  return `/starsea?${new URLSearchParams({ zone, islet: slug, ...(item ? { item } : {}) })}`;
 }
 
 export function articleFor(name: string): "a" | "an" {

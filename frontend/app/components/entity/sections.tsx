@@ -9,6 +9,7 @@ import { Fragment, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
+import { WhenSignedIn } from "@/app/components/account/WhenSignedIn";
 import { FoundTag, StarsLine } from "@/app/components/found";
 import { Icon } from "@/app/components/shell/icons";
 import {
@@ -24,6 +25,7 @@ import {
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { isCut } from "@/lib/cutoff";
 import { typeWithClass } from "@/lib/creature-class";
 import { omnidexTab } from "@/lib/omnidex-tabs";
 import { entityHref, KIND_SEGMENT, sectionTitleKey, entitySegment } from "@/lib/entity-links";
@@ -41,6 +43,7 @@ import {
   type Season,
   type Weather,
 } from "@/types/game-data";
+import { CutoffList } from "./CutoffList";
 import { HoverCard } from "./HoverCard";
 import { useDetailStrings } from "./strings";
 
@@ -171,6 +174,7 @@ export interface InfoRow {
   value: ReactNode;
   eng?: string;
   translated?: boolean;
+  signedIn?: boolean;
 }
 export interface InfoGroup {
   title: string;
@@ -182,7 +186,6 @@ export function Infobox({
   groups,
   hasModel = false,
   lead,
-  after,
   englishNote,
   className,
 }: {
@@ -190,7 +193,6 @@ export function Infobox({
   groups: InfoGroup[];
   hasModel?: boolean;
   lead?: ReactNode;
-  after?: ReactNode;
   englishNote?: string;
   className?: string;
 }) {
@@ -227,16 +229,18 @@ export function Infobox({
           <Fragment key={group.title}>
             {group.title !== s.details && <p className="infobox-sub">{group.title}</p>}
             <dl>
-              {group.rows.map((row) => (
-                <div key={row.label}>
-                  <dt><Hyphenated>{row.label}</Hyphenated></dt>
-                  <dd className="tap-links">{row.value}</dd>
-                </div>
-              ))}
+              {group.rows.map((row) => {
+                const line = (
+                  <div key={row.label}>
+                    <dt><Hyphenated>{row.label}</Hyphenated></dt>
+                    <dd className="tap-links">{row.value}</dd>
+                  </div>
+                );
+                return row.signedIn ? <WhenSignedIn key={row.label}>{line}</WhenSignedIn> : line;
+              })}
             </dl>
           </Fragment>
         ))}
-      {after}
       {englishNote && <EnglishNote className="mt-3 border-t border-line-strong pt-3">{englishNote}</EnglishNote>}
     </aside>
   );
@@ -403,6 +407,17 @@ export function HourStrip({ hours }: { hours?: readonly HourRange[] }) {
   );
 }
 
+export function SubHeading({ children, count }: { children: ReactNode; count?: number }) {
+  return (
+    <h3 className="mt-4 mb-2 flex items-baseline gap-2 first:mt-0">
+      {children}
+      {count !== undefined && (
+        <span className="font-sans text-fine font-bold text-muted tabular-nums">{count}</span>
+      )}
+    </h3>
+  );
+}
+
 export function Note({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <p
@@ -470,38 +485,63 @@ export function PreviewBody({ entity }: { entity: Entity }) {
   );
 }
 
+const MAX_TILE_FACTS = 2;
+
 export function RelTile({
   entity,
   qty,
   name,
   note,
+  facts,
 }: {
   entity: Entity;
   qty?: number;
   name?: string;
   note?: string;
+  facts?: readonly ReactNode[];
 }) {
   const locale = useLocale() as Locale;
   const full = localize(entity.name, locale);
+  const shown = keepClosingQuote(name ?? full);
+  const detailed = facts !== undefined && facts.length > 0;
   return (
     <HoverCard card={<PreviewBody entity={entity} />}>
       <Link
         href={entityHref(entity)}
-        aria-label={name ? full : undefined}
+        aria-label={name && !detailed ? full : undefined}
         className="tile tile-lift flex h-full flex-col items-center rounded-[1.125rem]! px-1.5 py-2.5 text-center text-fine leading-tight font-extrabold text-ink"
       >
         <IconTile entity={artSource(entity)} size="lg" className="mb-1.5 size-14" />
-        <span className="line-clamp-4 max-w-full min-w-0 hyphens-auto text-balance [overflow-wrap:anywhere]">{keepClosingQuote(name ?? full)}</span>
+        <span className="max-w-full min-w-0 hyphens-auto text-balance [overflow-wrap:anywhere]">
+          {name && detailed ? (
+            <>
+              <span aria-hidden>{shown}</span>
+              <span className="sr-only">{full}</span>
+            </>
+          ) : (
+            shown
+          )}
+        </span>
         {qty !== undefined && (
           <span className="mt-0.5 font-display text-base font-extrabold tabular-nums">×{qty}</span>
         )}
-        {note && <span className="mt-1 line-clamp-3 max-w-full text-micro font-semibold text-muted">{note}</span>}
+        {note && (
+          <span className="mt-1 max-w-full text-micro font-semibold text-balance text-muted hyphens-auto [overflow-wrap:anywhere]">
+            {note}
+          </span>
+        )}
+        {facts?.slice(0, MAX_TILE_FACTS).map((fact, at) => (
+          <span key={at} className="mt-1 max-w-full text-micro font-semibold text-balance text-muted hyphens-auto [overflow-wrap:anywhere]">
+            {fact}
+          </span>
+        ))}
       </Link>
     </HoverCard>
   );
 }
 
 const LONG_NAME = 12;
+const EVEN_TILES = 8;
 
 function longestName(entities: readonly Entity[], locale: Locale) {
   return Math.max(
@@ -514,18 +554,45 @@ export function RelRow({
   entities,
   qty,
   notes,
+  facts,
+  cutoff,
 }: {
   entities: readonly Entity[];
   qty?: Record<string, number>;
   notes?: Record<string, string>;
+  facts?: Record<string, readonly ReactNode[]>;
+  cutoff?: number;
 }) {
   const locale = useLocale() as Locale;
+  const t = useTranslations("cookList");
   const shared = sharedPrefix(entities.map((entity) => localize(entity.name, locale)));
-  const grid = (
-    <ul className="rel-grid" data-long={longestName(entities, locale) >= LONG_NAME ? "" : undefined}>
+  const longNames = longestName(entities, locale) >= LONG_NAME;
+  const shown = cutoff !== undefined && isCut(entities.length, cutoff) ? cutoff : entities.length;
+  const evenRows = facts !== undefined && shown === EVEN_TILES;
+  const gridClass = cn("rel-grid", evenRows && "lg:grid-cols-4!");
+  const tile = (entity: Entity, index: number) => (
+    <RelTile
+      entity={entity}
+      qty={qty?.[entity.id]}
+      name={shared?.names[index]}
+      note={notes?.[entity.id]}
+      facts={facts?.[entity.id]}
+    />
+  );
+  const grid = cutoff !== undefined ? (
+    <CutoffList
+      cutoff={cutoff}
+      showAll={t("showAll", { count: entities.length })}
+      className={gridClass}
+      itemClassName="min-w-0"
+      longNames={longNames}
+      items={entities.map((entity, index) => ({ key: entity.id, node: tile(entity, index) }))}
+    />
+  ) : (
+    <ul className={gridClass} data-long={longNames ? "" : undefined}>
       {entities.map((entity, index) => (
         <li key={entity.id} className="min-w-0">
-          <RelTile entity={entity} qty={qty?.[entity.id]} name={shared?.names[index]} note={notes?.[entity.id]} />
+          {tile(entity, index)}
         </li>
       ))}
     </ul>
@@ -542,8 +609,9 @@ export function RelRow({
   );
 }
 
-export function EntityLink({ entity, icon = false }: { entity: Entity; icon?: boolean }) {
-  const locale = useLocale() as Locale;
+export function EntityLink({ entity, icon = false, spoken }: { entity: Entity; icon?: boolean; spoken?: Locale }) {
+  const own = useLocale() as Locale;
+  const locale = spoken ?? own;
   return (
     <HoverCard display="inline" card={<PreviewBody entity={entity} />}>
       <Link
@@ -560,13 +628,14 @@ export function EntityLink({ entity, icon = false }: { entity: Entity; icon?: bo
   );
 }
 
-export function EntityLinks({ entities }: { entities: readonly Entity[] }) {
-  const locale = useLocale() as Locale;
+export function EntityLinks({ entities, spoken }: { entities: readonly Entity[]; spoken?: Locale }) {
+  const own = useLocale() as Locale;
+  const locale = spoken ?? own;
   return (
     <>
       {joinList(
         locale,
-        entities.map((entity) => <EntityLink key={entity.id} entity={entity} />),
+        entities.map((entity) => <EntityLink key={entity.id} entity={entity} spoken={locale} />),
       )}
     </>
   );

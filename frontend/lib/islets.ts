@@ -1,5 +1,5 @@
 import type { DataCell, DataSection, DataTable } from "@/lib/data-tables";
-import type { Entity, EntityRef, Islet, IsletZone, Localized } from "@/types/game-data";
+import type { Entity, EntityRef, Galaxy, Islet, IsletZone, Localized } from "@/types/game-data";
 
 type Row = Record<string, DataCell>;
 
@@ -69,12 +69,42 @@ export function zoneRow(section: DataSection | undefined, englishName: string | 
   return wanted ? section?.rows.find((each) => plainName(rowIsletName(each)) === wanted) : undefined;
 }
 
+const GALAXY_NAMES = { Hexia: "hexia", Taffeh: "taffeh" } as const;
+
+export function homeZone(table: DataTable | null, islet: Pick<Islet, "zone" | "name">): DataSection | undefined {
+  const own = zoneSection(table, islet.zone);
+  const named = zoneCell(own, islet.name.eng)?.eng;
+  return named ? table?.sections.find((section) => section.title.eng === named) : own;
+}
+
+export function isletGalaxy(table: DataTable | null, islet: Pick<Islet, "zone" | "name" | "galaxy">): Galaxy | undefined {
+  const cell = homeZone(table, islet)?.rows.find((row) => row.islet && row.galaxy)?.galaxy;
+  const name = typeof cell === "object" && cell !== null && !Array.isArray(cell) ? cell.eng : undefined;
+  return name && name in GALAXY_NAMES ? GALAXY_NAMES[name as keyof typeof GALAXY_NAMES] : islet.galaxy;
+}
+
 export function withRowRefs(own: readonly EntityRef[], cell: DataCell | undefined): EntityRef[] {
   const fromRow = (Array.isArray(cell) ? cell : []).flatMap((item) =>
     item.ref ? [{ id: item.ref, kind: item.ref.split(".")[0] as EntityRef["kind"] }] : [],
   );
   const kept = own.filter((ref) => !fromRow.some((each) => each.id === ref.id));
   return [...fromRow, ...kept];
+}
+
+export function withIsletRows(entities: readonly Entity[], table: DataTable | null): Entity[] {
+  return entities.map((entity) => {
+    if (entity.kind !== "islet") return entity;
+    const row = zoneRow(zoneSection(table, entity.zone), entity.name.eng);
+    const galaxy = isletGalaxy(table, entity);
+    return row
+      ? {
+          ...entity,
+          ...(galaxy ? { galaxy } : {}),
+          creatures: withRowRefs(entity.creatures, row.creatures) as Islet["creatures"],
+          specialties: withRowRefs(entity.specialties, row.specialties) as Islet["specialties"],
+        }
+      : entity;
+  });
 }
 
 export function isletPictures(table: DataTable | null, artUrl: string): ReadonlyMap<string, string> {

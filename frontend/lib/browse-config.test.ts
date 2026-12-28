@@ -25,6 +25,7 @@ import {
   type BrowseContext,
   type DirectoryDef,
 } from "./browse-config";
+import { toCard } from "./browse-listing";
 import { OMNIDEX_LEGACY_TYPES, OMNIDEX_TABS } from "./omnidex-tabs";
 
 function critter(spawn: Partial<SpawnRule>[]): GalleryEntity {
@@ -145,7 +146,21 @@ describe("set lists", () => {
     expect(sorted("pieces")).toEqual(["large", "middle", "small"]);
     expect(sorted("pieces-asc")).toEqual(["small", "middle", "large"]);
     expect(config.facets).toEqual([]);
-    expect(config.layout).toBe("plates");
+    expect(config.layout).toBe("scenes");
+  });
+
+  it("carries each set's scene picture and piece ids through to its card, and leaves the picture out when there is none", () => {
+    const scene = { card: "https://pictures.test/a-640.webp", full: "https://pictures.test/a.webp" };
+    const data = buildBrowseData(
+      DIRECTORIES["furniture-sets"],
+      [{ ...furnitureSet("pictured", 1, 2), scene }, furnitureSet("plain", 2, 1)],
+      ctx,
+    );
+    const [pictured, plain] = data.items.map((entry) => toCard(entry));
+    expect(pictured.scene).toEqual(scene);
+    expect(pictured.pieceIds).toEqual(["furniture.pictured-1", "furniture.pictured-2"]);
+    expect(plain).not.toHaveProperty("scene");
+    expect(plain.pieceIds).toEqual(["furniture.plain-1"]);
   });
 
   it("shows the number of pieces and links every piece", () => {
@@ -233,6 +248,38 @@ describe("islet list", () => {
     const pier = items.find((entry) => entry.slug === "pier");
     expect(pier?.fields.galaxy).toEqual({ type: "none" });
     expect(pier?.fields.unlock).toEqual({ type: "none" });
+  });
+
+  it("puts what you find and when it opens on the card", () => {
+    const known = new Map<string, Entity>(
+      [
+        { id: "forage.1", kind: "forage", catalogNo: 1, name: { eng: "Bamboo" }, extra: [{ label: { eng: "Type" }, value: { eng: "Tree" } }] },
+        { id: "neighbor.1", kind: "neighbor", catalogNo: 1, name: { eng: "Msafiri" } },
+        ...["critter.lake-0", "critter.lake-1"].map((id) => ({ id, kind: "critter", category: "fish", catalogNo: 1, name: { eng: id } })),
+      ].map((entity) => [entity.id, entity as unknown as Entity]),
+    );
+    const cards = buildBrowseData(
+      DIRECTORIES.islets,
+      [
+        { ...islet("bamboo", "specialty", 0, "hexia"), specialties: [{ kind: "forage", id: "forage.1" }] },
+        { ...islet("lake", "freshwater-fish", 2, "hexia"), unlock: { value: { eng: "After landing on 8 different Islets" } } },
+        { ...islet("lodge", "encounter", 0), neighbor: { kind: "neighbor", id: "neighbor.1" } },
+        islet("bare", "other", 0),
+      ],
+      {
+        ...ctx,
+        t: (key, values) => [key.split(".").pop(), ...Object.values(values ?? {})].join(" "),
+        get: (ref) => known.get(ref.id),
+      },
+    );
+    expect(cards.config.plate.map((line) => line.left)).toEqual([["highlight"], ["opens"]]);
+    const shown = cards.items.map(({ fields }) => ["highlight", "opens"].map((key) => (fields[key].type === "text" ? fields[key].text : null)));
+    expect(shown).toEqual([
+      ["Bamboo", "From the start"],
+      ["fishCount 2", "openAfter 8"],
+      ["meet Msafiri", null],
+      [null, null],
+    ]);
   });
 });
 

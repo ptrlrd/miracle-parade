@@ -3,7 +3,7 @@
 import { Fragment, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { keepClosingQuote } from "@/lib/closing-quote";
-import { FoundToggle, RadiantToggle, StarsCycle, StarsRow } from "@/app/components/found";
+import { FoundToggle, RadiantToggle, SetComplete, StarsCycle, StarsRow } from "@/app/components/found";
 import {
   IconTile,
   MarkGlyph,
@@ -18,6 +18,7 @@ import { applies, BrowseValueView } from "./BrowseValueView";
 import { CookListButton } from "./CookListButton";
 import type { PreviewHandlers } from "./HoverPreview";
 import { SortArrow } from "./icons";
+import { SceneGrid } from "./SceneGrid";
 import type { BrowseConfig, BrowseCard, BrowseLink, BrowseSort, BrowseValue } from "./types";
 
 interface ResultsProps {
@@ -42,10 +43,17 @@ function Notes({ notes, className }: { notes: readonly string[] | undefined; cla
   );
 }
 
+function FieldLabel({ config, field }: { config: BrowseConfig; field: string }) {
+  return (
+    <span className={config.namedFields?.includes(field) ? "mr-1 flex-none" : "sr-only"}>{config.labels[field]}: </span>
+  );
+}
+
 export function TileFacts({ item, config }: { item: BrowseCard; config: BrowseConfig }) {
   const lines = config.plate
     .map((line) => ({
       draw: line.draw,
+      wrap: line.wrap,
       left: line.left.find((key) => applies(item.fields[key])),
       right: line.right && applies(item.fields[line.right]) ? line.right : undefined,
     }))
@@ -57,8 +65,8 @@ export function TileFacts({ item, config }: { item: BrowseCard; config: BrowseCo
         <div key={index} className="flex min-h-5 items-center justify-between gap-1">
           {line.left && (
             <span className="flex min-w-0 flex-1 items-center">
-              <span className="sr-only">{config.labels[line.left]}: </span>
-              <TileValue value={item.fields[line.left]} draw={line.draw} />
+              <FieldLabel config={config} field={line.left} />
+              <TileValue value={item.fields[line.left]} draw={line.draw} wrap={line.wrap} />
             </span>
           )}
           {line.right && (
@@ -66,7 +74,7 @@ export function TileFacts({ item, config }: { item: BrowseCard; config: BrowseCo
               title={config.labels[line.right]}
               className="ml-auto inline-flex shrink-0 items-center font-extrabold text-ink tabular-nums"
             >
-              <span className="sr-only">{config.labels[line.right]}: </span>
+              <FieldLabel config={config} field={line.right} />
               <BrowseValueView value={item.fields[line.right]} variant="plate" />
             </span>
           )}
@@ -93,13 +101,15 @@ function NamedLinks({ glyph, links }: { glyph: MarkGlyphName; links: BrowseLink[
   );
 }
 
-function TileValue({ value, draw }: { value: BrowseValue; draw?: MarkGlyphName }) {
+function TileValue({ value, draw, wrap = false }: { value: BrowseValue; draw?: MarkGlyphName; wrap?: boolean }) {
   if (draw && value.type === "links") return <NamedLinks glyph={draw} links={value.links} />;
   return (
     <BrowseValueView
       value={value}
       variant="plate"
-      className={value.type === "links" && value.links.length > 1 ? "min-w-0" : "min-w-0 truncate"}
+      className={
+        value.type === "links" && value.links.length > 1 ? "min-w-0" : wrap ? "min-w-0 hyphens-auto [overflow-wrap:anywhere]" : "min-w-0 truncate"
+      }
     />
   );
 }
@@ -174,7 +184,7 @@ export function EntityTile({
           {...mainLinkProps(handlers)}
           aria-label={label ? item.name : undefined}
           title={label ? item.name : undefined}
-          className="tile-name line-clamp-2 h-[2lh] overflow-hidden rounded-[4px] font-display text-lead leading-[1.15] font-semibold text-ink no-underline outline-offset-4 after:absolute after:inset-0 after:rounded-panel hover:underline"
+          className="tile-name min-h-[2lh] rounded-[4px] font-display text-lead leading-[1.15] font-semibold text-ink no-underline outline-offset-4 after:absolute after:inset-0 after:rounded-panel hover:underline"
         >
           {keepClosingQuote(rest)}
         </Link>
@@ -213,6 +223,7 @@ function phoneMark(index: number, phoneFrom: number | undefined) {
 
 export function BrowseGrid({ items, config, handlersFor, notes, phoneFrom, listButton }: ResultsProps) {
   const labels = useMemo(() => commonLabels(items), [items]);
+  if (config.layout === "scenes") return <SceneGrid items={items} handlersFor={handlersFor} phoneFrom={phoneFrom} />;
   return (
     <ul className="tile-grid">
       {items.map((item, index) => (
@@ -355,6 +366,11 @@ export function BrowseTable({
               <tr key={item.id} {...handlersFor(item)} {...phoneMark(index, phoneFrom)}>
                 <td className="p-0! align-top md:align-middle">
                   <FoundToggle id={item.id} kind={item.kind} name={item.name} />
+                  {item.pieceIds && (
+                    <span className="flex h-11 w-10 items-center justify-center">
+                      <SetComplete ids={item.pieceIds} />
+                    </span>
+                  )}
                 </td>
                 {config.numbered && (
                   <td className="text-fine text-muted tabular-nums">{omnidexNumber(item.catalogNo)}</td>
@@ -383,7 +399,7 @@ export function BrowseTable({
                         <Fragment key={column.field}>
                           {index > 0 && <span aria-hidden>·</span>}
                           <span className="relative inline-flex max-w-full min-w-0 items-center truncate whitespace-nowrap">
-                            <span className="sr-only">{config.labels[column.field]}: </span>
+                            <FieldLabel config={config} field={column.field} />
                             {column.glyph && (
                               <MarkGlyph name={column.glyph} className="mr-1 size-[13px]!" />
                             )}
@@ -399,7 +415,7 @@ export function BrowseTable({
                       key={column.field}
                       className="relative -mt-1 truncate pb-1.5 pl-[2.875rem] text-fine text-muted md:hidden"
                     >
-                      <span className="sr-only">{config.labels[column.field]}: </span>
+                      <FieldLabel config={config} field={column.field} />
                       <BrowseValueView value={item.fields[column.field]} variant="stack" />
                     </div>
                   ))}

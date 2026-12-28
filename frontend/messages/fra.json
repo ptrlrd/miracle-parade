@@ -1210,7 +1210,8 @@
       "material": "Matière",
       "style": "Style",
       "kind": "Catégorie du jeu",
-      "request": "Demande d'aménagement"
+      "request": "Demande d'aménagement",
+      "spentAt": "Dépensé"
     },
     "showMore": "Afficher plus ({count} restants)",
     "metaTitles": {
@@ -1221,7 +1222,6 @@
     },
     "andMore": "et {count} de plus",
     "searchWiki": "Rechercher « {q} » dans tout le wiki",
-    "spentAt": "Dépensé : {place}",
     "skinCount": "{count, plural, one {# skin} other {# skins}}",
     "skinOf": "Skin de {name}",
     "requestOption": {
@@ -1418,7 +1418,6 @@
     "limitedTime": "offre limitée",
     "shopLevelFrom": "à partir du niveau {level} de la boutique",
     "purchaseLimit": "jusqu'à {limit} par achat",
-    "obtainedFrom": "S'obtient auprès de {source}.",
     "craftedWith": "Se fabrique avec <recipe></recipe>.",
     "grownFrom": "Pousse à partir de <seed></seed>",
     "seedRotating": "rotation quotidienne ou offre limitée",
@@ -2371,7 +2370,6 @@
     "step": "Étape {number}",
     "plus": "plus",
     "gives": "donne",
-    "seedsToBuy": "Graines à acheter",
     "missingParent": "Personne n'a encore publié comment obtenir {name} par croisement ; cette méthode ne fonctionne donc que si tu en as déjà.",
     "parentA": "Premier parent",
     "parentB": "Second parent",
@@ -2391,7 +2389,6 @@
     },
     "credit": "Les paires sont rassemblées à partir de guides de la communauté.",
     "chartsTitle": "Tableaux de croisement",
-    "chartsLead": "Chaque fleur part de couleurs de base vendues en graines. Croiser deux couleurs d'une même fleur en donne une nouvelle. Lis de gauche à droite : chaque carte nomme les deux couleurs qui la produisent.",
     "jumpLabel": "Aller à une fleur",
     "cheatSheetTitle": "Aide-mémoire : dispositions de plantation et croisements en trois étapes",
     "cheatSheetLink": "Ouvrir l'aide-mémoire comme guide à part",
@@ -2413,11 +2410,9 @@
         "a": "Aucun chiffre officiel n'a été publié. Faire arroser tes fleurs par un visiteur ou un voisin augmente les chances d'obtenir une nouvelle couleur."
       }
     },
-    "seedColumn": "Vendue en graines",
     "unroutedColumn": "Aucun croisement connu",
     "noCrosses": "Aucun croisement connu pour l'instant.",
-    "flowerColumn": "Fleur",
-    "chartCaption": "Tableau de croisement pour chaque fleur. Chaque ligne est une fleur : ses couleurs de base vendues en graines, puis les croisements par étape, où chaque carte nomme les deux couleurs parentes dont elle vient."
+    "flowerColumn": "Fleur"
   },
   "gifts": {
     "title": "Guide des cadeaux",
@@ -5338,7 +5333,6 @@
     "previewUnsaved": "Aperçu seulement : c’est la carte d’exemple avec ton personnage. Ajoute ton nom ci-dessous et enregistre pour qu’elle soit à toi. Rien n’est conservé avant l’enregistrement."
   },
   "flowerPage": {
-    "sold": "Vendue en graines. Achète les graines et plante-les ; aucun croisement n'est nécessaire.",
     "neverBred": "Aucun croisement n'est encore enregistré pour cette couleur.",
     "howTitle": "Comment l'obtenir",
     "makesTitle": "Ce qu'elle donne avec d'autres couleurs",
@@ -5398,7 +5392,6 @@
     "jellyTitle": "Score d'équipe pour chaque étape de la Gelée du bazar",
     "tablesTitle": "Tous les tableaux",
     "related": "En savoir plus sur le Défi de rythme",
-    "earnsLink": "Le Défi de rythme rapporte de la Gelée du bazar selon le score d'équipe",
     "fromDailies": "Défi de rythme : chansons, scores de rang et étapes de Gelée du bazar"
   },
   "rulesJump": {
@@ -5484,5 +5477,14 @@
     "hint": "Choisis-en jusqu'à {max}, dans l'ordre où tu veux les voir sur ta carte.",
     "pickedAs": "{name}, numéro {position}",
     "saveFailed": "Tes informations ont été enregistrées, mais pas tes loisirs. Appuie sur Enregistrer pour réessayer."
+  },
+  "isletMap": {
+    "spot": {
+      "star": "Étoile vagabonde voyageuse"
+    },
+    "landmark": {
+      "game-piece": "Pièce de jeu",
+      "sentinel": "Pilier gardien forêt légendaire"
+    }
   }
 }

@@ -19,7 +19,10 @@ import { extraText, partLabel, type DishListing, type DishSource } from "@/lib/d
 import { CHEF_LEVELS_PATH, entityHref, isDish, type RouteSegment } from "@/lib/entity-links";
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
+import { isletOpening, namedSpecialties } from "@/lib/islet-specialties";
 import { tagName, tagSlug, type TagDictionary } from "@/lib/tags";
+import type { CardPrice, ItemFact } from "@/lib/item-cards";
+import type { ShortSource } from "@/lib/source-names";
 import type { StockSummary } from "@/lib/shop-stock";
 import type { ToolSkinGroups } from "@/lib/tool-skins";
 import {
@@ -72,6 +75,7 @@ import {
   type Pronouns,
   type Planetoid,
   type Recipe,
+  type ScenePicture,
   type Season,
   type Shop,
   type TagId,
@@ -106,14 +110,20 @@ export type BrowseMessageKey =
   | `browse.labels.${BrowseLabelKey}`
   | `browse.directories.${RouteSegment}.${"noun" | "intro" | "searchPlaceholder"}`
   | "browse.skinCount"
+  | "browse.itemBox"
+  | "browse.itemGrows"
+  | `detail.sourceShort.${ShortSource["key"]}`
   | "browse.skinOf"
   | "browse.growthDays"
   | "browse.growthRegrows"
   | "browse.pieceCount"
   | "browse.notCraftable"
   | "browse.hours"
-  | "browse.spentAt"
   | `browse.requestOption.${(typeof REQUEST_KINDS)[number]}`
+  | "detail.islet.meet"
+  | "detail.islet.fishCount"
+  | "detail.islet.creatureCount"
+  | "detail.islet.openAfter"
   | "shopStock.itemCount"
   | "shopStock.priceRange"
   | "shopStock.singlePrice"
@@ -132,6 +142,8 @@ export interface BrowseContext {
   shopStock?: ReadonlyMap<string, StockSummary>;
   tags?: TagDictionary;
   toolSkins?: ToolSkinGroups;
+  itemFacts?: ReadonlyMap<string, ItemFact>;
+  meetLocale?: Locale;
 }
 
 export interface FacetDef<E> {
@@ -157,11 +169,14 @@ export interface DirectoryDef<E extends Entity> {
   sorts: (Omit<BrowseSort, "label"> & { label: BrowseLabelKey })[];
   layout?: BrowseConfig["layout"];
   plate: PlateLine[];
+  namedFields?: string[];
   preview: BrowseConfig["preview"];
   columns: BrowseColumn[];
   stops?: string[];
   rarity?: (entity: E) => number | null | undefined;
   hours?: (entity: E) => HourRange[] | null;
+  scene?: (entity: E) => ScenePicture | undefined;
+  pieceIds?: (entity: E) => string[];
   bar?: (ctx: BrowseContext) => BrowseBar;
   defaultSort?: { key: string; field: string; label?: BrowseLabelKey };
   numbered?: boolean;
@@ -769,6 +784,31 @@ const clothing: DirectoryDef<Clothing> = {
 
 const UNSELLABLE_ITEMS: ReadonlySet<string> = new Set(["tool", "story", "gift-box", "blueprint", "other"]);
 
+function itemPriceText(price: CardPrice, ctx: BrowseContext): string {
+  return ctx.t("shopStock.singlePrice", { price: formatNumber(price.amount, ctx), currency: price.currency });
+}
+
+function sourceText(label: string, short: ShortSource | null, ctx: BrowseContext): string {
+  if (!short) return label;
+  if (!("neighbor" in short)) return ctx.t(`detail.sourceShort.${short.key}`);
+  const giver = ctx.all.find((entity) => entity.kind === "neighbor" && entity.name.eng === short.neighbor);
+  return ctx.t(`detail.sourceShort.${short.key}`, { name: giver ? localize(giver.name, ctx.locale) : short.neighbor });
+}
+
+function itemFactText(item: Item, ctx: BrowseContext): string {
+  const fact = ctx.itemFacts?.get(item.id);
+  if (!fact) return "";
+  if (fact.type === "source") return sourceText(fact.label, fact.short, ctx);
+  const price = fact.price ? itemPriceText(fact.price, ctx) : "";
+  const lead =
+    fact.type === "box"
+      ? ctx.t("browse.itemBox", { count: fact.count })
+      : fact.type === "seed"
+        ? ctx.t("browse.itemGrows", { crop: fact.crop })
+        : fact.price.shop;
+  return [lead, price].filter(Boolean).join(" · ");
+}
+
 const items: DirectoryDef<Item> = {
   segment: "items",
   facets: [
@@ -785,6 +825,14 @@ const items: DirectoryDef<Item> = {
       key: "category",
       label: "category",
       value: (i, ctx) => tags(ctx.t(`itemCategory.${i.category}`)),
+    },
+    {
+      key: "fact",
+      label: "about",
+      value: (i, ctx) => {
+        const fact = itemFactText(i, ctx);
+        return fact ? text(fact) : NONE;
+      },
     },
     {
       key: "skins",
@@ -825,7 +873,7 @@ const items: DirectoryDef<Item> = {
     { key: "price-desc", label: "sortPriceHigh", field: "price", dir: "desc" },
     { key: "price-asc", label: "sortPriceLow", field: "price", dir: "asc" },
   ],
-  plate: [{ left: ["category"], right: "price" }, { left: ["skins", "skinOf"] }],
+  plate: [{ left: ["fact", "category"], wrap: true }, { left: ["skins", "skinOf"] }],
   preview: { tags: ["category"], facts: ["price", "buy"] },
   columns: [
     { field: "category", stack: true },
@@ -1083,18 +1131,19 @@ const currencies: DirectoryDef<Currency> = {
   fields: [
     {
       key: "where",
-      label: "where",
+      label: "spentAt",
       value: (c, ctx) => {
         const row = c.extra?.find((detail) => detail.label.eng === SPENT_AT);
         if (!row) return NONE;
         const place = POOL_SPEND.test(row.value.eng ?? "") ? ctx.t("nav.starsea-call") : localize(row.value, ctx.locale);
-        return text(ctx.t("browse.spentAt", { place }));
+        return text(place);
       },
     },
   ],
   sortValues: {},
   sorts: [],
   plate: [{ left: ["where"] }],
+  namedFields: ["where"],
   preview: { tags: [], facts: ["where"] },
   columns: [{ field: "where", stack: true }],
 };
@@ -1223,6 +1272,31 @@ function setDirectory<E extends FurnitureSet | OutfitSet>(
   };
 }
 
+function isletHighlight(islet: Islet, ctx: BrowseContext): string {
+  if (islet.neighbor) {
+    const name = localize(ctx.get(islet.neighbor)?.name, ctx.meetLocale ?? ctx.locale);
+    return name ? ctx.t("detail.islet.meet", { name }) : "";
+  }
+  const specialties = islet.specialties.flatMap((ref) => ctx.get(ref) ?? []);
+  if (specialties.length > 0) {
+    return namedSpecialties(specialties)
+      .map((entity) => localize(entity.name, ctx.locale))
+      .join(", ");
+  }
+  const creatures = islet.creatures.flatMap((ref) => ctx.get(ref) ?? []);
+  if (creatures.length === 0) return "";
+  const fish = creatures.every((creature) => creature.kind === "critter" && creature.category === "fish");
+  return ctx.t(fish ? "detail.islet.fishCount" : "detail.islet.creatureCount", { count: creatures.length });
+}
+
+function isletOpeningText(islet: Islet, ctx: BrowseContext): string {
+  const opening = isletOpening(islet.unlock.value);
+  if (!opening) return "";
+  return opening.type === "landings"
+    ? ctx.t("detail.islet.openAfter", { count: opening.count })
+    : localize(islet.unlock.value, ctx.locale);
+}
+
 const islets: DirectoryDef<Islet> = {
   segment: "islets",
   facets: [
@@ -1253,6 +1327,22 @@ const islets: DirectoryDef<Islet> = {
     },
     { key: "unlock", label: "unlock", value: (islet, ctx) => localizedField(islet.unlock, ctx) },
     {
+      key: "highlight",
+      label: "find",
+      value: (islet, ctx) => {
+        const highlight = isletHighlight(islet, ctx);
+        return highlight ? text(highlight) : NONE;
+      },
+    },
+    {
+      key: "opens",
+      label: "unlock",
+      value: (islet, ctx) => {
+        const opening = isletOpeningText(islet, ctx);
+        return opening ? text(opening) : NONE;
+      },
+    },
+    {
       key: "critters",
       label: "critters",
       value: (islet, ctx) => text(formatNumber(islet.creatures.length, ctx)),
@@ -1262,7 +1352,7 @@ const islets: DirectoryDef<Islet> = {
     critters: (islet) => islet.creatures.length,
   },
   sorts: [{ key: "critters", label: "sortCritters", field: "critters", dir: "desc" }],
-  plate: [{ left: ["type"] }, { left: ["galaxy"] }],
+  plate: [{ left: ["highlight"], wrap: true }, { left: ["opens"] }],
   preview: { tags: ["type", "galaxy"], facts: ["critters", "unlock"] },
   columns: [
     { field: "type", stack: true },
@@ -1309,7 +1399,12 @@ export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[
   currencies,
   shops,
   "starsea-call": banners,
-  "furniture-sets": setDirectory<FurnitureSet>("furniture-sets"),
+  "furniture-sets": {
+    ...setDirectory<FurnitureSet>("furniture-sets"),
+    layout: "scenes",
+    scene: (set) => set.scene,
+    pieceIds: (set) => set.pieces.map((piece) => piece.id),
+  },
   "outfit-sets": setDirectory<OutfitSet>("outfit-sets"),
   items,
   islets,
@@ -1330,6 +1425,7 @@ export function buildBrowseData<E extends Entity>(
     const description = localize(entity.description, ctx.locale);
     const sort: BrowseItem["sort"] = { catalog: entity.catalogNo, name };
     const hours = def.hours?.(entity) ?? null;
+    const scene = def.scene?.(entity);
     for (const [field, read] of Object.entries(def.sortValues)) sort[field] = read(entity, ctx);
     return {
       id: entity.id,
@@ -1343,6 +1439,8 @@ export function buildBrowseData<E extends Entity>(
       ...(def.rarity ? { rarity: def.rarity(entity) } : {}),
       ...(hours ? { hours } : {}),
       ...(def.variant?.(entity, ctx) ? { variant: true } : {}),
+      ...(scene ? { scene } : {}),
+      ...(def.pieceIds ? { pieceIds: def.pieceIds(entity) } : {}),
       search: normalize(
         [...Object.values(entity.name), description, ...(def.keywords?.(entity, ctx) ?? [])].join(" "),
       ),
@@ -1385,6 +1483,7 @@ export function buildBrowseData<E extends Entity>(
     labels: Object.fromEntries(def.fields.map((f) => [f.key, label(f.label)])),
     layout: def.layout ?? "plates",
     plate: def.plate,
+    ...(def.namedFields ? { namedFields: def.namedFields } : {}),
     preview: def.preview,
     columns: def.columns,
     ...(def.stops ? { stops: def.stops } : {}),

@@ -22,7 +22,7 @@ export function Segmented<T extends string>({
   disabled,
   className,
 }: {
-  legend: string;
+  legend: ReactNode;
   name?: string;
   options: readonly SegmentOption<T>[];
   value: T;
@@ -55,7 +55,7 @@ export function Segmented<T extends string>({
             className={cn(
               "relative flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] px-2.5 py-1 text-center text-small leading-[1.1] font-bold text-muted transition-colors duration-150 sm:px-4",
               "not-has-[:checked]:hover:bg-peach has-[:checked]:bg-pick has-[:checked]:text-pick-ink",
-              "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
+              "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-focus",
               "has-[:disabled]:cursor-wait",
             )}
           >

@@ -7,7 +7,9 @@ import { Badge, Segmented, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { breedingRoutes, pairResults, type BreedingPair } from "@/lib/flower-breeding";
+import { seedKind, type SeedSource } from "@/lib/seed-source";
 import { FlowerPicture } from "./FlowerPicture";
+import { SeedLine } from "./SeedLine";
 
 export interface FlowerView {
   key: string;
@@ -15,6 +17,8 @@ export interface FlowerView {
   short: string;
   tier: string;
   seed: boolean;
+  source?: SeedSource;
+  spoken?: string;
   icon?: string;
   href?: string;
 }
@@ -73,19 +77,20 @@ function Pairing({
   );
 }
 
+const SEED_TAG = { shop: "seedTag", chest: "chestTag", unknown: "fromSeed" } as const;
+
 function ColorCards({
   legend,
   colors,
   value,
   onChange,
-  seedTag,
 }: {
   legend: string;
   colors: FlowerView[];
   value: string;
   onChange: (key: string) => void;
-  seedTag: string;
 }) {
+  const t = useTranslations("flowers");
   return (
     <fieldset className="min-w-0">
       <legend className="font-display text-lead font-extrabold">{legend}</legend>
@@ -111,7 +116,7 @@ function ColorCards({
                     {color.short}
                   </span>
                   <span className={cn("block text-micro", !pressed && "text-muted")}>
-                    {color.seed ? seedTag : color.tier}
+                    {color.seed ? t(SEED_TAG[seedKind(color.source ?? "unknown")]) : color.tier}
                   </span>
                 </span>
               </button>
@@ -209,7 +214,6 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
               colors={current.colors}
               value={target}
               onChange={setTarget}
-              seedTag={t("seedTag")}
             />
 
             <div aria-live="polite" className="flex flex-col gap-3">
@@ -220,9 +224,9 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
                   <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                     <Flower flower={wanted} />
                     {wanted.tier && <Badge>{wanted.tier}</Badge>}
-                    {wanted.seed && <Badge>{t("seedTag")}</Badge>}
+                    {wanted.seed && <Badge>{t(SEED_TAG[seedKind(wanted.source ?? "unknown")])}</Badge>}
                   </h3>
-                  {wanted.seed && <p>{t("soldAsSeed", { name: wanted.name })}</p>}
+                  {wanted.seed && <SeedLine t={t} name={wanted.spoken ?? wanted.name} source={wanted.source ?? "unknown"} />}
                   {wanted.seed && routes.length > 0 && <p className="text-small">{t("alsoBred")}</p>}
                   {!wanted.seed && routes.length === 0 && (
                     <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">
@@ -238,7 +242,7 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
                       )}
                       {route.seeds.length > 0 && (
                         <div className="border-b border-line pb-3">
-                          <p className="text-fine font-extrabold text-muted">{t("seedsToBuy")}</p>
+                          <p className="text-fine font-extrabold text-muted">{t("seedsNeeded")}</p>
                           <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1.5">
                             {route.seeds.map((key) => (
                               <li key={key}>
@@ -286,14 +290,12 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
                 colors={current.colors}
                 value={parentA}
                 onChange={setParentA}
-                seedTag={t("seedTag")}
               />
               <ColorCards
                 legend={t("parentB")}
                 colors={current.colors}
                 value={parentB}
                 onChange={setParentB}
-                seedTag={t("seedTag")}
               />
             </div>
             <div aria-live="polite">

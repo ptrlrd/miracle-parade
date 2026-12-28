@@ -1,6 +1,6 @@
-import { DOUGH, type ShopListing } from "@/lib/shop-listing";
-import type { DataTable } from "@/lib/data-tables";
-import type { Entity, EntityRef } from "@/types/game-data";
+import { DOUGH, SHOP_TABLE, type ShopListing } from "@/lib/shop-listing";
+import type { DataMention, DataTable } from "@/lib/data-tables";
+import type { Entity, EntityRef, Localized } from "@/types/game-data";
 
 export type SetKind = "furniture-set" | "outfit-set";
 
@@ -35,6 +35,36 @@ export function setTotals(pieces: readonly (readonly ShopListing[])[]): SetTotal
     (a, b) => Number(b.currencyKey === DOUGH) - Number(a.currencyKey === DOUGH) || b.covered - a.covered,
   );
   return { totals, unsold };
+}
+
+const BOX_SECTION = "box-contents";
+const SOURCE_LABELS: ReadonlySet<string> = new Set(["Obtained from", "How to get"]);
+
+export interface SetSource {
+  key: string;
+  count: number;
+  label: Localized;
+  box?: string;
+}
+
+export function piecesBySource(
+  pieces: readonly Entity[],
+  mentions: ReadonlyMap<string, readonly DataMention[]>,
+): SetSource[] {
+  const found = new Map<string, SetSource>();
+  for (const piece of pieces) {
+    const box = (mentions.get(piece.id) ?? [])
+      .filter((mention) => mention.key === SHOP_TABLE && mention.section.id === BOX_SECTION)
+      .flatMap((mention) => mention.rows)
+      .flatMap((row) => (Array.isArray(row.box) ? row.box : []))
+      .find((item) => item.ref);
+    const label = box?.name ?? piece.extra?.find((row) => SOURCE_LABELS.has(row.label.eng ?? ""))?.value;
+    if (!label) continue;
+    const key = box?.ref ?? plainName(label.eng);
+    const held = found.get(key);
+    found.set(key, { key, label, count: (held?.count ?? 0) + 1, ...(box?.ref ? { box: box.ref } : {}) });
+  }
+  return [...found.values()].sort((a, b) => b.count - a.count);
 }
 
 function plainName(name: string | undefined): string {

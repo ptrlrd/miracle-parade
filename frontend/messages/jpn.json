@@ -1210,7 +1210,8 @@
       "material": "素材",
       "style": "スタイル",
       "kind": "ゲーム内の分類",
-      "request": "ハウス依頼"
+      "request": "ハウス依頼",
+      "spentAt": "使い道"
     },
     "showMore": "もっと見る（残り{count}件）",
     "metaTitles": {
@@ -1221,7 +1222,6 @@
     },
     "andMore": "ほか{count}か所",
     "searchWiki": "wiki全体で「{q}」を検索",
-    "spentAt": "使い道：{place}",
     "skinCount": "{count, plural, other {#種類のスキン}}",
     "skinOf": "{name}のスキン",
     "requestOption": {
@@ -1418,7 +1418,6 @@
     "limitedTime": "期間限定",
     "shopLevelFrom": "お店のレベル{level}から",
     "purchaseLimit": "1回の購入で最大{limit}個",
-    "obtainedFrom": "入手元：{source}。",
     "craftedWith": "<recipe></recipe>で作れます。",
     "grownFrom": "<seed></seed>から育ちます",
     "seedRotating": "毎日入れ替わり、または期間限定",
@@ -2371,7 +2370,6 @@
     "step": "手順 {number}",
     "plus": "と",
     "gives": "から",
-    "seedsToBuy": "買う種",
     "missingParent": "{name}の交配方法はまだ公開されていないため、すでに持っている場合のみ使える方法です。",
     "parentA": "親 1",
     "parentB": "親 2",
@@ -2391,7 +2389,6 @@
     },
     "credit": "組み合わせはコミュニティのガイドから集めたものです。",
     "chartsTitle": "交配チャート",
-    "chartsLead": "どの花も、種として売っている基本の色から始まります。同じ花の2色をかけ合わせると新しい色ができます。左から右へ読んでください。各カードに、その色を作る2色が書いてあります。",
     "jumpLabel": "花へ移動",
     "cheatSheetTitle": "チートシート：植え付けの配置と3段階の交配",
     "cheatSheetLink": "チートシートを単独のガイドとして開く",
@@ -2413,11 +2410,9 @@
         "a": "公式の数値は公開されていません。訪問者やご近所さんに水やりをしてもらうと、新しい色が出る確率が上がります。"
       }
     },
-    "seedColumn": "種で販売",
     "unroutedColumn": "交配方法は未判明",
     "noCrosses": "交配方法はまだわかっていません。",
-    "flowerColumn": "花",
-    "chartCaption": "すべての花の交配チャートです。1行が1種類の花で、種として売っている基本の色と、段階ごとの交配が並びます。各カードに親の2色が書いてあります。"
+    "flowerColumn": "花"
   },
   "gifts": {
     "title": "プレゼント検索",
@@ -5338,7 +5333,6 @@
     "previewUnsaved": "プレビューです。サンプルカードにあなたのキャラクターを載せています。下に名前を入力して保存すると、あなたのカードになります。保存するまでは何も保存されません。"
   },
   "flowerPage": {
-    "sold": "種として売っています。種を買って植えてください。交配は必要ありません。",
     "neverBred": "この色の交配の記録はまだありません。",
     "howTitle": "入手方法",
     "makesTitle": "ほかの色と作れるもの",
@@ -5398,7 +5392,6 @@
     "jellyTitle": "マーケットゼリーの各ステップのチームスコア",
     "tablesTitle": "すべての表",
     "related": "リズムdeトライについて",
-    "earnsLink": "リズムdeトライは、チームスコアに応じてマーケットゼリーを支払います。",
     "fromDailies": "リズムdeトライ：曲、ランクのスコア、マーケットゼリーの段階"
   },
   "rulesJump": {
@@ -5484,5 +5477,14 @@
     "hint": "最大{max}件まで、カードに載せたい順に選んでください。",
     "pickedAs": "{name}、{position}番目",
     "saveFailed": "詳細は保存されましたが、趣味は保存されませんでした。もう一度「保存」を押してください。"
+  },
+  "isletMap": {
+    "spot": {
+      "star": "旅する漂流星"
+    },
+    "landmark": {
+      "game-piece": "ゲームの駒",
+      "sentinel": "伝説の森の守護杭"
+    }
   }
 }

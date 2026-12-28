@@ -77,6 +77,15 @@ def _wants_captcha(data: Any) -> bool:
     )
 
 
+def _says_no_risk(data: Any) -> bool:
+    if not isinstance(data, Mapping):
+        return False
+    block = data.get("gt_result", data)
+    return isinstance(block, Mapping) and all(
+        str(block.get(name)) == "0" for name in ("risk_code", "success")
+    )
+
+
 def _judge(status: int, body: Any) -> Outcome:
     answer = body if isinstance(body, Mapping) else {}
     retcode = answer.get("retcode")
@@ -219,15 +228,16 @@ class HoyolabClient:
             return outcome
         return Outcome(Result.ALREADY_DONE if info.signed_in else Result.NOT_DONE, 0)
 
-    async def check_in(self, *, read_first: bool = True) -> Outcome:
+    async def check_in(self, *, read_first: bool = True, trust_claim: bool = False) -> Outcome:
         if read_first:
             before = await self.checkin_status()
             if before.result is not Result.NOT_DONE:
                 return before
-        signed, _ = await self._call(
-            self._cookies.checkin, lambda client: client.claim_daily_reward(reward=False)
+        signed, claim = await self._call(
+            self._cookies.checkin,
+            lambda client: client.request_daily_reward("sign", method="POST"),
         )
-        if signed.result is not Result.OK:
+        if signed.result is not Result.OK or (trust_claim and _says_no_risk(claim)):
             return signed
         after = await self.checkin_status()
         if after.result is Result.ALREADY_DONE:

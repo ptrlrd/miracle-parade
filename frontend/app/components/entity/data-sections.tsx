@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { windowsOf } from "@/lib/routine-now";
 import { MoreRows } from "./MoreRows";
 import { RowLimit } from "@/app/components/ui/RowLimit";
 import { Reveal } from "@/app/components/entity/Reveal";
@@ -12,6 +13,8 @@ import { isRetiredTable, tableHref, tableSectionHref } from "@/lib/table-href";
 import { clothingNumber, studioHref } from "@/lib/character";
 import { entityHref } from "@/lib/entity-links";
 import { FlowerBreedingBlock } from "@/app/components/entity/FlowerBreedingBlock";
+import { FlowerDyeBlock } from "@/app/components/entity/FlowerDyeBlock";
+import { flowerDye } from "@/lib/flower-dye";
 import { isletPage, rowIsletName } from "@/lib/islets";
 import { requestSubjects } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
@@ -42,10 +45,12 @@ export interface DataPartContext {
     range: (low: string, high: string) => string;
   };
   radiant?: Row[];
+  request?: { hrefOf: (row: Row) => string | null; body: ReactNode };
 }
 
 const LIST_ROWS = 8;
 const FLOWER_BREEDING_TABLE = "flower-breeding";
+const FLOWER_COLUMNS = ["colour", "result", "parentA", "parentB"] as const;
 const WORD_ROWS = 12;
 
 function isLocalized(cell: DataCell): cell is Localized {
@@ -293,15 +298,6 @@ export function PartTable({
 
 export function listed(list: DataItem[], ctx: ItemsContext, everyQty = false): ReactNode {
   return list.length > 0 ? <Items list={list} ctx={ctx} everyQty={everyQty} /> : null;
-}
-
-function windowsOf(hours: string): [number, number][] {
-  return [
-    ...hours.matchAll(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/g),
-  ].map((match) => [
-    Number(match[1]) + Number(match[2]) / 60,
-    Number(match[3]) + Number(match[4]) / 60,
-  ]);
 }
 
 const ROUTINE_COLUMNS = ["activity", "hours", "likes", "avoids", "early", "close"];
@@ -669,7 +665,7 @@ function NeighborRequests({ mention, ctx }: { mention: DataMention; ctx: DataPar
     mention.rows,
     (row) => `${text(row, "request", locale)}|${text(row, "details", locale)}`,
   ).map(([, rows]) => rows[0]);
-  return (
+  const table = (
     <PartTable
       columns={["request", "details", "category"].map((key) => ({
         label: label(columns, key, locale),
@@ -680,10 +676,15 @@ function NeighborRequests({ mention, ctx }: { mention: DataMention; ctx: DataPar
           .map((name) => ctx.named?.(name))
           .find(Boolean);
         const details = text(row, "details", locale);
+        const href = ctx.request?.hrefOf(row);
         return [
           request,
           wanted ? (
             <Items list={[{ name: wanted.name, ref: wanted.id }]} ctx={ctx} />
+          ) : href ? (
+            <a href={href} className="link tap">
+              {details}
+            </a>
           ) : details === request ? null : (
             details
           ),
@@ -691,6 +692,12 @@ function NeighborRequests({ mention, ctx }: { mention: DataMention; ctx: DataPar
         ];
       })}
     />
+  );
+  return (
+    <>
+      {table}
+      {ctx.request?.body}
+    </>
   );
 }
 
@@ -945,6 +952,8 @@ const LAYOUTS: Record<
   "traffic-quiz/prizes": TrafficPrizes,
 };
 
+const GROUP_TOTALS: Readonly<Record<string, string>> = { "catching/fish": "count" };
+
 function filledColumns(mention: DataMention, ctx: DataPartContext, rows: Row[]): DataColumn[] {
   const { locale, entity } = ctx;
   const filled = (row: Row, column: DataColumn) =>
@@ -955,12 +964,22 @@ function filledColumns(mention: DataMention, ctx: DataPartContext, rows: Row[]):
         : text(row, column.key, locale) !== "";
   const english = "eng" as Locale;
   const ownName = (entity.name.eng ?? "").trim().toLowerCase();
+  const onlyNamesItself = ([item, ...others]: DataItem[]) =>
+    item !== undefined &&
+    others.length === 0 &&
+    !item.ref &&
+    (item.qty ?? 1) === 1 &&
+    ownName !== "" &&
+    (item.name.eng ?? "").trim().toLowerCase() === ownName;
+  const groupTotal = GROUP_TOTALS[`${mention.key}/${mention.section.id}`];
   return mention.section.columns.filter(
     (column) =>
+      column.key !== groupTotal &&
       rows.some((row) => filled(row, column)) &&
       !mention.rows.every((row) =>
         items(row, column.key).some((item) => item.ref === entity.id),
       ) &&
+      !mention.rows.every((row) => onlyNamesItself(items(row, column.key))) &&
       !(
         column.type === "text" &&
         ownName !== "" &&
@@ -1014,6 +1033,16 @@ function layoutFor(mention: DataMention, entity: Entity) {
   return specificLayout(mention, entity) ?? (isOneRow(mention, entity) ? OneRow : RuledList);
 }
 
+export function hasFacts(mention: DataMention, ctx: DataPartContext, omit?: ReadonlySet<string>): boolean {
+  if (mention.key === FLOWER_BREEDING_TABLE) {
+    return mention.rows.some((row) =>
+      FLOWER_COLUMNS.some((key) => items(row, key).some((item) => item.ref === ctx.entity.id)),
+    );
+  }
+  const rows = layoutFor(mention, ctx.entity) === OneRow ? mention.rows.slice(0, 1) : mention.rows;
+  return filledColumns(mention, ctx, rows).some((column) => !omit?.has(column.key));
+}
+
 function truncated(mention: DataMention, entity: Entity): boolean {
   const layout = layoutFor(mention, entity);
   if (layout === RuledList) return !isRetiredTable(mention.key) && mention.rows.length > LIST_ROWS;
@@ -1053,6 +1082,7 @@ export function DataParts({
   if (mentions.some((mention) => mention.key === FLOWER_BREEDING_TABLE)) {
     return <FlowerBreedingBlock entity={ctx.entity} locale={ctx.locale} />;
   }
+  if (flowerDye(mentions, ctx.locale)) return <FlowerDyeBlock entity={ctx.entity} mentions={mentions} locale={ctx.locale} />;
   const tables = [...new Map(mentions.map((mention) => [mention.key, mention])).values()];
   const cut = tables.filter((table) =>
     mentions.some((mention) => mention.key === table.key && truncated(mention, ctx.entity)),

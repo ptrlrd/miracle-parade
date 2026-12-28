@@ -49,6 +49,7 @@ describe("forwarding old fragments", () => {
     expect(run("/shops", "#glenn-offers").to).toBe("/shops/glenns-goods#glenn-offers");
     expect(run("/shops", "#something-else").to).toBeNull();
     expect(run("/shops", "").to).toBeNull();
+    for (const hash of ["#%E0%A4%A", "#%", "#glenn-offers%"]) expect(run("/shops", hash).to).toBeNull();
     expect(run("/shops", "#glenn-offers", ["glenn-offers"]).to).toBeNull();
   });
 

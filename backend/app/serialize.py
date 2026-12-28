@@ -11,10 +11,13 @@ from app.kinds import (
     is_community_key,
     slugify,
 )
+from app.markers import islet_map_payload
 from app.models import Entity, Revision, User
 from app.services.pool_dates import dated, load_schedule
+from app.services.table_paths import with_current_links
 
 _DROP = object()
+LINKED_FIELDS = ("extra", "notes")
 
 
 def public_condition(entity: Any = Entity) -> Any:
@@ -88,7 +91,11 @@ def field_object(entity: Entity, name: str) -> dict[str, Any]:
 
 
 def entity_payload(
-    entity: Entity, public_keys: set[str] | None, only: frozenset[str] | None = None
+    entity: Entity,
+    public_keys: set[str] | None,
+    only: frozenset[str] | None = None,
+    *,
+    show_held: bool = False,
 ) -> dict[str, Any]:
     out: dict[str, Any] = {
         "id": entity.key,
@@ -128,6 +135,8 @@ def entity_payload(
             out[name] = value
     if entity.kind == COMMUNITY_PAGE:
         out["sectionSlug"] = slugify(out.get("section") or "")
+    if entity.kind == "islet" and only is None:
+        out = islet_map_payload(out, entity.markers or {}, show_held)
     return out
 
 
@@ -160,6 +169,10 @@ def public_payloads(session: Session, entities: list[Entity]) -> list[dict[str, 
     payloads = [
         {**entity_payload(entity, keys), **written.get(entity.id, {})} for entity in entities
     ]
+    for payload in payloads:
+        for name in LINKED_FIELDS:
+            if name in payload:
+                payload[name] = with_current_links(payload[name])
     return [
         dated(payload, schedule.get(payload["id"])) if payload["kind"] == "banner" else payload
         for payload in payloads

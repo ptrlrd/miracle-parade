@@ -142,6 +142,9 @@ while `MP_HOYOLAB_ENABLED` is false.
 | `MP_HOYOLAB_PUBLIC_KEY` | API and worker | seals the sign-in cookies |
 | `MP_HOYOLAB_PRIVATE_KEYS` | worker only | opens them; several during a rotation, separated by commas |
 | `MP_HOYOLAB_REQUESTS_PER_DAY` | API and worker | requests a day for everyone together, default 20000 |
+| `MP_HOYOLAB_REQUEST_GAP_MIN_SECONDS` | API and worker | the shortest wait between two requests, default 4, from 1 to 3600 |
+| `MP_HOYOLAB_REQUEST_GAP_MAX_SECONDS` | API and worker | the longest wait, default 9, not below the shortest, at most 3600 |
+| `MP_HOYOLAB_CHECKIN_SKIP_STATUS` | API and worker | take a clear answer to the check-in itself as the result instead of reading the status after it, default false |
 | `MP_HOYOLAB_CHECKIN_SHARE` | API and worker | the part of them that only check-ins may use, default 0.5 |
 | `MP_HOYOLAB_VERIFY_SHARE` | API and worker | the part that only checks of new links may use, default 0.05 |
 | `MP_HOYOLAB_CAPTCHA_ACCOUNTS` | worker | stopped accounts within an hour that pause everyone, default 3 |
@@ -170,8 +173,8 @@ production it is the `hoyolab-worker` service, which asks
 `python -m app.cli hoyolab-enabled` once and only cleans up while the feature
 is off. It does not report to Sentry. Only one copy works at a time; a second one waits.
 
-- One request at a time for everyone, 4 to 9 seconds apart, and 20 to 40
-  seconds between two codes on one account.
+- One request at a time for everyone, 4 to 9 seconds apart unless the two gap
+  settings say otherwise, and 20 to 40 seconds between two codes on one account.
 - A day starts at midnight UTC+8. Automatic check-ins spread over 14 hours,
   starting half an hour later, and an account keeps its place in that line.
 - Per person and day: 40 requests, 10 automatic codes, 3 requests by hand, 5
@@ -193,9 +196,21 @@ is off. It does not report to Sentry. Only one copy works at a time; a second on
   it is.
 - A check-in is two requests: sign, then read the status to confirm. When the
   account already had a try that day, the status is read before signing again.
+- With `MP_HOYOLAB_CHECKIN_SKIP_STATUS` the first try of the day is one request.
+  The answer to signing says by itself that the day was already signed (-5003)
+  or that it is signed now (0, with a risk code and a success field that are
+  both 0). An answer of 0 without those two is not clear, so the status is still
+  read after it. When the limits leave no request for that, the check-in counts
+  as put off, not as done. Later tries that day stay as above. What this gives up: a day
+  that HoYoLAB calls signed when it is not goes unnoticed. To see whether it
+  saves anything, compare `hoyolab_worker.checkin_calls_today` with the
+  check-ins done that day: close to one each means the answers are clear.
 - The spacing is the real ceiling, not the total: with 4 to 9 seconds between
   requests and about a second per answer, a day has room for about 11,500
-  requests, or 5,600 check-ins and nothing else.
+  requests, or 5,600 check-ins and nothing else. Shorter gaps and the setting
+  above raise that until `MP_HOYOLAB_REQUESTS_PER_DAY` is the ceiling, which
+  then has to go up too. Go in steps and watch for pauses: how fast HoYoLAB lets
+  one address go is not known.
 - Jobs run in this order: checks of new links, check-ins by hand, automatic
   check-ins more than half an hour late, codes by hand, other automatic
   check-ins, automatic codes. Codes also leave enough of the daily total for

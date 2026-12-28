@@ -1,7 +1,7 @@
 import type { MarkGlyphName } from "@/app/components/ui";
 import type { ArtSource } from "@/lib/placeholder-art";
 import type { RouteSegment } from "@/lib/entity-links";
-import type { EntityKind, HourRange, Season, Weather } from "@/types/game-data";
+import type { EntityKind, HourRange, ScenePicture, Season, Weather } from "@/types/game-data";
 
 export interface BrowseLink {
   label: string;
@@ -46,6 +46,8 @@ export interface BrowseCard {
   catalogNo: number;
   rarity?: number | null;
   tab?: string;
+  scene?: ScenePicture;
+  pieceIds?: string[];
   fields: Record<string, BrowseValue>;
 }
 
@@ -114,6 +116,7 @@ export interface PlateLine {
   left: string[];
   right?: string;
   draw?: MarkGlyphName;
+  wrap?: boolean;
 }
 
 export interface BrowseConfig {
@@ -124,8 +127,9 @@ export interface BrowseConfig {
   primary: string[];
   sorts: BrowseSort[];
   labels: Record<string, string>;
-  layout: "plates" | "line";
+  layout: "plates" | "line" | "scenes";
   plate: PlateLine[];
+  namedFields?: string[];
   preview: { tags: string[]; facts: string[] };
   columns: BrowseColumn[];
   stops?: string[];

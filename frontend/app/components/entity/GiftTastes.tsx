@@ -15,6 +15,7 @@ export interface GiftTasteLabels {
 }
 
 export interface LovedGift extends TasteItem {
+  note?: string;
   preview?: ReactNode;
 }
 
@@ -80,23 +81,27 @@ function Tile({ gift }: { gift: LovedGift }) {
   return gift.preview ? <HoverCard card={gift.preview}>{link}</HoverCard> : link;
 }
 
-function ItemRows({ items }: { items: readonly LovedGift[] }) {
+function ItemRows({ items, wide = false }: { items: readonly LovedGift[]; wide?: boolean }) {
   return (
-    <ul className="mt-2 divide-y divide-line-strong/40">
+    <ul className={cn("mt-2", wide ? "grid gap-x-8 md:grid-cols-2" : "divide-y divide-line-strong/40")}>
       {items.map((gift) => {
         const link = (
           <Link
             href={gift.href}
-            aria-label={gift.name}
-            className="flex min-h-12 items-center gap-3 py-1 text-small leading-tight font-bold text-ink hover:text-section-text"
+            className="flex h-full min-h-12 items-center gap-3 py-1 text-small leading-tight font-bold text-ink hover:text-section-text"
           >
             <IconTile entity={gift.art} size="sm" className="size-10! shrink-0" />
-            <span aria-hidden className="min-w-0 [overflow-wrap:anywhere]">
-              {gift.name}
+            <span className="min-w-0 [overflow-wrap:anywhere]">
+              <span className="block">{gift.name}</span>
+              {gift.note && <span className="mt-0.5 block text-micro font-normal text-muted">{gift.note}</span>}
             </span>
           </Link>
         );
-        return <li key={gift.key}>{gift.preview ? <HoverCard card={gift.preview}>{link}</HoverCard> : link}</li>;
+        return (
+          <li key={gift.key} className={cn("min-w-0", wide && "border-b border-line-strong/40")}>
+            {gift.preview ? <HoverCard card={gift.preview}>{link}</HoverCard> : link}
+          </li>
+        );
       })}
     </ul>
   );
@@ -153,17 +158,19 @@ function BoxGroup({
   count,
   kind,
   level: Heading,
+  className,
   children,
 }: {
   title: string;
   count: number;
   kind: keyof typeof GROUP_ICON;
   level: BoxLevel;
+  className?: string;
   children: ReactNode;
 }) {
   const Icon = GROUP_ICON[kind];
   return (
-    <section>
+    <section className={cn("min-w-0", className)}>
       <Heading className="infobox-sub flex items-center gap-2 text-lead!">
         <Icon aria-hidden className="size-5 flex-none text-section-text" strokeWidth={2.2} />
         {title}
@@ -180,19 +187,21 @@ export function GiftTastesBox({
   dislikes,
   labels,
   level = "h3",
+  wide = false,
 }: {
   loves: readonly LovedGift[];
   likes: TasteGroup;
   dislikes: TasteGroup;
   labels: GiftTasteLabels;
   level?: BoxLevel;
+  wide?: boolean;
 }) {
   const size = (group: TasteGroup) => group.items.length + group.tags.length;
   return (
-    <div>
+    <div className={wide ? "grid gap-x-8 gap-y-6 md:grid-cols-2 [&_.infobox-sub]:mt-0" : undefined}>
       {loves.length > 0 && (
-        <BoxGroup level={level} kind="loves" title={labels.loves} count={loves.length}>
-          <ItemRows items={loves} />
+        <BoxGroup level={level} kind="loves" title={labels.loves} count={loves.length} className={wide ? "md:col-span-2" : undefined}>
+          <ItemRows items={loves} wide={wide} />
         </BoxGroup>
       )}
       {size(likes) > 0 && (

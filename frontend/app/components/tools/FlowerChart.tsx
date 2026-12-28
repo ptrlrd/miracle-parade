@@ -1,15 +1,13 @@
 "use client";
 
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { flowLayout } from "@/lib/flower-chart";
+import { CHART_ANCHOR, chartAnchor, flowLayout } from "@/lib/flower-chart";
+import { hashOf } from "@/lib/hash";
 import { FlowerPicture } from "./FlowerPicture";
 import type { FlowerSpeciesView, FlowerView } from "./FlowerBreeder";
-
-export function chartAnchor(key: string): string {
-  return `flower-chart-${key.replace(/\W+/g, "-")}`;
-}
 
 const HEAD = "bg-panel p-3 text-start font-display text-fine font-extrabold sm:sticky sm:top-16 sm:z-[1]";
 const CELL = "block px-3 pb-3 align-top sm:table-cell sm:p-4";
@@ -62,6 +60,10 @@ function Card({
 
 export function FlowerChart({ species }: { species: FlowerSpeciesView[] }) {
   const t = useTranslations("flowers");
+  useEffect(() => {
+    const id = hashOf(window.location.hash);
+    if (id.startsWith(CHART_ANCHOR)) document.getElementById(id)?.scrollIntoView();
+  }, []);
   const stepLabel = (number: number) => t("step", { number });
   const layouts = species.map((entry) => ({ entry, layout: flowLayout(entry.colors, entry.pairs) }));
   const steps = Math.max(0, ...layouts.map(({ layout }) => layout.steps.length));
@@ -87,14 +89,14 @@ export function FlowerChart({ species }: { species: FlowerSpeciesView[] }) {
       </nav>
       <div className="rounded-ctl border border-line-strong bg-paper">
         <table className="block w-full border-collapse sm:table sm:table-fixed">
-          <caption className="sr-only">{t("chartCaption")}</caption>
+          <caption className="sr-only">{t("chartSummary")}</caption>
           <thead className="sr-only sm:not-sr-only sm:table-header-group">
             <tr className="sm:table-row">
               <th scope="col" className={cn(HEAD, "sm:w-52")}>
                 {t("flowerColumn")}
               </th>
               <th scope="col" className={HEAD}>
-                {t("seedColumn")}
+                {t("fromSeed")}
               </th>
               {numbers.map((number) => (
                 <th key={number} scope="col" className={HEAD}>
@@ -125,7 +127,7 @@ export function FlowerChart({ species }: { species: FlowerSpeciesView[] }) {
                     </span>
                   </th>
                   <td className={CELL}>
-                    <span className={LABEL}>{t("seedColumn")}</span>
+                    <span className={LABEL}>{t("fromSeed")}</span>
                     <ul className="flex flex-wrap gap-2">
                       {layout.base.map(({ color, quiet }) => (
                         <li

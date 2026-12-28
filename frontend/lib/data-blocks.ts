@@ -96,10 +96,10 @@ export function leadWith(
   };
 }
 
-export function linkNamed(
-  section: LoadedSection,
+export function linkNamed<T extends Pick<LoadedSection, "columns" | "rows" | "source">>(
+  section: T,
   named: (englishName: string) => Entity | undefined,
-): LoadedSection {
+): T {
   const rows = section.rows.map((row, at) =>
     row.map((cell, column) => {
       if (!Array.isArray(cell)) return cell;

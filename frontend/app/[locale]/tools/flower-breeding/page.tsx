@@ -7,7 +7,8 @@ import {
 import { FlowerChart } from "@/app/components/tools/FlowerChart";
 import { HairDyeSection } from "@/app/components/tools/HairDyeSection";
 import { JumpRow, LeafHeading, Markdown } from "@/app/components/ui";
-import type { Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
+import { hasOwnValue, ownMessages } from "@/i18n/messages";
 import { Link } from "@/i18n/navigation";
 import { getGuide, resolveRefs } from "@/lib/api";
 import { backendUrl } from "@/lib/backend";
@@ -15,9 +16,11 @@ import { getDataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { hasBreedingPairs, readFlowerBreeding } from "@/lib/flower-breeding";
 import { localize } from "@/lib/localize";
+import { SEED_SENTENCE, seedKind, seedSource, soldNames } from "@/lib/seed-source";
+import { SHOP_TABLE } from "@/lib/shop-listing";
 import { faqPageData } from "@/lib/markdown";
 import { jsonLd, pageMetadata } from "@/lib/seo";
-import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef } from "@/types/game-data";
+import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef, type Localized } from "@/types/game-data";
 import { PageData } from "@/app/components/server/PageData";
 import { SharePage } from "@/app/components/share/SharePage";
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
@@ -58,12 +61,13 @@ function shortName(name: string, species: string): string {
 }
 
 async function FlowerBreedingPage() {
-  const [locale, t, table, hairDye, cheatSheet] = await Promise.all([
+  const [locale, t, table, hairDye, cheatSheet, shops] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
     backendUrl() ? getDataTable("flower-breeding") : null,
     backendUrl() ? getDataTable("hair-dye").catch(() => null) : null,
     getGuide(CHEAT_SHEET_SLUG).catch(() => null),
+    backendUrl() ? getDataTable(SHOP_TABLE).catch(() => null) : null,
   ]);
   const dyeFlowers = await entitiesFor(
     (hairDye?.sections.find((section) => section.id === "flowers")?.rows ?? []).flatMap((row) =>
@@ -76,6 +80,13 @@ async function FlowerBreedingPage() {
     book.flatMap((species) => species.colors.flatMap((color) => color.item.ref ?? [])),
   );
 
+  const sold = soldNames(shops);
+  const own = await ownMessages(locale);
+  const seedView = (speciesKey: string, seedName: string | undefined, name: Localized) => {
+    const source = seedSource(speciesKey, seedName, sold);
+    const translated = locale === DEFAULT_LOCALE || hasOwnValue(own, `flowers.${SEED_SENTENCE[seedKind(source)]}`);
+    return { source, spoken: localize(name, translated ? locale : DEFAULT_LOCALE) };
+  };
   const species: FlowerSpeciesView[] = book.map((entry) => {
     const speciesName = localize(entry.name, locale);
     return {
@@ -91,6 +102,7 @@ async function FlowerBreedingPage() {
           short: shortName(name, speciesName),
           tier: localize(color.tier, locale),
           seed: color.seed,
+          ...(color.seed ? seedView(entry.key, color.seedName, entity?.name ?? color.item.name) : {}),
           ...(entity?.icon ? { icon: entity.icon } : {}),
           ...(entity ? { href: entityHref(entity) } : {}),
         };
@@ -142,7 +154,7 @@ async function FlowerBreedingPage() {
               title={t("flowers.chartsTitle")}
               variant="article"
             />
-            <p className="mt-2 max-w-measure text-small">{t("flowers.chartsLead")}</p>
+            <p className="mt-2 max-w-measure text-small">{t("flowers.chartsIntro")}</p>
             <div className="mt-5">
               <FlowerChart species={species} />
             </div>

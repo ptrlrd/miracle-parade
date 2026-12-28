@@ -20,6 +20,7 @@ from app.models import (
     User,
 )
 from app.services import (
+    hoyolab_budget,
     hoyolab_cleanup,
     hoyolab_client,
     hoyolab_links,
@@ -40,6 +41,7 @@ from tests.hoyolab_server import (
     SIGN,
     STATUS,
     FakeHoyolab,
+    already_signed,
     answer,
     status,
 )
@@ -275,6 +277,82 @@ def test_already_checked_in_counts_as_done(world):
     world.drain()
     assert world.job(again).result == "already_done"
     assert world.server.paths() == [SIGN]
+
+
+def test_without_the_status_a_checkin_is_one_request_with_the_same_result(world):
+    allow(world, checkin_skip_status=True)
+    fresh, signed = (
+        world.add(name, auto_checkin=True, next_checkin_at=START, notify="all", checkin_unknowns=2)
+        for name in ("fresh", "signed")
+    )
+    world.server.reply(SIGN, answer(NO_RISK), already_signed())
+    world.run_for(HOUR)
+    assert world.server.paths() == [SIGN, SIGN]
+    assert sorted(world.results()) == ["already_done", "ok"]
+    assert world.notices() == [("checkin_result", None)] * 2
+    for user in (fresh, signed):
+        link = world.link(user)
+        assert (link.last_checkin_day, link.checkin_unknowns) == (TODAY, 0)
+        assert hoyolab_schedule.day_of(link.next_checkin_at) == TODAY + DAY
+        assert world.usage(user).calls_today == 1
+    row = world.db.get(HoyolabWorker, 1, populate_existing=True)
+    assert (row.calls_today, row.checkin_calls_today) == (2, 2)
+
+
+def test_without_the_status_a_second_try_still_reads_it_first(world):
+    allow(world, checkin_skip_status=True)
+    user = world.add(auto_checkin=True, next_checkin_at=START)
+    world.server.reply(SIGN, "drop", answer(NO_RISK))
+    world.server.reply(STATUS, status(False), status(True))
+    world.run_for(2 * HOUR)
+    assert world.server.paths() == [SIGN, STATUS, SIGN, STATUS]
+    assert world.link(user).last_checkin_day == TODAY
+
+
+def test_without_the_status_an_unclear_claim_is_confirmed_while_there_is_room(world):
+    allow(world, checkin_skip_status=True, requests_per_day=3, verify_share=0.0)
+    for name in ("first", "second"):
+        world.ask(world.add(name))
+    world.server.reply(SIGN, answer({}), answer(NO_RISK))
+    world.server.reply(STATUS, status(True))
+    world.drain()
+    assert world.server.paths() == [SIGN, STATUS, SIGN]
+    assert world.results() == ["ok", "ok"]
+
+
+@pytest.mark.parametrize(("total", "for_links"), [(1, 0.0), (2, 0.5)])
+def test_an_unclear_claim_without_room_to_confirm_it_is_not_done(world, total, for_links):
+    allow(world, checkin_skip_status=True, requests_per_day=total, verify_share=for_links)
+    user = world.add(auto_checkin=True, next_checkin_at=START)
+    world.server.reply(SIGN, answer({}), already_signed())
+    world.run_for(HOUR)
+    assert world.server.paths() == [SIGN]
+    link = world.link(user)
+    assert (link.last_checkin_day, link.checkin_skipped_day) == (None, TODAY)
+    assert world.results() == ["shared_limit"]
+    assert world.notices() == [("checkin_skipped", None)]
+    world.run_for(24 * HOUR)
+    assert world.server.paths() == [SIGN, SIGN]
+    assert world.link(user).last_checkin_day == TODAY + DAY
+
+
+@pytest.mark.parametrize(
+    ("claim", "result", "last_day"), [(NO_RISK, "ok", TODAY), ({}, "daily_limit", None)]
+)
+@pytest.mark.parametrize("by_hand", [False, True])
+def test_the_last_request_of_an_account_only_counts_with_a_clear_answer(
+    world, by_hand, claim, result, last_day
+):
+    allow(world, checkin_skip_status=True)
+    user = world.add(auto_checkin=not by_hand, next_checkin_at=START)
+    world.spend(user, calls_today=39)
+    if by_hand:
+        world.ask(user)
+    world.server.reply(SIGN, answer(claim))
+    world.run_for(HOUR)
+    assert world.server.paths() == [SIGN]
+    assert world.results() == [result]
+    assert world.link(user).last_checkin_day == last_day
 
 
 def test_an_already_claimed_code_counts_as_done(world):
@@ -608,12 +686,14 @@ def the_pause(world):
     return row.paused_until and row.paused_until - world.clock.now()
 
 
+@pytest.mark.parametrize("skip_status", [False, True])
 @pytest.mark.parametrize(
     ("accounts", "tried", "pauses"), [(3, 20, True), (3, 30, True), (3, 31, False), (2, 4, False)]
 )
 def test_captchas_pause_everyone_only_when_they_are_many_and_a_tenth(
-    world, accounts, tried, pauses
+    world, accounts, tried, pauses, skip_status
 ):
+    allow(world, checkin_skip_status=skip_status)
     troubled(world, accounts, tried)
     assert (the_pause(world) is not None) is pauses
     assert len(world.alerts) == int(pauses)
@@ -852,16 +932,18 @@ def test_trouble_is_remembered_over_a_restart(world):
     assert the_pause(world) is not None
 
 
-def test_requests_are_four_to_nine_seconds_apart(world):
+@pytest.mark.parametrize("gap", [(4, 9), (2, 5)])
+def test_requests_are_as_far_apart_as_the_setting_says(world, gap):
+    allow(world, request_gap_min_seconds=gap[0], request_gap_max_seconds=gap[1])
     for number in range(6):
         world.ask(world.add(f"player{number}"))
     signs_in(world.server, 6)
     world.drain()
-    gaps = [gap.total_seconds() for gap in world.gaps()]
+    gaps = [each.total_seconds() for each in world.gaps()]
     assert len(world.times) == 12
-    assert world.times[0] - START >= timedelta(seconds=4)
-    assert all(4 <= gap <= 9 for gap in gaps)
-    assert len({round(gap, 3) for gap in gaps}) > 5
+    assert world.times[0] - START >= timedelta(seconds=gap[0])
+    assert all(gap[0] <= each <= gap[1] for each in gaps)
+    assert len({round(each, 3) for each in gaps}) > 5
 
 
 def test_codes_on_one_account_are_twenty_to_forty_seconds_apart(world):
@@ -1009,6 +1091,38 @@ def test_codes_leave_enough_for_every_checkin_of_the_day(world):
     assert {world.link(user).last_checkin_day for user in late} == {TODAY}
 
 
+@pytest.mark.parametrize(("skip_status", "codes"), [(False, 2), (True, 8)])
+def test_codes_keep_only_as_many_requests_free_as_checkins_need(world, skip_status, codes):
+    allow(world, requests_per_day=14, checkin_share=0.0, verify_share=0.0)
+    allow(world, checkin_skip_status=skip_status)
+    for number in range(6):
+        world.add(f"player{number}", auto_checkin=True, next_checkin_at=START + 3 * HOUR)
+    world.add("codes", auto_redeem=True)
+    world.codes(*[official(f"CODE{number:02}") for number in range(10)])
+    world.server.reply(REDEEM, *[answer({"msg": "ok"})] * 10)
+    world.run_for(2 * HOUR)
+    assert world.server.paths().count(REDEEM) == codes
+
+
+@pytest.mark.parametrize(("skip_status", "codes"), [(False, 2), (True, 4)])
+def test_a_tight_day_is_used_up_without_skipping_a_checkin(world, skip_status, codes):
+    allow(world, requests_per_day=6, checkin_share=0.0, verify_share=0.0)
+    allow(world, checkin_skip_status=skip_status)
+    late = [
+        world.add(f"player{number}", auto_checkin=True, next_checkin_at=START + 3 * HOUR)
+        for number in range(2)
+    ]
+    world.add("codes", auto_redeem=True)
+    world.codes(*[official(f"CODE{number:02}") for number in range(10)])
+    world.server.reply(REDEEM, *[answer({"msg": "ok"})] * 10)
+    signs_in(world.server, 2)
+    world.run_for(6 * HOUR)
+    assert world.server.paths().count(REDEEM) == codes
+    assert len(world.server.seen) == 6
+    assert {world.link(user).last_checkin_day for user in late} == {TODAY}
+    assert world.notices() == []
+
+
 def test_checkins_have_a_share_that_codes_never_touch(world):
     allow(world, requests_per_day=20, checkin_share=0.5, verify_share=0.1)
     world.add(auto_redeem=True)
@@ -1112,6 +1226,25 @@ def test_time_left_counts_as_much_as_the_total(world):
     world.drain()
     assert world.notices() == [("checkin_skipped", None)] * 4
     assert world.results().count("ok") == 4
+
+
+@pytest.mark.parametrize(
+    ("gap", "skip_status", "places"),
+    [
+        ((4, 9), False, 240),
+        ((4, 9), True, 480),
+        ((3, 6), False, 327),
+        ((3, 6), True, 654),
+        ((2, 5), False, 400),
+        ((2, 5), True, 800),
+    ],
+)
+def test_the_hours_left_hold_as_many_checkins_as_the_settings_allow(
+    world, gap, skip_status, places
+):
+    allow(world, request_gap_min_seconds=gap[0], request_gap_max_seconds=gap[1])
+    allow(world, checkin_skip_status=skip_status)
+    assert hoyolab_budget.today(world.db, START).checkins_before(HOUR) == places
 
 
 @pytest.mark.parametrize("relink", [False, True])

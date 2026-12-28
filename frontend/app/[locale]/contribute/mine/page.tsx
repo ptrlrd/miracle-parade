@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { withMessages } from "@/app/components/shell/withMessages";
 import { MyEdits } from "@/app/components/contribute/Revisions";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -8,10 +9,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title"), robots: { index: false, follow: false } };
 }
 
-export default function Page() {
+function Page() {
   return (
     <Suspense>
       <MyEdits />
     </Suspense>
   );
 }
+
+export default withMessages(["isletMap"], Page);

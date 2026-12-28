@@ -37,6 +37,14 @@ def classed(key, name, price, classes, grade=None, dishes=("recipe.popcorn",)):
     return entity(key, name, game)
 
 
+def bounds(dish):
+    return {key: dish["sellPriceRange"][key] for key in ("min", "max", "complete")}
+
+
+def picks(dish, end):
+    return [(pick["entry"]["slug"], pick["qty"]) for pick in dish["sellPriceRange"][end]]
+
+
 def seed(db):
     popcorn = {
         "extra": [
@@ -207,12 +215,12 @@ def test_a_dish_carries_its_slots_facts_and_relations(anon, db, seeded):
         assert dish["cookware"] == {"eng": "Oven", "jpn": "オーブン"}
         assert dish["source"] == {"type": "chef", "chefLevel": 5}
         assert (dish["sellPrice"], dish["sellPriceBonus"], dish["topSellPrice"]) == (None, 20, None)
-        assert dish["sellPriceRange"] == {"min": 67, "max": None, "complete": False}
+        assert bounds(dish) == {"min": 67, "max": None, "complete": False}
 
     bun = anon.get("/v1/recipe/bun").json()["dish"]
     assert bun["source"]["type"] == "neighbor" and bun["source"]["neighbor"]["slug"] == "manna"
     assert (bun["sellPrice"], bun["sellPriceBonus"], bun["topSellPrice"]) == (None, 20, None)
-    assert bun["sellPriceRange"] == {"min": 2, "max": None, "complete": False}
+    assert bounds(bun) == {"min": 2, "max": None, "complete": False}
     assert "cookware" not in bun and bun["lovedBy"] == []
     assert bun["slots"][1]["options"][0]["expandable"] is False
 
@@ -228,7 +236,7 @@ def test_only_dishes_carry_dish_details(anon, db, seeded):
     assert all("dish" not in each for each in anon.get("/v1/recipe").json())
     soup = anon.get("/v1/recipe/soup").json()["dish"]
     assert "source" not in soup and soup["sellPrice"] is None and soup["related"] == []
-    assert soup["sellPriceRange"] == {"min": None, "max": None, "complete": False}
+    assert bounds(soup) == {"min": None, "max": None, "complete": False}
 
 
 def test_wide_classes_fill_their_slots_with_exact_quality(anon, db, seeded):
@@ -271,7 +279,7 @@ def test_wide_classes_fill_their_slots_with_exact_quality(anon, db, seeded):
     assert [fit["slug"] for fit in option["fits"]] == ["plump-tomato"]
     assert fruit["options"][0]["partial"] is False and fruit["options"][0]["count"] == 1
     assert fish["options"][0]["partial"] is False
-    assert anon.get("/v1/recipe/soba").json()["dish"]["sellPriceRange"] == {
+    assert bounds(anon.get("/v1/recipe/soba").json()["dish"]) == {
         "min": 61,
         "max": 61,
         "complete": True,
@@ -428,8 +436,71 @@ def _tea(db):
 def test_a_dish_sells_for_the_sum_of_its_ingredients(anon, db, seeded):
     _tea(db)
     dish = anon.get("/v1/recipe/tea").json()["dish"]
-    assert dish["sellPriceRange"] == {"min": 12, "max": 27, "complete": True}
+    assert bounds(dish) == {"min": 12, "max": 27, "complete": True}
     assert (dish["sellPrice"], dish["topSellPrice"], dish["sellPriceBonus"]) == (None, None, 20)
+
+
+def test_the_price_range_names_the_ingredient_that_gives_each_end(anon, db, seeded):
+    _tea(db)
+    dish = anon.get("/v1/recipe/tea").json()["dish"]
+    assert picks(dish, "cheapest") == [("cherry", 1), ("daisy", 2)]
+    assert picks(dish, "dearest") == [("plum", 1), ("lily", 2)]
+    for end, total in (("cheapest", "min"), ("dearest", "max")):
+        chosen = dish["sellPriceRange"][end]
+        assert dish["sellPriceRange"][total] == sum(
+            pick["entry"]["sellPrice"] * pick["qty"] for pick in chosen
+        )
+
+
+def test_ingredients_of_the_same_price_are_picked_by_the_lowest_catalog_number(anon, db, seeded):
+    def flower(key, name, price, number):
+        found = classed(key, name, price, ["Flower"], dishes=("recipe.tea",))
+        return {**found, "catalogNo": number}
+
+    _tea(db)
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                flower("forage.aster", "Aster", 2, 40),
+                flower("forage.violet", "Violet", 2, 20),
+                flower("forage.zinnia", "Zinnia", 9, 30),
+                flower("forage.dahlia", "Dahlia", 9, 50),
+            ],
+        },
+    )
+    db.commit()
+    dish = anon.get("/v1/recipe/tea").json()["dish"]
+    assert picks(dish, "cheapest")[1] == ("violet", 2)
+    assert picks(dish, "dearest")[1] == ("zinnia", 2)
+
+
+def test_a_range_says_when_a_stunted_or_dreamcrown_crop_falls_outside_it(anon, db, seeded):
+    _tea(db)
+    left_out = anon.get("/v1/recipe/tea").json()["dish"]["sellPriceRange"]["leavesOut"]
+    assert left_out == {"cheaper": False, "dearer": False}
+
+    def cherry(key, name, price, grade=None):
+        return classed(key, name, price, ["Red Fruit"], grade, dishes=("recipe.tea",))
+
+    import_data(db, {"format": 1, "entities": [cherry("crop.stunted", "Stunted Cherry", 1)]})
+    db.commit()
+    dish = anon.get("/v1/recipe/tea").json()["dish"]
+    assert dish["sellPriceRange"]["leavesOut"] == {"cheaper": True, "dearer": False}
+    assert bounds(dish) == {"min": 12, "max": 27, "complete": True}
+
+    import_data(db, {"format": 1, "entities": [cherry("crop.top", "Dreamcrown Cherry", 300, 3)]})
+    db.commit()
+    dish = anon.get("/v1/recipe/tea").json()["dish"]
+    assert dish["sellPriceRange"]["leavesOut"] == {"cheaper": True, "dearer": True}
+
+
+def test_a_range_with_an_open_slot_names_no_ingredients(anon, db, seeded):
+    seed(db)
+    dish = anon.get("/v1/recipe/popcorn").json()["dish"]
+    assert dish["sellPriceRange"]["max"] is None
+    assert picks(dish, "cheapest") == picks(dish, "dearest") == []
 
 
 def test_the_cooking_table_shows_dish_price_ranges(anon, db, seeded):

@@ -3,6 +3,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { mapChanges } from "@/app/components/islet-map/MapChange";
 import { Button } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { editorApi, type EditorEntity, type Me, type Revision } from "@/lib/editor-api";
@@ -127,6 +128,7 @@ function Review() {
           }
           return (
             <RevisionCard
+              own={mapChanges}
               key={revision.id}
               revision={revision}
               actions={
@@ -163,7 +165,7 @@ function Mine() {
       <p className="mb-4 max-w-measure">{t("mine.lead")}</p>
       <ListState data={data} error={error} empty={t("mine.empty")}>
         {data?.map((revision) => (
-          <RevisionCard key={revision.id} revision={revision} />
+          <RevisionCard key={revision.id} revision={revision} own={mapChanges} />
         ))}
       </ListState>
     </>
@@ -226,6 +228,7 @@ function EntryHistory({ entryId, me }: { entryId: string; me: Me }) {
     <ListState data={data} error={error} empty={t("history.empty")}>
       {data?.map((revision) => (
         <RevisionCard
+              own={mapChanges}
           key={revision.id}
           revision={revision}
           showEntry={false}

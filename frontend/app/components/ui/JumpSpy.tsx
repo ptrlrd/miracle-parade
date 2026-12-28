@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { hashOf } from "@/lib/hash";
 
 const BAND_TOP = 100;
 const LINE = 140;
@@ -65,7 +66,7 @@ export function JumpSpy({ ids }: { ids: string[] }) {
     const settle = () => {
       if (settledAt === window.location.href) return;
       settledAt = window.location.href;
-      const id = decodeURIComponent(window.location.hash.slice(1));
+      const id = hashOf(window.location.hash);
       const target = targets.find((element) => element.id === id);
       if (target && !(target instanceof HTMLDetailsElement)) target.scrollIntoView();
     };

@@ -17,4 +17,4 @@ function Page() {
   );
 }
 
-export default withMessages(["detail", "guides"], Page);
+export default withMessages(["detail", "guides", "isletMap"], Page);

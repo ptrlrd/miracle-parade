@@ -1127,7 +1127,8 @@
       "material": "Material",
       "style": "Estilo",
       "kind": "Categoria do jogo",
-      "request": "Pedido de decoração"
+      "request": "Pedido de decoração",
+      "spentAt": "Gasto em"
     },
     "showMore": "Mostrar mais (faltam {count})",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "e mais {count}",
     "searchWiki": "Buscar “{q}” em toda a wiki",
-    "spentAt": "Gasto em: {place}",
     "skinCount": "{count, plural, one {# personalização} other {# personalizações}}",
     "skinOf": "Personalização de {name}",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "oferta por tempo limitado",
     "shopLevelFrom": "a partir do nível {level} da loja",
     "purchaseLimit": "até {limit} por compra",
-    "obtainedFrom": "Obtido de {source}.",
     "craftedWith": "Feito com <recipe></recipe>.",
     "grownFrom": "Cultivado a partir de <seed></seed>",
     "seedRotating": "rotação diária ou oferta limitada",
@@ -2288,7 +2287,6 @@
     "step": "Passo {number}",
     "plus": "mais",
     "gives": "gera",
-    "seedsToBuy": "Sementes para comprar",
     "missingParent": "Ninguém publicou ainda como obter {name} por cruzamento, então este caminho só funciona se você já tiver uma.",
     "parentA": "Primeira flor-mãe",
     "parentB": "Segunda flor-mãe",
@@ -2308,7 +2306,6 @@
     },
     "credit": "Os pares foram reunidos de guias da comunidade.",
     "chartsTitle": "Tabelas de cruzamento",
-    "chartsLead": "Cada flor começa com cores base vendidas como semente. Cruzar duas cores da mesma flor gera uma nova. Leia da esquerda para a direita: cada cartão diz as duas cores que a geram.",
     "jumpLabel": "Ir para uma flor",
     "cheatSheetTitle": "Folha de consulta: layouts de plantio e cruzamentos de três etapas",
     "cheatSheetLink": "Abrir a folha de consulta como guia próprio",
@@ -2330,11 +2327,9 @@
         "a": "Nenhum número oficial foi publicado. Ter um visitante ou um vizinho regando suas flores aumenta a chance de uma cor nova."
       }
     },
-    "seedColumn": "Vendida como semente",
     "unroutedColumn": "Nenhum cruzamento conhecido ainda",
     "noCrosses": "Nenhum cruzamento conhecido ainda.",
-    "flowerColumn": "Flor",
-    "chartCaption": "Tabela de cruzamento de cada flor. Cada linha é uma flor: suas cores base vendidas como semente, depois os cruzamentos por etapa, em que cada cartão diz as duas cores parentais de onde vem."
+    "flowerColumn": "Flor"
   },
   "gifts": {
     "title": "Buscador de presentes",
@@ -5255,7 +5250,6 @@
     "previewUnsaved": "Apenas uma prévia: este é o cartão de exemplo com o seu personagem. Adicione seu nome abaixo e salve para torná-lo seu. Nada é guardado antes de você salvar."
   },
   "flowerPage": {
-    "sold": "Vendida como semente. Compre as sementes e plante-as; não é preciso cruzar.",
     "neverBred": "Nenhum cruzamento registrado para esta cor ainda.",
     "howTitle": "Como conseguir",
     "makesTitle": "O que ela gera com outras cores",
@@ -5315,7 +5309,6 @@
     "jellyTitle": "Pontuação da equipe em cada etapa da Gelatina do Bazar",
     "tablesTitle": "Todas as tabelas",
     "related": "Mais sobre o Desafio de Ritmo",
-    "earnsLink": "O Desafio de Ritmo paga Gelatina do Bazar pela pontuação da equipe",
     "fromDailies": "Desafio de Ritmo: músicas, pontuações de classe e etapas da Gelatina do Bazar"
   },
   "rulesJump": {
@@ -5401,5 +5394,14 @@
     "hint": "Escolha até {max}, na ordem em que quer vê-los no seu cartão.",
     "pickedAs": "{name}, número {position}",
     "saveFailed": "Seus dados foram salvos, mas os hobbies não. Toque em Salvar para tentar de novo."
+  },
+  "isletMap": {
+    "spot": {
+      "star": "Estrela à Deriva Viajante"
+    },
+    "landmark": {
+      "game-piece": "Peça de Jogo",
+      "sentinel": "Poste de Guardião do Bosque Lendário"
+    }
   }
 }

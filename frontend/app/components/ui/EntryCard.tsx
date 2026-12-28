@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { TONE_CLASS, type LeafTone } from "./section";
@@ -17,6 +17,9 @@ export interface EntryCardProps {
   plainHref?: boolean;
   descriptionLines?: number;
   as?: "h2" | "h3";
+  linkProps?: Pick<ComponentProps<"a">, "onPointerEnter" | "onPointerLeave" | "onFocus" | "onBlur"> & {
+    "data-browse-main"?: string;
+  };
   className?: string;
 }
 
@@ -34,6 +37,7 @@ export function EntryCard({
   plainHref = false,
   descriptionLines = 2,
   as: Heading = "h3",
+  linkProps,
   className,
 }: EntryCardProps) {
   return (
@@ -52,7 +56,7 @@ export function EntryCard({
               {title}
             </a>
           ) : (
-            <Link href={href} className="entry-card-link" lang={titleLang}>
+            <Link href={href} {...linkProps} className="entry-card-link" lang={titleLang}>
               {title}
             </Link>
           )}

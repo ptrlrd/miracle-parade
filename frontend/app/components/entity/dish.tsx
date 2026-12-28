@@ -3,13 +3,16 @@ import { getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
 import { IconTile } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
+import type { Voices } from "@/i18n/voices";
 import { Link } from "@/i18n/navigation";
 import { classHref } from "@/lib/creature-class";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
+import { dishFills } from "@/lib/dish-slots";
 import { slotContents } from "@/lib/produce-meat";
 import { DOUGH_ICON } from "@/lib/site";
+import { joinList } from "./sections";
 import type { DishDetails, DishOption, DishSlot, EntryLink } from "@/types/game-data";
 
 function PlainLink({ entry, locale, price }: { entry: EntryLink; locale: Locale; price?: string }) {
@@ -94,6 +97,45 @@ export async function DishIngredients({ dish, locale }: { dish: DishDetails; loc
         </div>
       ))}
     </dl>
+  );
+}
+
+const FILL_LINE = {
+  cheapest: { capped: "dish.cheapestRegular", plain: "dish.cheapestFill" },
+  dearest: { capped: "dish.dearestPlump", plain: "dish.dearestFill" },
+} as const;
+
+export function DishFills({ dish, say }: { dish: DishDetails; say: Voices["say"] }) {
+  const fills = dishFills(dish.sellPriceRange);
+  if (fills.length === 0) return null;
+  return (
+    <div className="mt-4 grid max-w-measure gap-1.5 border-t border-line pt-3">
+      {fills.map(({ end, picks, price, capped }) => {
+        const key = FILL_LINE[end][capped ? "capped" : "plain"];
+        const { t, locale, format } = say(key);
+        return (
+          <p key={end}>
+            {t.rich(key, {
+              b: (chunks) => <b className="font-extrabold">{chunks}</b>,
+              items: () =>
+                joinList(
+                  locale,
+                  picks.map(({ entry, qty }) => (
+                    <>
+                      <Link href={entityHref(entry)} className="link tap">
+                        {localize(entry.name, locale)}
+                      </Link>
+                      {qty > 1 && ` ×${qty}`}
+                    </>
+                  )),
+                ),
+              price: format.number(price),
+              currency: t("profit.dough"),
+            })}
+          </p>
+        );
+      })}
+    </div>
   );
 }
 

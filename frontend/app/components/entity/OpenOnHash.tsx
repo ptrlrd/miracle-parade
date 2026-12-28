@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
+import { hashOf } from "@/lib/hash";
 
 function open() {
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const id = hashOf(window.location.hash);
   if (!id) return;
   const target = document.getElementById(id);
   if (target instanceof HTMLDetailsElement) {

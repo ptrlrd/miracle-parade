@@ -1127,7 +1127,8 @@
       "material": "材质",
       "style": "风格",
       "kind": "游戏分类",
-      "request": "布置请求"
+      "request": "布置请求",
+      "spentAt": "用于"
     },
     "showMore": "显示更多（还有 {count} 项）",
     "metaTitles": {
@@ -1138,7 +1139,6 @@
     },
     "andMore": "等 {count} 处",
     "searchWiki": "在整个百科中搜索“{q}”",
-    "spentAt": "用于：{place}",
     "skinCount": "{count, plural, other {# 款皮肤}}",
     "skinOf": "{name}的皮肤",
     "requestOption": {
@@ -1335,7 +1335,6 @@
     "limitedTime": "限时优惠",
     "shopLevelFrom": "商店 {level} 级起",
     "purchaseLimit": "每次购买最多 {limit} 个",
-    "obtainedFrom": "获取自{source}。",
     "craftedWith": "由<recipe></recipe>制作。",
     "grownFrom": "由<seed></seed>种植而来",
     "seedRotating": "每日轮换或限时供应",
@@ -2288,7 +2287,6 @@
     "step": "第 {number} 步",
     "plus": "加",
     "gives": "得到",
-    "seedsToBuy": "需要购买的种子",
     "missingParent": "还没有人公布{name}的杂交方法，所以只有在你已经拥有它时，这条路线才行得通。",
     "parentA": "第一株亲本",
     "parentB": "第二株亲本",
@@ -2308,7 +2306,6 @@
     },
     "credit": "这些组合整理自社区攻略。",
     "chartsTitle": "培育图表",
-    "chartsLead": "每种花都从作为种子出售的基础颜色开始。把同一种花的两种颜色杂交，就会得到一种新花。从左往右读：每张卡片写明了培育出它的两种颜色。",
     "jumpLabel": "跳转到某种花",
     "cheatSheetTitle": "速查表：种植布局与三步杂交",
     "cheatSheetLink": "将速查表作为独立攻略打开",
@@ -2330,11 +2327,9 @@
         "a": "官方没有公布过具体数字。让访客或友邻帮你的花浇水，会提高出现新颜色的概率。"
       }
     },
-    "seedColumn": "有种子出售",
     "unroutedColumn": "尚无已知杂交",
     "noCrosses": "尚无已知杂交。",
-    "flowerColumn": "花",
-    "chartCaption": "每种花的培育图表。每一行是一种花：先是作为种子出售的基础颜色，然后是按步骤列出的杂交，每张卡片写明了它所来自的两个亲本颜色。"
+    "flowerColumn": "花"
   },
   "gifts": {
     "title": "礼物查询",
@@ -5255,7 +5250,6 @@
     "previewUnsaved": "仅为预览：这是放上你角色的示例卡片。请在下方填写名字并保存，它才属于你。保存之前不会存储任何内容。"
   },
   "flowerPage": {
-    "sold": "作为种子出售。购买种子并种下即可，无需培育。",
     "neverBred": "这种颜色目前还没有记录的杂交。",
     "howTitle": "获取方式",
     "makesTitle": "它与其他颜色杂交会得到什么",
@@ -5315,7 +5309,6 @@
     "jellyTitle": "街乐果冻 各阶段的队伍得分",
     "tablesTitle": "完整表格",
     "related": "更多关于 节奏挑战 的内容",
-    "earnsLink": "节奏挑战按队伍分数发放街乐果冻",
     "fromDailies": "节奏挑战：歌曲、等级分数和街乐果冻步骤"
   },
   "rulesJump": {
@@ -5401,5 +5394,14 @@
     "hint": "最多选 {max} 个，按你希望在卡片上出现的顺序选。",
     "pickedAs": "{name}，第 {position} 个",
     "saveFailed": "你的资料已保存，但兴趣爱好没有保存。请再按一次保存。"
+  },
+  "isletMap": {
+    "spot": {
+      "star": "旅行漂流星"
+    },
+    "landmark": {
+      "game-piece": "戏游棋子",
+      "sentinel": "传说森林守卫桩"
+    }
   }
 }

@@ -1,13 +1,16 @@
 import { getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
+import { voices } from "@/i18n/voices";
 import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@/i18n/locales";
 import { getBacklinks, refOf, resolveRef, resolveRefs } from "@/lib/api";
 import { getDataTable } from "@/lib/data-tables";
 import { feastFacts } from "@/lib/dish-cooking";
 import { withRowRefs, zoneCell, zoneRow, zoneSection } from "@/lib/islets";
 import { localize } from "@/lib/localize";
+import { oreLead } from "@/lib/ore-lead";
 import { articleFor, getWhere, whereRole, type Where } from "@/lib/where";
 import type { Entity, Forage, Islet, Localized, Neighbor, Planetoid, Recipe } from "@/types/game-data";
+import { NAMED_ISLETS, ORE_SENTENCES, oreSentences } from "./ore-sentences";
 
 const NAMED = 3;
 const NAMED_CREATURES = 2;
@@ -181,6 +184,24 @@ async function ungatheredSentences(entity: Forage, name: string, locale: Locale)
     return [t("forageType", { name, type: type.toLowerCase() })];
   }
   return [t.markup("foragePlain", { ...plainMarkup, name })];
+}
+
+export async function oreDescription(entity: Forage, locale: Locale): Promise<string[] | null> {
+  const where = await getWhere(refOf(entity));
+  const lead = whereRole(where) === "ore" ? oreLead(where) : null;
+  if (!where || !lead) return null;
+  const { say, owns } = await voices(locale);
+  if (!ORE_SENTENCES.every(owns)) return null;
+  const voice = say(...ORE_SENTENCES);
+  const more = where.places.length - NAMED_ISLETS;
+  const islets = [
+    ...where.places.slice(0, NAMED_ISLETS).map((place) => localize(place.name, locale)),
+    ...(more > 0 ? [voice.t("where.moreIslets", { count: more })] : []),
+  ];
+  return [
+    ...oreSentences(lead, entity.name, voice).map(({ key, values }) => voice.t.markup(key, { ...plainMarkup, ...values })),
+    ...(islets.length > 0 ? [voice.t.markup("where.lookOn", { islets: () => voice.list(islets) })] : []),
+  ];
 }
 
 export async function forageSentences(entity: Forage, name: string, locale: Locale): Promise<string[]> {

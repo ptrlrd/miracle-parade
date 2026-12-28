@@ -1,14 +1,18 @@
 import { getTranslations } from "next-intl/server";
 import { FlowerPicture } from "@/app/components/tools/FlowerPicture";
-import type { Locale } from "@/i18n/locales";
+import { SeedLine } from "@/app/components/tools/SeedLine";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
+import { hasOwnMessage } from "@/i18n/messages";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
 import { backendUrl } from "@/lib/backend";
 import { getDataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { type BreedingPair, readFlowerBreeding } from "@/lib/flower-breeding";
-import { colorDepths, crossStep } from "@/lib/flower-chart";
+import { chartAnchor, colorDepths, crossStep } from "@/lib/flower-chart";
 import { localize } from "@/lib/localize";
+import { SEED_SENTENCE, seedKind, seedSource, soldNames } from "@/lib/seed-source";
+import { SHOP_TABLE } from "@/lib/shop-listing";
 import {
   ENTITY_KINDS,
   type Entity,
@@ -16,7 +20,7 @@ import {
   type EntityRef,
 } from "@/types/game-data";
 
-const CHART_HREF = "/tools/flower-breeding#flower-charts";
+const BREEDING_TOOL = "/tools/flower-breeding";
 
 interface Piece {
   key: string;
@@ -46,7 +50,7 @@ function Flower({ piece }: { piece: Piece }) {
 }
 
 export async function FlowerBreedingBlock({ entity, locale }: { entity: Entity; locale: Locale }) {
-  const t = await getTranslations("flowerPage");
+  const [t, flowers] = await Promise.all([getTranslations("flowerPage"), getTranslations("flowers")]);
   const table = backendUrl() ? await getDataTable("flower-breeding") : null;
   const species = readFlowerBreeding(table).find((entry) =>
     entry.colors.some((color) => color.item.ref === entity.id),
@@ -54,6 +58,9 @@ export async function FlowerBreedingBlock({ entity, locale }: { entity: Entity; 
   const self = species?.colors.find((color) => color.item.ref === entity.id);
   if (!species || !self) return null;
 
+  const shops = self.seed ? await getDataTable(SHOP_TABLE).catch(() => null) : null;
+  const source = seedSource(species.key, self.seedName, soldNames(shops));
+  const spoken = (await hasOwnMessage(locale, `flowers.${SEED_SENTENCE[seedKind(source)]}`)) ? locale : DEFAULT_LOCALE;
   const refs = species.colors.flatMap((color) => refOf(color.item.ref ?? "") ?? []);
   const found = new Map((await resolveRefs(refs)).map((entry) => [entry.id, entry] as const));
   const depth = colorDepths(species.colors, species.pairs);
@@ -100,7 +107,9 @@ export async function FlowerBreedingBlock({ entity, locale }: { entity: Entity; 
       <div className="flex flex-col gap-2">
         <h3 className="font-display text-subhead font-extrabold">{t("howTitle")}</h3>
         {self.seed ? (
-          <p className="text-small">{t("sold")}</p>
+          <div className="text-small">
+            <SeedLine t={flowers} name={localize(entity.name, spoken)} source={source} />
+          </div>
         ) : recipes.length > 0 ? (
           <ul className="flex flex-col gap-2">{recipes.map(cross)}</ul>
         ) : (
@@ -114,7 +123,7 @@ export async function FlowerBreedingBlock({ entity, locale }: { entity: Entity; 
         </div>
       )}
       <p className="text-small">
-        <Link href={CHART_HREF} className="link font-extrabold">
+        <Link href={`${BREEDING_TOOL}#${chartAnchor(species.key)}`} className="link font-extrabold">
           {t("chartLink")}
         </Link>
       </p>

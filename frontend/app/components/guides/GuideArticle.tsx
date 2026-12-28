@@ -59,7 +59,7 @@ export async function GuideArticle({ slug }: { slug: string }) {
   const codes = dated ? readRedeemTable(await getDataTable(REDEEM_TABLE)) : [];
   const locale = (await getLocale()) as Locale;
   const tone = guideTone(category);
-  const appendix = await guideAppendix(guide.slug, locale, tone);
+  const appendix = await guideAppendix(guide.slug, locale, tone, localize(guide.notes, locale));
   return (
     <WrittenArticle
       tone={tone}

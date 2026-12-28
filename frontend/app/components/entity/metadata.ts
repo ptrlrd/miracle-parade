@@ -8,6 +8,7 @@ import { getDataMentions } from "@/lib/data-tables";
 import { entityPath, isDish as hasDishId } from "@/lib/entity-links";
 import { isInspoCard } from "@/lib/inspo";
 import { localize } from "@/lib/localize";
+import { listingsFromMentions, sellsForNeighbors } from "@/lib/shop-listing";
 import {
   alternatesFor,
   clip,
@@ -17,6 +18,7 @@ import {
   shareMeta,
   twitterCard,
 } from "@/lib/seo";
+import { entityShareImages } from "@/lib/share-picture";
 import type { Entity, Neighbor, Recipe } from "@/types/game-data";
 import { baseToolOf } from "@/lib/tool-skins";
 import { dishMetaSentences } from "./dish-data";
@@ -26,6 +28,7 @@ import {
   forageSentences,
   isletSentences,
   meetsOnYourPlanet,
+  oreDescription,
   plainMarkup as plain,
   planetoidSentences,
 } from "./lead-facts";
@@ -129,7 +132,7 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       ];
     case "forage":
       return [
-        paragraph(await forageSentences(entity, name, locale), locale),
+        paragraph((await oreDescription(entity, locale)) ?? (await forageSentences(entity, name, locale)), locale),
         sells(entity.sellPrice.value),
         await dishesSentence(entity, locale),
       ];
@@ -240,6 +243,7 @@ export function withoutRepeats(sentences: readonly string[], stated: readonly st
 const SHOP_TABLE = "shops";
 const SHOP_NAME_END = /[:：]/;
 const PASSING_OFFER = /offer/;
+const BOX_CONTENTS = "box-contents";
 
 export interface ShopOffer {
   shop: string;
@@ -253,7 +257,11 @@ export function shopOffer(
   locale: Locale,
 ): ShopOffer | null {
   const shelf = mentions.find(
-    (mention) => mention.key === SHOP_TABLE && !PASSING_OFFER.test(mention.section.id),
+    ({ key, section }) =>
+      key === SHOP_TABLE &&
+      section.id !== BOX_CONTENTS &&
+      !PASSING_OFFER.test(section.id) &&
+      !sellsForNeighbors(section.id),
   );
   if (!shelf) return null;
   const shop = localize(shelf.section.title, locale).split(SHOP_NAME_END)[0].trim();
@@ -329,20 +337,32 @@ const WITH_SOURCES: ReadonlySet<Entity["kind"]> = new Set([
 async function obtainedSentences(
   entity: Entity,
   locale: Locale,
-): Promise<{ sentences: string[]; soldBy: string }> {
-  if (!WITH_SOURCES.has(entity.kind)) return { sentences: [], soldBy: "" };
+): Promise<{ sentences: string[]; soldBy: string; forNeighbors: string }> {
+  if (!WITH_SOURCES.has(entity.kind)) return { sentences: [], soldBy: "", forNeighbors: "" };
   const [t, format, mentions] = await Promise.all([
     getTranslations(),
     getSiteFormatter(),
     getDataMentions(entity.id),
   ]);
+  const soldBy = shopOffer(mentions, locale)?.shop ?? "";
+  const neighborLine = soldBy
+    ? undefined
+    : listingsFromMentions(entity.id, mentions, locale).find((listing) => sellsForNeighbors(listing.sectionId));
   return {
     sentences: [
       shopSentence(mentions, t("itemFinder.types.shop"), locale, (value) => format.number(value)),
       await craftedFrom(entity, locale, t("itemFinder.types.craft")),
       ...tableSentences(mentions, locale),
     ],
-    soldBy: shopOffer(mentions, locale)?.shop ?? "",
+    soldBy,
+    forNeighbors: neighborLine
+      ? t.markup("detail.soldForNeighbors", {
+          shop: () => neighborLine.shop,
+          price: format.number(neighborLine.price),
+          currency: neighborLine.currency,
+          terms: "",
+        })
+      : "",
   };
 }
 
@@ -353,10 +373,14 @@ export async function entityDescription(entity: Entity, locale: Locale): Promise
     obtainedSentences(entity, locale),
   ]);
   const [shop = "", ...obtained] = found.sentences;
-  const sources = sourceSentences(entity, locale, found.soldBy);
+  const statesDeposits = entity.kind === "forage" && (await oreDescription(entity, locale)) !== null;
+  const sources = statesDeposits ? [] : sourceSentences(entity, locale, found.soldBy);
   const kept = withoutRepeats(obtained, sources);
   const written = entity.description[locale] ?? "";
-  return paragraph([first, shop, ...kept, ...withoutStatedSources(sources, kept), ...all, written], locale);
+  return paragraph(
+    [first, shop, ...kept, ...withoutStatedSources(sources, kept), found.forNeighbors, ...all, written],
+    locale,
+  );
 }
 
 function dishIngredients(entity: Recipe, locale: Locale): string {
@@ -427,7 +451,8 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
       gameName(locale),
     );
   const href = entityPath(entity);
-  const openGraph = shareMeta(locale, { title: shown, description: summary, href });
+  const images = await entityShareImages(entity, name);
+  const openGraph = shareMeta(locale, { title: shown, description: summary, href, images });
   return {
     title,
     description: summary,

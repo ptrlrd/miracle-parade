@@ -3,10 +3,12 @@ import type { DataCell, DataItem, DataSection, DataTable } from "@/lib/data-tabl
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { ASSETS_URL } from "@/lib/site";
+import type { PieceWay } from "@/lib/vignette-cost";
 import type { Entity, Localized } from "@/types/game-data";
 
 export const VIGNETTES_TABLE = "vignettes";
 export const SKILL_SECTION = "decorating-skill";
+const FOOTPRINT = "Footprint";
 export const STAR_LEVELS = [1, 2, 3] as const;
 
 export interface TileItem {
@@ -14,6 +16,7 @@ export interface TileItem {
   qty?: number;
   href?: string;
   icon?: string;
+  way?: PieceWay;
 }
 
 export type VignetteStatus = "live" | "testMarked";
@@ -36,6 +39,7 @@ export interface VignetteTile {
   attracts: TileItem[];
   neighbors: TileItem[];
   rewards: TileItem[];
+  footprints: number;
 }
 
 export interface VignetteGroup {
@@ -122,17 +126,31 @@ function itemsOf(
   cell: DataCell,
   locale: Locale,
   lookup: (id: string) => Entity | undefined,
+  wayOf?: (entity: Entity) => PieceWay | null,
 ): TileItem[] {
   if (!Array.isArray(cell)) return [];
   return cell.map((item: DataItem) => {
     const entity = item.ref ? lookup(item.ref) : undefined;
+    const way = entity ? wayOf?.(entity) : undefined;
     return {
       name: entity ? localize(entity.name, locale) : localize(item.name, locale),
       ...(item.qty !== undefined && item.qty !== 1 ? { qty: item.qty } : {}),
       ...(entity ? { href: entityHref(entity) } : {}),
       ...(entity?.icon ? { icon: entity.icon } : {}),
+      ...(way ? { way } : {}),
     };
   });
+}
+
+function footprintsIn(cell: DataCell): number {
+  return Array.isArray(cell)
+    ? cell.filter((item) => item.name.eng === FOOTPRINT).reduce((sum, item) => sum + (item.qty ?? 1), 0)
+    : 0;
+}
+
+export function groupTotals(groups: readonly VignetteGroup[]): { count: number; footprints: number } {
+  const tiles = groups.flatMap((group) => group.tiles);
+  return { count: tiles.length, footprints: tiles.reduce((sum, tile) => sum + tile.footprints, 0) };
 }
 
 function imageOf(cell: DataCell | undefined): string | null {
@@ -178,6 +196,7 @@ export function shapeVignettes(
   table: DataTable,
   locale: Locale,
   lookup: (id: string) => Entity | undefined,
+  wayOf?: (entity: Entity) => PieceWay | null,
 ): VignetteGroup[] {
   const sections = table.sections.filter((section) => section.id !== SKILL_SECTION);
   const english = sections.flatMap((section) => section.rows.map((row) => textOf(row.name, "eng")));
@@ -203,12 +222,13 @@ export function shapeVignettes(
             stars: numberOf(row.stars),
             size: textOf(row.size, locale),
             image: imageOf(row.image),
-            items: itemsOf(row.items, locale, lookup),
+            items: itemsOf(row.items, locale, lookup, wayOf),
             needs: splitLines(textOf(row.other, locale)),
             rules: splitLines(textOf(row.rules, locale)),
             attracts: itemsOf(row.attracts, locale, lookup),
             neighbors: itemsOf(row.neighbor, locale, lookup),
             rewards: itemsOf(row.reward, locale, lookup),
+            footprints: footprintsIn(row.reward),
           },
         ];
       });

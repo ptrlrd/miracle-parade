@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DataTable } from "@/lib/data-tables";
-import { shelfTitle, shopShelves, stockSummary } from "./shop-stock";
+import { shelfTitle, shopShelves, stockSummary, shelvesFor } from "./shop-stock";
 
 const section = (id: string) => ({ id, title: { eng: id }, columns: [], rows: [] });
 const table: DataTable = {
@@ -58,5 +58,17 @@ describe("stockSummary", () => {
 
   it("has no ranges for an empty shop", () => {
     expect(stockSummary([], "eng")).toEqual({ count: 0, ranges: [] });
+  });
+});
+
+describe("shelvesFor", () => {
+  const priced = (price: number, currency: string) => ({ item: [], price, currency: { eng: currency } });
+
+  it("keeps only the shelves and rows that take the currency", () => {
+    const shelves = [
+      { ...section("a"), rows: [priced(20, "Dough"), priced(50, "Footprint")] },
+      { ...section("b"), rows: [priced(5, "Dough")] },
+    ];
+    expect(shelvesFor(shelves, "Footprint").map((shelf) => [shelf.id, shelf.rows.length])).toEqual([["a", 1]]);
   });
 });

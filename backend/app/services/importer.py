@@ -12,6 +12,7 @@ from app.kinds import (
     COMMUNITY_MARK,
     ENTITY_KINDS,
     INFO_FIELDS,
+    KEPT_WHEN_ABSENT,
     KIND_FIELDS,
     KIND_SECTION,
     MAX_BODY,
@@ -20,6 +21,7 @@ from app.kinds import (
     validate_game,
     validate_override,
 )
+from app.markers import marks_after_import, touches_only_the_map
 from app.models import CHANGE_TYPES, VISIBILITIES, Dataset, Entity, Revision, Update
 from app.services.editing import _unique_slug, apply_changes, slugify
 
@@ -308,18 +310,14 @@ def _held_by_an_editor(session: Session, entity: Entity) -> bool:
 
 
 def _edited_by_a_person(session: Session, entity: Entity) -> bool:
-    return (
-        session.scalar(
-            select(func.count())
-            .select_from(Revision)
-            .where(
-                Revision.entity_id == entity.id,
-                Revision.author_id.is_not(None),
-                Revision.status == "approved",
-            )
+    patches = session.scalars(
+        select(Revision.patch).where(
+            Revision.entity_id == entity.id,
+            Revision.author_id.is_not(None),
+            Revision.status == "approved",
         )
-        > 0
     )
+    return any(not touches_only_the_map(patch) for patch in patches)
 
 
 def _takes(entity: Entity, field: str, locale: str, text: str, refresh: bool) -> bool:
@@ -347,7 +345,16 @@ def _refresh(
             for name in INFO_FIELDS.get(entity.kind, ())
             if name in entity.game
         }
+        kept |= {
+            name: entity.game[name]
+            for name in KEPT_WHEN_ABSENT.get(entity.kind, ())
+            if name in entity.game and name not in row["game"]
+        }
         row = {**row, "game": {**row["game"], **kept}}
+        if entity.markers:
+            entity.markers = marks_after_import(
+                entity.markers, entity.game.get("map"), row["game"].get("map")
+            )
     for attr in ("game", "added_in_patch", "icon"):
         if row[attr] is not None and getattr(entity, attr) != row[attr]:
             setattr(entity, attr, row[attr])

@@ -8,6 +8,7 @@ import { localize } from "@/lib/localize";
 import { NAMED_TREES, type NamedRef, type Where, type Whereabouts, type WhereRole } from "@/lib/where";
 import type { Entity } from "@/types/game-data";
 import { PartTable } from "./data-sections";
+import { OreCalculator } from "./OreCalculator";
 import { EntityLink, joinList, RelRow } from "./sections";
 
 export type WhereEntities = ReadonlyMap<string, Entity>;
@@ -33,12 +34,12 @@ function PlaceLine({ found, entities }: { found: Whereabouts; entities: WhereEnt
   return <Names list={[...found.places, ...found.planets]} entities={entities} />;
 }
 
-export function ShowOnMap({ href }: { href: string }) {
+export function ShowOnMap({ href, label }: { href: string; label?: string }) {
   const t = useTranslations("where");
   return (
     <Link href={href} className="link inline-flex min-h-11 items-center gap-1.5 text-small font-extrabold">
       <MapPin aria-hidden className="size-4 flex-none" strokeWidth={2.4} />
-      {t("showMap")}
+      {label ?? t("showMap")}
     </Link>
   );
 }
@@ -173,6 +174,30 @@ export function DropRows({ where, entities }: { where: Where; entities: WhereEnt
   );
 }
 
+export interface ShakenRow {
+  key: string;
+  name: ReactNode;
+  chance: string;
+  dishes: number;
+}
+
+export function ShakenRows({ rows }: { rows: readonly ShakenRow[] }) {
+  const t = useTranslations("where");
+  return (
+    <ul className="max-w-[35rem]">
+      {rows.map((row) => (
+        <li key={row.key} className="border-b border-line py-2 first:pt-0 last:border-b-0">
+          <div className="flex min-h-11 flex-wrap items-center gap-x-3 font-display font-extrabold">
+            {row.name}
+            {row.chance && <span className="text-small text-muted tabular-nums">{row.chance}</span>}
+          </div>
+          {row.dishes > 0 && <p className="text-small text-muted">{t("usedInDishes", { count: row.dishes })}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export interface DepositLabels {
   deposit: string;
   chance: string;
@@ -186,6 +211,11 @@ export function MinedHere({ where, entities, labels }: {
 }) {
   const locale = useLocale() as Locale;
   const format = useSiteFormatter();
+  const deposits = where.droppedBy.flatMap((source, at) =>
+    source.chance !== null && source.times !== null && source.chance > 0 && source.times > 0
+      ? [{ key: String(at), name: localize(source.name, locale), chance: source.chance, hits: source.times }]
+      : [],
+  );
   return (
     <>
       {where.status !== "unknown" && <GrowsHere where={where} entities={entities} />}
@@ -201,6 +231,7 @@ export function MinedHere({ where, entities, labels }: {
           ])}
         />
       </div>
+      {deposits.length > 0 && <OreCalculator deposits={deposits} />}
     </>
   );
 }

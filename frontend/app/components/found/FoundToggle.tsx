@@ -7,7 +7,7 @@ import { useCanTrack, useTracking } from "@/app/components/account/tracking";
 import { cn } from "@/lib/cn";
 import { UNCOLLECTED_KINDS } from "@/lib/entity-links";
 import type { EntityKind } from "@/types/game-data";
-import { useFound, useFoundAmong, useFoundReady } from "./found-store";
+import { useFound, useFoundAmong, useFoundReady, useFoundTally } from "./found-store";
 
 function Tick({ className }: { className?: string }) {
   return (
@@ -116,4 +116,43 @@ export function FoundCount({ ids, className }: { ids: readonly string[]; classNa
   const ready = useFoundReady();
   const count = useFoundAmong(ids);
   return <span className={cn("tabular-nums", className)}>{ready ? count : "–"}</span>;
+}
+
+const PIECE_KINDS: readonly EntityKind[] = ["furniture"];
+
+export function useFoundPieces(ids: readonly string[]): { found: number; total: number; complete: boolean } | null {
+  const signedIn = useCanTrack();
+  const marked = useFoundTally(PIECE_KINDS);
+  const found = useFoundAmong(ids);
+  const total = ids.length;
+  if (!signedIn || marked === 0 || total === 0) return null;
+  return { found, total, complete: found === total };
+}
+
+export function SetComplete({
+  ids,
+  size = "md",
+  className,
+}: {
+  ids: readonly string[];
+  size?: "sm" | "md";
+  className?: string;
+}) {
+  const t = useTranslations("plate");
+  if (!useFoundPieces(ids)?.complete) return null;
+  return (
+    <span
+      data-set-complete
+      role="img"
+      aria-label={t("setComplete")}
+      title={t("setComplete")}
+      className={cn(
+        "inline-flex items-center justify-center bg-action text-action-ink",
+        size === "sm" ? "size-5 rounded-tag" : "size-7 rounded-ctl border-2 border-lantern",
+        className,
+      )}
+    >
+      <Tick className="size-3.5" />
+    </span>
+  );
 }

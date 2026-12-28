@@ -253,27 +253,31 @@ def _plump(payload: dict[str, Any]) -> bool:
     )
 
 
-def _bounds(slot: dict[str, Any], fits: list[dict[str, Any]]) -> tuple[list[int], list[int]]:
+def _bounds(
+    slot: dict[str, Any], fits: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     priced = [fit for fit in fits if _price(fit) is not None]
     if slot["grade"]:
-        every = [_price(fit) for fit in priced]
-        return every, every
-    return (
-        [_price(fit) for fit in priced if _normal(fit)],
-        [_price(fit) for fit in priced if _plump(fit)],
-    )
+        return priced, priced
+    return [fit for fit in priced if _normal(fit)], [fit for fit in priced if _plump(fit)]
+
+
+def _pick(slot: dict[str, Any], fit: dict[str, Any]) -> dict[str, Any]:
+    return {"entry": entry(fit), "qty": slot["qty"]}
 
 
 def price_range(
     slotted: list[tuple[dict[str, Any], list[tuple[dict[str, Any], list[dict[str, Any]]]]]],
 ) -> dict[str, Any]:
     low = high = 0
+    cheapest: list[dict[str, Any]] = []
+    dearest: list[dict[str, Any]] = []
     every_slot = bool(slotted)
-    some_slot = False
+    some_slot = cheaper = dearer = False
     complete = bool(slotted)
     for slot, options in slotted:
-        lows: list[int] = []
-        highs: list[int] = []
+        lows: list[dict[str, Any]] = []
+        highs: list[dict[str, Any]] = []
         for _option, fits in options:
             cheap, dear = _bounds(slot, fits)
             lows += cheap
@@ -289,12 +293,24 @@ def price_range(
             for option, fits in options
         ):
             complete = False
-        low += min(lows) * slot["qty"]
-        high += max(highs) * slot["qty"]
+        lowest = min(lows, key=lambda fit: (_price(fit), fit.get("catalogNo") or 0))
+        highest = min(highs, key=lambda fit: (-_price(fit), fit.get("catalogNo") or 0))
+        priced = [
+            _price(fit) for _option, fits in options for fit in fits if _price(fit) is not None
+        ]
+        cheaper = cheaper or min(priced) < _price(lowest)
+        dearer = dearer or max(priced) > _price(highest)
+        low += _price(lowest) * slot["qty"]
+        high += _price(highest) * slot["qty"]
+        cheapest.append(_pick(slot, lowest))
+        dearest.append(_pick(slot, highest))
     return {
         "min": low if some_slot else None,
         "max": high if every_slot else None,
         "complete": complete,
+        "cheapest": cheapest if every_slot else [],
+        "dearest": dearest if every_slot else [],
+        "leavesOut": {"cheaper": cheaper, "dearer": dearer},
     }
 
 

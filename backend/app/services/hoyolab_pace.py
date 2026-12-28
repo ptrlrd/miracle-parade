@@ -3,8 +3,8 @@ import random
 from contextlib import suppress
 from datetime import UTC, datetime, timedelta
 
+from app.config import get_settings
 from app.services.hoyolab_client import REQUEST_TIMEOUT_SECONDS
-from app.services.hoyolab_schedule import REQUEST_GAP_SECONDS
 
 
 class Clock:
@@ -33,7 +33,7 @@ class Pace:
         self._last = clock.now()
 
     async def wait(self) -> None:
-        gap = self._rng.uniform(*REQUEST_GAP_SECONDS)
+        gap = self._rng.uniform(*get_settings().hoyolab_request_gap)
         quiet_after = timedelta(seconds=REQUEST_TIMEOUT_SECONDS + gap)
         if self._clock.now() - self._last < quiet_after:
             await self._clock.sleep(gap)

@@ -2,7 +2,9 @@ import re
 import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import date, datetime
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from app import plaintext
 from app.config import get_settings
@@ -114,6 +116,31 @@ ISLET_TYPES = (
     "encounter",
     "other",
 )
+
+MAP_SURFACES = ("ground", "water", "sand", "shallow", "sea")
+MAP_FLOORS = ("path", "pool", "field")
+MAP_FEATURES = ("waterfall", "rim")
+LANDMARK_TYPES = (
+    "building",
+    "stall",
+    "waterwheel",
+    "shells",
+    "aquarium",
+    "game-piece",
+    "sentinel",
+    "crop",
+)
+SPOT_TYPES = ("star", "chest", "puzzle", "neighbor")
+SPOT_NOTE_MAX = 200
+SPOTS_MAX = 60
+PACIFIC = ZoneInfo("America/Los_Angeles")
+WORLD_LIMIT = 200
+PICTURE_SIDE_MAX = 2000
+LANDMARKS_MAX = 40
+TILT_LIMIT = 5
+GROUND_SIDE_MAX = 200
+GROUND_HEIGHT_LIMIT = 10
+GROUND_HEIGHTS_MAX = 26
 
 GUIDE_CATEGORIES = (
     "basics",
@@ -244,10 +271,12 @@ def one_of(*allowed: Any) -> Validator:
     return check
 
 
-def list_of(item: Validator) -> Validator:
+def list_of(item: Validator, maximum: int | None = None) -> Validator:
     def check(value: Any) -> list[Any]:
         if not isinstance(value, list):
             raise FieldError("expected a list")
+        if maximum is not None and len(value) > maximum:
+            raise FieldError(f"expected a list of at most {maximum}")
         return [item(x) for x in value]
 
     return check
@@ -399,6 +428,197 @@ def plain(validate: Validator, default: Any = None) -> FieldSpec:
     return FieldSpec(validate, default=default)
 
 
+def matching(pattern: str, expected: str) -> Validator:
+    compiled = re.compile(pattern)
+
+    def check(value: Any) -> str:
+        if not isinstance(value, str) or not compiled.fullmatch(value):
+            raise FieldError(f"expected {expected}")
+        return value
+
+    return check
+
+
+def spot_note(value: Any) -> dict[str, str]:
+    if not isinstance(value, dict):
+        raise FieldError("expected an object of locale -> text")
+    locales = get_settings().locale_list
+    out = {}
+    for locale, text in value.items():
+        if locale not in locales:
+            raise FieldError(f"unknown locale '{locale}'")
+        if text is None:
+            continue
+        line = " ".join(text.split()) if isinstance(text, str) else None
+        if line is None or len(line) > SPOT_NOTE_MAX:
+            raise FieldError(f"expected text of at most {SPOT_NOTE_MAX} characters")
+        if plaintext.has_unusable_characters(line):
+            raise FieldError("has characters that cannot be used")
+        if line:
+            out[locale] = line
+    return out
+
+
+def spot_tiers(value: Any) -> list[int]:
+    return sorted(set(list_of(one_of(1, 2, 3))(value)))
+
+
+def seen_on(value: Any) -> str:
+    try:
+        day = date.fromisoformat(value)
+    except (TypeError, ValueError):
+        raise FieldError("expected a date such as 2026-12-26") from None
+    if day > datetime.now(PACIFIC).date():
+        raise FieldError("cannot be in the future")
+    return day.isoformat()
+
+
+def coordinate(value: Any) -> int | float:
+    return round(number(-WORLD_LIMIT, WORLD_LIMIT)(value), 2)
+
+
+CDN_PICTURE_PATH = r"[a-z0-9][a-z0-9_-]*(?:/[A-Za-z0-9_-]+)+\.(?:webp|png|jpg)"
+CDN_PICTURE = matching(CDN_PICTURE_PATH, "a CDN path to a picture")
+CDN_PICTURE_LINK = matching(
+    rf"https://cdn\.miracleparade\.com/{CDN_PICTURE_PATH}",
+    "a link to a picture on https://cdn.miracleparade.com/",
+)
+SPOT_REQUIRED: dict[str, Validator] = {
+    "type": one_of(*SPOT_TYPES),
+    "x": coordinate,
+    "z": coordinate,
+    "sure": boolean,
+}
+SPOT_OPTIONAL: dict[str, Validator] = {
+    "note": spot_note,
+    "tiers": spot_tiers,
+    "seenOn": seen_on,
+    "spoiler": boolean,
+}
+IMPORT_SPOT_ID = matching(r"(?:star|chest|puzzle|neighbor)-[1-9][0-9]?", "an id such as puzzle-1")
+
+
+def within_world(world: dict[str, float], place: dict[str, Any]) -> None:
+    if not (
+        world["minX"] <= place["x"] <= world["maxX"]
+        and world["minZ"] <= place["z"] <= world["maxZ"]
+    ):
+        raise FieldError("is outside the map")
+
+
+def spot(value: Any, world: dict[str, float], extra: dict[str, Validator] | None = None) -> dict:
+    out = _record(value, SPOT_REQUIRED, {**SPOT_OPTIONAL, **(extra or {})})
+    within_world(world, out)
+    return {key: item for key, item in out.items() if item not in ({}, [])}
+
+
+def map_art(theme: str) -> Validator:
+    return matching(
+        rf"islet-maps/v[1-9][0-9]*/{theme}/[a-z0-9-]+\.svg",
+        f"a path such as islet-maps/v1/{theme}/orchard-islet.svg",
+    )
+
+
+def tilted_map_art(theme: str) -> Validator:
+    return matching(
+        rf"islet-maps/v[1-9][0-9]*-tilted/{theme}/[a-z0-9-]+\.webp",
+        f"a path such as islet-maps/v2-tilted/{theme}/orchard-islet.webp",
+    )
+
+
+GROUND_RUN = re.compile(r"([1-9][0-9]{0,2})?[a-z.]")
+_ground_row_text = matching(rf"(?:{GROUND_RUN.pattern})+", "a row such as 3.12a")
+
+
+def ground_row(value: Any) -> str:
+    if isinstance(value, str) and len(value) > GROUND_SIDE_MAX:
+        raise FieldError(f"expected a row of at most {GROUND_SIDE_MAX} characters")
+    row = _ground_row_text(value)
+    if sum(int(count or 1) for count in GROUND_RUN.findall(row)) > GROUND_SIDE_MAX:
+        raise FieldError(f"expected a row of at most {GROUND_SIDE_MAX} squares")
+    return row
+
+
+_tilted_pictures = record({"light": tilted_map_art("light"), "dark": tilted_map_art("dark")})
+_picture_size = record({"w": integer(1, PICTURE_SIDE_MAX), "h": integer(1, PICTURE_SIDE_MAX)})
+_world_side = number(-WORLD_LIMIT, WORLD_LIMIT)
+_factor = number(-TILT_LIMIT, TILT_LIMIT)
+_tilted_record = record(
+    {
+        "art": _tilted_pictures,
+        "art2x": _tilted_pictures,
+        "size": _picture_size,
+        "left": record({"x": _factor, "z": _factor, "at": _factor}),
+        "top": record({"x": _factor, "y": _factor, "z": _factor, "at": _factor}),
+        "sight": record({"x": _factor, "z": _factor}),
+        "ground": record(
+            {
+                "cell": number(0.1, 10),
+                "minX": _world_side,
+                "minZ": _world_side,
+                "heights": list_of(
+                    number(-GROUND_HEIGHT_LIMIT, GROUND_HEIGHT_LIMIT), GROUND_HEIGHTS_MAX
+                ),
+                "rows": list_of(ground_row, GROUND_SIDE_MAX),
+            }
+        ),
+    }
+)
+
+
+def tilted_map(value: Any) -> dict[str, Any]:
+    out = _tilted_record(value)
+    heights, rows = out["ground"]["heights"], out["ground"]["rows"]
+    if any(ord(mark) - ord("a") >= len(heights) for row in rows for mark in row if mark.isalpha()):
+        raise FieldError("ground: a row names a height that is not listed")
+    return out
+
+
+_map_record = record(
+    {
+        "version": integer(1, 9999),
+        "art": record({"light": map_art("light"), "dark": map_art("dark")}),
+        "size": _picture_size,
+        "world": record({side: _world_side for side in ("minX", "maxX", "minZ", "maxZ")}),
+        "pixelsPerUnit": number(1, 100),
+        "surfaces": list_of(one_of(*MAP_SURFACES), len(MAP_SURFACES)),
+        "floors": list_of(one_of(*MAP_FLOORS), len(MAP_FLOORS)),
+        "levels": integer(1, 30),
+        "features": list_of(one_of(*MAP_FEATURES), len(MAP_FEATURES)),
+        "landmarks": list_of(
+            record(
+                {"type": one_of(*LANDMARK_TYPES), "x": coordinate, "z": coordinate},
+                {"entity": ref("crop")},
+            ),
+            LANDMARKS_MAX,
+        ),
+        "spots": lambda value: value,
+    },
+    {"puzzleHelp": localized, "tilted": tilted_map},
+)
+
+
+def islet_map(value: Any) -> dict[str, Any]:
+    out = _map_record(value)
+    world, spots = out["world"], out["spots"]
+    if world["minX"] >= world["maxX"] or world["minZ"] >= world["maxZ"]:
+        raise FieldError("world: the smallest side must come before the largest")
+    for landmark in out["landmarks"]:
+        _nested("landmarks", lambda place: within_world(world, place), landmark)
+    if not isinstance(spots, dict) or len(spots) > SPOTS_MAX:
+        raise FieldError(f"spots: expected an object of at most {SPOTS_MAX} spots")
+    extra = {"picture": CDN_PICTURE, "held": boolean}
+    out["spots"] = {
+        _nested("spots", IMPORT_SPOT_ID, spot_id): _nested(
+            f"spots.{spot_id}", lambda item: spot(item, world, extra), item
+        )
+        for spot_id, item in spots.items()
+    }
+    return out
+
+
+map_up = record({"degrees": integer(0, 359), "confirmed": boolean})
+
 INGREDIENT_KINDS = ("crop", "forage", "item")
 INGREDIENT_FIELDS: dict[str, FieldSpec] = {
     "countsAs": plain(list_of(ingredient_class), default=[]),
@@ -508,6 +728,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
     },
     "furniture-set": {
         "pieces": plain(list_of(ref()), default=[]),
+        "scene": plain(record({"card": CDN_PICTURE_LINK, "full": CDN_PICTURE_LINK})),
         "sources": fact(sources),
     },
     "outfit-set": {
@@ -530,6 +751,8 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "creatures": plain(list_of(ref()), default=[]),
         "specialties": plain(list_of(ref()), default=[]),
         "neighbor": plain(ref("neighbor")),
+        "map": plain(islet_map),
+        "mapUp": fact(map_up),
     },
     "guide": {
         "category": fact(one_of(*GUIDE_CATEGORIES)),
@@ -561,9 +784,11 @@ INFO_FIELDS: dict[str, tuple[str, ...]] = {
         "sources",
     ),
     "clothing": ("slot", "subType", "colors", "materials", "styles", "flavor", "sources"),
-    "furniture-set": ("sources",),
+    "furniture-set": ("sources", "scene"),
     "currency": ("gameDescription", "gameHelp", "sources", "usedFor", "seasonEnd"),
 }
+
+KEPT_WHEN_ABSENT: dict[str, tuple[str, ...]] = {"islet": ("map", "mapUp")}
 
 EXTRA = plain(
     list_of(record({"label": localized, "value": localized}, {"href": https_link})),

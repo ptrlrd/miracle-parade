@@ -16,8 +16,11 @@ from app.services import news as news_service
 from app.services import social as social_service
 from app.services import tags as tags_service
 from app.services.search_text import TypedQuery
+from app.services.table_paths import with_current_links
 
 router = APIRouter(tags=["public"])
+
+SITE_CHANGES = "site-changes"
 
 
 def _locale(value: str | None) -> str:
@@ -338,7 +341,8 @@ def dataset(key: str, langs: str | None = LANGS, db: Session = Depends(get_sessi
     row = db.get(Dataset, key)
     if row is None:
         raise HTTPException(404, "Not found.")
-    return _only(row.data, langs)
+    data = with_current_links(row.data) if key == SITE_CHANGES else row.data
+    return _only(data, langs)
 
 
 @router.get("/{kind}")
@@ -392,10 +396,35 @@ def list_entities(
     "proficiency bonus. `sellPriceRange` has `min` (the cheapest fitting ingredients), `max` "
     "(the priciest) and `complete`. `max` is null when a slot has no known ingredient, and "
     "both are null when none has. `complete` is false when the site does not know every "
-    "ingredient that fits, so the true range may be wider. `expandable` is false when the data "
+    "ingredient that fits, so the true range may be wider. `cheapest` and `dearest` name the "
+    "ingredient that gives each end, one per slot, as `entry` and `qty`; both are empty while "
+    "`max` is null. The range counts normal ingredients at the low end and nothing above Plump "
+    "at the high end; `leavesOut` says whether a fitting ingredient is `cheaper` or `dearer` "
+    "than that. `expandable` is false when the data "
     "does not say what fits; `partial` is true when only some of what fits is known. On "
     "`/datasets/cooking` the `dishes` rows carry `priceLow` and `priceHigh` in the same way, "
-    "and a Miracle Feast keeps its fixed price in both.",
+    "and a Miracle Feast keeps its fixed price in both. "
+    "An `islet` with a map also carries `map`, `mapUp` and `spots`. `map` has `art` (a `light` and "
+    "a `dark` SVG, as paths on https://cdn.miracleparade.com/), `size` in pixels, `world` (the "
+    "edges of the drawing in world units), `pixelsPerUnit`, `surfaces`, `floors`, `levels`, "
+    "`features` and `landmarks`. It may have `puzzleHelp`, how to solve the puzzle there in "
+    "several languages, which gives the answer away. "
+    "A place at `x`, `z` is drawn at `(x - minX) * pixelsPerUnit` from "
+    "the left and `(maxZ - z) * pixelsPerUnit` from the top. `mapUp` says how far to turn the "
+    "drawing clockwise around its center so that it matches the view in the game, in `degrees`, "
+    "and whether that is `confirmed`. `map` may also have `tilted`, the same ground drawn at an "
+    "angle: `art` and `art2x` (WebP, light and dark), `size` of the smaller one, and `ground`, "
+    "the height of every square. The first of its `rows` starts at `minZ`, each row starts at "
+    "`minX`, and a number repeats the letter after it: `a` is the first of `heights`, `b` the "
+    "second, and a dot is no ground. A place at `x`, `z` on ground of height `y` is drawn at "
+    "`left.x * x + left.z * z + left.at` of the width and "
+    "`top.x * x + top.y * y + top.z * z + top.at` of the height. Higher ground hides it when "
+    "it reaches the line that moves by `sight.x` and `sight.z` for every unit it climbs. "
+    "Each of `spots` has an `id`, a `type` (`star`, `chest`, "
+    "`puzzle` or `neighbor`), `x`, `z` and `sure`, which is false when nobody has confirmed it. It "
+    "may have a `note` in several languages, the `tiers` it was seen on (left out when that is "
+    "not recorded), the day it was `seenOn` and a `picture`, also a path on the CDN. `spoiler` is "
+    "true when the place gives away the answer to the puzzle there, so ask before showing it.",
 )
 def get_entity(
     kind: str,

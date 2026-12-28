@@ -19,6 +19,8 @@ export interface ShownColumn {
   type: "text" | "number" | "items";
 }
 
+const AMOUNT_COLUMNS: ReadonlySet<string> = new Set(["qty", "amount"]);
+
 function isLocalized(cell: DataCell): cell is Localized {
   return typeof cell === "object" && cell !== null && !Array.isArray(cell);
 }
@@ -49,14 +51,14 @@ export function shownTable(
       ...(entity?.icon ? { icon: entity.icon } : {}),
     };
   };
-  const amounts = new Set(columns.filter((column) => column.type === "number").map((column) => column.key));
+  const amounts = columns.filter((column) => column.type === "number" && AMOUNT_COLUMNS.has(column.key));
   const shownCell = (cell: DataCell, row: Record<string, DataCell>): ShownCell => {
     if (cell === null || cell === undefined || cell === "") return null;
     if (typeof cell === "number" || typeof cell === "string") return cell;
     if (Array.isArray(cell)) {
       const counted = new Set(
         cell.length === 1
-          ? [...amounts].map((key) => row[key]).filter((value): value is number => typeof value === "number")
+          ? amounts.map((column) => row[column.key]).filter((value): value is number => typeof value === "number")
           : [],
       );
       return cell.length > 0 ? cell.map((item) => shownItem(item, counted)) : null;

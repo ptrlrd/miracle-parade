@@ -1096,14 +1096,12 @@ def name_index_body(session: Session) -> bytes:
 
 
 ICON_TABLE = "icons"
-FULL_SIZE = ("/icons/", "/icons/full/")
+SMALL_ICON = re.compile(r"^(.*/icons)/([^/?]+)\.[^/.?]+(?:\?.*)?$")
 
 
 def _full_size(url: str) -> str | None:
-    small, full = FULL_SIZE
-    if small not in url or full in url or "." not in url.rsplit("/", 1)[-1]:
-        return None
-    return url.replace(small, full, 1).rsplit(".", 1)[0] + ".png"
+    match = SMALL_ICON.match(url)
+    return f"{match[1]}/full/{match[2]}.png" if match else None
 
 
 def icons(session: Session, locale: str, group: str | None = None) -> list[dict[str, Any]]:

@@ -12,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import {
   CATCH_GROUPS,
   CATCH_SORTS,
+  alwaysOut,
   catchGroup,
   catchableNow,
   groupByPlaces,
@@ -26,6 +27,7 @@ import { entityHref } from "@/lib/entity-links";
 
 const ANYWHERE = "";
 const PREVIEW = 9;
+const COUNT = "min-w-[3ch] text-start font-bold tabular-nums";
 
 function Price({ value, format }: { value: number | null | undefined; format: Intl.NumberFormat }) {
   const c = useTranslations("catch");
@@ -62,7 +64,7 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
   const list = useMemo(() => new Intl.ListFormat(lang, { type: "conjunction" }), [lang]);
 
   const all = useMemo(
-    () => (conditions ? catchableNow(entries, conditions) : []),
+    () => (conditions ? catchableNow(entries, conditions) : alwaysOut(entries)),
     [entries, conditions],
   );
   const places = useMemo(
@@ -156,7 +158,7 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
               className={chipClasses({ pressed: group === null, roomy: true })}
             >
               {c("all")}
-              <span className="font-bold">{here.length}</span>
+              <span className={COUNT}>{here.length}</span>
             </button>
             {tracked.map((key) => (
               <button
@@ -167,7 +169,7 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
                 className={chipClasses({ pressed: group === key, roomy: true })}
               >
                 {c(`groups.${key}`)}
-                <span className="font-bold">{counts[key]}</span>
+                <span className={COUNT}>{counts[key]}</span>
               </button>
             ))}
           </div>
@@ -213,10 +215,13 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
           {c("priceKey")}
         </p>
       </div>
-      <div aria-live="polite" aria-busy={conditions === null}>
-        {conditions === null ? (
-          <p className="min-h-[34rem] text-small text-muted">{t("home.loading")}</p>
-        ) : shown.length === 0 ? (
+      <div
+        key={conditions === null ? "always-out" : "out-now"}
+        aria-live="polite"
+        aria-busy={conditions === null}
+        className="min-h-[34rem]"
+      >
+        {shown.length === 0 ? (
           <div className="panel flex flex-col items-start gap-2 py-6">
             <p className="max-w-measure">{c("none")}</p>
             {(group !== null || place !== ANYWHERE) && (

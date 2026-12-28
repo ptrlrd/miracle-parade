@@ -1,6 +1,10 @@
 export const SITE_URL = "https://miracleparade.com";
 export const PUBLIC_API_URL = "https://api.miracleparade.com";
 export const ANALYTICS_ID = "G-M30ZTWB4X3";
+export const CDN_URL = (process.env.NEXT_PUBLIC_CDN_URL ?? "https://cdn.miracleparade.com").replace(
+  /\/+$/,
+  "",
+);
 export const ASSETS_URL = "https://cdn.miracleparade.com/icons";
 export const SITE_ICON = `${ASSETS_URL}/site-logo.png`;
 export const SITE_ICON_ON_DARK = `${ASSETS_URL}/site-logo-light-text.png`;
