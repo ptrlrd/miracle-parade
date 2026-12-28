@@ -4,126 +4,126 @@
   "datasets": {
     "site-changes": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Garden Islet's three puzzle spots are on its map, and the puzzle help on islet maps says when it also shows Wandering Stars"
         },
         "href": "/islets/garden-islet#map"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Islet maps use the game's own pictures for Wandering Stars, the Neighbor you meet, sentinels, aquariums, seashells and the waterwheel"
         },
         "href": "/islets/claypot-islet#map"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Islet maps now show the ground at an angle, so hills, ledges and ponds stand out, with a pin for each spot; the top-down map is one tap away"
         },
         "href": "/islets/pinespring-islet#map"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Islet maps show where to find Wandering Stars, with a hint for each one and more puzzle help; the ones that give a puzzle away wait behind its help"
         },
         "href": "/islets/evenbuzz-islet#map"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Daily task lists link each task to the page that helps with it and say how to show something off, the Bazaar Jelly and Hat-Trick Magic Ticket pages list where to earn them, Miracle Feast pages list the dishes that can turn into each one, and Vignettes show what their pieces cost"
         },
         "href": "/dailies#show-off"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Ore pages say which deposit to break, craftable furniture says which shop sells it too, Msafiri's page shows furniture that counts for his natural-fiber request, and shop, pool, planet, currency, furniture set and item pages open with their main facts"
         },
         "href": "/gallery/goldflux-ore"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "44 islet pages have a map of the ground and water, with where you meet the Neighbor and help for the puzzle where we know it"
         },
         "href": "/islets/orchard-islet#map"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Neighbor pages open with their loved gifts and how to get each one and show what they're likely doing now, and furniture and clothing pages say which Neighbors would like the piece and why"
         },
         "href": "/neighbors/harpeno"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Ore pages work out how many deposits to break, dish pages show which Neighbors would like the dish and why, and furniture pages list the Vignettes a piece works in"
         },
         "href": "/gallery/iron-ore"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Flower pages and the breeding calculator now say which flower seeds come from Starsea chests instead of a shop"
         },
         "href": "/tools/flower-breeding"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Furniture pages work out materials for as many as you want to craft and add them to your list, show dye colors and other pieces from the same source, clothing pages show what else is in the box and what goes well together, and seed pages say where to buy each seed"
         },
         "href": "/furniture/art-studio-fabric-chair"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Ingredient pages group their dishes by type with Chef Level and effect, dishes list others with the same effect, currency pages show every shelf that takes them, and the Dough page names what sells for the most"
         },
         "href": "/gallery/tomato"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Islet pages say when each islet opens, what to look for and what you can make with it, creature pages show what else is out at the same time and when a seasonal creature comes back, and dishes name their cheapest and best-selling ingredients"
         },
         "href": "/islets/cactus-islet"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Furniture pages show similar pieces and what a full set costs, material pages add up how much every recipe needs, and islet pages list each creature's hours and price"
         },
         "href": "/furniture/rattan-armchair"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Outfit set pages now say how you get each set yourself, with the Neighbor Wardrobe price listed apart, and exchange rates say what you get and what you pay"
         },
         "href": "/outfit-sets/rose-latte-school"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Dye colors on furniture pages show as swatches, and clothing pages say which shop sells a piece for you and which one sells it for your Neighbors"
         },
         "href": "/furniture/laneway-streetlamp"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Furniture sets now show a picture of the whole set in place, and each card counts the pieces you have found when you are signed in, with a check mark once you have them all"
         },
         "href": "/furniture-sets"
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "title": {
           "eng": "Links you share to a creature, recipe, Neighbor, item or other entry now show that entry's own picture"
         },
