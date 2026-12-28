@@ -6,7 +6,9 @@ from app.kinds import SPOTS_MAX, FieldError, spot
 MAP_DIRECTION = "mapUp"
 EDITOR_SPOT_ID = re.compile(r"m[0-9a-f]{10}")
 REMOVED = {"removed": True}
-KEPT_FROM_IMPORT = ("picture", "spoiler")
+RELEASED = "released"
+KEPT_FROM_IMPORT = ("picture", "spoiler", "held")
+KEPT_WHEN_RELEASED = ("spoiler",)
 
 Marks = dict[str, dict[str, Any]]
 
@@ -32,9 +34,32 @@ def merged_spots(islet_map: dict[str, Any], markers: Marks) -> Marks:
         if marker is None:
             merged[spot_id] = found
         elif not marker.get("removed"):
-            kept = {key: found[key] for key in KEPT_FROM_IMPORT if found and found.get(key)}
-            merged[spot_id] = {**kept, **marker}
+            merged[spot_id] = _marked_spot(found or {}, marker)
     return merged
+
+
+def _marked_spot(found: dict[str, Any], marker: dict[str, Any]) -> dict[str, Any]:
+    released = found.get("held") and marker.get(RELEASED)
+    kept = KEPT_WHEN_RELEASED if released else KEPT_FROM_IMPORT
+    edited = {key: value for key, value in marker.items() if key != RELEASED}
+    return {**{key: found[key] for key in kept if found.get(key)}, **edited}
+
+
+def _held_ids(islet_map: dict[str, Any] | None) -> set[str]:
+    spots = (islet_map or {}).get("spots") or {}
+    return {spot_id for spot_id, found in spots.items() if found.get("held")}
+
+
+def marks_after_import(
+    markers: Marks, before: dict[str, Any] | None, after: dict[str, Any] | None
+) -> Marks:
+    newly_held = _held_ids(after) - _held_ids(before)
+    return {
+        spot_id: {key: value for key, value in marker.items() if key != RELEASED}
+        if spot_id in newly_held
+        else marker
+        for spot_id, marker in markers.items()
+    }
 
 
 def marked_counts(islet_map: dict[str, Any], markers: Marks | None) -> dict[str, int]:
@@ -60,22 +85,27 @@ def clean_markers(islet_map: dict[str, Any], markers: Marks, raw: dict[str, Any]
         raise FieldError(f"expected an object of at most {SPOTS_MAX} spots")
     imported = islet_map.get("spots") or {}
     return {
-        spot_id: _clean_marker(islet_map, spot_id, value, spot_id in imported, spot_id in markers)
+        spot_id: _clean_marker(islet_map, spot_id, value, imported.get(spot_id), spot_id in markers)
         for spot_id, value in raw.items()
     }
 
 
 def _clean_marker(
-    islet_map: dict[str, Any], spot_id: str, value: Any, imported: bool, marked: bool
+    islet_map: dict[str, Any],
+    spot_id: str,
+    value: Any,
+    imported: dict[str, Any] | None,
+    marked: bool,
 ) -> dict[str, Any] | None:
     if not (imported or marked or EDITOR_SPOT_ID.fullmatch(spot_id)):
         raise FieldError(f"{spot_id[:40]}: expected an id of m and 10 hex characters")
     if value is None or value == REMOVED:
         return dict(REMOVED) if imported else None
     try:
-        return spot(value, islet_map["world"])
+        marker = spot(value, islet_map["world"])
     except FieldError as exc:
         raise FieldError(f"{spot_id}: {exc}") from None
+    return {**marker, RELEASED: True} if imported and imported.get("held") else marker
 
 
 def refuse_overflow(islet_map: dict[str, Any], before: Marks, after: Marks) -> None:

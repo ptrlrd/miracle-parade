@@ -276,6 +276,74 @@ def test_an_editor_who_saves_a_held_spot_releases_it_and_undo_holds_it_again(ano
     assert "neighbor-1" not in spots(anon)
 
 
+def held_file(**changes) -> dict:
+    fresh = {**MAP["spots"]["puzzle-1"], "held": True, "picture": NEW_PICTURE, **changes}
+    return fact_file(spots={**copy.deepcopy(MAP["spots"]), "puzzle-1": fresh})
+
+
+def bring_in(db, data: dict) -> None:
+    import_data(db, data)
+    db.commit()
+
+
+PUZZLE = {**SPOT, "type": "puzzle"}
+NEW_PICTURE = "islet-maps/v2/pictures/orchard-1.webp"
+PUBLIC_PATHS = ("/v1/islet/orchard-islet", f"/v1/entities?ids={KEY}", "/v1/export")
+
+
+def test_an_import_that_holds_a_spot_wins_over_an_older_mark(anon, login, mapped, db):
+    editor = login("editor")
+    assert mark(editor, {"puzzle-1": PUZZLE}).status_code == 201
+    assert spots(anon)["puzzle-1"]["x"] == 1.25
+    bring_in(db, held_file())
+    assert "puzzle-1" not in spots(anon)
+    for path in PUBLIC_PATHS:
+        answer = anon.get(path)
+        assert answer.status_code == 200
+        assert "puzzle-1" not in answer.text and NEW_PICTURE not in answer.text
+    assert stored(db).markers == {"puzzle-1": PUZZLE}
+    assert spots(editor, URL)["puzzle-1"] == {**PUZZLE, "held": True, "picture": NEW_PICTURE}
+
+
+def test_saving_the_same_mark_after_the_hold_shows_the_spot_and_undo_holds_it_again(
+    anon, login, mapped, db
+):
+    editor = login("editor")
+    first = mark(editor, {"puzzle-1": PUZZLE}).json()
+    bring_in(db, held_file(spoiler=True))
+    saved = mark(editor, {"puzzle-1": PUZZLE})
+    assert saved.status_code == 201
+    assert spots(anon)["puzzle-1"] == {**PUZZLE, "spoiler": True}
+    for path in PUBLIC_PATHS:
+        text = anon.get(path).text
+        assert NEW_PICTURE not in text and "released" not in text
+    assert editor.post(f"/api/editor/revisions/{saved.json()['id']}/revert").status_code == 200
+    assert "puzzle-1" not in spots(anon)
+    assert editor.post(f"/api/editor/revisions/{first['id']}/revert").status_code == 200
+    assert "puzzle-1" not in spots(anon) and stored(db).markers == {}
+
+
+def test_a_released_spot_stays_shown_until_an_import_holds_it_anew(anon, login, mapped, db):
+    editor = login("editor")
+    bring_in(db, held_file())
+    mark(editor, {"puzzle-1": PUZZLE})
+    bring_in(db, held_file(x=-1))
+    assert spots(anon)["puzzle-1"] == PUZZLE
+    bring_in(db, fact_file())
+    assert spots(anon)["puzzle-1"] == {**PUZZLE, "picture": MAP["spots"]["puzzle-1"]["picture"]}
+    bring_in(db, held_file())
+    assert "puzzle-1" not in spots(anon)
+    mark(editor, {"puzzle-1": PUZZLE})
+    assert spots(anon)["puzzle-1"] == PUZZLE
+
+
+def test_a_removed_spot_stays_removed_when_an_import_holds_and_frees_it(anon, login, mapped, db):
+    mark(login("editor"), {"puzzle-1": None})
+    for data in (held_file(), fact_file()):
+        bring_in(db, data)
+        assert "puzzle-1" not in spots(anon)
+
+
 def test_the_picker_lists_mapped_islets_with_fresh_counts_for_editors_only(
     anon, login, make_bot, mapped
 ):
@@ -470,6 +538,8 @@ def bad(**changes) -> dict:
         (STAR, bad(seenOn="2999-01-01")),
         (STAR, bad(picture="islet-maps/v1/pictures/a.webp")),
         (STAR, bad(held=True)),
+        (STAR, bad(released=True)),
+        ("neighbor-1", bad(released=True)),
         (STAR, bad(removed=True)),
     ],
 )

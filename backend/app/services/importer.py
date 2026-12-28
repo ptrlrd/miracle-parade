@@ -21,7 +21,7 @@ from app.kinds import (
     validate_game,
     validate_override,
 )
-from app.markers import touches_only_the_map
+from app.markers import marks_after_import, touches_only_the_map
 from app.models import CHANGE_TYPES, VISIBILITIES, Dataset, Entity, Revision, Update
 from app.services.editing import _unique_slug, apply_changes, slugify
 
@@ -351,6 +351,10 @@ def _refresh(
             if name in entity.game and name not in row["game"]
         }
         row = {**row, "game": {**row["game"], **kept}}
+        if entity.markers:
+            entity.markers = marks_after_import(
+                entity.markers, entity.game.get("map"), row["game"].get("map")
+            )
     for attr in ("game", "added_in_patch", "icon"):
         if row[attr] is not None and getattr(entity, attr) != row[attr]:
             setattr(entity, attr, row[attr])
