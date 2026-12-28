@@ -534,6 +534,17 @@ class PlanetKeepFlag(Base):
 
     star_code: Mapped[str] = mapped_column(Text, primary_key=True)
     set_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    asked_on: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    confirmed: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    tries: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    next_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class PlanetScanPause(Base):
+    __tablename__ = "planet_scan_pauses"
+
+    key_mark: Mapped[str] = mapped_column(Text, primary_key=True)
+    until: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class AnonymousPassport(Base):

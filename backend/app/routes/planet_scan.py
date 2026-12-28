@@ -17,25 +17,29 @@ from app.deps import (
     write_limiter,
 )
 from app.routes.market import OWNER_REF, OwnerIn, Server, StrictModel
+from app.security import is_device_key
 from app.services import anonymous_passport, glenns_goods, market, planet_scan
 from app.services.editing import Forbidden
+from app.services.planet_scan import ScanRefusal
 
 router = APIRouter(prefix="/api/editor/market", tags=["market"])
 
 TOKEN_HEADER = "x-market-token"
 
-Window = tuple[str, int, int]
+Window = tuple[str, int, int, str]
 
 
 class PlanetScanIn(StrictModel):
     star_code: str = Field(alias="starCode", max_length=60)
     name: str = Field("", max_length=200)
     keep: bool = False
+    overwrite: bool = False
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
 class KeepIn(OwnerIn):
     keep: bool
+    overwrite: bool = False
 
 
 class OfficialPostsIn(StrictModel):
@@ -82,31 +86,61 @@ def _who(owner: market.Owner) -> str:
     return str(owner.user_id or owner.ref_hash or owner.token_hash)
 
 
+def _too_many(refused: HTTPException, window: int = 60) -> ScanRefusal:
+    wait = int((refused.headers or {}).get("Retry-After", window))
+    return ScanRefusal(429, "limit", "Too many requests. Slow down.", retry_after=wait)
+
+
+def _charge_attempt(
+    request: Request, principal: Principal | None, owners: list[market.Owner]
+) -> None:
+    try:
+        if principal is not None and principal.actor.is_bot:
+            bot = f"planet-scan-bot:{principal.actor.user_id}"
+            write_limiter.check(bot, planet_scan.BOT_STARTS_PER_MINUTE)
+        who = _who(owners[0]) if principal is not None else client_address(request)
+        write_limiter.check(f"planet-scan-try:{who}", planet_scan.ATTEMPTS_PER_MINUTE)
+    except HTTPException as refused:
+        raise _too_many(refused) from refused
+
+
 def _windows(who: str, star_code: str, limits: planet_scan.Limits) -> list[Window]:
     day = market.DAY_SECONDS
     windows = [
-        (f"planet-scan:{who}", limits.per_ten_minutes, planet_scan.TEN_MINUTES),
-        (f"planet-scan-day:{who}", limits.per_day, day),
+        (f"planet-scan:{who}", limits.per_ten_minutes, planet_scan.TEN_MINUTES, "limit"),
+        (f"planet-scan-day:{who}", limits.per_day, day, "dayScans"),
     ]
     seen = f"planet-scan-code:{who}:{star_code}"
     try:
         write_limiter.check(seen, 1, window=day, record=False)
     except HTTPException:
         return windows
-    return [*windows, (f"planet-scan-codes:{who}", limits.codes_per_day, day), (seen, 1, day)]
+    return [
+        *windows,
+        (f"planet-scan-codes:{who}", limits.codes_per_day, day, "dayCodes"),
+        (seen, 1, day, "dayCodes"),
+    ]
 
 
 def _charge(windows: list[Window]) -> tuple[str, datetime] | None:
-    for key, limit, window in windows:
+    for key, limit, window, reason in windows:
         try:
             write_limiter.check(key, limit, window=window, record=False)
         except HTTPException as refused:
             wait = int((refused.headers or {}).get("Retry-After", window))
-            reason = "limitDay" if window >= market.DAY_SECONDS else "limit"
             return reason, datetime.now(UTC) + timedelta(seconds=wait)
-    for key, limit, window in windows:
+    for key, limit, window, _reason in windows:
         write_limiter.check(key, limit, window=window)
     return None
+
+
+def _known_device(db: Session, owner: market.Owner, request: Request) -> bool:
+    return (
+        is_device_key(request.headers.get(TOKEN_HEADER, ""))
+        or market.find_listing(db, owner) is not None
+        or planet_scan.owns_scan_or_keep(db, owner)
+        or anonymous_passport.exists(db, owner.token_hash or "")
+    )
 
 
 def _start_windows(
@@ -124,8 +158,31 @@ def _start_windows(
         *_windows(address, star_code, planet_scan.ADDRESS_LIMITS),
     ]
     if market.find_listing(db, owner) is None and not planet_scan.owns_scan_or_keep(db, owner):
-        windows.append((f"market-new:{address}", market.ANONYMOUS_NEW_PER_DAY, market.DAY_SECONDS))
+        windows.append(
+            (
+                f"market-new:{address}",
+                market.ANONYMOUS_NEW_PER_DAY,
+                market.DAY_SECONDS,
+                "newListings",
+            )
+        )
     return windows
+
+
+@router.post(
+    "/device-key",
+    description="A new device key for a visitor who is not signed in. Keep it on the device and "
+    "send it in the x-market-token header, so that a scan belongs to the device from the start.",
+)
+def device_key(
+    request: Request, principal: Principal | None = Depends(get_principal)
+) -> dict[str, str]:
+    if _is_bot(principal):
+        raise Forbidden("Only people on the site use a device key.")
+    _guard_write(request, principal)
+    write_limiter.check(f"device-key:{client_address(request)}", planet_scan.KEYS_PER_MINUTE)
+    token, _owner = market.new_token_owner()
+    return {"token": token}
 
 
 @router.post(
@@ -135,8 +192,10 @@ def _start_windows(
     "every price change. Answers with `scan`: its `state` is waiting, working, done or failed, "
     "with the `position` and `waitSeconds` while it waits, or a `reason` and `retryAt` after it "
     "failed. A second request for the same Star Code joins the scan under way; one for another "
-    "Star Code replaces it. No account is needed: a new device key comes back as `token`. API "
-    "keys send an ownerRef.",
+    "Star Code replaces it. When the scan is done, `listing` and `keep` say what is listed and "
+    "kept. No account is needed: without a device key a new one comes back as `token`. A 409 with "
+    "the `reason` overwrite means that this device holds another listing: send `overwrite` to "
+    "remove it. A 429 or 503 has a `reason` too. API keys send an ownerRef.",
 )
 def start(
     body: PlanetScanIn,
@@ -145,47 +204,39 @@ def start(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     _guard_write(request, principal)
-    planet_scan.require_available()
+    owners = _owners(request, principal, body.owner_ref)
+    _charge_attempt(request, principal, owners)
+    planet_scan.require_available(db)
     star_code, server = planet_scan.checked_code(body.star_code)
     name = planet_scan.checked_name(body.name)
-    owners = _owners(request, principal, body.owner_ref)
-    linked, issued = None, None
-    if _is_bot(principal):
-        write_limiter.check(
-            f"planet-scan-bot:{principal.actor.user_id}", planet_scan.BOT_STARTS_PER_MINUTE
-        )
-        linked = market.linked_account(db, body.owner_ref or "")
-    elif principal is not None and len(owners) > 1:
-        planet_scan.adopt(db, owners[0], owners[1])
-        db.commit()
-    owner = owners[0] if owners else None
-    if owner is not None:
-        answered = planet_scan.already_answered(db, owner, star_code, body.keep)
-        if answered is not None:
-            return {"scan": answered, "token": None}
-    if owner is None or not (
-        principal is not None
-        or market.find_listing(db, owner)
-        or planet_scan.owns_scan_or_keep(db, owner)
-        or anonymous_passport.exists(db, owner.token_hash or "")
-    ):
+    linked = market.linked_account(db, body.owner_ref or "") if _is_bot(principal) else None
+    issued = None
+    if owners and (principal is not None or _known_device(db, owners[0], request)):
+        owner = owners[0]
+    else:
         issued, owner = market.new_token_owner()
-    if planet_scan.line_is_full(db):
+    planet_scan.lock_owners(db, [owner, *owners])
+    if principal is not None and len(owners) > 1:
+        planet_scan.adopt(db, owners[0], owners[1], overwrite=body.overwrite)
+    scan = planet_scan.already_answered(db, owner, star_code, body.keep)
+    if scan is None and planet_scan.line_is_full(db):
         retry_at = datetime.now(UTC) + glenns_goods.AFTER_NO_JOB
-        return {"scan": planet_scan.refusal(star_code, server, "full", retry_at), "token": None}
-    refused = _charge(_start_windows(db, request, principal, owner, star_code))
-    if refused is not None:
-        return {"scan": planet_scan.refusal(star_code, server, *refused), "token": None}
-    scan = planet_scan.start(
-        db,
-        owner,
-        star_code=star_code,
-        server=server,
-        name=name,
-        keep=body.keep,
-        linked_user_id=linked,
-    )
-    return {"scan": scan, "token": issued}
+        scan, issued = planet_scan.refusal(star_code, server, "full", retry_at), None
+    if scan is None:
+        refused = _charge(_start_windows(db, request, principal, owner, star_code))
+        if refused is not None:
+            scan, issued = planet_scan.refusal(star_code, server, *refused), None
+    if scan is None:
+        scan = planet_scan.start(
+            db,
+            owner,
+            star_code=star_code,
+            server=server,
+            name=name,
+            keep=body.keep,
+            linked_user_id=linked,
+        )
+    return {"scan": scan, "token": issued, **planet_scan.finished(db, owner, scan)}
 
 
 def _limit_polls(request: Request, principal: Principal | None, owners: list[market.Owner]) -> None:
@@ -229,7 +280,8 @@ def _change(
 @router.post(
     "/planet-scan/stop",
     description="Stop the caller's scan, or put away one that finished so that it is no longer "
-    "shown. The listing stays as it is. API keys send an ownerRef.",
+    "shown. `stopped` says whether a scan was under way. The listing stays as it is. API keys "
+    "send an ownerRef.",
 )
 def stop(
     body: OwnerIn,
@@ -238,15 +290,15 @@ def stop(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     owners = _change(request, principal, body.owner_ref)
-    planet_scan.stop(db, owners)
-    return planet_scan.state(db, owners)
+    stopped = planet_scan.stop(db, owners)
+    return {**planet_scan.state(db, owners), "stopped": stopped}
 
 
 @router.post(
     "/planet-scan/keep",
     description="Turn scanning the caller's planet again after every price change on or off with "
-    "`keep`. Turning it on needs a scanned listing and lasts for `keepDays`. API keys send an "
-    "ownerRef.",
+    "`keep`. Turning it on needs a scanned listing and lasts for `keepDays`. Answers with what is "
+    "kept (`keep`) and the `listing`. API keys send an ownerRef.",
 )
 def keep(
     body: KeepIn,
@@ -256,11 +308,10 @@ def keep(
 ) -> dict[str, Any]:
     owners = _change(request, principal, body.owner_ref)
     if body.keep:
-        planet_scan.require_available()
+        planet_scan.require_available(db)
         if principal is not None and len(owners) > 1:
-            planet_scan.adopt(db, owners[0], owners[1])
-    planet_scan.set_keep(db, owners, body.keep)
-    return planet_scan.state(db, owners)
+            planet_scan.adopt(db, owners[0], owners[1], overwrite=body.overwrite)
+    return planet_scan.set_keep(db, owners, body.keep)
 
 
 @router.post(
@@ -268,7 +319,7 @@ def keep(
     description="What a player has posted on the game's official market, by `uid` (9 digits) and "
     "`server`. `readAt` is when that market was last read, or null when it has not been read yet; "
     "each post has the item name, the price, the Star Code or null, and `item` when it has a page "
-    "here. The UID is not stored. No account is needed.",
+    "here. Items that are not released are left out. The UID is not stored. No account is needed.",
 )
 def official_posts(
     body: OfficialPostsIn,
@@ -279,7 +330,7 @@ def official_posts(
     if _is_bot(principal):
         raise Forbidden("Only people on the site look up their posts.")
     _guard_write(request, principal)
-    planet_scan.require_available()
+    planet_scan.require_available(db)
     who = str(principal.actor.user_id) if principal else client_address(request)
     write_limiter.check(f"official-posts:{who}", planet_scan.POST_LOOKUPS_PER_MINUTE)
     write_limiter.check(

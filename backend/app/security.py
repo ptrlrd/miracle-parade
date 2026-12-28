@@ -13,6 +13,21 @@ def new_token() -> str:
     return secrets.token_urlsafe(32)
 
 
+def _device_mark(secret: str) -> str:
+    key = get_settings().secret_key.encode()
+    return hmac.new(key, f"device-key:{secret}".encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def new_device_key() -> str:
+    secret = new_token()
+    return f"{secret}.{_device_mark(secret)}"
+
+
+def is_device_key(value: str) -> bool:
+    secret, _, mark = value.partition(".")
+    return same(mark, _device_mark(secret))
+
+
 def sha256(value: str) -> str:
     return hashlib.sha256(value.encode()).hexdigest()
 

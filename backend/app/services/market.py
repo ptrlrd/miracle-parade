@@ -28,7 +28,7 @@ from app.models import (
     PlanetScan,
     User,
 )
-from app.security import new_token, sha256
+from app.security import new_device_key, sha256
 from app.serialize import public_condition
 from app.services import activities, datatables, glenns_goods, uploads
 from app.services.editing import (
@@ -53,6 +53,8 @@ MAX_CROPS = 60
 MAX_SHOP_ITEMS = 40
 SHOP_PRICE_MAX = 9_999_999
 SCANNED_PRICE_MAX = 9_999_999
+MULTIPLIER_MIN = 1
+MULTIPLIER_MAX = 300
 SHOP_PRICE_FACTOR = 2
 LIST_LIMIT = 100
 PASSPORT_FRIENDS = 3
@@ -176,7 +178,7 @@ def reference_owner(owner_ref: str) -> Owner:
 
 
 def new_token_owner() -> tuple[str, Owner]:
-    token = new_token()
+    token = new_device_key()
     return token, Owner(token_hash=sha256(token))
 
 
@@ -648,7 +650,13 @@ def store_listing(
     return listing
 
 
-def scanned_price(coin: int) -> int | None:
+def multiplier_is_likely(multiplier: int | None) -> bool:
+    return multiplier is not None and MULTIPLIER_MIN <= multiplier <= MULTIPLIER_MAX
+
+
+def scanned_price(coin: int, multiplier: int | None) -> int | None:
+    if not multiplier_is_likely(multiplier):
+        return None
     return coin if 0 < coin <= SCANNED_PRICE_MAX else None
 
 
@@ -672,7 +680,7 @@ def scanned_crops(
     priced: dict[str, int] = {}
     for scanned in found:
         crop = by_number.get(str(scanned.number)) or by_name.get(scanned.name.lower())
-        price = scanned_price(scanned.coin)
+        price = scanned_price(scanned.coin, scanned.multiplier)
         if crop is not None and price is not None and crop.key not in priced:
             priced[crop.key] = price
     return [{"id": key, "price": price} for key, price in priced.items()][:MAX_CROPS]
@@ -1604,6 +1612,15 @@ def _described(entity: Entity) -> dict[str, Any]:
     return described
 
 
+def _by_usual_price(
+    crop: Crop, offers: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    ranked = sorted(offers, key=lambda offer: -offer["price"])
+    usual = [offer for offer in ranked if crop.low <= offer["price"] <= crop.high]
+    unusual = [offer for offer in ranked if not crop.low <= offer["price"] <= crop.high]
+    return usual, unusual
+
+
 def board(session: Session, server: str) -> dict[str, Any]:
     now = datetime.now(UTC)
     data = market_data(session)
@@ -1629,12 +1646,14 @@ def board(session: Session, server: str) -> dict[str, Any]:
     entities = _crop_entities(session, [data.crops[key] for key in paying])
     crops = []
     for key, offers in paying.items():
-        offers.sort(key=lambda offer: -offer["price"])
+        crop = data.crops[key]
+        usual, unusual = _by_usual_price(crop, offers)
+        offers = [*usual, *unusual]
         crops.append(
             {
-                **_crop_payload(entities, data.crops[key]),
+                **_crop_payload(entities, crop),
                 "wanted": key in wanted,
-                "best": offers[0]["price"],
+                "best": usual[0]["price"] if usual else None,
                 "planets": len(offers),
                 "offers": offers[:CROP_OFFERS],
             }
@@ -1642,8 +1661,8 @@ def board(session: Session, server: str) -> dict[str, Any]:
     crops.sort(
         key=lambda crop: (
             not crop["wanted"],
-            -crop["best"] / crop["max"],
-            -crop["best"],
+            -(crop["best"] or 0) / crop["max"],
+            -(crop["best"] or 0),
             crop["id"],
         )
     )

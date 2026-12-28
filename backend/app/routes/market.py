@@ -24,6 +24,7 @@ from app.deps import (
 )
 from app.routes.auth import CharacterIn, PlayerIn
 from app.routes.public import LANGS
+from app.security import is_device_key
 from app.serialize import only_locales
 from app.services import (
     anonymous_passport,
@@ -66,6 +67,7 @@ class ListingIn(StrictModel):
     name: str = Field("", max_length=200)
     crops: list[CropIn] = Field(default_factory=list, max_length=200)
     shop: list[str | ShopItemIn] = Field(default_factory=list, max_length=200)
+    overwrite: bool = False
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
@@ -262,7 +264,8 @@ def listing_card(
     "/board",
     description="One server's Greenmarket and Glenn's Goods today, from what players post on the "
     "Market page. `crops` has each crop with its price range, whether it is `wanted` now, the "
-    "`best` posted price and up to ten `offers`; `shop` has each item with up to 25. An offer "
+    "`best` posted price inside that range (null when every price is outside it) and up to ten "
+    "`offers`; `shop` has each item with up to 25. An offer "
     "is one planet: the Star Code and planet name its owner posted, the `price` and `savedAt`. "
     "`source` says whether a price was `scanned` or reported by a `player`; `scan` is null, or "
     "who scanned the planet (`by`, `url`), when (`scannedAt`), until when the prices count "
@@ -351,7 +354,7 @@ def save(
         _limit_account_saves(request, principal)
         owner = market.account_owner(principal.actor.user_id)
         if token:
-            planet_scan.adopt(db, owner, token)
+            planet_scan.adopt(db, owner, token, overwrite=body.overwrite)
     else:
         _limit_anonymous_saves(request)
         owner = token
@@ -381,7 +384,10 @@ def save(
             market.ANONYMOUS_NEW_PER_DAY,
             window=market.DAY_SECONDS,
         )
-        if owner is None or not anonymous_passport.exists(db, owner.token_hash or ""):
+        if owner is None or not (
+            is_device_key(request.headers.get(TOKEN_HEADER, ""))
+            or anonymous_passport.exists(db, owner.token_hash or "")
+        ):
             issued, owner = market.new_token_owner()
     linked = (
         market.linked_account(db, body.owner_ref) if owner.ref_hash and body.owner_ref else None

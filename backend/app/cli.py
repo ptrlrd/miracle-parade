@@ -144,6 +144,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"deleted": deleted}))
         return 0
     if args.command == "planet-scans":
+        get_settings().check_partner_address()
         planet_scan.run_pass(database.SessionLocal)
         return 0
     if args.command == "hoyolab-try":

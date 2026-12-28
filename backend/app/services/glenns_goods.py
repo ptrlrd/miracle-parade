@@ -2,8 +2,7 @@ import json
 import logging
 import threading
 import time
-from collections.abc import Iterator
-from contextlib import contextmanager
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -19,18 +18,21 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 NAME = "Glenn's Goods"
 SITE = "https://glennsgoods.com"
 SERVER_NAMES = {"america": "us", "europe": "eu", "asia": "asia", "tw": "cht"}
-TIMEOUT_SECONDS = 8.0
-DEADLINE_SECONDS = 10.0
+CONNECT_SECONDS = 3.0
+DEADLINE_SECONDS = 6.0
 BODY_MAX_BYTES = 512_000
 CALLS_AT_ONCE = 8
-SLOT_WAIT_SECONDS = 1.0
 CROPS_MAX = 60
 POSTS_MAX = 100
 NAME_MAX = 80
 WHOLE_MAX = 2**53
 AFTER_NO_JOB = timedelta(minutes=1)
 AFTER_FAILED_JOB = timedelta(minutes=10)
+AFTER_KEY_REFUSED = timedelta(minutes=10)
 LONGEST_WAIT = timedelta(days=1)
+NORMAL_PERCENT = 100
+NEVER_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
+UNDER_WAY = {"queued": "waiting", "running": "working", "working": "working"}
 
 REASONS = {
     "door": "closed",
@@ -46,18 +48,31 @@ REASONS = {
 
 transport: httpx.BaseTransport | None = None
 _slots = threading.BoundedSemaphore(CALLS_AT_ONCE)
+_calls = ThreadPoolExecutor(max_workers=CALLS_AT_ONCE, thread_name_prefix="partner")
+
+Answer = tuple[httpx.Response, dict[str, Any]]
 
 
 class Refused(Exception):
-    def __init__(self, reason: str, wait: timedelta = AFTER_NO_JOB) -> None:
+    def __init__(
+        self, reason: str, wait: timedelta = AFTER_NO_JOB, *, accepted: bool = False
+    ) -> None:
         super().__init__(reason)
         self.reason = reason
         self.wait = wait
+        self.accepted = accepted
 
 
 class Unanswered(Refused):
-    def __init__(self) -> None:
+    def __init__(self, *, slow: bool = False, sent: bool = True) -> None:
         super().__init__("down")
+        self.slow = slow
+        self.sent = sent
+
+
+class KeyRefused(Refused):
+    def __init__(self, wait: timedelta = AFTER_KEY_REFUSED) -> None:
+        super().__init__("unavailable", wait)
 
 
 class NoSlot(Exception):
@@ -73,6 +88,7 @@ class ScannedCrop:
     number: int
     name: str
     coin: int
+    multiplier: int | None
 
 
 @dataclass(frozen=True)
@@ -129,6 +145,12 @@ def _whole(value: Any) -> int | None:
     return value
 
 
+def _multiplier(change: Any) -> int | None:
+    if isinstance(change, bool) or not isinstance(change, int) or abs(change) >= WHOLE_MAX:
+        return None
+    return NORMAL_PERCENT + change
+
+
 def _count(value: Any) -> int | None:
     number = _whole(value)
     return min(number, 1_000_000) if number is not None else None
@@ -162,17 +184,7 @@ def _retry_after(response: httpx.Response) -> timedelta | None:
     return min(max(wait, timedelta(seconds=1)), LONGEST_WAIT)
 
 
-@contextmanager
-def _slot() -> Iterator[None]:
-    if not _slots.acquire(timeout=SLOT_WAIT_SECONDS):
-        raise NoSlot
-    try:
-        yield
-    finally:
-        _slots.release()
-
-
-def _send(method: str, path: str, **request: Any) -> tuple[httpx.Response, dict[str, Any]]:
+def _exchange(method: str, path: str, **request: Any) -> Answer:
     settings = get_settings()
     key = settings.gg_api_key.get_secret_value().strip()
     headers = {"authorization": f"Bearer {key}", "accept": "application/json"}
@@ -183,7 +195,7 @@ def _send(method: str, path: str, **request: Any) -> tuple[httpx.Response, dict[
             httpx.Client(
                 base_url=settings.glenns_goods_url,
                 transport=transport,
-                timeout=TIMEOUT_SECONDS,
+                timeout=httpx.Timeout(DEADLINE_SECONDS, connect=CONNECT_SECONDS),
                 follow_redirects=False,
                 headers=headers,
             ) as client,
@@ -191,15 +203,20 @@ def _send(method: str, path: str, **request: Any) -> tuple[httpx.Response, dict[
         ):
             for chunk in response.iter_bytes():
                 body.extend(chunk)
-                if len(body) > BODY_MAX_BYTES or time.monotonic() > deadline:
-                    logger.warning("the partner's answer was too large or too slow")
+                if len(body) > BODY_MAX_BYTES:
+                    logger.warning("the partner's answer was too large")
                     raise Unanswered
+                if time.monotonic() > deadline:
+                    raise Unanswered(slow=True)
     except httpx.HTTPError as failure:
         logger.warning("the partner could not be reached: %s", failure.__class__.__name__)
-        raise Unanswered from failure
+        raise Unanswered(
+            slow=isinstance(failure, httpx.ReadTimeout),
+            sent=not isinstance(failure, NEVER_SENT),
+        ) from failure
     if response.status_code in (401, 403):
         logger.error("the partner refused the key: GG_API_KEY needs to be replaced")
-        raise Refused("down")
+        raise KeyRefused
     try:
         answer = json.loads(bytes(body))
     except (ValueError, RecursionError):
@@ -210,11 +227,26 @@ def _send(method: str, path: str, **request: Any) -> tuple[httpx.Response, dict[
     return response, answer
 
 
-def _read(path: str, **request: Any) -> tuple[httpx.Response, dict[str, Any]]:
+def _exchange_and_free_the_slot(method: str, path: str, request: dict[str, Any]) -> Answer:
     try:
-        return _send("GET", path, **request)
-    except Unanswered:
-        return _send("GET", path, **request)
+        return _exchange(method, path, **request)
+    finally:
+        _slots.release()
+
+
+def _send(method: str, path: str, **request: Any) -> Answer:
+    if not _slots.acquire(blocking=False):
+        raise NoSlot
+    try:
+        call = _calls.submit(_exchange_and_free_the_slot, method, path, request)
+    except RuntimeError:
+        _slots.release()
+        raise NoSlot from None
+    try:
+        return call.result(timeout=DEADLINE_SECONDS)
+    except TimeoutError:
+        logger.warning("the partner took too long to answer")
+        raise Unanswered(slow=True) from None
 
 
 def _refusal(response: httpx.Response, answer: dict[str, Any]) -> Refused:
@@ -240,7 +272,9 @@ def _planet(raw: Any) -> Planet:
         crop = _fields(entry)
         number, coin = _whole(crop.get("item_id")), _whole(crop.get("coin"))
         if number is not None and coin is not None:
-            crops.append(ScannedCrop(number, _text(crop.get("name")), coin))
+            crops.append(
+                ScannedCrop(number, _text(crop.get("name")), coin, _multiplier(crop.get("pct")))
+            )
     return Planet(
         star_code=star_code.strip().upper(),
         server=server,
@@ -258,14 +292,17 @@ def _job(answer: dict[str, Any]) -> Job:
     if status == "failed":
         why = answer.get("why")
         reason = REASONS.get(why, "down") if isinstance(why, str) else "down"
-        raise Refused(reason, AFTER_NO_JOB if number is None else AFTER_FAILED_JOB)
+        if number is None:
+            raise Refused(reason)
+        raise Refused(reason, AFTER_FAILED_JOB, accepted=True)
     if status == "ok":
         return Job(number, "done", planet=_planet(answer.get("planet")))
-    if status not in ("queued", "working") or number is None:
+    state = UNDER_WAY.get(status) if isinstance(status, str) else None
+    if state is None or number is None:
         raise Unanswered
     return Job(
         number,
-        "working" if status == "working" else "waiting",
+        state,
         position=_count(answer.get("position")) or None,
         wait_seconds=_count(answer.get("wait_s")),
         paused=answer.get("paused") is True,
@@ -276,28 +313,27 @@ def submit(star_code: str, keep_listed: bool | None = None) -> Job:
     body: dict[str, Any] = {"code": star_code}
     if keep_listed is not None:
         body["autolist"] = keep_listed
-    with _slot():
-        response, answer = _send("POST", "/api/market/planets/job", json=body)
+    response, answer = _send("POST", "/api/market/planets/job", json=body)
     if response.status_code != 200:
         raise _refusal(response, answer)
     return _job(answer)
 
 
 def poll(job_id: int) -> Job:
-    with _slot():
-        response, answer = _read(f"/api/market/planets/job/{job_id}")
+    response, answer = _send("GET", f"/api/market/planets/job/{job_id}")
     if response.status_code == 404:
         raise UnknownJob
+    if response.status_code == 429:
+        raise Refused("busy", _retry_after(response) or AFTER_NO_JOB)
     if response.status_code != 200:
         raise Unanswered
     return _job(answer)
 
 
 def posts(server: str, uid: str) -> Posts:
-    with _slot():
-        response, answer = _read(
-            "/api/market/posts", params={"server": SERVER_NAMES[server], "uid": uid}
-        )
+    response, answer = _send(
+        "GET", "/api/market/posts", params={"server": SERVER_NAMES[server], "uid": uid}
+    )
     if response.status_code != 200:
         raise _refusal(response, answer)
     found = []

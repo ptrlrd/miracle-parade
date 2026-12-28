@@ -1,14 +1,18 @@
 import json
 import logging
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 
 import httpx
 import pytest
+import sentry_sdk
 from pydantic import SecretStr
 from sqlalchemy import select, text, update
 
-from app import cli
-from app.config import get_settings
+from app import cli, main
+from app.config import Settings, get_settings
 from app.deps import write_limiter
 from app.models import (
     MarketListing,
@@ -61,6 +65,10 @@ class Partner:
         self.failure = None
         self.down = False
         self.lose = False
+        self.refuse_polls = None
+        self.delay = 0.0
+        self.auto = set()
+        self.wants_auto = set()
         self.posts = {"checked_at": None, "posts": []}
 
     def planet(self, code, crops=((1, "Tomato", 40), (2, "Wheat", 10)), **changes):
@@ -74,8 +82,8 @@ class Partner:
             "greenmarket": {
                 "open": True,
                 "crops": [
-                    {"item_id": number, "name": name, "coin": coin, "pct": 1, "icon": None}
-                    for number, name, coin in crops
+                    {"item_id": number, "name": name, "coin": coin, "pct": pct, "icon": None}
+                    for number, name, coin, pct in ((*crop, 1)[:4] for crop in crops)
                 ],
             },
             "resets": resets(hours=1, stock_hours=2),
@@ -89,12 +97,16 @@ class Partner:
         if self.queued:
             return {**job, "status": "queued", "position": 3, "wait_s": 36, "paused": False}
         planet = self.planets.get(code) or self.planet(code)
+        if code in self.wants_auto:
+            self.auto.add(code)
         return {**job, "status": "ok", "paused": False, "planet": planet}
 
     def __call__(self, request):
         assert request.headers["authorization"] == f"Bearer {KEY}"
         body = json.loads(request.content) if request.content else None
         self.requests.append((request.method, request.url.path, body))
+        if self.delay:
+            time.sleep(self.delay)
         if self.down:
             raise httpx.ConnectError("unreachable")
         if request.url.path == "/api/market/posts":
@@ -103,10 +115,19 @@ class Partner:
             if self.refuse:
                 status, detail, headers = self.refuse
                 return httpx.Response(status, json={"detail": detail}, headers=headers)
+            if body.get("autolist") is False:
+                self.auto.discard(body["code"])
+            if body.get("autolist") is True and not self.failure:
+                self.wants_auto.add(body["code"])
+            elif not self.queued:
+                self.wants_auto.discard(body["code"])
             self.next_id += 1
             self.jobs[self.next_id] = body["code"]
             return httpx.Response(200, json=self.answer(self.next_id, body["code"]))
         number = int(request.url.path.rsplit("/", 1)[1])
+        if self.refuse_polls:
+            status, detail, headers = self.refuse_polls
+            return httpx.Response(status, json={"detail": detail}, headers=headers)
         if self.lose:
             return httpx.Response(404, json={"detail": {"status": "failed", "why": "not_found"}})
         return httpx.Response(200, json=self.answer(number, self.jobs[number]))
@@ -285,7 +306,7 @@ def test_a_failed_scan_leaves_the_listing_and_is_remembered(
         ((409, {"status": "failed", "why": "many"}, {}), "full", 60),
         ((429, {"status": "failed", "why": "cooldown"}, {"Retry-After": "300"}), "busy", 300),
         ((422, "Send a Star Code.", {}), "shape", 60),
-        ((401, "No.", {}), "down", 60),
+        ((401, "No.", {}), "unavailable", 600),
         ((503, "No.", {}), "down", 60),
     ],
 )
@@ -522,6 +543,7 @@ def test_a_kept_planet_is_read_again_after_a_price_change(anon, db, stocked, par
 
 def test_a_kept_planet_ends_after_four_misses(anon, db, stocked, partner):
     token = scan(anon, keep=True)["token"]
+    planet_scan.run_pass(cli.database.SessionLocal)
     partner.failure = "door"
     for miss in range(1, 5):
         due(db)
@@ -589,19 +611,20 @@ def test_a_device_scans_three_star_codes_a_day(anon, db, stocked, partner):
     write_limiter._hits = {
         key: hits for key, hits in write_limiter._hits.items() if not key.startswith("planet-scan:")
     }
-    assert scan(anon, "EUR-AAAA0009", token=token)["scan"]["reason"] == "limitDay"
+    assert scan(anon, "EUR-AAAA0009", token=token)["scan"]["reason"] == "dayCodes"
     assert scan(anon, "EUR-AAAA0001", token=token)["scan"]["state"] == "done"
 
 
 def test_an_address_makes_five_new_listings_a_day_before_anything_is_sent(
-    anon, db, stocked, partner
+    anon, login, db, stocked, partner
 ):
     for _ in range(5):
         assert scan(anon)["scan"]["state"] == "done"
     sent = len(partner.requests)
     refused = scan(anon)
-    assert refused["scan"]["reason"] == "limitDay" and refused["token"] is None
+    assert refused["scan"]["reason"] == "newListings" and refused["token"] is None
     assert len(partner.requests) == sent
+    assert scan(login("member"))["scan"]["state"] == "done"
 
 
 def test_the_whole_site_has_forty_scans_waiting_at_most(anon, db, stocked, partner, monkeypatch):
@@ -725,3 +748,499 @@ def test_deleting_an_account_stops_keeping_its_planet(login, db, stocked, partne
     db.commit()
     planet_scan.run_pass(cli.database.SessionLocal)
     assert partner.submitted[-1] == {"code": CODE, "autolist": False}
+
+
+def passes(times=1):
+    for _ in range(times):
+        planet_scan.run_pass(cli.database.SessionLocal)
+
+
+def flags_due(db):
+    db.execute(update(PlanetKeepFlag).values(next_at=datetime.now(UTC) - timedelta(seconds=1)))
+    db.commit()
+
+
+def signals(partner):
+    return [body["autolist"] for body in partner.submitted if "autolist" in body]
+
+
+REFUSALS = [
+    (429, {"status": "failed", "why": "day"}, {}),
+    (429, {"status": "failed", "why": "cooldown"}, {"Retry-After": "120"}),
+    (409, {"status": "failed", "why": "many"}, {}),
+    (409, {"status": "failed", "why": "door"}, {}),
+    (400, {"status": "failed", "why": "something-new"}, {}),
+    (401, "No.", {}),
+    (503, "No.", {}),
+]
+
+
+@pytest.mark.parametrize("refusal", REFUSALS)
+def test_turning_keep_off_is_repeated_until_the_partner_takes_it(
+    anon, db, stocked, partner, refusal
+):
+    token = scan(anon, keep=True)["token"]
+    passes()
+    assert partner.auto == {CODE}
+    change(anon, "keep", token, keep=False)
+    partner.refuse = refusal
+    passes()
+    assert signals(partner) == [True, False] and partner.auto == {CODE}
+    passes()
+    assert signals(partner) == [True, False]
+    partner.refuse = None
+    db.execute(text("delete from planet_scan_pauses"))
+    flags_due(db)
+    passes(2)
+    assert signals(partner) == [True, False, False] and partner.auto == set()
+    assert db.scalars(select(PlanetKeepFlag)).all() == []
+
+
+def test_turning_keep_off_is_repeated_while_an_earlier_request_is_in_line(
+    anon, db, stocked, partner
+):
+    token = scan(anon, keep=True)["token"]
+    partner.queued = True
+    passes()
+    change(anon, "keep", token, keep=False)
+    passes()
+    partner.queued = False
+    partner.auto.add(CODE)
+    flags_due(db)
+    passes(2)
+    assert partner.auto == set()
+    assert signals(partner)[-1] is False
+    assert db.scalars(select(PlanetKeepFlag)).all() == []
+
+
+@pytest.mark.parametrize("refusal", REFUSALS[:-1])
+def test_a_choice_made_elsewhere_is_never_turned_off(anon, db, stocked, partner, refusal):
+    partner.auto = {CODE}
+    token = scan(anon, keep=True)["token"]
+    partner.refuse = refusal
+    passes()
+    change(anon, "keep", token, keep=False)
+    partner.refuse = None
+    db.execute(text("delete from planet_scan_pauses"))
+    db.commit()
+    flags_due(db)
+    passes(2)
+    assert False not in signals(partner) and partner.auto == {CODE}
+
+
+def test_an_unanswered_request_that_may_have_arrived_is_taken_back(anon, db, stocked, partner):
+    token = scan(anon, keep=True)["token"]
+    partner.refuse = REFUSALS[-1]
+    passes()
+    change(anon, "keep", token, keep=False)
+    partner.refuse = None
+    flags_due(db)
+    passes()
+    assert signals(partner) == [True, False]
+
+
+def test_stuck_signals_do_not_block_the_others(anon, db, stocked, partner, monkeypatch):
+    monkeypatch.setattr(planet_scan, "FLAGS_PER_PASS", 1)
+    first = scan(anon, ip="10.0.0.1", keep=True)["token"]
+    second = scan(anon, OTHER, ip="10.0.0.2", keep=True)["token"]
+    passes(2)
+    assert partner.auto == {CODE, OTHER}
+    for token in (first, second):
+        change(anon, "keep", token, keep=False)
+    partner.refuse = REFUSALS[3]
+    passes()
+    partner.refuse = None
+    passes()
+    assert len(partner.auto) == 1
+
+
+def test_scans_of_visitors_do_not_hold_back_kept_planets(anon, db, stocked, partner, monkeypatch):
+    monkeypatch.setattr(planet_scan, "AUTOMATIC_AT_ONCE", 1)
+    scan(anon, ip="10.0.0.1", keep=True)
+    partner.queued = True
+    scan(anon, OTHER, ip="10.0.0.2")
+    due(db)
+    sent = len(partner.submitted)
+    passes()
+    assert {"code": CODE} in partner.submitted[sent:]
+    monkeypatch.setattr(planet_scan, "SCANS_AT_ONCE", 2)
+    assert scan(anon, "EUR-QQQQ1111", ip="10.0.0.3")["scan"]["state"] == "waiting"
+
+
+def test_a_full_line_of_rereads_does_not_hold_back_the_off_signal(
+    anon, db, stocked, partner, monkeypatch
+):
+    token = scan(anon, ip="10.0.0.1", keep=True)["token"]
+    scan(anon, OTHER, ip="10.0.0.2", keep=True)
+    passes()
+    change(anon, "keep", token, keep=False)
+    due(db)
+    monkeypatch.setattr(planet_scan, "AUTOMATIC_AT_ONCE", 0)
+    passes()
+    assert partner.auto == {OTHER}
+
+
+def test_a_crowded_partner_keeps_the_scan_and_is_left_alone(anon, db, stocked, partner):
+    partner.queued = True
+    token = scan(anon)["token"]
+    partner.refuse_polls = (429, {"status": "failed", "why": "cooldown"}, {"Retry-After": "300"})
+    rested(db)
+    assert look(anon, token)["scan"]["state"] == "waiting"
+    asked = len(partner.requests)
+    rested(db)
+    passes()
+    assert look(anon, token)["scan"]["state"] == "waiting"
+    assert len(partner.requests) == asked
+    db.expire_all()
+    wait = db.scalars(select(PlanetScan)).one().retry_at - datetime.now(UTC)
+    assert timedelta(seconds=290) < wait <= timedelta(seconds=300)
+
+    partner.refuse_polls, partner.queued = None, False
+    db.execute(update(PlanetScan).values(retry_at=datetime.now(UTC)))
+    rested(db)
+    assert look(anon, token)["scan"]["state"] == "done"
+    assert len(partner.submitted) == 1
+
+
+def test_a_lost_job_waits_when_it_cannot_be_sent_again(anon, db, stocked, partner):
+    partner.queued = partner.lose = True
+    token = scan(anon)["token"]
+    partner.refuse = REFUSALS[1]
+    rested(db)
+    assert look(anon, token)["scan"]["state"] == "waiting"
+
+
+def test_a_running_job_counts_as_working(anon, db, stocked, partner):
+    partner.queued = True
+    token = scan(anon)["token"]
+    answer = partner.answer
+    partner.answer = lambda number, code: {**answer(number, code), "status": "running"}
+    rested(db)
+    assert look(anon, token)["scan"]["state"] == "working"
+
+
+def test_every_start_is_limited_even_when_it_only_joins(anon, make_bot, db, stocked, partner):
+    partner.queued = True
+    token = scan(anon)["token"]
+    for _ in range(planet_scan.ATTEMPTS_PER_MINUTE - 1):
+        assert scan(anon, token=token)["scan"]["state"] == "waiting"
+    refused = anon.post(f"{BASE}/planet-scan", json={"starCode": CODE}, headers={TOKEN: token})
+    assert refused.status_code == 429
+    assert refused.json()["reason"] == "limit" and int(refused.headers["Retry-After"]) > 0
+    assert len(partner.submitted) == 1
+
+    bot = make_bot(name="mobai", scopes=(SCOPE_MARKET,))
+    for _ in range(planet_scan.ATTEMPTS_PER_MINUTE):
+        scan(bot, OTHER, ownerRef="1234567890")
+    body = {"starCode": OTHER, "ownerRef": "1234567890"}
+    assert bot.post(f"{BASE}/planet-scan", json=body).json()["reason"] == "limit"
+
+
+def test_a_slow_partner_does_not_hold_the_request(anon, db, stocked, partner, monkeypatch):
+    monkeypatch.setattr(glenns_goods, "DEADLINE_SECONDS", 0.3)
+    partner.delay = 1.0
+    began = time.monotonic()
+    started = scan(anon)
+    assert time.monotonic() - began < 0.9
+    assert started["scan"]["state"] == "waiting"
+    assert len(partner.requests) == 1
+    time.sleep(0.9)
+    partner.delay = 0
+    monkeypatch.setattr(glenns_goods, "DEADLINE_SECONDS", 6.0)
+    rested(db)
+    assert look(anon, started["token"])["scan"]["state"] == "done"
+
+
+def test_a_partner_that_never_answers_is_given_up_after_two_minutes(
+    anon, db, stocked, partner, monkeypatch
+):
+    monkeypatch.setattr(glenns_goods, "DEADLINE_SECONDS", 0.1)
+    partner.delay = 0.2
+    token = scan(anon)["token"]
+    old = datetime.now(UTC) - timedelta(minutes=3)
+    db.execute(update(PlanetScan).values(started_at=old))
+    rested(db)
+    assert look(anon, token)["scan"]["reason"] == "down"
+
+
+def test_a_call_without_a_free_line_returns_at_once(anon, db, stocked, partner, monkeypatch):
+    monkeypatch.setattr(glenns_goods, "_slots", threading.BoundedSemaphore(1))
+    glenns_goods._slots.acquire()
+    began = time.monotonic()
+    started = scan(anon)
+    assert started["scan"]["state"] == "waiting" and lookup(anon).status_code == 503
+    assert time.monotonic() - began < 0.9
+    assert partner.requests == []
+    glenns_goods._slots.release()
+    rested(db)
+    assert look(anon, started["token"])["scan"]["state"] == "done"
+
+
+def test_a_refused_key_stops_the_calls_until_it_is_replaced(
+    anon, db, stocked, partner, monkeypatch
+):
+    partner.queued = True
+    waiting = scan(anon, ip="10.0.0.1", keep=True)["token"]
+    scan(anon, OTHER, ip="10.0.0.2")
+    partner.refuse_polls = partner.refuse = (401, "No.", {})
+    rested(db)
+    refused = look(anon, waiting)
+    assert refused["available"] is False
+    assert refused["scan"]["reason"] == "unavailable"
+    asked = len(partner.requests)
+    rested(db)
+    passes(3)
+    assert look(anon, waiting)["scan"]["state"] == "failed"
+    off = anon.post(f"{BASE}/planet-scan", json={"starCode": CODE})
+    assert off.status_code == 503 and off.json()["reason"] == "unavailable"
+    assert 0 < int(off.headers["Retry-After"]) <= 600
+    assert lookup(anon).status_code == 503
+    assert len(partner.requests) == asked
+    assert {row.state for row in db.scalars(select(PlanetScan))} == {"failed"}
+
+    monkeypatch.setattr(get_settings(), "gg_api_key", SecretStr("another-key"))
+    assert anon.get(f"{BASE}/mine").json()["planetScan"]["available"] is True
+
+
+def test_the_device_owns_its_first_scan_before_the_partner_answers(
+    make_client, db, stocked, partner
+):
+    visitor, reloaded = make_client(), make_client()
+    token = visitor.post(f"{BASE}/device-key", json={}).json()["token"]
+    partner.delay = 1.5
+    with ThreadPoolExecutor(1) as pool:
+        leaving = pool.submit(scan, visitor, token=token, name="Mochi")
+        time.sleep(0.7)
+        shown = reloaded.get(f"{BASE}/mine", headers={TOKEN: token}).json()["planetScan"]["scan"]
+        assert shown is not None and shown["state"] == "waiting"
+        answer = leaving.result()
+    assert answer["token"] is None and answer["scan"]["state"] == "done"
+    assert look(reloaded, token)["listing"]["starCode"] == CODE
+    assert reloaded.post(f"{BASE}/mine/delete", headers={TOKEN: token}).status_code == 200
+    assert listed(reloaded) == []
+
+
+def test_only_keys_made_here_are_taken_from_a_device(anon, db, stocked, partner):
+    token = anon.post(f"{BASE}/device-key", json={}).json()["token"]
+    assert scan(anon, token=token)["token"] is None
+    assert scan(anon, token="made-up")["token"] is not None
+    assert scan(anon, token=f"{token[:-1]}x")["token"] is not None
+    for _ in range(planet_scan.KEYS_PER_MINUTE - 1):
+        assert anon.post(f"{BASE}/device-key", json={}).status_code == 200
+    assert anon.post(f"{BASE}/device-key", json={}).status_code == 429
+
+
+@pytest.mark.parametrize("codes", [(CODE, CODE), (CODE, OTHER)])
+def test_two_starts_at_once_share_the_scan(make_client, db, stocked, partner, codes):
+    clients = [make_client(), make_client()]
+    partner.queued = True
+    for round_number in range(6):
+        write_limiter.reset()
+        address = f"10.0.1.{round_number}"
+        token = clients[0].post(f"{BASE}/device-key", json={}).json()["token"]
+        together = threading.Barrier(2)
+
+        def press(at, token=token, address=address, together=together):
+            together.wait()
+            headers = {TOKEN: token, "X-Real-IP": address}
+            body = {"starCode": codes[at]}
+            return clients[at].post(f"{BASE}/planet-scan", json=body, headers=headers)
+
+        sent = len(partner.submitted)
+        with ThreadPoolExecutor(2) as pool:
+            answers = list(pool.map(press, range(2)))
+        assert [answer.status_code for answer in answers] == [200, 200]
+        assert {answer.json()["scan"]["state"] for answer in answers} == {"waiting"}
+        charged = len(write_limiter._hits[f"planet-scan:{address}"])
+        assert charged == len(set(codes))
+        assert len(partner.submitted) - sent <= len(set(codes))
+        rows = db.scalars(select(PlanetScan).execution_options(populate_existing=True)).all()
+        assert len(rows) == round_number + 1
+        db.commit()
+
+
+def test_a_start_that_was_replaced_meanwhile_still_answers(anon, db, stocked, partner):
+    token = anon.post(f"{BASE}/device-key", json={}).json()["token"]
+    submit = partner.answer
+
+    def replaced(number, code):
+        with cli.database.SessionLocal() as other:
+            other.query(PlanetScan).delete()
+            other.commit()
+        return submit(number, code)
+
+    partner.answer = replaced
+    assert scan(anon, token=token)["scan"]["state"] == "stopped"
+
+
+def test_a_second_listing_on_the_device_is_removed_only_when_confirmed(
+    anon, login, db, stocked, partner
+):
+    member = login("member")
+    assert post(member).status_code == 200
+    token = scan(anon, OTHER)["token"]
+    sent = len(partner.requests)
+    headers = {TOKEN: token}
+    asked = member.post(f"{BASE}/planet-scan", json={"starCode": CODE}, headers=headers)
+    assert asked.status_code == 409
+    assert (asked.json()["reason"], asked.json()["starCode"]) == ("overwrite", OTHER)
+    assert post(member, token=token).status_code == 409
+    kept = member.post(f"{BASE}/planet-scan/keep", json={"keep": True}, headers=headers)
+    assert kept.status_code == 409
+    assert len(partner.requests) == sent and look(anon, token)["listing"]["starCode"] == OTHER
+
+    assert scan(member, token=token, overwrite=True)["scan"]["state"] == "done"
+    assert look(anon, token)["listing"] is None
+    assert db.scalars(select(MarketListing.star_code)).all() == [CODE]
+
+
+def test_a_finished_start_and_keep_say_what_is_listed(make_bot, db, stocked, partner):
+    bot = make_bot(name="mobai", scopes=(SCOPE_MARKET,))
+    ref = {"ownerRef": "1234567890"}
+    done = scan(bot, keep=True, **ref)
+    assert done["listing"]["starCode"] == CODE and done["keep"]["starCode"] == CODE
+    kept = change(bot, "keep", keep=False, **ref).json()
+    assert kept["listing"]["starCode"] == CODE and kept["keep"] is None
+    assert change(bot, "stop", **ref).json()["stopped"] is False
+    partner.queued = True
+    waiting = scan(bot, OTHER, **ref)
+    assert waiting["listing"] is None and waiting["keep"] is None
+    assert change(bot, "stop", **ref).json()["stopped"] is True
+    assert change(bot, "stop", **ref).json()["stopped"] is False
+
+
+def test_scans_and_star_codes_of_a_day_have_their_own_reasons(make_bot, db, stocked, partner):
+    bot = make_bot(name="mobai", scopes=(SCOPE_MARKET,))
+    limits = planet_scan.PERSON_LIMITS
+
+    def rest():
+        write_limiter._hits = {
+            key: hits
+            for key, hits in write_limiter._hits.items()
+            if not key.startswith(("planet-scan:", "planet-scan-try:"))
+        }
+
+    for at in range(limits.codes_per_day):
+        rest()
+        scan(bot, f"EUR-AAAA000{at}", ownerRef="1234567890")
+    rest()
+    assert scan(bot, "EUR-AAAA0009", ownerRef="1234567890")["scan"]["reason"] == "dayCodes"
+    for _ in range(limits.per_day - limits.codes_per_day):
+        rest()
+        assert scan(bot, "EUR-AAAA0001", ownerRef="1234567890")["scan"]["state"] == "done"
+    rest()
+    assert scan(bot, "EUR-AAAA0001", ownerRef="1234567890")["scan"]["reason"] == "dayScans"
+
+
+def test_a_price_is_kept_only_with_a_likely_multiplier(anon, db, stocked, partner):
+    partner.planets[CODE] = partner.planet(
+        CODE, ((1, "Tomato", 4, -83), (2, "Wheat", 90, 201), (3, "Pumpkin", 50, None))
+    )
+    token = scan(anon)["token"]
+    assert look(anon, token)["listing"]["crops"] == [{"id": "tomato", "price": 4}]
+    kept = [market.scanned_price(9, percent) for percent in (None, 0, 1, 300, 301)]
+    assert kept == [None, None, 9, 9, None]
+
+
+def test_prices_outside_the_range_are_shown_but_never_the_best(anon, db, stocked, partner):
+    partner.planets[CODE] = partner.planet(CODE, ((1, "Tomato", 140, 190), (2, "Wheat", 3, -80)))
+    scan(anon, ip="10.0.0.1")
+    post(anon, ip="10.0.0.2", starCode=OTHER, crops=[{"id": "tomato", "price": 13}])
+    crops = {crop["id"]: crop for crop in read_board(anon)["crops"]}
+    assert crops["tomato"]["best"] == 13
+    assert [offer["price"] for offer in crops["tomato"]["offers"]] == [13, 140]
+    assert crops["wheat"]["best"] is None
+    assert [offer["price"] for offer in crops["wheat"]["offers"]] == [3]
+
+
+def test_unreleased_items_never_appear_in_official_posts(anon, db, stocked, partner):
+    held = [
+        ("furniture.30300", "Moon Throne", "held"),
+        ("furniture.30301", "Seen Chair", "held"),
+        ("furniture.30302", "Seen Chair", "public"),
+        ("neighbor.90001", "Zephyrine", "held"),
+        ("clothing.30303", "Quiet Hat", "dormant"),
+    ]
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": key,
+                    "kind": key.split(".")[0],
+                    "visibility": visibility,
+                    "slug": f"{name.lower().replace(' ', '-')}-{key[-3:]}",
+                    "name": {"eng": name},
+                    "description": {"eng": f"{name}."},
+                    "game": {},
+                }
+                for key, name, visibility in held
+            ],
+        },
+    )
+    db.commit()
+    names = {
+        30300: "Something",
+        30303: "Quiet Hat",
+        1: "moon throne",
+        2: "Zephyrine's Lamp",
+        3: "Seen Chair",
+        4: "Plain Stool",
+    }
+    partner.posts = {
+        "checked_at": 1_798_668_455,
+        "posts": [
+            {"item_id": number, "name": name, "price": 5, "code": CODE}
+            for number, name in names.items()
+        ],
+    }
+    shown = lookup(anon).json()["posts"]
+    assert [(post["name"], post["item"]) for post in shown] == [
+        ("Seen Chair", None),
+        ("Plain Stool", None),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("address", "environment", "fits"),
+    [
+        ("https://glennsgoods.com", "production", True),
+        ("https://glennsgoods.com/", "production", True),
+        ("http://localhost:9000", "development", True),
+        ("http://127.0.0.1:9000", "test", True),
+        ("http://localhost:9000", "production", False),
+        ("http://glennsgoods.com", "development", False),
+        ("https://user:pass@glennsgoods.com", "development", False),
+        ("https://", "development", False),
+        ("glennsgoods.com", "development", False),
+        ("https://glennsgoods.com/other?x=1", "development", False),
+        ("https://glennsgoods.com:port", "development", False),
+        ("", "development", False),
+    ],
+)
+def test_the_partner_address_is_checked_at_startup(address, environment, fits):
+    production = {"secret_key": "s" * 40, "cookie_secure": True}
+    settings = Settings(glenns_goods_url=address, environment=environment, **production)
+    if fits:
+        settings.check_startup()
+        return
+    with pytest.raises(RuntimeError, match="MP_GLENNS_GOODS_URL"):
+        settings.check_startup()
+
+
+def test_error_reports_never_hold_the_device_key(monkeypatch):
+    started = {}
+    monkeypatch.setattr(sentry_sdk, "init", lambda **options: started.update(options))
+    main._start_error_reporting("https://key@errors.example/1", "test")
+    event = {
+        "request": {"headers": {"X-Market-Token": "secret-key", "Accept": "text/html"}},
+        "extra": {"environ": {"HTTP_X_MARKET_TOKEN": "secret-key"}},
+        "contexts": {
+            "scope": {"headers": [("x-market-token", "secret-key"), ("x-csrf-token", "c")]}
+        },
+    }
+    for hook in ("before_send", "before_send_transaction"):
+        cleaned = started[hook](event, {})
+        assert "secret-key" not in json.dumps(cleaned)
+        assert cleaned["request"]["headers"]["Accept"] == "text/html"

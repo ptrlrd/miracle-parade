@@ -36,7 +36,7 @@ from app.routes import (
     uid_import,
 )
 from app.services.editing import ServiceError
-from app.services.hoyolab_links import HoyolabRefusal, who_can_link
+from app.services.hoyolab_links import who_can_link
 
 DESCRIPTION = """
 Read-only game data for Petit Planet, as shown on miracleparade.com.
@@ -58,6 +58,29 @@ Please credit miracleparade.com when you use this data.
 """
 
 
+PRIVATE_HEADERS = frozenset({"x-market-token", "x-csrf-token"})
+
+
+def without_private_headers(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {
+            key: "[Filtered]"
+            if str(key).lower().replace("_", "-").removeprefix("http-") in PRIVATE_HEADERS
+            else without_private_headers(held)
+            for key, held in value.items()
+        }
+    if isinstance(value, list | tuple):
+        parts = [without_private_headers(held) for held in value]
+        if len(parts) == 2 and str(parts[0]).lower() in PRIVATE_HEADERS:
+            return [parts[0], "[Filtered]"]
+        return parts
+    return value
+
+
+def scrub_report(event: Any, _hint: Any) -> Any:
+    return without_private_headers(event)
+
+
 def _start_error_reporting(dsn: str, environment: str) -> None:
     if not dsn:
         return
@@ -72,6 +95,8 @@ def _start_error_reporting(dsn: str, environment: str) -> None:
         max_request_body_size="never",
         traces_sample_rate=0.05,
         disabled_integrations=[HttpxIntegration()],
+        before_send=scrub_report,
+        before_send_transaction=scrub_report,
     )
 
 
@@ -202,8 +227,11 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(ServiceError)
     def service_error(_request: Request, exc: ServiceError) -> JSONResponse:
-        details = exc.details() if isinstance(exc, HoyolabRefusal) else {}
-        return JSONResponse({"detail": exc.message, **details}, status_code=exc.status)
+        return JSONResponse(
+            {"detail": exc.message, **exc.details()},
+            status_code=exc.status,
+            headers=exc.headers(),
+        )
 
     app.include_router(auth.router, include_in_schema=False)
     app.include_router(editor.router, include_in_schema=False)

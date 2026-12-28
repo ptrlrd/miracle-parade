@@ -67,6 +67,12 @@ class ServiceError(Exception):
         super().__init__(message)
         self.message = message
 
+    def details(self) -> dict[str, Any]:
+        return {}
+
+    def headers(self) -> dict[str, str]:
+        return {}
+
 
 class Forbidden(ServiceError):
     status = 403

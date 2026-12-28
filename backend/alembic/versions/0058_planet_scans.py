@@ -91,10 +91,20 @@ def upgrade() -> None:
         sa.Column(
             "set_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()
         ),
+        switch("asked_on"),
+        switch("confirmed"),
+        sa.Column("tries", sa.Integer, nullable=False, server_default=sa.text("0")),
+        moment("next_at", nullable=False),
+    )
+    op.create_table(
+        "planet_scan_pauses",
+        sa.Column("key_mark", sa.Text, primary_key=True),
+        moment("until", nullable=False),
     )
 
 
 def downgrade() -> None:
+    op.drop_table("planet_scan_pauses")
     op.drop_table("planet_keep_flags")
     op.drop_index("ix_planet_keeps_next", table_name="planet_keeps")
     op.drop_table("planet_keeps")
