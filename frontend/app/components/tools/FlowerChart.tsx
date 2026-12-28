@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { CHART_ANCHOR, chartAnchor, flowLayout } from "@/lib/flower-chart";
+import { hashOf } from "@/lib/hash";
 import { FlowerPicture } from "./FlowerPicture";
 import type { FlowerSpeciesView, FlowerView } from "./FlowerBreeder";
 
@@ -60,7 +61,7 @@ function Card({
 export function FlowerChart({ species }: { species: FlowerSpeciesView[] }) {
   const t = useTranslations("flowers");
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    const id = hashOf(window.location.hash);
     if (id.startsWith(CHART_ANCHOR)) document.getElementById(id)?.scrollIntoView();
   }, []);
   const stepLabel = (number: number) => t("step", { number });
