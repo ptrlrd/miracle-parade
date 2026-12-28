@@ -45,16 +45,22 @@ interface Loaded {
   page: BlueprintPage | null;
 }
 
-export function BlueprintGallery({ tags, kind = "blueprint" }: { tags: BlueprintTags; kind?: PostKind }) {
+interface GalleryProps {
+  tags: BlueprintTags;
+  kind?: PostKind;
+  first?: BlueprintPage | null;
+}
+
+export function BlueprintGallery({ tags, kind = "blueprint", first = null }: GalleryProps) {
   return (
-    <Suspense fallback={<GalleryView tags={tags} kind={kind} search="" />}>
-      <GalleryFromUrl tags={tags} kind={kind} />
+    <Suspense fallback={<GalleryView tags={tags} kind={kind} first={first} search="" />}>
+      <GalleryFromUrl tags={tags} kind={kind} first={first} />
     </Suspense>
   );
 }
 
-function GalleryFromUrl({ tags, kind }: { tags: BlueprintTags; kind: PostKind }) {
-  return <GalleryView tags={tags} kind={kind} search={useSearchParams().toString()} />;
+function GalleryFromUrl(props: Required<GalleryProps>) {
+  return <GalleryView {...props} search={useSearchParams().toString()} />;
 }
 
 function writeUrl(query: BlueprintQuery, push: boolean) {
@@ -127,7 +133,7 @@ function TagFilter({
   );
 }
 
-function GalleryView({ tags, kind, search }: { tags: BlueprintTags; kind: PostKind; search: string }) {
+function GalleryView({ tags, kind, first, search }: Required<GalleryProps> & { search: string }) {
   const outfits = kind === "outfit";
   const t = useTranslations("blueprints");
   const ts = useTranslations("blueprintSocial");
@@ -138,7 +144,9 @@ function GalleryView({ tags, kind, search }: { tags: BlueprintTags; kind: PostKi
   const query = parseBlueprintQuery(search);
   const key = blueprintSearch(query);
   const [round, setRound] = useState(0);
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [loaded, setLoaded] = useState<Loaded | null>(
+    first ? { key: blueprintSearch(EMPTY_QUERY), round: 0, page: first } : null,
+  );
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [pieceRound, setPieceRound] = useState(0);
   const resultsRef = useRef<HTMLElement>(null);

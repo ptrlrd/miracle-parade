@@ -312,7 +312,7 @@ function TopTen({
   );
 }
 
-export function CatchRecords({ creatures }: { creatures: RecordCreature[] }) {
+export function CatchRecords({ creatures, first = null }: { creatures: RecordCreature[]; first?: TopCatch[] | null }) {
   const t = useTranslations("catchRecords");
   const fb = useTranslations("friendBoard");
   const category = useTranslations("catchRecords.categories");
@@ -327,7 +327,7 @@ export function CatchRecords({ creatures }: { creatures: RecordCreature[] }) {
 
   const [filter, setFilter] = useState<Filter>("all");
   const [stamp, setStamp] = useState(0);
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [loaded, setLoaded] = useState<Loaded | null>(first ? { filter: "all", stamp: 0, records: first } : null);
   const [own, setOwn] = useState<{ key: string; records: OwnCatch[] } | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);

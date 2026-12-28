@@ -5,11 +5,13 @@ import { BlueprintGallery } from "@/app/components/blueprints/BlueprintGallery";
 import { MiniCornerTabs } from "@/app/components/blueprints/MiniCornerTabs";
 import { PageData } from "@/app/components/server/PageData";
 import { SharePage } from "@/app/components/share/SharePage";
+import { OutfitIdeas } from "@/app/components/blueprints/OutfitIdeas";
 import { buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { BLUEPRINTS_PATH, OUTFITS_PATH, OUTFIT_SHARE_PATH, SAVED_PATH } from "@/lib/blueprints";
 import { getBlueprintTags } from "@/lib/blueprints-server";
+import { firstOutfits, outfitIdeas } from "@/lib/first-pages";
 import { pageMetadata } from "@/lib/seo";
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { withMessages } from "@/app/components/shell/withMessages";
@@ -21,7 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function OutfitsPage() {
   const locale = (await getLocale()) as Locale;
-  const [t, tags] = await Promise.all([getTranslations(), getBlueprintTags(locale)]);
+  const [t, tags, first] = await Promise.all([getTranslations(), getBlueprintTags(locale), firstOutfits()]);
+  const ideas = first?.total === 0 ? await outfitIdeas(locale) : [];
 
   return (
     <>
@@ -52,7 +55,8 @@ async function OutfitsPage() {
       />
       <PageBody>
         <MiniCornerTabs current="outfit" />
-        <BlueprintGallery tags={tags} kind="outfit" />
+        <BlueprintGallery tags={tags} kind="outfit" first={first} />
+        <OutfitIdeas sets={ideas} />
       </PageBody>
     </>
   );

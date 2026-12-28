@@ -574,6 +574,22 @@ export function mostUsedMaterials(items: readonly FinderItem[], count: number): 
     .slice(0, count);
 }
 
+export const SUGGESTED_ITEMS = 8;
+const EXAMPLE_FACTS = 40;
+
+export interface FinderStarter {
+  suggestions: Pick<FinderItem, "key" | "name">[];
+  example: FinderItem;
+}
+
+export function finderStarter(items: readonly FinderItem[]): FinderStarter | null {
+  const materials = mostUsedMaterials(items, SUGGESTED_ITEMS);
+  const known = materials.filter((item) => item.sources.length > 0);
+  const example = known.find((item) => factCount(item) <= EXAMPLE_FACTS) ?? known.at(-1);
+  if (!example) return null;
+  return { suggestions: materials.map(({ key, name }) => ({ key, name })), example };
+}
+
 const FACT_ORDER: FactType[] = [...SOURCE_TYPES, ...USE_TYPES];
 
 export function orderedFacts(facts: readonly FinderFact[]): FinderFact[] {

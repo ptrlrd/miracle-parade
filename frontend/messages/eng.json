@@ -3465,6 +3465,7 @@
     "failed": "The item list could not be loaded.",
     "retry": "Try again",
     "tryThese": "Most used materials",
+    "example": "For example",
     "count": "{count, plural, one {# match} other {# matches}}",
     "noMatch": "No item matches \"{query}\". Check the spelling or try a shorter name.",
     "sources": "Where it comes from",
@@ -5372,6 +5373,8 @@
     "searchOutfits": "Search outfits"
   },
   "outfitPosts": {
+    "ideas": "Sets to start from",
+    "ideasLead": "Nobody has shared a look yet. Open a full set to try it on, then share your own version.",
     "title": "Outfits",
     "pageTitle": "Petit Planet MiniCorner outfits: OOTD looks shared by players",
     "lead": "Outfits of the day from Petit Planet players. See what they're wearing, open a look in My Look, and share your own.",

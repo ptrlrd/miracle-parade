@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { DataTable } from "./data-tables";
 import {
   buildFinderIndex,
+  finderStarter,
   ingredientGroups,
   mostUsedMaterials,
   orderedFacts,
@@ -399,6 +400,22 @@ describe("searching the item finder", () => {
 
   it("suggests the materials most recipes need", () => {
     expect(mostUsedMaterials(items, 5).map((item) => item.name)).toEqual(["Broken Wood", "Raw Timber"]);
+  });
+
+  it("starts with the materials and one finished example that has a source and a use", () => {
+    const fact = (label: string) => ({ type: "recipe" as const, label });
+    const item = (name: string, sources: number, uses: number): FinderItem => ({
+      key: name,
+      name,
+      sources: Array.from({ length: sources }, (_, at) => ({ type: "shop" as const, label: `s${at}` })),
+      uses: Array.from({ length: uses }, (_, at) => fact(`u${at}`)),
+    });
+    const starter = finderStarter([item("Wood", 1, 60), item("Resin", 0, 50), item("Sap", 2, 20), item("Lamp", 1, 0)])!;
+    expect(starter.suggestions.map(({ name }) => name)).toEqual(["Wood", "Resin", "Sap"]);
+    expect(starter.example.name).toBe("Sap");
+    expect(finderStarter([item("Wood", 1, 60)])?.example.name).toBe("Wood");
+    expect(finderStarter([item("Resin", 0, 5)])).toBeNull();
+    expect(finderStarter([])).toBeNull();
   });
 
   it("orders facts by type", () => {
