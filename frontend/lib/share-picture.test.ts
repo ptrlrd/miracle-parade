@@ -127,7 +127,7 @@ describe("entity share metadata", () => {
     for (const fields of [{ icon: `${CDN}/mors.webp` }, {}]) {
       const meta = await entityMetadata(entity(fields));
       expect(meta.openGraph?.images).toMatchObject([
-        { url: "https://miracleparade.com/og/eng/currencies/dough.jpg?v=3", width: 1200, height: 630 },
+        { url: "https://miracleparade.com/og/eng/currencies/dough.jpg?v=4", width: 1200, height: 630 },
       ]);
       expect(meta.twitter).toMatchObject({ card: "summary_large_image" });
       expect(meta.alternates?.canonical).toBe("/currencies/dough");

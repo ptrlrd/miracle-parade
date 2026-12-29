@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Fixed the Neighbors' eyes in My Look and in shared link pictures: they now have their eye whites, highlights and pupils, as they do in the game"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
         "date": "2026-12-28",
         "title": {
           "eng": "My Look, the Market, the Discord bot page, the islet chest checklist and the home page tools are now in all 15 languages"

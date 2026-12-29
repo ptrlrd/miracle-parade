@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site";
 export const CARD_PATH = "/og";
 export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 630;
-export const CARD_VERSION = "3";
+export const CARD_VERSION = "4";
 const EXTENSIONS = { ".jpg": "jpeg", ".png": "png" } as const;
 const SHARED_EXTENSION = ".jpg";
 
