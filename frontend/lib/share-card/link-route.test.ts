@@ -106,6 +106,18 @@ describe("link picture route", { timeout: 30_000 }, () => {
     }
   });
 
+  it("keeps a card only briefly when one of its pictures could not be reached", async () => {
+    serveLogoAsPng();
+    const inner = globalThis.fetch as unknown as (url: string) => Promise<Response>;
+    vi.stubGlobal("fetch", async (url: string) => {
+      if (url.includes("/full/")) throw new Error("timed out");
+      return inner(url);
+    });
+    const response = await (await route())("eng/recipes/stew.jpg");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("public, max-age=300, s-maxage=600");
+  });
+
   it("gives an unknown page the home card with a short cache", async () => {
     serveLogoAsPng();
     const get = await route();

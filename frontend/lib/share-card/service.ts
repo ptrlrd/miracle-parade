@@ -3,7 +3,7 @@ import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
 import { backendGetFresh } from "@/lib/backend";
 import { gameName, SITE_NAME } from "@/lib/seo";
 import { SITE_ICON, SITE_ICON_ON_DARK, SITE_URL } from "@/lib/site";
-import { asJpeg, composeArt, finishCard } from "./compose";
+import { asJpeg, composeArt, finishCard, type CardArt } from "./compose";
 import { cardFonts, glyphFonts, titleFonts } from "./fonts";
 import { keepRecent } from "./kept";
 import type { LinkCard } from "./link-card";
@@ -48,7 +48,7 @@ const KEEPING = process.env.NODE_ENV === "production";
 
 const finished = keepRecent<Drawing>(CACHE_SIZE, KEEP_MS);
 const drawings = keepRecent<Drawing>(CACHE_SIZE, KEEP_MS);
-const compositions = keepRecent<Buffer>(ART_CACHE_SIZE, KEEP_MS);
+const compositions = keepRecent<CardArt>(ART_CACHE_SIZE, KEEP_MS);
 const inFlight = new Map<string, Promise<RenderedCard>>();
 const slots = createSlots(MAX_RENDERS);
 
@@ -90,12 +90,12 @@ async function draw(words: CardWords, model: CardModel, strict: boolean): Promis
   );
 }
 
-async function artFor(card: LinkCard): Promise<Buffer> {
+async function artFor(card: LinkCard): Promise<CardArt> {
   const key = JSON.stringify([card.layout, card.backdrop, card.subjects]);
   const known = compositions.get(key);
   if (known) return known;
   const art = await composeArt(card);
-  if (KEEPING) compositions.set(key, art);
+  if (KEEPING && art.whole) compositions.set(key, art);
   return art;
 }
 
@@ -113,12 +113,12 @@ async function drawLinkCard(
   const [art, logo] = await Promise.all([artFor(card), loadPicture(SITE_ICON_ON_DARK)]);
   const overlay = await renderOverlay(card, locale, logo, fonts);
   const drawing: Drawing = {
-    image: await finishCard(art, overlay, format),
+    image: await finishCard(art.picture, overlay, format),
     type: format === "png" ? "image/png" : "image/jpeg",
-    complete: true,
+    complete: logo !== null && ready && art.whole,
   };
-  if (KEEPING && logo && ready) drawings.set(key, drawing);
-  return { ...drawing, complete: logo !== null && ready };
+  if (KEEPING && drawing.complete) drawings.set(key, drawing);
+  return drawing;
 }
 
 async function newDrawing(words: CardWords, href: string, format: CardImageFormat): Promise<Drawing | null> {

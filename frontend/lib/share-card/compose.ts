@@ -27,16 +27,19 @@ export async function loadSharp(): Promise<Sharp> {
   return (await import("sharp")).default;
 }
 
-export async function fetchPicture(url: string): Promise<Buffer | null> {
-  if (!isTrustedPictureUrl(url)) return null;
+type Fetched = Buffer | "missing" | "unreachable";
+
+async function fetchPicture(url: string): Promise<Fetched> {
+  if (!isTrustedPictureUrl(url)) return "missing";
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), cache: "no-store" });
+    if (!response.ok) return response.status === 404 || response.status === 410 ? "missing" : "unreachable";
     const type = (response.headers.get("content-type") ?? "").split(";")[0].trim();
-    if (!response.ok || !ACCEPTED.test(type)) return null;
+    if (!ACCEPTED.test(type)) return "missing";
     const bytes = Buffer.from(await response.arrayBuffer());
-    return bytes.byteLength > MAX_BYTES ? null : bytes;
+    return bytes.byteLength > MAX_BYTES ? "missing" : bytes;
   } catch {
-    return null;
+    return "unreachable";
   }
 }
 
@@ -67,10 +70,19 @@ function fitsScene(width: number, height: number): boolean {
   return width >= PICTURE_MIN_WIDTH && ratio >= PICTURE_MIN_RATIO && ratio <= PICTURE_MAX_RATIO;
 }
 
-async function drawBackdrop(sharp: Sharp, { sources, focus, picky }: CardBackdrop): Promise<Buffer> {
+interface Drawn<T> {
+  drawn: T | null;
+  whole: boolean;
+}
+
+async function drawBackdrop(sharp: Sharp, { sources, focus, picky }: CardBackdrop): Promise<Drawn<Buffer>> {
+  let whole = true;
   for (const [at, url] of sources.entries()) {
     const bytes = await fetchPicture(url);
-    if (!bytes) continue;
+    if (typeof bytes === "string") {
+      if (bytes === "unreachable") whole = false;
+      continue;
+    }
     const { width, height } = await sharp(bytes, { limitInputPixels: MAX_PIXELS }).metadata();
     if (picky && at < sources.length - 1 && !fitsScene(width, height)) continue;
     const scale = Math.max(CARD_WIDTH / width, CARD_HEIGHT / height);
@@ -78,7 +90,7 @@ async function drawBackdrop(sharp: Sharp, { sources, focus, picky }: CardBackdro
       width: Math.max(CARD_WIDTH, Math.round(width * scale)),
       height: Math.max(CARD_HEIGHT, Math.round(height * scale)),
     };
-    return sharp(bytes, { limitInputPixels: MAX_PIXELS })
+    const drawn = await sharp(bytes, { limitInputPixels: MAX_PIXELS })
       .flatten({ background: token("ground") })
       .resize(covered.width, covered.height, { fit: "fill" })
       .extract({
@@ -89,8 +101,9 @@ async function drawBackdrop(sharp: Sharp, { sources, focus, picky }: CardBackdro
       })
       .png({ compressionLevel: 1 })
       .toBuffer();
+    return { drawn, whole };
   }
-  throw new MissingArt("No backdrop loaded");
+  return { drawn: null, whole };
 }
 
 interface Layer {
@@ -137,10 +150,14 @@ async function trimmed(sharp: Sharp, bytes: Buffer): Promise<Buffer> {
     .catch(() => picture);
 }
 
-async function drawSubject(sharp: Sharp, subject: CardSubject): Promise<OverlayOptions[] | null> {
+async function drawSubject(sharp: Sharp, subject: CardSubject): Promise<Drawn<OverlayOptions[]>> {
+  let whole = true;
   for (const url of subject.sources) {
     const bytes = await fetchPicture(url);
-    if (!bytes) continue;
+    if (typeof bytes === "string") {
+      if (bytes === "unreachable") whole = false;
+      continue;
+    }
     const { data: input, info } = await sharp(await trimmed(sharp, bytes))
       .resize(subject.width, subject.height, { fit: "inside" })
       .png({ compressionLevel: 1 })
@@ -148,28 +165,35 @@ async function drawSubject(sharp: Sharp, subject: CardSubject): Promise<OverlayO
     const left = Math.round(subject.x - info.width / 2);
     const top = Math.round(subject.placing === "standing" ? subject.y : subject.y - info.height / 2);
     const shadow = await shadowOf(sharp, input);
-    return [
+    const drawn = [
       ...(await clipped(sharp, { ...shadow, left: left - SHADOW.reach, top: top - SHADOW.reach + SHADOW.drop })),
       ...(await clipped(sharp, { input, width: info.width, height: info.height, left, top })),
     ];
+    return { drawn, whole };
   }
-  return null;
+  return { drawn: null, whole };
 }
 
-export async function composeArt(card: LinkCard): Promise<Buffer> {
+export interface CardArt {
+  picture: Buffer;
+  whole: boolean;
+}
+
+export async function composeArt(card: LinkCard): Promise<CardArt> {
   const sharp = await loadSharp();
-  const [backdrop, ...subjects] = await Promise.all([
+  const [backdrop, subjects] = await Promise.all([
     drawBackdrop(sharp, card.backdrop),
-    ...card.subjects.map((subject) => drawSubject(sharp, subject)),
+    Promise.all(card.subjects.map((subject) => drawSubject(sharp, subject))),
   ]);
-  const drawn = subjects.filter((layers): layers is OverlayOptions[] => layers !== null);
-  if (card.subjects.length > 0 && drawn.length === 0) throw new MissingArt("No subject loaded");
+  if (!backdrop.drawn) throw new MissingArt("No backdrop loaded");
+  if (subjects.length > 0 && subjects.every(({ drawn }) => !drawn)) throw new MissingArt("No subject loaded");
   const panel = card.layout === "side" ? [{ input: Buffer.from(sidePanelSvg()), left: 0, top: 0 }] : [];
-  return sharp(backdrop)
-    .composite([...panel, ...drawn.flat()])
+  const picture = await sharp(backdrop.drawn)
+    .composite([...panel, ...subjects.flatMap(({ drawn }) => drawn ?? [])])
     .removeAlpha()
     .jpeg({ quality: ART_QUALITY, chromaSubsampling: "4:4:4" })
     .toBuffer();
+  return { picture, whole: backdrop.whole && subjects.every(({ whole }) => whole) };
 }
 
 export async function finishCard(art: Buffer, overlay: ArrayBuffer, format: CardImageFormat): Promise<Uint8Array<ArrayBuffer>> {
