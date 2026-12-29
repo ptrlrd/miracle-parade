@@ -145,6 +145,11 @@ def _code_rows(table: dict[str, Any]) -> list[dict[str, Any]] | None:
     return None
 
 
+def ended_stamp(now: datetime) -> str:
+    day_before = (now.astimezone(UTC) - timedelta(days=1)).date().isoformat()
+    return f"{day_before}T23:59:59+00:00"
+
+
 def merge_feed(
     table: dict[str, Any],
     memory: dict[str, Any],
@@ -157,8 +162,7 @@ def merge_feed(
         raise CodesSyncError("the redeem codes table has no codes section")
     today = now.date().isoformat()
     stamp = now.astimezone(UTC).isoformat(timespec="seconds")
-    day_before = (now.astimezone(UTC) - timedelta(days=1)).date().isoformat()
-    ended = f"{day_before}T23:59:59+00:00"
+    ended = ended_stamp(now)
     seen: dict[str, Any] = memory.setdefault("seen", {})
     by_code = {
         str(row.get("code", "")).upper(): row

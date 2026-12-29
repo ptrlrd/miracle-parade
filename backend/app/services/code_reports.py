@@ -10,8 +10,8 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import CodeReport, Dataset
+from app.services.code_feed import ended_stamp
 from app.services.editing import Actor, Conflict, NotFound
-from app.services.hoyolab_codes import still_open
 from app.services.stats import require_admin
 
 DATASET = "redeem-codes"
@@ -84,6 +84,14 @@ def clear(session: Session, actor: Actor, code: str) -> None:
         raise NotFound("No reports for that code.")
 
 
+def _ends_by(until: Any, moment: str) -> bool:
+    try:
+        end = datetime.fromisoformat(until)
+    except (TypeError, ValueError):
+        return False
+    return (end if end.tzinfo else end.replace(tzinfo=UTC)) <= datetime.fromisoformat(moment)
+
+
 def expire(session: Session, actor: Actor, code: str) -> dict[str, str]:
     require_admin(actor)
     wanted = code.upper()
@@ -92,9 +100,9 @@ def expire(session: Session, actor: Actor, code: str) -> dict[str, str]:
     row = next((row for row in _code_rows(data) if row["code"].upper() == wanted), None)
     if table is None or row is None:
         raise NotFound("Unknown code.")
-    now = datetime.now(UTC)
-    if still_open(row.get("until"), now):
-        row["until"] = now.isoformat(timespec="seconds")
+    ended = ended_stamp(datetime.now(UTC))
+    if not _ends_by(row.get("until"), ended):
+        row["until"] = ended
         table.data = data
     session.execute(delete(CodeReport).where(CodeReport.code == wanted))
     return {"expired": wanted, "until": row["until"]}
