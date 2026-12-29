@@ -2736,6 +2736,7 @@
       "title": "Quality, yield and fertilizer rules in full",
       "lead": "The numbers behind crop grades: what each grade needs, what raises quality and yield, the odds at each point total, pest chances, fertilizers, composter materials and the Radiant Crown colors."
     },
+    "yieldGap": "The chances listed for the best step add up to {total}%. We don't know what the other {rest}% gives.",
     "stagesFull": {
       "title": "Growth stages of trees, shrubs and flowers",
       "lead": "The seed, each stage in order and the full-grown plant, plus what a tree bears and what it drops when chopped. Each plant's own page shows its row."

@@ -120,7 +120,7 @@ describe("size rank", () => {
     expect(sizeRank([], "a")).toBeNull();
   });
 
-  it("splits a group into thirds by largest size", () => {
+  it("names only the ends of a group and leaves its middle average", () => {
     const rows = ["a", "b", "c", "d", "e", "f"].map((ref, at) => ({
       key: ref,
       ref,
@@ -162,6 +162,38 @@ describe("size rank", () => {
     expect(sizeBand(rows, "x")).toBe("largest");
     expect(sizeBand(rows, "y")).toBe("smallest");
     expect(sizeBand(rows, "z")).toBe("smallest");
+  });
+
+  describe("with the ties that creature sizes really have", () => {
+    const group = (steps: readonly (readonly [max: number, creatures: number])[]) =>
+      steps.flatMap(([max, creatures]) =>
+        Array.from({ length: creatures }, (_, at) => ({
+          key: `${max}-${at}`,
+          ref: `${max}-${at}`,
+          label: `${max}-${at}`,
+          icon: null,
+          range: { min: 1, max },
+        })),
+      );
+    const insects = group([[70, 8], [60, 17], [50, 3], [48, 6], [42, 1], [38, 10], [36, 1], [34, 9], [33, 1], [30, 18], [26, 2], [24, 21]]);
+    const fish = group([[300, 5], [190, 14], [180, 1], [120, 34], [80, 48], [74, 1], [50, 37]]);
+
+    it.each([
+      ["Kabuto Beetle", insects, "30-0", 57, 97],
+      ["Red-Spotted Loach", fish, "80-0", 55, 140],
+    ])("calls %s average, since many creatures are larger and many are smaller", (_, rows, ref, rank, count) => {
+      expect(sizeRank(rows, ref)).toEqual({ rank, count });
+      expect(sizeBand(rows, ref)).toBe("average");
+    });
+
+    it("still names both ends of each group", () => {
+      expect([sizeBand(fish, "300-0"), sizeBand(fish, "50-36")]).toEqual(["largest", "smallest"]);
+      expect([sizeBand(insects, "70-0"), sizeBand(insects, "24-20")]).toEqual(["largest", "smallest"]);
+    });
+
+    it("does not call a rank in the larger half small, however many share the smallest size", () => {
+      expect(sizeBand(group([[90, 40], [20, 60]]), "20-0")).toBe("average");
+    });
   });
 
   it("gives no band without a range, a lone creature or an unknown ref", () => {

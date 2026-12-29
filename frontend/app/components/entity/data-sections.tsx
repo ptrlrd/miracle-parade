@@ -17,7 +17,7 @@ import { FlowerDyeBlock } from "@/app/components/entity/FlowerDyeBlock";
 import { flowerDye } from "@/lib/flower-dye";
 import { isletPage, rowIsletName } from "@/lib/islets";
 import { requestSubjects } from "@/lib/item-finder";
-import { localize } from "@/lib/localize";
+import { inEnglish, localize } from "@/lib/localize";
 import { setPage } from "@/lib/sets";
 import { DOUGH_ICON } from "@/lib/site";
 import type { Entity, Localized } from "@/types/game-data";
@@ -1106,7 +1106,9 @@ export function DataParts({
               </PartHeading>
             )}
             {mention.intro && (
-              <p className="mb-2 max-w-measure text-small text-muted">{localize(mention.intro, ctx.locale)}</p>
+              <p lang={inEnglish(mention.intro, ctx.locale) ? "en" : undefined} className="mb-2 max-w-measure text-small text-muted">
+                {localize(mention.intro, ctx.locale)}
+              </p>
             )}
             <Layout mention={mention} ctx={ctx} />
           </div>
