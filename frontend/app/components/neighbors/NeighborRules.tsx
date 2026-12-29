@@ -201,11 +201,12 @@ export async function NeighborJumpBar() {
 }
 
 export async function NeighborRules() {
-  const [locale, t, common, planner] = await Promise.all([
+  const [locale, t, common, planner, memos] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations("neighborRules"),
     getTranslations("common"),
     getTranslations("neighborPlanner"),
+    getTranslations("memosPage"),
   ]);
   const [data, houses] = await Promise.all([loadNeighborTables(locale, TABLES), neighborsWithHouseRequest()]);
   const { ctx } = data;
@@ -294,6 +295,7 @@ export async function NeighborRules() {
           <Link href="/memos" className="link mt-1 inline-flex min-h-11 items-center">
             {t("memosLink")}
           </Link>
+          <p className="text-fine text-muted">{memos("keepsProgress")}</p>
         </Section>
       )}
       {fruits && (

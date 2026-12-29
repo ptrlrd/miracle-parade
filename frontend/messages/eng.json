@@ -2551,6 +2551,7 @@
     "taskListsJump": "Jump to a task list"
   },
   "toolsPage": {
+    "callsKept": "Keeps your counts in this browser. No sign-in needed.",
     "title": "Tools",
     "lead": "Everything you can use on top of the wiki: a daily checklist, planners for your house, outfits and voyages, calculators, quick lookups and boards for meeting other players.",
     "main": "Start here",
@@ -5125,6 +5126,7 @@
   },
   "memosPage": {
     "metaTitle": "Memos: Every Quest by Story and Neighbor",
+    "keepsProgress": "The Memos page keeps the ones you tick in this browser. No sign-in needed.",
     "title": "Memos",
     "lead": "Quests in Petit Planet are called Memos. Some follow the planet's own story and some belong to a Neighbor, and each one asks you to do something before the next opens. These are the Memo titles with the requirement the game notes, in the game's own order.",
     "intro": "{count} planet story Memos in game order. Tap the double check where you're up to.",
