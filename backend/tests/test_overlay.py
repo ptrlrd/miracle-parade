@@ -290,6 +290,18 @@ def test_made_up_link_ids_share_one_limit_per_address(anon, monkeypatch):
     assert poll(anon, link).json() == {"status": "pending"}
 
 
+def test_starting_links_is_limited_per_address(anon, monkeypatch):
+    monkeypatch.setattr(overlay_routes, "LINKS_PER_MINUTE", 2)
+
+    def ask(ip):
+        return anon.post("/v1/overlay/link", headers={"X-Real-IP": ip}).status_code
+
+    assert [ask("2001:db8:1:2::1"), ask("2001:db8:1:2::2")] == [200, 200]
+    assert ask("2001:db8:1:2::3") == 429
+    assert ask("2001:db8:1:3::1") == 200
+    assert ask("203.0.113.9") == 200
+
+
 def test_port_links_reject_odd_ports(anon):
     for port in (0, 80, 70000):
         assert anon.post("/v1/overlay/link", json={"port": port}).status_code == 422
