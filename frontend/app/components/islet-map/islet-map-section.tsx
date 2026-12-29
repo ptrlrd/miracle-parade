@@ -265,7 +265,7 @@ function shownSpot(
           {facts.length > 0 && <p className="text-fine text-muted">{facts.join(" · ")}</p>}
         </div>
         {picture && (
-          <div className="prose-wiki w-2/5 flex-none @2xl:w-40">
+          <div className="prose-wiki w-2/5 flex-none empty:hidden @2xl:w-40">
             <GuideImage src={picture} alt={plain} />
           </div>
         )}
