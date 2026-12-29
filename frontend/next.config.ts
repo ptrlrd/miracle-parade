@@ -49,6 +49,7 @@ const nextConfig: NextConfig = {
   cacheHandlers: { default: require.resolve("./cache-handlers/use-cache.cjs") },
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: { instantInsights: { validationLevel: "manual-warning" } },
   poweredByHeader: false,
   turbopack: {
     rules: {

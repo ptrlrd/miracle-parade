@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import DailyReset from "@/app/components/home/DailyReset";
 import NextBirthday from "@/app/components/home/NextBirthday";
@@ -26,6 +26,7 @@ import { SpecimenArt } from "@/app/components/art/SpecimenArt";
 import { CalendarDays, Clock, Gift, Star, type LucideIcon } from "lucide-react";
 import { BlueprintPicks } from "@/app/components/blueprints/BlueprintPicks";
 import { Link } from "@/i18n/navigation";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import { SeasonDaysLeft } from "@/app/components/server/SeasonDaysLeft";
 import { seasonEndNow, seasonName as endingSeason } from "@/lib/season-now";
 import { SEASON_GUIDE } from "@/lib/site";
@@ -561,9 +562,9 @@ async function HomePage() {
           </div>
         </section>
 
-        <Suspense fallback={null}>
+        <ContentBoundary fallback={null}>
           <BlueprintPicks limit={3} more />
-        </Suspense>
+        </ContentBoundary>
       </div>
 
       <section aria-label={t("home.peopleTabs")} className="band-night py-14 lg:py-16">

@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import { PageSkeleton } from "@/app/components/shell/PageSkeleton";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -55,8 +55,8 @@ async function Article({ params }: Props) {
 
 export default function CommunityPagePage(props: Props) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <ContentBoundary fallback={<PageSkeleton />}>
       <Article {...props} />
-    </Suspense>
+    </ContentBoundary>
   );
 }

@@ -1,14 +1,19 @@
-import { Suspense, type ReactNode } from "react";
+"use client";
 
-export function ContentBoundary({
-  inline,
-  fallback,
-  children,
-}: {
-  inline: boolean;
-  fallback: ReactNode;
-  children: ReactNode;
-}) {
-  if (inline) return children;
+import { Suspense, useState, useSyncExternalStore, type ReactNode } from "react";
+
+const neverChanges = () => () => {};
+
+function useCameWithTheDocument(): boolean {
+  const inDocument = useSyncExternalStore(
+    neverChanges,
+    () => false,
+    () => true,
+  );
+  return useState(inDocument)[0];
+}
+
+export function ContentBoundary({ fallback, children }: { fallback: ReactNode; children: ReactNode }) {
+  if (useCameWithTheDocument()) return children;
   return <Suspense fallback={fallback}>{children}</Suspense>;
 }

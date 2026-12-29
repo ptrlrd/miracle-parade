@@ -6,6 +6,13 @@
       {
         "date": "2026-12-29",
         "title": {
+          "eng": "Lists, item pages, islets, guides and the home page now show their content with JavaScript turned off"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
           "eng": "Islet maps now show the first treasure chests, on Garden, Garlic Garden and Autumnbreeze Islet, and the Garlic Garden and Garden puzzles have clearer steps with pictures"
         },
         "href": "/islets/garlic-garden-islet"

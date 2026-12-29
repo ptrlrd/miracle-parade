@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { INLINE_BROWSE } from "@/lib/inline-content";
 import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -47,7 +46,7 @@ export interface BrowsePageProps {
 
 export function BrowsePage(props: BrowsePageProps) {
   return (
-    <ContentBoundary inline={INLINE_BROWSE} fallback={<BrowseShell segment={props.segment} />}>
+    <ContentBoundary fallback={<BrowseShell segment={props.segment} />}>
       <BrowseContent {...props} />
     </ContentBoundary>
   );

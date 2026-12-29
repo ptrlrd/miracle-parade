@@ -757,7 +757,7 @@ function BrowseView({
           <div
             id={BROWSE_LIST_ANCHOR}
             aria-busy={waiting}
-            className={cn("flex scroll-mt-20 flex-col transition-opacity", groups ? "gap-14" : "gap-4", waiting && "opacity-60")}
+            className={cn("flex scroll-mt-20 flex-col transition-opacity", groups ? "gap-14" : "gap-4", waiting && "opacity-60 noscript:opacity-100")}
           >
             {listButton && <CookListAddAll items={items} count={matches} ready={everything !== null} found={state.found} />}
             <LinkPreviewContext value={linkHandlersFor}>
