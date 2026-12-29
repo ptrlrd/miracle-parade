@@ -2,6 +2,7 @@
 
 import { Suspense, useLayoutEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
+import { DressRosterProvider } from "@/app/components/character/dress-roster-context";
 import { reloadManifest, useCharacterManifest } from "@/app/components/character/manifest-store";
 import { useStudioPrefs } from "@/app/components/character/studio-prefs-store";
 import { reloadNeighborManifest, useNeighborManifest } from "@/app/components/character/neighbor-manifest-store";
@@ -25,9 +26,11 @@ interface StudioProps {
 
 export function Studio(props: StudioProps) {
   return (
-    <Suspense fallback={<StudioWaiting missing={false} name={null} />}>
-      <StudioSource {...props} />
-    </Suspense>
+    <DressRosterProvider characters={props.people}>
+      <Suspense fallback={<StudioWaiting missing={false} name={null} />}>
+        <StudioSource {...props} />
+      </Suspense>
+    </DressRosterProvider>
   );
 }
 

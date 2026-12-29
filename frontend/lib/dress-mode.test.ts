@@ -16,12 +16,12 @@ import {
   wear,
   type CharacterManifest,
 } from "./character";
-import { dressCharacterBySlug, readWho, withWho } from "./dress-characters";
+import { findDressCharacter, readWho, withWho } from "./dress-characters";
 import { COVERING_SLOTS, dressVerdict, mustBeLoaded, refusalOutcome } from "./dressed";
 import { CHARACTER_LOOKS_PREFIX, SAVED_LOOKS_KEY, savedLooksKeyFor } from "./saved-looks";
 import { STUDIO_CATEGORIES, visibleCategories } from "./studio-categories";
 import { studioPolicy } from "./studio-policy";
-import { DRESS_CHARACTERS } from "./dress-characters";
+import { DRESS_CHARACTERS } from "./dress-roster";
 
 const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 
@@ -184,7 +184,7 @@ describe("share links in character mode", () => {
     const search = withWho("manna", fullSearch(MEDIUM, look, null));
     expect(search.startsWith("?who=manna&l=")).toBe(true);
     const who = readWho(search, DRESS_CHARACTERS);
-    expect(who).toEqual({ kind: "character", character: dressCharacterBySlug("manna") });
+    expect(who).toEqual({ kind: "character", character: findDressCharacter("manna", DRESS_CHARACTERS) });
     const params = studioLinkParams(MEDIUM, search);
     expect(params.ids).toEqual([101, 103]);
     expect(lookFromParams(MEDIUM, null, params).pieces).toEqual({ top: 101, shoes: 103 });

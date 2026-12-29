@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DRESS_CHARACTERS } from "./dress-roster";
 import {
   parseStoredPortrait,
   portraitKey,
@@ -14,23 +15,23 @@ const PORTRAIT = { who: "mobai", look: LOOK, pose: "wave", view: null, at: null 
 describe("a neighbor portrait", () => {
   it("round trips through the browser's storage", () => {
     const raw = serializeStoredPortrait({ ...PORTRAIT, on: true });
-    expect(parseStoredPortrait(raw)).toEqual({ ...PORTRAIT, on: true });
-    expect(parseStoredPortrait(serializeStoredPortrait({ ...PORTRAIT, on: false }))?.on).toBe(false);
+    expect(parseStoredPortrait(raw, DRESS_CHARACTERS)).toEqual({ ...PORTRAIT, on: true });
+    expect(parseStoredPortrait(serializeStoredPortrait({ ...PORTRAIT, on: false }), DRESS_CHARACTERS)?.on).toBe(false);
   });
 
   it("is dropped when the stored text is damaged or from another version", () => {
-    expect(parseStoredPortrait(null)).toBeNull();
-    expect(parseStoredPortrait("{")).toBeNull();
-    expect(parseStoredPortrait(JSON.stringify({ v: 2, ...PORTRAIT }))).toBeNull();
-    expect(parseStoredPortrait(JSON.stringify({ v: 1, ...PORTRAIT, who: "nobody" }))).toBeNull();
-    expect(parseStoredPortrait(JSON.stringify({ v: 1, ...PORTRAIT, look: "naked" }))).toBeNull();
+    expect(parseStoredPortrait(null, DRESS_CHARACTERS)).toBeNull();
+    expect(parseStoredPortrait("{", DRESS_CHARACTERS)).toBeNull();
+    expect(parseStoredPortrait(JSON.stringify({ v: 2, ...PORTRAIT }), DRESS_CHARACTERS)).toBeNull();
+    expect(parseStoredPortrait(JSON.stringify({ v: 1, ...PORTRAIT, who: "nobody" }), DRESS_CHARACTERS)).toBeNull();
+    expect(parseStoredPortrait(JSON.stringify({ v: 1, ...PORTRAIT, look: "naked" }), DRESS_CHARACTERS)).toBeNull();
   });
 
   it("only knows the neighbors that can be dressed", () => {
-    expect(readNeighborPortrait(PORTRAIT)).toEqual(PORTRAIT);
-    expect(readNeighborPortrait({ ...PORTRAIT, who: "yuzu" })).toBeNull();
-    expect(readNeighborPortrait({ ...PORTRAIT, pose: "bad pose!" })?.pose).toBeNull();
-    expect(readNeighborPortrait({ who: "isaki", look: { pieces: {} } })).toEqual({
+    expect(readNeighborPortrait(PORTRAIT, DRESS_CHARACTERS)).toEqual(PORTRAIT);
+    expect(readNeighborPortrait({ ...PORTRAIT, who: "yuzu" }, DRESS_CHARACTERS)).toBeNull();
+    expect(readNeighborPortrait({ ...PORTRAIT, pose: "bad pose!" }, DRESS_CHARACTERS)?.pose).toBeNull();
+    expect(readNeighborPortrait({ who: "isaki", look: { pieces: {} } }, DRESS_CHARACTERS)).toEqual({
       who: "isaki",
       look: { pieces: {} },
       pose: null,
@@ -40,8 +41,8 @@ describe("a neighbor portrait", () => {
   });
 
   it("points at the neighbor page entry", () => {
-    expect(portraitRef("mobai")).toBe("neighbor.1007");
-    expect(portraitRef("nobody")).toBeNull();
+    expect(portraitRef("mobai", DRESS_CHARACTERS)).toBe("neighbor.1007");
+    expect(portraitRef("nobody", DRESS_CHARACTERS)).toBeNull();
   });
 });
 
@@ -77,20 +78,20 @@ describe("the camera and moment kept with a neighbor", () => {
 
   it("round trips a view and a frozen moment through storage", () => {
     const raw = serializeStoredPortrait({ ...PORTRAIT, view: VIEW, at: 1.25, on: true });
-    expect(parseStoredPortrait(raw)).toMatchObject({ view: VIEW, at: 1.25 });
+    expect(parseStoredPortrait(raw, DRESS_CHARACTERS)).toMatchObject({ view: VIEW, at: 1.25 });
   });
 
   it("accepts entries saved before a view existed and falls back to the default", () => {
     const old = JSON.stringify({ v: 1, ...LOOK_ONLY, on: true });
-    expect(parseStoredPortrait(old)).toMatchObject({ who: "mobai", view: null, at: null });
+    expect(parseStoredPortrait(old, DRESS_CHARACTERS)).toMatchObject({ who: "mobai", view: null, at: null });
   });
 
   it("drops a broken or out of range view and moment but keeps the neighbor", () => {
     for (const view of [{ ...VIEW, zoom: 0 }, { ...VIEW, tilt: 4 }, { ...VIEW, x: "1" }, "front", [], { turn: 1 }]) {
-      expect(readNeighborPortrait({ ...LOOK_ONLY, view })).toMatchObject({ who: "mobai", view: null });
+      expect(readNeighborPortrait({ ...LOOK_ONLY, view }, DRESS_CHARACTERS)).toMatchObject({ who: "mobai", view: null });
     }
     for (const at of [-1, 601, Number.NaN, "2", null]) {
-      expect(readNeighborPortrait({ ...LOOK_ONLY, at })).toMatchObject({ who: "mobai", at: null });
+      expect(readNeighborPortrait({ ...LOOK_ONLY, at }, DRESS_CHARACTERS)).toMatchObject({ who: "mobai", at: null });
     }
   });
 

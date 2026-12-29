@@ -5,6 +5,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Camera, Minus, Pause, Play, 
 import { useTranslations } from "next-intl";
 import { useCharacterActions } from "@/app/components/character/actions-store";
 import { useCharacterManifest } from "@/app/components/character/manifest-store";
+import { useDressRoster } from "@/app/components/character/dress-roster-context";
 import { CharacterStage, type DressedState, type StageHandle, type StageStatus } from "@/app/components/model/CharacterStage";
 import { useNeighborName } from "@/app/components/passport/use-neighbor-name";
 import { ActionPicker } from "@/app/components/studio/ActionPicker";
@@ -80,6 +81,7 @@ export default function PassportPhotoBooth({
   const [subject, setSubject] = useState<Subject>(neighbor ? "neighbor" : "me");
   const asNeighbor = neighbor !== null && subject === "neighbor";
   const name = useNeighborName(neighbor?.who ?? null);
+  const offered = useDressRoster();
   const own = useCharacterManifest(!asNeighbor);
   const scene = useNeighborScene(asNeighbor ? neighbor.who : null);
   const ownActions = useCharacterActions(!asNeighbor);
@@ -176,6 +178,7 @@ export default function PassportPhotoBooth({
             at,
             view,
             neighbor: asNeighbor ? { who: neighbor.who, look: neighbor.look } : null,
+            offered,
           })
         : null;
       const result = await editorApi.setPassportPhoto(await blobBase64(picture), recipe);

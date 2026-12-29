@@ -9,12 +9,8 @@ import { StudioSeo } from "@/app/components/studio/StudioSeo";
 import type { Locale } from "@/i18n/locales";
 import { listEntities } from "@/lib/api";
 import { LOOK_PARAM, STUDIO_PATH } from "@/lib/character";
-import {
-  DRESS_PARAM,
-  dressManifestUrl,
-  publicDressPeople,
-  type DressPerson,
-} from "@/lib/dress-characters";
+import { DRESS_PARAM, dressManifestUrl, type DressPerson } from "@/lib/dress-characters";
+import { publicDressPeople } from "@/lib/dress-roster";
 import { localize } from "@/lib/localize";
 import { MODELS_URL } from "@/lib/site";
 import { findStudioCard } from "@/lib/studio-card-meta";
@@ -26,16 +22,17 @@ import { withMessages } from "@/app/components/shell/withMessages";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-async function sharedLookMetadata(code: string, generic: Metadata): Promise<Metadata | null> {
-  const card = await findStudioCard(code);
-  if (!card) return null;
+async function sharedLookMetadata(search: string, generic: Metadata): Promise<Metadata | null> {
   const [t, locale] = await Promise.all([getTranslations("studio"), getLocale() as Promise<Locale>]);
+  const people = publicDressPeople(await listEntities("neighbor"), locale);
+  const code = cardCodeFromSearch(search, people);
+  const card = code ? await findStudioCard(code) : null;
+  if (!code || !card) return null;
   const [clothing, sets] = await Promise.all([listEntities("clothing"), listEntities("outfit-set")]).catch(
     () => [[], []] as const,
   );
-  const { look, characterId } = splitCardCode(code);
-  const character = characterId === null ? null : (await getPeople(locale)).find((each) => each.id === characterId);
-  if (character === undefined) return null;
+  const { look, characterId } = splitCardCode(code, people);
+  const character = people.find((each) => each.id === characterId) ?? null;
   const person = character?.name ?? null;
   const worn = lookClothing(look, clothing);
   const setName = matchingSetName(worn, clothing, sets);
@@ -62,10 +59,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     title: t("pageTitle"),
     description: t("lead"),
   });
-  const code = cardCodeFromSearch(searchFrom(await searchParams));
-  if (!code) return generic;
+  const search = searchFrom(await searchParams);
+  if (!cardCodeFromSearch(search, [])) return generic;
   try {
-    return (await sharedLookMetadata(code, generic)) ?? generic;
+    return (await sharedLookMetadata(search, generic)) ?? generic;
   } catch {
     return generic;
   }

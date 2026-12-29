@@ -2,19 +2,24 @@ import { describe, expect, it } from "vitest";
 import { listEntities } from "./api";
 import { readManifest } from "./character";
 import {
-  DRESS_CHARACTERS,
   DRESSUP_URL,
-  dressCharacterByEntityId,
-  dressCharacterBySlug,
   dressManifestUrl,
   dressStudioHref,
+  findDressCharacter,
   neighborEntityId,
-  publicDressPeople,
   readWho,
   withCurrentBody,
   withStance,
   withWho,
 } from "./dress-characters";
+import {
+  DRESS_CHARACTERS,
+  dressCharacterByEntityId,
+  publicDressCharacters,
+  publicDressPeople,
+} from "./dress-roster";
+
+const dressCharacterBySlug = (slug: string | null | undefined) => findDressCharacter(slug, DRESS_CHARACTERS);
 
 describe("the dress-up roster", () => {
   it("lists eighteen characters with unique ids and slugs", () => {
@@ -95,6 +100,13 @@ describe("the people the studio offers", () => {
     expect(people).toHaveLength(16);
     expect(people.map((person) => neighborEntityId(person)).filter((id) => hidden.includes(id))).toEqual([]);
     expect(people.map((person) => person.name).filter((name) => !name.startsWith("Name of "))).toEqual([]);
+  });
+
+  it("gives the passport the same characters as the studio", () => {
+    for (const neighbors of [released, everyone, []]) {
+      const slugs = publicDressPeople(neighbors, "eng").map((person) => person.slug);
+      expect(publicDressCharacters(neighbors).map((character) => character.slug)).toEqual(slugs);
+    }
   });
 
   it("offers the neighbor with its own settings once it is public", () => {

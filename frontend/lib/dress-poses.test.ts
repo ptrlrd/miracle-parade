@@ -9,7 +9,8 @@ import {
   restrictPose,
   type AnimIndex,
 } from "./character-actions";
-import { dressCharacterBySlug, withWho } from "./dress-characters";
+import { findDressCharacter, withWho } from "./dress-characters";
+import { DRESS_CHARACTERS } from "./dress-roster";
 import { studioPolicy } from "./studio-policy";
 import { createStudioState } from "./studio-state";
 
@@ -195,6 +196,6 @@ describe("share links with a pose", () => {
 describe("the policy", () => {
   it("offers poses to a character as well as to the player", () => {
     expect(studioPolicy(null).poses).toBe(true);
-    expect(studioPolicy(dressCharacterBySlug("manna")).poses).toBe(true);
+    expect(studioPolicy(findDressCharacter("manna", DRESS_CHARACTERS)).poses).toBe(true);
   });
 });

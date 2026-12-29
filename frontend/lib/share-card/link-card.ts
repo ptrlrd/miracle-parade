@@ -1,4 +1,4 @@
-import { dressCharacterByEntityId } from "@/lib/dress-characters";
+import { dressCharacterByEntityId } from "@/lib/dress-roster";
 import type { Entity } from "@/types/game-data";
 import { sharePictureUrls } from "@/lib/share-picture";
 import { CARD_ART_URL, PAGE_ART, pageArtUrl, type PageArtName } from "./page-art";

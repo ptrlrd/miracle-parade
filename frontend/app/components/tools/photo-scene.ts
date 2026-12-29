@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useCharacterActions } from "@/app/components/character/actions-store";
 import { useCharacter } from "@/app/components/character/character-store";
+import { useDressRoster } from "@/app/components/character/dress-roster-context";
 import { CHARACTER_URL } from "@/app/components/character/manifest-store";
 import { useNeighborManifest } from "@/app/components/character/neighbor-manifest-store";
 import type { StageSource } from "@/app/components/model/CharacterStage";
@@ -8,7 +9,7 @@ import type { Motion } from "@/app/components/model/character-scene";
 import { filterIndex, resolveAction, type AnimIndex, type ResolvedAction } from "@/lib/character-actions";
 import { resolveOutfit, withStarter, type CharacterManifest, type Look } from "@/lib/character";
 import { editorApi } from "@/lib/editor-api";
-import { DRESSUP_URL, dressCharacterBySlug } from "@/lib/dress-characters";
+import { DRESSUP_URL, findDressCharacter } from "@/lib/dress-characters";
 import { hasCharacter } from "@/lib/passport-photo";
 import { profileLook } from "@/lib/profile-look";
 
@@ -81,7 +82,8 @@ export interface NeighborScene {
 }
 
 export function useNeighborScene(who: string | null): NeighborScene {
-  const character = dressCharacterBySlug(who);
+  const offered = useDressRoster();
+  const character = findDressCharacter(who, offered);
   const state = useNeighborManifest(character);
   const manifest = state.status === "ready" ? state.manifest : null;
   const posed = manifest !== null && manifest.poses.length > 0;

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useMemo, useState, type ReactNode, type RefObject } from "react";
 import { Check, ClipboardCopy, Download, Link2, MessageSquareText, RotateCcw, Share2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useDressRoster } from "@/app/components/character/dress-roster-context";
 import { buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { OUTFIT_SHARE_PATH, lookCodeFrom } from "@/lib/blueprints";
@@ -53,6 +54,7 @@ export function ShareDialog({
   onClose: () => void;
 }) {
   const { t } = useStudioNames();
+  const offered = useDressRoster();
   const id = useId();
   const count = pieces.length;
   const lookCode = minicorner ? lookCodeFrom(url) : null;
@@ -99,7 +101,7 @@ export function ShareDialog({
         return;
       }
       setPicture(next);
-      if (next.status === "ready") void offerShareCard(url, next.blob);
+      if (next.status === "ready") void offerShareCard(url, next.blob, offered);
     });
     return () => {
       current = false;

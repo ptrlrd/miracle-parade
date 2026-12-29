@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { DressRoster } from "@/app/components/server/DressRoster";
 import { PageData } from "@/app/components/server/PageData";
 import { PassportAction } from "@/app/components/passport/PassportAction";
-import { PassportMaker } from "@/app/components/passport/PassportMaker";
+import { PassportMaker, PassportMakerWaiting } from "@/app/components/passport/PassportMaker";
 import { SharePage } from "@/app/components/share/SharePage";
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { Link } from "@/i18n/navigation";
@@ -56,7 +58,11 @@ async function PassportPage() {
         </div>
       </PageBand>
       <PageBody>
-        <PassportMaker />
+        <Suspense fallback={<PassportMakerWaiting />}>
+          <DressRoster>
+            <PassportMaker />
+          </DressRoster>
+        </Suspense>
 
         <section aria-labelledby="passport-steps">
           <h2 id="passport-steps" className="text-heading">{t("stepsTitle")}</h2>

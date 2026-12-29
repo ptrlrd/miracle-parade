@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DRESS_CHARACTERS } from "./dress-roster";
 import {
   frameOf,
   makeRecipe,
@@ -15,8 +16,8 @@ const RECIPE: PhotoRecipe = { v: 1, bg: "meadow", pose: "wave", at: 1.25, view: 
 
 describe("reading a recipe", () => {
   it("round trips through JSON", () => {
-    expect(readRecipe(JSON.parse(JSON.stringify(RECIPE)))).toEqual(RECIPE);
-    expect(readRecipe({ ...RECIPE, pose: null })).toEqual({ ...RECIPE, pose: null });
+    expect(readRecipe(JSON.parse(JSON.stringify(RECIPE)), DRESS_CHARACTERS)).toEqual(RECIPE);
+    expect(readRecipe({ ...RECIPE, pose: null }, DRESS_CHARACTERS)).toEqual({ ...RECIPE, pose: null });
   });
 
   it("rejects what the server would reject", () => {
@@ -39,11 +40,11 @@ describe("reading a recipe", () => {
       { ...RECIPE, view: { ...VIEW, y: "0" } },
       { ...RECIPE, view: { turn: 0, tilt: 1 } },
     ];
-    for (const value of broken) expect(readRecipe(value)).toBeNull();
+    for (const value of broken) expect(readRecipe(value, DRESS_CHARACTERS)).toBeNull();
   });
 
   it("drops fields it does not know", () => {
-    expect(readRecipe({ ...RECIPE, extra: 1, view: { ...VIEW, extra: 1 } })).toEqual(RECIPE);
+    expect(readRecipe({ ...RECIPE, extra: 1, view: { ...VIEW, extra: 1 } }, DRESS_CHARACTERS)).toEqual(RECIPE);
   });
 
   it("falls back to the default background for an id this site no longer has", () => {
@@ -60,6 +61,7 @@ describe("reading a recipe", () => {
 describe("making a recipe", () => {
   it("rounds the numbers and keeps a menu pose", () => {
     const made = makeRecipe({
+      offered: DRESS_CHARACTERS,
       background: "night",
       pose: "wave",
       at: 1.2345678,
@@ -69,15 +71,15 @@ describe("making a recipe", () => {
   });
 
   it("uses time zero when nothing was playing and no pose for an idle shot", () => {
-    expect(makeRecipe({ background: "sky", pose: null, at: null, view: VIEW })).toMatchObject({
+    expect(makeRecipe({ offered: DRESS_CHARACTERS, background: "sky", pose: null, at: null, view: VIEW })).toMatchObject({
       pose: null,
       at: 0,
     });
   });
 
   it("refuses a view that cannot be stored", () => {
-    expect(makeRecipe({ background: "sky", pose: null, at: 0, view: { ...VIEW, zoom: Number.NaN } })).toBeNull();
-    expect(makeRecipe({ background: "sky", pose: "bad pose", at: 0, view: VIEW })?.pose).toBeNull();
+    expect(makeRecipe({ offered: DRESS_CHARACTERS, background: "sky", pose: null, at: 0, view: { ...VIEW, zoom: Number.NaN } })).toBeNull();
+    expect(makeRecipe({ offered: DRESS_CHARACTERS, background: "sky", pose: "bad pose", at: 0, view: VIEW })?.pose).toBeNull();
   });
 });
 
@@ -115,19 +117,19 @@ describe("a recipe of a neighbor", () => {
   const NEIGHBOR: PhotoRecipe = { ...RECIPE, who: "yunguo", look: LOOK };
 
   it("keeps who it was and what they wear through JSON", () => {
-    expect(readRecipe(JSON.parse(JSON.stringify(NEIGHBOR)))).toEqual(NEIGHBOR);
+    expect(readRecipe(JSON.parse(JSON.stringify(NEIGHBOR)), DRESS_CHARACTERS)).toEqual(NEIGHBOR);
     expect(recipeNeighbor(NEIGHBOR)).toEqual({ who: "yunguo", look: LOOK, pose: "wave", view: VIEW, at: 1.25 });
   });
 
   it("is never read as the player's own recipe when only half of it is valid", () => {
-    expect(readRecipe({ ...RECIPE, who: "yunguo" })).toBeNull();
-    expect(readRecipe({ ...RECIPE, look: LOOK })).toBeNull();
-    expect(readRecipe({ ...NEIGHBOR, who: "nobody" })).toBeNull();
-    expect(readRecipe({ ...NEIGHBOR, look: "worn" })).toBeNull();
+    expect(readRecipe({ ...RECIPE, who: "yunguo" }, DRESS_CHARACTERS)).toBeNull();
+    expect(readRecipe({ ...RECIPE, look: LOOK }, DRESS_CHARACTERS)).toBeNull();
+    expect(readRecipe({ ...NEIGHBOR, who: "nobody" }, DRESS_CHARACTERS)).toBeNull();
+    expect(readRecipe({ ...NEIGHBOR, look: "worn" }, DRESS_CHARACTERS)).toBeNull();
   });
 
   it("accepts a neighbor in the outfit they were given", () => {
-    expect(readRecipe({ ...RECIPE, who: "glenn", look: { pieces: {} } })).toMatchObject({ who: "glenn" });
+    expect(readRecipe({ ...RECIPE, who: "glenn", look: { pieces: {} } }, DRESS_CHARACTERS)).toMatchObject({ who: "glenn" });
   });
 
   it("is told apart from the player's recipe", () => {
@@ -137,6 +139,7 @@ describe("a recipe of a neighbor", () => {
 
   it("is made with the neighbor attached", () => {
     const made = makeRecipe({
+      offered: DRESS_CHARACTERS,
       background: "meadow",
       pose: "wave",
       at: 1.25,
@@ -144,6 +147,6 @@ describe("a recipe of a neighbor", () => {
       neighbor: { who: "yunguo", look: LOOK },
     });
     expect(made).toEqual(NEIGHBOR);
-    expect(makeRecipe({ background: "meadow", pose: "wave", at: 1.25, view: VIEW })).toEqual(RECIPE);
+    expect(makeRecipe({ offered: DRESS_CHARACTERS, background: "meadow", pose: "wave", at: 1.25, view: VIEW })).toEqual(RECIPE);
   });
 });

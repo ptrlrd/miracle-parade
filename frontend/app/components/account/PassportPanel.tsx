@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { useDressRoster } from "@/app/components/character/dress-roster-context";
 import { ClaimOffer } from "@/app/components/passport/ClaimOffer";
 import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { usePlanetSaves } from "@/app/components/account/planet-saved";
@@ -44,6 +45,7 @@ export function PassportPanel({
   const t = useTranslations("marketBoard.card.passport");
   const heading = useId();
   const player = usePlayer();
+  const offered = useDressRoster();
   const saves = usePlanetSaves();
   const [state, setState] = useState<PassportState | null>(null);
   const [stateTried, setStateTried] = useState(false);
@@ -169,8 +171,8 @@ export function PassportPanel({
             shape={{ value: state.shape ?? "wide", onChange: changeShape }}
             theme={{ value: cardThemeId(state.theme), onChange: changeTheme }}
             onPhotoChange={reload}
-            recipe={readRecipe(state.recipe)}
-            dress={<PassportDress source={dressOf(state.photo, readRecipe(state.recipe))} />}
+            recipe={readRecipe(state.recipe, offered)}
+            dress={<PassportDress source={dressOf(state.photo, readRecipe(state.recipe, offered))} />}
             uid={{ available: player.uid !== "", shown: state.showUid, onChange: changeUid }}
           />
           {standalone ? (
