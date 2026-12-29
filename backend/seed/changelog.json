@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Islet maps now show the first treasure chests, on Garden, Garlic Garden and Autumnbreeze Islet, and the Garlic Garden and Garden puzzles have clearer steps with pictures"
+        },
+        "href": "/islets/garlic-garden-islet"
+      },
+      {
         "date": "2026-12-28",
         "title": {
           "eng": "My Look, the Market, the Discord bot page, the islet chest checklist and the home page tools are now in all 15 languages"
