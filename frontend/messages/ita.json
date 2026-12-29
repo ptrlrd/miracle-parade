@@ -15,7 +15,7 @@
     "birthdays": "Compleanni",
     "noBirthdays": "Nessun compleanno",
     "seasons": "Stagioni",
-    "seasonsLead": "Le date di ogni stagione, secondo il calendario del gioco.",
+    "seasonsLead": "Le date di ogni stagione.",
     "season": "Stagione",
     "from": "Inizio",
     "to": "Fine",
@@ -1416,7 +1416,7 @@
       "houseCraft": "Crea al banco da lavoro",
       "houseHandedOver": "Gli oggetti vengono consegnati al vicino e consumati.",
       "houseSeeAll": "Vedi tutti i {count} idonei",
-      "houseConflict": "Testo e dati del gioco qui non coincidono; mostriamo ciò che la missione controlla.",
+      "houseConflict": "Il testo della missione qui dice altro; mostriamo ciò che la missione controlla.",
       "inGame": "Nel gioco",
       "seasonEndTitle": "Quando la stagione finisce",
       "seasonEnds": "La stagione finisce il {date}. Dopo non potrai più riscattare i suoi regali commemorativi.",
@@ -2375,7 +2375,7 @@
       },
       "limit": {
         "q": "C'è un limite di 10 nuovi fiori al giorno?",
-        "a": "Il testo del gioco non ne indica nessuno. I giocatori riferiscono che su un pianeta solo circa 10 fiori al giorno possono incrociarsi, ma le fonti non concordano e nessuno l'ha confermato. Considera il 10 come una segnalazione dei giocatori."
+        "a": "Il gioco non ne indica nessuno. I giocatori riferiscono che su un pianeta solo circa 10 fiori al giorno possono incrociarsi, ma le fonti non concordano e nessuno l'ha confermato. Considera il 10 come una segnalazione dei giocatori."
       },
       "pairs": {
         "q": "Quante coppie dovrei piantare?",
@@ -2512,7 +2512,7 @@
     "title": "Viaggio nel Mare Stellare",
     "pageTitle": "Viaggio nel Mare Stellare: ogni Isoletta, cosa ci vive e chi portare",
     "lead": "Tutte le 36 Isolette nelle tre zone del Mare Stellare: che tipo di luogo è ciascuna, quando compare, le probabilità dei suoi livelli, le creature e le specialità che propone e quali vicini conviene portare con sé.",
-    "note": "Le creature e le specialità in evidenza sono quelle che il gioco mostra in anteprima per ogni Isoletta; possono comparire anche altre creature comuni. Un'Isoletta compare in uno di diversi livelli di qualità, e le probabilità dei livelli indicano quanto è probabile ciascuno, secondo i dati del gioco. I compagni consigliati abbinano l'abilità di raccolta di ogni vicino al tipo di Isoletta.",
+    "note": "Le creature e le specialità in evidenza sono quelle che il gioco mostra in anteprima per ogni Isoletta; possono comparire anche altre creature comuni. Un'Isoletta compare in uno di diversi livelli di qualità, e le probabilità dei livelli indicano quanto è probabile ciascuno. I compagni consigliati abbinano l'abilità di raccolta di ogni vicino al tipo di Isoletta.",
     "empty": "L'elenco delle Isolette non è ancora stato importato.",
     "zones": "Zone del Mare Stellare",
     "filter": "Trova un'Isoletta, una creatura o un oggetto",
@@ -3147,8 +3147,8 @@
     "noMatch": "Nessun oggetto corrisponde a \"{query}\". Controlla l'ortografia o prova un nome più corto.",
     "sources": "Da dove viene",
     "uses": "A cosa serve",
-    "noSources": "I dati non indicano nessuna provenienza per questo oggetto.",
-    "noUses": "I dati non indicano nessun uso per questo oggetto.",
+    "noSources": "Non sappiamo ancora dove ottenere questo oggetto.",
+    "noUses": "Non conosciamo ancora un uso per questo oggetto.",
     "sourceCount": "{count, plural, one {# provenienza} other {# provenienze}}",
     "useCount": "{count, plural, one {# uso} other {# usi}}",
     "openPage": "Apri la pagina di {name}",
@@ -3156,7 +3156,7 @@
     "showMore": "Mostra altri {count}",
     "materials": "Materiali",
     "find": "Cerca {name}",
-    "note": "Ricavato dalle schede e dalle pagine di riferimento di questo sito. Dove i dati non dicono nulla su un oggetto, non viene mostrato niente, quindi un elenco vuoto non significa che l'oggetto non abbia provenienza o uso.",
+    "note": "Comprende le schede e le pagine di riferimento di questo sito. Un elenco vuoto non significa che l'oggetto non abbia provenienza o uso.",
     "types": {
       "shop": "In vendita da",
       "craft": "Creato con",

@@ -41,6 +41,7 @@ export async function loadBrowseData(segment: RouteSegment, locale: Locale): Pro
   const isletTable = segment === "islets" ? await getDataTable(ISLETS_TABLE) : null;
   const all = segment === "islets" ? withIsletRows(listed, isletTable) : listed;
   const zones = isletZones(isletTable);
+  const furniture = new Set(all.flatMap((entity) => (entity.kind === "furniture" ? [entity.slug] : [])));
   const byId = new Map(all.map((entity) => [entity.id, entity]));
   const toolSkins =
     segment === "items"
@@ -53,6 +54,7 @@ export async function loadBrowseData(segment: RouteSegment, locale: Locale): Pro
     ...(zones ? { isletZones: zones } : {}),
     ...(segment === "npcs" ? { npcRole: await npcRoles(locale) } : {}),
     all,
+    hasFurniture: (slug) => furniture.has(slug),
     ...(tags ? { tags } : {}),
     get: (ref) => {
       const entity = byId.get(ref.id);

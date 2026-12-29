@@ -5,6 +5,7 @@ import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { localize } from "@/lib/localize";
+import { sameSitePath } from "@/lib/visible-path";
 import { NAMED_TREES, type NamedRef, type Where, type Whereabouts, type WhereRole } from "@/lib/where";
 import type { Entity } from "@/types/game-data";
 import { PartTable } from "./data-sections";
@@ -49,6 +50,7 @@ const SMALLER = "block text-lead leading-snug";
 export function WhereCard({ role, where, entities }: { role: WhereRole; where: Where; entities: WhereEntities }) {
   const t = useTranslations("where");
   const sources = where.droppedBy;
+  const mapPath = where.mapPath ? sameSitePath(where.mapPath) : null;
   if (role === "wood" && sources.length > NAMED_TREES) {
     return (
       <a href="#where" className="link inline-flex min-h-11 items-center">
@@ -78,7 +80,7 @@ export function WhereCard({ role, where, entities }: { role: WhereRole; where: W
       <span className={SMALLER}>
         <PlaceLine found={where} entities={entities} />
       </span>
-      {where.mapPath && <ShowOnMap href={where.mapPath} />}
+      {mapPath && <ShowOnMap href={mapPath} />}
     </>
   );
 }

@@ -113,6 +113,14 @@ describe("the card at the top", () => {
     expect(html(card(FROSTPINE))).toContain(`href="${MAP.replaceAll("&", "&amp;")}"`);
   });
 
+  it.each(["//elsewhere.test/map", "https://elsewhere.test", "javascript:alert(1)", "/\\elsewhere.test"])(
+    "offers no map for an address outside the site (%s)",
+    (mapPath) => {
+      expect(html(card({ ...FROSTPINE, mapPath }))).not.toContain("elsewhere.test");
+      expect(text(card({ ...FROSTPINE, mapPath }))).not.toContain("Show on the map");
+    },
+  );
+
   it("links a home planet and offers no map", () => {
     expect(text(card(FIR_WOOD))).toBe("Fir Hexia");
     expect(html(card(FIR_WOOD))).not.toContain("/starsea?");

@@ -39,7 +39,7 @@ app_router = APIRouter(prefix="/v1/overlay", tags=["overlay"])
 
 NO_STORE = {"Cache-Control": "no-store"}
 LINKS_PER_MINUTE = 10
-POLLS_PER_MINUTE = 60
+POLLS_PER_MINUTE = 240
 QUESTIONS_PER_MINUTE = 10
 
 
@@ -124,11 +124,6 @@ DailyBody = Annotated[
 ]
 
 
-def _caller(request: Request) -> str:
-    peer = request.client.host if request.client else "-"
-    return request.headers.get("x-real-ip") or peer
-
-
 def _bearer(request: Request) -> str:
     scheme, _, token = request.headers.get("authorization", "").partition(" ")
     return token.strip() if scheme.lower() == "bearer" else ""
@@ -210,7 +205,7 @@ def approve_link(
 def start_link(
     request: Request, body: StartIn | None = None, db: Session = Depends(get_session)
 ) -> JSONResponse:
-    write_limiter.check(f"overlay-link:{_caller(request)}", LINKS_PER_MINUTE)
+    write_limiter.check(f"overlay-link:{client_address(request)}", LINKS_PER_MINUTE)
     link, secret = overlay.start_link(db, body.port if body else None)
     db.commit()
     login_url = f"{get_settings().frontend_url.rstrip('/')}/overlay-link?link={link.id}"
@@ -227,8 +222,8 @@ def start_link(
 
 
 @app_router.post("/poll")
-def poll_link(body: PollIn, db: Session = Depends(get_session)) -> JSONResponse:
-    write_limiter.check(f"overlay-poll:{body.link_id}", POLLS_PER_MINUTE)
+def poll_link(request: Request, body: PollIn, db: Session = Depends(get_session)) -> JSONResponse:
+    write_limiter.check(f"overlay-poll:{client_address(request)}", POLLS_PER_MINUTE)
     status, token, user = overlay.poll(db, body.link_id, body.poll_secret)
     db.commit()
     payload: dict[str, Any] = {"status": status}
@@ -238,8 +233,10 @@ def poll_link(body: PollIn, db: Session = Depends(get_session)) -> JSONResponse:
 
 
 @app_router.post("/redeem")
-def redeem_grant(body: RedeemIn, db: Session = Depends(get_session)) -> JSONResponse:
-    write_limiter.check(f"overlay-poll:{body.link_id}", POLLS_PER_MINUTE)
+def redeem_grant(
+    request: Request, body: RedeemIn, db: Session = Depends(get_session)
+) -> JSONResponse:
+    write_limiter.check(f"overlay-poll:{client_address(request)}", POLLS_PER_MINUTE)
     status, token, user = overlay.redeem(db, body.link_id, body.poll_secret, body.grant)
     db.commit()
     payload: dict[str, Any] = {"status": status}

@@ -42,7 +42,7 @@
     "birthdays": "Birthdays",
     "noBirthdays": "No birthdays",
     "seasons": "Seasons",
-    "seasonsLead": "The dates each season runs, from the game's own schedule.",
+    "seasonsLead": "The dates each season runs.",
     "season": "Season",
     "from": "From",
     "to": "To",
@@ -440,7 +440,12 @@
       "reports": "Reports",
       "last": "Last reported",
       "handled": "Mark handled",
-      "handleFailed": "Could not mark it handled. Try again."
+      "handleFailed": "Could not mark it handled. Try again.",
+      "actions": "Actions",
+      "expire": "Mark expired",
+      "expireConfirm": "Show {code} as expired to everyone?",
+      "cancel": "Cancel",
+      "expireFailed": "Could not mark it expired. Try again."
     },
     "overlay": {
       "title": "Overlay sign-ins",
@@ -1642,7 +1647,7 @@
       "houseCraft": "Craft at the DIY Bench",
       "houseHandedOver": "The items are handed over to the Neighbor and used up.",
       "houseSeeAll": "See all {count} that qualify",
-      "houseConflict": "The game's text and data disagree here; we list what the quest checks for.",
+      "houseConflict": "The quest's wording says something else here; we list what the quest checks for.",
       "inGame": "In the game",
       "seasonEndTitle": "When the season ends",
       "seasonEnds": "The season ends {date}. After that you can't claim its Keepsakes.",
@@ -2864,7 +2869,7 @@
       },
       "limit": {
         "q": "Is there a limit of 10 new flowers a day?",
-        "a": "The game's text does not state one. Players report that only about 10 flowers on a planet can breed each day, but sources disagree and nobody has confirmed it. Treat 10 as a player report."
+        "a": "The game does not state one. Players report that only about 10 flowers on a planet can breed each day, but sources disagree and nobody has confirmed it. Treat 10 as a player report."
       },
       "pairs": {
         "q": "How many pairs should I plant?",
@@ -3035,7 +3040,7 @@
     "title": "Starsea Voyage",
     "pageTitle": "Starsea Voyage: every islet, what lives there and who to bring",
     "lead": "All 36 islets across the three Starsea zones: what kind of place each one is, when it appears, its tier chances, the creatures and specialties it features, and which neighbors are best to bring along.",
-    "note": "Featured creatures and specialties are the ones the game previews on each islet; other everyday creatures can show up too. An islet appears at one of several tiers of quality, and the tier chances are the odds of each, read from the game's data. Companion picks match each neighbor's gathering skill to the islet's kind.",
+    "note": "Featured creatures and specialties are the ones the game previews on each islet; other everyday creatures can show up too. An islet appears at one of several tiers of quality, and the tier chances are the odds of each. Companion picks match each neighbor's gathering skill to the islet's kind.",
     "empty": "The islet list has not been imported yet.",
     "zones": "Starsea zones",
     "filter": "Find an islet, creature or item",
@@ -3672,8 +3677,8 @@
     "noMatch": "No item matches \"{query}\". Check the spelling or try a shorter name.",
     "sources": "Where it comes from",
     "uses": "What it is used for",
-    "noSources": "The data lists no source for this item.",
-    "noUses": "The data lists no use for this item.",
+    "noSources": "We don't know where to get this item yet.",
+    "noUses": "We don't know a use for this item yet.",
     "sourceCount": "{count, plural, one {# source} other {# sources}}",
     "useCount": "{count, plural, one {# use} other {# uses}}",
     "openPage": "Open the page for {name}",
@@ -3681,7 +3686,7 @@
     "showMore": "Show {count} more",
     "materials": "Materials",
     "find": "Find {name}",
-    "note": "Built from the entries and reference pages on this site. Where the data says nothing about an item, nothing is shown, so an empty list does not mean the item has no source or use.",
+    "note": "Covers the entries and reference pages on this site. An empty list does not mean the item has no source or use.",
     "types": {
       "shop": "Sold at",
       "craft": "Crafted from",

@@ -14,6 +14,7 @@ import {
   lastChecked,
   redeemUrl,
   rewardParts,
+  startOfDay,
   type CodeStatus,
   type RedeemCode,
 } from "@/lib/redeem-codes";
@@ -73,7 +74,7 @@ export async function RedeemCodeTable({
     getSiteFormatter(),
     rewardLookup(),
   ]);
-  const now = Date.parse(`${today}T00:00:00Z`);
+  const now = startOfDay(today);
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: "long", timeZone: "UTC" });
   const checked = lastChecked(codes);
   const day = (value: string | null): ReactNode => (value ? date(value) : <UnknownSlip />);

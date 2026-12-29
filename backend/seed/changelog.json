@@ -18,6 +18,13 @@
         "href": "/tools/outfit-studio"
       },
       {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Clearer wording on the Starsea, calendar, flower breeding and item finder pages, and quality names in the recipe finder now match the game in every language"
+        },
+        "href": "/starsea"
+      },
+      {
         "date": "2026-12-28",
         "title": {
           "eng": "My Look, the Market, the Discord bot page, the islet chest checklist and the home page tools are now in all 15 languages"

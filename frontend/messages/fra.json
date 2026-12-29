@@ -15,7 +15,7 @@
     "birthdays": "Anniversaires",
     "noBirthdays": "Aucun anniversaire",
     "seasons": "Saisons",
-    "seasonsLead": "Les dates de chaque saison, d'après le calendrier du jeu.",
+    "seasonsLead": "Les dates de chaque saison.",
     "season": "Saison",
     "from": "Du",
     "to": "Au",
@@ -1499,7 +1499,7 @@
       "houseCraft": "À fabriquer à l'établi",
       "houseHandedOver": "Les objets sont remis au voisin et consommés.",
       "houseSeeAll": "Voir les {count} qui conviennent",
-      "houseConflict": "Le texte du jeu et les données se contredisent ici ; nous indiquons ce que la quête vérifie.",
+      "houseConflict": "L'énoncé de la quête dit autre chose ici ; nous indiquons ce que la quête vérifie.",
       "inGame": "Dans le jeu",
       "seasonEndTitle": "À la fin de la saison",
       "seasonEnds": "La saison se termine le {date}. Ensuite, tu ne pourras plus récupérer ses Souvenirs.",
@@ -2458,7 +2458,7 @@
       },
       "limit": {
         "q": "Y a-t-il une limite de 10 nouvelles fleurs par jour ?",
-        "a": "Le texte du jeu n'en mentionne aucune. Des joueurs rapportent que seules une dizaine de fleurs par planète peuvent se croiser chaque jour, mais les sources ne sont pas d'accord et personne ne l'a confirmé. Considère ce chiffre de 10 comme un témoignage de joueurs."
+        "a": "Le jeu n'en mentionne aucune. Des joueurs rapportent que seules une dizaine de fleurs par planète peuvent se croiser chaque jour, mais les sources ne sont pas d'accord et personne ne l'a confirmé. Considère ce chiffre de 10 comme un témoignage de joueurs."
       },
       "pairs": {
         "q": "Combien de paires faut-il planter ?",
@@ -2595,7 +2595,7 @@
     "title": "Voyage stellaire",
     "pageTitle": "Voyage stellaire : chaque îlot, ce qui y vit et qui emmener",
     "lead": "Les 36 îlots des trois zones de la Mer stellaire : le type de chaque lieu, quand il apparaît, ses chances de rang, les créatures et spécialités qu'il met en avant, et les voisins qu'il vaut mieux emmener.",
-    "note": "Les créatures et spécialités en vedette sont celles que le jeu présente en aperçu sur chaque îlot ; d'autres créatures courantes peuvent aussi apparaître. Un îlot apparaît à l'un de plusieurs rangs de qualité, et les chances de rang indiquent la probabilité de chacun, d'après les données du jeu. Les compagnons conseillés associent l'aptitude de collecte de chaque voisin au type de l'îlot.",
+    "note": "Les créatures et spécialités en vedette sont celles que le jeu présente en aperçu sur chaque îlot ; d'autres créatures courantes peuvent aussi apparaître. Un îlot apparaît à l'un de plusieurs rangs de qualité, et les chances de rang indiquent la probabilité de chacun. Les compagnons conseillés associent l'aptitude de collecte de chaque voisin au type de l'îlot.",
     "empty": "La liste des îlots n'a pas encore été importée.",
     "zones": "Zones de la Mer stellaire",
     "filter": "Trouver un îlot, une créature ou un objet",
@@ -3230,8 +3230,8 @@
     "noMatch": "Aucun objet ne correspond à « {query} ». Vérifie l'orthographe ou essaie un nom plus court.",
     "sources": "D'où il vient",
     "uses": "À quoi il sert",
-    "noSources": "Les données n'indiquent aucune provenance pour cet objet.",
-    "noUses": "Les données n'indiquent aucune utilisation pour cet objet.",
+    "noSources": "Nous ne savons pas encore où obtenir cet objet.",
+    "noUses": "Nous ne connaissons pas encore d'utilisation pour cet objet.",
     "sourceCount": "{count, plural, one {# provenance} other {# provenances}}",
     "useCount": "{count, plural, one {# utilisation} other {# utilisations}}",
     "openPage": "Ouvrir la page de {name}",
@@ -3239,7 +3239,7 @@
     "showMore": "Afficher {count} de plus",
     "materials": "Matériaux",
     "find": "Rechercher {name}",
-    "note": "Établi à partir des fiches et des pages de référence de ce site. Quand les données ne disent rien d'un objet, rien n'est affiché : une liste vide ne veut donc pas dire que l'objet n'a ni provenance ni utilisation.",
+    "note": "Couvre les fiches et les pages de référence de ce site. Une liste vide ne veut pas dire que l'objet n'a ni provenance ni utilisation.",
     "types": {
       "shop": "En vente chez",
       "craft": "Fabriqué avec",
@@ -4376,7 +4376,7 @@
     "anyChef": "Tout Niveau en cuisine",
     "chefLevel": "Niveau en cuisine {level}",
     "chefNote": "Les plats sans Niveau en cuisine enregistré restent dans la liste.",
-    "gradeNote": "Un objet compte pour chaque groupe auquel il appartient : une pomme en main remplit donc un emplacement Fruit. Les emplacements Rare et Stellaire n’acceptent que les objets listés avec cette qualité ; un objet de qualité inconnue n’en remplit jamais.",
+    "gradeNote": "Un objet compte pour chaque groupe auquel il appartient : une pomme en main remplit donc un emplacement Fruit. Les emplacements Rare et Spécial n’acceptent que les objets listés avec cette qualité ; un objet de qualité inconnue n’en remplit jamais.",
     "chefFrom": "À partir du Niveau en cuisine {level}",
     "strength": "Force {amount}",
     "sells": "Se vend {amount} {currency}",
@@ -4458,7 +4458,7 @@
     },
     "added": "{name} ajouté",
     "gradeRare": "Rare",
-    "gradeStellar": "Stellaire",
+    "gradeStellar": "Spécial",
     "needsGrade": "Il faut : {name} ({grade}). Ton {held} n'est pas {grade}.",
     "gradeHigher": "Ton {held} ({grade}) remplit l'emplacement {slot}. Un ingrédient de meilleure qualité peut changer le plat que tu cuisines."
   },

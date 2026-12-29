@@ -15,7 +15,7 @@
     "birthdays": "Geburtstage",
     "noBirthdays": "Keine Geburtstage",
     "seasons": "Saisons",
-    "seasonsLead": "Von wann bis wann jede Saison läuft, nach dem Zeitplan des Spiels.",
+    "seasonsLead": "Von wann bis wann jede Saison läuft.",
     "season": "Saison",
     "from": "Von",
     "to": "Bis",
@@ -1416,7 +1416,7 @@
       "houseCraft": "An der Werkbank herstellen",
       "houseHandedOver": "Die Gegenstände werden übergeben und verbraucht.",
       "houseSeeAll": "Alle {count} passenden ansehen",
-      "houseConflict": "Spieltext und Daten widersprechen sich hier; wir zeigen, was die Quest prüft.",
+      "houseConflict": "Im Questtext steht hier etwas anderes; wir zeigen, was die Quest prüft.",
       "inGame": "Im Spiel",
       "seasonEndTitle": "Wenn die Saison endet",
       "seasonEnds": "Die Saison endet am {date}. Danach kannst du ihre Andenken nicht mehr abholen.",
@@ -2375,7 +2375,7 @@
       },
       "limit": {
         "q": "Gibt es eine Grenze von 10 neuen Blumen pro Tag?",
-        "a": "Im Text des Spiels steht keine. Spieler berichten, dass sich auf einem Planeten pro Tag nur etwa 10 Blumen kreuzen können, aber die Quellen widersprechen sich und niemand hat es bestätigt. Betrachte die 10 als Spielerbericht."
+        "a": "Das Spiel nennt keine. Spieler berichten, dass sich auf einem Planeten pro Tag nur etwa 10 Blumen kreuzen können, aber die Quellen widersprechen sich und niemand hat es bestätigt. Betrachte die 10 als Spielerbericht."
       },
       "pairs": {
         "q": "Wie viele Paare soll ich pflanzen?",
@@ -2512,7 +2512,7 @@
     "title": "Sternenreise",
     "pageTitle": "Sternenreise: jede Sterneninsel, was dort lebt und wen du mitnehmen solltest",
     "lead": "Alle 36 Sterneninseln in den drei Zonen des Sternenmeers: was für ein Ort jede ist, wann sie auftaucht, ihre Stufenchancen, die Lebewesen und Spezialitäten, die es dort gibt, und welche Nachbarn du am besten mitnimmst.",
-    "note": "Als besondere Lebewesen und Spezialitäten gelten die, die das Spiel für jede Sterneninsel in der Vorschau zeigt; andere alltägliche Lebewesen können ebenfalls auftauchen. Eine Sterneninsel erscheint in einer von mehreren Qualitätsstufen, und die Stufenchancen sind die Wahrscheinlichkeiten dafür, aus den Spieldaten gelesen. Die Begleiter-Tipps gleichen die Sammelfähigkeit jedes Nachbarn mit der Art der Sterneninsel ab.",
+    "note": "Als besondere Lebewesen und Spezialitäten gelten die, die das Spiel für jede Sterneninsel in der Vorschau zeigt; andere alltägliche Lebewesen können ebenfalls auftauchen. Eine Sterneninsel erscheint in einer von mehreren Qualitätsstufen, und die Stufenchancen sind die Wahrscheinlichkeiten dafür. Die Begleiter-Tipps gleichen die Sammelfähigkeit jedes Nachbarn mit der Art der Sterneninsel ab.",
     "empty": "Die Liste der Sterneninseln wurde noch nicht importiert.",
     "zones": "Zonen des Sternenmeers",
     "filter": "Sterneninsel, Lebewesen oder Gegenstand finden",
@@ -3147,8 +3147,8 @@
     "noMatch": "Kein Gegenstand passt zu „{query}“. Prüfe die Schreibweise oder versuch es mit einem kürzeren Namen.",
     "sources": "Woher es kommt",
     "uses": "Wofür es gebraucht wird",
-    "noSources": "Die Daten nennen keine Quelle für diesen Gegenstand.",
-    "noUses": "Die Daten nennen keine Verwendung für diesen Gegenstand.",
+    "noSources": "Wir wissen noch nicht, woher man diesen Gegenstand bekommt.",
+    "noUses": "Wir kennen noch keine Verwendung für diesen Gegenstand.",
     "sourceCount": "{count, plural, one {# Quelle} other {# Quellen}}",
     "useCount": "{count, plural, one {# Verwendung} other {# Verwendungen}}",
     "openPage": "Seite von {name} öffnen",
@@ -3156,7 +3156,7 @@
     "showMore": "{count} weitere anzeigen",
     "materials": "Materialien",
     "find": "{name} suchen",
-    "note": "Zusammengestellt aus den Einträgen und Referenzseiten dieser Website. Wo die Daten nichts über einen Gegenstand sagen, wird nichts angezeigt. Eine leere Liste heißt also nicht, dass der Gegenstand keine Quelle oder Verwendung hat.",
+    "note": "Umfasst die Einträge und Referenzseiten dieser Website. Eine leere Liste heißt nicht, dass der Gegenstand keine Quelle oder Verwendung hat.",
     "types": {
       "shop": "Erhältlich bei",
       "craft": "Hergestellt aus",

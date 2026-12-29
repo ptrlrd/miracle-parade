@@ -9,7 +9,9 @@ export function inspoCardItemSlug(slug: string): string | null {
   return isInspoCard({ kind: "recipe", slug }) ? slug.slice(INSPO_CARD_PREFIX.length) : null;
 }
 
-export function inspoCardPath(slug: string): string | null {
+export type HasFurniture = (slug: string) => boolean;
+
+export function inspoCardPath(slug: string, hasFurniture: HasFurniture = () => true): string | null {
   const item = inspoCardItemSlug(slug);
-  return item ? `/furniture/${item}#${CRAFT_SECTION_ID}` : null;
+  return item && hasFurniture(item) ? `/furniture/${item}#${CRAFT_SECTION_ID}` : null;
 }

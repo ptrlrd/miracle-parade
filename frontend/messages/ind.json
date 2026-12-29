@@ -15,7 +15,7 @@
     "birthdays": "Ulang Tahun",
     "noBirthdays": "Tidak ada ulang tahun",
     "seasons": "Musim",
-    "seasonsLead": "Tanggal berlangsungnya setiap musim, sesuai jadwal dalam game.",
+    "seasonsLead": "Tanggal berlangsungnya setiap musim.",
     "season": "Musim",
     "from": "Dari",
     "to": "Sampai",
@@ -1416,7 +1416,7 @@
       "houseCraft": "Buat di Meja Kerja DIY",
       "houseHandedOver": "Barang diserahkan ke tetangga dan habis terpakai.",
       "houseSeeAll": "Lihat semua {count} yang memenuhi syarat",
-      "houseConflict": "Teks dan data game tidak cocok di sini; kami menampilkan yang diperiksa misi.",
+      "houseConflict": "Teks misi menyebutkan hal lain di sini; kami menampilkan yang diperiksa misi.",
       "inGame": "Di dalam game",
       "seasonEndTitle": "Saat musim berakhir",
       "seasonEnds": "Musim ini berakhir {date}. Setelah itu kamu tidak bisa mengklaim Kenang-Kenangannya.",
@@ -2375,7 +2375,7 @@
       },
       "limit": {
         "q": "Apakah ada batas 10 bunga baru per hari?",
-        "a": "Teks game tidak menyebutkan batas seperti itu. Pemain melaporkan bahwa hanya sekitar 10 bunga di satu planet yang bisa berbiak setiap hari, tetapi sumber-sumbernya tidak sepakat dan belum ada yang memastikannya. Anggap angka 10 sebagai laporan pemain."
+        "a": "Game tidak menyebutkan batas seperti itu. Pemain melaporkan bahwa hanya sekitar 10 bunga di satu planet yang bisa berbiak setiap hari, tetapi sumber-sumbernya tidak sepakat dan belum ada yang memastikannya. Anggap angka 10 sebagai laporan pemain."
       },
       "pairs": {
         "q": "Berapa pasangan yang sebaiknya kutanam?",
@@ -2512,7 +2512,7 @@
     "title": "Starsea Voyage",
     "pageTitle": "Starsea Voyage: setiap Islet, apa yang hidup di sana, dan siapa yang sebaiknya diajak",
     "lead": "Ke-36 Islet di tiga zona Starsea: seperti apa tiap tempatnya, kapan munculnya, peluang tingkatnya, hewan dan produk lokal unggulannya, serta Tetangga mana yang paling cocok diajak.",
-    "note": "Hewan dan produk lokal unggulan adalah yang ditampilkan game sebagai pratinjau di setiap Islet; hewan sehari-hari lainnya juga bisa muncul. Sebuah Islet muncul pada salah satu dari beberapa tingkat kualitas, dan peluang tingkat adalah peluang masing-masing tingkat, dibaca dari data game. Pilihan rekan mencocokkan kemampuan mengumpulkan setiap Tetangga dengan jenis Islet-nya.",
+    "note": "Hewan dan produk lokal unggulan adalah yang ditampilkan game sebagai pratinjau di setiap Islet; hewan sehari-hari lainnya juga bisa muncul. Sebuah Islet muncul pada salah satu dari beberapa tingkat kualitas, dan peluang tingkat adalah peluang masing-masing tingkat. Pilihan rekan mencocokkan kemampuan mengumpulkan setiap Tetangga dengan jenis Islet-nya.",
     "empty": "Daftar Islet belum diimpor.",
     "zones": "Zona Starsea",
     "filter": "Cari Islet, hewan, atau item",
@@ -3147,8 +3147,8 @@
     "noMatch": "Tidak ada item yang cocok dengan \"{query}\". Periksa ejaannya atau coba nama yang lebih pendek.",
     "sources": "Asalnya",
     "uses": "Kegunaannya",
-    "noSources": "Data tidak mencantumkan sumber untuk item ini.",
-    "noUses": "Data tidak mencantumkan kegunaan untuk item ini.",
+    "noSources": "Kami belum tahu di mana mendapatkan item ini.",
+    "noUses": "Kami belum tahu kegunaan item ini.",
     "sourceCount": "{count, plural, other {# sumber}}",
     "useCount": "{count, plural, other {# kegunaan}}",
     "openPage": "Buka halaman {name}",
@@ -3156,7 +3156,7 @@
     "showMore": "Tampilkan {count} lagi",
     "materials": "Material",
     "find": "Cari {name}",
-    "note": "Disusun dari entri dan tabel data di situs ini. Jika data tidak menyebut apa pun tentang sebuah item, tidak ada yang ditampilkan, jadi daftar kosong tidak berarti item itu tidak punya sumber atau kegunaan.",
+    "note": "Mencakup entri dan halaman referensi di situs ini. Daftar kosong tidak berarti item itu tidak punya sumber atau kegunaan.",
     "types": {
       "shop": "Dijual di",
       "craft": "Dibuat dari",

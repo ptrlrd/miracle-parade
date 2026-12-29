@@ -280,14 +280,27 @@ def test_a_held_tree_is_never_named_and_other_entries_are_empty_or_missing(anon,
     }
 
 
-def test_an_islet_that_is_held_back_keeps_no_link(anon, grown):
-    grown.execute(
-        update(Entity).where(Entity.key == "islet.snowspring-islet").values(visibility="held")
+def hold(db, *keys):
+    db.execute(update(Entity).where(Entity.key.in_(keys)).values(visibility="held"))
+    db.commit()
+
+
+def test_an_islet_that_is_held_back_is_never_named(anon, grown):
+    hold(grown, "islet.snowspring-islet")
+    response = anon.get(f"/v1/forage/{PINE}/where")
+    assert "Snowspring" not in response.text
+    found = response.json()
+    assert names(found["places"]) == ["Pinespring Islet"]
+    assert found["mapPath"] == (
+        "/starsea?zone=season-of-snowfall-h84&islet=pinespring-islet&item=welcoming-pine"
     )
-    grown.commit()
+
+
+def test_an_entry_whose_islets_are_all_held_back_grows_on_unnamed_islets(anon, grown):
+    hold(grown, "islet.snowspring-islet", "islet.pinespring-islet")
     found = ask(anon, PINE)
-    assert found["places"][0]["ref"] is None
-    assert found["mapPath"] == "/starsea?zone=season-of-snowfall-h84&item=welcoming-pine"
+    assert found["places"] == [] and found["mapPath"] is None
+    assert found["status"] == "islets-unnamed"
 
 
 def test_langs_keeps_the_asked_language(anon, grown):

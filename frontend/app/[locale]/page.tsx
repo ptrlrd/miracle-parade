@@ -46,12 +46,11 @@ import { getTodayEntries } from "@/lib/today-entries";
 import { artSource } from "@/lib/placeholder-art";
 import { BANNER_GUIDE_SLUG, linkBanners, parseBanners, withOfficialDates } from "@/lib/banners";
 import {
-  readRedeemTable,
+  homeCodes,
   REDEEM_GUIDE_SLUG,
   REDEEM_TABLE,
   redeemCodes,
   redeemUrl,
-  usableCodes,
 } from "@/lib/redeem-codes";
 import { getDataTable } from "@/lib/data-tables";
 import { today } from "@/lib/today";
@@ -252,12 +251,7 @@ async function HomePage() {
     linkBanners(parseBanners(bannerGuide?.notes?.eng ?? ""), pools),
     pools,
   );
-  const listed = usableCodes(
-    readRedeemTable(await getDataTable(REDEEM_TABLE)),
-    Date.parse(`${date}T00:00:00Z`),
-  )
-    .sort((a, b) => (b.firstSeen ?? "").localeCompare(a.firstSeen ?? ""))
-    .map((code) => code.code);
+  const listed = homeCodes(await getDataTable(REDEEM_TABLE), date);
   const codes = listed.length > 0 ? listed : redeemCodes(codeGuide?.notes?.eng ?? "");
   const codesHref = "/redeemable-codes";
   const bannersHref = `/guides/${BANNER_GUIDE_SLUG}`;

@@ -549,7 +549,7 @@ def _grown(index: where.Index, key: str, locale: str) -> dict[str, list[str]]:
             for drop in sources
         ]
     places = [
-        f"{_localize(place.name, locale)} ({_localize(place.zone_title, locale)})"
+        f"{_localize(place.islet.name, locale)} ({_localize(place.zone_title, locale)})"
         for place in where.places_of(index, key)
     ]
     if key in index.drops or where.tree_keys(index, key):
