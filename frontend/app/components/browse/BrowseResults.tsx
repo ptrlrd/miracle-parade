@@ -3,7 +3,7 @@
 import { Fragment, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { keepClosingQuote } from "@/lib/closing-quote";
-import { FoundToggle, RadiantToggle, SetComplete, StarsCycle, StarsRow } from "@/app/components/found";
+import { FoundToggle, IsletChestToggles, RadiantToggle, SetComplete, StarsCycle, StarsRow } from "@/app/components/found";
 import {
   IconTile,
   MarkGlyph,
@@ -194,6 +194,7 @@ export function EntityTile({
         </div>
         <Notes notes={notes} className="mt-1" />
       </div>
+      {item.chests && <IsletChestToggles isletId={item.id} name={item.name} variant="card" className="mt-1" />}
       <FoundToggle
         id={item.id}
         kind={item.kind}
@@ -366,6 +367,7 @@ export function BrowseTable({
               <tr key={item.id} {...handlersFor(item)} {...phoneMark(index, phoneFrom)}>
                 <td className="p-0! align-top md:align-middle">
                   <FoundToggle id={item.id} kind={item.kind} name={item.name} />
+                  {item.chests && <IsletChestToggles isletId={item.id} name={item.name} variant="icon" />}
                   {item.pieceIds && (
                     <span className="flex h-11 w-10 items-center justify-center">
                       <SetComplete ids={item.pieceIds} />

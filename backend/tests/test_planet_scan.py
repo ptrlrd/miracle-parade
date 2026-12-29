@@ -1,5 +1,6 @@
 import json
 import logging
+import math
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -26,6 +27,7 @@ from app.models import (
 )
 from app.services import glenns_goods, market, planet_scan
 from app.services.editing import SCOPE_MARKET
+from app.services.friends import star_code_server
 from app.services.importer import import_data
 from tests.test_market import MARKET_DATA, TOKEN, listed, open_market, post
 from tests.test_market import board as read_board
@@ -34,6 +36,7 @@ BASE = "/api/editor/market"
 CODE = "EUR-ABCD1234"
 OTHER = "EUR-ZZZZ9999"
 KEY = "test-partner-key"
+DAY = timedelta(days=1)
 MARKET_LISTS = ("/api/market/planets", "/api/market/glenn")
 THREE_CROPS = {
     "seasons": [],
@@ -50,11 +53,23 @@ THREE_CROPS = {
 
 
 def ahead(hours):
-    return int((datetime.now(UTC) + timedelta(hours=hours)).timestamp())
+    return math.ceil((datetime.now(UTC) + timedelta(hours=hours)).timestamp())
 
 
 def resets(hours, stock_hours):
     return {"glenn": ahead(stock_hours), "prices": ahead(hours)}
+
+
+def read_now():
+    return resets(hours=6, stock_hours=24)
+
+
+def read_before_the_change(server="europe"):
+    changed = market.last_price_change(server)
+    return {
+        "glenn": int((market.last_reset(server) + timedelta(hours=23)).timestamp()),
+        "prices": int((changed + timedelta(hours=6, minutes=-1)).timestamp()),
+    }
 
 
 class Partner:
@@ -89,7 +104,7 @@ class Partner:
                     for number, name, coin, pct in ((*crop, 1)[:4] for crop in crops)
                 ],
             },
-            "resets": resets(hours=1, stock_hours=2),
+            "resets": read_now(),
             **changes,
         }
 
@@ -223,13 +238,13 @@ def test_a_visitor_waits_in_line_and_the_planet_is_listed(anon, db, stocked, par
     assert db.scalars(select(MarketObservation)).all() == []
 
 
-def test_prices_are_listed_as_they_were_read(anon, db, stocked, partner):
+def test_prices_are_held_in_the_range_and_a_missing_one_is_left_out(anon, db, stocked, partner):
     crops = ((1, "Tomato", 4), (2, "Wheat", 90), (3, "Pumpkin", None), (4, "Unknown", 9))
     partner.planets[CODE] = partner.planet(CODE, crops)
     open_market(db, THREE_CROPS)
     token = scan(anon)["token"]
     listing = look(anon, token)["listing"]
-    assert listing["crops"] == [{"id": "tomato", "price": 4}, {"id": "wheat", "price": 90}]
+    assert listing["crops"] == [{"id": "tomato", "price": 12}, {"id": "wheat", "price": 24}]
 
     kept = post(anon, token=token, crops=listing["crops"], shop=["furniture.star-lamp"])
     assert kept.status_code == 200, kept.text
@@ -239,34 +254,57 @@ def test_prices_are_listed_as_they_were_read(anon, db, stocked, partner):
     assert post(anon, token=token, crops=listing["crops"][:1], shop=[]).status_code == 422
 
 
-def test_a_price_of_zero_is_left_out(anon, db, stocked, partner):
-    partner.planets[CODE] = partner.planet(CODE, ((1, "Tomato", 0), (2, "Wheat", 1)))
+def test_a_price_of_zero_is_the_lowest_one(anon, db, stocked, partner):
+    partner.planets[CODE] = partner.planet(CODE, ((1, "Tomato", 0, -100), (2, "Wheat", 6)))
     token = scan(anon)["token"]
-    assert look(anon, token)["listing"]["crops"] == [{"id": "wheat", "price": 1}]
+    assert look(anon, token)["listing"]["crops"] == [
+        {"id": "tomato", "price": 12},
+        {"id": "wheat", "price": 6},
+    ]
 
 
-def test_a_scanned_price_outside_the_usual_range_survives_later_edits(anon, db, stocked, partner):
+def test_a_scanned_listing_is_edited_under_the_rules_of_every_listing(anon, db, stocked, partner):
     partner.planets[CODE] = partner.planet(CODE, ((1, "Tomato", 4), (2, "Wheat", 10)))
     token = scan(anon)["token"]
-    crops = [{"id": "tomato", "price": 4}, {"id": "wheat", "price": 11}]
+    crops = [{"id": "tomato", "price": 12}, {"id": "wheat", "price": 11}]
     for shop in ([], ["furniture.star-lamp"]):
         edited = post(anon, token=token, crops=crops, shop=shop)
         assert edited.status_code == 200, edited.text
         assert edited.json()["listing"]["source"] == "player"
-    typed = [{"id": "tomato", "price": 5}, {"id": "wheat", "price": 11}]
-    assert post(anon, token=token, crops=typed).status_code == 422
-    assert post(anon, token=token, starCode=OTHER, crops=crops).status_code == 422
+    as_read = [{"id": "tomato", "price": 4}, {"id": "wheat", "price": 11}]
+    assert post(anon, token=token, crops=as_read).status_code == 422
 
 
-@pytest.mark.parametrize("server", ["america", "europe", "asia", "tw"])
-def test_a_scan_ends_at_the_earlier_of_the_two_clocks(server):
+def test_a_scan_kept_from_before_the_range_rule_is_shown_inside_it(anon, db, stocked, partner):
+    token = scan(anon)["token"]
+    db.execute(update(MarketListing).values(crops=[{"id": "tomato", "price": 4}]))
+    db.commit()
+    shown = look(anon, token)["listing"]
+    assert shown["crops"] == [{"id": "tomato", "price": 12}]
+    kept = post(anon, token=token, crops=shown["crops"], shop=["furniture.star-lamp"])
+    assert kept.status_code == 200 and kept.json()["listing"]["source"] == "scanned"
+
+
+@pytest.mark.parametrize("hours", [6, 30])
+@pytest.mark.parametrize("code", ["USA-ABCD1234", CODE, "ASIA-ABCD1234", "THM-ABCD1234"])
+def test_a_scan_ends_on_the_clock_of_its_server(anon, db, stocked, partner, code, hours):
+    server = star_code_server(code)
+    partner.planets[code] = partner.planet(code, resets=resets(hours, stock_hours=hours + 18))
     now = datetime.now(UTC)
-    ours = market.next_turn(server, market.PRICE_CHANGE_LOCAL_HOURS, now)
-    hours = market.PRICE_CHANGE_LOCAL_HOURS
-    early, late = ours - timedelta(minutes=1), ours + timedelta(minutes=1)
-    assert market.scan_end(server, hours, early, now) == early
-    assert market.scan_end(server, hours, late, now) == ours
-    assert market.scan_end(server, hours, None, now) == ours
+    token = scan(anon, code)["token"]
+    shown = look(anon, token)["listing"]["scan"]
+    prices, stock = market.PRICE_CHANGE_LOCAL_HOURS, market.RESET_LOCAL_HOURS
+    assert datetime.fromisoformat(shown["cropsUntil"]) == market.next_turn(server, prices, now)
+    assert datetime.fromisoformat(shown["stockUntil"]) == market.next_turn(server, stock, now)
+
+
+def test_a_reading_the_partner_calls_over_still_counts_until_our_change(
+    anon, db, stocked, partner, monkeypatch
+):
+    changed = datetime.now(UTC) - timedelta(hours=8)
+    monkeypatch.setattr(market, "last_price_change", lambda server, at=None: changed)
+    partner.planets[CODE] = partner.planet(CODE, resets=resets(hours=-1, stock_hours=1))
+    assert scan(anon)["scan"]["state"] == "done"
 
 
 def test_editing_a_price_makes_the_listing_player_reported(anon, db, stocked, partner):
@@ -369,10 +407,57 @@ def test_a_scan_is_given_up_after_half_an_hour(anon, db, stocked, partner):
         assert (shown["state"], shown["slow"]) == expected
 
 
-def test_a_reading_that_already_ended_is_not_listed(anon, db, stocked, partner):
-    partner.planets[CODE] = partner.planet(CODE, resets=resets(hours=-1, stock_hours=1))
-    assert scan(anon)["scan"]["reason"] == "down"
-    assert listed(anon) == []
+def test_a_scan_from_before_the_price_change_is_listed_by_default(anon, db, stocked, partner):
+    assert Settings.model_fields["market_old_readings"].default == "show"
+    old, crops = read_before_the_change(), ((1, "Tomato", 90), (2, "Wheat", 10))
+    partner.planets[CODE] = partner.planet(CODE, crops, resets=old)
+    started, now = scan(anon), datetime.now(UTC)
+    assert started["scan"]["state"] == "done"
+    listing = look(anon, started["token"])["listing"]
+    assert listing["crops"] == [{"id": "tomato", "price": 48}, {"id": "wheat", "price": 10}]
+    change = market.next_turn("europe", market.PRICE_CHANGE_LOCAL_HOURS, now)
+    assert datetime.fromisoformat(listing["scan"]["cropsUntil"]) == change
+
+
+def test_a_scan_from_before_the_price_change_is_refused_when_hidden(
+    anon, db, stocked, partner, monkeypatch
+):
+    monkeypatch.setattr(get_settings(), "market_old_readings", "hide")
+    partner.planets[CODE] = partner.planet(CODE, resets=read_before_the_change())
+    refused = scan(anon)["scan"]
+    assert refused["reason"] == "oldPrices" and listed(anon) == []
+    wait = datetime.fromisoformat(refused["retryAt"]) - datetime.now(UTC)
+    assert timedelta(minutes=9) < wait <= timedelta(minutes=10)
+
+
+def test_a_kept_planet_waits_until_the_partner_reads_it_again(
+    anon, db, stocked, partner, monkeypatch
+):
+    monkeypatch.setattr(get_settings(), "market_old_readings", "hide")
+    token = scan(anon, keep=True)["token"]
+    changed = datetime.now(UTC) - timedelta(minutes=2)
+    monkeypatch.setattr(market, "last_price_change", lambda server, at=None: changed)
+    old = resets(hours=2, stock_hours=24)
+    partner.planets[CODE] = partner.planet(CODE, ((1, "Tomato", 33),), resets=old)
+    due(db)
+    planet_scan.run_pass(cli.database.SessionLocal)
+    state = look(anon, token)
+    assert state["listing"]["crops"] == [] and state["keep"]["missed"] is False
+    db.expire_all()
+    again = db.scalars(select(PlanetKeep)).one().next_at
+    assert again == datetime.fromtimestamp(old["prices"], UTC) + planet_scan.AFTER_CHANGE
+
+
+def test_the_item_count_of_an_old_reading_is_left_out(anon, db, stocked, partner, monkeypatch):
+    now = datetime.now(UTC)
+    monkeypatch.setattr(market, "last_price_change", lambda server, at=None: now - DAY)
+    monkeypatch.setattr(market, "last_reset", lambda server, at=None: now - timedelta(hours=3))
+    counts = {}
+    for name, prices, stock in (("old", 1, 20), ("prices", 4, 20), ("stock", 1, 22)):
+        partner.planets[CODE] = partner.planet(CODE, resets=resets(prices, stock))
+        token = scan(anon, ip=f"10.0.0.{prices + stock}")["token"]
+        counts[name] = look(anon, token)["listing"]["scan"]["stockCount"]
+    assert counts == {"old": None, "prices": 51, "stock": 51}
 
 
 @pytest.mark.parametrize(
@@ -1219,25 +1304,25 @@ def test_scans_and_star_codes_of_a_day_have_their_own_reasons(make_bot, db, stoc
     assert scan(bot, "EUR-AAAA0001", ownerRef="1234567890")["scan"]["reason"] == "dayScans"
 
 
-def test_a_price_is_kept_only_with_a_likely_multiplier(anon, db, stocked, partner):
+def test_a_price_without_its_change_is_missing(anon, db, stocked, partner):
     partner.planets[CODE] = partner.planet(
-        CODE, ((1, "Tomato", 4, -83), (2, "Wheat", 90, 201), (3, "Pumpkin", 50, None))
+        CODE, ((1, "Tomato", 4, -83), (2, "Wheat", 90, 900), (3, "Pumpkin", 50, None))
     )
     token = scan(anon)["token"]
-    assert look(anon, token)["listing"]["crops"] == [{"id": "tomato", "price": 4}]
-    kept = [glenns_goods.scanned_price(9, percent) for percent in (None, 0, 1, 300, 301)]
-    assert kept == [None, None, 9, 9, None]
+    assert look(anon, token)["listing"]["crops"] == [
+        {"id": "tomato", "price": 12},
+        {"id": "wheat", "price": 24},
+    ]
 
 
-def test_prices_outside_the_range_are_shown_but_never_the_best(anon, db, stocked, partner):
+def test_a_scan_above_the_highest_price_counts_as_the_highest(anon, db, stocked, partner):
     partner.planets[CODE] = partner.planet(CODE, ((1, "Tomato", 140, 190), (2, "Wheat", 3, -80)))
     scan(anon, ip="10.0.0.1")
     post(anon, ip="10.0.0.2", starCode=OTHER, crops=[{"id": "tomato", "price": 13}])
     crops = {crop["id"]: crop for crop in read_board(anon)["crops"]}
-    assert crops["tomato"]["best"] == 13
-    assert [offer["price"] for offer in crops["tomato"]["offers"]] == [13, 140]
-    assert crops["wheat"]["best"] is None
-    assert [offer["price"] for offer in crops["wheat"]["offers"]] == [3]
+    assert crops["tomato"]["best"] == 48
+    assert [offer["price"] for offer in crops["tomato"]["offers"]] == [48, 13]
+    assert (crops["wheat"]["best"], crops["wheat"]["offers"][0]["price"]) == (6, 6)
 
 
 def test_unreleased_items_never_appear_in_official_posts(anon, db, stocked, partner):

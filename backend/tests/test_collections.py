@@ -40,6 +40,20 @@ def test_bot_with_the_scope_reads_totals_for_a_discord_user(login, make_bot, db,
     assert body["total"] == sum(row["total"] for row in body["kinds"])
 
 
+def test_chest_marks_do_not_change_the_collection_totals(login, make_bot, db, seeded):
+    member = login("member")
+    bot = make_bot(name="mobai", scopes=(SCOPE_COLLECTIONS,))
+    found = {public_keys(db, "critter", 1)[0]: "critter"}
+    mark_found(member, found)
+    before = bot.get(URL.format(name="member")).json()
+    assert before["found"] == 1
+
+    islet = "islet.ashen-ore-islet"
+    chests = {f"{islet}:chest": "islet", f"{islet}:rare-chest": "islet"}
+    assert member.post("/api/auth/planet/found", json={"add": chests}).status_code == 200
+    assert bot.get(URL.format(name="member")).json() == before
+
+
 def test_unknown_discord_users_are_not_found(make_bot, seeded):
     bot = make_bot(name="mobai", scopes=(SCOPE_COLLECTIONS,))
     assert bot.get(URL.format(name="nobody")).status_code == 404

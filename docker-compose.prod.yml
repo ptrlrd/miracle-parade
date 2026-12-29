@@ -77,6 +77,7 @@ services:
       MP_UID_IMPORT_ENABLED: ${MP_UID_IMPORT_ENABLED:-true}
       MP_UID_IMPORT_ANONYMOUS_ENABLED: ${MP_UID_IMPORT_ANONYMOUS_ENABLED:-true}
       GG_API_KEY: ${GG_API_KEY:-}
+      MP_MARKET_OLD_READINGS: ${MP_MARKET_OLD_READINGS:-show}
       <<: *hoyolab
       MPU_R2_BUCKET: ${MPU_R2_BUCKET:-}
       MPU_R2_PUBLIC_KEY: ${MPU_R2_PUBLIC_KEY:-}
@@ -184,6 +185,7 @@ services:
       MP_DATABASE_URL: postgresql+psycopg://mp:${MP_DB_PASSWORD}@db:5432/miracleparade
       MP_SECRET_KEY: ${MP_SECRET_KEY}
       GG_API_KEY: ${GG_API_KEY:-}
+      MP_MARKET_OLD_READINGS: ${MP_MARKET_OLD_READINGS:-show}
     command: sh -c "while true; do python -m app.cli planet-scans || true; sleep 60; done"
     depends_on:
       backend:

@@ -5,6 +5,7 @@ import DailyReset from "@/app/components/home/DailyReset";
 import NextBirthday from "@/app/components/home/NextBirthday";
 import OngoingBanners from "@/app/components/home/OngoingBanners";
 import { PeopleTabs } from "@/app/components/home/PeopleTabs";
+import { ThingsToDo } from "@/app/components/home/ThingsToDo";
 import TodayCard from "@/app/components/home/TodayCard";
 import {
   BannerLine,
@@ -25,6 +26,8 @@ import { SpecimenArt } from "@/app/components/art/SpecimenArt";
 import { CalendarDays, Clock, Gift, Star, type LucideIcon } from "lucide-react";
 import { BlueprintPicks } from "@/app/components/blueprints/BlueprintPicks";
 import { Link } from "@/i18n/navigation";
+import { SeasonDaysLeft } from "@/app/components/server/SeasonDaysLeft";
+import { seasonEndNow, seasonName as endingSeason } from "@/lib/season-now";
 import { SEASON_GUIDE } from "@/lib/site";
 import { HERO_TOOLS, TOOL_LINKS } from "@/lib/tool-links";
 import {
@@ -132,11 +135,13 @@ async function SeasonPanel({
   season,
   entries,
   guideHref,
+  ending,
 }: {
   title: string;
   season: Season;
   entries: TodayEntry[];
   guideHref: string | null;
+  ending: ReactNode;
 }) {
   const t = await getTranslations("home");
   const picks = entries.slice(0, SEASON_TILES);
@@ -152,6 +157,7 @@ async function SeasonPanel({
         <strong className="font-bold text-ink">{t("onlyIn", { season })}</strong>
         <span className="ml-2 tabular-nums">{t("creatureCount", { count: entries.length })}</span>
       </p>
+      {ending}
       <ul className="mt-4 flex flex-wrap items-center gap-y-2">
         {picks.map((entry) => (
           <li key={entry.art.id} className="-ml-2.5 first:ml-0">
@@ -325,7 +331,8 @@ async function HomePage() {
       : []),
   ].filter((group) => group.links.length > 0);
 
-  const title = seasonName
+  const ending = seasonGuide ? await seasonEndNow(seasonGuide.slug) : null;
+  const title = seasonName && !ending?.over
     ? t("home.heroSeason", { season: seasonName })
     : t("home.heroToday");
   const cozy = locale === DEFAULT_LOCALE;
@@ -389,6 +396,15 @@ async function HomePage() {
                 season={season}
                 entries={seasonal}
                 guideHref={seasonGuide ? `/guides/${seasonGuide.slug}` : null}
+                ending={
+                  seasonGuide && ending ? (
+                    <SeasonDaysLeft
+                      season={endingSeason(seasonGuide.name, locale as Locale)}
+                      ending={ending}
+                      className="mt-1 text-small text-muted"
+                    />
+                  ) : null
+                }
               />
             )}
           </div>
@@ -452,6 +468,8 @@ async function HomePage() {
         <div className="max-lg:hidden">
           <TodayCard {...todayCardData(entries)} />
         </div>
+
+        <ThingsToDo />
 
         <section aria-labelledby="home-browse" className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:self-start">

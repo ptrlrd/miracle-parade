@@ -272,6 +272,7 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_SENTRY_DSN` | Error reporting. Empty is off |
 | `MP_VAPID_PUBLIC_KEY`, `MP_VAPID_PRIVATE_KEY` | Key pair for daily reset notifications (`python -m app.cli vapid-keys` prints one). Empty is off |
 | `GG_API_KEY` | Partner key for glennsgoods.com, which scans planets for the Market page. Read by the backend and the `planet-scans` container, which runs `python -m app.cli planet-scans` every minute to finish scans, to scan kept planets again and to read the partner's market lists every five minutes. Empty hides scanning and those lists |
+| `MP_MARKET_OLD_READINGS` | What the Market does with planets the partner last scanned before the latest price change: `show` (default) lists their prices until the next change, `hide` leaves them out until the partner scans them again. Read by the backend and the `planet-scans` container |
 
 The site reads one variable, `MP_API_URL`: the backend's address.
 

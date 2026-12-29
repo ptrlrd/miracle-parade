@@ -1,12 +1,18 @@
 import { CDN_URL } from "@/lib/site";
+import type { IsletChest } from "@/lib/islet-chests";
 import type { LandmarkType, SpotType } from "@/types/game-data";
 
 const ICONS = `${CDN_URL}/icons`;
 const MAP_ICONS = `${ICONS}/islet-map`;
 
+export const CHEST_ICONS: Record<IsletChest, string> = {
+  chest: `${MAP_ICONS}/chest.webp`,
+  "rare-chest": `${MAP_ICONS}/chest-rare.webp`,
+};
+
 export const SPOT_ICONS: Partial<Record<SpotType, string>> = {
   star: `${MAP_ICONS}/star.webp`,
-  chest: `${MAP_ICONS}/chest.webp`,
+  chest: CHEST_ICONS.chest,
 };
 
 export const LANDMARK_ICONS: Partial<Record<LandmarkType, string>> = {

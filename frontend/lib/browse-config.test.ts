@@ -253,6 +253,12 @@ describe("islet list", () => {
     expect(pier?.fields.unlock).toEqual({ type: "none" });
   });
 
+  it("offers chest marks on every islet but the encounter ones, on the page and on numbered pages", () => {
+    expect(config.chests).toBe(true);
+    expect(items.map(({ slug, chests }) => [slug, chests])).toEqual([["mine", true], ["reef", true], ["pier", undefined]]);
+    expect(items.map((item) => toCard(item).chests)).toEqual([true, true, undefined]);
+  });
+
   it("puts what you find and when it opens on the card", () => {
     const known = new Map<string, Entity>(
       [

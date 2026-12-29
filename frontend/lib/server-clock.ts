@@ -23,6 +23,21 @@ export function serverMoment(nowMs: number, server: GameServer): ClockMoment {
   };
 }
 
+const serverDay = (nowMs: number, server: GameServer) => Math.floor(shifted(nowMs, server).getTime() / (24 * HOUR_MS));
+
+export function serverDaysUntil(endMs: number, nowMs: number, server: GameServer): number {
+  return serverDay(endMs, server) - serverDay(nowMs, server);
+}
+
+export function serverDateText(nowMs: number, server: GameServer, lang: string, withYear = false): string {
+  return new Intl.DateTimeFormat(lang, {
+    month: "long",
+    day: "numeric",
+    ...(withYear ? { year: "numeric" } : {}),
+    timeZone: "UTC",
+  }).format(shifted(nowMs, server));
+}
+
 export function serverTimeText(nowMs: number, server: GameServer, lang: string): string {
   return new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit", timeZone: "UTC" }).format(
     shifted(nowMs, server),

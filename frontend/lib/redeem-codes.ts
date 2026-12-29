@@ -66,6 +66,23 @@ export function codeStatus(code: RedeemCode, now: number): CodeStatus {
   return code.official ? "active" : "unconfirmed";
 }
 
+const ENDS_SOON_MS = 3 * 86_400_000;
+
+export function endsSoon(until: string | null, now: number): boolean {
+  const left = until ? Date.parse(until) - now : Number.NaN;
+  return left >= 0 && left <= ENDS_SOON_MS;
+}
+
+export function codeEndText(until: string, lang: string, withTime: boolean, timeZone?: string): string {
+  if (DAY.test(until)) return new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" }).format(new Date(until));
+  return new Intl.DateTimeFormat(lang, {
+    ...(withTime
+      ? { month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }
+      : { dateStyle: "long" }),
+    timeZone,
+  }).format(new Date(until));
+}
+
 export function usableCodes(codes: readonly RedeemCode[], now: number): RedeemCode[] {
   const order: CodeStatus[] = ["active", "unconfirmed"];
   return codes
