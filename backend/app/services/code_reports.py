@@ -1,6 +1,7 @@
 import hashlib
 import hmac
 import uuid
+from copy import deepcopy
 from datetime import UTC, datetime
 from typing import Any
 
@@ -10,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.models import CodeReport, Dataset
 from app.services.editing import Actor, Conflict, NotFound
+from app.services.hoyolab_codes import still_open
 from app.services.stats import require_admin
 
 DATASET = "redeem-codes"
@@ -25,16 +27,19 @@ def reporter_hash(key: str) -> str:
     return hmac.new(secret, f"code-report:{key}".encode(), hashlib.sha256).hexdigest()
 
 
-def known_codes(session: Session) -> set[str]:
-    table = session.get(Dataset, DATASET)
-    sections = (table.data or {}).get("sections", []) if table is not None else []
-    return {
-        row["code"].upper()
-        for section in sections
+def _code_rows(data: dict[str, Any] | None) -> list[dict[str, Any]]:
+    return [
+        row
+        for section in (data or {}).get("sections", [])
         if isinstance(section, dict) and section.get("id") == SECTION
         for row in section.get("rows", [])
         if isinstance(row, dict) and isinstance(row.get("code"), str)
-    }
+    ]
+
+
+def known_codes(session: Session) -> set[str]:
+    table = session.get(Dataset, DATASET)
+    return {row["code"].upper() for row in _code_rows(table.data if table else None)}
 
 
 def report(session: Session, code: str, *, reporter: str) -> dict[str, Any]:
@@ -77,3 +82,19 @@ def clear(session: Session, actor: Actor, code: str) -> None:
     gone = session.execute(delete(CodeReport).where(CodeReport.code == code.upper()))
     if not gone.rowcount:
         raise NotFound("No reports for that code.")
+
+
+def expire(session: Session, actor: Actor, code: str) -> dict[str, str]:
+    require_admin(actor)
+    wanted = code.upper()
+    table = session.get(Dataset, DATASET, with_for_update=True)
+    data = deepcopy(table.data) if table else None
+    row = next((row for row in _code_rows(data) if row["code"].upper() == wanted), None)
+    if table is None or row is None:
+        raise NotFound("Unknown code.")
+    now = datetime.now(UTC)
+    if still_open(row.get("until"), now):
+        row["until"] = now.isoformat(timespec="seconds")
+        table.data = data
+    session.execute(delete(CodeReport).where(CodeReport.code == wanted))
+    return {"expired": wanted, "until": row["until"]}

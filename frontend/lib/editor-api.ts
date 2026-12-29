@@ -959,6 +959,8 @@ export const editorApi = {
   codeReports: () => call<{ codes: ReportedCode[] }>("GET", "/api/editor/codes/reports"),
   clearCodeReports: (code: string) =>
     call<{ cleared: string }>("POST", `/api/editor/codes/${enc(code)}/reports/clear`),
+  expireCode: (code: string) =>
+    call<{ expired: string; until: string }>("POST", `/api/editor/codes/${enc(code)}/expire`),
   removeMarketListing: (listingId: string) =>
     call<{ removed: string }>("POST", `/api/editor/market/listings/${enc(listingId)}/remove`),
   friendCards: (

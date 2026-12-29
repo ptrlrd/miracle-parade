@@ -440,7 +440,12 @@
       "reports": "Reports",
       "last": "Last reported",
       "handled": "Mark handled",
-      "handleFailed": "Could not mark it handled. Try again."
+      "handleFailed": "Could not mark it handled. Try again.",
+      "actions": "Actions",
+      "expire": "Mark expired",
+      "expireConfirm": "Show {code} as expired to everyone?",
+      "cancel": "Cancel",
+      "expireFailed": "Could not mark it expired. Try again."
     },
     "overlay": {
       "title": "Overlay sign-ins",

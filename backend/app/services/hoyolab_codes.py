@@ -21,7 +21,7 @@ def _is_day(value: Any) -> bool:
     return isinstance(value, str) and DAY_TEXT.fullmatch(value) is not None
 
 
-def _still_open(until: Any, now: datetime) -> bool:
+def still_open(until: Any, now: datetime) -> bool:
     if not until:
         return True
     if not isinstance(until, str):
@@ -35,7 +35,7 @@ def _still_open(until: Any, now: datetime) -> bool:
 
 def _is_usable(row: dict[str, Any], now: datetime) -> bool:
     confirmed = row.get("state") == "official" or _is_day(row.get("verified"))
-    return confirmed and not _is_day(row.get("claimed")) and _still_open(row.get("until"), now)
+    return confirmed and not _is_day(row.get("claimed")) and still_open(row.get("until"), now)
 
 
 def usable_in(table: Any, now: datetime) -> list[str]:
