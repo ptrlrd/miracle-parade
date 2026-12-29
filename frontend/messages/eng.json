@@ -3983,6 +3983,7 @@
     "about": "How it works",
     "lead": "See which planets pay the most for crops at the Greenmarket right now and what their Glenn's Goods is selling today, then visit with the Star Code. Listing your own planet takes a minute and needs no account.",
     "visitHint": "Enter a Star Code in the game to visit that planet. Selling and buying on other planets have daily limits.",
+    "mobaiAlert": "<link>Mobai</link> can message you when a planet posts a crop price or shop item you want: type <command>/market alert add</command> in Discord.",
     "viewLegend": "Shop",
     "views": {
       "crops": "Greenmarket",

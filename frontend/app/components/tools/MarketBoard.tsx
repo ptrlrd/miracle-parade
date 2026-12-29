@@ -986,6 +986,19 @@ export function MarketBoard({
         </div>
       )}
 
+      {!trading && (
+        <p className="text-fine text-muted">
+          {t.rich("mobaiAlert", {
+            command: (chunks) => <code className="font-mono text-ink">{chunks}</code>,
+            link: (chunks) => (
+              <Link href="/tools/discord-bot" className="link tap">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
+      )}
+
       {admin && openReports !== null && openReports > 0 && (
         <p className="text-small">
           <Link href="/account#market" className="link">
