@@ -6,6 +6,13 @@
       {
         "date": "2026-12-28",
         "title": {
+          "eng": "Fixed several small mistakes on crop, creature and clothing pages: every crop now says how to grow it, seed shops are named once, and only the smallest and largest creatures are called that"
+        },
+        "href": "/gallery?type=crops"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
           "eng": "The home page links the tools you'll come back to and counts the days left in the season, tracker links say where your progress is kept, and the Market tells you how to get a Discord message about a price or item you want"
         },
         "href": "/"
