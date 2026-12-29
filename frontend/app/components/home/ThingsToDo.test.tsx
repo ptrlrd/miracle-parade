@@ -2,15 +2,16 @@ import { createTranslator } from "next-intl";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { Locale } from "@/i18n/locales";
 
-const world = vi.hoisted(() => ({ locale: "eng" }));
+const world = vi.hoisted(() => ({ locale: "eng" as Locale }));
 
 vi.mock("next-intl/server", async () => {
   const { messagesFor } = await import("@/i18n/messages");
   return {
     getLocale: async () => world.locale,
     getTranslations: async () =>
-      createTranslator({ locale: world.locale, messages: await messagesFor(world.locale as never), timeZone: "UTC" }),
+      createTranslator({ locale: world.locale, messages: await messagesFor(world.locale), timeZone: "UTC" }),
   };
 });
 vi.mock("@/i18n/navigation", () => ({

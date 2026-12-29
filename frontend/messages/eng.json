@@ -1326,6 +1326,7 @@
     "sellPrice": "Sell price",
     "seedPrice": "Seed price",
     "growthTime": "Growth time",
+    "harvests": "Harvests",
     "regrows": "Regrows",
     "set": "Set",
     "size": "Size",
