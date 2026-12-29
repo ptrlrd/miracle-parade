@@ -185,6 +185,7 @@ import { cropHarvest } from "@/lib/crop-harvest";
 import { seasonEndingNow, seasonRunsNow } from "@/lib/season-now";
 import { fittingVignettes } from "@/lib/vignette-fit";
 import { VIGNETTES_TABLE } from "@/lib/vignettes";
+import { YIELD_SECTION, yieldGap } from "@/lib/yield-steps";
 import { boxContents } from "@/lib/box-contents";
 import { clothingSketches, goesWith, sameType } from "@/lib/clothing-index";
 import { grownFrom, regularPlant, withItemRefs } from "@/lib/item-cards";
@@ -3876,6 +3877,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const colorsAt = mentions.findIndex((mention) => mention.key === "farming" && mention.section.id === "radiant-colors");
   const radiantRows = gradesAt >= 0 && colorsAt >= 0 ? mentions[colorsAt].rows : undefined;
   if (radiantRows) mentions.splice(colorsAt, 1);
+  const yieldAt = mentions.findIndex((mention) => mention.key === "farming" && mention.section.id === YIELD_SECTION);
+  const gap = yieldAt >= 0 ? yieldGap(mentions[yieldAt].rows) : null;
+  if (gap) {
+    const voice = say("greennote.yieldGap");
+    mentions[yieldAt] = { ...mentions[yieldAt], intro: { [voice.locale]: voice.t("greennote.yieldGap", { ...gap }) } };
+  }
   const isletRows = mentions.filter((mention) => mention.key === "islets").flatMap((mention) => mention.rows);
   const setMentions = mentions.filter((mention) => SET_TABLES.has(mention.key));
   const sketches = entity.kind === "furniture" ? await furnitureSketches(locale as Locale) : new Map<string, FurnitureSketch>();

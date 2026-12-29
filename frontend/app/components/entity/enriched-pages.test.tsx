@@ -673,6 +673,18 @@ describe("where a gathered thing comes from, at the top", () => {
     expect(tree.ids).not.toContain("grow");
   });
 
+  it("says when the chances of a yield step leave something open, and only then", async () => {
+    const crop = { ...found("Tomato", [row("Crop", "Tomato")]), kind: "crop", growthDays: nothing, regrows: nothing, seedPrice: nothing };
+    const columns = [["points", "Points"], ["one", "1 produce (%)"], ["two", "2 produce (%)"], ["three", "3 produce (%)"]].map(([key, label]) => ({ key, type: "number", label: { eng: label } }));
+    const steps = (three: number) => [
+      { key: "farming", title: { eng: "Growing" }, section: { id: "yield", title: { eng: "Yield steps" }, columns }, rows: [{ points: 0, one: 100, two: 0, three: 0 }, { points: 160, one: 65, two: 20, three }] },
+    ];
+    world.mentions = steps(5);
+    expect((await view(crop)).all).toContain("The chances listed for the best step add up to 90%. We don't know what the other 10% gives.");
+    world.mentions = steps(15);
+    expect((await view(crop)).all).not.toContain("add up to");
+  });
+
   it("says how long a crop takes and how often it can be harvested, once that is known", async () => {
     const crops = (facts: object) => ({ "crop-grades": table([{ id: "crops", rows: [{ crop: { eng: "Wheat" }, stages: 1 }, { crop: { eng: "Carrot" }, stages: 2, ...facts }] }]) });
     const facts = [row("Crop", "Carrot"), row("Grade", "Regular")];
