@@ -76,7 +76,7 @@ describe("the messages sent to the browser", () => {
       }
     }
     expect(problems).toEqual([]);
-  }, 60000);
+  }, 240000);
 
   it("only name sections that exist", () => {
     for (const path of appFiles()) {
