@@ -4,14 +4,15 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Maximize2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useIcon } from "@/app/components/islet-map/use-icon";
 import Modal from "@/app/components/shell/Modal";
+import { useRetriedPicture } from "./use-retried-picture";
 
-export function GuideImage({ src, alt }: { src: string; alt: string }) {
+function LoadedImage({ src, alt }: { src: string; alt: string }) {
   const t = useTranslations("common");
   const [open, setOpen] = useState(false);
-  const picture = useIcon(src);
+  const picture = useRetriedPicture();
   if (!picture) return null;
+  const { attempt, ref, onError } = picture;
   return (
     <>
       <button
@@ -21,7 +22,16 @@ export function GuideImage({ src, alt }: { src: string; alt: string }) {
         className="guide-image-button"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img {...picture} alt={alt} decoding="async" fetchPriority="low" className="guide-image" />
+        <img
+          key={attempt}
+          ref={ref}
+          src={src}
+          alt={alt}
+          onError={onError}
+          decoding="async"
+          fetchPriority="low"
+          className="guide-image"
+        />
         <span aria-hidden className="guide-image-hint">
           <Maximize2 className="size-4" strokeWidth={2.6} />
         </span>
@@ -52,4 +62,8 @@ export function GuideImage({ src, alt }: { src: string; alt: string }) {
         )}
     </>
   );
+}
+
+export function GuideImage({ src, alt }: { src: string; alt: string }) {
+  return <LoadedImage key={src} src={src} alt={alt} />;
 }
