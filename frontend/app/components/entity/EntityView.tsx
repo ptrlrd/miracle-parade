@@ -1,6 +1,6 @@
 import { Hyphenated } from "@/app/components/ui/Hyphenated";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
-import { getDataMentions, getDataTable, getModelIndex, type DataCell, type DataMention, type DataTable } from "@/lib/data-tables";
+import { getDataTable, getModelIndex, type DataCell, type DataMention, type DataTable } from "@/lib/data-tables";
 import { linkNamed, namedEntities } from "@/lib/data-blocks";
 import { tableHref } from "@/lib/table-href";
 import { REPEATED_ON_ENTRY } from "@/lib/repeated-on-entry";
@@ -2930,7 +2930,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     case "furniture-set":
     case "outfit-set": {
       const pieces = await resolveRefs(entity.pieces);
-      const pieceMentions = await Promise.all(pieces.map((piece) => getDataMentions(piece.id)));
+      const pieceMentions = await Promise.all(pieces.map((piece) => getEntityMentions(piece)));
       const offers = pieceMentions.map((mentions) => offerOf(mentions));
       const first = offers[0];
       const oneShop =

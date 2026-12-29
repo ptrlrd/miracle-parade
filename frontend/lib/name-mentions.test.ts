@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { DataMention, DataTable } from "@/lib/data-tables";
 import type { Entity } from "@/types/game-data";
 import { nameMentions, withNamedRows } from "./name-mentions";
+import { listingsFromMentions } from "./shop-listing";
 
 const entity = (kind: string, id: string, name: string) => ({ kind, id, name: { eng: name } }) as unknown as Entity;
 const name = (eng: string) => ({ eng });
@@ -190,6 +191,21 @@ describe("nameMentions", () => {
     expect(found[1].rows).toHaveLength(1);
     expect(nameMentions(entity("item", "item.2", "Tomato Seeds"), [], { shops })).toEqual([]);
     expect(nameMentions(entity("clothing", "clothing.1", "Wheat Seeds"), [], { shops })).toEqual([]);
+  });
+
+  it("gives clothing the wardrobe price of its Neighbor version, which is an entry of its own", () => {
+    const sold = (ref: string, eng: string, price: number) => ({ item: [{ ref, name: name(eng) }], price, currency: name("Neighbor Outfit Token") });
+    const shops = table("Shops", [
+      { id: "wardrobe", title: name("Neighbor Wardrobe"), columns: [], rows: [sold("forage.1160371", "Sunny Orange Sneakers", 300), sold("clothing.60517", "Sleepymoon Slippers", 300)] },
+      { id: "glenn-supplies", title: name("Glenn's Goods: Supplies"), columns: [], rows: [sold("forage.1", "Sunny Orange Sneakers", 5)] },
+    ]);
+    const sneakers = entity("clothing", "clothing.60371", "Sunny Orange Sneakers");
+    const found = nameMentions(sneakers, [], { shops });
+    expect(found.map((mention) => mention.section.id)).toEqual(["wardrobe"]);
+    expect(listingsFromMentions(sneakers.id, found, "eng")).toMatchObject([{ price: 300, currencyKey: "Neighbor Outfit Token" }]);
+    expect(nameMentions(sneakers, found, { shops })).toEqual([]);
+    expect(nameMentions(entity("clothing", "clothing.1", "Sunny Orange Helmet"), [], { shops })).toEqual([]);
+    expect(nameMentions(entity("furniture", "furniture.1", "Sunny Orange Sneakers"), [], { shops })).toEqual([]);
   });
 
   it("lists the season keepsakes that name a currency or an item without a page link", () => {
