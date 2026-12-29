@@ -974,6 +974,18 @@
     }
   },
   "home": {
+    "todo": {
+      "title": "Things to do",
+      "lines": {
+        "blueprints": "Blueprint codes to copy, with pictures",
+        "studio": "Try on any outfit in 3D",
+        "planner": "Try furniture layouts on your floor plan",
+        "friends": "Find players to add on your server",
+        "questions": "Ask other players, or answer their questions",
+        "catchRecords": "See the biggest catches and add yours",
+        "discord": "Mobai answers wiki questions in your server"
+      }
+    },
     "heroLead": "The community wiki and database for Petit Planet. Neighbors, creatures, furniture, recipes and every planetoid in the Starsea.",
     "todayTitle": "Today on your planet",
     "todayLead": "Pick your planet's season, weather and time to see what is out. Your choices stay on this device.",

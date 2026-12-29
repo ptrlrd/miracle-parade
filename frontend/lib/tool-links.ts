@@ -38,6 +38,10 @@ const byKey = (key: ToolLink["key"]): ToolLink => TOOL_LINKS.find((tool) => tool
 
 export const HERO_TOOLS = (["dailies", "catch", "gifts", "flowers"] as const).map(byKey);
 
+export const HOME_TOOLS = (["blueprints", "studio", "planner", "friends", "questions", "catchRecords", "discord"] as const).map(
+  (key) => ({ ...byKey(key), key }),
+);
+
 export const TOOL_GROUPS = [
   { key: "today", tools: ["calendar", "codes", "market"] },
   { key: "reference", tools: ["finder", "vignettes", "achievements", "systems", "greennote"] },

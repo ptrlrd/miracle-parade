@@ -5,6 +5,7 @@ import DailyReset from "@/app/components/home/DailyReset";
 import NextBirthday from "@/app/components/home/NextBirthday";
 import OngoingBanners from "@/app/components/home/OngoingBanners";
 import { PeopleTabs } from "@/app/components/home/PeopleTabs";
+import { ThingsToDo } from "@/app/components/home/ThingsToDo";
 import TodayCard from "@/app/components/home/TodayCard";
 import {
   BannerLine,
@@ -452,6 +453,8 @@ async function HomePage() {
         <div className="max-lg:hidden">
           <TodayCard {...todayCardData(entries)} />
         </div>
+
+        <ThingsToDo />
 
         <section aria-labelledby="home-browse" className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:self-start">
