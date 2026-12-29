@@ -23,6 +23,7 @@ export const FOUND_LABEL = {
 
 const FOUND_CHOICES = Object.keys(FOUND_LABEL) as FoundChoice[];
 const PLAIN_FOUND_CHOICES: readonly FoundChoice[] = ["yes", "no"];
+const CHEST_FOUND_CHOICES: readonly FoundChoice[] = ["no"];
 
 export function offeredFoundChoices(creatures: boolean, picked: BrowseState["found"]): FoundChoice[] {
   return FOUND_CHOICES.filter(
@@ -63,7 +64,8 @@ export function parseState(search: string, config: BrowseConfig): BrowseState {
   if (params.get("view") === "list") state.view = "list";
   if (config.bar && params.get("grouped") === "1") state.grouped = true;
   const asked = params.get("found");
-  state.found = FOUND_CHOICES.find((choice) => choice === asked) ?? "all";
+  const offered: readonly FoundChoice[] = config.chests ? CHEST_FOUND_CHOICES : FOUND_CHOICES;
+  state.found = offered.find((choice) => choice === asked) ?? "all";
   if (config.hourFilter) state.hour = parseHour(params.get("hour"));
   for (const facet of config.facets) {
     if (RESERVED.has(facet.key)) continue;
@@ -227,7 +229,7 @@ export function panelFilterCount(state: BrowseState, config: BrowseConfig): numb
     Object.entries(state.facets)
       .filter(([key]) => !barKeys.has(key))
       .reduce((sum, [, values]) => sum + values.length, 0) +
-    (state.found === "all" ? 0 : 1) +
+    (state.found === "all" || config.chests ? 0 : 1) +
     (state.hour === null ? 0 : 1)
   );
 }

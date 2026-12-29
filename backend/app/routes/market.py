@@ -304,8 +304,8 @@ def listing_card(
     "who scanned the planet (`by`, `url`), when (`scannedAt`, null when not known), until when "
     "the prices count (`cropsUntil`) and how many items its shop had (`stockCount`, until "
     "`stockUntil`). `partner` is null, or how many planets the partner's lists have, when we last "
-    "read them, since when they count (null when not known) and until when. `cropsUntil` "
-    "and `shopUntil` are when the posts of players run out.",
+    "read them, since when they count and until when. Prices end at the server's next price "
+    "change and stock at its next daily reset, for posts of players and for scanned planets.",
 )
 def public_board(
     server: Server,
@@ -452,7 +452,6 @@ def save(
         shop=[
             (item, None) if isinstance(item, str) else (item.id, item.price) for item in body.shop
         ],
-        stored_prices=stored_prices,
         prices_from_scan=prices_from_scan,
     )
     if owner is None or (

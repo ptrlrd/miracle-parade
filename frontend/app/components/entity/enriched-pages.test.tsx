@@ -641,6 +641,28 @@ describe("where a gathered thing comes from, at the top", () => {
     const stunted = { ...found("Stunted Carrot", rows("Stunted")), kind: "crop", growthDays: nothing, regrows: nothing, seedPrice: nothing };
     expect((await view(stunted)).lead).toBe("Stunted Carrot is the Stunted grade of Carrot. Comes from poor care.");
   });
+
+  it("says how long a crop takes and how often it can be harvested, once that is known", async () => {
+    const crops = (facts: object) => ({ "crop-grades": table([{ id: "crops", rows: [{ crop: { eng: "Wheat" }, stages: 1 }, { crop: { eng: "Carrot" }, stages: 2, ...facts }] }]) });
+    const facts = [row("Crop", "Carrot"), row("Grade", "Regular")];
+    const planted = { ...found("Carrot", facts), kind: "crop", growthDays: nothing, regrows: { value: true }, seedPrice: nothing };
+    const picked = found("Carrot", facts);
+
+    world.tables = crops({});
+    for (const crop of [planted, picked]) {
+      const { strip, details } = await view(crop);
+      expect(strip.join()).not.toMatch(/Growth time|Harvests/);
+      expect(details).not.toContain("Growth time");
+      expect(details).not.toContain("Harvests");
+    }
+
+    world.tables = crops({ days_to_harvest: 3, harvests: 4 });
+    for (const crop of [planted, picked]) {
+      expect((await view(crop)).strip).toEqual(expect.arrayContaining(["Growth time: 3 days", "Harvests: 4"]));
+    }
+    expect((await view(planted)).body("grow")).toContain("Growth time 3 days Harvests 4 Regrows Yes");
+    expect((await view({ ...planted, growthDays: { value: 1 } })).strip).toContain("Growth time: 1 day");
+  });
 });
 
 const placed = (id: string, name: string, more: object = {}) =>

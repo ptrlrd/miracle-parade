@@ -13,6 +13,7 @@ export const SCAN_REASONS = [
   "busy",
   "daily",
   "down",
+  "oldPrices",
   "full",
   "lost",
   "limit",

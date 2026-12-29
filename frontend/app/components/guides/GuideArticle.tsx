@@ -8,6 +8,9 @@ import { getGuide, type Guide } from "@/lib/api";
 import { getDataTable } from "@/lib/data-tables";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { SeasonDaysLeft } from "@/app/components/server/SeasonDaysLeft";
+import { seasonEndNow, seasonName } from "@/lib/season-now";
+import { SEASON_GUIDE } from "@/lib/site";
 import { VIGNETTES_TABLE } from "@/lib/vignettes";
 import { entityPath } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -58,6 +61,7 @@ export async function GuideArticle({ slug }: { slug: string }) {
   const dated = guide.slug === REDEEM_GUIDE_SLUG;
   const codes = dated ? readRedeemTable(await getDataTable(REDEEM_TABLE)) : [];
   const locale = (await getLocale()) as Locale;
+  const ending = guide.slug === SEASON_GUIDE ? await seasonEndNow(guide.slug) : null;
   const tone = guideTone(category);
   const appendix = await guideAppendix(guide.slug, locale, tone, localize(guide.notes, locale));
   return (
@@ -74,6 +78,8 @@ export async function GuideArticle({ slug }: { slug: string }) {
       lead={
         codes.length > 0 ? (
           <RedeemCodeTable codes={codes} today={await today()} locale={locale} tone={tone} />
+        ) : ending ? (
+          <SeasonDaysLeft season={seasonName(guide.name, locale)} ending={ending} className="font-bold" />
         ) : guide.slug === VIGNETTES_TABLE ? (
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small sm:text-base">
             <Link href="/vignettes" className="link font-extrabold">

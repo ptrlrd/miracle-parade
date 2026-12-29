@@ -72,6 +72,9 @@ export default async function ToolsPage() {
                         <span className="mt-0.5 line-clamp-2 block text-fine text-muted">
                           {t(`items.${tool.key}.body`)}
                         </span>
+                        {tool.key === "calls" && (
+                          <span className="block text-fine text-muted">{t("callsKept")}</span>
+                        )}
                       </span>
                     </Link>
                   </li>

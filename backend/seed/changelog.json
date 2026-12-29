@@ -13,6 +13,55 @@
       {
         "date": "2026-12-28",
         "title": {
+          "eng": "The home page links the tools you'll come back to and counts the days left in the season, tracker links say where your progress is kept, and the Market tells you how to get a Discord message about a price or item you want"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Redeem codes show when they end in your own time, and codes in their last three days say Ends soon"
+        },
+        "href": "/redeemable-codes"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Islet pages list what the Surprise Chests in their zone can drop"
+        },
+        "href": "/islets/snowmine-islet"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "An open crop or item on the Market keeps your place while new scans come in, and a list that is slow to load gets a second try by itself"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Scanned crop prices on the Market stay up until your server's next price change, and always sit between the lowest and highest price of the crop"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "The Discord bot page lists everything Mobai does today, from your daily check-in and redeem codes to planet scans, your passport, reminders and blueprints"
+        },
+        "href": "/tools/discord-bot"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Tick off the chest and rare chest on each islet, see how many are left, and show only those"
+        },
+        "href": "/islets"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
           "eng": "The Market shows thousands of planets our partner Glenn's Goods has scanned: who pays the most for each crop, and who sells each shop item and for how much"
         },
         "href": "/market"

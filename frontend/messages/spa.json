@@ -4204,7 +4204,6 @@
       "newschannel": "Para el equipo del servidor: elige el canal donde las noticias oficiales se publican automáticamente en cuanto salen.",
       "marketBrowse": "Los precios de hoy del mercado verde y las existencias de La tiendecita de Glenn, por servidor o por objeto, con códigos estelares.",
       "marketList": "Publica tu planeta desde Discord: tu código estelar y los tres precios de cultivos de esta semana. Después, unos botones permiten actualizar precios, añadir o quitar artículos de tienda, o retirar la publicación. Con la opción item, los nombres de La tiendecita de Glenn aparecen mientras escribes.",
-      "marketAlert": "Un mensaje directo cuando un planeta publica un objeto que buscas, o un cultivo a tu precio o más. Añade, consulta y quita hasta 10 alertas.",
       "marketCrops": "Los cultivos que busca el mercado verde en el periodo actual.",
       "currency": "Una moneda y para qué sirve.",
       "help": "Lo que puede hacer Mobai, además de un formulario para pedir ayuda o informar de un problema, que llega al equipo del sitio."

@@ -65,12 +65,13 @@ export function MarketItemSheet({
 }) {
   const t = useTranslations("marketBoard.sheet");
   const fb = useTranslations("friendBoard");
-  const { offers, state } = listed;
+  const { offers, state, retrying } = listed;
   const left = listed.planets - offers.length;
   const scanned = offers.find((offer) => offer.source === "partner");
   const rows = useRef<HTMLUListElement>(null);
   const more = useRef<HTMLButtonElement>(null);
   const again = useRef<HTMLButtonElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const askedAfter = useRef<string | null>(null);
 
   useEffect(() => {
@@ -78,16 +79,22 @@ export function MarketItemSheet({
     if (last === null || state === "loading") return;
     askedAfter.current = null;
     const focused = document.activeElement;
-    if (focused !== null && focused !== document.body && focused !== more.current) return;
+    const ours = [null, document.body, body.current, more.current, again.current];
+    if (!ours.includes(focused as HTMLElement | null)) return;
     const buttons = [...(rows.current?.querySelectorAll<HTMLButtonElement>(":scope > li > button") ?? [])];
     const added = buttons[offers.findIndex((offer) => offer.starCode === last) + 1];
-    (added ?? more.current ?? again.current ?? buttons.at(-1))?.focus();
+    (added ?? more.current ?? again.current ?? buttons.at(-1) ?? body.current)?.focus();
   }, [offers, state]);
 
   const showMore = () => {
     if (state === "loading" || !listed.more) return;
     askedAfter.current = offers.at(-1)?.starCode ?? null;
     listed.more();
+  };
+  const tryAgain = () => {
+    if (state === "loading") return;
+    askedAfter.current = offers.at(-1)?.starCode ?? "";
+    listed.retry();
   };
   return (
     <Modal onClose={onClose} label={name} className="items-end justify-center sm:items-center sm:p-6">
@@ -101,7 +108,7 @@ export function MarketItemSheet({
           </div>
           <SheetClose onClose={onClose} />
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-5 sm:pb-5">
+        <div ref={body} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] outline-none sm:px-5 sm:pb-5">
           {offers.length === 0 ? (
             state === "loading" ? (
               <RowSkeleton />
@@ -125,15 +132,21 @@ export function MarketItemSheet({
               ))}
             </ul>
           )}
-          {state === "failed" && (
+          {(state === "failed" || retrying) && (
             <div className="mt-3 flex flex-col items-start gap-2.5">
-              <Notice tone="error">{failed}</Notice>
-              <Button ref={again} variant="secondary" onClick={listed.retry}>
+              {!retrying && <Notice tone="error">{failed}</Notice>}
+              <Button
+                ref={again}
+                variant="secondary"
+                onClick={tryAgain}
+                aria-disabled={retrying}
+                className="aria-disabled:cursor-not-allowed aria-disabled:opacity-55"
+              >
                 {fb("retry")}
               </Button>
             </div>
           )}
-          {listed.more && offers.length > 0 && state !== "failed" && (
+          {listed.more && offers.length > 0 && state !== "failed" && !retrying && (
             <Button
               ref={more}
               variant="secondary"

@@ -20,6 +20,7 @@ import { CHEF_LEVELS_PATH, entityHref, isDish, type RouteSegment } from "@/lib/e
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
 import { isletOpening, namedSpecialties } from "@/lib/islet-specialties";
+import { tracksChests } from "@/lib/islet-chests";
 import type { IsletZones } from "@/lib/islets";
 import { NPC_PLACES, npcPlace, type NpcPlace } from "@/lib/npc-roles";
 import { tagName, tagSlug, type TagDictionary } from "@/lib/tags";
@@ -188,6 +189,7 @@ export interface DirectoryDef<E extends Entity> {
   hours?: (entity: E) => HourRange[] | null;
   scene?: (entity: E) => ScenePicture | undefined;
   pieceIds?: (entity: E) => string[];
+  chests?: (entity: E) => boolean;
   bar?: (ctx: BrowseContext) => BrowseBar;
   groups?: GroupDef<E>;
   defaultSort?: { key: string; field: string; label?: BrowseLabelKey };
@@ -1347,6 +1349,7 @@ const isletGroups: GroupDef<Islet> = {
 const islets: DirectoryDef<Islet> = {
   segment: "islets",
   groups: isletGroups,
+  chests: tracksChests,
   defaultSort: { key: "catalog", field: "zone" },
   facets: [
     {
@@ -1500,6 +1503,7 @@ export function buildBrowseData<E extends Entity>(
       ...(scene ? { scene } : {}),
       ...(tab ? { tab } : {}),
       ...(def.pieceIds ? { pieceIds: def.pieceIds(entity) } : {}),
+      ...(def.chests?.(entity) ? { chests: true } : {}),
       search: normalize(
         [...Object.values(entity.name), description, ...(def.keywords?.(entity, ctx) ?? [])].join(" "),
       ),
@@ -1550,6 +1554,7 @@ export function buildBrowseData<E extends Entity>(
     ...(def.bar ? { bar: def.bar(ctx) } : {}),
     ...(groups.length > 0 && items.every((item) => item.tab) ? { groups } : {}),
     ...(def.numbered ? { numbered: true } : {}),
+    ...(def.chests ? { chests: true } : {}),
     ...(items.some((item) => item.hours) ? { hourFilter: true } : {}),
   };
 
