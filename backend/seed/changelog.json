@@ -6,6 +6,13 @@
       {
         "date": "2026-12-29",
         "title": {
+          "eng": "Your character on the account page now breathes and moves gently instead of standing still"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
           "eng": "Item pages now open with what the item does and how to get it, skins say where they come from, and dyeable furniture says where to buy Color Cans"
         },
         "href": "/items/shovel"
