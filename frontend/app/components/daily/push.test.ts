@@ -97,4 +97,77 @@ describe("service worker", () => {
     expect(await shown({ title: "Daily reset" })).toEqual(["daily-reset"]);
     expect(await shown({ title: "Prices", tag: "market" })).toEqual(["market"]);
   });
+
+  const opened = async (url: unknown, stored = false) => {
+    const handlers: Record<string, (event: object) => void> = {};
+    const waited: Promise<unknown>[] = [];
+    const kept: { data?: { url?: unknown } }[] = [];
+    const pages: string[] = [];
+    const self = {
+      addEventListener: (name: string, handler: (event: object) => void) => {
+        handlers[name] = handler;
+      },
+      registration: {
+        showNotification: async (_title: string, options: { data: { url: unknown } }) => kept.push(options),
+      },
+      clients: {
+        matchAll: async () => [],
+        openWindow: async (page: string) => pages.push(page),
+      },
+    };
+    runInNewContext(readFileSync(join(process.cwd(), "public/sw.js"), "utf8"), { self });
+    const waitUntil = (work: Promise<unknown>) => waited.push(work);
+    if (stored) kept.push({ data: { url } });
+    else handlers.push({ data: { json: () => ({ url }) }, waitUntil });
+    await Promise.all(waited);
+    handlers.notificationclick({ notification: { close: () => {}, data: kept[0].data }, waitUntil });
+    await Promise.all(waited);
+    return pages;
+  };
+
+  it("opens the page a push names when it is a path on this site", async () => {
+    expect(await opened("/market?view=trading")).toEqual(["/market?view=trading"]);
+    expect(await opened("/dailies#reset")).toEqual(["/dailies#reset"]);
+    expect(await opened(undefined)).toEqual(["/"]);
+  });
+
+  it("opens the home page when a push names anything else", async () => {
+    for (const url of [
+      "https://example.com/",
+      "//example.com/",
+      "/\\example.com/",
+      "/\t/example.com/",
+      "javascript:alert(1)",
+      "market",
+      "",
+      42,
+      { href: "/market" },
+    ]) {
+      expect(await opened(url)).toEqual(["/"]);
+      expect(await opened(url, true)).toEqual(["/"]);
+    }
+  });
+
+  it("sends an open window to a safe page too", async () => {
+    const handlers: Record<string, (event: object) => void> = {};
+    const waited: Promise<unknown>[] = [];
+    const visits: string[] = [];
+    const client = {
+      navigate: (page: string) => visits.push(page),
+      focus: async () => visits.push("focus"),
+    };
+    const self = {
+      addEventListener: (name: string, handler: (event: object) => void) => {
+        handlers[name] = handler;
+      },
+      clients: { matchAll: async () => [client], openWindow: async () => visits.push("new window") },
+    };
+    runInNewContext(readFileSync(join(process.cwd(), "public/sw.js"), "utf8"), { self });
+    handlers.notificationclick({
+      notification: { close: () => {}, data: { url: "//example.com/" } },
+      waitUntil: (work: Promise<unknown>) => waited.push(work),
+    });
+    await Promise.all(waited);
+    expect(visits).toEqual(["/", "focus"]);
+  });
 });
