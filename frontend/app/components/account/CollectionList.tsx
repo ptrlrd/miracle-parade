@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { FoundItem } from "@/app/api/found/route";
-import { useFoundMap } from "@/app/components/found/found-store";
+import { useFoundMap, type FoundMap } from "@/app/components/found/found-store";
 import { DATABASE_NAV } from "@/app/components/shell/nav";
 import { IconTile, TextInput } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -14,8 +14,15 @@ import { Bar, percent } from "./CollectionProgress";
 const SECTIONS = DATABASE_NAV.filter(
   (section) => !UNTRACKED_SEGMENTS.includes(section.key),
 );
+const COLLECTED_KINDS = new Set(SECTIONS.flatMap((section) => SEGMENT_KINDS[section.key]));
 const CHUNK = 60;
 const FILTER_FROM = 13;
+
+export function collectedIds(found: FoundMap): string[] {
+  return Object.keys(found)
+    .filter((id) => COLLECTED_KINDS.has(found[id]))
+    .sort();
+}
 
 type Loaded = { items: FoundItem[] } | null;
 
@@ -94,7 +101,7 @@ export function CollectionList({ totals }: { totals: SectionCounts }) {
   const uid = useId();
   const locale = useLocale();
   const found = useFoundMap();
-  const ids = useMemo(() => Object.keys(found).sort(), [found]);
+  const ids = useMemo(() => collectedIds(found), [found]);
   const [loaded, setLoaded] = useState<Loaded>(null);
   const [open, setOpen] = useState<RouteSegment | null>(null);
 

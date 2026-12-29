@@ -517,6 +517,13 @@ def advance(session: Session, scan_id: uuid.UUID) -> bool:
     return others_may_ask
 
 
+def _retry_after_old_prices(
+    scan: PlanetScan, planet: glenns_goods.Planet, now: datetime
+) -> datetime:
+    soonest = now + glenns_goods.AFTER_FAILED_JOB
+    return max(soonest, planet.prices_until + AFTER_CHANGE) if scan.automatic else soonest
+
+
 def _finish(session: Session, scan: PlanetScan, planet: glenns_goods.Planet, now: datetime) -> None:
     if (
         planet.star_code != scan.star_code
@@ -525,14 +532,18 @@ def _finish(session: Session, scan: PlanetScan, planet: glenns_goods.Planet, now
         logger.warning("the partner answered for a different planet")
         _fail(session, scan, "down", now + glenns_goods.AFTER_FAILED_JOB, now)
         return
-    if not planet.current or planet.prices_until <= now:
+    if not planet.current:
         _fail(session, scan, "down", now + glenns_goods.AFTER_NO_JOB, now)
+        return
+    if planet.prices_read_after < market.oldest_reading_shown(scan.server, now):
+        _fail(session, scan, "oldPrices", _retry_after_old_prices(scan, planet, now), now)
         return
     crops = market.scanned_crops(session, planet.crops) if planet.open else []
     if not crops:
         _fail(session, scan, "noPrices", now + NO_PRICES_WAIT, now)
         return
     owner = market.owner_of(scan)
+    stock_is_current = planet.stock_read_after >= market.last_reset(scan.server, now)
     listing = market.store_scan(
         session,
         owner,
@@ -540,9 +551,8 @@ def _finish(session: Session, scan: PlanetScan, planet: glenns_goods.Planet, now
         server=scan.server,
         name=scan.name,
         crops=crops,
-        prices_until=planet.prices_until,
-        stock_count=planet.stock_count,
-        stock_until=planet.stock_until,
+        stock_count=planet.stock_count if stock_is_current else None,
+        now=now,
         linked_user_id=scan.linked_user_id,
     )
     _settle_keep(session, scan, owner, listing.crops_until or now, now)

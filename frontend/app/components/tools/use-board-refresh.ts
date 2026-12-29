@@ -11,6 +11,7 @@ export interface HeldBoard {
   data: MarketBoardData;
   skew: number;
   failed: boolean;
+  quietReads: number;
 }
 
 export function useBoardRefresh(board: HeldBoard | null, reload: () => void): number {

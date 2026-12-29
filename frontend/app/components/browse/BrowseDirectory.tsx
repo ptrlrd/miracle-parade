@@ -46,6 +46,8 @@ import { createSearchReporter } from "./search-report";
 import { countSearch } from "@/lib/pulse";
 import { NO_BREAK_SPACE } from "@/lib/size-text";
 import { canShowMore, listPhase, listView, nextShownCount, needsFullList } from "./browse-view";
+import { EveryChestOpened, IsletChestProgress } from "./IsletChestProgress";
+import { useIsletChests } from "./use-islet-chests";
 import { BrowseGrid, BrowseTable } from "./BrowseResults";
 import { groupByTab } from "./browse-groups";
 import { FacetPanel } from "./FacetPanel";
@@ -241,6 +243,9 @@ function BrowseView({
     () => (swapped ? { ...defaultState(config), q: state.q } : state),
     [swapped, config, state],
   );
+  const chestsLeft = config.chests === true && state.found === "no";
+  const chests = useIsletChests(config.chests ? (listing.everything ?? index) : null, chestsLeft);
+  const chestsSettled = config.chests ? chests.settled : undefined;
   const view = useMemo(
     () =>
       listView(
@@ -249,12 +254,12 @@ function BrowseView({
         listed,
         config,
         lang,
-        foundReady ? (id) => id in foundMap : undefined,
+        foundReady ? (chestsSettled ?? ((id) => id in foundMap)) : undefined,
         clockHour,
         (id) => starMap[id]?.level ?? 0,
         (id) => starMap[id]?.radiant ?? false,
       ),
-    [listing, index, listed, config, lang, foundMap, foundReady, clockHour, starMap],
+    [listing, index, listed, config, lang, foundMap, foundReady, chestsSettled, clockHour, starMap],
   );
   const { everything, counts, total } = view;
   const picking =
@@ -409,6 +414,7 @@ function BrowseView({
   const empty = matches === 0;
   const filterCount = panelFilterCount(state, config);
   const filtered = !swapped && (state.q.trim() !== "" || filterCount > 0);
+  const clearable = filtered || (!swapped && chestsLeft);
   const narrowed = matches !== total;
   const plain = (chunks: ReactNode) => chunks;
   const countText = narrowed
@@ -463,6 +469,11 @@ function BrowseView({
     if (next) commit({ ...state, sort: next });
   };
 
+  const onOnlyLeft = (on: boolean) => commit({ ...state, found: on ? "no" : "all" });
+  const chestProgress = config.chests && (
+    <IsletChestProgress list={chests} onlyLeft={chestsLeft} onOnlyLeft={onOnlyLeft} />
+  );
+
   const facetPanel = (layout: "band" | "sheet") => (
     <FacetPanel
       config={config}
@@ -474,7 +485,7 @@ function BrowseView({
       clockHour={clockHour}
       onClearFacet={onClearFacet}
       onClearAll={onClearAll}
-      filtered={filtered && !empty}
+      filtered={clearable && !empty}
       layout={layout}
       idPrefix={`${uid}${layout}`}
     />
@@ -572,7 +583,8 @@ function BrowseView({
         )}
 
         {listHidden ? null : compact ? (
-          <div className="flex justify-end">
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {chestProgress}
             <ViewToggle
               view={state.view}
               line={config.layout === "line"}
@@ -583,8 +595,9 @@ function BrowseView({
         <div
           onFocusCapture={intent}
           onPointerDownCapture={intent}
-          className="flex items-center gap-2 lg:justify-end"
+          className={cn("flex items-center gap-2 lg:justify-end", config.chests && "flex-wrap")}
         >
+          {chestProgress}
           <div className="contents">
             {canFilter && (
             <button
@@ -685,7 +698,7 @@ function BrowseView({
                 />
               </li>
             )}
-            {state.found !== "all" && (
+            {state.found !== "all" && !config.chests && (
               <li className="lg:hidden">
                 <ActiveChip
                   label={bs(FOUND_LABEL[state.found])}
@@ -712,18 +725,20 @@ function BrowseView({
           </div>
         )}
 
-        {listHidden ? null : empty ? (
+        {listHidden ? null : empty && chestsLeft && !filtered && chests.everyChest ? (
+          <EveryChestOpened onShowAll={() => onOnlyLeft(false)} />
+        ) : empty ? (
           <div className="panel flex flex-col items-start gap-2 py-6">
             <h2 className="text-subhead">{bs("emptyTitle")}</h2>
             <p>{cooked ? rf(onlyAmounts ? "cook.noneAmount" : "cook.noneBody") : bs("emptyBody")}</p>
             <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
-              {filtered && (
+              {clearable && (
                 <Button variant="primary" onClick={onClearAll}>
                   {bs("clearAll")}
                 </Button>
               )}
               {cooked && (
-                <Button variant={filtered ? "secondary" : "primary"} onClick={onClearCook}>
+                <Button variant={clearable ? "secondary" : "primary"} onClick={onClearCook}>
                   {rf("clearIngredients")}
                 </Button>
               )}
@@ -868,7 +883,7 @@ function BrowseView({
           {facetPanel("sheet")}
         </div>
         <div className="flex items-center gap-2 border-t-2 border-panel px-4 pt-3 pb-4">
-          <Button variant="quiet" onClick={onClearAll} disabled={!filtered}>
+          <Button variant="quiet" onClick={onClearAll} disabled={!clearable}>
             {bs("clearAll")}
           </Button>
           <Button className="flex-1" onClick={() => sheet.current?.close()}>

@@ -179,6 +179,9 @@ export default async function SystemPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            {topics.some((table) => tableHref(table.key) === "/memos") && (
+              <p className="mt-2 text-fine text-muted">{t("memosPage.keepsProgress")}</p>
+            )}
           </section>
         )}
       </PageBody>

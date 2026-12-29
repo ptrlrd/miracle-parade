@@ -168,6 +168,16 @@ describe("how many saves a signed-in session makes", () => {
     expect(paths(page.posts)).toEqual(["/found", "/"]);
   });
 
+  it("merges islet chest marks made before the first sign-in with the ones on the account", async () => {
+    const server = { ...EMPTY_SERVER, found: { "islet.dune:chest": "islet" } };
+    const page = await open([], { "mp-found": JSON.stringify({ "islet.dune:rare-chest": "islet" }) }, { server });
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES);
+    expect(page.posts.map(({ body }) => body)).toEqual([{ add: { "islet.dune:rare-chest": "islet" }, remove: [] }]);
+    const both = { "islet.dune:chest": "islet", "islet.dune:rare-chest": "islet" };
+    expect(page.server.found).toEqual(both);
+    expect(page.found.readFound()).toEqual(both);
+  });
+
   it("sends an edit made during a save once, after that save", async () => {
     const page = await open([{ wait: 4000 }]);
     page.found.setFound("critter.1", "critter", true);
