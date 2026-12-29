@@ -52,42 +52,69 @@ function seenWithoutScript(html: string) {
 
 const files = (pattern: string) => globSync(pattern).map((file) => file.replaceAll("\\", "/"));
 const source = (file: string) => readFileSync(file, "utf8");
+const mentions = (text: string, word: string) => text.match(new RegExp(`\\b${word}\\b`, "g"))?.length ?? 0;
 
-const FALLBACK_SHOWS_THE_CONTENT = [
-  "app/[locale]/dailies/page.tsx",
-  "app/components/account/AccountButton.tsx",
-  "app/components/blueprints/BlueprintForm.tsx",
-  "app/components/blueprints/BlueprintGallery.tsx",
-  "app/components/blueprints/OutfitForm.tsx",
-  "app/components/neighbors/NeighborPlannerPanel.tsx",
-  "app/components/shell/BottomNav.tsx",
-  "app/components/shell/HeaderNav.tsx",
-  "app/components/shell/LocaleSwitcher.tsx",
-  "app/components/shell/MoreMenu.tsx",
-  "app/components/tools/NeighborPlanner.tsx",
-];
+const siteFiles = files("{app,i18n,lib}/**/*.{js,jsx,ts,tsx}").filter((file) => !/\.test\.tsx?$/.test(file));
 
-const EXTRA_BESIDE_THE_CONTENT = [
-  "app/[locale]/gallery/page.tsx",
-  "app/[locale]/layout.tsx",
-  "app/[locale]/not-found/similar/page.tsx",
-  "app/[locale]/tools/outfit-studio/page.tsx",
-  "app/components/shell/AppShell.tsx",
-  "app/components/shell/Header.tsx",
-];
+const PLAIN_SUSPENSE_WITH_CONTENT_IN_THE_FALLBACK = {
+  "app/[locale]/dailies/page.tsx": 1,
+  "app/components/account/AccountButton.tsx": 1,
+  "app/components/blueprints/BlueprintForm.tsx": 1,
+  "app/components/blueprints/BlueprintGallery.tsx": 1,
+  "app/components/blueprints/OutfitForm.tsx": 1,
+  "app/components/neighbors/NeighborPlannerPanel.tsx": 1,
+  "app/components/shell/BottomNav.tsx": 1,
+  "app/components/shell/HeaderNav.tsx": 1,
+  "app/components/shell/LocaleSwitcher.tsx": 1,
+  "app/components/shell/MoreMenu.tsx": 1,
+  "app/components/tools/NeighborPlanner.tsx": 1,
+};
 
-const NEEDS_SCRIPT_OR_REQUEST = [
-  "app/[locale]/contribute/edit/page.tsx",
-  "app/[locale]/contribute/guide/page.tsx",
-  "app/[locale]/contribute/history/page.tsx",
-  "app/[locale]/contribute/mine/page.tsx",
-  "app/[locale]/contribute/new/page.tsx",
-  "app/[locale]/contribute/page.tsx",
-  "app/[locale]/contribute/review/page.tsx",
-  "app/[locale]/search/page.tsx",
-  "app/components/blueprints/ChecklistPage.tsx",
-  "app/components/studio/Studio.tsx",
-];
+const PLAIN_SUSPENSE_BESIDE_THE_CONTENT = {
+  "app/[locale]/gallery/page.tsx": 1,
+  "app/[locale]/layout.tsx": 2,
+  "app/[locale]/not-found/similar/page.tsx": 1,
+  "app/[locale]/tools/outfit-studio/page.tsx": 1,
+  "app/[locale]/tools/passport/page.tsx": 1,
+  "app/components/shell/AppShell.tsx": 1,
+  "app/components/shell/Header.tsx": 1,
+};
+
+const PLAIN_SUSPENSE_AROUND_SCRIPT_OR_REQUEST_TOOLS = {
+  "app/[locale]/contribute/edit/page.tsx": 1,
+  "app/[locale]/contribute/guide/page.tsx": 1,
+  "app/[locale]/contribute/history/page.tsx": 1,
+  "app/[locale]/contribute/mine/page.tsx": 1,
+  "app/[locale]/contribute/new/page.tsx": 1,
+  "app/[locale]/contribute/page.tsx": 1,
+  "app/[locale]/contribute/review/page.tsx": 1,
+  "app/[locale]/search/page.tsx": 1,
+  "app/components/blueprints/ChecklistPage.tsx": 1,
+  "app/components/studio/Studio.tsx": 1,
+};
+
+const LOADED_BY_SCRIPT = {
+  "app/components/islet-map/MarkSpotsEntry.tsx": 1,
+  "app/components/passport/AnonymousMaker.tsx": 1,
+  "app/components/passport/PortraitOffer.tsx": 1,
+  "app/components/profile/ProfileCharacter.tsx": 1,
+  "app/components/studio/PassportPortraitAction.tsx": 1,
+  "app/components/studio/StudioApp.tsx": 2,
+  "app/components/tools/PassportPhoto.tsx": 1,
+};
+
+function suspenseMentions(blocks: Record<string, number>): Record<string, number> {
+  return Object.fromEntries(Object.entries(blocks).map(([file, count]) => [file, 1 + 2 * count]));
+}
+
+function found(count: (text: string) => number): Record<string, number> {
+  return Object.fromEntries(siteFiles.map((file) => [file, count(source(file))] as const).filter(([, total]) => total > 0));
+}
+
+function scriptLoadedParts(text: string): number {
+  const [statement, name] = /import (\w+) from "next\/dynamic";/.exec(text) ?? [];
+  return statement && name ? mentions(text.replace(statement, ""), name) : mentions(text, "next/dynamic");
+}
 
 const SEARCH_READERS_HELD_BY = {
   "app/components/browse/BrowseModeDirectory.tsx": ["app/[locale]/neighbors/page.tsx", "await searchParams;"],
@@ -116,23 +143,28 @@ describe("page content without JavaScript", () => {
   });
 
   it("is not wrapped by a loading file", () => {
-    expect(files("app/**/loading.tsx")).toEqual([]);
+    expect(files("app/**/loading.{js,jsx,ts,tsx}")).toEqual([]);
   });
 
-  it("only meets a plain Suspense in files checked to leave the content visible", () => {
-    const found = files("app/**/*.tsx").filter(
-      (file) => !/\.test\.tsx$|\/ContentBoundary\.tsx$/.test(file) && source(file).includes("<Suspense"),
+  it("only meets the plain Suspense blocks checked to leave the content visible", () => {
+    expect(found((text) => mentions(text, "Suspense"))).toEqual(
+      suspenseMentions({
+        ...PLAIN_SUSPENSE_WITH_CONTENT_IN_THE_FALLBACK,
+        ...PLAIN_SUSPENSE_BESIDE_THE_CONTENT,
+        ...PLAIN_SUSPENSE_AROUND_SCRIPT_OR_REQUEST_TOOLS,
+        "app/components/server/ContentBoundary.tsx": 1,
+      }),
     );
-    expect(found.sort()).toEqual(
-      [...FALLBACK_SHOWS_THE_CONTENT, ...EXTRA_BESIDE_THE_CONTENT, ...NEEDS_SCRIPT_OR_REQUEST].sort(),
-    );
+  });
+
+  it("only leaves the checked tools to be loaded by script", () => {
+    expect(found(scriptLoadedParts)).toEqual(LOADED_BY_SCRIPT);
+    expect(found((text) => (/\blazy\b[^;]*from "react"|React\.lazy/.test(text) ? 1 : 0))).toEqual({});
   });
 });
 
 describe("components that read the address's search", () => {
-  const readers = files("app/**/*.tsx").filter(
-    (file) => !/\.test\.tsx$/.test(file) && source(file).includes("useSearchParams()"),
-  );
+  const readers = siteFiles.filter((file) => source(file).includes("useSearchParams()"));
 
   it("finds them", () => {
     expect(readers).toContain("app/components/blueprints/BlueprintGallery.tsx");
