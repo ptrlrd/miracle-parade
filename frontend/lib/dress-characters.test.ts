@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { listEntities } from "./api";
+import { readManifest } from "./character";
 import {
   DRESS_CHARACTERS,
   DRESSUP_URL,
@@ -10,6 +11,8 @@ import {
   neighborEntityId,
   publicDressPeople,
   readWho,
+  withCurrentBody,
+  withStance,
   withWho,
 } from "./dress-characters";
 
@@ -51,6 +54,30 @@ describe("the dress-up roster", () => {
     const mobai = dressCharacterBySlug("mobai")!;
     expect(dressManifestUrl(mobai)).toBe(`${DRESSUP_URL}/mp/1007.json`);
     expect(DRESSUP_URL.endsWith("/dressup")).toBe(true);
+  });
+});
+
+describe("the body model address", () => {
+  const manifestFor = (file: string) => readManifest({ body: { file, segments: { chest: ["top_205"] } }, pieces: {} })!;
+
+  it("moves a body to the current folder and keeps everything else", () => {
+    const before = manifestFor("b/1010.glb");
+    const after = withCurrentBody(before);
+    expect(after.body.file).toBe("b2/1010.glb");
+    expect({ ...after, body: { ...after.body, file: before.body.file } }).toEqual(before);
+    expect(before.body.file).toBe("b/1010.glb");
+  });
+
+  it("leaves bodies alone that are already current or kept elsewhere", () => {
+    for (const file of ["b2/1010.glb", "body.glb", "x/b/1010.glb"]) {
+      expect(withCurrentBody(manifestFor(file)).body.file).toBe(file);
+    }
+  });
+
+  it("keeps the stance a character gets", () => {
+    const manna = withCurrentBody(withStance(manifestFor("b/11.glb"), dressCharacterBySlug("manna")!));
+    expect(manna.body.file).toBe("b2/11.glb");
+    expect(manna.body.stance).toHaveLength(6);
   });
 });
 

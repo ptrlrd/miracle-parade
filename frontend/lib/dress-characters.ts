@@ -19,6 +19,7 @@ export interface DressPerson extends DressCharacter {
 
 export const DRESS_PARAM = "who";
 export const DRESSUP_URL = `${MODELS_URL}/dressup`;
+export const DRESS_BODY_FOLDER = "b2";
 
 export const DRESS_CHARACTERS: readonly DressCharacter[] = [
   { id: 3, slug: "glenn", size: "small" },
@@ -79,6 +80,11 @@ const STANCES: Readonly<Record<string, readonly PoseStep[]>> = {
 export function withStance(manifest: CharacterManifest, character: DressCharacter): CharacterManifest {
   const stance = STANCES[character.slug];
   return stance ? { ...manifest, body: { ...manifest.body, stance: [...stance] } } : manifest;
+}
+
+export function withCurrentBody(manifest: CharacterManifest): CharacterManifest {
+  const file = manifest.body.file.replace(/^b\//, `${DRESS_BODY_FOLDER}/`);
+  return { ...manifest, body: { ...manifest.body, file } };
 }
 
 export function dressManifestUrl(character: DressCharacter): string {
