@@ -30,6 +30,8 @@ const COLUMNS =
 
 const TAP_LINK = "link max-sm:-my-3 max-sm:inline-block max-sm:min-w-11 max-sm:py-3";
 
+const NAME_LINK = "link max-sm:-my-3 max-sm:inline-flex max-sm:min-w-11 max-sm:py-3";
+
 function Name({ children }: { children: string }) {
   return children.split(/(?<=\/)/).map((part, at) => (
     <Fragment key={at}>
@@ -132,8 +134,10 @@ export function AchievementList({
             >
               <p className={cn("min-w-0 text-lead leading-snug font-bold text-pretty break-words [&:lang(ko)]:break-keep", wide && "md:col-start-1 md:row-start-1")}>
                 {achievement.nameHref ? (
-                  <Link href={achievement.nameHref} className={TAP_LINK}>
-                    <Name>{achievement.name}</Name>
+                  <Link href={achievement.nameHref} className={NAME_LINK}>
+                    <span className="min-w-0">
+                      <Name>{achievement.name}</Name>
+                    </span>
                   </Link>
                 ) : (
                   <Name>{achievement.name}</Name>
