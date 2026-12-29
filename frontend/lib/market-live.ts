@@ -114,8 +114,10 @@ export function refreshAfter(
 ): number {
   if (board.failed) return RETRY_MS;
   const { data } = board;
+  const waitsForFirstScans = data.partner?.cropPlanets === 0;
+  const stillGrows = waitsForFirstScans || board.quietReads < QUIET_READS_TO_STOP;
   const filling =
-    board.quietReads < QUIET_READS_TO_STOP &&
+    stillGrows &&
     (listFillingUp(data.partner, "crops", nowMs) || listFillingUp(data.partner, "goods", nowMs));
   const ends = Math.max(0, nextEnd(data, Date.parse(data.now)) - nowMs);
   return filling ? Math.min(ends, FILLING_REFRESH_MS) : ends;

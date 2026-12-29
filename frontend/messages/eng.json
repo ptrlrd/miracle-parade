@@ -4073,7 +4073,9 @@
       "onlyGoods": "No crop prices yet, but {count, plural, one {# planet has} other {# planets have}} listed {place} stock today.",
       "onlyCrops": "No {place} stock yet, but {count, plural, one {# planet has} other {# planets have}} posted crop prices.",
       "seeView": "See {place}",
-      "refreshFailed": "Couldn't refresh. These are the last prices we loaded."
+      "refreshFailed": "Couldn't refresh. These are the last prices we loaded.",
+      "refreshFailedCrops": "Couldn't refresh, and none of the prices we loaded are current anymore. This page tries again every minute.",
+      "refreshFailedGoods": "Couldn't refresh, and none of the stock we loaded is current anymore. This page tries again every minute."
     },
     "filling": {
       "crops": "Prices reset at {time}. Scans are still coming in, so this list fills up over the next few hours.",
@@ -4433,6 +4435,7 @@
         "busy": "The scanner has had a lot of requests. Wait for the button, then scan again.",
         "daily": "{code} has been scanned as often as it can be today. Scan it again tomorrow, or list it another way now.",
         "down": "The scanner isn't answering right now. Your listing was not changed.",
+        "oldPrices": "Prices just changed, and the scanner hasn't read your planet since. Try again in a little while.",
         "full": "The line is full right now. Wait for the button, then scan again.",
         "lost": "The scan didn't finish. Scan again.",
         "limit": "You've scanned a lot just now. Wait for the button, then scan again.",

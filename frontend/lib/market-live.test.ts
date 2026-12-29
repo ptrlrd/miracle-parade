@@ -121,6 +121,12 @@ describe("when the page reads the board again", () => {
     expect(refreshAfter({ data: board, failed: true, quietReads: 2 }, ms("15:00"))).toBe(RETRY_MS);
   });
 
+  it("goes on every few minutes while no scanned crop price has come in yet", () => {
+    const gap = { ...withPartner({ cropPlanets: 0, cropsCheckedAt: null, cropsUntil: null }), crops: [] };
+    expect(refreshAfter({ data: gap, failed: false, quietReads: 9 }, ms("14:00"))).toBe(FILLING_REFRESH_MS);
+    expect(quietReadsAfter({ data: gap, quietReads: 9 }, withPartner({ cropPlanets: 200 }))).toBe(0);
+  });
+
   it("waits for the next end once two reads in a row brought no new planets", () => {
     expect(refreshAfter({ data: thin, failed: false, quietReads: 2 }, ms("12:57"))).toBe(ms("19:00") - ms("12:57"));
   });

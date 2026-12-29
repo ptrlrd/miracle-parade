@@ -407,10 +407,25 @@ def test_a_scan_is_given_up_after_half_an_hour(anon, db, stocked, partner):
         assert (shown["state"], shown["slow"]) == expected
 
 
-def test_a_reading_from_before_the_price_change_is_not_listed(anon, db, stocked, partner):
+def test_a_scan_from_before_the_price_change_is_listed_by_default(anon, db, stocked, partner):
+    assert Settings.model_fields["market_old_readings"].default == "show"
+    old, crops = read_before_the_change(), ((1, "Tomato", 90), (2, "Wheat", 10))
+    partner.planets[CODE] = partner.planet(CODE, crops, resets=old)
+    started, now = scan(anon), datetime.now(UTC)
+    assert started["scan"]["state"] == "done"
+    listing = look(anon, started["token"])["listing"]
+    assert listing["crops"] == [{"id": "tomato", "price": 48}, {"id": "wheat", "price": 10}]
+    change = market.next_turn("europe", market.PRICE_CHANGE_LOCAL_HOURS, now)
+    assert datetime.fromisoformat(listing["scan"]["cropsUntil"]) == change
+
+
+def test_a_scan_from_before_the_price_change_is_refused_when_hidden(
+    anon, db, stocked, partner, monkeypatch
+):
+    monkeypatch.setattr(get_settings(), "market_old_readings", "hide")
     partner.planets[CODE] = partner.planet(CODE, resets=read_before_the_change())
     refused = scan(anon)["scan"]
-    assert refused["reason"] == "down" and listed(anon) == []
+    assert refused["reason"] == "oldPrices" and listed(anon) == []
     wait = datetime.fromisoformat(refused["retryAt"]) - datetime.now(UTC)
     assert timedelta(minutes=9) < wait <= timedelta(minutes=10)
 
@@ -418,6 +433,7 @@ def test_a_reading_from_before_the_price_change_is_not_listed(anon, db, stocked,
 def test_a_kept_planet_waits_until_the_partner_reads_it_again(
     anon, db, stocked, partner, monkeypatch
 ):
+    monkeypatch.setattr(get_settings(), "market_old_readings", "hide")
     token = scan(anon, keep=True)["token"]
     changed = datetime.now(UTC) - timedelta(minutes=2)
     monkeypatch.setattr(market, "last_price_change", lambda server, at=None: changed)

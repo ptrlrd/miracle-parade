@@ -224,7 +224,7 @@ def test_lists_are_read_again_after_five_minutes_and_not_before(anon, db, lists)
     lists.planets.clear()
     lists.scanned(SECOND)
     refresh(db, again=True)
-    assert codes(crop(anon)) == [SECOND]
+    assert codes(crop(anon)) == [FIRST, SECOND]
 
 
 def test_lists_are_read_right_after_a_reset(anon, db, lists):
@@ -280,16 +280,120 @@ def test_one_server_that_fails_does_not_hold_back_the_others(anon, db, lists):
     assert len(asked) == 4 and None not in asked
 
 
-def test_a_reading_from_before_the_price_change_is_left_out(anon, db, lists):
-    lists.scanned(FIRST, resets=read_before_the_change())
+def old_readings(monkeypatch, choice):
+    monkeypatch.setattr(get_settings(), "market_old_readings", choice)
+
+
+@pytest.mark.parametrize(
+    ("choice", "listed_codes"), [("show", [FIRST, SECOND]), ("hide", [SECOND])]
+)
+def test_a_reading_from_before_the_price_change_follows_the_setting(
+    anon, db, lists, monkeypatch, choice, listed_codes
+):
+    old_readings(monkeypatch, choice)
+    lists.scanned(FIRST, tomato=90, resets=read_before_the_change())
     lists.scanned(SECOND)
     refresh(db)
-    assert codes(crop(anon)) == [SECOND] == codes(offers(anon))
+    tomato = crop(anon)
+    assert codes(tomato) == listed_codes == codes(offers(anon))
+    shown, count = read_board(anon), len(listed_codes)
+    assert (shown["planets"], shown["partner"]["cropPlanets"]) == (count, count)
+    change = market.next_turn("europe", market.PRICE_CHANGE_LOCAL_HOURS, datetime.now(UTC))
+    assert {offer["until"] for offer in tomato["offers"]} == {change.isoformat()}
+    assert max(offer["price"] for offer in tomato["offers"]) == (48 if count == 2 else 40)
+
+
+def test_shown_old_readings_end_at_our_next_price_change(anon, db, lists, monkeypatch):
+    old_readings(monkeypatch, "show")
+    lists.scanned(FIRST, resets=read_before_the_change())
+    refresh(db)
+    assert codes(crop(anon)) == [FIRST]
+    db.execute(update(PartnerMarket).values(planets_until=datetime.now(UTC)))
+    db.commit()
+    market_feed._feeds.clear()
+    market._boards.clear()
     shown = read_board(anon)
-    assert (shown["planets"], shown["partner"]["cropPlanets"]) == (1, 1)
+    assert (shown["crops"], shown["planets"], shown["partner"]["cropPlanets"]) == ([], 0, 0)
+    assert offers(anon)["offers"] == []
+
+
+def test_a_list_stored_before_this_version_never_breaks_the_board(anon, db, lists):
+    lists.scanned(FIRST)
+    refresh(db)
+    old = {"until": in_seconds(3600), "stockUntil": None, "crops": [[101, "Tomato"]]}
+    db.execute(update(PartnerMarket).values(planets=[{**old, "rows": [[SECOND, 5, 40]]}]))
+    db.commit()
+    market_feed._feeds.clear()
+    market._boards.clear()
+    assert read_board(anon)["crops"] == []
+    refresh(db, again=True)
+    assert codes(crop(anon)) == [FIRST]
+
+
+def test_the_partners_shorter_list_adds_to_ours(anon, db, lists):
+    for code in (FIRST, SECOND, THIRD):
+        lists.scanned(code, tomato=20, resets=resets(hours=1, stock_hours=20))
+    lists.sells(501, 900, (FIRST, 280), (SECOND, 300))
+    lists.sells(502, 12, (FIRST, 900))
+    refresh(db)
+    assert codes(offers(anon, LAMP)) == [FIRST, SECOND]
+
+    lists.planets = {}
+    lists.scanned(SECOND, tomato=44)
+    lists.scanned(THIRD, greenmarket={"open": False, "crops": []})
+    lists.stock, lists.sellers = {}, {}
+    lists.sells(501, 3, (THIRD, 310), (SECOND, 290))
+    refresh(db, again=True)
+    db.execute(update(PartnerSellers).values(checked_at=datetime.now(UTC) - timedelta(hours=1)))
+    db.commit()
+
+    prices = [(each["starCode"], each["price"]) for each in crop(anon)["offers"]]
+    assert prices == [(SECOND, 44), (FIRST, 20)]
+    shown = read_board(anon)
+    assert (shown["partner"]["cropPlanets"], shown["shopPlanets"]) == (2, 4000)
+    assert [(item["id"], item["best"], item["planets"]) for item in shown["shop"]] == [
+        (LAMP, 280, 900),
+        (SOFA, 900, 12),
+    ]
+    sellers = offers(anon, LAMP)
+    assert [(each["starCode"], each["price"]) for each in sellers["offers"]] == [
+        (FIRST, 280),
+        (SECOND, 290),
+        (THIRD, 310),
+    ]
+    assert sellers["planets"] == 900
+
+
+def test_planets_from_before_our_change_are_not_added_to_the_new_list(anon, db, lists):
+    lists.scanned(FIRST)
+    lists.sells(501, 900, (FIRST, 280))
+    refresh(db)
+    over = datetime.now(UTC) - timedelta(seconds=1)
+    db.execute(update(PartnerMarket).values(planets_until=over, stock_until=over))
+    db.commit()
+    lists.planets, lists.stock = {}, {}
+    lists.scanned(SECOND)
+    lists.sells(502, 12, (SECOND, 900))
+    refresh(db, again=True)
+    shown = read_board(anon)
+    assert codes(crop(anon)) == [SECOND] and [item["id"] for item in shown["shop"]] == [SOFA]
+
+
+def test_the_merged_list_keeps_the_newest_readings_up_to_the_limit(anon, db, lists, monkeypatch):
+    monkeypatch.setattr(market_feed, "PLANETS_MAX", 2)
+    lists.scanned(FIRST, resets=resets(hours=5, stock_hours=24))
+    lists.scanned(SECOND, resets=resets(hours=4, stock_hours=24))
+    refresh(db)
+    lists.planets = {}
+    lists.scanned(THIRD)
+    lists.scanned(FIRST, tomato=20, resets=resets(hours=3, stock_hours=24))
+    refresh(db, again=True)
+    prices = [(each["starCode"], each["price"]) for each in crop(anon)["offers"]]
+    assert prices == [(FIRST, 40), (THIRD, 40)]
 
 
 def test_the_lists_empty_at_our_price_change_and_our_reset(anon, db, lists, monkeypatch):
+    old_readings(monkeypatch, "hide")
     lists.scanned(FIRST)
     lists.sells(501, 3, (FIRST, 300))
     refresh(db)
@@ -653,6 +757,98 @@ def test_lookups_wait_for_a_free_place_instead_of_failing(lists, monkeypatch):
     assert all(found) and max(most) <= glenns_goods.SELLER_LOOKUPS_AT_ONCE
 
 
+def hold_the_line(monkeypatch, lists):
+    free = threading.Event()
+
+    def answer(request):
+        free.wait(5)
+        return lists(request)
+
+    monkeypatch.setattr(glenns_goods, "transport", httpx.MockTransport(answer))
+    return free
+
+
+def wait_until(ready):
+    ends = time.monotonic() + 5
+    while not ready() and time.monotonic() < ends:
+        time.sleep(0.01)
+    assert ready()
+
+
+@pytest.mark.parametrize(
+    ("addresses", "allowed"),
+    [
+        (1, market_feed.LOOKUPS_HELD_PER_VISITOR),
+        (20, market_feed.LOOKUPS_HELD_AT_ONCE),
+    ],
+)
+def test_only_so_many_lookups_wait_and_the_rest_are_answered_at_once(
+    lists, monkeypatch, addresses, allowed
+):
+    for number in range(20):
+        lists.sells(number, 900, (FIRST, 300))
+    free = hold_the_line(monkeypatch, lists)
+    limiter = RateLimiter()
+
+    def ask(number):
+        budget = SellerBudget(f"visitor-{number % addresses}", limiter)
+        try:
+            return market_feed._ask_for_sellers(("europe", number % 18), budget)
+        except market_feed.NotAsked:
+            return None
+
+    with ThreadPoolExecutor(20) as visitors:
+        calls = [visitors.submit(ask, number) for number in range(20)]
+        wait_until(lambda: sum(call.done() for call in calls) == 20 - allowed)
+        assert market_feed._held_lookups.total() == allowed
+        free.set()
+        answers = [call.result() for call in calls]
+    assert sum(answer is not None for answer in answers) == allowed
+    assert not market_feed._held_lookups
+
+
+def test_a_refused_place_in_line_costs_nothing_and_shows_the_stored_list(
+    anon, db, lists, monkeypatch
+):
+    lists.sells(501, 900, (FIRST, 300))
+    lists.sells(502, 900, (FIRST, 900))
+    refresh(db)
+    assert codes(offers(anon, LAMP)) == [FIRST]
+    db.execute(update(PartnerSellers).values(checked_at=datetime.now(UTC) - timedelta(hours=1)))
+    db.commit()
+    write_limiter.reset()
+    monkeypatch.setattr(market_feed, "LOOKUPS_HELD_AT_ONCE", 0)
+    stored, unread = offers(anon, LAMP), offers(anon, SOFA)
+    assert codes(stored) == [FIRST] and stored["complete"] is True
+    assert unread["offers"] == [] and unread["complete"] is False
+    assert lists.asked["/api/market/glenn/item"] == 1 and write_limiter.size() == 0
+
+
+@pytest.mark.parametrize("addresses", [1, 8])
+def test_a_burst_of_visitors_outlasts_a_partner_that_takes_three_seconds(
+    lists, monkeypatch, addresses
+):
+    faster = 5
+    for number in range(8):
+        lists.sells(number, 900, (FIRST, 300))
+    slowly(monkeypatch, lists, 3 / faster)
+    wait = glenns_goods.SELLER_SLOT_WAIT_SECONDS / faster
+    monkeypatch.setattr(glenns_goods, "SELLER_SLOT_WAIT_SECONDS", wait)
+    limiter = RateLimiter()
+
+    def ask(number):
+        budget = SellerBudget(f"visitor-{number % addresses}", limiter)
+        try:
+            return market_feed._ask_for_sellers(("europe", number), budget)
+        except market_feed.NotAsked:
+            return None
+
+    with ThreadPoolExecutor(8) as visitors:
+        answers = list(visitors.map(ask, range(8)))
+    expected = 8 if addresses == 8 else market_feed.LOOKUPS_HELD_PER_VISITOR
+    assert sum(answer is not None for answer in answers) == expected
+
+
 def test_visitors_who_open_the_same_item_together_share_one_lookup(lists, monkeypatch):
     lists.sells(501, 900, (FIRST, 300))
     slowly(monkeypatch, lists, 0.3)
@@ -770,7 +966,8 @@ def test_slow_lists_leave_the_other_servers_for_the_next_pass(anon, db, lists, m
     assert lists.asked["/api/market/planets"] == 4
 
 
-def test_the_thin_list_line_has_the_times_of_the_server(anon, db, lists):
+def test_the_thin_list_line_has_the_times_of_the_server(anon, db, lists, monkeypatch):
+    old_readings(monkeypatch, "hide")
     lists.scanned(FIRST, resets=read_before_the_change())
     lists.sells(501, 900, (FIRST, 300))
     refresh(db)

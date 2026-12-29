@@ -1617,15 +1617,25 @@ def _own_sellers(
     return sellers
 
 
+def oldest_reading_shown(server: str, now: datetime) -> datetime:
+    if get_settings().market_old_readings == "hide":
+        return last_price_change(server, now)
+    return datetime.min.replace(tzinfo=UTC)
+
+
 def _partner_planets(feed: market_feed.Feed, server: str, now: datetime) -> set[str]:
-    changed = last_price_change(server, now)
-    return {code for code, read_after in feed.planets.read_after.items() if read_after >= changed}
+    if not feed.planets.is_current(now):
+        return set()
+    oldest = oldest_reading_shown(server, now)
+    return {code for code, read_after in feed.planets.read_after.items() if read_after >= oldest}
 
 
 def _partner_buyers(
     feed: market_feed.Feed, server: str, data: MarketData, now: datetime
 ) -> dict[str, list[market_feed.Reading]]:
-    crop_of, changed = _crop_finder(data.crops), last_price_change(server, now)
+    if not feed.planets.is_current(now):
+        return {}
+    crop_of, oldest = _crop_finder(data.crops), oldest_reading_shown(server, now)
     buyers: dict[str, list[market_feed.Reading]] = {}
     for (number, name), readings in feed.planets.buyers.items():
         crop = crop_of(number, name)
@@ -1634,7 +1644,7 @@ def _partner_buyers(
         current = [
             replace(reading, price=_held_in_range(crop, reading.price))
             for reading in readings
-            if reading.prices_read_after >= changed
+            if reading.prices_read_after >= oldest
         ]
         if current:
             buyers.setdefault(crop.key, []).extend(current)

@@ -16,6 +16,7 @@ EVERYONE_THIS_MINUTE = "market-sellers-this-minute"
 
 class SellerBudget:
     def __init__(self, visitor: str, limiter: RateLimiter = write_limiter) -> None:
+        self.visitor = visitor
         self._limiter = limiter
         self._minute = f"market-sellers-minute:{visitor}"
         self._hour = f"market-sellers-hour:{visitor}"

@@ -535,8 +535,8 @@ def _finish(session: Session, scan: PlanetScan, planet: glenns_goods.Planet, now
     if not planet.current:
         _fail(session, scan, "down", now + glenns_goods.AFTER_NO_JOB, now)
         return
-    if planet.prices_read_after < market.last_price_change(scan.server, now):
-        _fail(session, scan, "down", _retry_after_old_prices(scan, planet, now), now)
+    if planet.prices_read_after < market.oldest_reading_shown(scan.server, now):
+        _fail(session, scan, "oldPrices", _retry_after_old_prices(scan, planet, now), now)
         return
     crops = market.scanned_crops(session, planet.crops) if planet.open else []
     if not crops:

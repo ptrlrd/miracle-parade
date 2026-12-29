@@ -6,6 +6,13 @@
       {
         "date": "2026-12-28",
         "title": {
+          "eng": "An open crop or item on the Market keeps your place while new scans come in, and a list that is slow to load gets a second try by itself"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
           "eng": "Scanned crop prices on the Market stay up until your server's next price change, and always sit between the lowest and highest price of the crop"
         },
         "href": "/market"
