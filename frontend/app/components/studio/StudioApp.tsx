@@ -550,7 +550,7 @@ export function StudioApp({
               }
               bottom={
                 <>
-                  <div className="absolute bottom-2 left-2 max-w-[calc(100%-4.5rem)] lg:hidden">{titleChip}</div>
+                  <div className="absolute bottom-2 left-14 max-w-[calc(100%-8.75rem)] lg:hidden">{titleChip}</div>
                   <ViewControls
                     preset={preset}
                     autoRotate={autoRotate}
@@ -568,7 +568,7 @@ export function StudioApp({
                     onZoom={(steps) => stage.current?.zoom(steps)}
                     onBackdrop={cycleBackdrop}
                     onSettings={() => setDialog({ name: "settings" })}
-                    className="absolute right-2 bottom-2 lg:right-3 lg:bottom-3"
+                    className="absolute bottom-2 left-2 max-lg:items-start lg:right-3 lg:bottom-3 lg:left-auto"
                   />
                   <NoticeChip
                     voice={voice}
