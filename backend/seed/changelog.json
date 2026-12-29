@@ -6,6 +6,13 @@
       {
         "date": "2026-12-28",
         "title": {
+          "eng": "Links shared in chats and on social media now show a large picture of the page, with characters, dishes, furniture and islets from the game"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
           "eng": "The Market shows thousands of planets our partner Glenn's Goods has scanned: who pays the most for each crop, and who sells each shop item and for how much"
         },
         "href": "/market"
