@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { RedeemCodeTable } from "@/app/components/guides/RedeemCodeTable";
+import { SeasonPace } from "@/app/components/guides/SeasonPace";
 import { guideAppendix } from "@/app/components/guides/GuideTables";
 import { WrittenArticle, writtenMetadata } from "@/app/components/guides/WrittenArticle";
 import { getGuide, type Guide } from "@/lib/api";
@@ -9,6 +10,9 @@ import { getDataTable } from "@/lib/data-tables";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { SeasonDaysLeft } from "@/app/components/server/SeasonDaysLeft";
+import { PageMessages } from "@/app/components/shell/PageMessages";
+import { DAILY_TABLE } from "@/lib/daily-footprints";
+import { dailyAmount, readSeasonTracks, SEASON_PACE_TABLE } from "@/lib/season-pace";
 import { seasonEndNow, seasonName } from "@/lib/season-now";
 import { SEASON_GUIDE } from "@/lib/site";
 import { VIGNETTES_TABLE } from "@/lib/vignettes";
@@ -53,6 +57,16 @@ async function datedHeading(name: Parameters<typeof localize>[0]): Promise<strin
   });
 }
 
+async function seasonPaceFacts(locale: Locale) {
+  const [season, tasks] = await Promise.all([
+    getDataTable(SEASON_PACE_TABLE).catch(() => null),
+    getDataTable(DAILY_TABLE).catch(() => null),
+  ]);
+  const tracks = readSeasonTracks(season, locale);
+  const daily = dailyAmount(tasks);
+  return tracks && daily !== null ? { ...tracks, daily } : null;
+}
+
 export async function GuideArticle({ slug }: { slug: string }) {
   const guide = await datedGuide(slug);
   if (!guide) notFound();
@@ -62,6 +76,7 @@ export async function GuideArticle({ slug }: { slug: string }) {
   const codes = dated ? readRedeemTable(await getDataTable(REDEEM_TABLE)) : [];
   const locale = (await getLocale()) as Locale;
   const ending = guide.slug === SEASON_GUIDE ? await seasonEndNow(guide.slug) : null;
+  const pace = ending && !ending.over ? await seasonPaceFacts(locale) : null;
   const tone = guideTone(category);
   const appendix = await guideAppendix(guide.slug, locale, tone, localize(guide.notes, locale));
   return (
@@ -79,7 +94,20 @@ export async function GuideArticle({ slug }: { slug: string }) {
         codes.length > 0 ? (
           <RedeemCodeTable codes={codes} today={await today()} locale={locale} tone={tone} />
         ) : ending ? (
-          <SeasonDaysLeft season={seasonName(guide.name, locale)} ending={ending} className="font-bold" />
+          <>
+            <SeasonDaysLeft season={seasonName(guide.name, locale)} ending={ending} className="font-bold" />
+            {pace && (
+              <PageMessages names={["seasonPace"]}>
+                <SeasonPace
+                  tracks={pace.tracks}
+                  passLabel={pace.passLabel}
+                  daily={pace.daily}
+                  ending={ending}
+                  className="mt-4"
+                />
+              </PageMessages>
+            )}
+          </>
         ) : guide.slug === VIGNETTES_TABLE ? (
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small sm:text-base">
             <Link href="/vignettes" className="link font-extrabold">

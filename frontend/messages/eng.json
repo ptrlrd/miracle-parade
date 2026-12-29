@@ -6898,5 +6898,26 @@
     "compare": "Compare the chances by Chef Level",
     "dishesTitle": "Dishes that can become this",
     "dishesJump": "Dishes"
+  },
+  "seasonPace": {
+    "title": "Will you finish in time?",
+    "stages": "Stage reached",
+    "stageOf": "{name}, stage reached",
+    "stageLess": "One stage fewer for {name}",
+    "stageMore": "One stage more for {name}",
+    "have": "Archiboos you have",
+    "haveLess": "One fewer Archiboo",
+    "haveMore": "One more Archiboo",
+    "perDay": "Archiboos a day",
+    "perDayLess": "One fewer a day",
+    "perDayMore": "One more a day",
+    "empty": "Set the stages you've reached to see if you'll finish.",
+    "finish": "You'll make it, with about {spare} to spare.",
+    "short": "You'll be about {short} short.",
+    "detail": "You need {need} more and can earn about {earn} in {days, plural, one {# day} other {# days}}.",
+    "still": "You can still finish {names}.",
+    "pick": "Pick the Keepsakes you want most.",
+    "done": "You've finished every track. Nice!",
+    "startOver": "Start over"
   }
 }
