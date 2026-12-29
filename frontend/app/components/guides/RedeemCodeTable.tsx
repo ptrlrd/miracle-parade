@@ -18,6 +18,7 @@ import {
   type RedeemCode,
 } from "@/lib/redeem-codes";
 import type { Entity } from "@/types/game-data";
+import { CodeEnd } from "./CodeEnd";
 import { CodeHaveBox, CodeReportButton } from "./RedeemCodeMarks";
 
 const CELL = "border-b border-line px-2.5 py-2 align-top";
@@ -76,8 +77,12 @@ export async function RedeemCodeTable({
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: "long", timeZone: "UTC" });
   const checked = lastChecked(codes);
   const day = (value: string | null): ReactNode => (value ? date(value) : <UnknownSlip />);
-  const endDay = (value: string | null): ReactNode =>
-    value ? date(value) : <span className="text-muted">{t("noEnd")}</span>;
+  const end = (code: RedeemCode, sentence = false): ReactNode =>
+    code.until ? (
+      <CodeEnd until={code.until} open={REPORTABLE.includes(codeStatus(code, now))} sentence={sentence} />
+    ) : (
+      <span className="text-muted">{t("noEnd")}</span>
+    );
   const copyLabel = (code: string) => board("copy", { code });
 
   const reward = (code: RedeemCode): ReactNode => {
@@ -128,9 +133,7 @@ export async function RedeemCodeTable({
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-fine">
                 <span className={cn("inline-flex flex-wrap items-center gap-x-2", DONE)}>
                   <StatusPill status={status} label={t(`statuses.${status}`)} />
-                  <span className="tabular-nums">
-                    {code.until ? t("untilDate", { date: date(code.until) }) : endDay(null)}
-                  </span>
+                  <span className="tabular-nums">{end(code, true)}</span>
                 </span>
                 <span className="ml-auto inline-flex flex-wrap items-center justify-end gap-x-2.5">
                   {REPORTABLE.includes(status) && <CodeReportButton code={code.code} />}
@@ -182,7 +185,7 @@ export async function RedeemCodeTable({
                     <StatusPill status={status} label={t(`statuses.${status}`)} />
                   </td>
                   <td className={cn(CELL, DONE, "tabular-nums")}>
-                    <span className="whitespace-nowrap">{endDay(code.until)}</span>
+                    {end(code)}
                     {code.firstSeen && (
                       <span className="block text-fine whitespace-nowrap text-muted">
                         {t("firstSeen")}: {day(code.firstSeen)}

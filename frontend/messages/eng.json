@@ -5049,6 +5049,7 @@
     "reportFailed": "Couldn't send. Try again.",
     "noEnd": "No end date given",
     "untilDate": "Until {date}",
+    "endsSoon": "Ends soon",
     "reportAsk": "Didn't work for you?",
     "reportYes": "Yes, report it",
     "reportNo": "Cancel"
