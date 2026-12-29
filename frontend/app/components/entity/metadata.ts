@@ -22,7 +22,6 @@ import {
   shareMeta,
   twitterCard,
 } from "@/lib/seo";
-import { entityShareImages } from "@/lib/share-picture";
 import type { Entity, Neighbor, Recipe } from "@/types/game-data";
 import { baseToolOf } from "@/lib/tool-skins";
 import { dishMetaSentences } from "./dish-data";
@@ -488,8 +487,7 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
       gameName(locale),
     );
   const href = entityPath(entity);
-  const images = await entityShareImages(entity, name);
-  const openGraph = shareMeta(locale, { title: shown, description: summary, href, images });
+  const openGraph = shareMeta(locale, { title: shown, description: summary, href });
   return {
     title,
     description: summary,

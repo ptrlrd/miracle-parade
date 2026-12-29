@@ -15,20 +15,26 @@ function message(key: string): unknown {
 
 describe("share card urls", () => {
   it("puts the locale and page path under /og with a version", () => {
-    expect(shareCardPath("eng", "/neighbors/isaki")).toBe("/og/eng/neighbors/isaki.png");
-    expect(shareCardPath("jpn", "/")).toBe("/og/jpn.png");
-    expect(shareCardUrl("eng", "/tools/gifts")).toBe("https://miracleparade.com/og/eng/tools/gifts.png?v=2");
+    expect(shareCardPath("eng", "/neighbors/isaki")).toBe("/og/eng/neighbors/isaki.jpg");
+    expect(shareCardPath("jpn", "/")).toBe("/og/jpn.jpg");
+    expect(shareCardUrl("eng", "/tools/gifts")).toBe("https://miracleparade.com/og/eng/tools/gifts.jpg?v=3");
   });
 
   it("encodes slugs and reads them back", () => {
     const path = shareCardPath("fra", "/wiki/tips/café");
-    expect(path).toBe("/og/fra/wiki/tips/caf%C3%A9.png");
-    expect(readCardPath(path.slice(4).split("/"))).toEqual({ locale: "fra", href: "/wiki/tips/café" });
+    expect(path).toBe("/og/fra/wiki/tips/caf%C3%A9.jpg");
+    expect(readCardPath(path.slice(4).split("/"))).toEqual({
+      locale: "fra",
+      href: "/wiki/tips/café",
+      format: "jpeg",
+    });
   });
 
-  it("reads home and refuses other files or locales", () => {
-    expect(readCardPath(["eng.png"])).toEqual({ locale: "eng", href: "/" });
+  it("reads both picture forms of home and refuses other files or locales", () => {
+    expect(readCardPath(["eng.png"])).toEqual({ locale: "eng", href: "/", format: "png" });
+    expect(readCardPath(["eng.jpg"])).toEqual({ locale: "eng", href: "/", format: "jpeg" });
     expect(readCardPath(["eng", "neighbors"])).toBeNull();
+    expect(readCardPath(["eng", "neighbors.webp"])).toBeNull();
     expect(readCardPath(["xyz", "neighbors.png"])).toBeNull();
     expect(readCardPath([])).toBeNull();
   });
@@ -46,7 +52,7 @@ describe("page cards", () => {
   });
 
   it("uses message keys that exist for site pages and systems", () => {
-    for (const href of ["/tools", "/guides", "/news", "/changelog", "/about", "/developers", "/images", "/wiki"]) {
+    for (const href of ["/tools", "/guides", "/news", "/changelog", "/about", "/developers", "/images", "/wiki", "/minicorner/outfits", "/recipes/by-chef-level", "/gallery/trivia", "/memos", "/beat-boogie"]) {
       const card = pageCard(href)!;
       expect(typeof message(card.title), card.title).toBe("string");
       expect(typeof message(card.summary), card.summary).toBe("string");

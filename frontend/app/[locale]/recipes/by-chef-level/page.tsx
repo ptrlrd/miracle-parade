@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getChefLevelGroups } from "@/lib/calculator-data";
 import { CHEF_LEVELS_PATH, levelAnchor, levelRange } from "@/lib/chef-levels";
-import { alternatesFor, clip, gameName, shareMeta } from "@/lib/seo";
+import { alternatesFor, clip, gameName, shareMeta, twitterCard } from "@/lib/seo";
 import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,12 +19,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const count = groups.reduce((sum, group) => sum + group.dishes.length, 0);
   const title = range ? t("metaTitle", { game, ...range }) : t("metaTitlePlain", { game });
   const description = clip(range ? t("metaDescription", { game, count, ...range }) : t("lead"));
+  const openGraph = shareMeta(locale, { title, description, href: CHEF_LEVELS_PATH });
   return {
     title: { absolute: title },
     description,
     alternates: alternatesFor(CHEF_LEVELS_PATH, locale),
-    openGraph: shareMeta(locale, { title, description, href: CHEF_LEVELS_PATH }),
-    twitter: { card: "summary_large_image" },
+    openGraph,
+    twitter: twitterCard(openGraph.images),
   };
 }
 

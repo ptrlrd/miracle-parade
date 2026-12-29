@@ -30,8 +30,8 @@ import {
   jsonLd,
   localePath,
   shareMeta,
-  twitterCard,
 } from "@/lib/seo";
+import { newsShareImages } from "@/lib/share-picture";
 import { buildTimeSlugs } from "@/lib/site";
 import type { Entity } from "@/types/game-data";
 
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   );
   const href = `/news/${item.slug}`;
   const share = shareMeta(locale, { title: shown, description, href });
-  const images = item.image ? [{ url: item.image, alt: name }] : share.images;
+  const images = item.image ? await newsShareImages(item.image, name) : share.images;
   return {
     title,
     description,
@@ -73,9 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: newsModified(item),
       tags: item.tags,
     },
-    twitter: item.image
-      ? { card: "summary_large_image" as const, images: [item.image] }
-      : twitterCard(share.images),
+    twitter: { card: "summary_large_image" as const, images },
   };
 }
 
