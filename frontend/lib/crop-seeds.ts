@@ -33,6 +33,16 @@ export interface SeedListing {
   rotating: boolean;
 }
 
+function sameTerms(a: SeedOffer, b: SeedOffer): boolean {
+  return (
+    a.shop === b.shop &&
+    a.price === b.price &&
+    a.currencyKey === b.currencyKey &&
+    a.level === b.level &&
+    a.limit === b.limit
+  );
+}
+
 export function seedListings(table: DataTable | null | undefined, seedName: string, locale: Locale): SeedListing[] {
   const wanted = plain(seedName);
   if (!wanted) return [];
@@ -58,10 +68,10 @@ export function seedListings(table: DataTable | null | undefined, seedName: stri
       });
     }
   }
-  return [...found.filter((entry) => !entry.passing), ...found.filter((entry) => entry.passing)].map((entry) => ({
-    offer: entry.offer,
-    rotating: entry.passing,
-  }));
+  const ordered = [...found.filter((entry) => !entry.passing), ...found.filter((entry) => entry.passing)];
+  return ordered
+    .filter(({ offer }, at) => ordered.findIndex((other) => sameTerms(other.offer, offer)) === at)
+    .map((entry) => ({ offer: entry.offer, rotating: entry.passing }));
 }
 
 export function seedOffer(table: DataTable | null | undefined, seedName: string, locale: Locale): SeedOffer | null {
