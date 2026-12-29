@@ -7,6 +7,7 @@ import {
   readView,
   recipeBackground,
   recipeNeighbor,
+  recipeToSave,
   viewOf,
   type PhotoRecipe,
 } from "./passport-recipe";
@@ -135,6 +136,16 @@ describe("a recipe of a neighbor", () => {
   it("is told apart from the player's recipe", () => {
     expect(recipeNeighbor(RECIPE)).toBeNull();
     expect(recipeNeighbor(null)).toBeNull();
+  });
+
+  it("is never left off a neighbor's photo, whatever is missing", () => {
+    const input = { background: "meadow", pose: "wave", at: 1.25, view: VIEW } as const;
+    const neighbor = { who: "yunguo", look: LOOK };
+    expect(recipeToSave({ ...input, neighbor, offered: DRESS_CHARACTERS })).toEqual(NEIGHBOR);
+    expect(() => recipeToSave({ ...input, neighbor, offered: [] })).toThrow();
+    expect(() => recipeToSave({ ...input, neighbor, view: null, offered: DRESS_CHARACTERS })).toThrow();
+    expect(recipeToSave({ ...input, neighbor: null, offered: [] })).toEqual(RECIPE);
+    expect(recipeToSave({ ...input, neighbor: null, view: null, offered: [] })).toBeNull();
   });
 
   it("is made with the neighbor attached", () => {

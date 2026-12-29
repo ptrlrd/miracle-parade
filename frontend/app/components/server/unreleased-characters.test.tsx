@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isValidElement, type ReactElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { neighborEntityId } from "@/lib/dress-characters";
 import { DRESS_CHARACTERS } from "@/lib/dress-roster";
@@ -9,10 +10,14 @@ import { DRESS_CHARACTERS } from "@/lib/dress-roster";
 const HIDDEN = ["neighbor.1005", "neighbor.1015"];
 const hiddenCharacters = DRESS_CHARACTERS.filter((character) => HIDDEN.includes(neighborEntityId(character)));
 
-const state = vi.hoisted(() => ({ neighbors: [] as object[] }));
+const state = vi.hoisted(() => ({ neighbors: [] as object[], down: false }));
 
 vi.mock("@/lib/api", () => ({
-  listEntities: async (kind: string) => (kind === "neighbor" ? state.neighbors : []),
+  listEntities: async (kind: string) => {
+    if (kind !== "neighbor") return [];
+    if (state.down) throw new Error("Backend GET /api/neighbor answered 503");
+    return state.neighbors;
+  },
   sectionCounts: async () => ({}),
 }));
 vi.mock("@/i18n/navigation", () => ({ Link: () => null }));
@@ -34,7 +39,7 @@ vi.mock("@/app/components/account/AccountPage", () => ({ AccountPage: () => null
 import StudioPage from "@/app/[locale]/tools/outfit-studio/page";
 import PassportPage from "@/app/[locale]/tools/passport/page";
 import AccountRoute from "@/app/[locale]/account/page";
-import { DressRosterProvider } from "@/app/components/character/dress-roster-context";
+import { DressRosterProvider, useDressRoster } from "@/app/components/character/dress-roster-context";
 import { DressRoster } from "@/app/components/server/DressRoster";
 import { Studio } from "@/app/components/studio/Studio";
 
@@ -81,6 +86,7 @@ const PAGES = [
 describe.each(PAGES)("what the $name page hands to the browser", ({ Page, type, prop }) => {
   beforeEach(() => {
     state.neighbors = neighborsWithout(HIDDEN);
+    state.down = false;
   });
 
   const offered = (elements: AnyElement[]) =>
@@ -97,11 +103,25 @@ describe.each(PAGES)("what the $name page hands to the browser", ({ Page, type, 
     }
   });
 
+  it("fails when the backend cannot answer, so that no page without characters is kept", async () => {
+    state.down = true;
+    await expect(render(Page)).rejects.toThrow("answered 503");
+    state.down = false;
+    expect(offered(await render(Page))).toHaveLength(16);
+  });
+
   it("offers the hidden ones as soon as the backend lists them", async () => {
     state.neighbors = neighborsWithout([]);
     expect(offered(await render(Page)).map((person) => person.slug)).toEqual(
       DRESS_CHARACTERS.map((character) => character.slug),
     );
+  });
+});
+
+describe("code that asks for the characters on a page without them", () => {
+  it("is told nobody is offered, and does not break the page", () => {
+    const Probe = () => <p>{useDressRoster().length}</p>;
+    expect(renderToStaticMarkup(<Probe />)).toBe("<p>0</p>");
   });
 });
 

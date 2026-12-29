@@ -88,7 +88,7 @@ async function StudioPreload({ searchParams, people }: Props & { people: readonl
 }
 
 async function getPeople(locale: Locale): Promise<DressPerson[]> {
-  return publicDressPeople(await listEntities("neighbor").catch(() => []), locale);
+  return publicDressPeople(await listEntities("neighbor"), locale);
 }
 
 async function OutfitStudioPage({ searchParams }: Props) {

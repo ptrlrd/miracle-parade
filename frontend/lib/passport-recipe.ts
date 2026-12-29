@@ -56,14 +56,16 @@ export function recipeBackground(recipe: PhotoRecipe): PhotoBackgroundId {
   return isBackgroundId(recipe.bg) ? recipe.bg : DEFAULT_BACKGROUND;
 }
 
-export function makeRecipe(input: {
+interface RecipeInput {
   background: PhotoBackgroundId;
   pose: string | null;
   at: number | null;
   view: PhotoView;
   neighbor?: { who: string; look: Look } | null;
   offered: readonly DressCharacter[];
-}): PhotoRecipe | null {
+}
+
+export function makeRecipe(input: RecipeInput): PhotoRecipe | null {
   const at = input.at === null ? 0 : Math.min(Math.max(input.at, 0), LIMITS.at[1]);
   const view = readView({
     turn: round(input.view.turn),
@@ -84,6 +86,12 @@ export function makeRecipe(input: {
     ...(input.neighbor ? { who: input.neighbor.who, look: input.neighbor.look } : {}),
   };
   return readRecipe(raw, input.offered);
+}
+
+export function recipeToSave({ view, ...input }: Omit<RecipeInput, "view"> & { view: PhotoView | null }): PhotoRecipe | null {
+  const recipe = view ? makeRecipe({ ...input, view }) : null;
+  if (input.neighbor && !recipe) throw new Error("A Neighbor's photo needs its recipe.");
+  return recipe;
 }
 
 export function viewOf(frame: CameraFrame, fit: Fitting): PhotoView {

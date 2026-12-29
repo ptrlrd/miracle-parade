@@ -3,7 +3,9 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { DressCharacter } from "@/lib/dress-characters";
 
-const DressRosterContext = createContext<readonly DressCharacter[] | null>(null);
+const NOBODY: readonly DressCharacter[] = [];
+
+const DressRosterContext = createContext(NOBODY);
 
 export function DressRosterProvider({
   characters,
@@ -16,7 +18,5 @@ export function DressRosterProvider({
 }
 
 export function useDressRoster(): readonly DressCharacter[] {
-  const characters = useContext(DressRosterContext);
-  if (!characters) throw new Error("The dress roster is missing.");
-  return characters;
+  return useContext(DressRosterContext);
 }

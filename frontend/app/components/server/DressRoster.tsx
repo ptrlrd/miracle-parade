@@ -4,6 +4,6 @@ import { listEntities } from "@/lib/api";
 import { publicDressCharacters } from "@/lib/dress-roster";
 
 export async function DressRoster({ children }: { children: ReactNode }) {
-  const neighbors = await listEntities("neighbor").catch(() => []);
+  const neighbors = await listEntities("neighbor");
   return <DressRosterProvider characters={publicDressCharacters(neighbors)}>{children}</DressRosterProvider>;
 }
