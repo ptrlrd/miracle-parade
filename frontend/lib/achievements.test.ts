@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DataSection } from "./data-tables";
-import { achievementPage, goalEntityName, groupAchievements } from "./achievements";
+import { achievementAnchor, achievementPage, goalEntityName, groupAchievements } from "./achievements";
 
 const row = (name: string, goal: string, tier: number, count: number, points: number) => ({
   name: { eng: name, deu: `${name}-de` },
@@ -49,5 +49,13 @@ describe("achievements", () => {
     expect(achievementPage("Encounter Neighbors in the Starsea")).toBe("/neighbors");
     expect(achievementPage("Become Best Friends with others")).toBe("/guides/best-friends");
     expect(achievementPage("Use Strength")).toBeNull();
+  });
+
+  it("gives every achievement an address made from its English name", () => {
+    expect(groupAchievements(SECTION, "deu").map(({ english }) => achievementAnchor(english))).toEqual([
+      "angler",
+      "caught-a-snakehead",
+    ]);
+    expect(achievementAnchor("Cozy Homes for All!")).toBe("cozy-homes-for-all");
   });
 });

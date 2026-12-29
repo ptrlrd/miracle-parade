@@ -1,25 +1,31 @@
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { DetailsSection } from "@/app/components/data/DetailsSection";
-import { StackedTable } from "@/app/components/data/StackedTable";
+import {
+  AchievementList,
+  StepKey,
+  type AchievementLabels,
+  type ShownAchievement,
+} from "@/app/components/achievements/AchievementList";
+import { TitleGroups } from "@/app/components/achievements/TitleGroups";
 import { PageData } from "@/app/components/server/PageData";
 import { SharePage } from "@/app/components/share/SharePage";
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { withMessages } from "@/app/components/shell/withMessages";
 import { JumpRow, LeafHeading } from "@/app/components/ui";
-import { HTML_LANG, type Locale } from "@/i18n/locales";
+import type { Locale } from "@/i18n/locales";
 import {
   ACHIEVEMENTS_TABLE,
+  achievementAnchor,
   achievementPage,
   goalEntityName,
   groupAchievements,
   TITLES_TABLE,
 } from "@/lib/achievements";
-import { namedEntities, loadTable } from "@/lib/data-blocks";
+import { namedEntities } from "@/lib/data-blocks";
 import { getDataTable } from "@/lib/data-tables";
-import type { ShownCell, ShownColumn } from "@/lib/data-view";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { groupTitles } from "@/lib/player-titles";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,46 +39,40 @@ async function AchievementsPage() {
     getTranslations(),
     getFormatter(),
     getDataTable(ACHIEVEMENTS_TABLE).catch(() => null),
-    loadTable(TITLES_TABLE, locale),
+    getDataTable(TITLES_TABLE).catch(() => null),
     namedEntities(["critter", "clothing", "outfit-set", "shop"]),
   ]);
-  const label = (sectionId: string, key: string) => {
-    const column = table?.sections
-      .find((section) => section.id === sectionId)
-      ?.columns.find((each) => each.key === key);
+  const label = (key: string) => {
+    const column = table?.sections[0]?.columns.find((each) => each.key === key);
     return column ? localize(column.label, locale) : "";
   };
-  const groups = (table?.sections ?? []).map((section) => {
-    const achievements = groupAchievements(section, locale);
-    const columns: ShownColumn[] = [
-      { key: "name", label: label(section.id, "name"), type: "text" },
-      { key: "goal", label: label(section.id, "goal"), type: "items" },
-      { key: "tiers", label: t("achievements.tiers"), type: "items" },
-      { key: "points", label: t("achievements.totalPoints"), type: "number" },
-    ];
-    const rows: ShownCell[][] = achievements.map((achievement) => {
+  const labels: AchievementLabels = {
+    name: label("name"),
+    goal: label("goal"),
+    count: label("count"),
+    points: label("points"),
+  };
+  const groups = (table?.sections ?? []).map((section) => ({
+    id: section.id,
+    title: localize(section.title, locale),
+    rows: groupAchievements(section, locale).map((achievement): ShownAchievement => {
       const entityName = goalEntityName(achievement.goalEnglish);
       const entity = entityName ? named(entityName) : undefined;
-      const page = entity ? entityHref(entity) : achievementPage(achievement.goalEnglish);
-      return [
-        achievement.name,
-        [{ name: achievement.goal, ...(page ? { href: page } : {}), ...(entity?.icon ? { icon: entity.icon } : {}) }],
-        achievement.tiers.map((tier) => ({
-          name: t("achievements.tierLine", {
-            tier: tier.tier,
-            count: format.number(tier.count),
-            points: format.number(tier.points),
-          }),
-        })),
-        achievement.points,
-      ];
-    });
-    return { id: section.id, title: localize(section.title, locale), columns, rows };
-  });
-  const titleSection = titles?.sections[0];
+      return {
+        ...achievement,
+        id: achievementAnchor(achievement.english),
+        goalHref: (entity ? entityHref(entity) : achievementPage(achievement.goalEnglish)) ?? undefined,
+        icon: entity?.icon ?? undefined,
+      };
+    }),
+  }));
+  const titleGroups = titles?.sections[0] ? groupTitles(titles.sections[0], locale) : [];
+  const titleCount = titleGroups.reduce((sum, group) => sum + group.count, 0);
+  const shown = groups.flatMap((group) => group.rows);
+  const allPoints = shown.reduce((sum, row) => sum + row.points, 0);
   const chips = [
     ...groups.map((group) => ({ id: group.id, label: group.title, count: group.rows.length })),
-    ...(titleSection ? [{ id: "titles", label: t("achievements.titlesTitle"), count: titleSection.rows.length }] : []),
+    ...(titleCount > 0 ? [{ id: "titles", label: t("achievements.titlesTitle"), count: titleCount }] : []),
   ];
 
   return (
@@ -88,41 +88,52 @@ async function AchievementsPage() {
         tone="section-action"
         crumb={{ href: "/systems/progress", label: t("systems.items.progress.name") }}
         title={t("achievements.title")}
-        lead={t("achievements.lead")}
+        lead={t("toolsPage.items.achievements.body")}
+        count={
+          shown.length > 0
+            ? `${format.number(shown.length)} · ${t("achievements.totalPoints")}: ${format.number(allPoints)}`
+            : undefined
+        }
+        inlineActions
         actions={<SharePage title={t("achievements.title")} />}
       />
-      <PageBody>
+      <PageBody tight>
         {chips.length > 1 && <JumpRow label={t("achievements.sections")} chips={chips} />}
         {groups.length === 0 && (
           <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("achievements.unavailable")}</p>
         )}
-        {groups.map((group) => (
-          <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-24">
-            <LeafHeading
-              id={`${group.id}-title`}
-              title={group.title}
-              tone="action"
-              variant="article"
-              count={group.rows.length}
-            />
-            <StackedTable columns={group.columns} rows={group.rows} lang={HTML_LANG[locale]} />
-          </section>
-        ))}
-        {titleSection && (
-          <section id="titles" aria-labelledby="titles-title" className="scroll-mt-24">
-            <LeafHeading
-              id="titles-title"
-              title={t("achievements.titlesTitle")}
-              tone="action"
-              variant="article"
-              count={titleSection.rows.length}
-            />
-            <p className="mb-3 max-w-measure text-small">{t("achievements.titlesLead")}</p>
-            <DetailsSection summary={t("achievements.titlesSummary", { count: titleSection.rows.length })} id="titles-list">
-              <StackedTable columns={titleSection.columns} rows={titleSection.rows} lang={HTML_LANG[locale]} />
-            </DetailsSection>
-          </section>
-        )}
+        <div className="flex flex-col gap-6 sm:gap-10">
+          {groups.map((group, at) => (
+            <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-24">
+              <LeafHeading
+                id={`${group.id}-title`}
+                title={group.title}
+                tone="action"
+                variant="article"
+                count={group.rows.length}
+                className="mb-1 sm:mb-3"
+              />
+              {at === 0 && <StepKey labels={labels} className="md:hidden" />}
+              <AchievementList achievements={group.rows} labels={labels} />
+            </section>
+          ))}
+          {titleCount > 0 && (
+            <section id="titles" aria-labelledby="titles-title" className="scroll-mt-24">
+              <LeafHeading
+                id="titles-title"
+                title={t("achievements.titlesTitle")}
+                tone="action"
+                variant="article"
+                count={titleCount}
+                className="mb-1 sm:mb-3"
+              />
+              <p className="mb-3 max-w-measure text-small">{t("achievements.titlesLead")}</p>
+              <div id="titles-list" className="scroll-mt-24">
+                <TitleGroups groups={titleGroups} />
+              </div>
+            </section>
+          )}
+        </div>
       </PageBody>
     </>
   );

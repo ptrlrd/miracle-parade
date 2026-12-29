@@ -5,7 +5,9 @@ import { MoreRows } from "./MoreRows";
 import { RowLimit } from "@/app/components/ui/RowLimit";
 import { Reveal } from "@/app/components/entity/Reveal";
 import { ScrollFade } from "@/app/components/ui/ScrollFade";
+import { AchievementList } from "@/app/components/achievements/AchievementList";
 import { Link } from "@/i18n/navigation";
+import { achievementAnchor, groupAchievements } from "@/lib/achievements";
 import { isPair, phoneLead } from "@/lib/table-rows";
 import type { Locale } from "@/i18n/locales";
 import { type DataCell, type DataColumn, type DataItem, type DataMention } from "@/lib/data-tables";
@@ -929,10 +931,23 @@ function TrafficQuestions({ mention, ctx }: { mention: DataMention; ctx: DataPar
   );
 }
 
+function Achievements({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
+  return (
+    <AchievementList
+      stacked
+      achievements={groupAchievements(mention, ctx.locale).map((achievement) => ({
+        ...achievement,
+        nameHref: `/achievements#${achievementAnchor(achievement.english)}`,
+      }))}
+    />
+  );
+}
+
 const LAYOUTS: Record<
   string,
   (props: { mention: DataMention; ctx: DataPartContext }) => ReactNode
 > = {
+  achievements: Achievements,
   "neighbor-routines": Routine,
   "crop-grades": GradeTable,
   "crop-grades/crops": OneRow,

@@ -761,19 +761,31 @@ describe("sections of an entry page", () => {
     expect(sections.map((section) => section.body)).toEqual(["Catching Shadow size Small"]);
   });
 
-  it("keeps a goal count, which is a fact about the goal", async () => {
+  it("shows an achievement as one line with its steps, linked to its row in the list", async () => {
+    const tier = (at: number, count: number, points: number) => ({
+      name: { eng: "Green Thumb" },
+      goal: { eng: "Plant it" },
+      tier: at,
+      count,
+      points,
+      counts: [{ ref: "item.30213", name: { eng: "Tomato Seeds" } }],
+    });
     world.mentions = [
       mention(
         "achievements",
         "Achievements",
-        "g100",
+        "g300",
         "Farming",
-        [column("goal", "Goal"), column("count", "Goal count", "number"), column("counts", "Counts", "items")],
-        [{ goal: { eng: "Plant it" }, count: 1, counts: [{ ref: "item.30213", name: { eng: "Tomato Seeds" } }] }],
+        [column("name", "Achievement"), column("goal", "Goal"), column("count", "Goal count", "number")],
+        [tier(1, 20, 200), tier(2, 60, 300)],
       ),
     ];
     const { sections } = await page(seeds);
-    expect(sections[0].body).toContain("Goal count 1");
+    expect(sections).toHaveLength(1);
+    expect(sections[0].body).toContain("Green Thumb");
+    expect(sections[0].body).toContain("Plant it");
+    expect(sections[0].body).toContain("Tier 2: 60 for 300 points");
+    expect(sections[0].body).toContain("500");
   });
 });
 
