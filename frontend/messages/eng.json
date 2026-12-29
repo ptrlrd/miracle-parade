@@ -3008,6 +3008,9 @@
   "server": {
     "label": "Server",
     "timeNow": "It's {time} on the {server} server",
+    "seasonEnds": "{season} ends {date}.",
+    "seasonDaysLeft": "{days, plural, =0 {{season} ends today, {date}.} one {{season} ends {date}. # day left.} other {{season} ends {date}. # days left.}}",
+    "seasonEnded": "{season} ended {date}.",
     "names": {
       "america": "America",
       "europe": "Europe",

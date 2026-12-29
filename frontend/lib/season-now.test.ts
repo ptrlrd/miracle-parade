@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DataTable } from "@/lib/data-tables";
-import { seasonEnding, seasonRuns } from "@/lib/season-now";
+import { seasonEnd, seasonEnding, seasonName, seasonRuns } from "@/lib/season-now";
 
 const events = (rows: Record<string, unknown>[]) =>
   ({ title: {}, sections: [{ id: "events", title: {}, columns: [], rows }] }) as unknown as DataTable;
@@ -49,5 +49,20 @@ describe("when the season a game notice names ends", () => {
     expect(at("2026-12-28T12:00:00Z", [{ ...snowfall, end: undefined }])).toBeNull();
     expect(at("2026-12-28T12:00:00Z", undefined, { warning: { eng: "The season is ending." }, message: { eng: "It has ended." } })).toBeNull();
     expect(seasonEnding(null, notices, Date.parse("2026-12-28"))).toBeNull();
+  });
+});
+
+describe("the season a guide is about", () => {
+  it("has an end only when the event list gives that season one", () => {
+    const at = (iso: string, rows: Record<string, unknown>[] = [snowfall]) => seasonEnd(events(rows), "season-of-snowfall", Date.parse(iso));
+    const lastSecond = Date.parse("2027-02-22T23:59:59+08:00");
+    expect(at("2026-12-28T12:00:00Z")).toEqual({ at: lastSecond, over: false });
+    expect(at("2027-02-23T12:00:00Z")).toEqual({ at: lastSecond, over: true });
+    expect(at("2026-12-28T12:00:00Z", [])).toBeNull();
+    expect(at("2026-12-28T12:00:00Z", [{ ...snowfall, end: undefined }])).toBeNull();
+  });
+
+  it("is named by the start of the guide's title", () => {
+    expect(seasonName({ eng: "Season of Snowfall: Start Time and Rewards" }, "eng")).toBe("Season of Snowfall");
   });
 });
