@@ -15,7 +15,7 @@
     "birthdays": "Aniversários",
     "noBirthdays": "Nenhum aniversário",
     "seasons": "Estações",
-    "seasonsLead": "As datas de cada estação, conforme o calendário do próprio jogo.",
+    "seasonsLead": "As datas de cada estação.",
     "season": "Estação",
     "from": "De",
     "to": "Até",
@@ -1416,7 +1416,7 @@
       "houseCraft": "Crie na Bancada de Produção",
       "houseHandedOver": "Os itens são entregues ao vizinho e consumidos.",
       "houseSeeAll": "Ver os {count} que servem",
-      "houseConflict": "O texto e os dados do jogo divergem aqui; mostramos o que a missão verifica.",
+      "houseConflict": "O texto da missão diz outra coisa aqui; mostramos o que a missão verifica.",
       "inGame": "No jogo",
       "seasonEndTitle": "Quando a temporada termina",
       "seasonEnds": "A temporada termina em {date}. Depois disso, não dá mais para resgatar as Lembranças dela.",
@@ -2375,7 +2375,7 @@
       },
       "limit": {
         "q": "Existe um limite de 10 flores novas por dia?",
-        "a": "O texto do jogo não menciona nenhum. Jogadores relatam que só cerca de 10 flores de um planeta podem cruzar por dia, mas as fontes divergem e ninguém confirmou. Trate o 10 como um relato de jogadores."
+        "a": "O jogo não menciona nenhum. Jogadores relatam que só cerca de 10 flores de um planeta podem cruzar por dia, mas as fontes divergem e ninguém confirmou. Trate o 10 como um relato de jogadores."
       },
       "pairs": {
         "q": "Quantos pares devo plantar?",
@@ -2512,7 +2512,7 @@
     "title": "Passeio Estelar",
     "pageTitle": "Passeio Estelar: todas as astroilhas, o que vive nelas e quem levar",
     "lead": "Todas as 36 astroilhas das três zonas do Mar Estelar: que tipo de lugar é cada uma, quando aparece, as chances de cada nível, as criaturas e especialidades em destaque e quais vizinhos vale mais a pena levar.",
-    "note": "As criaturas e especialidades em destaque são as que o jogo mostra na prévia de cada astroilha; outras criaturas comuns também podem aparecer. Uma astroilha aparece em um de vários níveis de qualidade, e as chances de nível são as probabilidades de cada um, lidas dos dados do jogo. As sugestões de acompanhantes combinam a habilidade de coleta de cada vizinho com o tipo da astroilha.",
+    "note": "As criaturas e especialidades em destaque são as que o jogo mostra na prévia de cada astroilha; outras criaturas comuns também podem aparecer. Uma astroilha aparece em um de vários níveis de qualidade, e as chances de nível são as probabilidades de cada um. As sugestões de acompanhantes combinam a habilidade de coleta de cada vizinho com o tipo da astroilha.",
     "empty": "A lista de astroilhas ainda não foi importada.",
     "zones": "Zonas do Mar Estelar",
     "filter": "Encontre uma astroilha, criatura ou item",
@@ -3147,8 +3147,8 @@
     "noMatch": "Nenhum item corresponde a \"{query}\". Confira a grafia ou tente um nome mais curto.",
     "sources": "De onde vem",
     "uses": "Para que serve",
-    "noSources": "Os dados não listam nenhuma origem para este item.",
-    "noUses": "Os dados não listam nenhum uso para este item.",
+    "noSources": "Ainda não sabemos onde conseguir este item.",
+    "noUses": "Ainda não conhecemos nenhum uso para este item.",
     "sourceCount": "{count, plural, one {# origem} other {# origens}}",
     "useCount": "{count, plural, one {# uso} other {# usos}}",
     "openPage": "Abrir a página de {name}",
@@ -3156,7 +3156,7 @@
     "showMore": "Mostrar mais {count}",
     "materials": "Materiais",
     "find": "Buscar {name}",
-    "note": "Feito a partir das fichas e das páginas de referência deste site. Quando os dados não dizem nada sobre um item, nada é mostrado, então uma lista vazia não quer dizer que o item não tem origem ou uso.",
+    "note": "Abrange as fichas e as páginas de referência deste site. Uma lista vazia não quer dizer que o item não tem origem ou uso.",
     "types": {
       "shop": "À venda em",
       "craft": "Fabricado com",

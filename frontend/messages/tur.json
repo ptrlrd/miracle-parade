@@ -15,7 +15,7 @@
     "birthdays": "Doğum günleri",
     "noBirthdays": "Doğum günü yok",
     "seasons": "Mevsimler",
-    "seasonsLead": "Oyunun kendi takvimine göre her mevsimin tarihleri.",
+    "seasonsLead": "Her mevsimin tarihleri.",
     "season": "Mevsim",
     "from": "Başlangıç",
     "to": "Bitiş",
@@ -1416,7 +1416,7 @@
       "houseCraft": "Zanaat Tezgahı'nda yap",
       "houseHandedOver": "Eşyalar komşuya verilir ve tükenir.",
       "houseSeeAll": "Uygun olan {count} eşyanın tümünü gör",
-      "houseConflict": "Oyunun metni ve verisi burada çelişiyor; görevin kontrol ettiğini gösteriyoruz.",
+      "houseConflict": "Görev metni burada başka bir şey söylüyor; görevin kontrol ettiğini gösteriyoruz.",
       "inGame": "Oyunda",
       "seasonEndTitle": "Sezon bittiğinde",
       "seasonEnds": "Sezonun bitiş tarihi: {date}. Ondan sonra bu sezonun Yadigarlarını alamazsın.",
@@ -2375,7 +2375,7 @@
       },
       "limit": {
         "q": "Günde 10 yeni çiçek sınırı var mı?",
-        "a": "Oyunun metninde böyle bir sınır belirtilmiyor. Oyuncular, bir gezegende günde yalnızca yaklaşık 10 çiçeğin melezlenebildiğini bildiriyor, ama kaynaklar birbiriyle çelişiyor ve bunu kimse doğrulamadı. 10 sayısını bir oyuncu bildirimi olarak gör."
+        "a": "Oyunda böyle bir sınır belirtilmiyor. Oyuncular, bir gezegende günde yalnızca yaklaşık 10 çiçeğin melezlenebildiğini bildiriyor, ama kaynaklar birbiriyle çelişiyor ve bunu kimse doğrulamadı. 10 sayısını bir oyuncu bildirimi olarak gör."
       },
       "pairs": {
         "q": "Kaç çift ekmeliyim?",
@@ -2512,7 +2512,7 @@
     "title": "Yıldız Denizi Yolculuğu",
     "pageTitle": "Yıldız Denizi Yolculuğu: her adacık, orada yaşayanlar ve yanına kimi almalı",
     "lead": "Üç Yıldız Denizi bölgesindeki 36 adacığın tümü: her birinin nasıl bir yer olduğu, ne zaman ortaya çıktığı, kademe olasılıkları, öne çıkan canlıları ve yöresel ürünleri ve yanına almak için en uygun komşular.",
-    "note": "Öne çıkan canlılar ve yöresel ürünler, oyunun her adacıkta önizlemede gösterdikleridir; başka sıradan canlılar da görülebilir. Bir adacık birkaç kalite kademesinden birinde ortaya çıkar; kademe olasılıkları, oyunun verisinden okunan her kademenin ihtimalidir. Yoldaş önerileri, her komşunun toplama becerisini adacığın türüyle eşleştirir.",
+    "note": "Öne çıkan canlılar ve yöresel ürünler, oyunun her adacıkta önizlemede gösterdikleridir; başka sıradan canlılar da görülebilir. Bir adacık birkaç kalite kademesinden birinde ortaya çıkar; kademe olasılıkları, her kademenin ihtimalidir. Yoldaş önerileri, her komşunun toplama becerisini adacığın türüyle eşleştirir.",
     "empty": "Adacık listesi henüz içe aktarılmadı.",
     "zones": "Yıldız Denizi bölgeleri",
     "filter": "Adacık, canlı veya eşya bul",
@@ -3147,8 +3147,8 @@
     "noMatch": "\"{query}\" ile eşleşen eşya yok. Yazımı kontrol et veya daha kısa bir ad dene.",
     "sources": "Nereden gelir",
     "uses": "Ne işe yarar",
-    "noSources": "Veriler bu eşya için bir kaynak belirtmiyor.",
-    "noUses": "Veriler bu eşya için bir kullanım belirtmiyor.",
+    "noSources": "Bu eşyanın nereden alındığını henüz bilmiyoruz.",
+    "noUses": "Bu eşyanın ne işe yaradığını henüz bilmiyoruz.",
     "sourceCount": "{count, plural, one {# kaynak} other {# kaynak}}",
     "useCount": "{count, plural, one {# kullanım} other {# kullanım}}",
     "openPage": "{name} sayfasını aç",
@@ -3156,7 +3156,7 @@
     "showMore": "{count} tane daha göster",
     "materials": "Malzemeler",
     "find": "{name} ara",
-    "note": "Bu sitedeki kayıtlardan ve referans sayfalarından derlendi. Veriler bir eşya hakkında bir şey söylemiyorsa hiçbir şey gösterilmez; bu yüzden boş bir liste, eşyanın kaynağı ya da kullanımı olmadığı anlamına gelmez.",
+    "note": "Bu sitedeki kayıtları ve referans sayfalarını kapsar. Boş bir liste, eşyanın kaynağı ya da kullanımı olmadığı anlamına gelmez.",
     "types": {
       "shop": "Satıldığı yer",
       "craft": "Şunlardan üretilir",
