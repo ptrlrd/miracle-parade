@@ -1891,6 +1891,22 @@ def public_board(session: Session, server: str, shop_limit: int = SHOP_LIMIT) ->
     }
 
 
+def public_catalog(session: Session) -> dict[str, Any]:
+    shown = catalog(session)
+    named = _named_crops(session, market_data(session))
+    return {
+        **shown,
+        "crops": [crop for crop in shown["crops"] if crop["id"] in named],
+        "servers": {
+            server: {
+                **described,
+                "wanted": [[key for key in group if key in named] for group in described["wanted"]],
+            }
+            for server, described in shown["servers"].items()
+        },
+    }
+
+
 _boards = BoardCache()
 
 

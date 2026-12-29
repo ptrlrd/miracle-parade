@@ -17,12 +17,21 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_session
-from app.deps import Principal, check_csrf, require_principal, write_limiter
+from app.deps import (
+    Principal,
+    check_csrf,
+    client_address,
+    read_limiter,
+    require_principal,
+    write_limiter,
+)
 from app.models import User
 from app.routes import ask as ask_routes
+from app.routes import market as market_routes
+from app.routes import planet_scan as scan_routes
 from app.routes.auth import DailyChangesIn, DailyIn, StarChangesIn, daily_after, save_stars
 from app.routes.records import CreatureIn, RecordIn
-from app.services import ask, asklog, cook_list, daily, overlay, records, stars
+from app.services import ask, asklog, cook_list, daily, market, overlay, records, stars
 from app.services.editing import Actor
 
 site_router = APIRouter(prefix="/api/auth/overlay", tags=["overlay"])
@@ -136,12 +145,17 @@ def overlay_guest(request: Request, db: Session = Depends(get_session)) -> User 
     return overlay_user(request, db) if request.headers.get("authorization") else None
 
 
+def _server(user: User) -> str | None:
+    return ((user.planet or {}).get("player") or {}).get("server") or None
+
+
 def _profile(user: User) -> dict[str, Any]:
     return {
         "user": {"id": str(user.id), "username": user.username},
         "found": (user.planet or {}).get("found") or {},
         "daily": daily.stored(user.planet),
         "stars": stars.stored(user.planet),
+        "server": _server(user),
     }
 
 
@@ -354,6 +368,162 @@ def save_cook_list(
     )
     db.commit()
     return JSONResponse({"picks": picks}, headers=NO_STORE)
+
+
+HEADERS_FOR_SITE_ROUTES = frozenset({b"content-type", b"x-real-ip"})
+
+
+class OwnListingIn(market_routes.ListingIn):
+    owner_ref: None = Field(None, alias="ownerRef")
+
+
+class OwnPlanetScanIn(scan_routes.PlanetScanIn):
+    owner_ref: None = Field(None, alias="ownerRef")
+
+
+class OwnKeepIn(scan_routes.KeepIn):
+    owner_ref: None = Field(None, alias="ownerRef")
+
+
+class OwnIn(market_routes.OwnerIn):
+    owner_ref: None = Field(None, alias="ownerRef")
+
+
+def _member(user: User) -> Principal:
+    return Principal(user, _actor(user))
+
+
+def _without_other_identities(request: Request) -> Request:
+    kept = [pair for pair in request.scope["headers"] if pair[0] in HEADERS_FOR_SITE_ROUTES]
+    return Request({**request.scope, "headers": kept})
+
+
+def _saved(db: Session, answer: dict[str, Any]) -> JSONResponse:
+    db.commit()
+    return JSONResponse(answer, headers=NO_STORE)
+
+
+@app_router.get(
+    "/market/mine",
+    description="The signed-in player's own live Market listing or null, and `planetScan`: whether "
+    "scanning is `available`, for how many days a planet can be kept listed (`keepDays`), their "
+    "`scan` that is under way or just finished, and the planet they `keep` listed.",
+)
+def my_listing(
+    request: Request, user: User = Depends(overlay_user), db: Session = Depends(get_session)
+) -> JSONResponse:
+    answer = market_routes.mine(
+        _without_other_identities(request), owner_ref=None, principal=_member(user), db=db
+    )
+    return _saved(db, answer)
+
+
+@app_router.post(
+    "/market/mine",
+    description="Save the signed-in player's own Market listing under the rules and limits of the "
+    "Market page. `crops` and `shop` replace what was listed. `token` is always null.",
+)
+def save_my_listing(
+    body: OwnListingIn,
+    request: Request,
+    user: User = Depends(overlay_user),
+    db: Session = Depends(get_session),
+) -> JSONResponse:
+    answer = market_routes.save(body, _without_other_identities(request), _member(user), db)
+    return _saved(db, answer)
+
+
+@app_router.post(
+    "/market/mine/delete",
+    description="Remove the signed-in player's own Market listing, stop a scan under way and stop "
+    "keeping their planet listed.",
+)
+def delete_my_listing(
+    request: Request,
+    _body: OwnIn | None = None,
+    user: User = Depends(overlay_user),
+    db: Session = Depends(get_session),
+) -> JSONResponse:
+    answer = market_routes.delete_mine(_without_other_identities(request), None, _member(user), db)
+    return _saved(db, answer)
+
+
+@app_router.get(
+    "/market/catalog",
+    description="What a listing may contain: the released crops the Greenmarket buys with their "
+    "price ranges, the released items in the Glenn's Goods pools with their shop prices, the "
+    "limits of a listing, and the crops each server wants now.",
+)
+def market_catalog(
+    request: Request, _user: User = Depends(overlay_user), db: Session = Depends(get_session)
+) -> JSONResponse:
+    read_limiter.check(
+        f"{client_address(request)}|market", get_settings().read_rate_limit_per_minute
+    )
+    return _saved(db, market.public_catalog(db))
+
+
+@app_router.get(
+    "/market/planet-scan",
+    description="The signed-in player's scan, looked up once more while it is under way: poll "
+    "every three seconds. Answers with whether scanning is `available`, `keepDays`, the `scan` or "
+    "null, the planet they `keep` listed or null, and their `listing`.",
+)
+def my_planet_scan(
+    request: Request, user: User = Depends(overlay_user), db: Session = Depends(get_session)
+) -> JSONResponse:
+    answer = scan_routes.current(
+        _without_other_identities(request), owner_ref=None, principal=_member(user), db=db
+    )
+    return _saved(db, answer)
+
+
+@app_router.post(
+    "/market/planet-scan",
+    description="Scan the signed-in player's planet and put its crop prices on the Market. Send "
+    "the `starCode`, optionally the player `name` for a new listing, and `keep` to scan the planet "
+    "again after every price change. Scans started here and on the Market page share one "
+    "allowance. The `scan` in the answer has a `reason` and `retryAt` when it failed. "
+    "`token` is always null.",
+)
+def start_my_planet_scan(
+    body: OwnPlanetScanIn,
+    request: Request,
+    user: User = Depends(overlay_user),
+    db: Session = Depends(get_session),
+) -> JSONResponse:
+    answer = scan_routes.start(body, _without_other_identities(request), _member(user), db)
+    return _saved(db, answer)
+
+
+@app_router.post(
+    "/market/planet-scan/stop",
+    description="Stop the signed-in player's scan, or put away one that finished. `stopped` says "
+    "whether a scan was under way. The listing stays as it is.",
+)
+def stop_my_planet_scan(
+    body: OwnIn,
+    request: Request,
+    user: User = Depends(overlay_user),
+    db: Session = Depends(get_session),
+) -> JSONResponse:
+    answer = scan_routes.stop(body, _without_other_identities(request), _member(user), db)
+    return _saved(db, answer)
+
+
+@app_router.post(
+    "/market/planet-scan/keep",
+    description="Turn scanning the signed-in player's planet again after every price change on or "
+    "off with `keep`. Turning it on needs a scanned listing and lasts for `keepDays`.",
+)
+def keep_my_planet(
+    body: OwnKeepIn,
+    request: Request,
+    user: User = Depends(overlay_user),
+    db: Session = Depends(get_session),
+) -> JSONResponse:
+    answer = scan_routes.keep(body, _without_other_identities(request), _member(user), db)
+    return _saved(db, answer)
 
 
 class AskIn(BaseModel):
