@@ -1,4 +1,3 @@
-import { CROP_GRADES_TABLE } from "@/lib/crop-seeds";
 import type { DataCell, DataTable } from "@/lib/data-tables";
 
 const CROPS_SECTION = "crops";
