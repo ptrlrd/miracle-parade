@@ -80,15 +80,19 @@ export function sizeRank(rows: readonly SizeRow[], ref: string): SizeRank | null
 
 export type SizeBand = "largest" | "average" | "smallest";
 
+const END_SHARE = 1 / 5;
+
+function nearEnd(beyond: number, behind: number, count: number): boolean {
+  return beyond < count * END_SHARE && behind + 1 > count / 2;
+}
+
 export function sizeBand(rows: readonly SizeRow[], ref: string): SizeBand | null {
   const ranged = rows.filter((row) => row.range !== null);
   const own = ranged.find((row) => row.ref === ref);
   if (!own?.range || ranged.length < 2) return null;
   const larger = ranged.filter((row) => row.range && row.range.max > own.range!.max).length;
   const smaller = ranged.filter((row) => row.range && row.range.max < own.range!.max).length;
-  const third = ranged.length / 3;
-  const top = larger < third;
-  const bottom = smaller < third;
-  if (top === bottom) return "average";
-  return top ? "largest" : "smallest";
+  if (nearEnd(larger, smaller, ranged.length)) return "largest";
+  if (nearEnd(smaller, larger, ranged.length)) return "smallest";
+  return "average";
 }
