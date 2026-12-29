@@ -431,7 +431,7 @@
     "furniture": "家具",
     "furniture-sets": "家具套組",
     "clothing": "服裝",
-    "outfit-sets": "服飾套組",
+    "outfit-sets": "服飾套裝",
     "recipes": "配方",
     "items": "道具",
     "starsea": "星海",
@@ -478,7 +478,7 @@
     "shop": "商店",
     "banner": "星海喚舟獎池",
     "furniture-set": "家具套組",
-    "outfit-set": "服飾套組",
+    "outfit-set": "服飾套裝",
     "item": "道具",
     "islet": "星嶼",
     "guide": "攻略",
@@ -497,7 +497,7 @@
     "shop": "商店",
     "banner": "星海喚舟獎池",
     "furniture-set": "家具套組",
-    "outfit-set": "服飾套組",
+    "outfit-set": "服飾套裝",
     "item": "道具",
     "islet": "星嶼",
     "guide": "攻略",
@@ -676,7 +676,7 @@
   "isletType": {
     "ore": "礦石",
     "crop": "作物",
-    "specialty": "當地特產",
+    "specialty": "特產",
     "saltwater-fish": "海魚",
     "freshwater-fish": "河魚",
     "mixed-fish": "河魚和海魚",
@@ -884,7 +884,7 @@
       "starsea-call": "獎池、抽取、兌換",
       "islets": "生物、特產",
       "furniture-sets": "套組裡的每一件家具",
-      "outfit-sets": "套組裡的每一件服裝",
+      "outfit-sets": "套裝裡的每一件服裝",
       "images": "表情、貼圖和所有圖示"
     },
     "neighborsAll": "全部 {count} 位友鄰",
@@ -1064,9 +1064,9 @@
         "searchPlaceholder": "搜尋家具套組"
       },
       "outfit-sets": {
-        "noun": "個套組",
-        "intro": "《星布谷地》中的所有服飾套組，以及每個套組包含的所有服裝。",
-        "searchPlaceholder": "搜尋服飾套組"
+        "noun": "個套裝",
+        "intro": "《星布谷地》中的所有服飾套裝，以及每個套裝包含的所有服裝。",
+        "searchPlaceholder": "搜尋服飾套裝"
       },
       "items": {
         "noun": "件道具",
@@ -1284,7 +1284,7 @@
       "banner": "<b>{name}</b>是一個星海喚舟獎池。",
       "bannerTracker": "可以用<link>{tracker}</link>記錄你的喚舟次數。",
       "furniture-set": "<b>{name}</b>是一個家具套組，{count, plural, other {共 # 件}}。",
-      "outfit-set": "<b>{name}</b>是一個服飾套組，{count, plural, other {共 # 件}}。",
+      "outfit-set": "<b>{name}</b>是一個服飾套裝，{count, plural, other {共 # 件}}。",
       "item": {
         "tool": "<b>{name}</b>是一件工具。",
         "consumable": "<b>{name}</b>是一種消耗品。",
@@ -1297,7 +1297,7 @@
       "islet": {
         "ore": "<b>{name}</b>是星海中的一座礦石星嶼。",
         "crop": "<b>{name}</b>是星海中的一座作物星嶼。",
-        "specialty": "<b>{name}</b>是星海中的一座當地特產星嶼。",
+        "specialty": "<b>{name}</b>是星海中的一座特產星嶼。",
         "saltwater-fish": "<b>{name}</b>是星海中的一座海魚星嶼。",
         "freshwater-fish": "<b>{name}</b>是星海中的一座河魚星嶼。",
         "mixed-fish": "<b>{name}</b>是星海中的一座河魚和海魚星嶼。",
@@ -1427,7 +1427,7 @@
       "in": {
         "ore": "<b>{name}</b>是<zone></zone>的一座礦石星嶼。",
         "crop": "<b>{name}</b>是<zone></zone>的一座作物星嶼。",
-        "specialty": "<b>{name}</b>是<zone></zone>的一座當地特產星嶼。",
+        "specialty": "<b>{name}</b>是<zone></zone>的一座特產星嶼。",
         "saltwater-fish": "<b>{name}</b>是<zone></zone>的一座海魚星嶼。",
         "freshwater-fish": "<b>{name}</b>是<zone></zone>的一座河魚星嶼。",
         "mixed-fish": "<b>{name}</b>是<zone></zone>的一座河魚和海魚星嶼。",
@@ -2208,7 +2208,7 @@
       "starsea-voyage": {
         "name": "星海旅行",
         "blurb": "在星海航行、星嶼和同伴。",
-        "body": "星嶼是你在星海旅行中登陸的小島。三個星海區域各有十二座星嶼，停靠時需要一個星錨。每座星嶼都有自己的特色生物和當地特產，你帶上的每位友鄰也各有自己的採集技能。"
+        "body": "星嶼是你在星海旅行中登陸的小島。三個星海區域各有十二座星嶼，停靠時需要一個星錨。每座星嶼都有自己的特色生物和特產，你帶上的每位友鄰也各有自己的採集技能。"
       },
       "money": {
         "name": "貨幣與商店",
@@ -2521,7 +2521,7 @@
     "tiers": "等級機率",
     "tier": "等級 {n}",
     "creatures": "主打生物",
-    "specialties": "星嶼特產",
+    "specialties": "特產",
     "companions": "最適合{skill}的夥伴",
     "encounters": "邂逅星嶼",
     "encountersLead": "旅行途中可能遇見友鄰的小型星嶼。",
@@ -2630,7 +2630,7 @@
     },
     "title": "穿搭盒子",
     "pageTitle": "穿搭盒子：以 3D 裝扮你的角色",
-    "lead": "用維基中的每一套服飾套組和每一件服裝以 3D 裝扮角色，擺個姿勢，然後儲存造型或分享成圖片。",
+    "lead": "用維基中的每一套服飾套裝和每一件服裝以 3D 裝扮角色，擺個姿勢，然後儲存造型或分享成圖片。",
     "stageLabel": "穿著所選服裝的角色",
     "none": "無",
     "takeOff": "脫下{name}",
@@ -2668,11 +2668,11 @@
       "hairstyle": "髮型"
     },
     "search": {
-      "label": "搜尋套組和服裝",
+      "label": "搜尋套裝和服裝",
       "placeholder": "搜尋所有服裝",
       "results": "{count, plural, =0 {沒有符合的結果} other {# 個結果}}",
       "clear": "清除搜尋",
-      "sets": "服飾套組",
+      "sets": "服飾套裝",
       "none": "沒有符合「{query}」的服裝。"
     },
     "sort": {
@@ -2689,11 +2689,11 @@
       "open": "詳情",
       "openFor": "{name}的詳情",
       "title": "詳情",
-      "setPage": "開啟套組的維基頁面",
+      "setPage": "開啟套裝的維基頁面",
       "idLine": "{slot} · {id}",
       "replaces": "取代：{slots}",
       "showOff": "展示一下",
-      "pieces": "此套組的服裝",
+      "pieces": "此套裝的服裝",
       "close": "關閉",
       "whereTitle": "取得方式",
       "takeOff": "脫下",
@@ -2744,8 +2744,8 @@
       "auto": "自動",
       "hd": "高畫質",
       "lite": "精簡",
-      "setFeatures": "試穿套組時",
-      "setFeaturesSet": "使用套組的髮型和眼睛",
+      "setFeatures": "試穿套裝時",
+      "setFeaturesSet": "使用套裝的髮型和眼睛",
       "setFeaturesMine": "保留我的"
     },
     "loading": "正在開啟My Look…",
@@ -2824,12 +2824,12 @@
     },
     "seo": {
       "heading": "以 3D 裝扮你的 Petit Planet 角色",
-      "intro": "My Look收錄了維基中的 {pieces} 件服裝和 {sets} 套服飾套組。一鍵試穿整套，或一件件混搭；更換髮型、眼睛和膚色，再挑一個姿勢。喜歡的造型可以儲存在這台裝置上，也可以分享一張圖片卡片，附上能開啟同一造型的連結。",
+      "intro": "My Look收錄了維基中的 {pieces} 件服裝和 {sets} 套服飾套裝。一鍵試穿整套，或一件件混搭；更換髮型、眼睛和膚色，再挑一個姿勢。喜歡的造型可以儲存在這台裝置上，也可以分享一張圖片卡片，附上能開啟同一造型的連結。",
       "clothingLink": "瀏覽所有服裝",
-      "setsLink": "瀏覽所有服飾套組",
+      "setsLink": "瀏覽所有服飾套裝",
       "faqHeading": "常見問題",
       "q1": "可以把這套穿搭用在我自己的角色上嗎？",
-      "a1": "按下「設為我的角色」，造型就會保存在這個瀏覽器中。之後套組頁面和你的帳號頁面都會在這個角色身上展示服裝，而不是初始角色。",
+      "a1": "按下「設為我的角色」，造型就會保存在這個瀏覽器中。之後套裝頁面和你的帳號頁面都會在這個角色身上展示服裝，而不是初始角色。",
       "q2": "為什麼我的上身或下身服裝不見了？",
       "a2": "有些服裝會佔用不只一個部位。連身裝會同時取代上身和下身，所以穿上它就會脫下另外兩件；重新穿上上身時，如果工作室還記得之前的下身，也會一起穿回來。",
       "q3": "要怎麼分享造型？",
@@ -2841,14 +2841,14 @@
       "passport": "回到你的護照照片",
       "profile": "回到你的小街角個人頁",
       "post": "回到你的服裝貼文",
-      "set": "回到服裝套組",
+      "set": "回到服飾套裝",
       "clothing": "回到服裝頁面",
       "call": "回到星海喚舟頁面",
       "creator": "回到你的公開頁面"
     },
     "categories": {
       "label": "換裝類別",
-      "sets": "服裝套組",
+      "sets": "服飾套裝",
       "dress": "連身服",
       "top": "上衣",
       "bottom": "下身",
@@ -4293,7 +4293,7 @@
     "anyChef": "不限廚師等級",
     "chefLevel": "廚師等級 {level}",
     "chefNote": "沒有廚師等級紀錄的料理會保留在列表中。",
-    "gradeNote": "物品會計入它所屬的每個類別，所以手上的蘋果可以滿足「水果」欄位。「精選」和「星輝」欄位只接受標明該品質的物品，品質未知的物品不會填入。",
+    "gradeNote": "物品會計入它所屬的每個類別，所以手上的蘋果可以滿足「水果」欄位。「珍稀」和「特等」欄位只接受標明該品質的物品，品質未知的物品不會填入。",
     "chefFrom": "廚師等級 {level} 起",
     "strength": "體力 {amount}",
     "sells": "售價 {amount} {currency}",
@@ -4374,8 +4374,8 @@
       "noneAmount": "有配方會用到你選的素材，但數量還不夠。請提高數量或加入更多，看看能做什麼。"
     },
     "added": "已加入 {name}",
-    "gradeRare": "精選",
-    "gradeStellar": "星輝",
+    "gradeRare": "珍稀",
+    "gradeStellar": "特等",
     "needsGrade": "需要：{name}（{grade}）。你的{held}不是{grade}。",
     "gradeHigher": "你的{held}（{grade}）填入了{slot}欄位。更高品質的食材可能改變烹飪出的菜餚。"
   },

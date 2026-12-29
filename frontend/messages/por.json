@@ -4293,7 +4293,7 @@
     "anyChef": "Qualquer Nível de culinária",
     "chefLevel": "Nível de culinária {level}",
     "chefNote": "Pratos sem Nível de culinária registrado continuam na lista.",
-    "gradeNote": "Um item conta para cada grupo a que pertence, então uma Maçã que você tem preenche um espaço de Fruta. Espaços Raro e Estelar só aceitam itens listados com essa qualidade; um item de qualidade desconhecida nunca os preenche.",
+    "gradeNote": "Um item conta para cada grupo a que pertence, então uma Maçã que você tem preenche um espaço de Fruta. Espaços Raro e Especial só aceitam itens listados com essa qualidade; um item de qualidade desconhecida nunca os preenche.",
     "chefFrom": "A partir do Nível de culinária {level}",
     "strength": "Força {amount}",
     "sells": "É vendido por {amount} {currency}",
@@ -4375,7 +4375,7 @@
     },
     "added": "{name} adicionado",
     "gradeRare": "Raro",
-    "gradeStellar": "Estelar",
+    "gradeStellar": "Especial",
     "needsGrade": "Precisa de: {name} ({grade}). Seu {held} não é {grade}.",
     "gradeHigher": "Seu {held} ({grade}) preenche o espaço {slot}. Um ingrediente de qualidade maior pode mudar o prato que você cozinha."
   },

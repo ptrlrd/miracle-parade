@@ -2610,7 +2610,7 @@
       "colorNearest": "가장 가까운 색",
       "colorUnknown": "색을 쓸 수 없음",
       "skinTone": "피부색",
-      "outfitSet": "코디 세트: {name}",
+      "outfitSet": "의상 세트: {name}",
       "pickByHand": "위키에서 찾지 못함: {name}. 직접 고르세요.",
       "unmatched": "인식하지 못함: {names}.",
       "keeps": "스캔하지 않은 부분은 그대로 유지됩니다.",
@@ -4293,7 +4293,7 @@
     "anyChef": "모든 요리 레벨",
     "chefLevel": "요리 레벨 {level}",
     "chefNote": "요리 레벨 기록이 없는 요리는 목록에 그대로 남습니다.",
-    "gradeNote": "아이템은 속한 모든 그룹으로 계산됩니다. 그래서 가진 사과는 과일 칸을 채웁니다. 희귀·스텔라 칸은 해당 품질로 기록된 아이템만 받으며, 품질을 알 수 없는 아이템은 채우지 못합니다.",
+    "gradeNote": "아이템은 속한 모든 그룹으로 계산됩니다. 그래서 가진 사과는 과일 칸을 채웁니다. 유니크·스페셜 칸은 해당 품질로 기록된 아이템만 받으며, 품질을 알 수 없는 아이템은 채우지 못합니다.",
     "chefFrom": "요리 레벨 {level}부터",
     "strength": "스태미나 {amount}",
     "sells": "판매가 {amount} {currency}",
@@ -4374,8 +4374,8 @@
       "noneAmount": "고른 재료를 쓰는 레시피는 있지만 아직 수량이 부족해요. 수량을 늘리거나 더 추가하면 만들 수 있는 것이 보여요."
     },
     "added": "{name} 추가됨",
-    "gradeRare": "희귀",
-    "gradeStellar": "스텔라",
+    "gradeRare": "유니크",
+    "gradeStellar": "스페셜",
     "needsGrade": "필요: {name} ({grade}). 가진 {held}은(는) {grade}이(가) 아닙니다.",
     "gradeHigher": "가진 {held}({grade})이(가) {slot} 칸을 채웁니다. 더 높은 품질의 식재료는 만들어지는 요리를 바꿀 수 있습니다."
   },

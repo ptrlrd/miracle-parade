@@ -1102,7 +1102,7 @@
       "birthday": "生日",
       "birthdayMonth": "生日月份",
       "loved": "喜爱",
-      "liked": "喜欢",
+      "liked": "好感",
       "disliked": "反感",
       "unlock": "解锁方式",
       "type": "类型",
@@ -2081,7 +2081,7 @@
       },
       "gifts": {
         "title": "礼物查询",
-        "body": "每位友邻喜爱、喜欢和反感的东西。"
+        "body": "每位友邻喜爱、有好感和反感的东西。"
       },
       "calendar": {
         "title": "活动中心",
@@ -2400,8 +2400,8 @@
     "pickNeighbor": "友邻",
     "openPage": "打开{name}的页面",
     "loved": "喜爱",
-    "liked": "喜欢",
-    "alsoLikes": "也喜欢",
+    "liked": "好感",
+    "alsoLikes": "也有好感",
     "dislikes": "反感",
     "lovedBy": "喜爱它的友邻",
     "likedBy": "喜欢它的友邻",
@@ -4293,7 +4293,7 @@
     "anyChef": "不限厨师等级",
     "chefLevel": "厨师等级 {level}",
     "chefNote": "没有厨师等级记录的菜肴会保留在列表中。",
-    "gradeNote": "物品会计入它所属的每个类别，所以手里的苹果可以满足“水果”栏位。“精选”和“星辉”栏位只接受标明该品质的物品，品质未知的物品不会填入。",
+    "gradeNote": "物品会计入它所属的每个类别，所以手里的苹果可以满足“水果”栏位。“珍稀”和“特等”栏位只接受标明该品质的物品，品质未知的物品不会填入。",
     "chefFrom": "厨师等级 {level} 起",
     "strength": "力气 {amount}",
     "sells": "售价 {amount} {currency}",
@@ -4374,8 +4374,8 @@
       "noneAmount": "有配方会用到你选的材料，但数量还不够。请提高数量或添加更多，看看能做什么。"
     },
     "added": "已添加{name}",
-    "gradeRare": "精选",
-    "gradeStellar": "星辉",
+    "gradeRare": "珍稀",
+    "gradeStellar": "特等",
     "needsGrade": "需要：{name}（{grade}）。你的{held}不是{grade}。",
     "gradeHigher": "你的{held}（{grade}）填入了{slot}栏位。更高品质的食材可能改变烹饪出的菜肴。"
   },

@@ -4293,7 +4293,7 @@
     "anyChef": "Herhangi bir Aşçı Seviyesi",
     "chefLevel": "Aşçı Seviyesi {level}",
     "chefNote": "Kayıtlı Aşçı Seviyesi olmayan yemekler listede kalır.",
-    "gradeNote": "Bir eşya ait olduğu her grup için sayılır; elindeki Elma, Meyve yuvasını doldurur. Nadir ve Yıldız yuvaları yalnızca o kalitede kayıtlı eşyaları kabul eder; kalitesi bilinmeyen eşya bu yuvaları asla doldurmaz.",
+    "gradeNote": "Bir eşya ait olduğu her grup için sayılır; elindeki Elma, Meyve yuvasını doldurur. Nadir ve Olağanüstü yuvaları yalnızca o kalitede kayıtlı eşyaları kabul eder; kalitesi bilinmeyen eşya bu yuvaları asla doldurmaz.",
     "chefFrom": "Aşçı Seviyesi {level} ve üzeri",
     "strength": "Güç {amount}",
     "sells": "Satış fiyatı: {amount} {currency}",
@@ -4375,7 +4375,7 @@
     },
     "added": "{name} eklendi",
     "gradeRare": "Nadir",
-    "gradeStellar": "Yıldız",
+    "gradeStellar": "Olağanüstü",
     "needsGrade": "Gerekli: {name} ({grade}). Elindeki {held} {grade} değil.",
     "gradeHigher": "Elindeki {held} ({grade}), {slot} yuvasını dolduruyor. Daha yüksek kaliteli bir malzeme pişirdiğin yemeği değiştirebilir."
   },
