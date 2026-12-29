@@ -6,6 +6,7 @@ import { DailyTracker } from "@/app/components/daily/DailyTracker";
 import { DailyTrackerWithEvents } from "@/app/components/daily/DailyTrackerWithEvents";
 import { StarDashLadder } from "@/app/components/daily/StarDashLadder";
 import { pageMetadata } from "@/lib/seo";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import { PageData } from "@/app/components/server/PageData";
 import { SharePage } from "@/app/components/share/SharePage";
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
@@ -37,12 +38,12 @@ async function DailiesPage() {
         <Suspense fallback={<DailyTracker />}>
           <DailyTrackerWithEvents />
         </Suspense>
-        <Suspense fallback={null}>
+        <ContentBoundary fallback={null}>
           <DailyFootprints />
-        </Suspense>
-        <Suspense fallback={null}>
+        </ContentBoundary>
+        <ContentBoundary fallback={null}>
           <StarDashLadder />
-        </Suspense>
+        </ContentBoundary>
       </PageBody>
     </>
   );

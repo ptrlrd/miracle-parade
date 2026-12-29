@@ -1,4 +1,5 @@
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -391,8 +392,8 @@ async function Detail({ params }: Props) {
 
 export default function BlueprintPage(props: Props) {
   return (
-    <Suspense fallback={<DetailSkeleton />}>
+    <ContentBoundary fallback={<DetailSkeleton />}>
       <Detail {...props} />
-    </Suspense>
+    </ContentBoundary>
   );
 }

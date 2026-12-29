@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -184,8 +184,8 @@ async function Creator({ params }: Props) {
 
 export default function CreatorPage(props: Props) {
   return (
-    <Suspense fallback={<div aria-hidden className="min-h-svh motion-safe:animate-pulse" />}>
+    <ContentBoundary fallback={<div aria-hidden className="min-h-svh motion-safe:animate-pulse" />}>
       <Creator {...props} />
-    </Suspense>
+    </ContentBoundary>
   );
 }

@@ -1,5 +1,5 @@
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
-import { Suspense } from "react";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -286,8 +286,8 @@ async function Item({ params }: Props) {
 
 export default function NewsItemPage(props: Props) {
   return (
-    <Suspense fallback={<div className="min-h-svh motion-safe:animate-pulse" aria-hidden />}>
+    <ContentBoundary fallback={<div className="min-h-svh motion-safe:animate-pulse" aria-hidden />}>
       <Item {...props} />
-    </Suspense>
+    </ContentBoundary>
   );
 }
