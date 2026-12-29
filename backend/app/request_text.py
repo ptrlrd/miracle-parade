@@ -14,6 +14,14 @@ _RAW_BYTES = re.compile(rb"[\x80-\xff]")
 
 NUL_ESCAPE = re.compile(r"(?<!\\)(?:\\\\)*\\u0000")
 NUL_REFUSAL = "The request body holds a null character (U+0000)."
+LONE_SURROGATE = re.compile(
+    r"\\u[dD][89abAB][0-9a-fA-F]{2}\\u[dD][c-fC-F][0-9a-fA-F]{2}"
+    r"|(?P<lone>\\u[dD][89a-fA-F][0-9a-fA-F]{2}|[\ud800-\udfff])"
+    r"|\\.",
+    re.DOTALL,
+)
+SURROGATE_REFUSAL = "The request body holds half of a character (an unpaired surrogate)."
+REFUSED_MARKS = (b"\x00", b"\\u0000", b"\\ud", b"\\uD", b"\xed")
 
 
 def _percent_encoded(query: bytes) -> bytes:
@@ -37,17 +45,23 @@ def _reads_as_json(scope: Scope) -> bool:
     return not kind or kind == "application/json" or kind.endswith("+json")
 
 
-def _holds_nul(body: bytes) -> bool:
-    if b"\\u0000" not in body and b"\x00" not in body:
-        return False
+def _holds_lone_surrogate(text: str) -> bool:
+    return any(found["lone"] for found in LONE_SURROGATE.finditer(text))
+
+
+def _body_refusal(body: bytes) -> str | None:
+    if not any(mark in body for mark in REFUSED_MARKS):
+        return None
     try:
         text = body.decode(json.detect_encoding(body), "surrogatepass")
     except ValueError:
-        return False
-    return NUL_ESCAPE.search(text) is not None
+        return None
+    if NUL_ESCAPE.search(text) is not None:
+        return NUL_REFUSAL
+    return SURROGATE_REFUSAL if _holds_lone_surrogate(text) else None
 
 
-def _without_nul(receive: Receive) -> Receive:
+def _readable_json(receive: Receive) -> Receive:
     body = bytearray()
 
     async def checked() -> Message:
@@ -55,10 +69,10 @@ def _without_nul(receive: Receive) -> Receive:
         if message["type"] == "http.request":
             body.extend(message.get("body", b""))
             if not message.get("more_body", False):
-                refused = _holds_nul(bytes(body))
+                refusal = _body_refusal(bytes(body))
                 body.clear()
-                if refused:
-                    raise HTTPException(400, NUL_REFUSAL)
+                if refusal:
+                    raise HTTPException(400, refusal)
         return message
 
     return checked
@@ -73,5 +87,5 @@ class ReadableRequests:
             await self.app(scope, receive, send)
             return
         scope["query_string"] = _percent_encoded(scope["query_string"])
-        read = _without_nul(receive) if _reads_as_json(scope) else receive
+        read = _readable_json(receive) if _reads_as_json(scope) else receive
         await (_refusal(scope) or self.app)(scope, read, send)

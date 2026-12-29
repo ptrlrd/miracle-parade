@@ -9,7 +9,7 @@ from app.config import get_settings
 from app.services import studio_look, uid_import
 from app.services.editing import SCOPE_PROFILE
 from app.services.importer import import_data
-from tests.test_market import grown, row, section, sold, species
+from tests.test_market import PUMPKIN_ICON, grown, row, section, sold, species
 
 BASE = "/api/editor/uid-import"
 UID = "700123456"
@@ -38,6 +38,7 @@ def player(**info):
                 {"crop_tag": "Tomato-chs", "price_multiplier": 130},
                 {"crop_tag": "Wheat-chs", "price_multiplier": 1},
                 {"crop_tag": "Mystery-chs", "price_multiplier": 80},
+                {"crop_tag": "Secret Berry-chs", "price_multiplier": 80},
             ]
         },
         "stall_info": {
@@ -59,6 +60,7 @@ def market(db):
             "format": 1,
             "entities": [
                 grown("crop.tomato", "Tomato"),
+                grown("crop.secret-berry", "Secret Berry", visibility="held"),
                 grown("clothing.90001", "Hat"),
                 grown("clothing.90002", "Shirt", visibility="held"),
                 grown("clothing.90003", "Bangs"),
@@ -74,7 +76,8 @@ def market(db):
                             "crops",
                             [
                                 species("tomato", "Tomato", 12, 48, "crop.tomato"),
-                                species("wheat", "Wheat", 6, 24),
+                                species("wheat", "Wheat", 6, 24, icon=PUMPKIN_ICON),
+                                species("berry", "Secret Berry", 10, 40, "crop.secret-berry"),
                             ],
                         )
                     ],
@@ -152,7 +155,7 @@ def test_a_player_is_mapped_to_site_shapes(login, market, monkeypatch):
                 {"id": "furniture.30220", "price": None},
             ],
         },
-        "dropped": {"pieces": 2, "neighbors": 1, "crops": 1, "shop": 1},
+        "dropped": {"pieces": 2, "neighbors": 1, "crops": 2, "shop": 1},
     }
     sent = upstream.calls[0]
     assert sent["url"] == f"{get_settings().uid_import_url}{UID}"

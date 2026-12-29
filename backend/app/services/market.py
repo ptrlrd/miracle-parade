@@ -31,7 +31,7 @@ from app.models import (
 )
 from app.security import new_device_key, sha256
 from app.seller_budget import SellerBudget
-from app.serialize import only_locales, public_condition
+from app.serialize import only_locales, public_condition, public_keys_among
 from app.services import activities, datatables, glenns_goods, market_feed, uploads
 from app.services.board_cache import BoardCache
 from app.services.editing import (
@@ -363,8 +363,32 @@ def market_data(session: Session) -> MarketData:
     return current
 
 
+def _groups_without_held(period: Period, crops: dict[str, Crop]) -> tuple[tuple[str, ...], ...]:
+    named = (tuple(key for key in group if key in crops) for group in period.groups)
+    return tuple(dict.fromkeys(group for group in named if group))
+
+
+def public_market(session: Session) -> MarketData:
+    data = market_data(session)
+    linked = {crop.entity for crop in data.crops.values() if crop.entity}
+    released = public_keys_among(session, linked.union(data.shop))
+    crops = {
+        key: crop
+        for key, crop in data.crops.items()
+        if (crop.entity in released if crop.entity else crop.icon is not None)
+    }
+    return replace(
+        data,
+        crops=crops,
+        shop={key: price for key, price in data.shop.items() if key in released},
+        periods=tuple(
+            replace(period, groups=_groups_without_held(period, crops)) for period in data.periods
+        ),
+    )
+
+
 def shop_pool(session: Session) -> dict[str, int | None]:
-    return market_data(session).shop
+    return public_market(session).shop
 
 
 def wanted_groups(data: MarketData, server: str, now: datetime | None = None) -> list[list[str]]:
@@ -421,15 +445,12 @@ def _shop_payload(data: MarketData, key: str, price: int | None) -> dict[str, An
 
 
 def catalog(session: Session) -> dict[str, Any]:
-    data = market_data(session)
-    sold = _public_entities(session, set(data.shop))
+    data = public_market(session)
     crops = list(data.crops.values())
     entities = _crop_entities(session, crops)
     return {
         "crops": [_crop_payload(entities, crop) for crop in crops],
-        "shop": [
-            _shop_payload(data, key, price) for key, price in data.shop.items() if key in sold
-        ],
+        "shop": [_shop_payload(data, key, price) for key, price in data.shop.items()],
         "limits": {"crops": MAX_CROPS, "shop": MAX_SHOP_ITEMS, "hours": LISTING_HOURS},
         "servers": {
             server: {
@@ -443,18 +464,21 @@ def catalog(session: Session) -> dict[str, Any]:
     }
 
 
-def _checked_crops(session: Session, crops: list[tuple[str, int]]) -> list[dict[str, Any]]:
+def _printable(key: str) -> str:
+    return key.encode("utf-8", "replace").decode()
+
+
+def _checked_crops(data: MarketData, crops: list[tuple[str, int]]) -> list[dict[str, Any]]:
     if len(crops) > MAX_CROPS:
         raise Invalid(f"A listing can have up to {MAX_CROPS} crop prices.")
     keys = [key for key, _price in crops]
     if len(set(keys)) != len(keys):
         raise Invalid("Each crop can be listed once.")
-    known = market_data(session).crops
     checked = []
     for key, price in crops:
-        crop = known.get(key)
+        crop = data.crops.get(key)
         if crop is None:
-            raise Invalid(f"'{key}' is not a crop the Greenmarket buys.")
+            raise Invalid(f"'{_printable(key)}' is not a crop the Greenmarket buys.")
         if not crop.low <= price <= crop.high:
             raise Invalid(
                 f"The Greenmarket pays {crop.low} to {crop.high} for {crop.name['eng']}, "
@@ -468,22 +492,23 @@ def shop_price_ceiling(catalog_price: int | None) -> int:
     return catalog_price * SHOP_PRICE_FACTOR if catalog_price else SHOP_PRICE_MAX
 
 
-def _checked_shop(session: Session, shop: list[tuple[str, int | None]]) -> list[Any]:
+def _checked_shop(
+    session: Session, data: MarketData, shop: list[tuple[str, int | None]]
+) -> list[Any]:
     if len(shop) > MAX_SHOP_ITEMS:
         raise Invalid(f"A listing can have up to {MAX_SHOP_ITEMS} shop items.")
     keys = [key for key, _price in shop]
     if len(set(keys)) != len(keys):
         raise Invalid("Each shop item can be listed once.")
-    pool = shop_pool(session)
-    sold = _public_entities(session, {key for key in keys if key in pool})
+    sold = _public_entities(session, {key for key in keys if key in data.shop})
     checked: list[Any] = []
     for key, price in shop:
         if key not in sold:
-            raise Invalid(f"'{key}' is not in the daily stock of Glenn's Goods.")
+            raise Invalid(f"'{_printable(key)}' is not in the daily stock of Glenn's Goods.")
         if price is None:
             checked.append(key)
             continue
-        ceiling = shop_price_ceiling(pool[key])
+        ceiling = shop_price_ceiling(data.shop[key])
         if not 1 <= price <= ceiling:
             name = (sold[key].name or {}).get("eng") or key
             raise Invalid(f"The price for {name} must be between 1 and {ceiling}, not {price}.")
@@ -535,15 +560,16 @@ def check_listing(
 ) -> CheckedListing:
     if server not in SERVERS:
         raise Invalid("Pick a server.")
+    data = public_market(session)
     checked = CheckedListing(
         star_code=clean_star_code(star_code, server, stored_star_code),
         server=server,
         name=clean_text(name, NAME_MAX, "name"),
-        crops=_checked_crops(session, crops),
-        shop=_checked_shop(session, shop),
+        crops=_checked_crops(data, crops),
+        shop=_checked_shop(session, data, shop),
     )
     if not prices_from_scan:
-        _require_wanted(market_data(session), server, checked.crops)
+        _require_wanted(data, server, checked.crops)
     if not checked.crops and not checked.shop:
         raise Invalid("Add at least one crop price or shop item.")
     return checked
@@ -644,7 +670,7 @@ def _crop_finder(known: dict[str, Crop]) -> Callable[[int, str], Crop | None]:
 def scanned_crops(
     session: Session, found: tuple[glenns_goods.ScannedCrop, ...]
 ) -> list[dict[str, Any]]:
-    crop_of = _crop_finder(market_data(session).crops)
+    crop_of = _crop_finder(public_market(session).crops)
     priced: dict[str, int] = {}
     for scanned in found:
         crop = crop_of(scanned.number, scanned.name)
@@ -693,7 +719,7 @@ def stored_prices(
 ) -> dict[str, int]:
     if listing is None or listing.star_code != star_code.strip().upper():
         return {}
-    current = _current_crops(listing, market_data(session).crops, datetime.now(UTC))
+    current = _current_crops(listing, public_market(session).crops, datetime.now(UTC))
     return {crop["id"]: crop["price"] for crop in current}
 
 
@@ -908,6 +934,14 @@ def _current_crops(
     return _fresh_crops(listing.crops, listing.server, listing.saved_at, known, now)
 
 
+def _current_stock(
+    listing: MarketListing, data: MarketData, now: datetime
+) -> list[tuple[str, int | None]]:
+    if not _shop_is_current(listing, now):
+        return []
+    return [(key, price) for key, price in _stock(listing) if key in data.shop]
+
+
 def _scan_payload(listing: MarketListing, now: datetime) -> dict[str, Any] | None:
     scanned, crops_until, stock_until = (
         listing.scanned_at,
@@ -939,7 +973,7 @@ def checked_passport_prices(
 ) -> dict[str, Any] | None:
     if server not in SERVERS:
         raise Invalid("Pick a server.")
-    checked = _checked_crops(session, crops)
+    checked = _checked_crops(public_market(session), crops)
     if not checked:
         return None
     return {"server": server, "crops": checked, "savedAt": _stamp(datetime.now(UTC))}
@@ -966,21 +1000,21 @@ def passport_prices_now(
 def passport_prices_state(
     session: Session, prices: dict[str, Any] | None, now: datetime | None = None
 ) -> dict[str, Any]:
-    shown = passport_prices_now(prices, market_data(session).crops, now or datetime.now(UTC))
+    shown = passport_prices_now(prices, public_market(session).crops, now or datetime.now(UTC))
     return {"server": (prices or {}).get("server") if shown else None, "crops": shown}
 
 
 def listing_payload(
-    listing: MarketListing, known: dict[str, Crop], now: datetime | None = None
+    listing: MarketListing, data: MarketData, now: datetime | None = None
 ) -> dict[str, Any]:
     now = now or datetime.now(UTC)
-    stock = _stock(listing) if _shop_is_current(listing, now) else []
+    stock = _current_stock(listing, data, now)
     return {
         "id": str(listing.id),
         "starCode": listing.star_code,
         "name": listing.name,
         "server": listing.server,
-        "crops": _current_crops(listing, known, now),
+        "crops": _current_crops(listing, data.crops, now),
         "shop": [key for key, _price in stock],
         "shopPrices": {key: price for key, price in stock if price is not None},
         "savedAt": _stamp(listing.saved_at),
@@ -1331,8 +1365,8 @@ def _listing_card(
     now: datetime,
     prices: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    data = market_data(session)
-    payload = listing_payload(listing, data.crops, now)
+    data = public_market(session)
+    payload = listing_payload(listing, data, now)
     priced = payload["crops"]
     newer = _saved_moment(prices)
     if (
@@ -1388,7 +1422,7 @@ def _profile_payload(
     now: datetime,
     prices: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    data = market_data(session)
+    data = public_market(session)
     priced = passport_prices_now(prices, data.crops, now)
     if priced and prices:
         server = prices["server"]
@@ -1484,7 +1518,7 @@ def passport_card_payload(session: Session, token: str) -> dict[str, Any]:
 
 def own_payload(session: Session, listing: MarketListing) -> dict[str, Any]:
     now = datetime.now(UTC)
-    payload = listing_payload(listing, market_data(session).crops, now)
+    payload = listing_payload(listing, public_market(session), now)
     owner, _ = _listing_subject(session, listing)
     return {
         **payload,
@@ -1529,10 +1563,10 @@ def list_listings(
     query = _live(session, server, now)
     if since is not None:
         query = query.where(MarketListing.saved_at > since)
-    known = market_data(session).crops
+    data = public_market(session)
     listings = []
     for listing in session.scalars(query.limit(SCAN_LIMIT)):
-        payload = listing_payload(listing, known, now)
+        payload = listing_payload(listing, data, now)
         if entity is None or _mentions(payload, entity):
             listings.append(payload)
         if len(listings) >= limit:
@@ -1598,7 +1632,7 @@ def _own_buyers(
 
 
 def _own_sellers(
-    planets: dict[str, list[MarketListing]], server: str, now: datetime
+    planets: dict[str, list[MarketListing]], server: str, data: MarketData, now: datetime
 ) -> dict[str, list[dict[str, Any]]]:
     until = _stamp(next_turn(server, RESET_LOCAL_HOURS, now))
     sellers: dict[str, list[dict[str, Any]]] = {}
@@ -1612,7 +1646,7 @@ def _own_sellers(
             "savedAt": _stamp(_shop_saved_at(stocked)),
             "until": until,
         }
-        for key, price in _stock(stocked):
+        for key, price in _current_stock(stocked, data, now):
             sellers.setdefault(key, []).append({**offer, "price": price})
     return sellers
 
@@ -1802,12 +1836,8 @@ def _board_shop(
         if str(item.number) in keys
     }
     known = feed.planets.read_after
-    listed = [key for key in {**own, **stocked} if key in data.shop]
-    released = set(
-        session.scalars(select(Entity.key).where(Entity.key.in_(listed), public_condition()))
-    )
     rows = []
-    for key in released:
+    for key in {**own, **stocked}:
         offers, item = _cheapest_first(own.get(key, [])), stocked.get(key)
         prices = [offer["price"] for offer in offers if offer["price"] is not None]
         planets = len(offers)
@@ -1838,10 +1868,11 @@ def _board_shop(
 
 def board(session: Session, server: str, shop_limit: int = SHOP_LIMIT) -> dict[str, Any]:
     now = datetime.now(UTC)
-    data = market_data(session)
+    data = public_market(session)
     feed = market_feed.read(session, server)
     planets = _listings_by_planet(session, server, now)
-    buyers, sellers = _own_buyers(planets, server, data, now), _own_sellers(planets, server, now)
+    buyers = _own_buyers(planets, server, data, now)
+    sellers = _own_sellers(planets, server, data, now)
     groups = wanted_groups(data, server, now)
     crops = _board_crops(
         session, server, data, {key for group in groups for key in group}, buyers, feed, now
@@ -1865,25 +1896,6 @@ def board(session: Session, server: str, shop_limit: int = SHOP_LIMIT) -> dict[s
         "shop": shop,
         "shopItems": shop_items,
         "partner": partner,
-    }
-
-
-def _named_crops(session: Session, data: MarketData) -> set[str]:
-    released = _crop_entities(session, list(data.crops.values()))
-    return {
-        key
-        for key, crop in data.crops.items()
-        if (crop.entity in released if crop.entity else crop.icon is not None)
-    }
-
-
-def public_board(session: Session, server: str, shop_limit: int = SHOP_LIMIT) -> dict[str, Any]:
-    shown = board(session, server, shop_limit)
-    named = _named_crops(session, market_data(session))
-    return {
-        **shown,
-        "wanted": [[key for key in group if key in named] for group in shown["wanted"]],
-        "crops": [crop for crop in shown["crops"] if crop["id"] in named],
     }
 
 
@@ -1924,7 +1936,6 @@ def board_answer(
     server: str,
     shop_limit: int,
     *,
-    public: bool,
     locales: tuple[str, ...] | None,
     known: frozenset[str],
 ) -> bytes:
@@ -1934,23 +1945,25 @@ def board_answer(
 
     def build() -> tuple[dict[str, Any], datetime]:
         until = _next_board_change(session, server, data, now)
-        shown = (public_board if public else board)(session, server, shop_limit)
+        shown = board(session, server, shop_limit)
         shown.pop("now")
         return only_locales(shown, locales, known) if locales else shown, until
 
-    body = _boards.body(server, (public, shop_limit, locales), version, now, build)
+    body = _boards.body(server, (shop_limit, locales), version, now, build)
     return b'{"now":"' + _stamp(now).encode() + b'",' + body[1:]
 
 
 def _shop_sellers(
     session: Session,
     server: str,
+    data: MarketData,
     item: str,
     feed: market_feed.Feed,
     now: datetime,
     budget: SellerBudget,
 ) -> tuple[list[dict[str, Any]], int, bool]:
-    own = _own_sellers(_listings_by_planet(session, server, now), server, now).get(item, [])
+    planets = _listings_by_planet(session, server, now)
+    own = _own_sellers(planets, server, data, now).get(item, [])
     number = item.split(".", 1)[-1]
     if not number.isdigit():
         return _cheapest_first(own), len(own), True
@@ -1992,13 +2005,11 @@ def offers(
     budget: SellerBudget,
 ) -> dict[str, Any]:
     now = datetime.now(UTC)
-    data = market_data(session)
+    data = public_market(session)
     feed = market_feed.read(session, server)
     page = slice(offset, offset + limit)
     complete = True
     if item in data.crops:
-        if item not in _named_crops(session, data):
-            raise NotFound("The market does not trade this.")
         own = _own_buyers(_listings_by_planet(session, server, now), server, data, now)
         _best, planets, shown = _ranked_buyers(
             data.crops[item],
@@ -2010,8 +2021,8 @@ def offers(
             page,
         )
         listed = planets
-    elif item in data.shop and _public_entities(session, {item}):
-        found, planets, complete = _shop_sellers(session, server, item, feed, now, budget)
+    elif item in data.shop:
+        found, planets, complete = _shop_sellers(session, server, data, item, feed, now, budget)
         listed, shown = len(found), found[page]
     else:
         raise NotFound("The market does not trade this.")
@@ -2074,7 +2085,7 @@ def _reportable(session: Session, listing_id: uuid.UUID) -> MarketListing:
 
 
 def _item_names(session: Session, listing: MarketListing) -> tuple[list[str], list[str]]:
-    data = market_data(session)
+    data = public_market(session)
     stock = _stock(listing)
     sold = _public_entities(session, {key for key, _price in stock})
     crops = [

@@ -159,7 +159,7 @@ def match_crop(phrase: str, candidates: list[market.Crop]) -> market.Crop | None
 def match_rows(
     session: Session, seen: list[tuple[str, str, int]], server: str | None
 ) -> list[dict[str, Any]]:
-    data = market.market_data(session)
+    data = market.public_market(session)
     everyone = list(data.crops.values())
     wanted_keys = (
         {key for group in market.wanted_groups(data, server) for key in group} if server else set()

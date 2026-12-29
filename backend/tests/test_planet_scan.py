@@ -254,6 +254,34 @@ def test_prices_are_held_in_the_range_and_a_missing_one_is_left_out(anon, db, st
     assert post(anon, token=token, crops=listing["crops"][:1], shop=[]).status_code == 422
 
 
+def test_a_scan_stores_and_shows_only_released_crops_and_items(anon, db, stocked, partner):
+    crops = ((1, "Tomato", 40), (2, "Secret Berry", 20))
+    partner.planets[CODE] = partner.planet(CODE, crops)
+    token = scan(anon)["token"]
+    stored = db.scalars(select(MarketListing)).one()
+    assert stored.crops == [{"id": "tomato", "price": 40}]
+    db.execute(
+        update(MarketListing).values(
+            crops=[*stored.crops, {"id": "berry", "price": 20}],
+            shop=["furniture.star-lamp", "furniture.hidden-throne"],
+            shop_saved_at=datetime.now(UTC),
+        )
+    )
+    db.commit()
+    shown = look(anon, token)["listing"]
+    assert shown["crops"] == [{"id": "tomato", "price": 40}]
+    assert shown["shop"] == ["furniture.star-lamp"]
+    kept = post(anon, token=token, crops=shown["crops"], shop=shown["shop"])
+    assert kept.status_code == 200 and kept.json()["listing"]["source"] == "scanned"
+
+
+def test_a_planet_that_buys_only_held_crops_is_not_listed(anon, db, stocked, partner):
+    partner.planets[CODE] = partner.planet(CODE, ((2, "Secret Berry", 20),))
+    failed = scan(anon)["scan"]
+    assert (failed["state"], failed["reason"]) == ("failed", "noPrices")
+    assert db.scalars(select(MarketListing)).all() == []
+
+
 def test_a_price_of_zero_is_the_lowest_one(anon, db, stocked, partner):
     partner.planets[CODE] = partner.planet(CODE, ((1, "Tomato", 0, -100), (2, "Wheat", 6)))
     token = scan(anon)["token"]

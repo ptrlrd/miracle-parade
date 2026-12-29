@@ -123,6 +123,21 @@ Kinds: `neighbor`, `critter`, `crop`, `forage`, `furniture`, `recipe`, `planetoi
 - **Ids and slugs**: an entry's `id` never changes; its `slug` follows its English name and can move. Store the `id`.
 - **Released content only**: an entry is served once it is public on the wiki.
 
+### Overlay routes
+
+The desktop overlay calls `/v1/overlay/...` with the token its player got by signing in on the site. An API key does not work there, and the token works nowhere else. On the Market the player is always the owner of that token, the rules are those of the Market page, and both share one allowance:
+
+| Route | Does |
+|---|---|
+| `GET /v1/overlay/market/mine` | The player's own listing and the state of their planet scan |
+| `POST /v1/overlay/market/mine` | Save the listing: `starCode`, `server`, `name`, `crops`, `shop` |
+| `POST /v1/overlay/market/mine/delete` | Remove the listing |
+| `GET /v1/overlay/market/catalog` | The released crops and items a listing may contain |
+| `GET /v1/overlay/market/planet-scan` | The scan under way: poll every three seconds |
+| `POST /v1/overlay/market/planet-scan` | Start a scan: `starCode`, `name`, `keep` |
+| `POST /v1/overlay/market/planet-scan/stop` | Stop the scan: send `{}` |
+| `POST /v1/overlay/market/planet-scan/keep` | Keep the planet listed, or stop that: `keep` |
+
 ### Response shape
 
 Text is an object keyed by locale. A fact that editors can correct carries where its value comes from:

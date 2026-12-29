@@ -230,14 +230,11 @@ def _wanted_locales(langs: str | None) -> tuple[str, ...] | None:
     return tuple(code for code in known if code in wanted)
 
 
-def _board(
-    db: Session, server: str, shop_limit: int, langs: str | None, *, public: bool
-) -> Response:
+def _board(db: Session, server: str, shop_limit: int, langs: str | None) -> Response:
     body = market.board_answer(
         db,
         server,
         shop_limit,
-        public=public,
         locales=_wanted_locales(langs),
         known=frozenset(get_settings().locale_list),
     )
@@ -246,8 +243,8 @@ def _board(
 
 @router.get(
     "/catalog",
-    description="What a listing may contain: every crop the Greenmarket buys with its price "
-    "range, and every item in the Glenn's Goods pools with its shop price.",
+    description="What a listing may contain: every released crop the Greenmarket buys with its "
+    "price range, and every released item in the Glenn's Goods pools with its shop price.",
 )
 def catalog(request: Request, db: Session = Depends(get_session)) -> dict[str, Any]:
     _limit_reads(request)
@@ -313,7 +310,7 @@ def public_board(
     langs: str | None = LANGS,
     db: Session = Depends(get_session),
 ) -> Response:
-    return _board(db, server, shop_limit, langs, public=True)
+    return _board(db, server, shop_limit, langs)
 
 
 @router.get(
@@ -330,7 +327,7 @@ def board(
     db: Session = Depends(get_session),
 ) -> Response:
     _limit_reads(request)
-    return _board(db, server, shop_limit, langs, public=False)
+    return _board(db, server, shop_limit, langs)
 
 
 def _offers(
