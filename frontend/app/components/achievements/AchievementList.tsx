@@ -26,7 +26,7 @@ export interface AchievementLabels {
 }
 
 const COLUMNS =
-  "md:grid-cols-[minmax(0,1fr)_17rem_7.5rem] xl:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,23rem)_8rem]";
+  "md:grid-cols-[minmax(0,1fr)_19.5rem_7.5rem] xl:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,23rem)_8rem]";
 
 const TAP_LINK = "link max-sm:-my-3 max-sm:inline-block max-sm:min-w-11 max-sm:py-3";
 
