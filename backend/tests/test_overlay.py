@@ -4,7 +4,9 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from sqlalchemy import select
 
+from app.deps import write_limiter
 from app.models import OverlayLink, OverlayToken, User
+from app.routes import overlay as overlay_routes
 from app.services import daily
 
 
@@ -268,6 +270,24 @@ def test_whoever_starts_a_port_link_cannot_get_the_token_without_the_grant(anon,
     victim.post(f"/api/auth/overlay/{link['linkId']}/approve", json={})
     for _ in range(3):
         assert "token" not in poll(anon, link).json()
+
+
+def test_made_up_link_ids_share_one_limit_per_address(anon, monkeypatch):
+    monkeypatch.setattr(overlay_routes, "POLLS_PER_MINUTE", 4)
+    link = start(anon)
+    held = write_limiter.size()
+
+    def ask(path, ip, link_id, **more):
+        body = {"linkId": link_id, "pollSecret": "x", **more}
+        return anon.post(f"/v1/overlay/{path}", json=body, headers={"X-Real-IP": ip}).status_code
+
+    flood = [ask("poll", "203.0.113.5", str(uuid.uuid4())) for _ in range(3)]
+    flood.append(ask("redeem", "203.0.113.5", str(uuid.uuid4()), grant="x"))
+    assert flood == [404] * 4
+    assert ask("poll", "203.0.113.5", str(uuid.uuid4())) == 429
+    assert ask("redeem", "203.0.113.5", str(uuid.uuid4()), grant="x") == 429
+    assert write_limiter.size() == held + 1
+    assert poll(anon, link).json() == {"status": "pending"}
 
 
 def test_port_links_reject_odd_ports(anon):
