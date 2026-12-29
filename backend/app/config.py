@@ -7,6 +7,10 @@ from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEV_SECRET = "dev-insecure-change-me"
+PUSH_HOSTS = (
+    "fcm.googleapis.com,jmt17.google.com,updates.push.services.mozilla.com,"
+    "*.push.apple.com,*.notify.windows.com"
+)
 GAME_LOCALES = "eng,chs,cht,fra,deu,spa,por,rus,jpn,kor,tha,vie,ind,tur,ita"
 EVERYBODY = frozenset({"*", "all"})
 LONGEST_GAP_SECONDS = 3600
@@ -98,6 +102,7 @@ class Settings(BaseSettings):
     sentry_dsn: str = ""
     vapid_public_key: str = ""
     vapid_private_key: str = ""
+    push_hosts: str = PUSH_HOSTS
     uploads_account_id: str = Field("", validation_alias="MPU_R2_ACCOUNT_ID")
     uploads_key_id: str = Field("", validation_alias="MPU_R2_ACCESS_KEY_ID")
     uploads_secret: str = Field("", validation_alias="MPU_R2_SECRET_ACCESS")
@@ -112,6 +117,10 @@ class Settings(BaseSettings):
     @property
     def locale_list(self) -> list[str]:
         return [x.strip() for x in self.locales.split(",") if x.strip()]
+
+    @property
+    def push_host_list(self) -> list[str]:
+        return [x.strip().lower() for x in self.push_hosts.split(",") if x.strip()]
 
     @property
     def trusted_proxy_list(self) -> list[str]:

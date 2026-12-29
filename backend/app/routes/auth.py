@@ -1,6 +1,6 @@
 import re
 from datetime import date
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse, Response
@@ -167,12 +167,23 @@ class PlayerIn(BaseModel):
         return value
 
 
+PushTopic = Literal["reset", "market"]
+
+
 class PushIn(BaseModel):
     endpoint: str = Field(min_length=10, max_length=1000, pattern=r"^https://")
     p256dh: str = Field(min_length=10, max_length=200)
     auth: str = Field(min_length=4, max_length=100)
     locale: str = Field("eng", max_length=8)
     reset_hour: int = Field(11, alias="resetHour")
+    topic: PushTopic = "reset"
+
+    @field_validator("endpoint")
+    @classmethod
+    def _a_browser_push_service(cls, value: str) -> str:
+        if not push.allowed_endpoint(value):
+            raise ValueError("Unknown push service.")
+        return value
 
     @field_validator("reset_hour")
     @classmethod
@@ -184,6 +195,7 @@ class PushIn(BaseModel):
 
 class PushOut(BaseModel):
     endpoint: str = Field(max_length=1000)
+    topic: PushTopic = "reset"
 
 
 PLANET_NAME_MAX = 40
@@ -551,21 +563,36 @@ def save_stars(db: Session, user: User, body: StarChangesIn) -> dict[str, dict[s
 MAX_DEVICES = 10
 
 
-@router.get("/auth/push")
+@router.get(
+    "/auth/push",
+    description="Whether notifications are set up, the public key for subscribing, and the "
+    "caller's devices: `endpoints` get the daily reset notice, `marketEndpoints` get market "
+    "alerts.",
+)
 def push_state(
     principal: Principal = Depends(require_principal), db: Session = Depends(get_session)
 ) -> dict[str, Any]:
-    endpoints = db.scalars(
-        select(PushSubscription.endpoint).where(PushSubscription.user_id == principal.user.id)
-    ).all()
+    devices = [
+        sub
+        for sub in db.scalars(
+            select(PushSubscription).where(PushSubscription.user_id == principal.user.id)
+        ).all()
+        if push.allowed_endpoint(sub.endpoint)
+    ]
     return {
         "available": push.enabled(),
         "publicKey": get_settings().vapid_public_key,
-        "endpoints": list(endpoints),
+        "endpoints": [sub.endpoint for sub in devices if sub.wants_reset],
+        "marketEndpoints": [sub.endpoint for sub in devices if sub.wants_market],
     }
 
 
-@router.post("/auth/push")
+@router.post(
+    "/auth/push",
+    description="Turns one notification topic on for a device, `reset` unless `topic` says "
+    "`market`, and leaves the other topic as it is. The endpoint must belong to a browser push "
+    "service.",
+)
 def push_subscribe(
     body: PushIn,
     request: Request,
@@ -580,29 +607,30 @@ def push_subscribe(
     mine = db.scalars(
         select(PushSubscription).where(PushSubscription.user_id == principal.user.id)
     ).all()
-    if existing is None and len(mine) >= MAX_DEVICES:
+    is_mine = existing is not None and existing.user_id == principal.user.id
+    if not is_mine and len(mine) >= MAX_DEVICES:
         raise HTTPException(409, "Too many devices. Turn notifications off on one first.")
     locale = body.locale if body.locale in get_settings().locale_list else "eng"
-    if existing is None:
-        db.add(
-            PushSubscription(
-                user_id=principal.user.id,
-                endpoint=body.endpoint,
-                p256dh=body.p256dh,
-                auth=body.auth,
-                locale=locale,
-                reset_hour=body.reset_hour,
-            )
-        )
+    sub = existing or PushSubscription(endpoint=body.endpoint)
+    if not is_mine:
+        sub.user_id = principal.user.id
+        sub.wants_reset = sub.wants_market = False
+    sub.p256dh, sub.auth, sub.locale = body.p256dh, body.auth, locale
+    if body.topic == "reset":
+        sub.wants_reset, sub.reset_hour = True, body.reset_hour
     else:
-        existing.user_id = principal.user.id
-        existing.p256dh, existing.auth, existing.locale = body.p256dh, body.auth, locale
-        existing.reset_hour = body.reset_hour
+        sub.wants_market = True
+    db.add(sub)
     db.commit()
     return {"subscribed": True}
 
 
-@router.post("/auth/push/remove")
+@router.post(
+    "/auth/push/remove",
+    description="Turns one notification topic off for a device, `reset` unless `topic` says "
+    "`market`. The device is forgotten when no topic is left, and `subscribed` tells whether "
+    "one is.",
+)
 def push_unsubscribe(
     body: PushOut,
     request: Request,
@@ -616,7 +644,14 @@ def push_unsubscribe(
             PushSubscription.user_id == principal.user.id,
         )
     )
-    if sub is not None:
+    if sub is None:
+        return {"subscribed": False}
+    if body.topic == "reset":
+        sub.wants_reset = False
+    else:
+        sub.wants_market = False
+    still_wanted = sub.wants_reset or sub.wants_market
+    if not still_wanted:
         db.delete(sub)
-        db.commit()
-    return {"subscribed": False}
+    db.commit()
+    return {"subscribed": still_wanted}

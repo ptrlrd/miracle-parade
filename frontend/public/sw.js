@@ -10,7 +10,7 @@ self.addEventListener("push", (event) => {
       body: data.body || "",
       icon: "https://cdn.miracleparade.com/icons/app-icon-192.png",
       badge: "https://cdn.miracleparade.com/icons/app-icon-192.png",
-      tag: "daily-reset",
+      tag: data.tag || "daily-reset",
       data: { url: data.url || "/" },
     }),
   );
