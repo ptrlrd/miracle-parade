@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Medal } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Hyphenated } from "@/app/components/ui/Hyphenated";
@@ -25,13 +26,22 @@ export interface AchievementLabels {
 }
 
 const COLUMNS =
-  "md:grid-cols-[minmax(0,9rem)_minmax(0,1fr)_minmax(0,17rem)_4.75rem] lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,24rem)_7rem]";
+  "md:grid-cols-[minmax(0,1fr)_17rem_7.5rem] xl:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,23rem)_8rem]";
 
 const TAP_LINK = "link max-sm:-my-3 max-sm:inline-block max-sm:min-w-11 max-sm:py-3";
 
+function Name({ children }: { children: string }) {
+  return children.split(/(?<=\/)/).map((part, at) => (
+    <Fragment key={at}>
+      {at > 0 && <wbr />}
+      <Hyphenated>{part}</Hyphenated>
+    </Fragment>
+  ));
+}
+
 function Points({ children, className }: { children: string; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 tabular-nums", className)}>
+    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap tabular-nums", className)}>
       <Medal aria-hidden className="size-[1em] flex-none" strokeWidth={2} />
       {children}
     </span>
@@ -39,9 +49,11 @@ function Points({ children, className }: { children: string; className?: string 
 }
 
 export function StepKey({ labels, className }: { labels: AchievementLabels; className?: string }) {
+  const t = useTranslations("achievements");
   return (
     <p aria-hidden className={cn("flex flex-wrap items-center gap-x-1.5 text-fine text-muted", className)}>
-      <span className="font-bold">{labels.count}</span>
+      <span className="font-bold">{t("tiers")}:</span>
+      <span>{labels.count}</span>
       <span>/</span>
       <Points>{labels.points}</Points>
     </p>
@@ -72,13 +84,17 @@ function Steps({ tiers }: { tiers: AchievementTier[] }) {
   );
 }
 
+function hasSteps({ tiers }: Pick<ShownAchievement, "tiers">): boolean {
+  return tiers.length > 1 || (tiers[0]?.count ?? 1) > 1;
+}
+
 export function AchievementList({
   achievements,
   labels,
   stacked = false,
 }: {
   achievements: ShownAchievement[];
-  labels?: AchievementLabels;
+  labels: AchievementLabels;
   stacked?: boolean;
 }) {
   const t = useTranslations("achievements");
@@ -86,7 +102,7 @@ export function AchievementList({
   const wide = !stacked;
   return (
     <div className={stacked ? "max-w-[35rem]" : undefined}>
-      {labels && wide && (
+      {wide && (
         <div
           aria-hidden
           className={cn(
@@ -95,39 +111,38 @@ export function AchievementList({
           )}
         >
           <span>{labels.name}</span>
-          <span>{labels.goal}</span>
+          <span className="hidden xl:block">{labels.goal}</span>
           <StepKey labels={labels} className="font-extrabold" />
           <span className="text-end">{t("totalPoints")}</span>
         </div>
       )}
+      {achievements.some(hasSteps) && <StepKey labels={labels} className={wide ? "md:hidden" : undefined} />}
       <ul>
         {achievements.map((achievement) => {
-          const [only] = achievement.tiers;
-          const strip = achievement.tiers.length > 1 || (only?.count ?? 1) > 1;
+          const strip = hasSteps(achievement);
           return (
             <li
               key={achievement.key}
               id={achievement.id}
               className={cn(
-                "grid scroll-mt-14 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 border-b border-line py-1.5 target:bg-note",
+                "grid scroll-mt-14 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 border-b border-line py-1.5 target:bg-note data-marked:bg-note",
                 wide && "md:items-center md:gap-x-4 md:py-2.5",
                 wide && COLUMNS,
               )}
             >
-              <p className="min-w-0 text-lead leading-snug font-bold text-pretty break-words">
+              <p className={cn("min-w-0 text-lead leading-snug font-bold text-pretty break-words [&:lang(ko)]:break-keep", wide && "md:col-start-1 md:row-start-1")}>
                 {achievement.nameHref ? (
                   <Link href={achievement.nameHref} className={TAP_LINK}>
-                    {achievement.name}
+                    <Name>{achievement.name}</Name>
                   </Link>
                 ) : (
-                  <Hyphenated>{achievement.name}</Hyphenated>
+                  <Name>{achievement.name}</Name>
                 )}
               </p>
-              <p className={cn("text-end text-small font-bold", wide && "md:order-last md:text-base")}>
-                <span className="sr-only">{t("totalPoints")} </span>
-                <Points>{format.number(achievement.points)}</Points>
+              <p className={cn("text-end text-small font-bold", wide && "md:col-start-3 md:row-start-1 md:row-end-3 xl:col-start-4 xl:row-end-2")}>
+                <Points>{t("pointsTotal", { points: format.number(achievement.points) })}</Points>
               </p>
-              <p className={cn("col-span-full flex min-w-0 items-center gap-1.5 text-small leading-5", wide && "md:col-span-1")}>
+              <p className={cn("col-span-full flex min-w-0 items-center gap-1.5 text-small leading-5", wide && "md:col-span-1 md:col-start-1 xl:col-start-2 xl:row-start-1")}>
                 {achievement.icon && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -148,12 +163,15 @@ export function AchievementList({
                   <span className="min-w-0">{achievement.goal}</span>
                 )}
               </p>
-              {strip ? (
-                <div className={cn("col-span-full mt-1", wide && "md:col-span-1 md:mt-0")}>
+              {strip && (
+                <div
+                  className={cn(
+                    "col-span-full mt-1",
+                    wide && "md:col-span-1 md:col-start-2 md:row-start-1 md:row-end-3 md:mt-0 xl:col-start-3 xl:row-end-2",
+                  )}
+                >
                   <Steps tiers={achievement.tiers} />
                 </div>
-              ) : (
-                wide && <span aria-hidden className="hidden md:block" />
               )}
             </li>
           );

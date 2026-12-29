@@ -5681,6 +5681,7 @@
     "sections": "Gruplar",
     "tiers": "Kademeler",
     "tierLine": "Kademe {tier}: {points} puan için {count}",
+    "pointsTotal": "{points} puan",
     "unavailable": "Başarım listesi şu anda kullanılamıyor. Birazdan tekrar dene.",
     "titlesTitle": "Unvanlar",
     "titlesLead": "Oyuncu unvanları ve oyunun her birinin nasıl kazanıldığını nasıl anlattığı. Bazı unvanlar Luca Ağacı gibi başka sayfalardaki ödüller de.",

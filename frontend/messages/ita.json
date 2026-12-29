@@ -5681,6 +5681,7 @@
     "sections": "Gruppi",
     "tiers": "Livelli",
     "tierLine": "Livello {tier}: {count} per {points} punti",
+    "pointsTotal": "{points} punti",
     "unavailable": "L'elenco degli obiettivi non è disponibile in questo momento. Riprova tra un momento.",
     "titlesTitle": "Titoli",
     "titlesLead": "I titoli dei giocatori e il modo in cui il gioco dice di ottenerli. Alcuni titoli sono anche ricompense in altre pagine, come l'Albero di Lua.",

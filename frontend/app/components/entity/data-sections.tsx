@@ -932,9 +932,17 @@ function TrafficQuestions({ mention, ctx }: { mention: DataMention; ctx: DataPar
 }
 
 function Achievements({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
+  const { columns } = mention.section;
+  const labels = {
+    name: label(columns, "name", ctx.locale),
+    goal: label(columns, "goal", ctx.locale),
+    count: label(columns, "count", ctx.locale),
+    points: label(columns, "points", ctx.locale),
+  };
   return (
     <AchievementList
       stacked
+      labels={labels}
       achievements={groupAchievements(mention, ctx.locale).map((achievement) => ({
         ...achievement,
         nameHref: `/achievements#${achievementAnchor(achievement.english)}`,

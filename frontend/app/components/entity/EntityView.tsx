@@ -68,6 +68,7 @@ const COOKING_TABLE = "cooking";
 import { inEnglish, localize } from "@/lib/localize";
 import { parseStarPrices, STAR_PRICES } from "@/lib/profit";
 import { DOUGH_ICON } from "@/lib/site";
+import { ACHIEVEMENTS_TABLE, groupAchievements } from "@/lib/achievements";
 import { getEntityMentions } from "@/lib/name-mentions";
 import { triviaHref, TRIVIA_HREF, TRIVIA_TABLE } from "@/lib/trivia";
 import { piecesBySource, setPage, setTotals } from "@/lib/sets";
@@ -4361,6 +4362,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
       if (isEntryTitle(key)) return t(`data.entryTitle.${key}`);
       const only = parts.length === 1 ? `${key}/${parts[0].section.id}` : "";
       if (only === SHAKING_SECTION) return t("detail.extraLabel.shakingDrops");
+      if (key === ACHIEVEMENTS_TABLE && parts.flatMap((part) => groupAchievements(part, locale as Locale)).length === 1) {
+        const single = parts[0].section.columns.find((column) => column.key === "name");
+        if (single) return localize(single.label, locale);
+      }
       return localize(only === SEED_SECTION ? parts[0].section.title : parts[0].title, locale);
     };
     for (const [key, held] of tables) {

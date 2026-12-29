@@ -5681,6 +5681,7 @@
     "sections": "Nhóm",
     "tiers": "Bậc",
     "tierLine": "Bậc {tier}: {count} cho {points} điểm",
+    "pointsTotal": "{points} điểm",
     "unavailable": "Danh sách thành tựu hiện chưa có. Thử lại sau ít phút.",
     "titlesTitle": "Danh hiệu",
     "titlesLead": "Danh hiệu người chơi và cách game ghi nhận từng danh hiệu được nhận. Một số danh hiệu cũng là phần thưởng ở các trang khác, như Cây Luca.",

@@ -785,7 +785,9 @@ describe("sections of an entry page", () => {
     expect(sections[0].body).toContain("Green Thumb");
     expect(sections[0].body).toContain("Plant it");
     expect(sections[0].body).toContain("Tier 2: 60 for 300 points");
-    expect(sections[0].body).toContain("500");
+    expect(sections[0].body).toContain("500 points");
+    expect(sections[0].body).toContain("Goal count");
+    expect(sections[0].title).toBe("Achievement");
   });
 });
 

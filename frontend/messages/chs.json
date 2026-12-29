@@ -5681,6 +5681,7 @@
     "sections": "分组",
     "tiers": "等级",
     "tierLine": "第 {tier} 级：{count} 个，获得 {points} 点",
+    "pointsTotal": "{points} 点",
     "unavailable": "成就列表目前无法显示。请稍后再试。",
     "titlesTitle": "称号",
     "titlesLead": "玩家称号，以及游戏中对每个称号获取方式的说明。部分称号同时也是其他页面上的奖励，例如露卡树。",

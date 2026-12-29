@@ -5764,6 +5764,7 @@
     "sections": "Groupes",
     "tiers": "Paliers",
     "tierLine": "Palier {tier} : {count} pour {points} points",
+    "pointsTotal": "{points} points",
     "unavailable": "La liste des succès n'est pas disponible pour le moment. Réessaie dans un instant.",
     "titlesTitle": "Titres",
     "titlesLead": "Les titres des joueurs et la façon dont le jeu indique l'obtention de chacun. Certains titres sont aussi des récompenses sur d'autres pages, comme l'Arbre de Luca.",

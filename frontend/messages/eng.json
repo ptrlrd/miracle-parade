@@ -6302,6 +6302,7 @@
     "sections": "Groups",
     "tiers": "Tiers",
     "tierLine": "Tier {tier}: {count} for {points} points",
+    "pointsTotal": "{points} points",
     "unavailable": "The achievement list is not available right now. Try again in a moment.",
     "titlesTitle": "Titles",
     "titlesLead": "Player titles and how the game says each one is earned. Some titles are also rewards on other pages, such as the Luca Arbor.",

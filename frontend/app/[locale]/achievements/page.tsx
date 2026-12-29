@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import {
   AchievementList,
-  StepKey,
   type AchievementLabels,
   type ShownAchievement,
 } from "@/app/components/achievements/AchievementList";
+import { MarkTarget } from "@/app/components/achievements/MarkTarget";
 import { TitleGroups } from "@/app/components/achievements/TitleGroups";
 import { PageData } from "@/app/components/server/PageData";
 import { SharePage } from "@/app/components/share/SharePage";
@@ -98,12 +98,13 @@ async function AchievementsPage() {
         actions={<SharePage title={t("achievements.title")} />}
       />
       <PageBody tight>
+        <MarkTarget />
         {chips.length > 1 && <JumpRow label={t("achievements.sections")} chips={chips} />}
         {groups.length === 0 && (
           <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("achievements.unavailable")}</p>
         )}
-        <div className="flex flex-col gap-6 sm:gap-10">
-          {groups.map((group, at) => (
+        <div className="flex flex-col gap-7 sm:gap-10">
+          {groups.map((group) => (
             <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-24">
               <LeafHeading
                 id={`${group.id}-title`}
@@ -113,8 +114,7 @@ async function AchievementsPage() {
                 count={group.rows.length}
                 className="mb-1 sm:mb-3"
               />
-              {at === 0 && <StepKey labels={labels} className="md:hidden" />}
-              <AchievementList achievements={group.rows} labels={labels} />
+                <AchievementList achievements={group.rows} labels={labels} />
             </section>
           ))}
           {titleCount > 0 && (
