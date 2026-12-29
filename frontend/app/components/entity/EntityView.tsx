@@ -39,7 +39,7 @@ import { BannerArt } from "@/app/components/ui/BannerArt";
 import { SceneArt } from "@/app/components/ui/SceneArt";
 import { SetTryOn } from "./SetTryOn";
 import { WhenSignedIn } from "@/app/components/account/WhenSignedIn";
-import { FoundCount, FoundToggle, SetComplete } from "@/app/components/found";
+import { FoundCount, FoundToggle, IsletChestToggles, SetComplete } from "@/app/components/found";
 import { MyPlanetToggle } from "@/app/components/planet/MyPlanetToggle";
 import { FieldValue, InEnglish, LeafHeading, Markdown, Rarity, SECTION_CLASS, Tag, type LeafTone } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
@@ -55,6 +55,7 @@ import { dressCharacterByEntityId, dressStudioHref } from "@/lib/dress-character
 import { splitSections } from "@/lib/markdown";
 import { bannerParts } from "@/lib/banner-tables";
 import { scheduleEnd } from "@/lib/banners";
+import { tracksChests } from "@/lib/islet-chests";
 import { homeZone, isletGalaxy, isletsWithoutRow, rowsWithoutPage, withRowRefs, zoneCell, zoneRow, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { hostedMentions, withoutPlannerRepeats } from "@/lib/hosted-sections";
@@ -4600,6 +4601,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   ) : (
                     <FoundToggle variant="pill" id={entity.id} kind={entity.kind} name={name} className="min-h-11" />
                   ))
+                )}
+                {entity.kind === "islet" && tracksChests(entity) && (
+                  <IsletChestToggles isletId={entity.id} name={name} variant="pill" />
                 )}
                 <SharePage title={name} />
               </div>
