@@ -6,6 +6,13 @@
       {
         "date": "2026-12-29",
         "title": {
+          "eng": "The Season of Snowfall guide now works out whether you will finish your Neighbor Keepsakes before the season ends"
+        },
+        "href": "/guides/season-of-snowfall"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
           "eng": "Your character on the account page now breathes and moves gently instead of standing still"
         },
         "href": "/account"
