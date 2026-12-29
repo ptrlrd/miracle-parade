@@ -350,10 +350,9 @@ export class OrbitStage {
     this.controls.maxDistance = distance * 2.2;
   }
 
-  frame(bounds: Box3, { margin = 1.04, turn = 24, tilt = 8 } = {}): void {
+  frame(bounds: Box3, { margin = 1.04, turn = 24, tilt = 8 } = {}, center = bounds.getCenter(new Vector3())): void {
     if (bounds.isEmpty()) return;
     const size = bounds.getSize(new Vector3());
-    const center = bounds.getCenter(new Vector3());
     const halfWidth = Math.max(Math.hypot(size.x, size.z) / 2, 1e-4);
     const halfHeight = Math.max(size.y / 2, 1e-4);
     const distance = this.distanceFor({ halfHeight, halfWidth, margin });
@@ -388,9 +387,14 @@ export class OrbitStage {
     this.invalidate();
   }
 
-  get framed(): { center: Vector3; halfHeight: number; distance: number } | null {
+  get framed(): Pick<Fit, "center" | "halfHeight" | "halfWidth" | "distance"> | null {
     return this.fit
-      ? { center: this.fit.center.clone(), halfHeight: this.fit.halfHeight, distance: this.fit.distance }
+      ? {
+          center: this.fit.center.clone(),
+          halfHeight: this.fit.halfHeight,
+          halfWidth: this.fit.halfWidth,
+          distance: this.fit.distance,
+        }
       : null;
   }
 

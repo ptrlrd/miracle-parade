@@ -50,6 +50,7 @@ import {
 import { cn } from "@/lib/cn";
 import { DRESSUP_URL, withWho, type DressPerson } from "@/lib/dress-characters";
 import type { SavedLook } from "@/lib/saved-looks";
+import { dressedSlot, isQuickChange, showOffFor } from "@/lib/show-off";
 import { studioUrl } from "@/lib/share-text";
 import { placeOrSets, visibleCategories } from "@/lib/studio-categories";
 import { studioPolicy } from "@/lib/studio-policy";
@@ -209,11 +210,23 @@ export function StudioApp({
   const [applied, setApplied] = useState(false);
   const { announce, notify } = voice;
 
-  const send = useCallback((event: StudioEvent) => {
-    dirty.current = true;
-    setApplied(false);
-    dispatch(event);
-  }, []);
+  const newSlot = useRef<string | null>(null);
+  const changedAt = useRef<number | null>(null);
+  const send = useCallback(
+    (event: StudioEvent) => {
+      dirty.current = true;
+      stage.current?.endShowOff();
+      const slot = dressedSlot(manifest, event);
+      if (event.type !== "action") {
+        const now = performance.now();
+        newSlot.current = isQuickChange(changedAt.current, now) ? null : slot;
+        changedAt.current = now;
+      }
+      setApplied(false);
+      dispatch(event);
+    },
+    [manifest],
+  );
 
   useEffect(() => () => voice.dispose(), [voice]);
 
@@ -269,7 +282,7 @@ export function StudioApp({
   );
   const [arrivalView] = useState(() => {
     const view = readViewParam(new URLSearchParams(arrivalSearch).get("cam"));
-    return view ? stageViewOf(view) : null;
+    return view ? stageViewOf(view, person !== null) : null;
   });
   const arrivalApplied = useRef(false);
   useEffect(() => {
@@ -367,6 +380,11 @@ export function StudioApp({
       : source.kind === "saved"
         ? (savedLooks.find((entry) => entry.id === source.id)?.name ?? customTitle)
         : customTitle;
+  const showOffNewPiece = () => {
+    const action = showOffFor({ index, slot: newSlot.current, pose: state.action, reduced, unavailable });
+    newSlot.current = null;
+    if (action) stage.current?.showOff(action);
+  };
   const actionLabel =
     index && isMenuAction(index, state.action) ? actionName(findAction(index, state.action)!, locale) : "";
   const stageLabel = t("a11y.stage", {
@@ -510,6 +528,8 @@ export function StudioApp({
               onResetView={resetView}
               source={stageSource}
               neverBare={policy.neverBare}
+              lively={person !== null}
+              onDressed={showOffNewPiece}
               onRefused={() => {
                 const shown = shownLook.current;
                 if (shown) send({ type: "revert", look: shown });

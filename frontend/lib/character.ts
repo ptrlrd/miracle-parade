@@ -57,6 +57,7 @@ export interface CharacterManifest {
     pose: PoseStep[];
     handheldPose: PoseStep[];
     retarget: Retarget | null;
+    stance?: PoseStep[];
   };
   slots: CharacterSlot[];
   pieces: Record<string, CharacterPiece>;

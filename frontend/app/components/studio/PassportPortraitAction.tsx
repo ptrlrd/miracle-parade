@@ -50,7 +50,7 @@ export function PassportPortraitAction({
 
   const start = () => {
     const shot = capture();
-    const view = portraitViewOf(shot.view);
+    const view = portraitViewOf(shot.view, person !== null);
     const at = pose !== null ? shot.at : null;
     setTaken({ view, at });
     if (session === "signedIn") {

@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { dressManifestUrl, type DressCharacter } from "@/lib/dress-characters";
+import { dressManifestUrl, withStance, type DressCharacter } from "@/lib/dress-characters";
 import { readManifest } from "@/lib/character";
 import { hashString } from "@/lib/placeholder-art";
 import { MODELS_URL } from "@/lib/site";
@@ -27,7 +27,9 @@ async function load(character: DressCharacter): Promise<void> {
     const manifest = text ? readManifest(JSON.parse(text)) : null;
     set(
       character.id,
-      manifest ? { status: "ready", manifest, version: hashString(text).toString(36) } : { status: "missing" },
+      manifest
+        ? { status: "ready", manifest: withStance(manifest, character), version: hashString(text).toString(36) }
+        : { status: "missing" },
     );
   } catch {
     set(character.id, { status: "missing" });

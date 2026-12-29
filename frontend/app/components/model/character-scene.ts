@@ -38,8 +38,11 @@ import {
   type TextureSwap,
   type WornPiece,
 } from "@/lib/character";
-import type { ActionEntry, ActionStill } from "@/lib/character-actions";
+import { IDLE_GROUP, type ActionEntry, type ActionStill } from "@/lib/character-actions";
 import { dressVerdict } from "@/lib/dressed";
+import { showOffSeconds } from "@/lib/show-off";
+import { PLAYER_FRAMING, type StageFraming } from "@/lib/stage-framing";
+import { swayAngle, swayPart, type SwayBone } from "@/lib/tail-sway";
 import {
   boundsOf,
   disposeObject,
@@ -53,8 +56,10 @@ import {
 const SPARE_PIECES = 16;
 const KEPT_DYES = 4;
 const KEPT_CLIPS = 12;
-const FRAMING = { margin: 1.06, turn: 16, tilt: 4 };
 const CROSSFADE = 0.25;
+const REACH_SAMPLES = 12;
+const WIDE_SHOW_OFF = 0.35;
+const SHOW_OFF_ROOM = 0.4;
 const REPLAY_PAUSE = 1.5;
 const FIRST_PATIENCE = 8000;
 const PATIENCE = 700;
@@ -78,9 +83,10 @@ export interface Motion {
 export interface SceneOptions extends StageOptions {
   still?: boolean;
   shadowColor?: string;
-  margin?: number;
+  framing?: StageFraming;
   clipBase?: string;
   trimTail?: boolean;
+  lively?: boolean;
 }
 
 interface Graft {
@@ -110,6 +116,18 @@ interface Playing {
   clip: AnimationClip;
   action: AnimationAction;
   finishedAt: number | null;
+  endsAt: number | null;
+}
+
+interface Reach {
+  around: Vector3;
+  up: number;
+}
+
+interface Swaying extends SwayBone {
+  bone: Object3D;
+  rest: Quaternion;
+  axis: Vector3;
 }
 
 interface Rest {
@@ -181,7 +199,6 @@ export class CharacterScene {
   private readonly bodyParts = new Map<string, Object3D[]>();
   private readonly loaded = new Map<string, Promise<LoadedPiece | null>>();
   private readonly shown = new Map<string, LoadedPiece>();
-  private readonly framing: typeof FRAMING;
   private readonly skinNames: Set<string>;
   private readonly tinted = new Map<Material, Tinted>();
   private readonly bases = new WeakMap<Material, Color>();
@@ -206,6 +223,10 @@ export class CharacterScene {
   private turn = 0;
   private clipTurn = 0;
   private gone = false;
+  private readonly swaying: Swaying[] = [];
+  private readonly swayTurn = new Quaternion();
+  private swaySeconds = 0;
+  private reach: Reach | null = null;
   onReveal: (() => void) | null = null;
   onClipFailed: ((id: string) => void) | null = null;
 
@@ -215,11 +236,11 @@ export class CharacterScene {
     private readonly base: string,
     body: GLTF,
     shadowColor: string,
-    margin: number,
+    private readonly framing: StageFraming,
     private readonly clipBase: string,
-    private readonly trimTail = false,
+    private readonly trimTail: boolean,
+    private readonly lively: boolean,
   ) {
-    this.framing = { ...FRAMING, margin };
     this.skinNames = new Set(manifest.body.skinMaterials);
     this.root.add(body.scene);
     this.root.visible = false;
@@ -229,7 +250,6 @@ export class CharacterScene {
 
     body.scene.traverse((child) => {
       child.frustumCulled = false;
-      this.rest.set(child, { quaternion: child.quaternion.clone(), position: child.position.clone() });
       if (child.name && (child instanceof Bone || !this.bones.has(child.name))) {
         this.bones.set(child.name, child);
       }
@@ -239,7 +259,12 @@ export class CharacterScene {
         }
       }
     });
+    this.turnBones(manifest.body.stance ?? []);
+    body.scene.traverse((child) => {
+      this.rest.set(child, { quaternion: child.quaternion.clone(), position: child.position.clone() });
+    });
     this.remember(body.scene);
+    if (lively && !prefersStillness()) this.findSwaying();
 
     this.shadow = new Mesh(
       new PlaneGeometry(1, 1),
@@ -270,7 +295,17 @@ export class CharacterScene {
     const shadowColor =
       settings.shadowColor ?? (getComputedStyle(host).getPropertyValue("--scrim").trim() || "gray");
     const body = await loadModel(`${base}/${manifest.body.file}`);
-    return new CharacterScene(new OrbitStage(host, still, settings), manifest, base, body, shadowColor, settings.margin ?? FRAMING.margin, settings.clipBase ?? base, settings.trimTail ?? false);
+    return new CharacterScene(
+      new OrbitStage(host, still, settings),
+      manifest,
+      base,
+      body,
+      shadowColor,
+      settings.framing ?? PLAYER_FRAMING,
+      settings.clipBase ?? base,
+      settings.trimTail ?? false,
+      settings.lively ?? false,
+    );
   }
 
   get view(): OrbitStage {
@@ -305,6 +340,46 @@ export class CharacterScene {
     for (const step of pose) {
       const bone = this.bone(step.bone);
       if (bone) bone.quaternion.multiply(turnBy.fromArray(step.rotation).normalize());
+    }
+  }
+
+  private findSwaying(): void {
+    this.root.updateWorldMatrix(true, true);
+    const sideways = new Vector3(1, 0, 0);
+    const upright = new Vector3(0, 1, 0);
+    const turned = new Quaternion();
+    const chains = new Map<Object3D, Swaying[]>();
+    for (const [bone, rest] of this.rest) {
+      const part = bone instanceof Bone ? swayPart(bone.name) : null;
+      if (!part) continue;
+      bone.getWorldQuaternion(turned);
+      const along = new Vector3(1, 0, 0).applyQuaternion(turned);
+      const axis = along.clone().cross(sideways);
+      if (axis.lengthSq() < 0.05) axis.copy(upright);
+      axis.normalize().applyQuaternion(turned.invert());
+      const chain = (bone.parent && chains.get(bone.parent)) ?? [];
+      const entry = {
+        bone,
+        rest: rest.quaternion,
+        axis,
+        part,
+        side: chain[0]?.side ?? this.swaying.filter((other) => other.part === part && other.link === 0).length,
+        link: chain.length,
+        links: 1,
+      };
+      chain.push(entry);
+      chains.set(bone, chain);
+      this.swaying.push(entry);
+    }
+    for (const chain of new Set(chains.values())) for (const entry of chain) entry.links = chain.length;
+  }
+
+  private swayBy(delta: number): void {
+    if (this.swaying.length === 0 || this.mixer.timeScale === 0) return;
+    this.swaySeconds += delta;
+    for (const entry of this.swaying) {
+      this.swayTurn.setFromAxisAngle(entry.axis, swayAngle(this.swaySeconds, entry));
+      entry.bone.quaternion.copy(entry.rest).multiply(this.swayTurn);
     }
   }
 
@@ -607,29 +682,85 @@ export class CharacterScene {
   }
 
   private boundsFor(pose: readonly PoseStep[], hips: readonly number[] | null) {
+    this.stand(pose, hips);
+    return boundsOf(this.root);
+  }
+
+  private stand(pose: readonly PoseStep[], hips: readonly number[] | null): void {
     this.resetBody();
     this.turnBones(pose);
     const hip = hips ? this.bone(HIPS) : undefined;
     if (hip && hips) hip.position.add(new Vector3().fromArray(hips).multiplyScalar(this.manifest.body.retarget?.hips ?? 1));
-    return boundsOf(this.root);
   }
 
-  private neutralBounds() {
+  private keepingPose<Result>(measure: () => Result): Result {
     const nodes = [...this.rest.keys(), ...this.graftRest.keys()];
     const saved = nodes.map((node) => ({
       node,
       quaternion: node.quaternion.clone(),
       position: node.position.clone(),
     }));
-    const bounds = this.boundsFor(this.staticPose(), null);
-    const still = this.motion?.still;
-    if (still && still.pose.length > 0) bounds.union(this.boundsFor(still.pose, still.hips));
+    const result = measure();
     for (const entry of saved) {
       entry.node.quaternion.copy(entry.quaternion);
       entry.node.position.copy(entry.position);
     }
     this.root.updateWorldMatrix(true, true);
-    return bounds;
+    return result;
+  }
+
+  private neutralBounds() {
+    return this.keepingPose(() => {
+      const bounds = this.boundsFor(this.staticPose(), null);
+      const still = this.motion?.still;
+      if (still && still.pose.length > 0) bounds.union(this.boundsFor(still.pose, still.hips));
+      return bounds;
+    });
+  }
+
+  private spreadBones(box: Box3): void {
+    this.root.updateWorldMatrix(true, true);
+    const at = new Vector3();
+    for (const node of this.rest.keys()) if (node instanceof Bone) box.expandByPoint(at.setFromMatrixPosition(node.matrixWorld));
+  }
+
+  private reachOf(source: AnimationClip): Reach {
+    return this.keepingPose(() => {
+      const near = new Box3();
+      this.stand(this.staticPose(), null);
+      this.spreadBones(near);
+      const still = this.motion?.still;
+      if (still && still.pose.length > 0) {
+        this.stand(still.pose, still.hips);
+        this.spreadBones(near);
+      }
+      this.resetBody();
+      const far = near.clone();
+      const mixer = new AnimationMixer(this.root);
+      mixer.clipAction(this.bound(source)).play();
+      for (let at = 0; at < REACH_SAMPLES; at++) {
+        mixer.setTime((source.duration * at) / REACH_SAMPLES);
+        this.spreadBones(far);
+      }
+      mixer.stopAllAction();
+      mixer.uncacheRoot(this.root);
+      const before = near.min.sub(far.min);
+      const after = far.max.sub(near.max);
+      return { around: new Vector3(Math.max(before.x, after.x), 0, Math.max(before.z, after.z)), up: after.y };
+    });
+  }
+
+  private makeRoom(reach: Reach | null): void {
+    if (!this.lively) return;
+    const before = this.reach;
+    this.reach = reach;
+    if (this.revealed && (before || reach)) this.reframe();
+  }
+
+  private showOffReach(source: AnimationClip): Reach | null {
+    const { around, up } = this.reachOf(source);
+    if (around.x < WIDE_SHOW_OFF * (this.stage.framed?.halfWidth ?? 0)) return null;
+    return { around: around.multiplyScalar(SHOW_OFF_ROOM), up: up * SHOW_OFF_ROOM };
   }
 
   private reframe(): void {
@@ -653,13 +784,30 @@ export class CharacterScene {
     for (const mesh of tails) mesh.visible = true;
     for (const [piece, shown] of visible) piece.scene.visible = shown;
     if (body.isEmpty()) return;
-    this.stage.frame(body, this.framing);
     const size = body.getSize(new Vector3());
     const center = body.getCenter(new Vector3());
+    const floor = body.min.y;
+    if (this.reach) {
+      body.expandByVector(this.reach.around);
+      body.max.y += this.reach.up;
+      center.y += this.reach.up / 2;
+    }
+    this.stage.frame(body, this.framing, this.lively ? this.facingCenter(center) : center);
     const span = Math.max(size.x, size.z, size.y * 0.28) * 1.35;
     this.shadow.scale.set(span, span * 0.62, 1);
-    this.shadow.position.set(center.x, body.min.y + size.y * 0.004, center.z);
+    this.shadow.position.set(center.x, floor + size.y * 0.004, center.z);
     if (this.preset === "close") this.focusClose(true);
+  }
+
+  private facingCenter(center: Vector3): Vector3 {
+    const tails = this.tailMeshes();
+    if (tails.length === 0) return center;
+    for (const mesh of tails) mesh.visible = false;
+    const slim = this.neutralBounds();
+    for (const mesh of tails) mesh.visible = true;
+    if (slim.isEmpty()) return center;
+    const middle = slim.getCenter(new Vector3());
+    return new Vector3(middle.x, center.y, (middle.z + center.z) / 2);
   }
 
   private tailMeshes(): Object3D[] {
@@ -689,7 +837,13 @@ export class CharacterScene {
   }
 
   private showHandheld(): void {
-    const visible = this.motion ? this.motion.handheldVisible : true;
+    const current = this.playing;
+    const visible =
+      current && current.endsAt !== null
+        ? current.entry.handheld === "show"
+        : this.motion
+          ? this.motion.handheldVisible
+          : true;
     for (const piece of this.handhelds()) piece.scene.visible = visible;
   }
 
@@ -748,7 +902,9 @@ export class CharacterScene {
   }
 
   setMotion(motion: Motion | null): void {
-    const reframe = motion?.still !== this.motion?.still;
+    const leaving = this.reach !== null && motion?.clip?.id !== this.motion?.clip?.id;
+    if (leaving) this.reach = null;
+    const reframe = leaving || motion?.still !== this.motion?.still;
     this.motion = motion;
     this.showHandheld();
     if (reframe && this.revealed) this.reframe();
@@ -762,6 +918,22 @@ export class CharacterScene {
       return;
     }
     void this.play(motion.clip);
+  }
+
+  async showOff(entry: ActionEntry): Promise<void> {
+    const idle = this.motion?.clip;
+    if (this.mode !== "clip" || !idle || this.playing?.entry.id !== idle.id) return;
+    const want = ++this.clipTurn;
+    const source = await this.clipFor(entry).catch(() => null);
+    if (!source || this.gone || want !== this.clipTurn || this.mode !== "clip") return;
+    this.makeRoom(this.lively ? this.showOffReach(source) : null);
+    this.fadeTo(entry, source);
+    if (this.playing) this.playing.endsAt = this.mixer.time + showOffSeconds(entry) - CROSSFADE;
+    this.showHandheld();
+  }
+
+  endShowOff(): void {
+    if (this.mode === "clip" && this.motion?.clip) void this.play(this.motion.clip);
   }
 
   private clipFor(entry: ActionEntry): Promise<AnimationClip> {
@@ -830,7 +1002,7 @@ export class CharacterScene {
     action.clampWhenFinished = !entry.loop;
     action.time = at;
     action.play();
-    this.playing = { entry, source, clip, action, finishedAt: null };
+    this.playing = { entry, source, clip, action, finishedAt: null, endsAt: null };
     return action;
   }
 
@@ -845,13 +1017,20 @@ export class CharacterScene {
       return;
     }
     if (this.gone || want !== this.clipTurn) return;
-    const previous = this.playing;
     if (this.mode !== "clip") {
       this.stopClips();
       this.resetBody();
       this.posed = null;
+      this.swaySeconds = 0;
     }
     this.mode = "clip";
+    this.makeRoom(this.lively && entry.group !== IDLE_GROUP ? this.reachOf(source) : null);
+    this.fadeTo(entry, source);
+    this.showHandheld();
+  }
+
+  private fadeTo(entry: ActionEntry, source: AnimationClip): void {
+    const previous = this.playing;
     this.retireRest();
     const action = this.start(entry, source);
     if (previous && previous.action !== action) {
@@ -918,6 +1097,7 @@ export class CharacterScene {
     this.resting = null;
     this.resetBody();
     this.start(current.entry, current.source, time);
+    if (this.playing) this.playing.endsAt = current.endsAt;
   }
 
   private readonly finished = (event: { action: AnimationAction }): void => {
@@ -929,7 +1109,9 @@ export class CharacterScene {
 
   private readonly animate = (delta: number): boolean => {
     this.mixer.update(delta);
+    this.swayBy(delta);
     const current = this.playing;
+    if (current && current.endsAt !== null && this.mixer.time >= current.endsAt) this.endShowOff();
     if (current && current.finishedAt !== null && this.mixer.time - current.finishedAt > REPLAY_PAUSE) {
       current.finishedAt = null;
       const rest = this.resting;

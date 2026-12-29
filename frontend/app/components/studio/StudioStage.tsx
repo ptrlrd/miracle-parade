@@ -36,6 +36,8 @@ export function StudioStage({
   onResetView,
   source,
   neverBare,
+  lively,
+  onDressed,
   onRefused,
   onShown,
   top,
@@ -57,6 +59,8 @@ export function StudioStage({
   onResetView: () => void;
   source?: StageSource;
   neverBare?: boolean;
+  lively?: boolean;
+  onDressed?: () => void;
   onRefused?: () => void;
   onShown?: (look: Look) => void;
   top?: ReactNode;
@@ -111,6 +115,8 @@ export function StudioStage({
           onAutoRotateStop={onAutoRotateStop}
           source={source}
           neverBare={neverBare}
+          lively={lively}
+          onDressed={onDressed}
           onRefused={onRefused}
           onShown={onShown}
           className="h-full"
