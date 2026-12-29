@@ -13,8 +13,17 @@ const world = vi.hoisted(() => ({
   entities: [] as { id: string; kind: string }[],
   sketches: [] as [string, unknown][],
   locale: "eng",
+  untranslated: [] as string[],
 }));
 
+vi.mock("@/i18n/messages", async (original) => {
+  const messages = await original<typeof import("@/i18n/messages")>();
+  return {
+    ...messages,
+    hasOwnValue: (...[tree, path]: Parameters<typeof messages.hasOwnValue>) =>
+      !world.untranslated.some((key) => path === key || path.startsWith(`${key}.`)) && messages.hasOwnValue(tree, path),
+  };
+});
 vi.mock("next-intl/server", async () => {
   const { messagesFor } = await import("@/i18n/messages");
   const messages = () => messagesFor(world.locale as never);
@@ -149,6 +158,7 @@ beforeEach(() => {
   world.entities = [];
   world.sketches = [];
   world.locale = "eng";
+  world.untranslated = [];
 });
 
 describe("an ore page", () => {
@@ -172,6 +182,7 @@ describe("an ore page", () => {
   it("marks the sentences as English on a page they are not translated for", async () => {
     world.where = where([mined("Iron Deposit", 100)], ["A"]);
     world.locale = "deu";
+    world.untranslated = ["where"];
     expect((await view(ore)).leadMarkup).toMatch(/<span lang="en"[^>]*>Break an Iron Deposit/);
   });
 });
