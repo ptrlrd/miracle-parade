@@ -28,6 +28,8 @@ export interface ShopListing {
   temporary: boolean;
   level?: number;
   limit?: number;
+  restocks?: string;
+  free?: string;
 }
 
 function isLocalized(cell: DataCell): cell is Localized {
@@ -67,13 +69,27 @@ function listingFor(
     temporary: TEMPORARY_SECTION.test(sectionId),
     ...(typeof row.level === "number" ? { level: row.level } : {}),
     ...(typeof row.limit === "number" ? { limit: row.limit } : {}),
+    ...(isLocalized(row.restocks) ? { restocks: localize(row.restocks, locale) } : {}),
   };
+}
+
+const paidIn = ({ shop, currencyKey }: ShopListing) => `${shop}|${currencyKey}`;
+
+function withFreeOnesNoted(listings: readonly ShopListing[]): ShopListing[] {
+  const paid = new Set(listings.filter((listing) => listing.price > 0).map(paidIn));
+  const free = new Map(listings.filter((listing) => listing.price === 0).map((listing) => [paidIn(listing), listing.restocks]));
+  return listings
+    .filter((listing) => listing.price > 0 || !paid.has(paidIn(listing)))
+    .map((listing) => {
+      const note = listing.price > 0 ? free.get(paidIn(listing)) : undefined;
+      return note ? { ...listing, free: note } : listing;
+    });
 }
 
 function distinct(listings: readonly ShopListing[]): ShopListing[] {
   const best = new Map<string, ShopListing>();
-  for (const listing of listings) {
-    const key = `${listing.shop}|${listing.currencyKey}`;
+  for (const listing of withFreeOnesNoted(listings)) {
+    const key = paidIn(listing);
     const held = best.get(key);
     const better =
       !held ||

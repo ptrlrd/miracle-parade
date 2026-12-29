@@ -499,7 +499,7 @@ export function RelTile({
   entity: Entity;
   qty?: number;
   name?: string;
-  note?: string;
+  note?: ReactNode;
   facts?: readonly ReactNode[];
 }) {
   const locale = useLocale() as Locale;
@@ -561,7 +561,7 @@ export function RelRow({
 }: {
   entities: readonly Entity[];
   qty?: Record<string, number>;
-  notes?: Record<string, string>;
+  notes?: Record<string, ReactNode>;
   facts?: Record<string, readonly ReactNode[]>;
   cutoff?: number;
 }) {

@@ -5,6 +5,7 @@ import { linkNamed, namedEntities } from "@/lib/data-blocks";
 import { tableHref } from "@/lib/table-href";
 import { REPEATED_ON_ENTRY } from "@/lib/repeated-on-entry";
 import { distinctList } from "@/lib/distinct-list";
+import { shortSkinSource, skinBanner } from "@/lib/skin-source";
 import { SEASON_GUIDE_HOME } from "@/lib/retired-tables";
 import { planetSections } from "@/app/components/starsea/PlanetFacts";
 import { CreatureSize } from "@/app/components/entity/CreatureSize";
@@ -129,7 +130,7 @@ import {
 } from "./sections";
 import { isDish, shopOffer } from "./metadata";
 import { DishFills, DishIngredients, DishLinks } from "./dish";
-import { DyeAreas, DyeColors } from "./DyeColors";
+import { DyeAreas, DyeColors, DyeingFacts, type DyeingFact } from "./DyeColors";
 import { CraftPlan } from "./CraftPlan";
 import { DoughAmount } from "./DoughAmount";
 import { CreatureRows, FactRows } from "./FactRows";
@@ -310,6 +311,8 @@ const POOL_TABLE = "starsea-call-pools";
 const EARNED_ROW = "Where you get it";
 const CRAFTING_SOURCE = "crafting";
 const SHOP_PRICE_ROW = "Shop price";
+const SKINS_ROW = "Skins";
+const SKIN_OF_ROW = "Skin of";
 const STRIP_MIN = 2;
 const STRIP_NAMED = 2;
 const DIRECT_COLUMN = "duplicate";
@@ -513,12 +516,18 @@ const DYE_COLORS_ROW = "Dye areas and colors";
 const DYEING_TABLE = "furniture-dyeing";
 const DYEING_HOME = "/furniture#dyeing";
 
-async function dyeCostRule(locale: Locale): Promise<string> {
+const DYE_NAME = "Color Can";
+
+function lowerFirst(text: string, locale: Locale): string {
+  return text.slice(0, 1).toLocaleLowerCase(HTML_LANG[locale]) + text.slice(1);
+}
+
+async function dyeRules(): Promise<Map<string, Localized>> {
   const table = await getDataTable(DYEING_TABLE).catch(() => null);
-  const rule = table?.sections
-    .find((section) => section.id === "how-it-works")
-    ?.rows.find((row) => typeof row.topic === "object" && !Array.isArray(row.topic) && row.topic?.eng === "Cost");
-  return rule && typeof rule.rule === "object" && !Array.isArray(rule.rule) ? localize(rule.rule, locale) : "";
+  const rows = table?.sections.find((section) => section.id === "how-it-works")?.rows ?? [];
+  return new Map(
+    rows.flatMap(({ topic, rule }) => (isLocalizedCell(topic) && isLocalizedCell(rule) ? [[topic.eng ?? "", rule] as const] : [])),
+  );
 }
 const REGROWS_ROW = "Regrows after harvest";
 const GROW_ROWS = [GROWN_FROM_ROW, SEED_PRICE_ROW, "Growth"];
@@ -2056,20 +2065,26 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const itemById = new Map(allItems.map((each) => [each.id, each]));
       const skinOf = itemById.get(skinGroups.baseOf.get(entity.id) ?? "");
       const skinList = (skinGroups.skinsOf.get(entity.id) ?? []).flatMap((id) => itemById.get(id) ?? []);
-      const rewardNotes = (list: readonly Entity[]) =>
-        Object.fromEntries(
-          list.flatMap((skin) => {
-            const reward = skinRewards.get((skin.name.eng ?? "").trim().toLowerCase());
-            return reward
-              ? [[skin.id, t("detail.skinReward", { count: reward.count, category: localize(reward.category, locale) })]]
-              : [];
-          }),
-        );
-      lead.push(
-        skinOf
-          ? t.rich("detail.lead.skin", { name, tool: () => <EntityLink entity={skinOf} /> })
-          : t.rich(`detail.lead.item.${entity.category}`, { ...rich, name }),
-      );
+      const family = new Set([...(skinOf ? [skinOf.id] : []), ...(skinGroups.skinsOf.get(skinOf?.id ?? entity.id) ?? [])]);
+      const banners = family.size > 0 ? await listEntities("banner").catch(() => []) : [];
+      const callName = t("nav.starsea-call");
+      const skinSource = (skin: Entity, linked: boolean): ReactNode => {
+        const reward = skinRewards.get((skin.name.eng ?? "").trim().toLowerCase());
+        if (reward) return t("detail.skinReward", { count: reward.count, category: localize(reward.category, locale) });
+        const source = skin.extra?.find((row) => row.label.eng === OBTAINED_ROW)?.value;
+        const banner = skinBanner(source, banners);
+        if (banner) return <>{callName}: {linked ? <EntityLink entity={banner} /> : localize(banner.name, locale)}</>;
+        const short = shortSkinSource(source);
+        return localize(short, locale) ? <Spoken locale={english(short) ? "eng" : (locale as Locale)}>{localize(short, locale)}</Spoken> : null;
+      };
+      const skinNotes = (list: readonly Entity[]) => Object.fromEntries(list.map((skin) => [skin.id, skinSource(skin, false)]));
+      if (skinList.length > 0) hiddenRows.add(SKINS_ROW);
+      if (skinOf) {
+        hiddenRows.add(SKIN_OF_ROW);
+        lead.push(t.rich("detail.lead.skin", { name, tool: () => <EntityLink entity={skinOf} /> }));
+      } else if (!description) {
+        lead.push(t.rich(`detail.lead.item.${entity.category}`, { ...rich, name }));
+      }
       if (entity.sellPrice.value !== null) {
         lead.push(sells(entity.sellPrice.value));
       }
@@ -2105,32 +2120,25 @@ export async function EntityView({ entity }: { entity: Entity }) {
             ...(skinOf
               ? [{ label: t("detail.skinOf"), value: <EntityLink entity={skinOf} />, translated: true }]
               : []),
-            ...(skinList.length > 0
-              ? [
-                  {
-                    label: t("detail.skins"),
-                    value: (
-                      <a href="#skins" className="link tap">
-                        {skinList.length}
-                      </a>
-                    ),
-                    translated: true,
-                  },
-                ]
-              : []),
             ...listingRow(),
             ...sellRow(entity.sellPrice),
             ...added,
           ],
         },
       ];
-      const regular = playerListings.filter((listing) => !listing.temporary);
+      const sold =
+        playerListings.length > 0
+          ? playerListings
+          : (listingsFromTable(withItemRefs(await getDataTable(SHOP_TABLE).catch(() => null), allItems), locale as Locale).get(entity.id) ?? []);
+      const regular = sold.filter((listing) => !listing.temporary && !sellsForNeighbors(listing.sectionId));
       const obtainedRow = extraByLabel.get(OBTAINED_ROW) ?? extraByLabel.get(HOW_TO_GET_ROW);
       const howRow = extraByLabel.get(HOW_TO_GET_ROW)?.value.eng ?? "";
       const seller = regular.length === 0 ? allShops.find((shop) => shop.name.eng && howRow.startsWith(`${shop.name.eng}:`)) : undefined;
       const shopPrice = extraByLabel.get(SHOP_PRICE_ROW);
-      const how: ReactNode[] =
-        regular.length > 0
+      const ownSource = skinOf ? skinSource(entity, true) : null;
+      const how: ReactNode[] = ownSource
+        ? [ownSource]
+        : regular.length > 0
           ? regular.map((listing) => <Fragment key={listing.sectionId}>{shopLink(listing)}</Fragment>)
           : seller
             ? [<EntityLink key={seller.id} entity={seller} />]
@@ -2143,23 +2151,46 @@ export async function EntityView({ entity }: { entity: Entity }) {
               {
                 label: s.buyPrice,
                 icon: "tag",
-                value: joinList(
-                  locale as Locale,
-                  regular.map((listing) => (
-                    <Fragment key={listing.sectionId}>{t("profit.amount", { amount: format.number(listing.price), currency: listing.currency })}</Fragment>
-                  )),
+                value: (
+                  <>
+                    {joinList(
+                      locale as Locale,
+                      regular.map((listing) => (
+                        <Fragment key={listing.sectionId}>
+                          {t("profit.amount", { amount: format.number(listing.price), currency: listing.currency })}
+                          {listing.free && ` (${lowerFirst(listing.free, locale as Locale)})`}
+                        </Fragment>
+                      )),
+                    )}
+                    {regular.map(
+                      (listing) =>
+                        listing.free &&
+                        listing.restocks && (
+                          <span key={listing.sectionId} className="mt-1 block text-small font-normal text-muted">
+                            {listing.restocks}
+                          </span>
+                        ),
+                    )}
+                  </>
                 ),
               },
             ]
           : shopPrice
             ? [{ label: s.buyPrice, icon: "tag", value: localize(shopPrice.value, locale) }]
             : sellRow(entity.sellPrice);
-      if (how.length > 0 && prices.length > 0) {
+      if (how.length > 0) {
         const obtainedFrom = extraByLabel.get(OBTAINED_ROW)?.value.eng ?? "";
         const sellers = [...regular.flatMap((listing) => allShops.find((shop) => shop.stock && listing.sectionId.startsWith(shop.stock.prefix)) ?? []), ...(seller ? [seller] : [])];
-        leadBlock = strip([{ label: s.acquisition.furniture, icon: "bag", value: small(joinList(locale as Locale, how)) }, ...prices]);
+        leadBlock = (
+          <FactStrip
+            facts={leadFacts([{ label: s.acquisition.furniture, icon: "bag", value: small(joinList(locale as Locale, how)) }, ...prices])}
+            className="lg:items-stretch! lg:[&>div:not(:first-child)]:pt-4"
+          />
+        );
         hiddenRows.add(HOW_TO_GET_ROW);
-        if (sellers.length === 0 || sellers.some((shop) => shop.name.eng && obtainedFrom.includes(shop.name.eng))) {
+        const saysMore = ownSource && skinBanner(extraByLabel.get(OBTAINED_ROW)?.value, banners);
+        const sellerNamed = sellers.some((shop) => shop.name.eng && obtainedFrom.includes(shop.name.eng));
+        if (!saysMore && (sellers.length === 0 || sellerNamed)) {
           hiddenRows.add(OBTAINED_ROW);
         }
       }
@@ -2168,7 +2199,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           id: "skins",
           title: t("detail.skins"),
           tone: "items",
-          body: <RelRow entities={skinList} notes={rewardNotes(skinList)} />,
+          body: <RelRow entities={skinList} notes={skinNotes(skinList)} />,
         });
       }
       if (skinOf) {
@@ -2180,7 +2211,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
             id: "other-skins",
             title: t("detail.otherSkins", { tool: localize(skinOf.name, locale) }),
             tone: "items",
-            body: <RelRow entities={others} notes={rewardNotes(others)} />,
+            body: <RelRow entities={others} notes={skinNotes(others)} />,
           });
         }
       }
@@ -2222,12 +2253,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
           body: <MaterialsTable materials={held} head={[s.material, s.quantity]} />,
         });
       }
-      if (related.length > 0) {
+      const alsoRelated = related.filter((each) => !family.has(each.id));
+      if (alsoRelated.length > 0) {
         sections.push({
           id: "related",
           title: s.related,
           tone: "items",
-          body: <RelRow entities={related} />,
+          body: <RelRow entities={alsoRelated} />,
         });
       }
       break;
@@ -3232,9 +3264,49 @@ export async function EntityView({ entity }: { entity: Entity }) {
         );
       };
       const dyeable = ownMentions.some((mention) => mention.key === DYEING_TABLE);
+      const dyeingFacts = async (): Promise<DyeingFact[]> => {
+        const [rules, shops] = await Promise.all([dyeRules(), getDataTable(SHOP_TABLE).catch(() => null)]);
+        const cost = localize(rules.get("Cost"), locale);
+        const steps = ["Where", "How"].map((topic) => localize(rules.get(topic), locale)).filter(Boolean).join(" ");
+        const how = say("detail.dyeHow", "detail.dyeSteps");
+        const can = shops?.sections
+          .flatMap((section) => section.rows)
+          .flatMap((row) => (Array.isArray(row.item) ? row.item : []))
+          .find((item) => item.name.eng === DYE_NAME);
+        const offer = seedListings(shops, DYE_NAME, locale as Locale)[0]?.offer;
+        const seller = offer && allShops.find((shop) => shop.stock && offer.sectionId.startsWith(shop.stock.prefix));
+        return [
+          {
+            id: "how",
+            label: <Spoken locale={how.locale}>{how.t("detail.dyeHow")}</Spoken>,
+            body: (
+              <>
+                {how.locale === locale || !steps ? <Spoken locale={how.locale}>{how.t("detail.dyeSteps")}</Spoken> : steps}{" "}
+                <Link href={DYEING_HOME} className="link tap">
+                  {t("rulesJump.dyeing")}
+                </Link>
+              </>
+            ),
+          },
+          ...(cost ? [{ id: "cost", label: t("detail.dyeCost"), body: cost }] : []),
+          ...(can && offer
+            ? [
+                {
+                  id: "cans",
+                  label: localize(can.name, locale),
+                  body: t.rich("detail.soldAt", {
+                    shop: () => (seller ? <EntityLink entity={seller} /> : offer.shop),
+                    price: format.number(offer.price),
+                    currency: offer.currency,
+                    terms: "",
+                  }),
+                },
+              ]
+            : []),
+        ];
+      };
       if (dyeable) hiddenRows.add(DYEING_ROW);
       const palette = extraByLabel.get(DYE_COLORS_ROW)?.value;
-      const dyeCost = dyeable ? await dyeCostRule(locale as Locale) : "";
       const areas = dyeAreas(localize(palette, locale));
       const swatches = localize(palette, locale);
       if (hasDyeCode(swatches)) {
@@ -3246,11 +3318,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           body: (
             <>
               {areas.length > 0 ? <DyeAreas areas={areas} /> : <DyeColors parts={dyeParts(swatches)} />}
-              {dyeCost && (
-                <p className="mt-5 max-w-measure text-small">
-                  <span className="font-extrabold">{t("detail.dyeCost")}:</span> {dyeCost}
-                </p>
-              )}
+              {dyeable && <DyeingFacts facts={await dyeingFacts()} />}
             </>
           ),
         };
@@ -4588,6 +4656,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
 
   const bannerArt = entity.kind === "banner" && entity.icon;
   const scene = entity.kind === "furniture-set" ? entity.scene : undefined;
+  const describedAs = description && !gameLead && asWritten(entity.description, <Para>{description}</Para>);
   const noHeaderArt = Boolean(bannerArt || scene);
   const customArt = infoArt !== null;
   const hasDetails = infoGroups.some((group) => group.rows.some((row) => !row.signedIn)) || hasModel;
@@ -4677,7 +4746,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       <div className={cn("container-page", SECTION_CLASS[KIND_SEGMENT[entity.kind]])}>
         {bannerArt && <BannerArt src={entity.icon!} alt={name} priority className="mt-5" />}
         {gameLead && <div className="pt-5 sm:pt-6">{gameLead}</div>}
-        {leadBlock && <div className="pt-5 sm:pt-6">{leadBlock}</div>}
+        {leadBlock && entity.kind !== "item" && <div className="pt-5 sm:pt-6">{leadBlock}</div>}
         {(sections.length >= 3 || (sections.length > 1 && sections.some(({ id }) => id === ISLET_MAP))) && (
           <OnThisPage
             items={sections.map(({ id, title, jump }) => ({ id, title: jump ?? title }))}
@@ -4693,6 +4762,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         >
           <div className="min-w-0">
             {scene && <SceneArt scene={scene} alt={name} className="mb-6 rounded-panel" />}
+            {entity.kind === "item" && describedAs}
             {leadLines.length > 0 && (
               <Para>
                 {leadLines.map((sentence, index) => (
@@ -4704,7 +4774,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
               </Para>
             )}
             {leadNote}
-            {description && !gameLead && asWritten(entity.description, <Para>{description}</Para>)}
+            {entity.kind !== "item" && describedAs}
+            {entity.kind === "item" && leadBlock && <div className="pt-2">{leadBlock}</div>}
             {entity.kind === "critter" && (
               <CreatureSize
                 entityId={entity.id}
