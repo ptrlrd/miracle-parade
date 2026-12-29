@@ -26,7 +26,7 @@ export function NeighborStudio({
   const actions = useCharacterActions(posed);
   const index = useMemo(() => {
     if (!posed || actions.status !== "ready") return null;
-    const filtered = filterIndex(actions.index, manifest.poses);
+    const filtered = filterIndex(actions.index, manifest.poses, { keepIdle: true });
     return filtered.actions.length > 0 ? filtered : null;
   }, [posed, actions, manifest.poses]);
   const settled = !posed || actions.status === "missing" || (actions.status === "ready" && index === null);
