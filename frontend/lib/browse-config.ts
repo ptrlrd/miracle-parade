@@ -28,6 +28,7 @@ import type { CardPrice, ItemFact } from "@/lib/item-cards";
 import type { ShortSource } from "@/lib/source-names";
 import type { StockSummary } from "@/lib/shop-stock";
 import { unbroken } from "@/lib/size-text";
+import type { HasFurniture } from "@/lib/inspo";
 import type { ToolSkinGroups } from "@/lib/tool-skins";
 import {
   OMNIDEX_CATEGORIES,
@@ -151,6 +152,7 @@ export interface BrowseContext {
   meetLocale?: Locale;
   npcRole?: (npc: Neighbor) => string;
   isletZones?: IsletZones;
+  hasFurniture?: HasFurniture;
 }
 
 export interface FacetDef<E> {
@@ -226,7 +228,7 @@ function toLink(ref: EntityRef, ctx: BrowseContext, qty?: number): BrowseLink | 
   if (!target) return null;
   return {
     label: localize(target.name, ctx.locale),
-    href: entityHref(target),
+    href: entityHref(target, ctx.hasFurniture),
     art: artSource(target),
     ...(qty === undefined ? {} : { qty }),
     kindLabel: ctx.t(`kinds.${target.kind}`),
@@ -1492,7 +1494,7 @@ export function buildBrowseData<E extends Entity>(
       id: entity.id,
       kind: entity.kind,
       slug: entity.slug,
-      href: entityHref(entity),
+      href: entityHref(entity, ctx.hasFurniture),
       name,
       description,
       art: def.art?.(entity, ctx) ?? artSource(entity),
