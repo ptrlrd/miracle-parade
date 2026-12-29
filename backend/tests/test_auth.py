@@ -299,6 +299,16 @@ def test_found_marks_change_one_at_a_time(login, anon):
         assert member.post(url, json=body).status_code == 422, body
 
 
+def test_chest_marks_on_an_islet_save_and_come_off_one_by_one(login):
+    url = "/api/auth/planet/found"
+    chest, rare = "islet.ashen-ore-islet:chest", "islet.ashen-ore-islet:rare-chest"
+    member = login("member")
+    both = member.post(url, json={"add": {chest: "islet", rare: "islet"}})
+    assert both.status_code == 200 and both.json() == {"found": {chest: "islet", rare: "islet"}}
+    assert member.post(url, json={"remove": [chest]}).json() == {"found": {rare: "islet"}}
+    assert member.get("/api/auth/planet").json()["found"] == {rare: "islet"}
+
+
 def test_daily_list_is_saved_with_the_planet(login):
     member = login("member")
     assert member.get("/api/auth/planet").json()["daily"] == {"day": "", "done": [], "custom": []}

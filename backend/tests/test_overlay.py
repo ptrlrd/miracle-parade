@@ -131,6 +131,19 @@ def test_found_marks_sync_with_the_site_planet(anon, login):
         assert anon.post("/v1/overlay/found", json=bad, headers=bearer(token)).status_code == 422
 
 
+def test_chest_marks_on_an_islet_sync_through_the_overlay(anon, login):
+    token, member = signed_in_overlay(anon, login)
+    chest, rare = "islet.ashen-ore-islet:chest", "islet.ashen-ore-islet:rare-chest"
+
+    def change(body):
+        return anon.post("/v1/overlay/found", json=body, headers=bearer(token))
+
+    saved = change({"add": {chest: "islet", rare: "islet"}})
+    assert saved.status_code == 200 and saved.json() == {"found": {chest: "islet", rare: "islet"}}
+    assert change({"remove": [rare]}).json() == {"found": {chest: "islet"}}
+    assert member.get("/api/auth/planet").json()["found"] == {chest: "islet"}
+
+
 def test_overlay_tokens_only_open_overlay_routes(anon, login):
     token, _member = signed_in_overlay(anon, login)
     assert anon.get("/api/me", headers=bearer(token)).status_code == 401

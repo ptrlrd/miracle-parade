@@ -974,6 +974,18 @@
     }
   },
   "home": {
+    "todo": {
+      "title": "Things to do",
+      "lines": {
+        "blueprints": "Blueprint codes to copy, with pictures",
+        "studio": "Try on any outfit in 3D",
+        "planner": "Try furniture layouts on your floor plan",
+        "friends": "Find players to add on your server",
+        "questions": "Ask other players, or answer their questions",
+        "catchRecords": "See the biggest catches and add yours",
+        "discord": "Mobai answers wiki questions in your server"
+      }
+    },
     "heroLead": "The community wiki and database for Petit Planet. Neighbors, creatures, furniture, recipes and every planetoid in the Starsea.",
     "todayTitle": "Today on your planet",
     "todayLead": "Pick your planet's season, weather and time to see what is out. Your choices stay on this device.",
@@ -1314,6 +1326,7 @@
     "sellPrice": "Sell price",
     "seedPrice": "Seed price",
     "growthTime": "Growth time",
+    "harvests": "Harvests",
     "regrows": "Regrows",
     "set": "Set",
     "size": "Size",
@@ -1744,6 +1757,8 @@
       "meet": "Meet {name}",
       "make": "What to make with what you find",
       "makeJump": "What to make",
+      "chests": "From chests here",
+      "chestsChance": "Each of these is a chance drop from the Surprise Chests in this zone.",
       "encounterIn": "Meet <neighbor></neighbor> on <b>{name}</b>, an encounter islet in <zone></zone>."
     },
     "makeGives": "{source} gives <material></material>",
@@ -2539,6 +2554,7 @@
     "taskListsJump": "Jump to a task list"
   },
   "toolsPage": {
+    "callsKept": "Keeps your counts in this browser. No sign-in needed.",
     "title": "Tools",
     "lead": "Everything you can use on top of the wiki: a daily checklist, planners for your house, outfits and voyages, calculators, quick lookups and boards for meeting other players.",
     "main": "Start here",
@@ -2992,6 +3008,9 @@
   "server": {
     "label": "Server",
     "timeNow": "It's {time} on the {server} server",
+    "seasonEnds": "{season} ends {date}.",
+    "seasonDaysLeft": "{days, plural, =0 {{season} ends today, {date}.} one {{season} ends {date}. # day left.} other {{season} ends {date}. # days left.}}",
+    "seasonEnded": "{season} ended {date}.",
     "names": {
       "america": "America",
       "europe": "Europe",
@@ -3971,6 +3990,7 @@
     "about": "How it works",
     "lead": "See which planets pay the most for crops at the Greenmarket right now and what their Glenn's Goods is selling today, then visit with the Star Code. Listing your own planet takes a minute and needs no account.",
     "visitHint": "Enter a Star Code in the game to visit that planet. Selling and buying on other planets have daily limits.",
+    "mobaiAlert": "<link>Mobai</link> can message you when a planet posts a crop price or shop item you want: type <command>/market alert add</command> in Discord.",
     "viewLegend": "Shop",
     "views": {
       "crops": "Greenmarket",
@@ -4073,7 +4093,9 @@
       "onlyGoods": "No crop prices yet, but {count, plural, one {# planet has} other {# planets have}} listed {place} stock today.",
       "onlyCrops": "No {place} stock yet, but {count, plural, one {# planet has} other {# planets have}} posted crop prices.",
       "seeView": "See {place}",
-      "refreshFailed": "Couldn't refresh. These are the last prices we loaded."
+      "refreshFailed": "Couldn't refresh. These are the last prices we loaded.",
+      "refreshFailedCrops": "Couldn't refresh, and none of the prices we loaded are current anymore. This page tries again every minute.",
+      "refreshFailedGoods": "Couldn't refresh, and none of the stock we loaded is current anymore. This page tries again every minute."
     },
     "filling": {
       "crops": "Prices reset at {time}. Scans are still coming in, so this list fills up over the next few hours.",
@@ -4433,6 +4455,7 @@
         "busy": "The scanner has had a lot of requests. Wait for the button, then scan again.",
         "daily": "{code} has been scanned as often as it can be today. Scan it again tomorrow, or list it another way now.",
         "down": "The scanner isn't answering right now. Your listing was not changed.",
+        "oldPrices": "Prices just changed, and the scanner hasn't read your planet since. Try again in a little while.",
         "full": "The line is full right now. Wait for the button, then scan again.",
         "lost": "The scan didn't finish. Scan again.",
         "limit": "You've scanned a lot just now. Wait for the button, then scan again.",
@@ -4879,11 +4902,30 @@
     "join": "Join our Discord",
     "dashboard": "Open the dashboard",
     "addNote": "Adding the bot needs the Manage Server permission on the server you pick. To try the commands first, join our Discord, where Mobai is already running. After adding it, your server's staff sign in to the dashboard with Discord to pick a news channel and turn features on or off.",
+    "benefitsTitle": "What Mobai can do for you",
+    "benefits": {
+      "checkin": "Do your Petit Planet daily check-in on HoYoLAB, once you've linked your account.",
+      "codes": "Redeem new codes for you. The rewards come by in-game mail.",
+      "market": "Scan your planet and put its crop prices on the Market, and message you when a planet has what you want.",
+      "passport": "Turn your in-game details into a Planet Passport you can share.",
+      "answers": "Look up anything on the wiki, or answer a question you ask in your own words.",
+      "reminders": "Remind you about Neighbor birthdays, and anything else you don't want to forget."
+    },
+    "hoyolabTitle": "HoYoLAB commands",
+    "hoyolabLead": "Link your HoYoLAB account on <setup>your HoYoLAB page</setup>, signed in with Discord and ideally on a computer. That covers the daily check-in and new codes. When /hoyolab link offers it, you can link in Discord instead, for the daily check-in only.",
+    "hoyolabSafety": "Linking needs the cookies that keep you signed in to HoYoLAB, never your password. You'll see what's stored and the risk to your account before you agree. Never paste cookies in a message or a command. More on the <privacy>privacy page</privacy>.",
+    "askTitle": "Ask a question",
     "lookupsTitle": "Lookup commands",
     "lookupsLead": "Start typing a name and Discord suggests matches. Every answer is a short card that links to the full page here.",
     "marketTitle": "Market commands",
     "marketLead": "The <market>Market</market> in Discord: what players' planets pay and sell today, with the Star Codes to visit them.",
     "timelyTitle": "Your progress and what is happening now",
+    "profileTitle": "Your profile",
+    "profileLead": "Your details are saved to your account here, so they're the same on the site and in Discord.",
+    "remindersTitle": "Reminders",
+    "remindersLead": "They all come by direct message, so keep those open. Birthday reminders go out around 14:00 UTC.",
+    "blueprintsTitle": "Blueprint commands",
+    "blueprintsLead": "Find blueprints players shared in the <library>blueprint library</library>.",
     "extrasTitle": "Also included",
     "commands": {
       "lookup": "Search everything on the wiki at once.",
@@ -4896,22 +4938,45 @@
       "guide": "Find a guide by its title.",
       "catchnow": "Creatures you can catch at this hour on your server, rarest first.",
       "birthdays": "The next neighbor birthdays.",
-      "codes": "Redeem codes players have reported, each linking to the official redeem page.",
+      "codes": "Redeem codes that haven't expired, with their rewards. Each is marked active or not confirmed and links to the official redeem page.",
       "reset": "How long until the daily reset on your server.",
       "news": "The latest official Petit Planet news.",
       "collection": "Your own collection progress as bars, from the account you sign in to this site with. Only you see it unless you choose to share it.",
-      "newschannel": "For server staff: choose the channel where official news is posted automatically as it comes out.",
+      "newschannel": "For server staff with Manage Server: choose the channel where official news is posted as it comes out, or turn it off.",
       "marketBrowse": "Today's Greenmarket prices and Glenn's Goods stock, by server or by item, with Star Codes.",
-      "marketList": "List your planet from Discord: your Star Code and this week's three crop prices. Buttons then let you update prices, add or remove shop items, or take the listing down. With the item option, Glenn's Goods names appear as you type.",
-      "marketAlert": "Get a DM when a planet lists an item you want, or a crop at or above your price. Add, list and remove up to 10 alerts.",
+      "marketList": "List your planet: import your crop prices from your UID, type them in, or attach a screenshot of your Greenmarket board. Then update prices, add or remove shop items, or take the listing down with buttons.",
       "marketCrops": "The crops featured in the current Greenmarket window.",
-      "currency": "A currency and what it is used for.",
-      "help": "What Mobai can do, plus a form to ask for help or report a problem, sent to the site team."
+      "currency": "A currency: where to get it and where to spend it.",
+      "help": "What Mobai can do, plus a form to ask for help or report a problem, sent to the site team.",
+      "hoyolabLink": "How to link your account, with a button to the page where you do it.",
+      "hoyolabStatus": "Your link, your last check-in, recent codes and anything that's paused.",
+      "hoyolabCheckin": "Do today's check-in now instead of waiting for Mobai's turn.",
+      "hoyolabRedeem": "Redeem one code, or every working code you haven't tried. Needs a link made on the site. You can start a check-in or a redeem yourself 3 times a day in total.",
+      "hoyolabAuto": "Turn the daily check-in and new codes on or off separately. The check-in usually runs within 15 hours of HoYoLAB's reset at midnight (UTC+8), at a different time for each player.",
+      "hoyolabNotify": "Pick what Mobai messages you about: problems only (the default), every result, or nothing. Problems are things like cookies that stopped working, a captcha or a check-in he couldn't fit in.",
+      "hoyolabUnlink": "Delete your cookies, check-in history and code history right away. It doesn't sign you out of HoYoLAB.",
+      "ask": "Ask anything about Petit Planet, in up to 300 characters. Answers come from this site with links to the pages, and they can be wrong. You can also mention Mobai or send him a direct message.",
+      "marketScan": "Scan your planet by Star Code and put its crop prices on the Market. Leave the code out to use your saved one. Turn on keep_listed to scan it again after every price change for 14 days.",
+      "marketAlertAdd": "Get a direct message when a planet posts a crop at your price or more, or a shop item at your price or less. You can have up to 10 alerts.",
+      "marketAlertList": "See your alerts.",
+      "marketAlertRemove": "Stop one of your alerts.",
+      "profileView": "See your Planet Passport, or fill in your details if you haven't yet. Only you see it.",
+      "profileEdit": "Change your in-game name, planet name, UID, server, Star Code and favorite Neighbor. You can also pick up to three best friends and a wide or tall passport.",
+      "profileUid": "Import from UID: type your UID to fill in your details, crop prices and outfit, then check them. One button saves your profile, lists your planet on the Market and shows your passport.",
+      "profileShare": "Post your passport in the channel. Anyone there can press its info button to see your in-game name, Star Code, UID and server, if you've saved them.",
+      "remindView": "See which birthday reminders you have on.",
+      "remindOn": "Turn on a birthday reminder: your favorite Neighbor's, the day before and on the day, or any Neighbor's, on the day.",
+      "remindOff": "Turn off one birthday reminder, or both.",
+      "remindMe": "Set a one-time reminder with your own message, up to 30 days ahead. Write the time like 10m, 2h or 1d.",
+      "reminders": "Your one-time reminders in this server, with their numbers.",
+      "remindCancel": "Cancel a one-time reminder by its number.",
+      "blueprintSearch": "Find up to five blueprints by name, server or place, with the most liked, newest or trending first.",
+      "blueprintShow": "One blueprint with its code, picture and the pieces it uses. Paste its link or type its name."
     },
     "extras": {
       "official": "Official news in a channel: new HoYoverse announcements and official Petit Planet posts, sent to the channel you set with /newschannel.",
       "moderation": "Moderation tools for server staff: warnings, automod, audit logs, and welcome messages.",
-      "community": "Polls, reminders, suggestions and scheduled announcements."
+      "community": "Polls, suggestions and scheduled announcements."
     },
     "unofficial": "Mobai is an unofficial fan project and is not affiliated with HoYoverse. Its game data comes from the public Miracle Parade API.",
     "copyCommand": "Copy the command {command}"
@@ -5035,6 +5100,7 @@
     "reportFailed": "Couldn't send. Try again.",
     "noEnd": "No end date given",
     "untilDate": "Until {date}",
+    "endsSoon": "Ends soon",
     "reportAsk": "Didn't work for you?",
     "reportYes": "Yes, report it",
     "reportNo": "Cancel"
@@ -5112,6 +5178,7 @@
   },
   "memosPage": {
     "metaTitle": "Memos: Every Quest by Story and Neighbor",
+    "keepsProgress": "The Memos page keeps the ones you tick in this browser. No sign-in needed.",
     "title": "Memos",
     "lead": "Quests in Petit Planet are called Memos. Some follow the planet's own story and some belong to a Neighbor, and each one asks you to do something before the next opens. These are the Memo titles with the requirement the game notes, in the game's own order.",
     "intro": "{count} planet story Memos in game order. Tap the double check where you're up to.",
@@ -6483,6 +6550,21 @@
     "dislikesIt": "Dislikes it",
     "likesBecause": "Likes: {tags}",
     "dislikesBecause": "Dislikes: {tags}"
+  },
+  "isletChests": {
+    "chest": "Chest",
+    "rareChest": "Rare chest",
+    "chestOpened": "Chest opened",
+    "rareChestOpened": "Rare chest opened",
+    "chestOpenedOn": "Chest opened on {name}",
+    "rareChestOpenedOn": "Rare chest opened on {name}",
+    "rareCount": "{count} of {total} rare chests opened",
+    "chestCount": "{count} of {total} chests opened",
+    "rareAll": "All {total} rare chests opened!",
+    "chestAll": "All {total} chests opened!",
+    "showLeft": "Show what's left",
+    "allDone": "You've opened every chest.",
+    "showAll": "Show all islets"
   },
   "isletMap": {
     "title": "Map of {name}",

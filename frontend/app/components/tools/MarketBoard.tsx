@@ -77,7 +77,7 @@ import { passportStamp } from "@/lib/passport-stamp";
 import { marketCardPath } from "@/lib/share-card/market";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
-import { currentBoard, listFillingUp } from "@/lib/market-live";
+import { currentBoard, listFillingUp, quietReadsAfter } from "@/lib/market-live";
 import {
   MARKET_VIEWS,
   PRICE_CHANGE_LOCAL_HOURS,
@@ -128,12 +128,28 @@ interface Loaded {
   data: MarketBoardData | null;
   skew: number;
   failed: boolean;
+  quietReads: number;
   cropsOnly?: boolean;
 }
 
 function afterFailure(held: Loaded | null, server: GameServer, stamp: number): Loaded {
-  const kept = held?.server === server ? held : { server, data: null, skew: 0 };
+  const kept = held?.server === server ? held : { server, data: null, skew: 0, quietReads: 0 };
   return { ...kept, stamp, failed: true };
+}
+
+function afterRead(held: Loaded | null, server: GameServer, stamp: number, data: MarketBoardData, skew: number): Loaded {
+  const before =
+    held?.server === server && held.data && !held.cropsOnly
+      ? { data: held.data, quietReads: held.quietReads }
+      : null;
+  return {
+    server,
+    stamp,
+    data,
+    skew,
+    failed: false,
+    quietReads: quietReadsAfter(before, data),
+  };
 }
 
 function artOf(item: { id: string; kind: EntityKind; icon?: string }) {
@@ -482,9 +498,18 @@ export function MarketBoard({
   const server = address.server ?? remembered;
   const shareHash = useShareHash();
   const [stamp, setStamp] = useState(0);
+  const [reloads, setReloads] = useState(0);
   const [loaded, setLoaded] = useState<Loaded | null>(
     firstCrops && isServer(firstCrops.server)
-      ? { server: firstCrops.server, stamp: 0, data: firstCrops, skew: 0, failed: false, cropsOnly: true }
+      ? {
+          server: firstCrops.server,
+          stamp: 0,
+          data: firstCrops,
+          skew: 0,
+          failed: false,
+          quietReads: 0,
+          cropsOnly: true,
+        }
       : null,
   );
   const [own, setOwn] = useState<HeldMarket | null>(null);
@@ -522,8 +547,8 @@ export function MarketBoard({
     editorApi
       .marketBoard(server, locale, EVERY_SHOP_ITEM)
       .then((data) => {
-        if (!current) return;
-        setLoaded({ server, stamp, data, skew: Date.parse(data.now) - Date.now(), failed: false });
+        const skew = Date.parse(data.now) - Date.now();
+        if (current) setLoaded((held) => afterRead(held, server, stamp, data, skew));
       })
       .catch(() => {
         if (current) setLoaded((held) => afterFailure(held, server, stamp));
@@ -571,7 +596,11 @@ export function MarketBoard({
     };
   }, [userId]);
 
-  const reload = () => setStamp((value) => value + 1);
+  const readAgain = () => setStamp((value) => value + 1);
+  const reload = () => {
+    setReloads((value) => value + 1);
+    readAgain();
+  };
   const pickServer = (id: GameServer) => {
     setServer(id);
     change((current) => ({ ...current, server: null }));
@@ -602,11 +631,11 @@ export function MarketBoard({
   const held = useMemo<HeldBoard | null>(
     () =>
       loaded?.server === server && loaded.data && (loaded.failed || !loaded.cropsOnly)
-        ? { data: loaded.data, skew: loaded.skew, failed: loaded.failed }
+        ? { data: loaded.data, skew: loaded.skew, failed: loaded.failed, quietReads: loaded.quietReads }
         : null,
     [loaded, server],
   );
-  const endedAt = useBoardRefresh(view === "trading" ? null : held, () => setStamp((value) => value + 1));
+  const endedAt = useBoardRefresh(view === "trading" ? null : held, readAgain);
   const boardNow = now === null ? null : Math.max(now, endedAt) + (loaded?.skew ?? 0);
   const data = useMemo(
     () => heldData && (boardNow === null ? heldData : currentBoard(heldData, boardNow)),
@@ -642,7 +671,7 @@ export function MarketBoard({
       const { starCode, name } = listing;
       rememberPlanet({ starCode, name, server: listing.server });
       if (listing.server !== server) change((current) => ({ ...current, server: listing.server }));
-      reload();
+      readAgain();
     },
   });
   const scan = scanning.state?.scan ?? null;
@@ -755,9 +784,13 @@ export function MarketBoard({
           ),
           now,
         );
+  const empty = data !== null && (view === "crops" ? data.crops.length : data.shop.length) === 0;
+  const elsewhere = data === null ? 0 : view === "crops" ? Math.max(data.planets, data.shopPlanets) : data.planets;
+  const outOfDate = empty && loaded?.failed === true;
+  const counted = outOfDate ? null : data;
   const status = [
-    view === "goods" && data ? t("board.items", { count: data.shopItems }) : null,
-    data ? t("board.planets", { count: view === "goods" ? data.shopPlanets : data.planets }) : null,
+    view === "goods" && counted ? t("board.items", { count: counted.shopItems }) : null,
+    counted ? t("board.planets", { count: view === "goods" ? counted.shopPlanets : counted.planets }) : null,
     turn ? t(view === "crops" ? "board.pricesChangeIn" : "board.restocksIn", turn) : null,
   ].filter((part): part is string => part !== null);
 
@@ -767,11 +800,12 @@ export function MarketBoard({
   const openOffers = useMarketOffers(
     server,
     trading ? null : (openCrop?.id ?? openGood?.id ?? null),
-    stamp,
+    reloads,
+    (view === "crops" ? heldData?.cropsUntil : heldData?.shopUntil) ?? "",
     openCrop ?? openGood,
     boardNow,
   );
-  const nothingOffered = { offers: [], planets: 0, state: "ready", more: null, retry: reload } as const;
+  const nothingOffered = { offers: [], planets: 0, state: "ready", retrying: false, more: null, retry: reload } as const;
   const sought =
     address.item && data && !trading && !openCrop && !openGood
       ? (view === "crops" ? catalog.crops : catalog.goods).find((each) => each.id === address.item)
@@ -798,6 +832,14 @@ export function MarketBoard({
       : filling.since === null
         ? t("filling.noneUntimed", { name: openName })
         : timed(view === "crops" ? "filling.noCrop" : "filling.noGood", filling.since);
+  const emptyText = outOfDate
+    ? t(view === "crops" ? "board.refreshFailedCrops" : "board.refreshFailedGoods")
+    : elsewhere > 0
+      ? t(view === "crops" ? "board.onlyGoods" : "board.onlyCrops", {
+          count: elsewhere,
+          place: t(view === "crops" ? "views.goods" : "views.crops"),
+        })
+      : t(view === "crops" ? "board.emptyCrops" : "board.emptyGoods");
   const listCta = (
     <div className="flex flex-col items-start gap-2.5 py-2">
       <p className="text-small text-muted">{nobodyYet}</p>
@@ -830,8 +872,6 @@ export function MarketBoard({
         </div>
       </details>
     ) : null;
-  const empty = data !== null && (view === "crops" ? data.crops.length : data.shop.length) === 0;
-  const elsewhere = data === null ? 0 : view === "crops" ? Math.max(data.planets, data.shopPlanets) : data.planets;
 
   return (
     <>
@@ -955,19 +995,19 @@ export function MarketBoard({
                 {t("board.wants", { crops: format.list(wantedNames, { type: "conjunction" }) })}
               </p>
             )}
-            {filling && (
+            {filling && !outOfDate && (
               <p className="text-fine">
                 {filling.since === null
                   ? t("filling.untimed")
                   : timed(view === "crops" ? "filling.crops" : "filling.goods", filling.since)}
               </p>
             )}
-            {!waiting && loaded.failed && data && (
+            {!waiting && loaded.failed && data && !outOfDate && (
               <p role="status" className="text-fine font-bold">
                 {t("board.refreshFailed")}
               </p>
             )}
-            {data?.partner && (
+            {data?.partner && !outOfDate && (
               <ScanCredit
                 checkedAt={view === "crops" ? data.partner.cropsCheckedAt : data.partner.shopCheckedAt}
                 now={now}
@@ -984,6 +1024,19 @@ export function MarketBoard({
             <RefreshCw aria-hidden className={cn("size-4", waiting && "animate-spin")} strokeWidth={2.6} />
           </button>
         </div>
+      )}
+
+      {!trading && (
+        <p className="text-fine text-muted">
+          {t.rich("mobaiAlert", {
+            command: (chunks) => <code className="font-mono text-ink">{chunks}</code>,
+            link: (chunks) => (
+              <Link href="/tools/discord-bot" className="link tap">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
       )}
 
       {admin && openReports !== null && openReports > 0 && (
@@ -1035,7 +1088,7 @@ export function MarketBoard({
               onOpen={(id) => openItem("goods", id)}
             />
           )}
-          {view === "crops" && (!empty || wanted.length > 0) && (
+          {view === "crops" && (!empty || (wanted.length > 0 && !outOfDate)) && (
             <CropsView
               crops={data.crops}
               wanted={wanted}
@@ -1048,6 +1101,7 @@ export function MarketBoard({
           {empty && (
             <EmptyState
               mark="market"
+              role={outOfDate ? "status" : undefined}
               className="mt-3"
               action={
                 <>
@@ -1074,14 +1128,7 @@ export function MarketBoard({
                 </>
               }
             >
-              {elsewhere > 0
-                ? t(view === "crops" ? "board.onlyGoods" : "board.onlyCrops", {
-                    count: elsewhere,
-                    place: t(view === "crops" ? "views.goods" : "views.crops"),
-                  })
-                : view === "crops"
-                  ? t("board.emptyCrops")
-                  : t("board.emptyGoods")}
+              {emptyText}
             </EmptyState>
           )}
         </div>

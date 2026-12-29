@@ -436,6 +436,34 @@ describe("sections of an entry page", () => {
       expect(said).toContain("It opens after you land on 8 different islets.");
     });
 
+    it("lists what Surprise Chests of its own zone can drop, as chances, and never on an encounter islet", async () => {
+      const chest = (zone: string) => `${zone} Starsea Voyage Surprise Chest (Chance)`;
+      const piece = (id: string, name: string, extra: object[], sources: string[] = []) => ({
+        id: `furniture.${id}`, slug: name.toLowerCase().replace(/ /g, "-"), kind: "furniture", name: { eng: name }, description: {}, extra,
+        sources: { value: sources.map((label) => ({ type: "other", label: { eng: label } })) },
+      });
+      world.listed = {
+        furniture: [
+          piece("1", "Straw Table", [row("Obtained from", `Glenn's Goods; ${chest("Hexia")}`)]),
+          piece("2", "Straw Chair", [], [chest("Hexia")]),
+          piece("3", "Sun Lounger", [], [chest("Taffeh")]),
+          piece("4", "Snow Art", [], [chest("Season of Snowfall")]),
+          piece("5", "Shop Lamp", [row("Obtained from", "Glenn's Goods")]),
+        ],
+        forage: [{ id: "forage.1", slug: "pine-seed", kind: "forage", name: { eng: "Pine Seed" }, description: {}, extra: [row("Obtained from", chest("Season of Snowfall"))] }],
+      };
+      const chests = async (section: string, type = cactus.type) =>
+        (await page({ ...cactus, type, specialties: [], zone: { table: "islets", section } } as unknown as Partial<Entity>)).sections.find(({ title }) => title === "From chests here")?.body;
+      const line = "Each of these is a chance drop from the Surprise Chests in this zone.";
+      expect(await chests("hexia-h83")).toBe(`${line} Straw Table Straw Chair`);
+      expect(await chests("season-of-snowfall-h84")).toBe(`${line} Snow Art Pine Seed`);
+      expect(await chests("taffeh-t31")).toBe(`${line} Sun Lounger`);
+      expect(await chests("encounters", "encounter")).toBeUndefined();
+      expect(await chests("hexia-h83", "encounter")).toBeUndefined();
+      world.listed = {};
+      expect(await chests("hexia-h83")).toBeUndefined();
+    });
+
     it("introduces the Neighbor of an encounter islet with what they are best at", async () => {
       world.entities = [
         { id: "neighbor.1", slug: "msafiri", kind: "neighbor", name: { eng: "Msafiri" }, description: {}, birthday: { value: { month: 8, day: 8 } }, lovedGifts: [{ kind: "furniture", id: "furniture.1" }] },

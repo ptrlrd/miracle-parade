@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";
-import { FoundCount, FoundToggle } from "@/app/components/found";
+import { FoundCount, FoundToggle } from "@/app/components/found/FoundToggle";
 import {
   Badge,
   Button,

@@ -48,6 +48,7 @@ export interface BrowseCard {
   tab?: string;
   scene?: ScenePicture;
   pieceIds?: string[];
+  chests?: boolean;
   fields: Record<string, BrowseValue>;
 }
 
@@ -137,6 +138,7 @@ export interface BrowseConfig {
   bar?: BrowseBar;
   groups?: BrowseOption[];
   numbered?: boolean;
+  chests?: boolean;
 }
 
 export interface BrowseData {

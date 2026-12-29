@@ -1,6 +1,6 @@
 import re
 from functools import lru_cache
-from typing import Any, NamedTuple
+from typing import Any, Literal, NamedTuple
 from urllib.parse import urlsplit
 
 from pydantic import Field, SecretStr, field_validator
@@ -57,6 +57,7 @@ class Settings(BaseSettings):
 
     gg_api_key: SecretStr = Field(SecretStr(""), validation_alias="GG_API_KEY")
     glenns_goods_url: str = "https://glennsgoods.com"
+    market_old_readings: Literal["show", "hide"] = "show"
 
     hoyolab_enabled: bool = False
     hoyolab_allowed_discord_ids: str = ""

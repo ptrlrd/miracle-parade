@@ -9,7 +9,7 @@ import { UNCOLLECTED_KINDS } from "@/lib/entity-links";
 import type { EntityKind } from "@/types/game-data";
 import { useFound, useFoundAmong, useFoundReady, useFoundTally } from "./found-store";
 
-function Tick({ className }: { className?: string }) {
+export function Tick({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 20 20"
