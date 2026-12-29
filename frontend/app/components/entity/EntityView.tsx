@@ -2126,7 +2126,11 @@ export async function EntityView({ entity }: { entity: Entity }) {
           ],
         },
       ];
-      const regular = playerListings.filter((listing) => !listing.temporary);
+      const sold =
+        playerListings.length > 0
+          ? playerListings
+          : (listingsFromTable(withItemRefs(await getDataTable(SHOP_TABLE).catch(() => null), allItems), locale as Locale).get(entity.id) ?? []);
+      const regular = sold.filter((listing) => !listing.temporary && !sellsForNeighbors(listing.sectionId));
       const obtainedRow = extraByLabel.get(OBTAINED_ROW) ?? extraByLabel.get(HOW_TO_GET_ROW);
       const howRow = extraByLabel.get(HOW_TO_GET_ROW)?.value.eng ?? "";
       const seller = regular.length === 0 ? allShops.find((shop) => shop.name.eng && howRow.startsWith(`${shop.name.eng}:`)) : undefined;
@@ -2177,7 +2181,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
       if (how.length > 0) {
         const obtainedFrom = extraByLabel.get(OBTAINED_ROW)?.value.eng ?? "";
         const sellers = [...regular.flatMap((listing) => allShops.find((shop) => shop.stock && listing.sectionId.startsWith(shop.stock.prefix)) ?? []), ...(seller ? [seller] : [])];
-        leadBlock = <FactStrip facts={leadFacts([{ label: s.acquisition.furniture, icon: "bag", value: small(joinList(locale as Locale, how)) }, ...prices])} />;
+        leadBlock = (
+          <FactStrip
+            facts={leadFacts([{ label: s.acquisition.furniture, icon: "bag", value: small(joinList(locale as Locale, how)) }, ...prices])}
+            className="lg:items-stretch! lg:[&>div:not(:first-child)]:pt-4"
+          />
+        );
         hiddenRows.add(HOW_TO_GET_ROW);
         const saysMore = ownSource && skinBanner(extraByLabel.get(OBTAINED_ROW)?.value, banners);
         const sellerNamed = sellers.some((shop) => shop.name.eng && obtainedFrom.includes(shop.name.eng));

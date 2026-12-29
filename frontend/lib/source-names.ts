@@ -4,8 +4,6 @@ export const SHORT_SOURCES = {
   "Limited-Time Purchase at Loomix Mart": "loomix",
   "Starsea Call": "starseaCall",
   "Memo Task Reward": "memo",
-  "At the beginning of the game": "memo",
-  "From the Memo about painting your first path": "memo",
   "Neighbor Bond Quest Reward": "bondQuest",
   "Neighbor Keepsakes": "keepsakes",
   "Omnidex Reward": "omnidex",

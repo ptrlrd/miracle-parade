@@ -433,6 +433,19 @@ describe("the facts under the title", () => {
     expect((await view(shovel([]))).strip).toEqual([]);
   });
 
+  it("finds the shop of an item that the shop table only names", async () => {
+    const box = make("item", "4", "Taffeh Inspo Gift Box I", { category: "gift-box", sellPrice: nothing, contents: [], related: [], extra: [row("Shop price", "50 Dough")] });
+    world.entities = [box, make("shop", "glenns-goods", "Glenn's Goods", { stock: { table: "shops", prefix: "glenn-" }, currencies: [] })];
+    world.tables = {
+      shops: table([
+        { id: "glenn-inspo-boxes", title: { eng: "Glenn's Goods: Inspo gift boxes" }, rows: [{ item: [{ name: { eng: "Taffeh Inspo Gift Box I" } }], price: 50, currency: { eng: "Dough" } }] },
+      ]),
+    };
+    const page = await view(box);
+    expect(page.strip).toEqual(["How to get: Glenn's Goods", "Shop price: 50 Dough"]);
+    expect(page.details).not.toContain("Shop price");
+  });
+
   it("shows the paid price of an item whose first ones are free", async () => {
     const anchor = [{ ref: "item.3", name: { eng: "Star Anchor" } }];
     const shelf = { id: "loomix-star-anchor", title: { eng: "Loomix Mart: Star Anchor" }, columns: [] };
