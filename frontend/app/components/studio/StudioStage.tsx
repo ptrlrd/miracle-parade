@@ -4,6 +4,7 @@ import { useId, useState, type KeyboardEvent, type ReactNode, type RefObject } f
 import { useTranslations } from "next-intl";
 import {
   CharacterStage,
+  type DressedState,
   type StageHandle,
   type StageQuality,
   type StageSource,
@@ -12,6 +13,8 @@ import {
 import type { CameraPreset, Motion } from "@/app/components/model/character-scene";
 import type { Look } from "@/lib/character";
 import { cn } from "@/lib/cn";
+import { pictureStyle, type PictureBackground } from "@/lib/studio-backgrounds";
+import { canShow3d, StageState } from "./StageState";
 
 const ORBIT_KEYS: Record<string, [number, number]> = {
   ArrowLeft: [-1, 0],
@@ -28,16 +31,19 @@ export function StudioStage({
   autoRotate,
   backdrop,
   label,
+  name,
   handle,
   backdropRef,
+  picture,
   onStatus,
   onClipFailed,
   onAutoRotateStop,
   onResetView,
   source,
   neverBare,
+  lively,
+  onDressed,
   onRefused,
-  onShown,
   top,
   bottom,
   className,
@@ -49,16 +55,19 @@ export function StudioStage({
   autoRotate: boolean;
   backdrop: string;
   label: string;
+  name: string | null;
   handle: RefObject<StageHandle | null>;
   backdropRef?: RefObject<HTMLDivElement | null>;
+  picture?: PictureBackground | null;
   onStatus?: (status: StageStatus) => void;
   onClipFailed: (id: string) => void;
   onAutoRotateStop: () => void;
   onResetView: () => void;
   source?: StageSource;
   neverBare?: boolean;
+  lively?: boolean;
+  onDressed?: (state: DressedState) => void;
   onRefused?: () => void;
-  onShown?: (look: Look) => void;
   top?: ReactNode;
   bottom?: ReactNode;
   className?: string;
@@ -66,6 +75,11 @@ export function StudioStage({
   const t = useTranslations("studio");
   const hint = useId();
   const [status, setStatus] = useState<StageStatus>("loading");
+  const [attempt, setAttempt] = useState(0);
+  const settle = (next: StageStatus) => {
+    setStatus(next);
+    onStatus?.(next);
+  };
 
   const keys = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -85,15 +99,20 @@ export function StudioStage({
       data-backdrop={backdrop}
       className={cn("studio-backdrop relative isolate overflow-hidden rounded-panel", className)}
     >
+      {picture && (
+        <div aria-hidden data-picture={picture.id} className="absolute inset-0" style={pictureStyle(picture)} />
+      )}
+      {top}
       <div
         tabIndex={0}
         role="group"
         aria-label={t("view.label")}
         onKeyDown={keys}
         aria-describedby={hint}
-        className="absolute inset-0 rounded-panel outline-offset-[-4px] max-lg:top-[3.25rem] focus-visible:outline-[3px] focus-visible:outline-focus"
+        className="absolute inset-0 rounded-panel outline-offset-[-4px] focus-visible:outline-[3px] focus-visible:outline-focus"
       >
         <CharacterStage
+          key={attempt}
           ref={handle}
           look={look}
           label={label}
@@ -103,16 +122,14 @@ export function StudioStage({
           autoRotate={autoRotate}
           touchAction="none"
           notes={false}
-          onStatus={(next) => {
-            setStatus(next);
-            onStatus?.(next);
-          }}
+          onStatus={settle}
           onClipFailed={onClipFailed}
           onAutoRotateStop={onAutoRotateStop}
           source={source}
           neverBare={neverBare}
+          lively={lively}
+          onDressed={onDressed}
           onRefused={onRefused}
-          onShown={onShown}
           className="h-full"
         />
         <p id={hint} className="sr-only">
@@ -120,26 +137,16 @@ export function StudioStage({
         </p>
       </div>
       {status !== "ready" && (
-        <p
-          role="status"
-          className="pointer-events-none absolute inset-0 grid place-items-center pr-16 pl-4 text-center"
-        >
-          <span className="inline-flex min-h-10 max-w-full items-center gap-2.5 rounded-ctl border border-line-strong bg-chip px-4 py-1.5 font-display text-balance text-small font-extrabold text-ink">
-            {status === "loading" && (
-              <span aria-hidden className="size-2.5 rounded-ctl bg-action motion-safe:animate-pulse" />
-            )}
-            {status === "loading" ? t("loading") : null}
-            {status === "failed" ? <StageFailed /> : null}
-          </span>
-        </p>
+        <StageState
+          state={status === "loading" ? "loading" : canShow3d() ? "failed" : "no3d"}
+          name={name}
+          onRetry={() => {
+            settle("loading");
+            setAttempt((count) => count + 1);
+          }}
+        />
       )}
-      {top}
       {bottom}
     </div>
   );
-}
-
-function StageFailed() {
-  const t = useTranslations("model");
-  return <>{t("unavailable")}</>;
 }

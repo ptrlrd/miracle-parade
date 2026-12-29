@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 const SPEAK_DELAY = 350;
-const NOTICE_TIME = 4200;
+const NOTICE_TIME = 5000;
 
 export interface Notice {
   message: string;
@@ -74,7 +74,7 @@ export function NoticeChip({ voice, className }: { voice: StudioVoice; className
   return (
     <div role="status" className={className}>
       {notice && (
-        <p className="w-fit max-w-full rounded-ctl border border-line-strong bg-chip px-3.5 py-2 text-center text-fine font-bold text-ink lg:text-left">
+        <p className="w-fit max-w-full rounded-ctl border border-line-strong bg-chip px-3.5 py-2 text-center text-fine font-bold text-balance text-ink">
           {notice.message}
         </p>
       )}

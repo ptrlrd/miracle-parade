@@ -10,7 +10,11 @@ vi.mock("./market-render", () => ({
     return new ArrayBuffer(8);
   },
 }));
-vi.mock("./fonts", () => ({ cardFonts: async () => ({ fonts: [] }), glyphFonts: async () => [] }));
+vi.mock("./fonts", async (original) => ({
+  ...(await original<object>()),
+  cardFonts: async () => ({ fonts: [] }),
+  glyphFonts: async () => [],
+}));
 vi.mock("./pictures", () => ({ loadPictures: async () => new Map() }));
 vi.mock("@/lib/backend", () => ({ backendGetFresh: async () => fetched.source }));
 

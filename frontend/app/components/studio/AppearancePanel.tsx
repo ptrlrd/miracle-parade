@@ -37,10 +37,10 @@ function useColorChoice(colorKey: LookColor) {
   return { t, swatches, chosen, label, pick };
 }
 
-export function SkinCards({ row = false }: { row?: boolean }) {
+export function SkinCards() {
   const { t, swatches, chosen, label, pick } = useColorChoice("skin");
   return (
-    <CardGrid row={row} label={t(GROUP_KEY.skin)}>
+    <CardGrid label={t(GROUP_KEY.skin)}>
       {swatches.map((swatch, index) => {
         const active = chosen === swatch.id;
         const name = label(index);
@@ -48,6 +48,7 @@ export function SkinCards({ row = false }: { row?: boolean }) {
           <li key={swatch.id} className="relative min-w-0">
             <button
               type="button"
+              data-card
               aria-pressed={active}
               aria-label={name}
               onClick={() => pick(swatch, name)}
@@ -72,7 +73,7 @@ export function SkinCards({ row = false }: { row?: boolean }) {
   );
 }
 
-const CHIP = "relative grid size-11 cursor-pointer place-items-center rounded-ctl border-[3px] transition-[border-color,transform] duration-150 active:scale-95";
+const CHIP = "relative grid size-11 flex-none cursor-pointer place-items-center rounded-ctl border-[3px] transition-[border-color,transform] duration-150 active:scale-95";
 
 function chip(active: boolean): string {
   return cn(CHIP, active ? "border-pick" : "border-line hover:border-line-strong");
@@ -101,7 +102,7 @@ function ColorChips({ colorKey }: { colorKey: Exclude<LookColor, "skin"> }) {
       role="radiogroup"
       aria-label={t(GROUP_KEY[colorKey])}
       onKeyDown={move}
-      className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] justify-items-center gap-2"
+      className="flex gap-2 max-md:-mx-1 max-md:overflow-x-auto max-md:p-1 max-md:[scrollbar-width:none] md:grid md:grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] md:justify-items-center"
     >
       {options.map((swatch, index) => {
         const active = (swatch?.id ?? null) === chosen;
@@ -140,9 +141,9 @@ export function ColorPanel({ name, targets }: { name: string; targets: readonly 
   return (
     <section
       aria-label={t("colorPanel")}
-      className="flex min-w-0 flex-col gap-3 rounded-tile border-2 border-line bg-panel p-3 lg:sticky lg:top-0 lg:self-start"
+      className="flex min-w-0 flex-col gap-3 md:order-last md:rounded-tile md:border-2 md:border-line md:bg-panel md:p-3 lg:sticky lg:top-0 lg:self-start"
     >
-      <h3 className="font-display text-subhead leading-tight break-words">{name}</h3>
+      <h3 className="font-display text-subhead leading-tight break-words max-md:sr-only">{name}</h3>
       {targets.map((target) => (
         <ColorChips key={target} colorKey={target} />
       ))}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
 import { Hyphenated } from "@/app/components/ui/Hyphenated";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -14,9 +15,27 @@ export interface PageBandProps {
   className?: string;
   compact?: boolean;
   inlineActions?: boolean;
+  row?: boolean;
 }
 
-export function PageBand({ title, lead, crumb, actions, tone, count, children, className, compact, inlineActions }: PageBandProps) {
+export function PageBand({ title, lead, crumb, actions, tone, count, children, className, compact, inlineActions, row }: PageBandProps) {
+  if (row) {
+    return (
+      <div className={cn("band-night", tone, className)}>
+        <div className="container-page flex min-h-12 items-center gap-1.5 lg:min-h-18">
+          {crumb && (
+            <>
+              <Link href={crumb.href} className="inline-flex min-h-11 min-w-11 items-center text-small font-semibold text-muted no-underline hover:underline">
+                {crumb.label}
+              </Link>
+              <ChevronRight aria-hidden className="size-4 flex-none text-muted rtl:rotate-180" strokeWidth={2.5} />
+            </>
+          )}
+          <h1 className="min-w-0 truncate text-subhead lg:text-headline">{title}</h1>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={cn("band-night", tone, className)}>
       <div className={cn("container-page pb-6 pt-1 sm:pb-8", compact && "max-sm:pb-1")}>

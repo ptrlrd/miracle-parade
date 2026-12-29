@@ -89,6 +89,12 @@ def test_an_unknown_icon_comes_back_without_a_crop(anon, stocked, monkeypatch): 
     assert second["crop"]["id"] == "tomato"
 
 
+def test_a_held_crop_is_never_matched(anon, stocked, monkeypatch):  # noqa: F811
+    answer_with(monkeypatch, rows_of(("secret berry", "up", 20)))
+    (row,) = anon.post(SCAN, json={"data": png()}).json()["rows"]
+    assert row["crop"] is None and row["name"] == "secret berry"
+
+
 def test_a_price_out_of_range_is_flagged_not_dropped(anon, stocked, monkeypatch):  # noqa: F811
     answer_with(monkeypatch, rows_of(("tomato", "up", 400), ("wheat", "up", 3)))
     rows = anon.post(SCAN, json={"data": png()}).json()["rows"]

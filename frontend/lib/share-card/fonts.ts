@@ -17,6 +17,9 @@ interface FontSpec {
 
 export const HEADING_FONT = "Baloo 2";
 export const TEXT_FONT = "Nunito";
+export const TITLE_FONT = "Fraunces";
+export const TITLE_SCRIPT_FONT = "Title script";
+export const TITLE_WEIGHT = 600;
 
 const BASE_FONTS: FontSpec[] = [
   { name: HEADING_FONT, weight: 800, file: "baloo2-800.ttf" },
@@ -30,6 +33,15 @@ export const SCRIPT_FONTS: Partial<Record<Locale, string>> = {
   cht: "Noto Sans TC",
   kor: "Noto Sans KR",
   tha: "Noto Sans Thai",
+};
+
+export const TITLE_SCRIPT_FONTS: Partial<Record<Locale, string>> = {
+  rus: "Noto Serif",
+  jpn: "Noto Serif JP",
+  chs: "Noto Serif SC",
+  cht: "Noto Serif TC",
+  kor: "Noto Serif KR",
+  tha: "Noto Serif Thai",
 };
 
 const SCRIPT_WEIGHTS: CardFont["weight"][] = [700, 900];
@@ -133,6 +145,29 @@ export async function cardFonts(
     fonts: [...base, ...scriptFonts],
     scriptReady: !script || !glyphs || scriptFonts.length === SCRIPT_WEIGHTS.length,
     baseReady: base.length === BASE_FONTS.length,
+  };
+}
+
+let titleFont: Promise<CardFont> | null = null;
+
+function loadTitleFont(): Promise<CardFont> {
+  titleFont ??= readBundledFont({ name: TITLE_FONT, weight: TITLE_WEIGHT, file: "fraunces-600.ttf" });
+  titleFont.catch(() => {
+    titleFont = null;
+  });
+  return titleFont;
+}
+
+export async function titleFonts(locale: Locale, text: string): Promise<{ fonts: CardFont[]; ready: boolean }> {
+  const script = TITLE_SCRIPT_FONTS[locale];
+  const glyphs = script ? glyphsToSubset(text) : "";
+  const [base, extra] = await Promise.all([
+    loadTitleFont(),
+    script && glyphs ? loadSubset(script, TITLE_WEIGHT, glyphs) : null,
+  ]);
+  return {
+    fonts: extra ? [base, { ...extra, name: TITLE_SCRIPT_FONT }] : [base],
+    ready: !script || !glyphs || extra !== null,
   };
 }
 

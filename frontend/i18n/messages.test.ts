@@ -51,8 +51,8 @@ describe("an English sentence in a language that lacks it", () => {
     /,\s*plural\s*,/.test(text),
   );
 
-  it("follows the English plural rules, not those of the page", async () => {
-    const messages = await messagesFor("rus");
+  it("follows the English plural rules, not those of the page", () => {
+    const messages = englishFallback(eng) as typeof eng;
     const t = createTranslator({ locale: "ru" as Locale, messages, namespace: "marketBoard.planetScan" });
     expect([1, 21, 51].map((count) => t("stock", { count }))).toEqual([
       "1 item in the shop",

@@ -3,9 +3,14 @@ import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
 import { backendGetFresh } from "@/lib/backend";
 import { gameName, SITE_NAME } from "@/lib/seo";
 import { SITE_ICON, SITE_ICON_ON_DARK, SITE_URL } from "@/lib/site";
-import { cardFonts, glyphFonts } from "./fonts";
+import { asJpeg, composeArt, finishCard, type CardArt } from "./compose";
+import { cardFonts, glyphFonts, titleFonts } from "./fonts";
+import { keepRecent } from "./kept";
+import type { LinkCard } from "./link-card";
+import { homeLinkCard, linkCard } from "./link-resolve";
 import { cardText, type CardModel } from "./model";
-import { loadPictures } from "./pictures";
+import { renderOverlay } from "./overlay";
+import { loadPicture, loadPictures } from "./pictures";
 import { renderCard, type CardChrome } from "./render";
 import {
   marketCardModel,
@@ -20,34 +25,32 @@ import { renderMarketCard } from "./market-render";
 import { renderWithFallback } from "./safe-render";
 import { SAMPLE_PASSPORT } from "./sample";
 import { cardModel, cardWords, homeCard, type CardWords } from "./resolve";
+import { createSlots } from "./slots";
+import { plainTitle } from "./title-fit";
+import type { CardImageFormat, CardTarget } from "./url";
 
 export interface RenderedCard {
-  png: ArrayBuffer;
+  image: Uint8Array<ArrayBuffer>;
+  type: "image/jpeg" | "image/png";
   complete: boolean;
   ms: number;
 }
 
+type Drawing = Omit<RenderedCard, "ms">;
+
 const DOMAIN = new URL(SITE_URL).host;
 const KEEP_MS = 6 * 60 * 60 * 1000;
 const CACHE_SIZE = 120;
+const ART_CACHE_SIZE = 40;
 const MAX_RENDERS = 2;
+const MAX_WAITING = 8;
 const KEEPING = process.env.NODE_ENV === "production";
 
-const rendered = new Map<string, { at: number; card: RenderedCard }>();
+const finished = keepRecent<Drawing>(CACHE_SIZE, KEEP_MS);
+const drawings = keepRecent<Drawing>(CACHE_SIZE, KEEP_MS);
+const compositions = keepRecent<CardArt>(ART_CACHE_SIZE, KEEP_MS);
 const inFlight = new Map<string, Promise<RenderedCard>>();
-let running = 0;
-const waiting: (() => void)[] = [];
-
-async function withSlot<T>(work: () => Promise<T>): Promise<T> {
-  if (running >= MAX_RENDERS) await new Promise<void>((resolve) => waiting.push(resolve));
-  running += 1;
-  try {
-    return await work();
-  } finally {
-    running -= 1;
-    waiting.shift()?.();
-  }
-}
+const slots = createSlots(MAX_RENDERS);
 
 function chromeText(words: CardWords): Omit<CardChrome, "logo" | "homeLogo"> {
   return {
@@ -87,38 +90,79 @@ async function draw(words: CardWords, model: CardModel, strict: boolean): Promis
   );
 }
 
-async function build(locale: Locale, href: string): Promise<RenderedCard> {
-  const started = performance.now();
-  const done = (png: ArrayBuffer, complete: boolean) => ({ png, complete, ms: performance.now() - started });
-  const words = await cardWords(locale);
-  const found = await cardModel(words, href).catch(() => null);
-  const own = await draw(words, found ?? homeCard(words), true).catch(() => null);
-  if (own) return done(own, found !== null);
-  const english = locale === DEFAULT_LOCALE ? words : await cardWords(DEFAULT_LOCALE);
-  const fallback = locale === DEFAULT_LOCALE ? found : await cardModel(english, href).catch(() => null);
-  const plain = await draw(english, fallback ?? homeCard(english), false).catch(() => null);
-  if (plain) return done(plain, false);
-  const bare = await renderCard(homeCard(english), { ...chromeText(english), logo: null, homeLogo: null }, new Map(), []);
-  return done(bare, false);
+async function artFor(card: LinkCard): Promise<CardArt> {
+  const key = JSON.stringify([card.layout, card.backdrop, card.subjects]);
+  const known = compositions.get(key);
+  if (known) return known;
+  const art = await composeArt(card);
+  if (KEEPING && art.whole) compositions.set(key, art);
+  return art;
 }
 
-export function shareCard(locale: Locale, href: string): Promise<RenderedCard> {
-  const key = `${locale}${href}`;
-  const known = rendered.get(key);
-  if (known && Date.now() - known.at < KEEP_MS) {
-    rendered.delete(key);
-    rendered.set(key, known);
-    return Promise.resolve({ ...known.card, ms: 0 });
-  }
+async function drawLinkCard(
+  card: LinkCard,
+  locale: Locale,
+  format: CardImageFormat,
+  strict: boolean,
+): Promise<Drawing | null> {
+  const key = JSON.stringify([locale, format, card]);
+  const known = drawings.get(key);
+  if (known) return known;
+  const { fonts, ready } = await titleFonts(locale, plainTitle(card.title));
+  if (strict && !ready) return null;
+  const [art, logo] = await Promise.all([artFor(card), loadPicture(SITE_ICON_ON_DARK)]);
+  const overlay = await renderOverlay(card, locale, logo, fonts);
+  const drawing: Drawing = {
+    image: await finishCard(art.picture, overlay, format),
+    type: format === "png" ? "image/png" : "image/jpeg",
+    complete: logo !== null && ready && art.whole,
+  };
+  if (KEEPING && drawing.complete) drawings.set(key, drawing);
+  return drawing;
+}
+
+async function newDrawing(words: CardWords, href: string, format: CardImageFormat): Promise<Drawing | null> {
+  const found = await linkCard(words, href).catch(() => null);
+  const own = await drawLinkCard(found ?? homeLinkCard(), words.locale, format, true);
+  if (own) return { ...own, complete: own.complete && found !== null };
+  const english = await linkCard(await cardWords(DEFAULT_LOCALE), href).catch(() => null);
+  const plain = await drawLinkCard(english ?? homeLinkCard(), DEFAULT_LOCALE, format, false);
+  return plain && { ...plain, complete: false };
+}
+
+async function olderDrawing(words: CardWords, href: string): Promise<ArrayBuffer> {
+  const found = await cardModel(words, href).catch(() => null);
+  const own = await draw(words, found ?? homeCard(words), true).catch(() => null);
+  if (own) return own;
+  const english = words.locale === DEFAULT_LOCALE ? words : await cardWords(DEFAULT_LOCALE);
+  const fallback = words.locale === DEFAULT_LOCALE ? found : await cardModel(english, href).catch(() => null);
+  const plain = await draw(english, fallback ?? homeCard(english), false).catch(() => null);
+  return plain ?? renderCard(homeCard(english), { ...chromeText(english), logo: null, homeLogo: null }, new Map(), []);
+}
+
+async function build({ locale, href, format }: CardTarget): Promise<Drawing> {
+  const words = await cardWords(locale);
+  const drawn = await newDrawing(words, href, format).catch(() => null);
+  if (drawn) return drawn;
+  const png = await olderDrawing(words, href);
+  const jpeg = format === "jpeg" ? await asJpeg(png).catch(() => null) : null;
+  return jpeg
+    ? { image: jpeg, type: "image/jpeg", complete: false }
+    : { image: new Uint8Array(png), type: "image/png", complete: false };
+}
+
+export function shareCard(target: CardTarget): Promise<RenderedCard> {
+  const key = `${target.format}:${target.locale}${target.href}`;
+  const known = finished.get(key);
+  if (known) return Promise.resolve({ ...known, ms: 0 });
   const pending = inFlight.get(key);
   if (pending) return pending;
-  const work = withSlot(() => build(locale, href))
+  const started = performance.now();
+  const work = slots
+    .run(() => build(target), MAX_WAITING)
     .then((card) => {
-      if (KEEPING && card.complete) {
-        rendered.set(key, { at: Date.now(), card });
-        while (rendered.size > CACHE_SIZE) rendered.delete(rendered.keys().next().value!);
-      }
-      return card;
+      if (KEEPING && card.complete) finished.set(key, card);
+      return { ...card, ms: performance.now() - started };
     })
     .finally(() => inFlight.delete(key));
   inFlight.set(key, work);
@@ -140,7 +184,7 @@ async function renderSource(source: MarketCardSource, format: MarketCardFormat):
   const model = withLoadedPhoto(wanted, (url) => pictures.has(url));
   const text = marketCardText(model);
   const [{ fonts }, glyphs] = await Promise.all([cardFonts(DEFAULT_LOCALE, text), glyphFonts(text)]);
-  return withSlot(() =>
+  return slots.run(() =>
     renderWithFallback(
       (shown) =>
         renderMarketCard(

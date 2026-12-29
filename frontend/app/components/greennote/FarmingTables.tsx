@@ -10,6 +10,7 @@ import { shownTable } from "@/lib/data-view";
 import { withNamedRefs } from "@/lib/gallery-rules";
 import { localize } from "@/lib/localize";
 import { loadedOrNone } from "@/lib/systems";
+import { YIELD_SECTION, yieldGap } from "@/lib/yield-steps";
 import type { Entity } from "@/types/game-data";
 
 const RULE_SECTIONS = [
@@ -86,10 +87,12 @@ export async function FarmingTables({
 
   const block = (section: DataSection, id: string) => {
     const title = localize(section.title, locale);
+    const gap = section.id === YIELD_SECTION ? yieldGap(section.rows) : null;
     return (
       <div key={id} id={id} className="scroll-mt-20">
         <Fold title={title} count={section.rows.length}>
           {view(section)}
+          {gap && <p className="mt-2 max-w-measure text-small text-muted">{t("yieldGap", { ...gap })}</p>}
         </Fold>
       </div>
     );

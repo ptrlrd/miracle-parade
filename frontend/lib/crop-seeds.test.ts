@@ -47,7 +47,22 @@ describe("seed offers", () => {
     expect(seedOffer(only, "Carrot Seeds", "eng")).toMatchObject({ sectionId: "glenn-crop-seeds-daily", price: 3 });
   });
 
-  it("lists every shelf that sells the seed, the standing one first", () => {
+  it("names a shop once when its daily shelf repeats an offer that is always in stock", () => {
+    const shelves: DataTable = {
+      title: { eng: "Shops" },
+      sections: [
+        shopSection("glenn-crop-seeds-daily", "Glenn's Goods: Crop seeds (daily picks)", [seedRow("Tomato Seeds"), seedRow("Rice Seeds")]),
+        shopSection("glenn-crop-seeds", "Glenn's Goods: Crop seeds", [seedRow("Tomato Seeds")]),
+        shopSection("glenn-offers", "Glenn's Goods: Offers", [seedRow("Rice Seeds")]),
+      ],
+    };
+    const shown = (seed: string) =>
+      seedListings(shelves, seed, "eng").map((listing) => [listing.offer.sectionId, listing.rotating]);
+    expect(shown("Tomato Seeds")).toEqual([["glenn-crop-seeds", false]]);
+    expect(shown("Rice Seeds")).toEqual([["glenn-crop-seeds-daily", true]]);
+  });
+
+  it("lists every shelf that sells the seed on other terms, the standing one first", () => {
     const listings = seedListings(SHOPS, "Carrot Seeds", "eng");
     expect(listings.map((listing) => [listing.offer.sectionId, listing.rotating])).toEqual([
       ["glenn-crop-seeds", false],

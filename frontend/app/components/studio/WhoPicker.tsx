@@ -56,15 +56,15 @@ export function WhoPicker({
         aria-haspopup="dialog"
         aria-label={`${t("title")} ${name}`}
         onClick={() => setOpen(true)}
-        className="inline-flex h-11 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-ctl border border-line-strong bg-chip px-3 text-left font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong sm:w-auto sm:min-w-64"
+        className="inline-flex h-11 max-w-34 min-w-0 cursor-pointer items-center gap-1.5 rounded-ctl border-2 border-line bg-chip px-2 text-left font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong lg:max-w-60"
       >
         {person ? <Portrait person={person} size="xs" /> : <YouPortrait size="xs" />}
-        <span className="flex-none text-fine font-bold text-muted">{t("rowLabel")}</span>
         <span className="min-w-0 flex-1 truncate">{name}</span>
         <ChevronDown aria-hidden className="size-4 flex-none" strokeWidth={2.75} />
       </button>
       {open && (
         <StudioDialog title={t("title")} onClose={() => setOpen(false)} wide>
+          <p className="mb-3 text-small text-muted">{t("ownLooks")}</p>
           <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
             <li className="min-w-0">
               <button type="button" aria-pressed={person === null} onClick={() => pick(null)} className={cardButton(person === null)}>

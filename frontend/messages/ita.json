@@ -830,6 +830,18 @@
     }
   },
   "home": {
+    "todo": {
+      "title": "Cosa puoi fare",
+      "lines": {
+        "blueprints": "Codici progetto da copiare, con immagini",
+        "studio": "Prova qualsiasi abito in 3D",
+        "planner": "Prova l'arredamento sulla tua piantina",
+        "friends": "Trova giocatori da aggiungere sul tuo server",
+        "questions": "Fai domande agli altri giocatori o rispondi alle loro",
+        "catchRecords": "Guarda le catture più grandi e aggiungi le tue",
+        "discord": "Mobai risponde alle domande sulla wiki nel tuo server"
+      }
+    },
     "heroLead": "La wiki e il database della community per Petit Planet. Vicini, creature, arredamento, ricette e ogni planetoide del Mare Stellare.",
     "todayTitle": "Oggi sul tuo pianeta",
     "todayLead": "Scegli stagione, meteo e ora del tuo pianeta per vedere cosa c'è in giro. Le tue scelte restano su questo dispositivo.",
@@ -1068,6 +1080,8 @@
       }
     },
     "labels": {
+      "role": "Ruolo",
+      "zone": "Zona",
       "sortCatalog": "Ordine predefinito",
       "sortOmnidex": "Ordine Omnidex",
       "sortName": "Nome (dalla A alla Z)",
@@ -1128,7 +1142,9 @@
       "style": "Stile",
       "kind": "Categoria nel gioco",
       "request": "Richiesta di arredo",
-      "spentAt": "Si spende"
+      "spentAt": "Si spende",
+      "find": "Cosa trovi",
+      "about": "Informazioni"
     },
     "showMore": "Mostra altri ({count} rimasti)",
     "metaTitles": {
@@ -1145,7 +1161,9 @@
       "potted": "Richieste di piante in vaso",
       "table": "Richieste di tavoli"
     },
-    "findLoading": "Caricamento di tutte le voci, così il browser può cercarle tutte."
+    "findLoading": "Caricamento di tutte le voci, così il browser può cercarle tutte.",
+    "itemBox": "{count, plural, one {# oggetto possibile} other {# oggetti possibili}}",
+    "itemGrows": "Produce {crop}"
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1164,6 +1182,7 @@
     "sellPrice": "Prezzo di vendita",
     "seedPrice": "Prezzo dei semi",
     "growthTime": "Tempo di crescita",
+    "harvests": "Raccolti",
     "regrows": "Ricresce",
     "set": "Set",
     "size": "Dimensioni",
@@ -1400,7 +1419,38 @@
       "houseConflict": "Testo e dati del gioco qui non coincidono; mostriamo ciò che la missione controlla.",
       "inGame": "Nel gioco",
       "seasonEndTitle": "Quando la stagione finisce",
+      "seasonEnds": "La stagione finisce il {date}. Dopo non potrai più riscattare i suoi regali commemorativi.",
+      "seasonEnded": "La stagione è finita il {date}. Non puoi più riscattare i suoi regali commemorativi.",
       "seasonEndConverts": "Quello che resta si trasforma in {currency}."
+    },
+    "islet": {
+      "in": {
+        "ore": "<b>{name}</b> è un'Isoletta di minerali in <zone></zone>.",
+        "crop": "<b>{name}</b> è un'Isoletta di colture in <zone></zone>.",
+        "specialty": "<b>{name}</b> è un'Isoletta di specialità locali in <zone></zone>.",
+        "saltwater-fish": "<b>{name}</b> è un'Isoletta di pesci d'acqua salata in <zone></zone>.",
+        "freshwater-fish": "<b>{name}</b> è un'Isoletta di pesci d'acqua dolce in <zone></zone>.",
+        "mixed-fish": "<b>{name}</b> è un'Isoletta di pesci d'acqua dolce e salata in <zone></zone>.",
+        "insect": "<b>{name}</b> è un'Isoletta di insetti in <zone></zone>.",
+        "shore": "<b>{name}</b> è un'Isoletta di creature costiere in <zone></zone>.",
+        "gameplay": "<b>{name}</b> è un'Isoletta con modalità di gioco in <zone></zone>.",
+        "encounter": "<b>{name}</b> è un'Isoletta dell'incontro in <zone></zone>.",
+        "other": "<b>{name}</b> è un'Isoletta in <zone></zone>."
+      },
+      "openStart": "È aperta dall'inizio.",
+      "openLandings": "{count, plural, one {Si apre dopo l'approdo su # Isoletta.} other {Si apre dopo l'approdo su # Isolette diverse.}}",
+      "lookFor": "Cerca <items></items>.",
+      "features": "{count, plural, one {Ha # creatura in primo piano.} other {Ha # creature in primo piano.}}",
+      "fishCount": "{count} pesci",
+      "creatureCount": "{count, plural, one {# creatura} other {# creature}}",
+      "openAfter": "{count, plural, one {Dopo # Isoletta} other {Dopo # Isolette}}",
+      "tiers": "La versione su cui approdi dipende dal caso: {chances}.",
+      "meet": "Incontra {name}",
+      "make": "Cosa fare con ciò che trovi",
+      "makeJump": "Cosa fare",
+      "chests": "Dai forzieri di qui",
+      "chestsChance": "Ognuno di questi può uscire, con un po' di fortuna, dalle scatole sorpresa di questa zona.",
+      "encounterIn": "Incontra <neighbor></neighbor> su <b>{name}</b>, un'Isoletta dell'incontro in <zone></zone>."
     }
   },
   "plate": {
@@ -2016,6 +2066,7 @@
     "taskListsJump": "Vai a un elenco di attività"
   },
   "toolsPage": {
+    "callsKept": "Conserva i tuoi conteggi in questo browser. Non serve accedere.",
     "title": "Strumenti",
     "lead": "Tutto ciò che puoi usare sopra la wiki: una lista giornaliera, pianificatori per casa, outfit e viaggi, calcolatori, consultazioni rapide e bacheche per conoscere altri giocatori.",
     "main": "Inizia da qui",
@@ -2171,6 +2222,14 @@
       }
     },
     "topics": "Dettagli nelle pagine",
+    "howItWorks": "Come funziona",
+    "voyageSteps": {
+      "anchors": "<b>Procurati delle <link>Ancore stellari</link>.</b> Le prime 2 sono gratis al Mercaloomix. Poi ne vende 3 al giorno per 300 Impronte l'una, e puoi averne fino a 10.",
+      "leave": "<b>Parti dalla Stazione planetaria.</b> Guida <link>Elsasani</link>.",
+      "zone": "<b>Scegli una <link>zona del Mare Stellare</link>.</b> Ognuna ha 12 Isolette: 8 dall'inizio e altre 4 dopo che sei approdato su 8 Isolette diverse.",
+      "land": "<b>Approda su un'Isoletta.</b> Ogni approdo consuma 1 Ancora stellare. <link>Guarda cosa offre ogni Isoletta</link> prima di usarne una.",
+      "bring": "<b>Porta dei vicini.</b> Ognuno ha le proprie abilità di raccolta. <link>Trova i compagni migliori</link> per quello che vuoi raccogliere."
+    },
     "openHub": "Apri la panoramica"
   },
   "greennote": {
@@ -2427,6 +2486,9 @@
   "server": {
     "label": "Server",
     "timeNow": "Sono le {time} sul server {server}",
+    "seasonEnds": "{season} finisce il {date}.",
+    "seasonDaysLeft": "{days, plural, =0 {{season} finisce oggi, {date}.} one {{season} finisce il {date}. Manca # giorno.} other {{season} finisce il {date}. Mancano # giorni.}}",
+    "seasonEnded": "{season}: finita il {date}.",
     "names": {
       "america": "America",
       "europe": "Europa",
@@ -2607,21 +2669,17 @@
     },
     "search": {
       "label": "Cerca set e capi",
-      "placeholder": "Cerca per nome o ID",
+      "placeholder": "Cerca tra tutti i vestiti",
       "results": "{count, plural, =0 {Nessun risultato} one {# risultato} other {# risultati}}",
       "clear": "Cancella ricerca",
-      "emptyHint": "Prova un nome più corto, un'altra grafia o il numero indicato nella pagina wiki di un capo.",
-      "sets": "Set di abiti"
+      "sets": "Set di abiti",
+      "none": "Nessun capo corrisponde a \"{query}\"."
     },
     "sort": {
       "label": "Ordina",
       "game": "Ordine del gioco",
       "name": "Nome A–Z",
       "worn": "Indossati prima"
-    },
-    "count": {
-      "sets": "{count, plural, one {# set} other {# set}}",
-      "items": "{count, plural, one {# oggetto} other {# oggetti}}"
     },
     "showMore": "Mostra altri {count}",
     "pieceCount": "{count, plural, one {# capo} other {# capi}}",
@@ -2631,26 +2689,25 @@
       "open": "Dettagli",
       "openFor": "Dettagli di {name}",
       "title": "Dettagli",
-      "tryOn": "Provalo",
-      "wearing": "Lo stai indossando",
-      "wiki": "Pagina wiki: dove trovarlo e prezzo",
       "setPage": "Apri la pagina wiki del set",
       "idLine": "{slot} · {id}",
       "replaces": "Sostituisce: {slots}",
       "showOff": "Mettiti in mostra",
       "pieces": "Capi di questo set",
       "close": "Chiudi",
-      "idShort": "ID {id}"
+      "whereTitle": "Dove trovarlo",
+      "takeOff": "Togli",
+      "seeWiki": "Vedi la pagina wiki"
     },
     "toolbar": {
       "label": "Strumenti look",
-      "random": "Set casuale",
+      "random": "Sorprendimi",
       "undo": "Annulla",
       "redo": "Ripeti",
-      "reset": "Reimposta completo",
       "scan": "Analizza uno screenshot",
       "saved": "{count, plural, =0 {Look salvati} one {# look salvato} other {# look salvati}}",
-      "uid": "Importa da UID"
+      "uid": "Importa da UID",
+      "more": "Altro"
     },
     "actions": {
       "label": "Posa",
@@ -2662,18 +2719,17 @@
         "dance": "Danza",
         "rest": "Riposo"
       },
-      "unavailable": "Non è stato possibile caricare quella posa, quindi per ora il tuo personaggio resta in piedi."
+      "groupsLabel": "Tipi di pose",
+      "still": "Sul tuo dispositivo le animazioni sono disattivate, quindi le pose restano ferme.",
+      "failed": "Questa posa non si è caricata. Riprova o scegline un'altra."
     },
     "view": {
       "label": "Vista",
       "closeUp": "Primo piano",
-      "fullBody": "Figura intera",
       "resetView": "Reimposta vista",
       "autoRotate": "Ruota lentamente",
       "zoomIn": "Ingrandisci",
-      "zoomOut": "Riduci",
-      "backdrop": "Sfondo: {name}",
-      "settings": "Impostazioni"
+      "zoomOut": "Riduci"
     },
     "backdrops": {
       "glow": "Bagliore turchese",
@@ -2682,9 +2738,8 @@
       "paper": "Carta chiara"
     },
     "settings": {
-      "title": "Impostazioni dello studio",
       "open": "Impostazioni",
-      "quality": "Qualità dell'anteprima",
+      "quality": "Qualità dell'immagine",
       "qualityHint": "Leggera pesa meno sui telefoni datati; HD è la più nitida.",
       "auto": "Auto",
       "hd": "HD",
@@ -2696,13 +2751,8 @@
     "loading": "Apertura dello studio…",
     "wearingCount": "{count, plural, one {# indossato} other {# indossati}}",
     "wearingTitle": "Cosa indossi",
-    "change": "Cambia {slot}",
-    "changeShort": "Cambia",
-    "starterTag": "Iniziale",
-    "starterNote": "Outfit iniziale",
     "resetOutfit": "Reimposta completo",
     "draft": {
-      "discard": "Scarta modifiche",
       "apply": "Rendilo il mio personaggio",
       "applyShort": "Applica",
       "applied": "Ora questo è il tuo personaggio.",
@@ -2733,7 +2783,6 @@
     },
     "share": {
       "button": "Condividi",
-      "header": "Condividi il mio look 3D",
       "title": "Condividi questo look",
       "making": "Sto disegnando la tua scheda…",
       "cardAlt": "Scheda di condivisione di {name}",
@@ -2760,7 +2809,9 @@
       "imageFailed": "Impossibile copiare l'immagine. Usa invece «Scarica PNG».",
       "appsFailed": "La condivisione non si è aperta. Copia invece il link.",
       "metaDescription": "Un look creato in Abbigliamento ({pieces}). Apri il link per vederlo in 3D e provarlo.",
-      "minicorner": "Pubblica su Posticino"
+      "minicorner": "Pubblica su Posticino",
+      "pictureFailed": "Stavolta l'immagine non è riuscita. Il tuo link funziona comunque.",
+      "passportNote": "Apre la pagina del tuo passaporto. Accedi lì per tenerlo nel tuo account."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2769,7 +2820,7 @@
       "undid": "Ultima modifica annullata",
       "redid": "Modifica ripetuta",
       "keys": "Trascina o usa le frecce per ruotare, più e meno per lo zoom e 0 per reimpostare la vista.",
-      "discarded": "Modifiche scartate"
+      "wearingHere": "qui indossi qualcosa"
     },
     "seo": {
       "heading": "Vesti il tuo personaggio di Petit Planet in 3D",
@@ -2784,7 +2835,7 @@
       "q3": "Come condivido un look?",
       "a3": "Premi Condividi per creare una scheda illustrata con il tuo look, il suo nome e i suoi capi. Copia l'immagine o il link, oppure pubblicalo direttamente su X, Facebook, Reddit o Bluesky. Il link apre per chiunque lo stesso completo, con gli stessi colori e la stessa posa."
     },
-    "badLink": "Una parte di quel link non è nello studio, quindi è stata tralasciata.",
+    "badLink": "Una parte di quel link non ha funzionato, quindi l'abbiamo tralasciata.",
     "return": {
       "account": "Torna al tuo account",
       "passport": "Torna alla tua foto del passaporto",
@@ -2806,7 +2857,6 @@
       "accessories": "Accessori",
       "appearance": "Aspetto"
     },
-    "dressUp": "Guardaroba",
     "swatch": {
       "skin": "Tonalità della pelle n. {n}",
       "hair": "Colore dei capelli {n}",
@@ -2826,7 +2876,6 @@
     },
     "dress": {
       "title": "Chi vuoi vestire?",
-      "rowLabel": "Vestire",
       "you": "Tu",
       "lookFor": "Look per {name}",
       "pieceFailed": "Questo capo non si è caricato, quindi resta visibile il look precedente.",
@@ -2834,7 +2883,8 @@
       "shareIncludes": "Il link contiene tutto il look di {name}. I vestiti con cui {name} parte non vengono contati.",
       "sharePost": "Guarda l'outfit di {name} in Abbigliamento! #PetitPlanet {url}",
       "sharePostCount": "Guarda l'outfit di {name} ({count, plural, one {# capo} other {# capi}}) in Abbigliamento! #PetitPlanet {url}",
-      "shareReddit": "L'outfit di {name} in Abbigliamento per Petit Planet"
+      "shareReddit": "L'outfit di {name} in Abbigliamento per Petit Planet",
+      "ownLooks": "Ogni personaggio mantiene il proprio look."
     },
     "passport": {
       "button": "Usa sul mio passaporto",
@@ -2853,6 +2903,132 @@
         "body": "Questo browser non è riuscito a salvare il look, quindi il tuo passaporto non è cambiato."
       },
       "savedMine": "Il tuo personaggio è ora il ritratto del tuo passaporto."
+    },
+    "hint": "Scegli qualcosa da provare. Trascina per ruotare.",
+    "offline": "Sei offline. I nuovi capi non si caricheranno finché non torni online.",
+    "cameOff": "Indossato: {name}. Tolto: {removed}.",
+    "pieceFailed": "{piece} non si è caricato, quindi non è cambiato nulla. Tocca per riprovare.",
+    "unknownWho": "Quel personaggio non è nello studio, quindi ecco il tuo.",
+    "setPieces": "{count} capi su {total}",
+    "back": {
+      "you": "Sei tornato al tuo personaggio.",
+      "neighbor": "{name} indossa di nuovo i propri vestiti."
+    },
+    "stage": {
+      "loading": "Prepariamo {name}…",
+      "loadingYou": "Prepariamo il tuo personaggio…",
+      "slow": "Sta ancora caricando. Forse la tua connessione è lenta.",
+      "failed": "{name} non si è caricato. Controlla la connessione e riprova.",
+      "failedYou": "Il tuo personaggio non si è caricato. Controlla la connessione e riprova.",
+      "no3d": "Questo browser non può mostrare il 3D. Puoi comunque sfogliare i vestiti e vedere dove trovarli.",
+      "retry": "Riprova"
+    },
+    "offers": {
+      "priced": "{shop}: {price, number} {currency}",
+      "amount": "{price, number} {currency}",
+      "yourself": "Per te: {shop}, {price, number} {currency}",
+      "yourselfUnpriced": "Per te: {shop}",
+      "unknown": "Non sappiamo ancora dove si trova."
+    },
+    "wearing": {
+      "title": "Cosa indossa {name}",
+      "rest": "Tutto il resto è di {name}.",
+      "restYou": "Tutto il resto è del tuo personaggio.",
+      "total": "Tutto insieme: {amount}",
+      "missing": "Senza contare {count, plural, one {# capo} other {# capi}} senza prezzo in negozio.",
+      "empty": "{name} indossa i propri vestiti. Scegli qualcosa da provare.",
+      "emptyYou": "Il tuo personaggio indossa i propri vestiti. Scegli qualcosa da provare."
+    },
+    "panel": {
+      "done": "Fatto"
+    },
+    "background": {
+      "label": "Sfondo",
+      "plain": "Guardaroba e tinte unite",
+      "groupsLabel": "Tipi di sfondi",
+      "failed": "Questo sfondo non si è caricato. Provane un altro.",
+      "groups": {
+        "soft": "Colori tenui",
+        "sky": "Cieli stellati",
+        "meadow": "Prati e boschi",
+        "water": "Spiagge e laghi",
+        "snow": "Neve e ghiaccio",
+        "pattern": "Motivi"
+      },
+      "names": {
+        "wardrobe": "Guardaroba",
+        "cream-mist": "Nebbia crema",
+        "teal-mist": "Nebbia turchese",
+        "lilac-mist": "Nebbia lilla",
+        "golden-mist": "Nebbia dorata",
+        "pastel-shimmer": "Riflessi pastello",
+        "dawn-glow": "Luce dell'alba",
+        "spring-green": "Verde primavera",
+        "soft-green": "Verde tenue",
+        "window-light": "Luce dalla finestra",
+        "deep-blue": "Blu profondo",
+        "blue-swirl": "Vortice blu",
+        "river-of-stars": "Fiume di stelle",
+        "sprout-hourglass": "Clessidra con germoglio",
+        "starlit-sea": "Mare stellato",
+        "shooting-stars": "Stelle cadenti",
+        "midnight-glow": "Bagliore di mezzanotte",
+        "dusk-planets": "Pianeti al crepuscolo",
+        "floating-planets": "Pianeti fluttuanti",
+        "stardust": "Polvere di stelle",
+        "purple-nebula": "Nebulosa viola",
+        "blue-nebula": "Nebulosa blu",
+        "comet-hills": "Colline della cometa",
+        "meteor-shower": "Pioggia di meteore",
+        "star-garland": "Ghirlanda di stelle",
+        "rainbow-meadow": "Prato arcobaleno",
+        "rainy-meadow": "Prato sotto la pioggia",
+        "night-valley": "Valle notturna",
+        "moon-meadow": "Prato al chiaro di luna",
+        "falling-lights": "Luci che cadono",
+        "pink-tree": "Albero rosa",
+        "autumn-tree": "Albero d'autunno",
+        "sunny-cliffs": "Scogliere soleggiate",
+        "garden-gate": "Cancello del giardino",
+        "wheat-terraces": "Terrazze di grano",
+        "garden-path": "Sentiero del giardino",
+        "breezy-woods": "Bosco ventilato",
+        "puffy-meadow": "Prato soffice",
+        "wheat-at-sundown": "Grano al tramonto",
+        "savanna-sunset": "Tramonto sulla savana",
+        "peach-grove": "Pescheto",
+        "cloud-bunny": "Coniglietto di nuvola",
+        "forest-glow": "Luce del bosco",
+        "sandy-beach": "Spiaggia di sabbia",
+        "night-lake": "Lago notturno",
+        "orchard-beach": "Spiaggia del frutteto",
+        "quiet-shore": "Riva tranquilla",
+        "night-beach": "Spiaggia notturna",
+        "winter-shore": "Riva d'inverno",
+        "winter-sky": "Cielo d'inverno",
+        "midnight-snow": "Neve di mezzanotte",
+        "snowy-island": "Isola innevata",
+        "snowy-haze": "Foschia di neve",
+        "frosty-blur": "Sfocatura gelata",
+        "snowy-garden": "Giardino innevato",
+        "snowy-beach": "Spiaggia innevata",
+        "snowy-courtyard": "Cortile innevato",
+        "snowy-canyon": "Canyon innevato",
+        "snowy-pines": "Pini innevati",
+        "snowy-pond": "Stagno innevato",
+        "snowflake-night": "Notte di fiocchi di neve",
+        "ice-cave": "Grotta di ghiaccio",
+        "lime-splash": "Schizzo di lime",
+        "green-stage": "Palco verde",
+        "pink-hearts": "Cuori rosa",
+        "lilac-lace": "Pizzo lilla",
+        "stars-and-dots": "Stelle e pois",
+        "big-stars": "Stelle grandi",
+        "little-leaves": "Foglioline",
+        "purple-faces": "Faccine viola",
+        "wooden-boards": "Assi di legno",
+        "orange-tiles": "Piastrelle arancioni"
+      }
     }
   },
   "look": {
@@ -2966,6 +3142,7 @@
     "failed": "Non è stato possibile caricare l'elenco degli oggetti.",
     "retry": "Riprova",
     "tryThese": "Materiali più usati",
+    "example": "Per esempio",
     "count": "{count, plural, one {# risultato} other {# risultati}}",
     "noMatch": "Nessun oggetto corrisponde a \"{query}\". Controlla l'ortografia o prova un nome più corto.",
     "sources": "Da dove viene",
@@ -3400,6 +3577,7 @@
     "about": "Come funziona",
     "lead": "Scopri quali pianeti pagano di più le colture al Mercato giornaliero in questo momento e cosa vende oggi il loro Negozio di Glenn, poi visitali con il Codice stellare. Inserire il tuo pianeta richiede un minuto e nessun account.",
     "visitHint": "Inserisci un Codice stellare nel gioco per visitare quel pianeta. Vendite e acquisti sugli altri pianeti hanno limiti giornalieri.",
+    "mobaiAlert": "<link>Mobai</link> può scriverti quando un pianeta inserisce il prezzo di coltura o l'oggetto del negozio che cerchi: scrivi <command>/market alert add</command> su Discord.",
     "viewLegend": "Negozio",
     "views": {
       "crops": "Mercato giornaliero",
@@ -3501,7 +3679,18 @@
       "noPrice": "Prezzo non indicato",
       "onlyGoods": "Ancora nessun prezzo delle colture, ma oggi {count, plural, one {# pianeta ha} other {# pianeti hanno}} inserito la merce di {place}.",
       "onlyCrops": "Ancora nessuna merce di {place}, ma {count, plural, one {# pianeta ha} other {# pianeti hanno}} pubblicato i prezzi delle colture.",
-      "seeView": "Vedi {place}"
+      "seeView": "Vedi {place}",
+      "refreshFailed": "Aggiornamento non riuscito. Questi sono gli ultimi prezzi caricati.",
+      "refreshFailedCrops": "Aggiornamento non riuscito, e nessuno dei prezzi caricati è ancora valido. Questa pagina riprova ogni minuto.",
+      "refreshFailedGoods": "Aggiornamento non riuscito, e nulla dell'assortimento caricato è ancora valido. Questa pagina riprova ogni minuto."
+    },
+    "filling": {
+      "crops": "I prezzi sono cambiati alle {time}. Le scansioni stanno ancora arrivando, quindi questo elenco si riempirà nelle prossime ore.",
+      "goods": "Il Negozio di Glenn si è rifornito alle {time}. Le scansioni stanno ancora arrivando, quindi questo elenco si riempirà nelle prossime ore.",
+      "untimed": "Le scansioni stanno ancora arrivando, quindi questo elenco si riempirà nelle prossime ore.",
+      "noCrop": "I prezzi sono cambiati alle {time}. Nessun pianeta ha ancora un prezzo per {name}, ma le scansioni stanno ancora arrivando.",
+      "noGood": "Il Negozio di Glenn si è rifornito alle {time}. Nessun pianeta vende ancora {name}, ma le scansioni stanno ancora arrivando.",
+      "noneUntimed": "Nessun pianeta ha ancora {name}, ma le scansioni stanno ancora arrivando."
     },
     "filters": {
       "label": "Tipo",
@@ -3517,7 +3706,11 @@
       "copy": "Copia",
       "page": "{name} sulla wiki",
       "sellers": "{count, plural, one {# pianeta lo vende oggi} other {# pianeti lo vendono oggi}}",
-      "buyers": "{count, plural, one {# pianeta ha inserito un prezzo} other {# pianeti hanno inserito un prezzo}}"
+      "buyers": "{count, plural, one {# pianeta ha inserito un prezzo} other {# pianeti hanno inserito un prezzo}}",
+      "more": "Mostra altri pianeti",
+      "first": "Questi sono {shown} dei {count, number} pianeti, dal più economico al più caro.",
+      "sellersFailed": "Al momento non è possibile caricare i pianeti scansionati che lo vendono.",
+      "buyersFailed": "Al momento non è possibile caricare i pianeti scansionati che lo comprano."
     },
     "crops": {
       "noPrice": "Ancora nessun prezzo",
@@ -3787,6 +3980,98 @@
           "title": "Scambi"
         }
       }
+    },
+    "planetScan": {
+      "lead": "Scansiona il tuo pianeta e i prezzi delle sue colture finiscono nel Mercato.",
+      "button": "Scansiona il mio pianeta",
+      "starting": "Avvio della scansione",
+      "credit": "Della scansione si occupa il nostro partner <link>Glenn's Goods</link>",
+      "creditPlain": "Della scansione si occupa il nostro partner Glenn's Goods",
+      "otherServer": "Questo pianeta è su {server}. Il server che hai salvato è {saved} e resta quello.",
+      "replacesOther": "Ora hai inserito {code}. Scansionando questo pianeta lo sostituisci.",
+      "replacesTyped": "I prezzi scansionati sostituiscono quelli che hai scritto. Gli oggetti del negozio restano.",
+      "keep": "Tieni il mio pianeta in elenco",
+      "keepHint": "Il tuo pianeta viene scansionato di nuovo dopo ogni cambio dei prezzi, per {days} giorni. Puoi disattivarlo qui.",
+      "keepUntil": "Scansionato di nuovo dopo ogni cambio dei prezzi fino al {date}.",
+      "keepOff": "Il tuo pianeta non viene più scansionato di nuovo.",
+      "overwrite": "Questo browser ha inserito anche {code} senza account. Con la scansione quell'annuncio viene rimosso.",
+      "overwriteYes": "Rimuovilo e scansiona",
+      "overwriteNo": "Tieni entrambi",
+      "overwriteSave": "Questo browser ha inserito anche {code} senza account. Premi ancora il pulsante per rimuovere quell'annuncio e salvare questo.",
+      "keepEnded": "{code} non viene più scansionato di nuovo. Scansionalo per ricominciare.",
+      "otherWays": "Altri modi per inserirlo",
+      "byUid": "Importa da UID",
+      "waiting": "In coda",
+      "place": "Posto in coda: {position}",
+      "seconds": "Circa {seconds} secondi",
+      "minutes": "{minutes, plural, one {Circa # minuto} other {Circa # minuti}}",
+      "working": "Scansione di {code} in corso",
+      "canClose": "Puoi chiudere. Il tuo pianeta va nel Mercato quando la scansione finisce.",
+      "slow": "Ci vuole più del solito. La scansione è ancora in corso.",
+      "paused": "Lo scanner sta facendo una breve pausa. Il tuo posto in coda resta tuo.",
+      "offline": "Sei offline. La scansione è ancora in corso.",
+      "stop": "Ferma la scansione",
+      "stopped": "Scansione fermata. Non è stato inserito nulla.",
+      "close": "Chiudi",
+      "show": "Mostra",
+      "again": "Scansiona di nuovo",
+      "againIn": "Nuova scansione tra {minutes} min",
+      "done": "Il tuo pianeta è in elenco",
+      "until": "Questi prezzi restano visibili fino alle {time}.",
+      "ownStock": "{count, plural, one {# oggetto} other {# oggetti}} nel tuo negozio",
+      "stock": "{count, plural, one {# oggetto} other {# oggetti}} nel negozio",
+      "seeStock": "Guardali su glennsgoods.com",
+      "addItems": "Aggiungi gli oggetti che vendi",
+      "finish": "Fatto",
+      "running": "Scansione di {code}",
+      "failedLine": "La scansione di {code} non è riuscita.",
+      "missed": "L'ultima scansione non è riuscita. La prossima sarà dopo il prossimo cambio dei prezzi.",
+      "scanned": "Scansionato {age}",
+      "scannedUntil": "Scansionato {age} · Prezzi fino alle {time}",
+      "ended": "I prezzi scansionati sono scaduti alle {time}.",
+      "partnerPrices": "Scansionato da Glenn's Goods · Prezzi fino alle {time}",
+      "partnerStock": "Scansionato da Glenn's Goods · L'assortimento cambia alle {time}",
+      "checked": "Aggiornato {age}",
+      "reported": "Segnalato da un giocatore {age}",
+      "problems": {
+        "empty": "Scrivi prima il tuo Codice stellare.",
+        "noPrices": "Il tuo Mercato giornaliero al momento non ha prezzi, quindi non c'è nulla da inserire. Il tuo annuncio non è cambiato.",
+        "closed": "Al momento questo pianeta non si può scansionare. Riprova più tardi o inseriscilo ora in un altro modo.",
+        "gone": "{code} non è in uso. Controlla il tuo Codice stellare nel gioco.",
+        "shape": "{code} non è un Codice stellare. Ha questo aspetto: USA-1234567908.",
+        "busy": "Lo scanner ha ricevuto molte richieste. Aspetta che torni il pulsante, poi scansiona di nuovo.",
+        "daily": "{code} è già stato scansionato il massimo di volte per oggi. Scansionalo domani o inseriscilo ora in un altro modo.",
+        "down": "Lo scanner al momento non risponde. Il tuo annuncio non è cambiato.",
+        "oldPrices": "I prezzi sono appena cambiati e lo scanner non ha ancora riletto il tuo pianeta. Riprova tra un po'.",
+        "full": "Al momento la coda è piena. Aspetta che torni il pulsante, poi scansiona di nuovo.",
+        "lost": "La scansione non è finita. Scansiona di nuovo.",
+        "limit": "Hai appena fatto molte scansioni. Aspetta che torni il pulsante, poi scansiona di nuovo.",
+        "dayScans": "Hai usato le scansioni di oggi. Scansiona di nuovo domani o inserisci ora il tuo pianeta in un altro modo.",
+        "dayCodes": "Hai scansionato il massimo di pianeti diversi per oggi. Scansionane di nuovo uno o torna domani.",
+        "newListings": "Oggi ci sono troppi nuovi annunci da questa rete. Accedi per inserire il tuo o riprova domani.",
+        "unavailable": "La scansione al momento non è disponibile. Inserisci il tuo pianeta in un altro modo."
+      }
+    },
+    "officialPosts": {
+      "open": "Mostra i miei annunci del mercato ufficiale",
+      "title": "I tuoi annunci sul mercato ufficiale",
+      "lead": "Scrivi il tuo UID per vedere cosa hai pubblicato.",
+      "uid": "UID",
+      "button": "Mostra i miei annunci",
+      "again": "Cerca di nuovo",
+      "loading": "Ricerca dei tuoi annunci",
+      "count": "{count, plural, one {# annuncio} other {# annunci}}",
+      "read": "Letto dal mercato ufficiale {age}.",
+      "credit": "Dal nostro partner <link>Glenn's Goods</link>",
+      "stale": "Dati letti {age}. Mancano gli annunci più recenti.",
+      "unnamed": "Oggetto sconosciuto",
+      "noCode": "Nessun Codice stellare",
+      "noCodeHint": "Da un annuncio senza Codice stellare i visitatori non possono trovare il tuo pianeta. Quando pubblichi, spunta la casella che lo mostra.",
+      "notRead": "Il mercato ufficiale di {server} non è ancora stato letto. Torna più tardi.",
+      "none": "Nessun annuncio dell'UID {uid} su {server}. I nuovi possono metterci un po' a comparire. I più vecchi spariscono man mano che altri giocatori pubblicano.",
+      "badUid": "Un UID ha 9 cifre. Lo trovi sul tuo profilo nel gioco.",
+      "failed": "Al momento i tuoi annunci non si possono caricare. Riprova tra qualche minuto.",
+      "limited": "Hai appena cercato molte volte. Aspetta un minuto, poi cerca di nuovo."
     }
   },
   "starseaCall": {
@@ -4204,11 +4489,30 @@
     "join": "Unisciti al nostro Discord",
     "dashboard": "Apri la dashboard",
     "addNote": "Per aggiungere il bot serve il permesso Gestire il server sul server che scegli. Per provare prima i comandi, unisciti al nostro Discord, dove Mobai è già attivo. Dopo averlo aggiunto, lo staff del tuo server accede alla dashboard con Discord per scegliere un canale per le notizie e attivare o disattivare le funzioni.",
+    "benefitsTitle": "Cosa può fare Mobai per te",
+    "benefits": {
+      "checkin": "Fare il tuo check-in giornaliero di Petit Planet su HoYoLAB, dopo che hai collegato l'account.",
+      "codes": "Riscattare i nuovi codici per te. Le ricompense arrivano per posta nel gioco.",
+      "market": "Scansionare il tuo pianeta e mettere i prezzi delle sue colture nel Mercato, e scriverti quando un pianeta ha quello che cerchi.",
+      "passport": "Trasformare i tuoi dati di gioco in un Passaporto del pianeta da condividere.",
+      "answers": "Cercare qualsiasi cosa nella wiki o rispondere a una domanda fatta con parole tue.",
+      "reminders": "Ricordarti i compleanni dei vicini e tutto ciò che non vuoi dimenticare."
+    },
+    "hoyolabTitle": "Comandi HoYoLAB",
+    "hoyolabLead": "Collega il tuo account HoYoLAB nella <setup>tua pagina HoYoLAB</setup>, dopo aver effettuato l'accesso con Discord e meglio se da un computer. Vale per il check-in giornaliero e i nuovi codici. Quando /hoyolab link lo propone, puoi collegarlo anche in Discord, ma solo per il check-in giornaliero.",
+    "hoyolabSafety": "Per il collegamento servono i cookie che ti tengono connesso a HoYoLAB, mai la tua password. Prima di accettare vedrai cosa viene conservato e il rischio per il tuo account. Non incollare mai i cookie in un messaggio o in un comando. Altre informazioni nella <privacy>pagina sulla privacy</privacy>.",
+    "askTitle": "Fai una domanda",
     "lookupsTitle": "Comandi di ricerca",
     "lookupsLead": "Inizia a scrivere un nome e Discord suggerisce le corrispondenze. Ogni risposta è una breve scheda con il link alla pagina completa qui.",
     "marketTitle": "Comandi del Mercato",
     "marketLead": "Il <market>Mercato</market> su Discord: cosa pagano e vendono oggi i pianeti dei giocatori, con i Codici stellari per visitarli.",
     "timelyTitle": "I tuoi progressi e cosa succede adesso",
+    "profileTitle": "Il tuo profilo",
+    "profileLead": "I tuoi dati sono salvati qui nel tuo account, quindi sono gli stessi sul sito e in Discord.",
+    "remindersTitle": "Promemoria",
+    "remindersLead": "Arrivano tutti per messaggio privato, quindi tienili aperti. I promemoria dei compleanni partono verso le 14:00 UTC.",
+    "blueprintsTitle": "Comandi dei progetti",
+    "blueprintsLead": "Trova i progetti condivisi dai giocatori nella <library>raccolta di progetti</library>.",
     "extrasTitle": "Inoltre",
     "commands": {
       "lookup": "Cerca in tutta la wiki in una volta sola.",
@@ -4221,21 +4525,45 @@
       "guide": "Trova una guida dal titolo.",
       "catchnow": "Le creature che puoi catturare a quest'ora sul tuo server, dalla più rara.",
       "birthdays": "I prossimi compleanni dei vicini.",
-      "codes": "I codici di riscatto segnalati dai giocatori, ciascuno con il link alla pagina di riscatto ufficiale.",
+      "codes": "I codici di riscatto non ancora scaduti, con le ricompense. Ognuno è segnato come attivo o non confermato e porta alla pagina di riscatto ufficiale.",
       "reset": "Quanto manca al reset giornaliero sul tuo server.",
       "news": "Le ultime notizie ufficiali di Petit Planet.",
       "collection": "I progressi della tua collezione sotto forma di barre, presi dall'account con cui accedi a questo sito. Li vedi solo tu, a meno che tu non scelga di condividerli.",
-      "newschannel": "Per lo staff del server: scegli il canale in cui le notizie ufficiali vengono pubblicate automaticamente appena escono.",
+      "newschannel": "Per lo staff del server con il permesso \"Gestire il server\": scegli il canale in cui le notizie ufficiali vengono pubblicate appena escono, o disattivalo.",
       "marketBrowse": "I prezzi di oggi del Mercato giornaliero e l'assortimento del Negozio di Glenn, per server o per oggetto, con i Codici stellari.",
-      "marketList": "Inserisci il tuo pianeta da Discord: il tuo Codice stellare e i tre prezzi delle colture di questa settimana. Poi dei pulsanti permettono di aggiornare i prezzi, aggiungere o togliere articoli del negozio, o ritirare l'annuncio. Con l'opzione item, i nomi del Negozio di Glenn compaiono mentre scrivi.",
+      "marketList": "Inserisci il tuo pianeta: importa i prezzi delle colture dal tuo UID, scrivili o allega uno screenshot della bacheca del tuo Mercato giornaliero. Poi dei pulsanti permettono di aggiornare i prezzi, aggiungere o togliere oggetti del negozio, o ritirare l'annuncio.",
       "marketCrops": "Le colture richieste dal Mercato giornaliero nel periodo attuale.",
-      "currency": "Una valuta e a cosa serve.",
-      "help": "Cosa sa fare Mobai, più un modulo per chiedere aiuto o segnalare un problema, inviato al team del sito."
+      "currency": "Una valuta: dove ottenerla e dove spenderla.",
+      "help": "Cosa sa fare Mobai, più un modulo per chiedere aiuto o segnalare un problema, inviato al team del sito.",
+      "hoyolabLink": "Come collegare il tuo account, con un pulsante per la pagina in cui farlo.",
+      "hoyolabStatus": "Il tuo collegamento, l'ultimo check-in, i codici recenti e tutto ciò che è in pausa.",
+      "hoyolabCheckin": "Fai subito il check-in di oggi, senza aspettare il turno di Mobai.",
+      "hoyolabRedeem": "Riscatta un codice, o tutti quelli validi che non hai ancora provato. Serve un collegamento fatto sul sito. Puoi avviare tu un check-in o un riscatto 3 volte al giorno in totale.",
+      "hoyolabAuto": "Attiva o disattiva separatamente il check-in giornaliero e i nuovi codici. Il check-in di solito avviene entro 15 ore dal reset di HoYoLAB a mezzanotte (UTC+8), a un orario diverso per ogni giocatore.",
+      "hoyolabNotify": "Scegli per cosa ti scrive Mobai: solo i problemi (predefinito), ogni risultato o niente. I problemi sono, per esempio, cookie che non funzionano più, un captcha o un check-in che non è riuscito a fare in tempo.",
+      "hoyolabUnlink": "Elimina subito i tuoi cookie, la cronologia dei check-in e quella dei codici. Non ti disconnette da HoYoLAB.",
+      "ask": "Chiedi qualsiasi cosa su Petit Planet, fino a 300 caratteri. Le risposte vengono da questo sito, con link alle pagine, e possono essere sbagliate. Puoi anche menzionare Mobai o mandargli un messaggio privato.",
+      "marketScan": "Scansiona il tuo pianeta con il Codice stellare e metti i prezzi delle sue colture nel Mercato. Senza codice, vale quello che hai salvato. Attiva keep_listed per scansionarlo di nuovo dopo ogni cambio dei prezzi per 14 giorni.",
+      "marketAlertAdd": "Ricevi un messaggio privato quando un pianeta inserisce una coltura al tuo prezzo o più, o un oggetto del negozio al tuo prezzo o meno. Puoi avere fino a 10 avvisi.",
+      "marketAlertList": "Guarda i tuoi avvisi.",
+      "marketAlertRemove": "Ferma uno dei tuoi avvisi.",
+      "profileView": "Guarda il tuo Passaporto del pianeta, o compila i tuoi dati se non l'hai ancora fatto. Lo vedi solo tu.",
+      "profileEdit": "Cambia il nome nel gioco, il nome del pianeta, l'UID, il server, il Codice stellare e il vicino preferito. Puoi anche scegliere fino a tre migliori amici e un passaporto orizzontale o verticale.",
+      "profileUid": "Importa da UID: scrivi il tuo UID per compilare i tuoi dati, i prezzi delle colture e gli abiti, poi controllali. Un pulsante salva il profilo, inserisce il tuo pianeta nel Mercato e mostra il passaporto.",
+      "profileShare": "Pubblica il tuo passaporto nel canale. Chiunque lì può premere il pulsante delle informazioni per vedere il tuo nome nel gioco, il Codice stellare, l'UID e il server, se li hai salvati.",
+      "remindView": "Guarda quali promemoria dei compleanni sono attivi.",
+      "remindOn": "Attiva un promemoria di compleanno: quello del tuo vicino preferito, il giorno prima e il giorno stesso, o quello di qualsiasi vicino, il giorno stesso.",
+      "remindOff": "Disattiva un promemoria di compleanno, o entrambi.",
+      "remindMe": "Imposta un promemoria singolo con il tuo messaggio, fino a 30 giorni in anticipo. Scrivi il tempo così: 10m, 2h o 1d.",
+      "reminders": "I tuoi promemoria singoli in questo server, con i loro numeri.",
+      "remindCancel": "Annulla un promemoria singolo in base al numero.",
+      "blueprintSearch": "Trova fino a cinque progetti per nome, server o luogo, partendo dai più apprezzati, dai più nuovi o da quelli di tendenza.",
+      "blueprintShow": "Un progetto con il suo codice, l'immagine e i pezzi che usa. Incolla il link o scrivi il nome."
     },
     "extras": {
       "official": "Notizie ufficiali in un canale: i nuovi annunci di HoYoverse e i post ufficiali di Petit Planet, inviati al canale che imposti con /newschannel.",
       "moderation": "Strumenti di moderazione per lo staff del server: avvertimenti, automod, registri di controllo e messaggi di benvenuto.",
-      "community": "Sondaggi, promemoria, suggerimenti e annunci programmati."
+      "community": "Sondaggi, suggerimenti e annunci programmati."
     },
     "unofficial": "Mobai è un progetto amatoriale non ufficiale e non è affiliato a HoYoverse. I suoi dati di gioco provengono dall'API pubblica di Miracle Parade.",
     "copyCommand": "Copia il comando {command}"
@@ -4344,6 +4672,7 @@
     "reportFailed": "Invio non riuscito. Riprova.",
     "noEnd": "Nessuna data di fine indicata",
     "untilDate": "Fino al {date}",
+    "endsSoon": "Scade a breve",
     "reportAsk": "Non ha funzionato?",
     "reportYes": "Sì, segnala",
     "reportNo": "Annulla"
@@ -4421,6 +4750,7 @@
   },
   "memosPage": {
     "metaTitle": "Promemoria: ogni missione per storia e per Vicino",
+    "keepsProgress": "La pagina dei Promemoria conserva in questo browser quelli che spunti. Non serve accedere.",
     "title": "Promemoria",
     "lead": "Le missioni di Petit Planet si chiamano Promemoria. Alcune seguono la storia del pianeta e altre appartengono a un Vicino, e ciascuna chiede di fare qualcosa prima che si apra la successiva. Ecco i titoli dei Promemoria con il requisito indicato dal gioco, nell'ordine del gioco.",
     "intro": "{count} Promemoria della storia del pianeta in ordine di gioco. Tocca il doppio segno di spunta dove sei arrivato.",
@@ -5391,6 +5721,53 @@
     "hint": "Scegline fino a {max}, nell'ordine in cui vuoi vederli sulla tua carta.",
     "pickedAs": "{name}, numero {position}",
     "saveFailed": "I tuoi dati sono stati salvati, ma gli hobby no. Premi Salva per riprovare."
+  },
+  "where": {
+    "comesFrom": "Proviene da",
+    "grows": "Dove cresce",
+    "foundOn": "Si trova su",
+    "drops": "Rilascia",
+    "showMap": "Mostra sulla mappa",
+    "seeEach": "Guarda dove cresce ognuno",
+    "kinds": "{count, plural, one {# tipo di albero} other {# tipi di alberi}}",
+    "perDrop": "{chance}% per drop",
+    "chop": "Taglia {article, select, an {} other {}}<tree></tree> per ottenere <b>{name}</b>.",
+    "unnamed": "Cresce sulle Isolette del Mare Stellare. Non sappiamo ancora quali.",
+    "unnamedIslets": "<link>Isolette del Mare Stellare</link>. Non sappiamo ancora quali.",
+    "isletCount": "{count, plural, one {# Isoletta} other {# Isolette}}",
+    "moreIslets": "altri {count}",
+    "unknown": "Non sappiamo ancora dove cresce.",
+    "itemGrows": "<b>{name}</b> cresce su <islets></islets>.",
+    "itemFound": "<b>{name}</b> si trova su <islets></islets>.",
+    "noIslet": "Non conosciamo ancora un'Isoletta per {name}.",
+    "showAll": "Mostra tutte le Isolette",
+    "foundIn": "Si trova in {zone}.",
+    "show": "Mostra",
+    "browseAll": "Sfoglia tutti gli alberi e le piante",
+    "dropsLine": "Rilascia {names}",
+    "fromLine": "Da {names}",
+    "whenChopped": "Quando lo tagli",
+    "whenShaken": "Quando lo scuoti",
+    "usedInDishes": "{count, plural, one {Usato in # piatto} other {Usato in # piatti}}",
+    "breakAlways": "Rompi {article, select, an {} other {}}{deposits} per ottenere <b>{name}</b>: esce a ogni colpo.",
+    "breakChance": "Rompi {article, select, an {} other {}}{deposits} per ottenere <b>{name}</b>: ogni colpo ha una probabilità del {chance}.",
+    "breakOthers": "Gli altri depositi lo rilasciano al massimo il {chance} delle volte.",
+    "lookOn": "Cerca su <islets></islets>."
+  },
+  "isletChests": {
+    "chest": "Forziere",
+    "rareChest": "Forziere raro",
+    "chestOpened": "Forziere aperto",
+    "rareChestOpened": "Forziere raro aperto",
+    "chestOpenedOn": "Forziere aperto su {name}",
+    "rareChestOpenedOn": "Forziere raro aperto su {name}",
+    "rareCount": "{count} di {total} forzieri rari aperti",
+    "chestCount": "{count} di {total} forzieri aperti",
+    "rareAll": "Tutti i {total} forzieri rari aperti!",
+    "chestAll": "Tutti i {total} forzieri aperti!",
+    "showLeft": "Mostra cosa manca",
+    "allDone": "Hai aperto tutti i forzieri.",
+    "showAll": "Mostra tutte le Isolette"
   },
   "isletMap": {
     "spot": {

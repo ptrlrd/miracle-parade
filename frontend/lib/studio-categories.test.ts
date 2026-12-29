@@ -38,9 +38,10 @@ const manifest = readManifest({
 })!;
 
 describe("studio categories", () => {
-  it("follow the order of the game's Dress Up bar", () => {
+  it("follow the order of the game's Dress Up bar, with headwear right after the sets", () => {
     expect(STUDIO_CATEGORIES).toEqual([
       "sets",
+      "headwear",
       "dress",
       "top",
       "bottom",
@@ -64,8 +65,9 @@ describe("studio categories", () => {
   });
 
   it("groups the extra slots under accessories, in manifest order", () => {
+    expect(slotsOfCategory(manifest, "headwear")).toEqual(["hat"]);
+    expect(placeOfSlot(manifest, "hat")).toEqual({ category: "headwear", slot: "hat" });
     expect(slotsOfCategory(manifest, "accessories")).toEqual([
-      "hat",
       "eyewear",
       "mouth",
       "earrings",

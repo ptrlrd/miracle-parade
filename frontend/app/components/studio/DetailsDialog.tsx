@@ -1,15 +1,14 @@
 "use client";
 
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { pieceHref } from "@/app/components/character/PiecePicker";
 import { Button, IconTile, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { knownPicks, type CharacterManifest, type CharacterPiece } from "@/lib/character";
+import type { CharacterManifest, CharacterPiece } from "@/lib/character";
 import { showOffAction } from "@/lib/character-actions";
-import { wearsExactly } from "@/lib/studio-state";
 import { SetPicture } from "./SetGrid";
 import { StudioDialog } from "./StudioDialog";
-import { useStudio, useStudioNames } from "./studio-context";
+import { usePieceOffers, useStudio, useStudioNames } from "./studio-context";
 
 export function replacedSlots(manifest: CharacterManifest, piece: CharacterPiece): string[] {
   const slots = new Set(piece.blocks);
@@ -29,27 +28,24 @@ export function replacedSlots(manifest: CharacterManifest, piece: CharacterPiece
 }
 
 export function SetDetails({ slug, onClose }: { slug: string; onClose: () => void }) {
-  const { manifest, wardrobe, state, send, prefs, announce } = useStudio();
-  const { t, setLabel, pieceLabel, slotLabel } = useStudioNames();
+  const { manifest, wardrobe, toggle } = useStudio();
+  const { t, setLabel, setSize, pieceLabel } = useStudioNames();
+  const where = usePieceOffers();
   const set = manifest.sets.find((entry) => entry.slug === slug);
   if (!set) return null;
-  const name = setLabel(set);
-  const worn = wearsExactly(manifest, state.look, set);
   return (
     <StudioDialog
-      title={name}
+      title={setLabel(set)}
       onClose={onClose}
       footer={
         <>
           <Button
-            disabled={worn}
             onClick={() => {
-              send({ type: "wearSet", slug, keepFeatures: prefs.setFeatures === "mine" });
-              announce(t("a11y.nowWearing", { name }));
+              toggle({ kind: "set", slug });
               onClose();
             }}
           >
-            {worn ? t("details.wearing") : t("details.tryOn")}
+            {t("details.takeOff")}
           </Button>
           <Link href={`/outfit-sets/${encodeURIComponent(slug)}`} className={buttonClasses({ variant: "secondary" })}>
             {t("details.setPage")}
@@ -58,10 +54,10 @@ export function SetDetails({ slug, onClose }: { slug: string; onClose: () => voi
       }
     >
       <div className="grid gap-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
-        <SetPicture set={set} className="max-sm:mx-auto max-sm:max-w-44" />
+        <SetPicture set={set} className="max-sm:mx-auto max-sm:max-w-32" />
         <div className="min-w-0">
           <h3 className="text-fine font-extrabold text-muted">
-            {t("details.pieces")} · {t("pieceCount", { count: set.pieces.length })}
+            {t("details.pieces")} · {setSize(set)}
           </h3>
           <ul className="mt-1.5">
             {set.pieces.map((id) => {
@@ -80,7 +76,7 @@ export function SetDetails({ slug, onClose }: { slug: string; onClose: () => voi
                     ) : (
                       <span className="block text-small font-bold break-words">{label}</span>
                     )}
-                    <span className="block text-micro text-muted">{slotLabel(piece.slot)}</span>
+                    <span className="block text-fine text-muted">{where.own(id) ?? where.unknown}</span>
                   </span>
                 </li>
               );
@@ -92,43 +88,51 @@ export function SetDetails({ slug, onClose }: { slug: string; onClose: () => voi
   );
 }
 
+export function PieceWhere({ id }: { id: number }) {
+  const { t } = useStudioNames();
+  const where = usePieceOffers();
+  const yourself = where.yourself(id);
+  return (
+    <>
+      <h3 className="text-small font-extrabold">{t("details.whereTitle")}</h3>
+      <p className="mt-0.5 text-small">{where.own(id) ?? where.unknown}</p>
+      {yourself && <p className="mt-0.5 text-small text-muted">{yourself}</p>}
+    </>
+  );
+}
+
 export function PieceDetails({ id, onClose }: { id: number; onClose: () => void }) {
-  const { manifest, wardrobe, state, send, index, announce } = useStudio();
+  const { manifest, wardrobe, send, toggle, index } = useStudio();
   const { t, locale, pieceLabel, slotLabel } = useStudioNames();
   const piece = manifest.pieces[String(id)];
   if (!piece) return null;
-  const name = pieceLabel(piece);
   const href = pieceHref(piece, wardrobe);
-  const worn = knownPicks(manifest, state.look.pieces)[piece.slot] === piece.id;
   const replaced = replacedSlots(manifest, piece).map(slotLabel);
   const showOff = index ? showOffAction(index, piece.slot) : null;
   const list = new Intl.ListFormat(locale, { style: "long", type: "conjunction" });
-  const wear = () => {
-    if (!worn) {
-      send({ type: "wear", id: piece.id });
-      announce(t("a11y.nowWearing", { name }));
-    }
-  };
   return (
     <StudioDialog
-      title={name}
+      title={pieceLabel(piece)}
       onClose={onClose}
       footer={
         <>
           <Button
-            disabled={worn}
             onClick={() => {
-              wear();
+              toggle({ kind: "piece", id });
               onClose();
             }}
           >
-            {worn ? t("details.wearing") : t("details.tryOn")}
+            {t("details.takeOff")}
           </Button>
+          {href && (
+            <Link href={href} className={buttonClasses({ variant: "secondary" })}>
+              {t("details.seeWiki")}
+            </Link>
+          )}
           {showOff && (
             <Button
-              variant="secondary"
+              variant="quiet"
               onClick={() => {
-                wear();
                 send({ type: "action", id: showOff.id });
                 onClose();
               }}
@@ -143,16 +147,11 @@ export function PieceDetails({ id, onClose }: { id: number; onClose: () => void 
       <div className="flex items-start gap-4">
         <IconTile entity={{ id: piece.ref, kind: "clothing", icon: wardrobe[id]?.icon }} size="xl" />
         <div className="min-w-0 flex-1">
-          <p className="text-small font-bold text-muted">{t("details.idLine", { slot: slotLabel(piece.slot), id })}</p>
+          <PieceWhere id={id} />
           {replaced.length > 0 && (
-            <p className="mt-1.5 text-small">{t("details.replaces", { slots: list.format(replaced) })}</p>
+            <p className="mt-3 text-fine text-muted">{t("details.replaces", { slots: list.format(replaced) })}</p>
           )}
-          {href && (
-            <Link href={href} className="link mt-3 inline-flex items-center gap-1.5 text-small">
-              {t("details.wiki")}
-              <ArrowRight aria-hidden className="size-3.5 flex-none" strokeWidth={2.5} />
-            </Link>
-          )}
+          <p className="mt-1 text-fine text-muted">{t("details.idLine", { slot: slotLabel(piece.slot), id })}</p>
         </div>
       </div>
     </StudioDialog>

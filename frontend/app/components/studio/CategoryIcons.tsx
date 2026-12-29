@@ -1,4 +1,4 @@
-import { Crown, Footprints, Layers, PersonStanding, Shirt, UserRound, type LucideIcon } from "lucide-react";
+import { Crown, Footprints, Glasses, Layers, PersonStanding, Shirt, UserRound, type LucideIcon } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import type { StudioCategory } from "@/lib/studio-categories";
 import { ICON_STROKE } from "./studio-ui";
@@ -28,7 +28,8 @@ const ICONS: Record<StudioCategory, LucideIcon | ComponentType<SVGProps<SVGSVGEl
   bottom: Shorts,
   socks: Sock,
   shoes: Footprints,
-  accessories: Crown,
+  headwear: Crown,
+  accessories: Glasses,
   appearance: UserRound,
 };
 

@@ -2,11 +2,10 @@ import { cacheLife, cacheTag } from "next/cache";
 import { BACKEND_TAG } from "@/lib/backend";
 import { PICTURE_HEADER_BYTES, pictureSize, type PictureSize } from "@/lib/picture-size";
 import type { ShareImage } from "@/lib/seo";
-import { withSetIcon } from "@/lib/set-art";
 import { isTrustedPictureUrl } from "@/lib/share-card/hosts";
 import { fullIcon } from "@/lib/site";
-import type { Entity } from "@/types/game-data";
 
+const NEWS_PICTURE_HOST = "https://fastcdn.hoyoverse.com/";
 const MEASURE_TIMEOUT_MS = 2500;
 const SHAREABLE = /^https:\/\/[^?#]+\.(?:png|jpe?g|webp)(?:\?[^#]*)?$/i;
 const SMALL_CURRENCY = /^(.*\/icons\/currency\/[^/]+)\.webp$/;
@@ -62,12 +61,7 @@ async function measured(url: string): Promise<Measured> {
   return result;
 }
 
-export async function entityShareImages(entity: Entity, name: string): Promise<ShareImage[] | undefined> {
-  const { icon } = await withSetIcon(entity);
-  for (const url of sharePictureUrls(icon)) {
-    const result = await measured(url);
-    if (result.state === "missing") continue;
-    return [{ url, ...(result.state === "found" ? result.size : null), alt: name }];
-  }
-  return undefined;
+export async function newsShareImages(url: string, alt: string): Promise<ShareImage[]> {
+  const result: Measured = url.startsWith(NEWS_PICTURE_HOST) ? await measured(url) : { state: "unreachable" };
+  return [{ url, ...(result.state === "found" ? result.size : null), alt }];
 }

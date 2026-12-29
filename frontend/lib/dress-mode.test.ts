@@ -138,20 +138,20 @@ describe("starter pieces", () => {
 });
 
 describe("wardrobe categories", () => {
-  it("show every category for the player", () => {
-    const player = { appearance: true, hideEmpty: false };
-    expect(visibleCategories(PLAYER, player)).toEqual([...STUDIO_CATEGORIES]);
-    expect(visibleCategories(MEDIUM, player)).toEqual([...STUDIO_CATEGORIES]);
+  it("show the player everything that has something in it", () => {
+    const player = { appearance: true };
+    expect(visibleCategories(PLAYER, player)).toEqual(STUDIO_CATEGORIES.filter((category) => category !== "accessories"));
+    expect(visibleCategories(MEDIUM, player)).not.toContain("sets");
   });
 
   it("hide what a character has nothing for, and always hide appearance", () => {
-    const character = { appearance: false, hideEmpty: true };
-    expect(visibleCategories(MEDIUM, character)).toEqual(["dress", "top", "bottom", "shoes", "accessories"]);
+    const character = { appearance: false };
+    expect(visibleCategories(MEDIUM, character)).toEqual(["headwear", "dress", "top", "bottom", "shoes", "accessories"]);
   });
 
   it("drop the bottom and shoes tabs on a body that has no such pieces", () => {
-    const character = { appearance: false, hideEmpty: true };
-    expect(visibleCategories(BIG, character)).toEqual(["top", "accessories"]);
+    const character = { appearance: false };
+    expect(visibleCategories(BIG, character)).toEqual(["headwear", "top"]);
   });
 
   it("do not count a starter piece as something to show", () => {
@@ -161,18 +161,18 @@ describe("wardrobe categories", () => {
       pieces: { "1": raw("top"), "2": raw("socks", { starter: true }) },
       defaults: { socks: 2 },
     })!;
-    expect(visibleCategories(onlyStarters, { appearance: false, hideEmpty: true })).toEqual(["top"]);
+    expect(visibleCategories(onlyStarters, { appearance: false })).toEqual(["top"]);
   });
 
   it("start on the first visible category when a character has no sets", () => {
-    const character = { appearance: false, hideEmpty: true };
-    expect(visibleCategories(MEDIUM, character)[0]).toBe("dress");
-    expect(visibleCategories(BIG, character)[0]).toBe("top");
-    expect(visibleCategories(PLAYER, { appearance: true, hideEmpty: false })[0]).toBe("sets");
+    const character = { appearance: false };
+    expect(visibleCategories(MEDIUM, character)[0]).toBe("headwear");
+    expect(visibleCategories(BIG, character)[0]).toBe("headwear");
+    expect(visibleCategories(PLAYER, { appearance: true })[0]).toBe("sets");
   });
 
   it("show the sets tab only when the manifest has sets", () => {
-    const character = { appearance: false, hideEmpty: true };
+    const character = { appearance: false };
     expect(visibleCategories(PLAYER, character)).toContain("sets");
     expect(visibleCategories(MEDIUM, character)).not.toContain("sets");
   });
@@ -257,7 +257,6 @@ describe("what character mode may touch", () => {
       expect(policy.random).toBe(false);
       expect(policy.minicorner).toBe(false);
       expect(policy.neverBare).toBe(true);
-      expect(policy.hideEmptyCategories).toBe(true);
     }
   });
 
@@ -272,7 +271,6 @@ describe("what character mode may touch", () => {
       random: true,
       minicorner: true,
       neverBare: false,
-      hideEmptyCategories: false,
       savedLooksKey: "mp-studio-looks",
     });
   });

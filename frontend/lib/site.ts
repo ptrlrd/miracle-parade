@@ -44,6 +44,7 @@ export const MOBAI_INVITE_URL =
 export const MODELS_URL = (
   process.env.NEXT_PUBLIC_MODELS_URL ?? "/models"
 ).replace(/\/+$/, "");
+export const STUDIO_BACKGROUNDS_URL = "/studio-backgrounds/1";
 export const VOYAGE_ART_URL = (
   process.env.NEXT_PUBLIC_VOYAGE_ART_URL ?? `${ASSETS_URL}/voyage`
 ).replace(/\/+$/, "");

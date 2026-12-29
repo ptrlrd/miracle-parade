@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useScrollEdges } from "@/app/components/ui/ScrollFade";
 import { cn } from "@/lib/cn";
 
 export interface TabItem<T extends string> {
   id: T;
   label: ReactNode;
   count?: number;
-  dot?: boolean;
+  dot?: string;
   title?: string;
 }
 
@@ -20,10 +21,10 @@ export function RovingTabs<T extends string>({
   label,
   idPrefix,
   panelId,
-  orientation = "horizontal",
   className,
   tabClassName,
   labelClassName = "min-w-0 truncate",
+  dotClassName,
 }: {
   items: readonly TabItem<T>[];
   value: T;
@@ -31,12 +32,13 @@ export function RovingTabs<T extends string>({
   label: string;
   idPrefix: string;
   panelId: string;
-  orientation?: "horizontal" | "vertical";
   className?: string;
   tabClassName: (selected: boolean) => string;
   labelClassName?: string;
+  dotClassName?: string;
 }) {
   const list = useRef<HTMLDivElement>(null);
+  const edges = useScrollEdges(list);
   const current = items.some((item) => item.id === value) ? value : items[0]?.id;
   useEffect(() => {
     const strip = list.current;
@@ -62,11 +64,11 @@ export function RovingTabs<T extends string>({
   return (
     <div
       ref={list}
+      {...edges}
       role="tablist"
       aria-label={label}
-      aria-orientation={orientation}
       onKeyDown={move}
-      className={className}
+      className={cn("scroll-fade", className)}
     >
       {items.map((item) => {
         const selected = item.id === current;
@@ -85,7 +87,9 @@ export function RovingTabs<T extends string>({
           >
             <span className={labelClassName}>{item.label}</span>
             {item.dot && (
-              <span aria-hidden className={cn("size-2 flex-none rounded-ctl", selected ? "bg-pick-ink" : "bg-pick")} />
+              <span data-dot className={cn("size-2 flex-none rounded-full", selected ? "bg-pick-ink" : "bg-pick", dotClassName)}>
+                <span className="sr-only">{item.dot}</span>
+              </span>
             )}
             {item.count !== undefined && (
               <span className="ml-auto flex-none text-micro tabular-nums opacity-80">{item.count}</span>

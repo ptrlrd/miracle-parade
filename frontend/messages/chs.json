@@ -830,6 +830,18 @@
     }
   },
   "home": {
+    "todo": {
+      "title": "可以做的事",
+      "lines": {
+        "blueprints": "可以直接复制的蓝图代码，附图片",
+        "studio": "用 3D 试穿任何一套穿搭",
+        "planner": "在你的户型图上试摆家具",
+        "friends": "寻找同服务器、可以添加的玩家",
+        "questions": "向其他玩家提问，或回答他们的问题",
+        "catchRecords": "看看最大的渔获记录，再加上你的",
+        "discord": "Mobai 在你的服务器里解答百科问题"
+      }
+    },
     "heroLead": "《星布谷地》的社区百科与资料库。友邻、生物、家具、配方，以及星海中的每一颗小行星。",
     "todayTitle": "今天的星球",
     "todayLead": "选择你星球上的季节、天气和时间，看看现在能遇到什么。你的选择只保存在这台设备上。",
@@ -1068,6 +1080,8 @@
       }
     },
     "labels": {
+      "role": "身份",
+      "zone": "区域",
       "sortCatalog": "默认顺序",
       "sortOmnidex": "万象收藏 顺序",
       "sortName": "名称（A 到 Z）",
@@ -1128,7 +1142,9 @@
       "style": "风格",
       "kind": "游戏分类",
       "request": "布置请求",
-      "spentAt": "用于"
+      "spentAt": "用于",
+      "find": "你能找到什么",
+      "about": "简介"
     },
     "showMore": "显示更多（还有 {count} 项）",
     "metaTitles": {
@@ -1145,7 +1161,9 @@
       "potted": "盆栽请求",
       "table": "桌子请求"
     },
-    "findLoading": "正在加载全部条目，以便浏览器可以搜索所有内容。"
+    "findLoading": "正在加载全部条目，以便浏览器可以搜索所有内容。",
+    "itemBox": "{count, plural, other {可能出现#种物品}}",
+    "itemGrows": "产出{crop}"
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1164,6 +1182,7 @@
     "sellPrice": "售价",
     "seedPrice": "种子价格",
     "growthTime": "生长时间",
+    "harvests": "收获次数",
     "regrows": "可重复收获",
     "set": "套组",
     "size": "尺寸",
@@ -1400,7 +1419,38 @@
       "houseConflict": "游戏文本与数据在此不一致；这里列出任务实际检查的内容。",
       "inGame": "游戏内描述",
       "seasonEndTitle": "赛季结束时",
+      "seasonEnds": "本季将于{date}结束。之后就无法再领取本季的纪念礼。",
+      "seasonEnded": "本季已于{date}结束，无法再领取本季的纪念礼。",
       "seasonEndConverts": "剩下的会变成{currency}。"
+    },
+    "islet": {
+      "in": {
+        "ore": "<b>{name}</b>是<zone></zone>的一座矿石星屿。",
+        "crop": "<b>{name}</b>是<zone></zone>的一座作物星屿。",
+        "specialty": "<b>{name}</b>是<zone></zone>的一座特产星屿。",
+        "saltwater-fish": "<b>{name}</b>是<zone></zone>的一座海鱼星屿。",
+        "freshwater-fish": "<b>{name}</b>是<zone></zone>的一座河鱼星屿。",
+        "mixed-fish": "<b>{name}</b>是<zone></zone>的一座河鱼和海鱼星屿。",
+        "insect": "<b>{name}</b>是<zone></zone>的一座昆虫星屿。",
+        "shore": "<b>{name}</b>是<zone></zone>的一座赶海生物星屿。",
+        "gameplay": "<b>{name}</b>是<zone></zone>的一座玩法星屿。",
+        "encounter": "<b>{name}</b>是<zone></zone>的一座邂逅星屿。",
+        "other": "<b>{name}</b>是<zone></zone>的一座星屿。"
+      },
+      "openStart": "一开始就开放。",
+      "openLandings": "{count, plural, other {登陆过#座不同的星屿后开放。}}",
+      "lookFor": "可以找找<items></items>。",
+      "features": "{count, plural, other {这里有#种特色生物。}}",
+      "fishCount": "{count}种鱼",
+      "creatureCount": "{count, plural, other {#种生物}}",
+      "openAfter": "{count, plural, other {登陆#座星屿后}}",
+      "tiers": "登陆到哪个版本全凭运气：{chances}。",
+      "meet": "遇见{name}",
+      "make": "用这里找到的东西可以做什么",
+      "makeJump": "可以做什么",
+      "chests": "这里的惊喜箱可能开出",
+      "chestsChance": "以下每件物品都有几率从这个区域的惊喜箱中获得。",
+      "encounterIn": "在<b>{name}</b>可以遇见<neighbor></neighbor>，这是<zone></zone>的一座邂逅星屿。"
     }
   },
   "plate": {
@@ -2016,6 +2066,7 @@
     "taskListsJump": "跳转到任务列表"
   },
   "toolsPage": {
+    "callsKept": "次数保存在这个浏览器里，无需登录。",
     "title": "工具",
     "lead": "建立在百科之上的各种工具：每日清单、房屋、穿搭和航行的规划器、计算器、快速查询，以及结识其他玩家的布告栏。",
     "main": "从这里开始",
@@ -2171,6 +2222,14 @@
       }
     },
     "topics": "页面中的详细内容",
+    "howItWorks": "玩法说明",
+    "voyageSteps": {
+      "anchors": "<b>获取<link>星锚</link>。</b>前 2 个可以在络米电视购免费领取。之后每天出售 3 个，每个 300 足迹，最多可持有 10 个。",
+      "leave": "<b>从星球的站点出发。</b>由<link>艾莎莎尼</link>负责驾驶。",
+      "zone": "<b>选择一个<link>星海区域</link>。</b>每个区域有 12 座星屿：一开始开放 8 座，登陆过 8 座不同的星屿后再开放 4 座。",
+      "land": "<b>登陆星屿。</b>每次登陆消耗 1 个星锚。使用之前，先<link>看看每座星屿有什么</link>。",
+      "bring": "<b>带上友邻。</b>每位友邻都有自己的采集技能。<link>找出最适合的同伴</link>，去采集你想要的东西。"
+    },
     "openHub": "打开总览"
   },
   "greennote": {
@@ -2427,6 +2486,9 @@
   "server": {
     "label": "服务器",
     "timeNow": "{server}现在是{time}",
+    "seasonEnds": "{season}将于{date}结束。",
+    "seasonDaysLeft": "{days, plural, =0 {{season}今天（{date}）结束。} other {{season}将于{date}结束，还剩#天。}}",
+    "seasonEnded": "{season}已于{date}结束。",
     "names": {
       "america": "美服",
       "europe": "欧服",
@@ -2607,21 +2669,17 @@
     },
     "search": {
       "label": "搜索套装和服饰",
-      "placeholder": "按名称或 ID 搜索",
+      "placeholder": "搜索所有服饰",
       "results": "{count, plural, =0 {没有匹配结果} other {# 个结果}}",
       "clear": "清除搜索",
-      "emptyHint": "试试更短的名称、其他写法，或服饰百科页面上的编号。",
-      "sets": "服装套装"
+      "sets": "服装套装",
+      "none": "没有与“{query}”匹配的服饰。"
     },
     "sort": {
       "label": "排序",
       "game": "游戏顺序",
       "name": "按名称",
       "worn": "已穿戴优先"
-    },
-    "count": {
-      "sets": "{count, plural, other {# 套}}",
-      "items": "{count, plural, other {# 件}}"
     },
     "showMore": "再显示 {count} 个",
     "pieceCount": "{count, plural, other {# 件}}",
@@ -2631,26 +2689,25 @@
       "open": "详情",
       "openFor": "{name}的详情",
       "title": "详情",
-      "tryOn": "试穿",
-      "wearing": "正在穿戴",
-      "wiki": "百科页面：获取方式和价格",
       "setPage": "打开套装的百科页面",
       "idLine": "{slot} · {id}",
       "replaces": "替换：{slots}",
       "showOff": "展示一下",
       "pieces": "套装中的服饰",
       "close": "关闭",
-      "idShort": "ID {id}"
+      "whereTitle": "获取途径",
+      "takeOff": "脱下",
+      "seeWiki": "查看百科页面"
     },
     "toolbar": {
       "label": "造型工具",
-      "random": "随机套装",
+      "random": "随机搭配",
       "undo": "撤销",
       "redo": "重做",
-      "reset": "重置穿搭",
       "scan": "扫描截图",
       "saved": "{count, plural, =0 {已保存的造型} other {# 个已保存的造型}}",
-      "uid": "通过 UID 导入"
+      "uid": "通过 UID 导入",
+      "more": "更多"
     },
     "actions": {
       "label": "姿势",
@@ -2662,18 +2719,17 @@
         "dance": "跳舞",
         "rest": "休息"
       },
-      "unavailable": "无法加载这个姿势，角色暂时保持站立。"
+      "groupsLabel": "姿势类别",
+      "still": "你的设备关闭了动态效果，所以姿势会保持静止。",
+      "failed": "这个姿势没有加载出来。请重试，或换一个。"
     },
     "view": {
       "label": "视角",
       "closeUp": "特写",
-      "fullBody": "全身",
       "resetView": "重置视角",
       "autoRotate": "缓慢旋转",
       "zoomIn": "放大",
-      "zoomOut": "缩小",
-      "backdrop": "背景：{name}",
-      "settings": "设置"
+      "zoomOut": "缩小"
     },
     "backdrops": {
       "glow": "青绿光晕",
@@ -2682,9 +2738,8 @@
       "paper": "浅色纸张"
     },
     "settings": {
-      "title": "工坊设置",
       "open": "设置",
-      "quality": "预览画质",
+      "quality": "画质",
       "qualityHint": "精简模式对旧手机更友好，高清最清晰。",
       "auto": "自动",
       "hd": "高清",
@@ -2696,13 +2751,8 @@
     "loading": "正在打开My Look…",
     "wearingCount": "{count, plural, other {穿戴中 #}}",
     "wearingTitle": "当前穿戴",
-    "change": "更换{slot}",
-    "changeShort": "更换",
-    "starterTag": "初始",
-    "starterNote": "初始服装",
     "resetOutfit": "重置穿搭",
     "draft": {
-      "discard": "放弃更改",
       "apply": "设为我的角色",
       "applyShort": "应用",
       "applied": "这就是你现在的角色。",
@@ -2733,7 +2783,6 @@
     },
     "share": {
       "button": "分享",
-      "header": "分享我的 3D 造型",
       "title": "分享这个造型",
       "making": "正在绘制卡片…",
       "cardAlt": "{name}的分享卡片",
@@ -2760,7 +2809,9 @@
       "imageFailed": "无法复制图片。请改用“下载 PNG”。",
       "appsFailed": "未能打开分享。请改为复制链接。",
       "metaDescription": "在穿搭盒子搭配的造型（{pieces}）。打开链接即可查看 3D 效果并试穿。",
-      "minicorner": "发布到 小街角"
+      "minicorner": "发布到 小街角",
+      "pictureFailed": "这次图片没有生成成功，但链接仍然可用。",
+      "passportNote": "打开你的护照页面。在那里登录，就能保存到你的账号。"
     },
     "a11y": {
       "stage": "{name}：{pieces}。{action}",
@@ -2769,7 +2820,7 @@
       "undid": "已撤销上一步更改",
       "redid": "已重做更改",
       "keys": "拖动或使用方向键旋转，按加号和减号缩放，按 0 重置视角。",
-      "discarded": "已放弃你的更改"
+      "wearingHere": "这里已有穿戴"
     },
     "seo": {
       "heading": "以 3D 方式装扮你的 Petit Planet 角色",
@@ -2784,7 +2835,7 @@
       "q3": "怎样分享造型？",
       "a3": "点击“分享”即可生成一张包含造型、名称和服饰的图片卡片。你可以复制图片或链接，也可以直接发布到 X、Facebook、Reddit 或 Bluesky。任何人打开链接都会看到同样的服饰、颜色和姿势。"
     },
-    "badLink": "链接中有部分内容不在工作室里，已略过。",
+    "badLink": "链接中有部分内容无法使用，已略过。",
     "return": {
       "account": "返回你的账号",
       "passport": "返回你的护照照片",
@@ -2806,7 +2857,6 @@
       "accessories": "饰品",
       "appearance": "外观"
     },
-    "dressUp": "换装",
     "swatch": {
       "skin": "肤色 #{n}",
       "hair": "发色 {n}",
@@ -2826,7 +2876,6 @@
     },
     "dress": {
       "title": "你要给谁换装？",
-      "rowLabel": "换装对象",
       "you": "你自己",
       "lookFor": "{name}的造型",
       "pieceFailed": "这件衣服没有加载出来，仍显示之前的造型。",
@@ -2834,7 +2883,8 @@
       "shareIncludes": "链接包含为{name}搭配的完整造型，{name}原本穿着的衣服不计入件数。",
       "sharePost": "来看看{name}在穿搭盒子里的穿搭！#PetitPlanet {url}",
       "sharePostCount": "来看看{name}在穿搭盒子里的穿搭（{count}件）！#PetitPlanet {url}",
-      "shareReddit": "{name}在Petit Planet 穿搭盒子里的穿搭"
+      "shareReddit": "{name}在Petit Planet 穿搭盒子里的穿搭",
+      "ownLooks": "每个角色都保留各自的造型。"
     },
     "passport": {
       "button": "用在我的护照上",
@@ -2853,6 +2903,132 @@
         "body": "此浏览器无法保存造型，所以你的护照没有改变。"
       },
       "savedMine": "你的角色现在是你护照上的肖像。"
+    },
+    "hint": "随便选一件试穿，拖动可以转动角色。",
+    "offline": "你已离线。恢复联网之前，新的服饰无法加载。",
+    "cameOff": "已换上{name}，并脱下{removed}。",
+    "pieceFailed": "{piece}没有加载出来，所以没有任何变化。点一下可以重试。",
+    "unknownWho": "工作室里没有这个角色，所以显示的是你的角色。",
+    "setPieces": "{count}/{total} 件",
+    "back": {
+      "you": "已切换回你的角色。",
+      "neighbor": "{name}换回了自己的衣服。"
+    },
+    "stage": {
+      "loading": "正在准备{name}…",
+      "loadingYou": "正在准备你的角色…",
+      "slow": "仍在加载，你的网络可能较慢。",
+      "failed": "{name}没有加载出来。请检查网络后重试。",
+      "failedYou": "你的角色没有加载出来。请检查网络后重试。",
+      "no3d": "这个浏览器无法显示 3D。你仍然可以浏览服饰，并查看获取途径。",
+      "retry": "重试"
+    },
+    "offers": {
+      "priced": "{shop}：{price, number} {currency}",
+      "amount": "{price, number} {currency}",
+      "yourself": "自己穿：{shop}，{price, number} {currency}",
+      "yourselfUnpriced": "自己穿：{shop}",
+      "unknown": "我们还不知道在哪里可以获得它。"
+    },
+    "wearing": {
+      "title": "{name}的当前穿戴",
+      "rest": "其余都是{name}自己的。",
+      "restYou": "其余都是你角色自己的。",
+      "total": "全部合计：{amount}",
+      "missing": "不包含 {count, plural, other {# 件}}没有商店价格的服饰。",
+      "empty": "{name}穿着自己的衣服。选一件来试穿吧。",
+      "emptyYou": "你的角色穿着自己的衣服。选一件来试穿吧。"
+    },
+    "panel": {
+      "done": "完成"
+    },
+    "background": {
+      "label": "背景",
+      "plain": "衣柜和纯色",
+      "groupsLabel": "背景类别",
+      "failed": "这个背景没有加载出来，换一个试试。",
+      "groups": {
+        "soft": "柔和色彩",
+        "sky": "星空",
+        "meadow": "草地与树林",
+        "water": "海滩与湖泊",
+        "snow": "冰雪",
+        "pattern": "图案"
+      },
+      "names": {
+        "wardrobe": "衣柜",
+        "cream-mist": "奶油薄雾",
+        "teal-mist": "青绿薄雾",
+        "lilac-mist": "淡紫薄雾",
+        "golden-mist": "金色薄雾",
+        "pastel-shimmer": "粉彩微光",
+        "dawn-glow": "晨曦",
+        "spring-green": "春日绿",
+        "soft-green": "柔和绿",
+        "window-light": "窗边光影",
+        "deep-blue": "深蓝",
+        "blue-swirl": "蓝色漩涡",
+        "river-of-stars": "星河",
+        "sprout-hourglass": "嫩芽沙漏",
+        "starlit-sea": "星光之海",
+        "shooting-stars": "流星",
+        "midnight-glow": "午夜微光",
+        "dusk-planets": "暮色行星",
+        "floating-planets": "漂浮行星",
+        "stardust": "星尘",
+        "purple-nebula": "紫色星云",
+        "blue-nebula": "蓝色星云",
+        "comet-hills": "彗星山丘",
+        "meteor-shower": "流星雨",
+        "star-garland": "星星彩带",
+        "rainbow-meadow": "彩虹草地",
+        "rainy-meadow": "雨中草地",
+        "night-valley": "夜色山谷",
+        "moon-meadow": "月下草地",
+        "falling-lights": "飘落的光点",
+        "pink-tree": "粉色的树",
+        "autumn-tree": "秋日的树",
+        "sunny-cliffs": "晴朗悬崖",
+        "garden-gate": "花园门",
+        "wheat-terraces": "麦田梯田",
+        "garden-path": "花园小径",
+        "breezy-woods": "微风树林",
+        "puffy-meadow": "蓬松草地",
+        "wheat-at-sundown": "日落麦田",
+        "savanna-sunset": "草原日落",
+        "peach-grove": "桃林",
+        "cloud-bunny": "云朵兔",
+        "forest-glow": "森林微光",
+        "sandy-beach": "沙滩",
+        "night-lake": "夜色湖泊",
+        "orchard-beach": "果园海滩",
+        "quiet-shore": "宁静海岸",
+        "night-beach": "夜色海滩",
+        "winter-shore": "冬日海岸",
+        "winter-sky": "冬日天空",
+        "midnight-snow": "午夜雪景",
+        "snowy-island": "雪岛",
+        "snowy-haze": "雪雾",
+        "frosty-blur": "朦胧霜色",
+        "snowy-garden": "雪中花园",
+        "snowy-beach": "雪中海滩",
+        "snowy-courtyard": "雪中庭院",
+        "snowy-canyon": "雪中峡谷",
+        "snowy-pines": "雪中松林",
+        "snowy-pond": "雪中池塘",
+        "snowflake-night": "雪花之夜",
+        "ice-cave": "冰洞",
+        "lime-splash": "青柠飞溅",
+        "green-stage": "绿色舞台",
+        "pink-hearts": "粉色爱心",
+        "lilac-lace": "淡紫蕾丝",
+        "stars-and-dots": "星星圆点",
+        "big-stars": "大星星",
+        "little-leaves": "小叶子",
+        "purple-faces": "紫色小脸",
+        "wooden-boards": "木板",
+        "orange-tiles": "橙色瓷砖"
+      }
     }
   },
   "look": {
@@ -2966,6 +3142,7 @@
     "failed": "物品列表加载失败。",
     "retry": "重试",
     "tryThese": "最常用的材料",
+    "example": "例如",
     "count": "{count, plural, other {# 个匹配}}",
     "noMatch": "没有与“{query}”匹配的物品。检查一下拼写，或者试试更短的名称。",
     "sources": "来源",
@@ -3400,6 +3577,7 @@
     "about": "使用说明",
     "lead": "看看现在哪些星球的菜市作物收购价最高、它们的格连商店今天卖什么，然后用星空码前往。登记自己的星球只需一分钟，无需账号。",
     "visitHint": "在游戏中输入星空码即可拜访该星球。在其他星球出售和购买都有每日上限。",
+    "mobaiAlert": "<link>Mobai</link>可以在有星球登记你想要的作物价格或商店商品时发消息给你：在 Discord 里输入 <command>/market alert add</command>。",
     "viewLegend": "商店",
     "views": {
       "crops": "菜市",
@@ -3501,7 +3679,18 @@
       "noPrice": "未标价",
       "onlyGoods": "还没有作物价格，不过今天已有 {count} 个星球登记了{place}的库存。",
       "onlyCrops": "还没有{place}的库存，不过已有 {count} 个星球发布了作物价格。",
-      "seeView": "查看{place}"
+      "seeView": "查看{place}",
+      "refreshFailed": "无法刷新。这里显示的是上次加载的价格。",
+      "refreshFailedCrops": "无法刷新，而且已加载的价格都已过期。本页面每分钟会重试一次。",
+      "refreshFailedGoods": "无法刷新，而且已加载的库存都已过期。本页面每分钟会重试一次。"
+    },
+    "filling": {
+      "crops": "价格已于{time}重置。扫描结果还在陆续传来，接下来几个小时列表会逐渐变长。",
+      "goods": "格连商店已于{time}补货。扫描结果还在陆续传来，接下来几个小时列表会逐渐变长。",
+      "untimed": "扫描结果还在陆续传来，接下来几个小时列表会逐渐变长。",
+      "noCrop": "价格已于{time}重置。还没有星球有{name}的价格，不过扫描结果还在陆续传来。",
+      "noGood": "格连商店已于{time}补货。还没有星球在卖{name}，不过扫描结果还在陆续传来。",
+      "noneUntimed": "还没有星球有{name}，不过扫描结果还在陆续传来。"
     },
     "filters": {
       "label": "类别",
@@ -3517,7 +3706,11 @@
       "copy": "复制",
       "page": "查看{name}的页面",
       "sellers": "{count, plural, other {今天有#个星球在卖}}",
-      "buyers": "{count, plural, other {#个星球登记了价格}}"
+      "buyers": "{count, plural, other {#个星球登记了价格}}",
+      "more": "显示更多星球",
+      "first": "这里是{count, number}个星球中的{shown}个，按价格从低到高排列。",
+      "sellersFailed": "目前无法加载出售这件商品的已扫描星球。",
+      "buyersFailed": "目前无法加载收购它的已扫描星球。"
     },
     "crops": {
       "noPrice": "暂无价格",
@@ -3787,6 +3980,98 @@
           "title": "交易"
         }
       }
+    },
+    "planetScan": {
+      "lead": "扫描你的星球，作物价格就会显示在行情里。",
+      "button": "扫描我的星球",
+      "starting": "正在开始扫描",
+      "credit": "扫描由我们的合作伙伴 <link>Glenn's Goods</link> 完成",
+      "creditPlain": "扫描由我们的合作伙伴 Glenn's Goods 完成",
+      "otherServer": "这个星球在{server}。你保存的服务器是{saved}，这一设置不会改变。",
+      "replacesOther": "你目前登记的是{code}。扫描这个星球会将它替换。",
+      "replacesTyped": "扫描到的价格会替换你手动填写的价格，商店商品保持不变。",
+      "keep": "持续登记我的星球",
+      "keepHint": "在{days}天内，每次价格变动后都会重新扫描你的星球。你可以在这里关闭。",
+      "keepUntil": "在{date}之前，每次价格变动后都会重新扫描。",
+      "keepOff": "你的星球不再自动重新扫描。",
+      "overwrite": "这个浏览器还在没有账号的情况下登记了{code}。现在扫描会移除那条登记。",
+      "overwriteYes": "移除并扫描",
+      "overwriteNo": "两个都保留",
+      "overwriteSave": "这个浏览器还在没有账号的情况下登记了{code}。再按一次按钮，即可移除那条登记并保存这一条。",
+      "keepEnded": "{code}不再自动重新扫描。再扫描一次即可重新开始。",
+      "otherWays": "其他登记方式",
+      "byUid": "通过 UID 导入",
+      "waiting": "正在排队",
+      "place": "排队位置：{position}",
+      "seconds": "大约{seconds}秒",
+      "minutes": "{minutes, plural, other {大约#分钟}}",
+      "working": "正在扫描{code}",
+      "canClose": "你可以关闭这个窗口。扫描完成后，你的星球会显示在行情里。",
+      "slow": "这次花的时间比平时长，扫描仍在进行。",
+      "paused": "扫描器正在短暂休息，你的排队位置会保留。",
+      "offline": "你已离线，扫描仍在进行。",
+      "stop": "停止扫描",
+      "stopped": "扫描已停止，没有登记任何内容。",
+      "close": "关闭",
+      "show": "显示",
+      "again": "重新扫描",
+      "againIn": "{minutes}分钟后可重新扫描",
+      "done": "你的星球已登记",
+      "until": "这些价格会显示到{time}。",
+      "ownStock": "你的商店里有{count, plural, other {#件商品}}",
+      "stock": "商店里有{count, plural, other {#件商品}}",
+      "seeStock": "在 glennsgoods.com 上查看",
+      "addItems": "添加你出售的商品",
+      "finish": "完成",
+      "running": "正在扫描{code}",
+      "failedLine": "{code}扫描失败。",
+      "missed": "上次扫描失败，下次扫描会在下次价格变动之后进行。",
+      "scanned": "扫描：{age}",
+      "scannedUntil": "扫描：{age} · 价格有效至{time}",
+      "ended": "扫描到的价格已于{time}失效。",
+      "partnerPrices": "由 Glenn's Goods 扫描 · 价格有效至{time}",
+      "partnerStock": "由 Glenn's Goods 扫描 · 库存将于{time}更换",
+      "checked": "更新：{age}",
+      "reported": "玩家提交：{age}",
+      "problems": {
+        "empty": "请先输入你的星空码。",
+        "noPrices": "你的菜市目前没有价格，所以没有可登记的内容。你的登记没有变化。",
+        "closed": "目前无法扫描这个星球。请稍后重试，或现在用其他方式登记。",
+        "gone": "{code}未被使用。请在游戏里核对你的星空码。",
+        "shape": "{code}不是星空码。正确的格式类似 USA-1234567908。",
+        "busy": "扫描器收到了很多请求。请等按钮恢复后再扫描。",
+        "daily": "{code}今天的扫描次数已用完。请明天再扫描，或现在用其他方式登记。",
+        "down": "扫描器目前没有响应。你的登记没有变化。",
+        "oldPrices": "价格刚刚变动，扫描器还没有重新读取你的星球。请稍后再试。",
+        "full": "目前排队已满。请等按钮恢复后再扫描。",
+        "lost": "扫描没有完成，请重新扫描。",
+        "limit": "你刚才扫描了很多次。请等按钮恢复后再扫描。",
+        "dayScans": "你今天的扫描次数已用完。请明天再扫描，或现在用其他方式登记你的星球。",
+        "dayCodes": "你今天能扫描的不同星球已达上限。可以重新扫描其中一个，或明天再来。",
+        "newListings": "这个网络今天新增的登记太多了。请登录后登记，或明天再试。",
+        "unavailable": "扫描功能目前不可用。请用其他方式登记你的星球。"
+      }
+    },
+    "officialPosts": {
+      "open": "查看我的官方行情帖子",
+      "title": "你在官方行情里的帖子",
+      "lead": "输入你的 UID，查看你发布过的内容。",
+      "uid": "UID",
+      "button": "显示我的帖子",
+      "again": "重新查找",
+      "loading": "正在查找你的帖子",
+      "count": "{count, plural, other {#条帖子}}",
+      "read": "读取自官方行情，{age}。",
+      "credit": "来自我们的合作伙伴 <link>Glenn's Goods</link>",
+      "stale": "这是{age}的数据，缺少更新的帖子。",
+      "unnamed": "未知物品",
+      "noCode": "没有星空码",
+      "noCodeHint": "帖子里没有星空码，访客就找不到你的星球。发布时请勾选显示星空码的选项。",
+      "notRead": "{server}的官方行情还没有读取。请稍后再来。",
+      "none": "在{server}上没有找到 UID {uid} 的帖子。新帖子可能要过一会儿才会出现，旧帖子会随着其他玩家发帖而消失。",
+      "badUid": "UID 是 9 位数字，可以在游戏里的个人资料中找到。",
+      "failed": "目前无法加载你的帖子。请过几分钟再试。",
+      "limited": "你刚才查找了很多次。请等一分钟再试。"
     }
   },
   "starseaCall": {
@@ -4204,11 +4489,30 @@
     "join": "加入我们的 Discord",
     "dashboard": "打开控制面板",
     "addNote": "添加机器人需要你在所选服务器上拥有“管理服务器”权限。想先试试这些指令，可以加入我们的 Discord，Mobai 已经在那里运行。添加之后，服务器的管理人员可以用 Discord 登录控制面板，选择新闻频道并开启或关闭各项功能。",
+    "benefitsTitle": "Mobai 能为你做什么",
+    "benefits": {
+      "checkin": "绑定账号后，替你在 HoYoLAB 完成《星布谷地》的每日签到。",
+      "codes": "替你兑换新的兑换码。奖励会通过游戏内邮件发放。",
+      "market": "扫描你的星球并把作物价格放到行情里，在有星球提供你想要的东西时发消息给你。",
+      "passport": "把你的游戏资料做成可以分享的星球护照。",
+      "answers": "查询百科里的任何内容，或回答你用自己的话提出的问题。",
+      "reminders": "提醒你友邻的生日，以及其他不想忘记的事。"
+    },
+    "hoyolabTitle": "HoYoLAB 指令",
+    "hoyolabLead": "用 Discord 登录后，在<setup>你的 HoYoLAB 页面</setup>绑定 HoYoLAB 账号，最好使用电脑。这样每日签到和新兑换码都能用。如果 /hoyolab link 提供了选项，你也可以直接在 Discord 里绑定，但只支持每日签到。",
+    "hoyolabSafety": "绑定需要的是让你保持登录 HoYoLAB 的 Cookie，绝不需要你的密码。同意之前，你会看到我们保存哪些内容，以及账号会面临的风险。绝不要把 Cookie 粘贴到消息或指令里。详情见<privacy>隐私页面</privacy>。",
+    "askTitle": "提问",
     "lookupsTitle": "查询指令",
     "lookupsLead": "开始输入名称，Discord 就会给出匹配的建议。每个回答都是一张简短的卡片，并链接到本站的完整页面。",
     "marketTitle": "行情指令",
     "marketLead": "在 Discord 里查看<market>行情</market>：玩家星球今天的收购价和货品，并附上可前往的星空码。",
     "timelyTitle": "你的进度和当前动态",
+    "profileTitle": "你的资料",
+    "profileLead": "你的资料保存在本站账号中，所以在网站和 Discord 里是一样的。",
+    "remindersTitle": "提醒",
+    "remindersLead": "提醒都通过私信发送，请保持私信开启。生日提醒大约在 14:00 UTC 发出。",
+    "blueprintsTitle": "蓝图指令",
+    "blueprintsLead": "在<library>蓝图库</library>里寻找玩家分享的蓝图。",
     "extrasTitle": "其他功能",
     "commands": {
       "lookup": "一次搜索百科里的所有内容。",
@@ -4221,21 +4525,45 @@
       "guide": "按标题查找攻略。",
       "catchnow": "你的服务器上这个时段能捕到的生物，最稀有的排在前面。",
       "birthdays": "即将过生日的友邻。",
-      "codes": "玩家提交的兑换码，每个都链接到官方兑换页面。",
+      "codes": "尚未过期的兑换码及其奖励。每个都标明有效或未确认，并链接到官方兑换页面。",
       "reset": "距离你的服务器每日重置还有多久。",
       "news": "《星布谷地》最新的官方新闻。",
       "collection": "用进度条显示你自己的收集进度，数据来自你登录本站所用的账号。除非你选择分享，否则只有你自己能看到。",
-      "newschannel": "供服务器管理人员使用：选择一个频道，官方新闻发布时会自动发到那里。",
+      "newschannel": "供拥有“管理服务器”权限的管理人员使用：选择官方新闻发布时自动发到哪个频道，或关闭此功能。",
       "marketBrowse": "今天的菜市价格和格连商店货品，可按服务器或物品查看，并附星空码。",
-      "marketList": "在 Discord 里登记你的星球：填写星空码和本周三种作物的价格。之后可用按钮更新价格、添加或移除商店货品，或撤下登记。使用 item 选项时，输入过程中会提示格连商店的货品名。",
+      "marketList": "登记你的星球：通过 UID 导入作物价格、手动输入，或附上菜市价格板的截图。之后可用按钮更新价格、添加或移除商店商品，或撤下登记。",
       "marketCrops": "当前菜市时段的指定作物。",
-      "currency": "一种货币及其用途。",
-      "help": "Mobai 能做什么，以及一个向网站团队求助或报告问题的表单。"
+      "currency": "一种货币：在哪里获得、在哪里使用。",
+      "help": "Mobai 能做什么，以及一个向网站团队求助或报告问题的表单。",
+      "hoyolabLink": "如何绑定账号，附有前往绑定页面的按钮。",
+      "hoyolabStatus": "你的绑定状态、上次签到、最近的兑换码，以及已暂停的项目。",
+      "hoyolabCheckin": "现在就完成今天的签到，不用等 Mobai 轮到你。",
+      "hoyolabRedeem": "兑换一个兑换码，或所有你还没试过的有效兑换码。需要在网站上完成绑定。手动签到和兑换合计每天最多 3 次。",
+      "hoyolabAuto": "分别开启或关闭每日签到和新兑换码。签到通常在 HoYoLAB 零点（UTC+8）重置后的 15 小时内进行，每位玩家的时间不同。",
+      "hoyolabNotify": "选择 Mobai 给你发哪些消息：仅出问题时（默认）、每次结果，或都不发。问题包括 Cookie 失效、出现验证码，或他没来得及完成的签到。",
+      "hoyolabUnlink": "立即删除你的 Cookie、签到记录和兑换码记录。不会让你退出 HoYoLAB。",
+      "ask": "问任何关于《星布谷地》的问题，最多 300 个字符。回答来自本站并附有页面链接，也可能有错。你也可以提及 Mobai 或给他发私信。",
+      "marketScan": "用星空码扫描你的星球，并把作物价格放到行情里。不填代码则使用你保存的那个。开启 keep_listed 后，14 天内每次价格变动都会重新扫描。",
+      "marketAlertAdd": "当有星球以你设定的价格或更高价收购某种作物，或以你设定的价格或更低价出售某件商店商品时，收到私信。最多可设 10 个提醒。",
+      "marketAlertList": "查看你的提醒。",
+      "marketAlertRemove": "停用你的一个提醒。",
+      "profileView": "查看你的星球护照；如果还没有填写资料，可以在这里填写。只有你能看到。",
+      "profileEdit": "修改你的游戏名字、星球名字、UID、服务器、星空码和最喜欢的友邻。还可以选择最多三位最佳好友，以及横版或竖版护照。",
+      "profileUid": "通过 UID 导入：输入 UID，自动填入你的资料、作物价格和穿搭，然后核对。按一个按钮就能保存资料、在行情里登记星球并显示护照。",
+      "profileShare": "在频道里发布你的护照。频道里的任何人按下信息按钮，都能看到你保存过的游戏名字、星空码、UID 和服务器。",
+      "remindView": "查看你开启了哪些生日提醒。",
+      "remindOn": "开启生日提醒：最喜欢的友邻会在生日前一天和当天提醒，其他任何友邻则在当天提醒。",
+      "remindOff": "关闭其中一个生日提醒，或两个都关闭。",
+      "remindMe": "设置一次性提醒，内容由你填写，最远可设在 30 天后。时间请写成 10m、2h 或 1d 这样的格式。",
+      "reminders": "你在这个服务器里的一次性提醒及其编号。",
+      "remindCancel": "按编号取消一次性提醒。",
+      "blueprintSearch": "按名称、服务器或地点查找最多五个蓝图，可按点赞最多、最新或热门排序。",
+      "blueprintShow": "查看一个蓝图的代码、图片和所用摆件。粘贴链接或输入名称即可。"
     },
     "extras": {
       "official": "频道里的官方新闻：HoYoverse 的新公告和《星布谷地》的官方帖子，会发到你用 /newschannel 设置的频道。",
       "moderation": "供服务器管理人员使用的管理工具：警告、自动管理、审核日志和欢迎消息。",
-      "community": "投票、提醒、建议和定时公告。"
+      "community": "投票、建议和定时公告。"
     },
     "unofficial": "Mobai 是非官方的粉丝项目，与 HoYoverse 没有任何关联。它的游戏数据来自公开的 Miracle Parade API。",
     "copyCommand": "复制指令 {command}"
@@ -4344,6 +4672,7 @@
     "reportFailed": "发送失败，请重试。",
     "noEnd": "未公布截止日期",
     "untilDate": "有效期至 {date}",
+    "endsSoon": "即将截止",
     "reportAsk": "兑换失败了吗？",
     "reportYes": "是，提交报告",
     "reportNo": "取消"
@@ -4421,6 +4750,7 @@
   },
   "memosPage": {
     "metaTitle": "备忘录：按剧情和友邻分类的全部任务",
+    "keepsProgress": "备忘录页面会把你勾选的条目保存在这个浏览器里，无需登录。",
     "title": "备忘录",
     "lead": "《星布谷地》中的任务叫作备忘录。有些跟随星球自身的剧情，有些属于某位友邻；每一条都要求你先做点什么，下一条才会开启。这里按游戏中的顺序列出备忘录的标题及游戏记载的要求。",
     "intro": "星球剧情备忘录共 {count} 条，按游戏顺序排列。点击双勾标记你的进度。",
@@ -5391,6 +5721,53 @@
     "hint": "最多选 {max} 个，按你希望在卡片上出现的顺序选。",
     "pickedAs": "{name}，第 {position} 个",
     "saveFailed": "你的资料已保存，但兴趣爱好没有保存。请再按一次保存。"
+  },
+  "where": {
+    "comesFrom": "来源",
+    "grows": "生长地点",
+    "foundOn": "出现地点",
+    "drops": "掉落",
+    "showMap": "在地图上显示",
+    "seeEach": "查看每种的生长地点",
+    "kinds": "{count, plural, other {#种树}}",
+    "perDrop": "每次掉落 {chance}%",
+    "chop": "砍伐{article, select, an {} other {}}<tree></tree>可获得<b>{name}</b>。",
+    "unnamed": "生长在星海的星屿上。我们还不知道是哪几座。",
+    "unnamedIslets": "<link>星海的星屿</link>。我们还不知道是哪几座。",
+    "isletCount": "{count, plural, other {#座星屿}}",
+    "moreIslets": "还有{count}个",
+    "unknown": "我们还不知道它生长在哪里。",
+    "itemGrows": "<b>{name}</b>生长在<islets></islets>。",
+    "itemFound": "<b>{name}</b>可以在<islets></islets>找到。",
+    "noIslet": "我们还不知道{name}在哪座星屿。",
+    "showAll": "显示全部星屿",
+    "foundIn": "出现在{zone}。",
+    "show": "显示",
+    "browseAll": "浏览所有树木和植物",
+    "dropsLine": "掉落{names}",
+    "fromLine": "来自{names}",
+    "whenChopped": "砍伐时",
+    "whenShaken": "摇晃时",
+    "usedInDishes": "{count, plural, other {用于#道料理}}",
+    "breakAlways": "敲碎{article, select, an {} other {}}{deposits}可获得<b>{name}</b>：每次敲击都会掉落。",
+    "breakChance": "敲碎{article, select, an {} other {}}{deposits}可获得<b>{name}</b>：每次敲击有 {chance} 的几率。",
+    "breakOthers": "其他矿点掉落它的几率最高只有 {chance}。",
+    "lookOn": "去<islets></islets>找找。"
+  },
+  "isletChests": {
+    "chest": "宝箱",
+    "rareChest": "稀有宝箱",
+    "chestOpened": "已开启宝箱",
+    "rareChestOpened": "已开启稀有宝箱",
+    "chestOpenedOn": "已开启{name}的宝箱",
+    "rareChestOpenedOn": "已开启{name}的稀有宝箱",
+    "rareCount": "已开启 {count}/{total} 个稀有宝箱",
+    "chestCount": "已开启 {count}/{total} 个宝箱",
+    "rareAll": "{total}个稀有宝箱全部开启！",
+    "chestAll": "{total}个宝箱全部开启！",
+    "showLeft": "只看未开启的",
+    "allDone": "你已经开启了所有宝箱。",
+    "showAll": "显示全部星屿"
   },
   "isletMap": {
     "spot": {

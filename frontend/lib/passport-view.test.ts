@@ -8,6 +8,7 @@ import {
   viewParam,
 } from "./passport-view";
 import { NEIGHBOR_FIGURE_VIEW } from "./passport-still";
+import { NEIGHBOR_STUDIO_FRAMING } from "./stage-framing";
 
 const DEGREE = Math.PI / 180;
 const STAGE_DEFAULT = { turn: 16 * DEGREE, tilt: 86 * DEGREE, zoom: 1, x: 0, y: 0, z: 0 };
@@ -48,6 +49,24 @@ describe("turning a stage camera into a portrait view", () => {
     const back = stageViewOf(portraitViewOf(stage));
     expect(back.zoom).toBeCloseTo(0.5, 3);
     expect(back.turn).toBeCloseTo(1.1, 4);
+  });
+
+  it("knows the straighter starting view of a Neighbor, and does not mistake it for the player's", () => {
+    const start = { ...STAGE_DEFAULT, turn: NEIGHBOR_STUDIO_FRAMING.turn * DEGREE };
+    expect(isUnmovedStageView(start, true)).toBe(true);
+    expect(portraitViewOf(start, true)).toEqual(NEIGHBOR_FIGURE_VIEW);
+    expect(isUnmovedStageView(STAGE_DEFAULT, true)).toBe(false);
+    expect(isUnmovedStageView(start)).toBe(false);
+  });
+
+  it("keeps a Neighbor the same size in the portrait although the studio stands closer", () => {
+    const stage = { turn: 1.1, tilt: 1.3, zoom: 0.5, x: 0.1, y: 0.2, z: 0 };
+    const portrait = portraitViewOf(stage, true);
+    expect(portrait.zoom).toBeLessThan(portraitViewOf(stage).zoom);
+    const back = stageViewOf(portrait, true);
+    expect(back.zoom).toBeCloseTo(0.5, 3);
+    expect(back.x).toBeCloseTo(0.1, 3);
+    expect(back.y).toBeCloseTo(0.2, 3);
   });
 });
 

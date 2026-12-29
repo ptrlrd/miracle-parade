@@ -830,6 +830,18 @@
     }
   },
   "home": {
+    "todo": {
+      "title": "Những việc để làm",
+      "lines": {
+        "blueprints": "Mã bản thiết kế để sao chép, có hình",
+        "studio": "Thử mọi bộ đồ ở dạng 3D",
+        "planner": "Thử bày nội thất trên mặt bằng của bạn",
+        "friends": "Tìm người chơi để kết bạn trên máy chủ của bạn",
+        "questions": "Hỏi người chơi khác hoặc trả lời giúp họ",
+        "catchRecords": "Xem những lần bắt lớn nhất và thêm của bạn",
+        "discord": "Mobai trả lời câu hỏi về wiki trong máy chủ của bạn"
+      }
+    },
     "heroLead": "Wiki và cơ sở dữ liệu cộng đồng về Petit Planet. Hàng xóm, sinh vật, nội thất, công thức và mọi tiểu hành tinh trên Biển Sao.",
     "todayTitle": "Hôm nay trên hành tinh của bạn",
     "todayLead": "Chọn mùa, thời tiết và giờ trên hành tinh của bạn để xem những gì đang xuất hiện. Lựa chọn được lưu trên thiết bị này.",
@@ -1068,6 +1080,8 @@
       }
     },
     "labels": {
+      "role": "Vai trò",
+      "zone": "Vùng",
       "sortCatalog": "Thứ tự mặc định",
       "sortOmnidex": "Thứ tự Bộ Sưu Tập",
       "sortName": "Tên (A đến Z)",
@@ -1128,7 +1142,9 @@
       "style": "Phong cách",
       "kind": "Phân loại trong game",
       "request": "Yêu cầu bày trí",
-      "spentAt": "Dùng tại"
+      "spentAt": "Dùng tại",
+      "find": "Bạn tìm được gì",
+      "about": "Giới thiệu"
     },
     "showMore": "Xem thêm (còn {count})",
     "metaTitles": {
@@ -1145,7 +1161,9 @@
       "potted": "Yêu cầu chậu cây",
       "table": "Yêu cầu bàn"
     },
-    "findLoading": "Đang tải tất cả mục để trình duyệt có thể tìm trong toàn bộ."
+    "findLoading": "Đang tải tất cả mục để trình duyệt có thể tìm trong toàn bộ.",
+    "itemBox": "{count, plural, other {# vật phẩm có thể nhận}}",
+    "itemGrows": "Cho {crop}"
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1164,6 +1182,7 @@
     "sellPrice": "Giá bán",
     "seedPrice": "Giá hạt giống",
     "growthTime": "Thời gian sinh trưởng",
+    "harvests": "Số lần thu hoạch",
     "regrows": "Mọc lại",
     "set": "Bộ",
     "size": "Kích thước",
@@ -1400,7 +1419,38 @@
       "houseConflict": "Văn bản và dữ liệu của game không khớp ở đây; chúng tôi liệt kê những gì nhiệm vụ kiểm tra.",
       "inGame": "Trong trò chơi",
       "seasonEndTitle": "Khi mùa kết thúc",
+      "seasonEnds": "Mùa này kết thúc vào {date}. Sau đó bạn không nhận được Quà Kỷ Niệm của mùa này nữa.",
+      "seasonEnded": "Mùa này đã kết thúc vào {date}. Bạn không còn nhận được Quà Kỷ Niệm của mùa này.",
       "seasonEndConverts": "Phần còn lại sẽ đổi thành {currency}."
+    },
+    "islet": {
+      "in": {
+        "ore": "<b>{name}</b> là một Đảo Sao quặng ở <zone></zone>.",
+        "crop": "<b>{name}</b> là một Đảo Sao cây trồng ở <zone></zone>.",
+        "specialty": "<b>{name}</b> là một Đảo Sao đặc sản địa phương ở <zone></zone>.",
+        "saltwater-fish": "<b>{name}</b> là một Đảo Sao cá biển ở <zone></zone>.",
+        "freshwater-fish": "<b>{name}</b> là một Đảo Sao cá sông ở <zone></zone>.",
+        "mixed-fish": "<b>{name}</b> là một Đảo Sao có cả cá sông và cá biển ở <zone></zone>.",
+        "insect": "<b>{name}</b> là một Đảo Sao côn trùng ở <zone></zone>.",
+        "shore": "<b>{name}</b> là một Đảo Sao sinh vật ven bờ ở <zone></zone>.",
+        "gameplay": "<b>{name}</b> là một Đảo Sao lối chơi ở <zone></zone>.",
+        "encounter": "<b>{name}</b> là một Đảo Sao Cơ Duyên ở <zone></zone>.",
+        "other": "<b>{name}</b> là một Đảo Sao ở <zone></zone>."
+      },
+      "openStart": "Đảo mở từ đầu.",
+      "openLandings": "{count, plural, other {Đảo mở sau khi bạn ghé # Đảo Sao khác nhau.}}",
+      "lookFor": "Hãy tìm <items></items>.",
+      "features": "{count, plural, other {Đảo có # sinh vật nổi bật.}}",
+      "fishCount": "{count} loài cá",
+      "creatureCount": "{count, plural, other {# sinh vật}}",
+      "openAfter": "{count, plural, other {Sau khi ghé # Đảo Sao}}",
+      "tiers": "Bạn ghé phiên bản nào là do may rủi: {chances}.",
+      "meet": "Gặp {name}",
+      "make": "Làm gì với những thứ tìm được",
+      "makeJump": "Làm được gì",
+      "chests": "Từ rương ở đây",
+      "chestsChance": "Mỗi món đều có thể rơi ra từ Hộp Bất Ngờ trong vùng này.",
+      "encounterIn": "Gặp <neighbor></neighbor> trên <b>{name}</b>, một Đảo Sao Cơ Duyên ở <zone></zone>."
     }
   },
   "plate": {
@@ -2016,6 +2066,7 @@
     "taskListsJump": "Chuyển đến danh sách nhiệm vụ"
   },
   "toolsPage": {
+    "callsKept": "Lưu số đếm trong trình duyệt này. Không cần đăng nhập.",
     "title": "Công cụ",
     "lead": "Mọi công cụ dựa trên wiki: danh sách hằng ngày, công cụ lên kế hoạch cho nhà, trang phục và chuyến du hành, máy tính, tra cứu nhanh và bảng tin để gặp người chơi khác.",
     "main": "Bắt đầu từ đây",
@@ -2171,6 +2222,14 @@
       }
     },
     "topics": "Chi tiết trên các trang",
+    "howItWorks": "Cách hoạt động",
+    "voyageSteps": {
+      "anchors": "<b>Kiếm <link>Mỏ Neo Sao</link>.</b> 2 cái đầu miễn phí ở Cửa Hàng Loomix. Sau đó cửa hàng bán 3 cái mỗi ngày, giá 300 Dấu Chân mỗi cái, và bạn giữ được tối đa 10 cái.",
+      "leave": "<b>Khởi hành từ Trạm Hành Tinh.</b> <link>Elsasani</link> sẽ cầm lái.",
+      "zone": "<b>Chọn một <link>vùng Biển Sao</link>.</b> Mỗi vùng có 12 Đảo Sao: 8 đảo mở từ đầu và thêm 4 đảo sau khi bạn ghé 8 đảo khác nhau.",
+      "land": "<b>Ghé một Đảo Sao.</b> Mỗi lần ghé tốn 1 Mỏ Neo Sao. <link>Xem mỗi Đảo Sao có gì</link> trước khi dùng.",
+      "bring": "<b>Dẫn Hàng Xóm theo.</b> Mỗi người có kỹ năng thu thập riêng. <link>Tìm bạn đồng hành phù hợp nhất</link> với thứ bạn muốn thu thập."
+    },
     "openHub": "Mở tổng quan"
   },
   "greennote": {
@@ -2427,6 +2486,9 @@
   "server": {
     "label": "Máy chủ",
     "timeNow": "Bây giờ là {time} trên máy chủ {server}",
+    "seasonEnds": "{season} kết thúc vào {date}.",
+    "seasonDaysLeft": "{days, plural, =0 {{season} kết thúc hôm nay, {date}.} other {{season} kết thúc vào {date}. Còn # ngày.}}",
+    "seasonEnded": "{season} đã kết thúc vào {date}.",
     "names": {
       "america": "Châu Mỹ",
       "europe": "Châu Âu",
@@ -2607,21 +2669,17 @@
     },
     "search": {
       "label": "Tìm bộ trang phục và trang phục",
-      "placeholder": "Tìm theo tên hoặc ID",
+      "placeholder": "Tìm trong mọi trang phục",
       "results": "{count, plural, =0 {Không có kết quả phù hợp} other {# kết quả}}",
       "clear": "Xóa tìm kiếm",
-      "emptyHint": "Hãy thử tên ngắn hơn, cách viết khác hoặc số trên trang wiki của món đồ.",
-      "sets": "Bộ trang phục"
+      "sets": "Bộ trang phục",
+      "none": "Không có trang phục nào khớp với \"{query}\"."
     },
     "sort": {
       "label": "Sắp xếp",
       "game": "Thứ tự trong game",
       "name": "Tên A–Z",
       "worn": "Đang mặc trước"
-    },
-    "count": {
-      "sets": "{count, plural, other {# bộ}}",
-      "items": "{count, plural, other {# món}}"
     },
     "showMore": "Hiện thêm {count}",
     "pieceCount": "{count, plural, other {# món}}",
@@ -2631,26 +2689,25 @@
       "open": "Chi tiết",
       "openFor": "Chi tiết về {name}",
       "title": "Chi tiết",
-      "tryOn": "Thử mặc",
-      "wearing": "Bạn đang mặc món này",
-      "wiki": "Trang wiki: cách nhận và giá",
       "setPage": "Mở trang wiki của bộ",
       "idLine": "{slot} · {id}",
       "replaces": "Thay cho: {slots}",
       "showOff": "Khoe dáng",
       "pieces": "Các món trong bộ",
       "close": "Đóng",
-      "idShort": "ID {id}"
+      "whereTitle": "Nhận ở đâu",
+      "takeOff": "Cởi ra",
+      "seeWiki": "Xem trang wiki"
     },
     "toolbar": {
       "label": "Công cụ phối đồ",
-      "random": "Bộ ngẫu nhiên",
+      "random": "Ngẫu hứng",
       "undo": "Hoàn tác",
       "redo": "Làm lại",
-      "reset": "Đặt lại trang phục",
       "scan": "Quét ảnh chụp màn hình",
       "saved": "{count, plural, =0 {Diện mạo đã lưu} other {# diện mạo đã lưu}}",
-      "uid": "Nhập từ UID"
+      "uid": "Nhập từ UID",
+      "more": "Thêm"
     },
     "actions": {
       "label": "Tư thế",
@@ -2662,18 +2719,17 @@
         "dance": "Nhảy múa",
         "rest": "Nghỉ ngơi"
       },
-      "unavailable": "Không tải được tư thế đó, nên nhân vật của bạn tạm thời đứng yên."
+      "groupsLabel": "Các loại tư thế",
+      "still": "Thiết bị của bạn đang tắt hiệu ứng chuyển động nên tư thế sẽ đứng yên.",
+      "failed": "Tư thế đó không tải được. Hãy thử lại hoặc chọn tư thế khác."
     },
     "view": {
       "label": "Góc nhìn",
       "closeUp": "Cận cảnh",
-      "fullBody": "Toàn thân",
       "resetView": "Đặt lại góc nhìn",
       "autoRotate": "Xoay chậm",
       "zoomIn": "Phóng to",
-      "zoomOut": "Thu nhỏ",
-      "backdrop": "Phông nền: {name}",
-      "settings": "Cài đặt"
+      "zoomOut": "Thu nhỏ"
     },
     "backdrops": {
       "glow": "Ánh xanh ngọc",
@@ -2682,9 +2738,8 @@
       "paper": "Giấy nhạt"
     },
     "settings": {
-      "title": "Cài đặt My Look",
       "open": "Cài đặt",
-      "quality": "Chất lượng xem trước",
+      "quality": "Chất lượng hình ảnh",
       "qualityHint": "Nhẹ dễ chạy hơn trên điện thoại cũ; HD sắc nét nhất.",
       "auto": "Tự động",
       "hd": "HD",
@@ -2696,13 +2751,8 @@
     "loading": "Đang mở My Look…",
     "wearingCount": "{count, plural, other {Đang mặc #}}",
     "wearingTitle": "Bạn đang mặc gì",
-    "change": "Đổi {slot}",
-    "changeShort": "Đổi",
-    "starterTag": "Khởi đầu",
-    "starterNote": "Bộ đồ khởi đầu",
     "resetOutfit": "Đặt lại trang phục",
     "draft": {
-      "discard": "Bỏ thay đổi",
       "apply": "Đặt làm nhân vật của tôi",
       "applyShort": "Áp dụng",
       "applied": "Đây là nhân vật của bạn bây giờ.",
@@ -2733,7 +2783,6 @@
     },
     "share": {
       "button": "Chia sẻ",
-      "header": "Chia sẻ diện mạo 3D của tôi",
       "title": "Chia sẻ diện mạo này",
       "making": "Đang vẽ thẻ của bạn…",
       "cardAlt": "Thẻ chia sẻ của {name}",
@@ -2760,7 +2809,9 @@
       "imageFailed": "Không sao chép được ảnh. Hãy dùng Tải PNG thay thế.",
       "appsFailed": "Không mở được chia sẻ. Hãy sao chép liên kết thay thế.",
       "metaDescription": "Diện mạo phối trong Hộp Phối Đồ ({pieces}). Mở liên kết để xem 3D và mặc thử.",
-      "minicorner": "Đăng lên Góc Phố Nhỏ"
+      "minicorner": "Đăng lên Góc Phố Nhỏ",
+      "pictureFailed": "Lần này không tạo được hình. Liên kết của bạn vẫn dùng được.",
+      "passportNote": "Mở trang hộ chiếu của bạn. Đăng nhập ở đó để lưu vào tài khoản."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2769,7 +2820,7 @@
       "undid": "Đã hoàn tác thay đổi gần nhất",
       "redid": "Đã làm lại thay đổi",
       "keys": "Kéo hoặc dùng phím mũi tên để xoay, phím cộng và trừ để thu phóng, và phím 0 để đặt lại góc nhìn.",
-      "discarded": "Đã bỏ các thay đổi của bạn"
+      "wearingHere": "đang mặc đồ ở mục này"
     },
     "seo": {
       "heading": "Phối đồ 3D cho nhân vật Petit Planet của bạn",
@@ -2784,7 +2835,7 @@
       "q3": "Làm sao để chia sẻ diện mạo?",
       "a3": "Nhấn Chia sẻ để tạo thẻ hình ảnh có diện mạo, tên và các món đồ của bạn. Sao chép ảnh hoặc liên kết, hoặc đăng thẳng lên X, Facebook, Reddit hay Bluesky. Liên kết sẽ mở đúng bộ đồ, màu sắc và tư thế đó cho bất kỳ ai."
     },
-    "badLink": "Một phần của liên kết đó không có trong studio nên đã được bỏ qua.",
+    "badLink": "Một phần của liên kết đó không dùng được nên chúng tôi đã bỏ qua.",
     "return": {
       "account": "Quay lại tài khoản của bạn",
       "passport": "Quay lại ảnh hộ chiếu của bạn",
@@ -2806,7 +2857,6 @@
       "accessories": "Phụ kiện",
       "appearance": "Ngoại hình"
     },
-    "dressUp": "Thay Trang Phục",
     "swatch": {
       "skin": "Tông da #{n}",
       "hair": "Màu tóc {n}",
@@ -2826,7 +2876,6 @@
     },
     "dress": {
       "title": "Bạn muốn phối đồ cho ai?",
-      "rowLabel": "Đang phối cho",
       "you": "Bạn",
       "lookFor": "Diện mạo của {name}",
       "pieceFailed": "Món đồ đó không tải được nên vẫn đang hiển thị diện mạo trước đó.",
@@ -2834,7 +2883,8 @@
       "shareIncludes": "Liên kết chứa toàn bộ diện mạo của {name}. Trang phục {name} mặc từ đầu không được tính.",
       "sharePost": "Xem bộ đồ của {name} trong Hộp Phối Đồ! #PetitPlanet {url}",
       "sharePostCount": "Xem bộ đồ của {name} ({count} món) trong Hộp Phối Đồ! #PetitPlanet {url}",
-      "shareReddit": "Bộ đồ của {name} trong Hộp Phối Đồ của Petit Planet"
+      "shareReddit": "Bộ đồ của {name} trong Hộp Phối Đồ của Petit Planet",
+      "ownLooks": "Mỗi nhân vật giữ diện mạo riêng."
     },
     "passport": {
       "button": "Dùng cho hộ chiếu của tôi",
@@ -2853,6 +2903,132 @@
         "body": "Trình duyệt này không lưu được diện mạo nên hộ chiếu của bạn không thay đổi."
       },
       "savedMine": "Nhân vật của bạn giờ là chân dung trên hộ chiếu."
+    },
+    "hint": "Chọn món bất kỳ để mặc thử. Kéo để xoay.",
+    "offline": "Bạn đang ngoại tuyến. Món đồ mới chỉ tải được khi có mạng trở lại.",
+    "cameOff": "Đã mặc {name}. Đã cởi {removed}.",
+    "pieceFailed": "{piece} không tải được nên không có gì thay đổi. Chạm để thử lại.",
+    "unknownWho": "Nhân vật đó không có trong studio, nên đây là nhân vật của bạn.",
+    "setPieces": "{count}/{total} món",
+    "back": {
+      "you": "Đã trở lại nhân vật của bạn.",
+      "neighbor": "{name} đã mặc lại đồ của mình."
+    },
+    "stage": {
+      "loading": "Đang chuẩn bị {name}…",
+      "loadingYou": "Đang chuẩn bị nhân vật của bạn…",
+      "slow": "Vẫn đang tải. Có thể mạng của bạn hơi chậm.",
+      "failed": "{name} không tải được. Hãy kiểm tra kết nối rồi thử lại.",
+      "failedYou": "Nhân vật của bạn không tải được. Hãy kiểm tra kết nối rồi thử lại.",
+      "no3d": "Trình duyệt này không hiển thị được 3D. Bạn vẫn có thể xem trang phục và nơi nhận chúng.",
+      "retry": "Thử lại"
+    },
+    "offers": {
+      "priced": "{shop}: {price, number} {currency}",
+      "amount": "{price, number} {currency}",
+      "yourself": "Cho bạn: {shop}, {price, number} {currency}",
+      "yourselfUnpriced": "Cho bạn: {shop}",
+      "unknown": "Chúng tôi chưa biết nhận món này ở đâu."
+    },
+    "wearing": {
+      "title": "{name} đang mặc gì",
+      "rest": "Những món còn lại là của {name}.",
+      "restYou": "Những món còn lại là của nhân vật bạn.",
+      "total": "Tất cả: {amount}",
+      "missing": "Chưa tính {count, plural, other {# món}} không có giá cửa hàng.",
+      "empty": "{name} đang mặc đồ của mình. Hãy chọn món gì đó để mặc thử.",
+      "emptyYou": "Nhân vật của bạn đang mặc đồ của mình. Hãy chọn món gì đó để mặc thử."
+    },
+    "panel": {
+      "done": "Xong"
+    },
+    "background": {
+      "label": "Nền",
+      "plain": "Tủ đồ và màu trơn",
+      "groupsLabel": "Các loại nền",
+      "failed": "Nền đó không tải được. Hãy thử nền khác.",
+      "groups": {
+        "soft": "Màu dịu",
+        "sky": "Trời sao",
+        "meadow": "Đồng cỏ và rừng",
+        "water": "Bãi biển và hồ",
+        "snow": "Tuyết và băng",
+        "pattern": "Họa tiết"
+      },
+      "names": {
+        "wardrobe": "Tủ đồ",
+        "cream-mist": "Sương màu kem",
+        "teal-mist": "Sương xanh ngọc",
+        "lilac-mist": "Sương tím nhạt",
+        "golden-mist": "Sương vàng",
+        "pastel-shimmer": "Lấp lánh pastel",
+        "dawn-glow": "Ánh bình minh",
+        "spring-green": "Xanh mùa xuân",
+        "soft-green": "Xanh lá dịu",
+        "window-light": "Ánh sáng bên cửa sổ",
+        "deep-blue": "Xanh thẳm",
+        "blue-swirl": "Xoáy xanh",
+        "river-of-stars": "Dòng sông sao",
+        "sprout-hourglass": "Đồng hồ cát mầm cây",
+        "starlit-sea": "Biển đầy sao",
+        "shooting-stars": "Sao băng",
+        "midnight-glow": "Ánh sáng nửa đêm",
+        "dusk-planets": "Hành tinh lúc chạng vạng",
+        "floating-planets": "Hành tinh lơ lửng",
+        "stardust": "Bụi sao",
+        "purple-nebula": "Tinh vân tím",
+        "blue-nebula": "Tinh vân xanh",
+        "comet-hills": "Đồi sao chổi",
+        "meteor-shower": "Mưa sao băng",
+        "star-garland": "Dây sao trang trí",
+        "rainbow-meadow": "Đồng cỏ cầu vồng",
+        "rainy-meadow": "Đồng cỏ trong mưa",
+        "night-valley": "Thung lũng đêm",
+        "moon-meadow": "Đồng cỏ dưới trăng",
+        "falling-lights": "Ánh sáng rơi",
+        "pink-tree": "Cây hồng",
+        "autumn-tree": "Cây mùa thu",
+        "sunny-cliffs": "Vách đá ngập nắng",
+        "garden-gate": "Cổng vườn",
+        "wheat-terraces": "Ruộng lúa mì bậc thang",
+        "garden-path": "Lối đi trong vườn",
+        "breezy-woods": "Rừng lộng gió",
+        "puffy-meadow": "Đồng cỏ bồng bềnh",
+        "wheat-at-sundown": "Lúa mì lúc hoàng hôn",
+        "savanna-sunset": "Hoàng hôn thảo nguyên",
+        "peach-grove": "Vườn đào",
+        "cloud-bunny": "Thỏ mây",
+        "forest-glow": "Ánh sáng trong rừng",
+        "sandy-beach": "Bãi cát",
+        "night-lake": "Hồ đêm",
+        "orchard-beach": "Bãi biển bên vườn quả",
+        "quiet-shore": "Bờ biển yên tĩnh",
+        "night-beach": "Bãi biển đêm",
+        "winter-shore": "Bờ biển mùa đông",
+        "winter-sky": "Bầu trời mùa đông",
+        "midnight-snow": "Tuyết nửa đêm",
+        "snowy-island": "Đảo tuyết",
+        "snowy-haze": "Sương tuyết",
+        "frosty-blur": "Băng giá mờ ảo",
+        "snowy-garden": "Khu vườn phủ tuyết",
+        "snowy-beach": "Bãi biển phủ tuyết",
+        "snowy-courtyard": "Sân nhà phủ tuyết",
+        "snowy-canyon": "Hẻm núi phủ tuyết",
+        "snowy-pines": "Rừng thông phủ tuyết",
+        "snowy-pond": "Ao phủ tuyết",
+        "snowflake-night": "Đêm bông tuyết",
+        "ice-cave": "Hang băng",
+        "lime-splash": "Chanh bắn tóe",
+        "green-stage": "Sân khấu xanh lá",
+        "pink-hearts": "Trái tim hồng",
+        "lilac-lace": "Ren tím nhạt",
+        "stars-and-dots": "Sao và chấm bi",
+        "big-stars": "Sao lớn",
+        "little-leaves": "Lá nhỏ",
+        "purple-faces": "Mặt màu tím",
+        "wooden-boards": "Ván gỗ",
+        "orange-tiles": "Gạch màu cam"
+      }
     }
   },
   "look": {
@@ -2966,6 +3142,7 @@
     "failed": "Không tải được danh sách vật phẩm.",
     "retry": "Thử lại",
     "tryThese": "Nguyên liệu dùng nhiều nhất",
+    "example": "Ví dụ",
     "count": "{count, plural, other {# kết quả}}",
     "noMatch": "Không có vật phẩm nào khớp với \"{query}\". Hãy kiểm tra chính tả hoặc thử tên ngắn hơn.",
     "sources": "Đến từ đâu",
@@ -3400,6 +3577,7 @@
     "about": "Cách hoạt động",
     "lead": "Xem hành tinh nào đang thu mua cây trồng giá cao nhất ở Chợ Xanh và Tiệm Của Glenn của họ bán gì hôm nay, rồi ghé thăm bằng Mã Trời Sao. Đăng hành tinh của bạn chỉ mất một phút và không cần tài khoản.",
     "visitHint": "Nhập Mã Trời Sao trong trò chơi để ghé thăm hành tinh đó. Việc bán và mua trên hành tinh khác có giới hạn mỗi ngày.",
+    "mobaiAlert": "<link>Mobai</link> có thể nhắn cho bạn khi có hành tinh đăng giá cây trồng hoặc vật phẩm cửa hàng bạn cần: gõ <command>/market alert add</command> trong Discord.",
     "viewLegend": "Cửa hàng",
     "views": {
       "crops": "Chợ Xanh",
@@ -3501,7 +3679,18 @@
       "noPrice": "Chưa ghi giá",
       "onlyGoods": "Chưa có giá cây trồng, nhưng hôm nay đã có {count} hành tinh đăng hàng của {place}.",
       "onlyCrops": "Chưa có hàng của {place}, nhưng đã có {count} hành tinh đăng giá cây trồng.",
-      "seeView": "Xem {place}"
+      "seeView": "Xem {place}",
+      "refreshFailed": "Không làm mới được. Đây là giá tải gần nhất.",
+      "refreshFailedCrops": "Không làm mới được, và mọi giá đã tải đều hết hạn. Trang này thử lại mỗi phút.",
+      "refreshFailedGoods": "Không làm mới được, và mọi hàng đã tải đều hết hạn. Trang này thử lại mỗi phút."
+    },
+    "filling": {
+      "crops": "Giá đã đổi lúc {time}. Kết quả quét vẫn đang về, nên danh sách này sẽ đầy dần trong vài giờ tới.",
+      "goods": "Tiệm Của Glenn đã đổi hàng lúc {time}. Kết quả quét vẫn đang về, nên danh sách này sẽ đầy dần trong vài giờ tới.",
+      "untimed": "Kết quả quét vẫn đang về, nên danh sách này sẽ đầy dần trong vài giờ tới.",
+      "noCrop": "Giá đã đổi lúc {time}. Chưa có hành tinh nào có giá cho {name}, nhưng kết quả quét vẫn đang về.",
+      "noGood": "Tiệm Của Glenn đã đổi hàng lúc {time}. Chưa có hành tinh nào bán {name}, nhưng kết quả quét vẫn đang về.",
+      "noneUntimed": "Chưa có hành tinh nào có {name}, nhưng kết quả quét vẫn đang về."
     },
     "filters": {
       "label": "Loại",
@@ -3517,7 +3706,11 @@
       "copy": "Sao chép",
       "page": "Xem trang {name}",
       "sellers": "{count, plural, other {# hành tinh bán hôm nay}}",
-      "buyers": "{count, plural, other {# hành tinh đã đăng giá}}"
+      "buyers": "{count, plural, other {# hành tinh đã đăng giá}}",
+      "more": "Xem thêm hành tinh",
+      "first": "Đây là {shown} trong số {count, number} hành tinh, xếp từ rẻ nhất.",
+      "sellersFailed": "Hiện không tải được các hành tinh đã quét đang bán món này.",
+      "buyersFailed": "Hiện không tải được các hành tinh đã quét đang thu mua món này."
     },
     "crops": {
       "noPrice": "Chưa có giá",
@@ -3787,6 +3980,98 @@
           "title": "Bài trao đổi"
         }
       }
+    },
+    "planetScan": {
+      "lead": "Quét hành tinh của bạn và giá cây trồng sẽ lên Chợ.",
+      "button": "Quét hành tinh của tôi",
+      "starting": "Đang bắt đầu quét",
+      "credit": "Đối tác <link>Glenn's Goods</link> của chúng tôi thực hiện việc quét",
+      "creditPlain": "Đối tác Glenn's Goods của chúng tôi thực hiện việc quét",
+      "otherServer": "Hành tinh này ở {server}. Máy chủ bạn đã lưu là {saved} và sẽ giữ nguyên.",
+      "replacesOther": "Bạn đang đăng {code}. Quét hành tinh này sẽ thay thế nó.",
+      "replacesTyped": "Giá quét được sẽ thay giá bạn đã nhập. Vật phẩm cửa hàng của bạn vẫn giữ nguyên.",
+      "keep": "Tiếp tục đăng hành tinh của tôi",
+      "keepHint": "Hành tinh của bạn được quét lại sau mỗi lần đổi giá, trong {days} ngày. Bạn có thể tắt ở đây.",
+      "keepUntil": "Được quét lại sau mỗi lần đổi giá cho đến {date}.",
+      "keepOff": "Hành tinh của bạn không còn được quét lại nữa.",
+      "overwrite": "Trình duyệt này còn đăng {code} mà không có tài khoản. Nếu quét bây giờ, bài đăng đó sẽ bị gỡ.",
+      "overwriteYes": "Gỡ và quét",
+      "overwriteNo": "Giữ cả hai",
+      "overwriteSave": "Trình duyệt này còn đăng {code} mà không có tài khoản. Nhấn nút lần nữa để gỡ bài đăng đó và lưu bài này.",
+      "keepEnded": "{code} không còn được quét lại nữa. Hãy quét để bắt đầu lại.",
+      "otherWays": "Cách đăng khác",
+      "byUid": "Nhập từ UID",
+      "waiting": "Đang xếp hàng",
+      "place": "Vị trí trong hàng: {position}",
+      "seconds": "Khoảng {seconds} giây",
+      "minutes": "{minutes, plural, other {Khoảng # phút}}",
+      "working": "Đang quét {code}",
+      "canClose": "Bạn có thể đóng cửa sổ này. Hành tinh của bạn sẽ lên Chợ khi quét xong.",
+      "slow": "Lần này lâu hơn bình thường. Việc quét vẫn đang chạy.",
+      "paused": "Máy quét đang nghỉ một chút. Vị trí của bạn trong hàng vẫn được giữ.",
+      "offline": "Bạn đang ngoại tuyến. Việc quét vẫn đang chạy.",
+      "stop": "Dừng quét",
+      "stopped": "Đã dừng quét. Chưa đăng gì cả.",
+      "close": "Đóng",
+      "show": "Hiện",
+      "again": "Quét lại",
+      "againIn": "Quét lại sau {minutes} phút",
+      "done": "Hành tinh của bạn đã được đăng",
+      "until": "Giá này hiển thị đến {time}.",
+      "ownStock": "{count, plural, other {# vật phẩm}} trong cửa hàng của bạn",
+      "stock": "{count, plural, other {# vật phẩm}} trong cửa hàng",
+      "seeStock": "Xem trên glennsgoods.com",
+      "addItems": "Thêm vật phẩm bạn bán",
+      "finish": "Xong",
+      "running": "Đang quét {code}",
+      "failedLine": "Quét {code} không thành công.",
+      "missed": "Lần quét gần nhất không thành công. Lần tiếp theo sẽ sau lần đổi giá tới.",
+      "scanned": "Quét {age}",
+      "scannedUntil": "Quét {age} · Giá đến {time}",
+      "ended": "Giá quét được đã hết hạn lúc {time}.",
+      "partnerPrices": "Quét bởi Glenn's Goods · Giá đến {time}",
+      "partnerStock": "Quét bởi Glenn's Goods · Đổi hàng lúc {time}",
+      "checked": "Cập nhật {age}",
+      "reported": "Người chơi báo {age}",
+      "problems": {
+        "empty": "Hãy nhập Mã Trời Sao của bạn trước.",
+        "noPrices": "Chợ Xanh của bạn hiện không có giá nên không có gì để đăng. Bài đăng của bạn không thay đổi.",
+        "closed": "Hiện không quét được hành tinh này. Hãy thử lại sau, hoặc đăng bằng cách khác ngay bây giờ.",
+        "gone": "{code} không được sử dụng. Hãy kiểm tra Mã Trời Sao của bạn trong game.",
+        "shape": "{code} không phải Mã Trời Sao. Mã có dạng USA-1234567908.",
+        "busy": "Máy quét đang nhận quá nhiều yêu cầu. Hãy đợi nút hiện lại rồi quét tiếp.",
+        "daily": "{code} đã hết lượt quét hôm nay. Hãy quét lại vào ngày mai, hoặc đăng bằng cách khác ngay bây giờ.",
+        "down": "Máy quét hiện không phản hồi. Bài đăng của bạn không thay đổi.",
+        "oldPrices": "Giá vừa đổi và máy quét chưa đọc lại hành tinh của bạn. Hãy thử lại sau ít phút.",
+        "full": "Hàng chờ hiện đã đầy. Hãy đợi nút hiện lại rồi quét tiếp.",
+        "lost": "Việc quét chưa hoàn tất. Hãy quét lại.",
+        "limit": "Bạn vừa quét quá nhiều lần. Hãy đợi nút hiện lại rồi quét tiếp.",
+        "dayScans": "Bạn đã dùng hết lượt quét hôm nay. Hãy quét lại vào ngày mai, hoặc đăng hành tinh bằng cách khác ngay bây giờ.",
+        "dayCodes": "Hôm nay bạn đã quét đủ số hành tinh khác nhau. Hãy quét lại một trong số đó, hoặc quay lại vào ngày mai.",
+        "newListings": "Hôm nay có quá nhiều bài đăng mới từ mạng này. Hãy đăng nhập để đăng, hoặc thử lại vào ngày mai.",
+        "unavailable": "Hiện không quét được. Hãy đăng hành tinh của bạn bằng cách khác."
+      }
+    },
+    "officialPosts": {
+      "open": "Xem bài đăng của tôi trên chợ chính thức",
+      "title": "Bài đăng của bạn trên chợ chính thức",
+      "lead": "Nhập UID để xem bạn đã đăng gì.",
+      "uid": "UID",
+      "button": "Xem bài đăng của tôi",
+      "again": "Tìm lại",
+      "loading": "Đang tìm bài đăng của bạn",
+      "count": "{count, plural, other {# bài đăng}}",
+      "read": "Đọc từ chợ chính thức {age}.",
+      "credit": "Từ đối tác <link>Glenn's Goods</link> của chúng tôi",
+      "stale": "Dữ liệu này được đọc {age}. Chưa có các bài đăng mới hơn.",
+      "unnamed": "Vật phẩm không rõ",
+      "noCode": "Không có Mã Trời Sao",
+      "noCodeHint": "Nếu bài đăng không có Mã Trời Sao, khách sẽ không tìm được hành tinh của bạn. Khi đăng, hãy đánh dấu ô hiển thị mã.",
+      "notRead": "Chợ chính thức của {server} chưa được đọc. Hãy quay lại sau.",
+      "none": "Không có bài đăng nào của UID {uid} trên {server}. Bài mới có thể mất một lúc mới hiện. Bài cũ sẽ mất dần khi người chơi khác đăng.",
+      "badUid": "UID gồm 9 chữ số. Bạn có thể xem trong hồ sơ của mình trong game.",
+      "failed": "Hiện không tải được bài đăng của bạn. Hãy thử lại sau vài phút.",
+      "limited": "Bạn vừa tìm quá nhiều lần. Hãy đợi một phút rồi tìm lại."
     }
   },
   "starseaCall": {
@@ -4204,11 +4489,30 @@
     "join": "Tham gia Discord của chúng tôi",
     "dashboard": "Mở bảng điều khiển",
     "addNote": "Để thêm bot, bạn cần quyền Quản lý máy chủ trên máy chủ bạn chọn. Muốn thử các lệnh trước, hãy tham gia Discord của chúng tôi, nơi Mobai đã hoạt động sẵn. Sau khi thêm, ban quản trị máy chủ của bạn đăng nhập vào bảng điều khiển bằng Discord để chọn kênh tin tức và bật tắt các tính năng.",
+    "benefitsTitle": "Mobai làm được gì cho bạn",
+    "benefits": {
+      "checkin": "Điểm danh Petit Planet hằng ngày trên HoYoLAB cho bạn, sau khi bạn liên kết tài khoản.",
+      "codes": "Đổi mã mới cho bạn. Phần thưởng được gửi qua thư trong game.",
+      "market": "Quét hành tinh của bạn, đưa giá cây trồng lên Chợ và nhắn cho bạn khi có hành tinh có thứ bạn cần.",
+      "passport": "Biến thông tin trong game của bạn thành Hộ chiếu hành tinh để chia sẻ.",
+      "answers": "Tra bất cứ điều gì trên wiki, hoặc trả lời câu hỏi bạn đặt theo cách của mình.",
+      "reminders": "Nhắc bạn về sinh nhật Hàng Xóm và mọi việc bạn không muốn quên."
+    },
+    "hoyolabTitle": "Lệnh HoYoLAB",
+    "hoyolabLead": "Liên kết tài khoản HoYoLAB trên <setup>trang HoYoLAB của bạn</setup>, khi đã đăng nhập bằng Discord và tốt nhất là trên máy tính. Cách này dùng được cho cả điểm danh hằng ngày lẫn mã mới. Khi /hoyolab link cho phép, bạn cũng có thể liên kết ngay trong Discord, nhưng chỉ để điểm danh hằng ngày.",
+    "hoyolabSafety": "Việc liên kết cần cookie giữ cho bạn đăng nhập HoYoLAB, không bao giờ cần mật khẩu. Trước khi đồng ý, bạn sẽ thấy những gì được lưu và rủi ro với tài khoản của mình. Đừng bao giờ dán cookie vào tin nhắn hay lệnh. Xem thêm ở <privacy>trang quyền riêng tư</privacy>.",
+    "askTitle": "Đặt câu hỏi",
     "lookupsTitle": "Lệnh tra cứu",
     "lookupsLead": "Bắt đầu gõ một cái tên và Discord sẽ gợi ý kết quả khớp. Mỗi câu trả lời là một thẻ ngắn dẫn tới trang đầy đủ ở đây.",
     "marketTitle": "Lệnh Chợ",
     "marketLead": "<market>Chợ</market> trên Discord: hôm nay hành tinh của người chơi thu mua và bán gì, kèm Mã Trời Sao để ghé thăm.",
     "timelyTitle": "Tiến độ của bạn và những gì đang diễn ra",
+    "profileTitle": "Hồ sơ của bạn",
+    "profileLead": "Thông tin của bạn được lưu trong tài khoản ở đây, nên trên trang web và trong Discord đều giống nhau.",
+    "remindersTitle": "Lời nhắc",
+    "remindersLead": "Tất cả đều gửi qua tin nhắn riêng, nên hãy để mở. Lời nhắc sinh nhật được gửi vào khoảng 14:00 UTC.",
+    "blueprintsTitle": "Lệnh bản thiết kế",
+    "blueprintsLead": "Tìm bản thiết kế người chơi đã chia sẻ trong <library>thư viện bản thiết kế</library>.",
     "extrasTitle": "Ngoài ra còn có",
     "commands": {
       "lookup": "Tìm trên toàn bộ wiki cùng lúc.",
@@ -4221,21 +4525,45 @@
       "guide": "Tìm hướng dẫn theo tiêu đề.",
       "catchnow": "Những sinh vật bạn bắt được vào giờ này trên máy chủ của bạn, hiếm nhất ở trên cùng.",
       "birthdays": "Các sinh nhật Hàng Xóm sắp tới.",
-      "codes": "Mã đổi do người chơi báo, mỗi mã dẫn tới trang đổi mã chính thức.",
+      "codes": "Mã đổi chưa hết hạn cùng phần thưởng. Mỗi mã được ghi là còn hiệu lực hoặc chưa xác nhận và dẫn tới trang đổi mã chính thức.",
       "reset": "Còn bao lâu nữa đến lần làm mới hằng ngày trên máy chủ của bạn.",
       "news": "Tin tức chính thức mới nhất của Petit Planet.",
       "collection": "Tiến độ bộ sưu tập của riêng bạn dưới dạng thanh, lấy từ tài khoản bạn dùng để đăng nhập trang này. Chỉ bạn thấy trừ khi bạn chọn chia sẻ.",
-      "newschannel": "Dành cho ban quản trị máy chủ: chọn kênh nơi tin tức chính thức được tự động đăng ngay khi có.",
+      "newschannel": "Dành cho ban quản trị có quyền \"Quản lý máy chủ\": chọn kênh đăng tin tức chính thức ngay khi có, hoặc tắt đi.",
       "marketBrowse": "Giá Chợ Xanh và hàng của Tiệm Của Glenn hôm nay, theo máy chủ hoặc theo vật phẩm, kèm Mã Trời Sao.",
-      "marketList": "Đăng hành tinh của bạn từ Discord: Mã Trời Sao và ba giá cây trồng của tuần này. Sau đó có các nút để cập nhật giá, thêm hoặc bớt hàng cửa hàng, hoặc gỡ bài đăng. Với tùy chọn item, tên hàng của Tiệm Của Glenn hiện ra khi bạn gõ.",
+      "marketList": "Đăng hành tinh của bạn: nhập giá cây trồng từ UID, tự gõ, hoặc đính kèm ảnh chụp bảng giá Chợ Xanh. Sau đó dùng các nút để cập nhật giá, thêm hoặc bớt vật phẩm cửa hàng, hoặc gỡ bài đăng.",
       "marketCrops": "Các cây trồng Chợ Xanh đang thu mua trong kỳ hiện tại.",
-      "currency": "Một loại tiền tệ và công dụng của nó.",
-      "help": "Những gì Mobai làm được, cùng biểu mẫu để nhờ trợ giúp hoặc báo lỗi, gửi tới nhóm quản trị trang."
+      "currency": "Một loại tiền tệ: kiếm ở đâu và tiêu ở đâu.",
+      "help": "Những gì Mobai làm được, cùng biểu mẫu để nhờ trợ giúp hoặc báo lỗi, gửi tới nhóm quản trị trang.",
+      "hoyolabLink": "Cách liên kết tài khoản, kèm nút dẫn đến trang thực hiện.",
+      "hoyolabStatus": "Trạng thái liên kết, lần điểm danh gần nhất, các mã gần đây và những gì đang tạm dừng.",
+      "hoyolabCheckin": "Điểm danh hôm nay ngay bây giờ thay vì đợi đến lượt Mobai làm.",
+      "hoyolabRedeem": "Đổi một mã, hoặc mọi mã còn dùng được mà bạn chưa thử. Cần liên kết trên trang web. Bạn có thể tự điểm danh hoặc đổi mã tổng cộng 3 lần mỗi ngày.",
+      "hoyolabAuto": "Bật hoặc tắt riêng điểm danh hằng ngày và mã mới. Việc điểm danh thường diễn ra trong vòng 15 giờ sau khi HoYoLAB làm mới lúc nửa đêm (UTC+8), mỗi người chơi một giờ khác nhau.",
+      "hoyolabNotify": "Chọn điều Mobai nhắn cho bạn: chỉ khi có vấn đề (mặc định), mọi kết quả, hoặc không gì cả. Vấn đề là những chuyện như cookie hết hiệu lực, gặp captcha hoặc lần điểm danh cậu ấy không kịp làm.",
+      "hoyolabUnlink": "Xóa ngay cookie, lịch sử điểm danh và lịch sử mã của bạn. Bạn vẫn đăng nhập HoYoLAB như cũ.",
+      "ask": "Hỏi bất cứ điều gì về Petit Planet, tối đa 300 ký tự. Câu trả lời lấy từ trang này, kèm liên kết tới các trang, và có thể sai. Bạn cũng có thể nhắc tên Mobai hoặc nhắn tin riêng.",
+      "marketScan": "Quét hành tinh của bạn bằng Mã Trời Sao và đưa giá cây trồng lên Chợ. Bỏ trống mã để dùng mã đã lưu. Bật keep_listed để quét lại sau mỗi lần đổi giá trong 14 ngày.",
+      "marketAlertAdd": "Nhận tin nhắn riêng khi có hành tinh đăng cây trồng với giá bạn đặt hoặc cao hơn, hoặc vật phẩm cửa hàng với giá bạn đặt hoặc thấp hơn. Bạn có thể đặt tối đa 10 thông báo.",
+      "marketAlertList": "Xem các thông báo của bạn.",
+      "marketAlertRemove": "Dừng một thông báo của bạn.",
+      "profileView": "Xem Hộ chiếu hành tinh của bạn, hoặc điền thông tin nếu chưa có. Chỉ bạn thấy.",
+      "profileEdit": "Đổi tên trong game, tên hành tinh, UID, máy chủ, Mã Trời Sao và Hàng Xóm yêu thích. Bạn cũng có thể chọn tối đa ba bạn thân và hộ chiếu ngang hoặc dọc.",
+      "profileUid": "Nhập từ UID: gõ UID để điền thông tin, giá cây trồng và trang phục, rồi kiểm tra lại. Một nút sẽ lưu hồ sơ, đăng hành tinh lên Chợ và hiện hộ chiếu của bạn.",
+      "profileShare": "Đăng hộ chiếu của bạn trong kênh. Bất kỳ ai ở đó cũng có thể nhấn nút thông tin để xem tên trong game, Mã Trời Sao, UID và máy chủ của bạn, nếu bạn đã lưu.",
+      "remindView": "Xem bạn đang bật lời nhắc sinh nhật nào.",
+      "remindOn": "Bật lời nhắc sinh nhật: của Hàng Xóm yêu thích, trước một ngày và đúng ngày, hoặc của Hàng Xóm bất kỳ, đúng ngày.",
+      "remindOff": "Tắt một lời nhắc sinh nhật, hoặc cả hai.",
+      "remindMe": "Đặt lời nhắc một lần với nội dung của bạn, trước tối đa 30 ngày. Viết thời gian như 10m, 2h hoặc 1d.",
+      "reminders": "Các lời nhắc một lần của bạn trong máy chủ này, kèm số thứ tự.",
+      "remindCancel": "Hủy một lời nhắc một lần theo số của nó.",
+      "blueprintSearch": "Tìm tối đa năm bản thiết kế theo tên, máy chủ hoặc địa điểm, xếp theo nhiều lượt thích nhất, mới nhất hoặc thịnh hành.",
+      "blueprintShow": "Một bản thiết kế với mã, hình và những món đồ được dùng. Dán liên kết hoặc gõ tên của nó."
     },
     "extras": {
       "official": "Tin tức chính thức trong một kênh: thông báo mới của HoYoverse và bài đăng chính thức của Petit Planet, gửi tới kênh bạn đặt bằng /newschannel.",
       "moderation": "Công cụ kiểm duyệt cho ban quản trị máy chủ: cảnh cáo, kiểm duyệt tự động, nhật ký kiểm tra và tin nhắn chào mừng.",
-      "community": "Bình chọn, lời nhắc, góp ý và thông báo hẹn giờ."
+      "community": "Bình chọn, góp ý và thông báo hẹn giờ."
     },
     "unofficial": "Mobai là một dự án không chính thức của người hâm mộ và không liên kết với HoYoverse. Dữ liệu trò chơi của bot lấy từ API công khai của Miracle Parade.",
     "copyCommand": "Sao chép lệnh {command}"
@@ -4344,6 +4672,7 @@
     "reportFailed": "Không gửi được. Hãy thử lại.",
     "noEnd": "Chưa công bố ngày hết hạn",
     "untilDate": "Đến {date}",
+    "endsSoon": "Sắp hết hạn",
     "reportAsk": "Mã không dùng được?",
     "reportYes": "Có, báo lỗi",
     "reportNo": "Hủy"
@@ -4421,6 +4750,7 @@
   },
   "memosPage": {
     "metaTitle": "Sổ Ghi Chú: mọi nhiệm vụ theo câu chuyện và Hàng Xóm",
+    "keepsProgress": "Trang Sổ Ghi Chú lưu những mục bạn đánh dấu trong trình duyệt này. Không cần đăng nhập.",
     "title": "Sổ Ghi Chú",
     "lead": "Nhiệm vụ trong Petit Planet được gọi là Sổ Ghi Chú. Một số theo câu chuyện của hành tinh, số khác thuộc về một Hàng Xóm, và mỗi cái yêu cầu bạn làm gì đó trước khi cái tiếp theo mở ra. Đây là các tiêu đề Sổ Ghi Chú cùng yêu cầu mà game ghi, theo đúng thứ tự của game.",
     "intro": "{count} Sổ Ghi Chú câu chuyện hành tinh theo thứ tự trong game. Chạm vào dấu kiểm kép tại nơi bạn đang dừng.",
@@ -5391,6 +5721,53 @@
     "hint": "Chọn tối đa {max}, theo thứ tự bạn muốn hiện trên thẻ.",
     "pickedAs": "{name}, số {position}",
     "saveFailed": "Thông tin của bạn đã được lưu nhưng sở thích thì chưa. Nhấn Lưu để thử lại."
+  },
+  "where": {
+    "comesFrom": "Đến từ",
+    "grows": "Mọc ở đâu",
+    "foundOn": "Có ở",
+    "drops": "Rơi ra",
+    "showMap": "Xem trên bản đồ",
+    "seeEach": "Xem từng loại mọc ở đâu",
+    "kinds": "{count, plural, other {# loại cây}}",
+    "perDrop": "{chance}% mỗi lần rơi",
+    "chop": "Đốn {article, select, an {} other {}}<tree></tree> để lấy <b>{name}</b>.",
+    "unnamed": "Mọc trên các Đảo Sao của Biển Sao. Chúng tôi chưa biết là đảo nào.",
+    "unnamedIslets": "<link>Đảo Sao trên Biển Sao</link>. Chúng tôi chưa biết là đảo nào.",
+    "isletCount": "{count, plural, other {# Đảo Sao}}",
+    "moreIslets": "thêm {count}",
+    "unknown": "Chúng tôi chưa biết cây này mọc ở đâu.",
+    "itemGrows": "<b>{name}</b> mọc trên <islets></islets>.",
+    "itemFound": "<b>{name}</b> có trên <islets></islets>.",
+    "noIslet": "Chúng tôi chưa biết {name} có trên Đảo Sao nào.",
+    "showAll": "Hiện tất cả Đảo Sao",
+    "foundIn": "Có ở {zone}.",
+    "show": "Hiện",
+    "browseAll": "Xem mọi loại cây",
+    "dropsLine": "Rơi ra {names}",
+    "fromLine": "Từ {names}",
+    "whenChopped": "Khi đốn",
+    "whenShaken": "Khi rung",
+    "usedInDishes": "{count, plural, other {Dùng trong # món ăn}}",
+    "breakAlways": "Đập {article, select, an {} other {}}{deposits} để lấy <b>{name}</b>: lần đập nào cũng rơi.",
+    "breakChance": "Đập {article, select, an {} other {}}{deposits} để lấy <b>{name}</b>: mỗi lần đập có {chance} cơ hội.",
+    "breakOthers": "Các mỏ khác chỉ rơi ra với tỉ lệ cao nhất là {chance}.",
+    "lookOn": "Hãy tìm trên <islets></islets>."
+  },
+  "isletChests": {
+    "chest": "Rương",
+    "rareChest": "Rương hiếm",
+    "chestOpened": "Đã mở rương",
+    "rareChestOpened": "Đã mở rương hiếm",
+    "chestOpenedOn": "Đã mở rương ở {name}",
+    "rareChestOpenedOn": "Đã mở rương hiếm ở {name}",
+    "rareCount": "Đã mở {count}/{total} rương hiếm",
+    "chestCount": "Đã mở {count}/{total} rương",
+    "rareAll": "Đã mở hết {total} rương hiếm!",
+    "chestAll": "Đã mở hết {total} rương!",
+    "showLeft": "Hiện những gì còn lại",
+    "allDone": "Bạn đã mở hết mọi rương.",
+    "showAll": "Hiện tất cả Đảo Sao"
   },
   "isletMap": {
     "spot": {

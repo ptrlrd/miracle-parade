@@ -1,6 +1,6 @@
 import { Hyphenated } from "@/app/components/ui/Hyphenated";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
-import { getDataMentions, getDataTable, getModelIndex, type DataCell, type DataMention, type DataTable } from "@/lib/data-tables";
+import { getDataTable, getModelIndex, type DataCell, type DataMention, type DataTable } from "@/lib/data-tables";
 import { linkNamed, namedEntities } from "@/lib/data-blocks";
 import { tableHref } from "@/lib/table-href";
 import { REPEATED_ON_ENTRY } from "@/lib/repeated-on-entry";
@@ -73,6 +73,7 @@ import { piecesBySource, setPage, setTotals } from "@/lib/sets";
 import { comesForMeals, SHARED_MEALS_HREF } from "@/lib/shared-meals";
 import { known } from "@/lib/known-facts";
 import { CROP_GRADES_TABLE, gradeMention, seedListings } from "@/lib/crop-seeds";
+import { isCrop } from "@/lib/crops";
 import { articleFor, getWhere, isletMapHref, whereRefs, whereRole, type WhereRole } from "@/lib/where";
 import { counted } from "@/lib/plural";
 import { listingsFromMentions, listingsFromTable, purchaseTerms, sellsForNeighbors, type ShopListing } from "@/lib/shop-listing";
@@ -184,6 +185,7 @@ import { cropHarvest } from "@/lib/crop-harvest";
 import { seasonEndingNow, seasonRunsNow } from "@/lib/season-now";
 import { fittingVignettes } from "@/lib/vignette-fit";
 import { VIGNETTES_TABLE } from "@/lib/vignettes";
+import { YIELD_SECTION, yieldGap } from "@/lib/yield-steps";
 import { boxContents } from "@/lib/box-contents";
 import { clothingSketches, goesWith, sameType } from "@/lib/clothing-index";
 import { grownFrom, regularPlant, withItemRefs } from "@/lib/item-cards";
@@ -517,6 +519,7 @@ async function dyeCostRule(locale: Locale): Promise<string> {
     ?.rows.find((row) => typeof row.topic === "object" && !Array.isArray(row.topic) && row.topic?.eng === "Cost");
   return rule && typeof rule.rule === "object" && !Array.isArray(rule.rule) ? localize(rule.rule, locale) : "";
 }
+const REGROWS_ROW = "Regrows after harvest";
 const GROW_ROWS = [GROWN_FROM_ROW, SEED_PRICE_ROW, "Growth"];
 const SOURCE_TREE_ROWS = ["Grows on", "Picked from", "Dropped by"];
 const FORAGE_TYPE_ROW = "Type";
@@ -1073,6 +1076,18 @@ export async function EntityView({ entity }: { entity: Entity }) {
     if (!sownFrom) return;
     hiddenRows.add(GROWN_FROM_ROW);
     if (sownFrom.hasOffer) hiddenRows.add(SEED_PRICE_ROW);
+  };
+  const writtenGrowRows = (): InfoRow[] =>
+    added
+      .filter((row) => row.eng && GROW_ROWS.includes(row.eng))
+      .filter((row) => !(sownFrom && row.eng === GROWN_FROM_ROW))
+      .filter((row) => !(sownFrom?.hasOffer && row.eng === SEED_PRICE_ROW))
+      .sort((a, b) => GROW_ROWS.indexOf(a.eng!) - GROW_ROWS.indexOf(b.eng!));
+  const growSection = (rows: InfoRow[]): Section[] => {
+    for (const row of [...GROW_ROWS, CROP_NAME_ROW]) hiddenRows.add(row);
+    return rows.length > 0
+      ? [{ id: "grow", title: s.acquisition.crop, tone: "gallery", body: <FactTable rows={rows} /> }]
+      : [];
   };
 
   const setVoice = say(...SET_SENTENCES);
@@ -1669,28 +1684,16 @@ export async function EntityView({ entity }: { entity: Entity }) {
           ],
         },
       ];
-      const growRows = [
-        ...added
-          .filter((row) => row.eng && GROW_ROWS.includes(row.eng))
-          .filter((row) => !(sownFrom && row.eng === GROWN_FROM_ROW))
-          .filter((row) => !(sownFrom?.hasOffer && row.eng === SEED_PRICE_ROW))
-          .sort((a, b) => GROW_ROWS.indexOf(a.eng!) - GROW_ROWS.indexOf(b.eng!)),
+      const grow = growSection([
+        ...writtenGrowRows(),
         ...(sownFrom?.hasOffer ? [] : known(entity.seedPrice, { label: s.seedPrice, value: <Price field={entity.seedPrice} /> })),
         ...harvest,
         ...known(entity.regrows, { label: s.regrows, value: <Value field={entity.regrows} /> }),
-      ];
-      for (const row of [...GROW_ROWS, CROP_NAME_ROW]) hiddenRows.add(row);
+      ]);
       if (onIsletsToo) {
         sections.push({ id: "where", title: s.whereTitle, tone: "gallery", body: onIsletsToo.body });
       }
-      if (growRows.length > 0) {
-        sections.push({
-          id: "grow",
-          title: s.acquisition.crop,
-          tone: "gallery",
-          body: <FactTable rows={growRows} />,
-        });
-      }
+      sections.push(...grow);
       break;
     }
 
@@ -1990,6 +1993,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
           tone: "gallery",
           body: onIsletsToo?.body ?? <WhereTable planetoids={planetoids} head={whereHead} biomeLabel={biomeLabel} />,
         });
+      }
+      if (isCrop(entity)) {
+        hiddenRows.add(REGROWS_ROW);
+        sections.push(...growSection([...writtenGrowRows(), ...harvest, ...added.filter((row) => row.eng === REGROWS_ROW)]));
       }
       break;
     }
@@ -2923,7 +2930,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     case "furniture-set":
     case "outfit-set": {
       const pieces = await resolveRefs(entity.pieces);
-      const pieceMentions = await Promise.all(pieces.map((piece) => getDataMentions(piece.id)));
+      const pieceMentions = await Promise.all(pieces.map((piece) => getEntityMentions(piece)));
       const offers = pieceMentions.map((mentions) => offerOf(mentions));
       const first = offers[0];
       const oneShop =
@@ -3870,6 +3877,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const colorsAt = mentions.findIndex((mention) => mention.key === "farming" && mention.section.id === "radiant-colors");
   const radiantRows = gradesAt >= 0 && colorsAt >= 0 ? mentions[colorsAt].rows : undefined;
   if (radiantRows) mentions.splice(colorsAt, 1);
+  const yieldAt = mentions.findIndex((mention) => mention.key === "farming" && mention.section.id === YIELD_SECTION);
+  const gap = yieldAt >= 0 ? yieldGap(mentions[yieldAt].rows) : null;
+  if (gap) {
+    const voice = say("greennote.yieldGap");
+    mentions[yieldAt] = { ...mentions[yieldAt], intro: { [voice.locale]: voice.t("greennote.yieldGap", { ...gap }) } };
+  }
   const isletRows = mentions.filter((mention) => mention.key === "islets").flatMap((mention) => mention.rows);
   const setMentions = mentions.filter((mention) => SET_TABLES.has(mention.key));
   const sketches = entity.kind === "furniture" ? await furnitureSketches(locale as Locale) : new Map<string, FurnitureSketch>();

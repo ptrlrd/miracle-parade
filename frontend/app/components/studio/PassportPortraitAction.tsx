@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { BookUser } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -25,23 +25,25 @@ const MAKE_PATH = `${PASSPORT_PATH}#make-passport`;
 
 type Step = "booth" | "kept" | "saved" | "failed";
 
-export function PassportPortraitAction({
+export interface PassportPortrait {
+  offered: boolean;
+  signedIn: boolean;
+  busy: boolean;
+  start: () => void;
+  dialogs: ReactNode;
+}
+
+export function usePassportPortrait({
   person,
   look,
   pose,
   capture,
-  disabled,
-  emphasis = false,
-  className,
 }: {
   person: DressPerson | null;
   look: Look;
   pose: string | null;
   capture: () => { view: PhotoView | null; at: number | null };
-  disabled: boolean;
-  emphasis?: boolean;
-  className?: string;
-}) {
+}): PassportPortrait {
   const t = useTranslations("studio.passport");
   const session = useSessionView();
   const router = useRouter();
@@ -50,7 +52,7 @@ export function PassportPortraitAction({
 
   const start = () => {
     const shot = capture();
-    const view = portraitViewOf(shot.view);
+    const view = portraitViewOf(shot.view, person !== null);
     const at = pose !== null ? shot.at : null;
     setTaken({ view, at });
     if (session === "signedIn") {
@@ -68,20 +70,8 @@ export function PassportPortraitAction({
 
   const close = () => setStep(null);
 
-  if (!person && session !== "signedIn") return null;
-
-  return (
+  const dialogs = (
     <>
-      <button
-        type="button"
-        disabled={disabled || session === "pending"}
-        title={t("button")}
-        onClick={start}
-        className={cn(buttonClasses({ variant: emphasis ? "primary" : "secondary" }), "min-h-11", className)}
-      >
-        <BookUser aria-hidden className="size-4" strokeWidth={2.5} />
-        <span>{t("button")}</span>
-      </button>
       {step === "booth" && (
         <PassportPhotoBooth
           neighbor={person && taken ? { who: person.slug, look, pose, view: taken.view, at: taken.at } : null}
@@ -150,5 +140,40 @@ export function PassportPortraitAction({
         </StudioDialog>
       )}
     </>
+  );
+
+  return {
+    offered: person !== null || session === "signedIn",
+    signedIn: session === "signedIn",
+    busy: session === "pending",
+    start,
+    dialogs,
+  };
+}
+
+export function PassportButton({
+  portrait,
+  disabled,
+  emphasis = false,
+  onStart = portrait.start,
+  className,
+}: {
+  portrait: PassportPortrait;
+  disabled: boolean;
+  emphasis?: boolean;
+  onStart?: () => void;
+  className?: string;
+}) {
+  const t = useTranslations("studio.passport");
+  return (
+    <button
+      type="button"
+      disabled={disabled || portrait.busy}
+      onClick={onStart}
+      className={cn(buttonClasses({ variant: emphasis ? "primary" : "secondary" }), "min-h-11", className)}
+    >
+      <BookUser aria-hidden className={cn("size-4 flex-none", emphasis && "max-sm:hidden")} strokeWidth={2.5} />
+      <span className="line-clamp-2 min-w-0 leading-tight max-sm:text-fine max-sm:whitespace-normal">{t("button")}</span>
+    </button>
   );
 }

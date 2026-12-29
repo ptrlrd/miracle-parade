@@ -1,34 +1,30 @@
 "use client";
 
-import { useId, useMemo, useState, type ReactNode, type RefObject } from "react";
-import { ArrowDownUp, Search, X } from "lucide-react";
-import { Select } from "@/app/components/ui";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { Search, X } from "lucide-react";
+import { buttonClasses } from "@/app/components/ui";
 import { isOptional, knownPicks, type CharacterPiece, type CharacterSet } from "@/lib/character";
 import { cn } from "@/lib/cn";
 import { slotsOfCategory, visibleCategories, type StudioCategory } from "@/lib/studio-categories";
-import { wearsExactly } from "@/lib/studio-state";
-import {
-  searchEntries,
-  sortEntries,
-  STUDIO_SORTS,
-  type SearchEntry,
-  type StudioSort,
-} from "@/lib/studio-search";
+import { searchEntries, type SearchEntry } from "@/lib/studio-search";
+import { matchingSet, wearsExactly } from "@/lib/studio-state";
 import { ColorPanel, SkinCards } from "./AppearancePanel";
 import { CategoryIcon } from "./CategoryIcons";
-import { CardGrid, NoneCard, PieceCard, type CardSize } from "./PieceCards";
+import { CardGrid, NoneCard, PieceCard } from "./PieceCards";
 import { RovingTabs, type TabItem } from "./RovingTabs";
 import { SetCard } from "./SetGrid";
+import { CHIP_ROW, chipTab } from "./studio-ui";
 import {
   pieceEnglish,
   useStudio,
   useStudioNames,
   type AppearanceTab,
 } from "./studio-context";
-import { useNarrow } from "./studio-ui";
 
 const PAGE = 24;
 const SETS_GROUP = "sets";
+const COUNT_PAUSE = 700;
+const BLUR_GRACE = 300;
 const STYLE_TABS = ["hair", "eyes", "eyebrows"] as const;
 const COLOR_TARGETS = { hair: ["hair_color"], eyes: ["eye_color"] } as const;
 const APPEARANCE_LABEL: Record<AppearanceTab, "appearance.hairstyle" | "appearance.eyes" | "appearance.brows" | "appearance.skin"> = {
@@ -45,33 +41,8 @@ interface Entry extends SearchEntry {
 
 function categoryTab(selected: boolean): string {
   return cn(
-    "inline-flex h-11 min-w-11 flex-1 cursor-pointer items-center justify-center rounded-ctl transition-colors duration-150",
+    "relative inline-flex h-12 min-w-16 flex-[1_0_auto] cursor-pointer flex-col items-center justify-center rounded-ctl px-2 text-micro font-extrabold whitespace-nowrap transition-colors duration-150 focus-visible:outline-offset-[-2px]",
     selected ? "bg-pick text-pick-ink" : "text-ink hover:bg-paper",
-  );
-}
-
-const SUBTABS =
-  "-mx-3.5 flex gap-1.5 overflow-x-auto px-3.5 py-1 [scrollbar-width:none] sm:-mx-[1.625rem] sm:px-[1.625rem] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden";
-
-const RAIL_LABEL = "min-w-0 truncate lg:line-clamp-2 lg:leading-tight lg:whitespace-normal lg:[overflow-wrap:anywhere]";
-const RAIL =
-  "-mx-3.5 flex gap-1.5 overflow-x-auto px-3.5 py-1 [scrollbar-width:none] sm:-mx-[1.625rem] sm:px-[1.625rem] md:-mx-1 md:px-1 md:pt-0 md:pb-1 lg:sticky lg:top-0 lg:z-10 lg:mx-0 lg:flex-col lg:self-start lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden";
-
-function railTab(selected: boolean): string {
-  return cn(
-    "inline-flex min-h-11 flex-none cursor-pointer items-center gap-2 rounded-ctl border-2 px-3.5 text-small font-extrabold whitespace-nowrap transition-colors duration-150 focus-visible:outline-offset-1 lg:w-full lg:rounded-ctl lg:px-3 lg:py-1.5 lg:text-left",
-    selected
-      ? "border-pick bg-pick text-pick-ink"
-      : "border-line bg-chip text-ink hover:border-line-strong",
-  );
-}
-
-function subTab(selected: boolean): string {
-  return cn(
-    "inline-flex min-h-11 flex-none cursor-pointer items-center rounded-ctl border-2 px-4 text-small font-extrabold whitespace-nowrap transition-colors duration-150 focus-visible:outline-offset-1",
-    selected
-      ? "border-pick bg-pick text-pick-ink"
-      : "border-line bg-chip text-ink hover:border-line-strong",
   );
 }
 
@@ -80,8 +51,6 @@ function Paged<T>({
   render,
   resetKey,
   lead,
-  row,
-  size,
   label,
   narrow,
 }: {
@@ -89,18 +58,16 @@ function Paged<T>({
   render: (item: T) => ReactNode;
   resetKey: string;
   lead?: ReactNode;
-  row: boolean;
-  size?: CardSize;
   label?: string;
   narrow?: boolean;
 }) {
   const t = useStudioNames().t;
   const [state, setState] = useState({ key: resetKey, limit: PAGE });
-  const limit = row ? items.length : state.key === resetKey ? state.limit : PAGE;
+  const limit = state.key === resetKey ? state.limit : PAGE;
   const rest = items.length - limit;
   return (
     <>
-      <CardGrid row={row} size={size} label={label} narrow={narrow}>
+      <CardGrid key={resetKey} label={label} narrow={narrow}>
         {lead}
         {items.slice(0, limit).map(render)}
       </CardGrid>
@@ -108,7 +75,7 @@ function Paged<T>({
         <button
           type="button"
           onClick={() => setState({ key: resetKey, limit: limit + PAGE * 2 })}
-          className="mx-auto mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-ctl border border-line-strong bg-chip px-5 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong"
+          className="mx-auto mt-3 flex min-h-11 cursor-pointer items-center rounded-ctl border border-line-strong bg-chip px-5 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong"
         >
           {t("showMore", { count: Math.min(rest, PAGE * 2) })}
         </button>
@@ -117,30 +84,30 @@ function Paged<T>({
   );
 }
 
-function CountLabel({ children, hidden = false }: { children: ReactNode; hidden?: boolean }) {
-  return <p className={cn("mb-2 text-fine font-bold text-muted tabular-nums", hidden && "sr-only")}>{children}</p>;
+export function NoResults({ query, onClear }: { query: string; onClear: () => void }) {
+  const { t } = useStudioNames();
+  return (
+    <div className="flex flex-col items-center gap-3 rounded-tile border-2 border-dashed border-rule-strong px-4 py-5 text-center text-small">
+      <p className="max-w-full font-bold break-words">{t("search.none", { query: query.trim() })}</p>
+      <button type="button" onClick={onClear} className={buttonClasses({ variant: "secondary", size: "compact" })}>
+        {t("search.clear")}
+      </button>
+    </div>
+  );
 }
 
 export function WardrobePanel({
   tab: requestedTab,
   onTab,
-  slot,
-  onSlot,
-  sub,
-  onSub,
-  panelRef,
-  className,
+  onSearching,
+  hidden = false,
 }: {
   tab: StudioCategory;
   onTab: (tab: StudioCategory) => void;
-  slot: string;
-  onSlot: (slot: string) => void;
-  sub: AppearanceTab;
-  onSub: (sub: AppearanceTab) => void;
-  panelRef?: RefObject<HTMLDivElement | null>;
-  className?: string;
+  onSearching: (searching: boolean) => void;
+  hidden?: boolean;
 }) {
-  const { manifest, wardrobe, sets, state, policy } = useStudio();
+  const { manifest, wardrobe, sets, state, policy, announce } = useStudio();
   const uid = useId();
   const ids = {
     tab: `${uid}tab`,
@@ -150,10 +117,15 @@ export function WardrobePanel({
     look: `${uid}look`,
     lookPanel: `${uid}look-panel`,
   };
-  const row = useNarrow();
   const { t, locale, slotLabel, pieceLabel, setLabel } = useStudioNames();
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<StudioSort>("game");
+  const [slot, setSlot] = useState("");
+  const [sub, setSub] = useState<AppearanceTab>("hair");
+  const tabsRow = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLInputElement>(null);
+  const blurTimer = useRef(0);
 
   const picks = useMemo(() => knownPicks(manifest, state.look.pieces), [manifest, state.look.pieces]);
   const wornIds = useMemo(() => new Set(Object.values(picks)), [picks]);
@@ -200,13 +172,17 @@ export function WardrobePanel({
 
   const isWorn = (entry: Entry) =>
     entry.set ? wearsExactly(manifest, state.look, entry.set) : entry.piece ? wornIds.has(entry.piece.id) : false;
-  const sorted = (list: Entry[]) => sortEntries(list, sort, locale, isWorn);
 
   const categories = useMemo(
-    () => visibleCategories(manifest, { appearance: policy.appearance, hideEmpty: policy.hideEmptyCategories }),
+    () => visibleCategories(manifest, { appearance: policy.appearance }),
     [manifest, policy],
   );
   const tab = categories.includes(requestedTab) ? requestedTab : (categories[0] ?? "sets");
+  const categoryLabel = (id: StudioCategory) => (id === "headwear" ? t("slots.hat") : t(`categories.${id}`));
+  const wearsIn = (id: StudioCategory) =>
+    id === "sets"
+      ? matchingSet(manifest, state.look) !== null
+      : slotsOfCategory(manifest, id).some((slotId) => slotId in picks);
 
   const categorySlots = tab === "sets" || tab === "appearance"
     ? []
@@ -224,86 +200,98 @@ export function WardrobePanel({
     const shown = manifest.pieces[String(picks[id] ?? manifest.defaults[id])];
     return shown ? pieceLabel(shown) : t("none");
   };
-  const place =
-    tab === "sets"
-      ? t("categories.sets")
-      : tab === "appearance"
-        ? `${t("categories.appearance")}/${t(APPEARANCE_LABEL[activeSub])}`
-        : categorySlots.length > 1 && activeSlot
-          ? `${t(`categories.${tab}`)}/${slotLabel(activeSlot)}`
-          : t(`categories.${tab}`);
-
 
   const searching = query.trim().length > 0;
   const found = useMemo(
     () => (searching ? searchEntries(query, entries, [SETS_GROUP, ...manifest.slots.map((entry) => entry.id)]) : null),
     [searching, query, entries, manifest.slots],
   );
+  const total = found?.total ?? null;
 
-  const card = (entry: Entry, withSlot: boolean) =>
+  useEffect(() => {
+    if (total === null) return;
+    const timer = window.setTimeout(() => announce(t("search.results", { count: total })), COUNT_PAUSE);
+    return () => window.clearTimeout(timer);
+  }, [query, total, announce, t]);
+
+  const view = `${tab}:${activeSlot ?? ""}:${activeSub}:${query}`;
+  const shownView = useRef(view);
+  const toFirstCard = () => {
+    if (scroller.current) scroller.current.scrollTop = 0;
+    const top = panel.current?.getBoundingClientRect().top ?? 0;
+    const pinned = tabsRow.current;
+    const stage = pinned?.previousElementSibling;
+    const edge = pinned?.offsetHeight ? pinned.getBoundingClientRect().bottom : (stage?.getBoundingClientRect().bottom ?? 0);
+    if (pinned && getComputedStyle(pinned).position === "sticky" && top < edge - 1) {
+      window.scrollBy({ top: top - edge, behavior: "instant" });
+    }
+  };
+  useEffect(() => {
+    if (shownView.current === view) return;
+    shownView.current = view;
+    toFirstCard();
+  }, [view]);
+
+  useEffect(() => () => window.clearTimeout(blurTimer.current), []);
+  const startSearch = () => {
+    window.clearTimeout(blurTimer.current);
+    onSearching(true);
+    window.requestAnimationFrame(() => window.requestAnimationFrame(toFirstCard));
+  };
+  const endSearch = () => {
+    window.clearTimeout(blurTimer.current);
+    blurTimer.current = window.setTimeout(() => onSearching(false), BLUR_GRACE);
+  };
+  const clearSearch = () => {
+    setQuery("");
+    field.current?.focus({ preventScroll: true });
+  };
+
+  const renderEntry = (entry: Entry) =>
     entry.set ? (
       <SetCard key={entry.key} set={entry.set} worn={isWorn(entry)} />
     ) : entry.piece ? (
-      <PieceCard key={entry.key} piece={entry.piece} worn={isWorn(entry)} withSlot={withSlot} />
+      <PieceCard key={entry.key} piece={entry.piece} worn={isWorn(entry)} />
     ) : null;
-  const renderEntry = (entry: Entry) => card(entry, false);
-  const renderFound = (entry: Entry) => card(entry, true);
 
-  const piecesOf = (slotId: string) => sorted(entries.filter((entry) => entry.piece?.slot === slotId));
+  const slotGrid = (slotId: string) => (
+    <Paged
+      items={entries.filter((entry) => entry.piece?.slot === slotId)}
+      render={renderEntry}
+      resetKey={slotId}
+      label={slotLabel(slotId)}
+      lead={isOptional(manifest, slotId) ? <NoneCard key="none" slot={slotId} empty={!(slotId in picks)} /> : null}
+      narrow={tab === "appearance"}
+    />
+  );
 
-  let results: ReactNode = null;
   let body: ReactNode;
   if (found) {
-    results = (
-      <div aria-live="polite">
-        <CountLabel>{t("search.results", { count: found.total })}</CountLabel>
-        {found.total === 0 ? (
-          <p className="rounded-tile border-2 border-dashed border-rule-strong px-4 py-6 text-center text-small text-muted">
-            {t("search.emptyHint")}
-          </p>
-        ) : (
-          found.groups.map((group) => (
-            <section key={group.group} className="mb-5 max-md:mb-3">
-              <h3 className="mb-2 flex items-baseline gap-2 text-subhead">
-                {group.group === SETS_GROUP ? t("search.sets") : slotLabel(group.group)}
+    body =
+      found.total === 0 ? (
+        <NoResults query={query} onClear={clearSearch} />
+      ) : (
+        found.groups.map((group) => {
+          const label = group.group === SETS_GROUP ? t("search.sets") : slotLabel(group.group);
+          return (
+            <section key={group.group} className="mb-4">
+              <h3 className="mb-1.5 flex items-baseline gap-2 text-small font-extrabold">
+                {label}
                 <span className="text-fine font-bold text-muted tabular-nums">{group.entries.length}</span>
               </h3>
-              <Paged
-                items={sorted(group.entries)}
-                render={renderFound}
-                resetKey={`${query}:${group.group}:${sort}`}
-                row={row}
-                size={group.group === SETS_GROUP ? "set" : "piece"}
-              />
+              <Paged items={group.entries} render={renderEntry} resetKey={`${query}:${group.group}`} label={label} />
             </section>
-          ))
-        )}
-      </div>
-    );
-  }
-  const slotGrid = (slotId: string) => {
-    const list = piecesOf(slotId);
-    return (
-      <>
-        <CountLabel hidden={row}>{t("count.items", { count: list.length })}</CountLabel>
-        <Paged
-          items={list}
-          render={renderEntry}
-          resetKey={`${slotId}:${sort}`}
-          lead={isOptional(manifest, slotId) ? <NoneCard key="none" slot={slotId} empty={!(slotId in picks)} /> : null}
-          row={row}
-          narrow={tab === "appearance" && !row}
-        />
-      </>
-    );
-  };
-  if (tab === "sets") {
-    const list = sorted(entries.filter((entry) => entry.set));
+          );
+        })
+      );
+  } else if (tab === "sets") {
     body = (
-      <>
-        <CountLabel hidden={row}>{t("count.sets", { count: list.length })}</CountLabel>
-        <Paged items={list} render={renderEntry} resetKey={`sets:${sort}`} row={row} size="set" />
-      </>
+      <Paged
+        items={entries.filter((entry) => entry.set)}
+        render={renderEntry}
+        resetKey="sets"
+        label={t("categories.sets")}
+      />
     );
   } else if (tab === "appearance" && appearanceTabs.length > 0) {
     const targets = activeSub === "hair" || activeSub === "eyes" ? COLOR_TARGETS[activeSub] : null;
@@ -312,20 +300,20 @@ export function WardrobePanel({
         <RovingTabs
           items={appearanceTabs}
           value={activeSub}
-          onChange={onSub}
+          onChange={setSub}
           label={t("categories.appearance")}
           idPrefix={ids.look}
           panelId={ids.lookPanel}
-          className={SUBTABS}
-          tabClassName={subTab}
+          className={CHIP_ROW}
+          tabClassName={chipTab}
         />
         <div id={ids.lookPanel} role="tabpanel" aria-labelledby={`${ids.look}-${activeSub}`} className="min-w-0">
           {activeSub === "skin" ? (
-            <SkinCards row={row} />
+            <SkinCards />
           ) : (
             <div className={cn("flex flex-col gap-3", targets && "md:grid md:grid-cols-[minmax(0,1fr)_12rem] md:items-start md:gap-4")}>
-              <div className="min-w-0">{slotGrid(activeSub)}</div>
               {targets && <ColorPanel name={styleName(activeSub)} targets={targets} />}
+              <div className="min-w-0">{slotGrid(activeSub)}</div>
             </div>
           )}
         </div>
@@ -334,25 +322,23 @@ export function WardrobePanel({
   } else if (activeSlot) {
     body =
       categorySlots.length === 1 ? (
-        <div className="min-w-0">{slotGrid(activeSlot)}</div>
+        slotGrid(activeSlot)
       ) : (
-        <div className="flex flex-col gap-2 md:gap-3 lg:grid lg:min-h-0 lg:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)] lg:gap-4">
+        <div className="flex flex-col gap-2">
           <RovingTabs
             items={categorySlots.map((id) => ({
               id,
               label: slotLabel(id),
               count: bySlot.get(id)?.length,
-              dot: id in picks,
+              dot: id in picks ? t("a11y.wearingHere") : undefined,
             }))}
             value={activeSlot}
-            onChange={onSlot}
-            label={t(`categories.${tab}`)}
+            onChange={setSlot}
+            label={categoryLabel(tab)}
             idPrefix={ids.slot}
             panelId={ids.slotPanel}
-            orientation={row ? "horizontal" : "vertical"}
-            className={RAIL}
-            tabClassName={railTab}
-            labelClassName={RAIL_LABEL}
+            className={CHIP_ROW}
+            tabClassName={chipTab}
           />
           <div id={ids.slotPanel} role="tabpanel" aria-labelledby={`${ids.slot}-${activeSlot}`} className="min-w-0">
             {slotGrid(activeSlot)}
@@ -363,122 +349,70 @@ export function WardrobePanel({
     body = <p className="rounded-tile border-2 border-dashed border-rule-strong px-4 py-6 text-center text-small text-muted">{t("emptyCategory")}</p>;
   }
 
-
-  const sortable = Boolean(found) || !(tab === "appearance" && activeSub === "skin");
-  const sortOptions = STUDIO_SORTS.map((option) => (
-    <option key={option} value={option}>
-      {t(`sort.${option}`)}
-    </option>
-  ));
-
-  const tabs = (
-    <RovingTabs
-      items={categories.map((id) => ({
-        id,
-        label: (
-          <>
-            <CategoryIcon category={id} />
-            <span className="sr-only">{t(`categories.${id}`)}</span>
-          </>
-        ),
-        title: t(`categories.${id}`),
-      }))}
-      value={tab}
-      onChange={(next) => {
-        setQuery("");
-        onTab(next);
-      }}
-      label={t("categories.label")}
-      idPrefix={ids.tab}
-      panelId={ids.wardrobe}
-      className="flex gap-0.5 max-sm:gap-0 overflow-x-auto rounded-ctl border-2 border-line bg-panel p-0.5 [scrollbar-width:none] max-sm:-mx-3.5 max-sm:rounded-none max-sm:border-x-0 max-sm:px-0 [&::-webkit-scrollbar]:hidden"
-      tabClassName={categoryTab}
-      labelClassName="flex items-center justify-center"
-    />
-  );
-
-  const heading = (
-    <div className="mt-3">
-      <h2 className="font-display text-subhead leading-tight">{t("dressUp")}</h2>
-      <p aria-live="polite" className="text-small font-bold text-muted">
-        {place}
-      </p>
-    </div>
-  );
-
-
-  const searchBox = (
-    <div className="mt-3 flex items-center gap-2">
-      <label className="relative min-w-0 flex-1">
-        <span className="sr-only">{t("search.label")}</span>
-        <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-[1.125rem] -translate-y-1/2 text-muted" strokeWidth={2.5} />
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t("search.placeholder")}
-          enterKeyHint="search"
-          className="h-11 w-full min-w-0 rounded-ctl border border-line-strong bg-paper pr-11 pl-10 text-base text-ink transition-colors duration-150 placeholder:text-muted hover:border-line-strong sm:h-10 sm:text-small [&::-webkit-search-cancel-button]:hidden"
-        />
-        {query && (
-          <button
-            type="button"
-            aria-label={t("search.clear")}
-            onClick={() => setQuery("")}
-            className="absolute top-1/2 right-0.5 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-ctl text-muted hover:text-ink"
-          >
-            <X aria-hidden className="size-4" strokeWidth={2.75} />
-          </button>
-        )}
-      </label>
-      {sortable &&
-        (row ? (
-          <label
-            title={t("sort.label")}
-            className="relative grid size-11 flex-none cursor-pointer place-items-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus"
-          >
-            <ArrowDownUp aria-hidden className="size-5" strokeWidth={2.25} />
-            {sort !== "game" && (
-              <span aria-hidden className="absolute -top-0.5 -right-0.5 size-3 rounded-ctl border-2 border-chip bg-action" />
-            )}
-            <select
-              aria-label={t("sort.label")}
-              value={sort}
-              onChange={(event) => setSort(event.target.value as StudioSort)}
-              className="absolute -inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] cursor-pointer appearance-none rounded-ctl opacity-0"
-            >
-              {sortOptions}
-            </select>
-          </label>
-        ) : (
-          <Select
-            aria-label={t("sort.label")}
-            value={sort}
-            onChange={(event) => setSort(event.target.value as StudioSort)}
-            className="w-40 flex-none"
-          >
-            {sortOptions}
-          </Select>
-        ))}
-    </div>
-  );
-
   return (
-    <div className={cn("flex min-w-0 flex-col", className)}>
-      {tabs}
-      {heading}
-      {!row && searchBox}
+    <>
+      <div ref={tabsRow} className={cn("studio-tabs", hidden && "hidden")}>
+        <RovingTabs
+          items={categories.map((id) => ({
+            id,
+            label: (
+              <>
+                <CategoryIcon category={id} />
+                <span>{categoryLabel(id)}</span>
+              </>
+            ),
+            dot: wearsIn(id) ? t("a11y.wearingHere") : undefined,
+          }))}
+          value={tab}
+          onChange={(next) => {
+            setQuery("");
+            onTab(next);
+          }}
+          label={t("categories.label")}
+          idPrefix={ids.tab}
+          panelId={ids.wardrobe}
+          className="studio-bleed flex h-full items-center gap-0.5 overflow-x-auto [scrollbar-width:none] lg:rounded-ctl lg:border-2 lg:border-line lg:bg-panel lg:px-0.5 [&::-webkit-scrollbar]:hidden"
+          tabClassName={categoryTab}
+          labelClassName="flex flex-col items-center"
+          dotClassName="absolute top-1 right-[calc(50%-1.25rem)]"
+        />
+      </div>
       <div
-        ref={panelRef}
+        ref={panel}
         id={ids.wardrobe}
         role="tabpanel"
         aria-labelledby={`${ids.tab}-${tab}`}
-        className="mt-3 scroll-mt-[calc(var(--spacing-header)+1rem)] md:min-h-64 lg:-mx-1.5 lg:mt-1.5 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:px-1.5 lg:pt-1.5 lg:pb-2"
+        className={cn("studio-panel", hidden && "hidden")}
       >
-        {!row && results ? results : body}
+        <label className="relative block min-w-0 flex-none">
+          <span className="sr-only">{t("search.label")}</span>
+          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-[1.125rem] -translate-y-1/2 text-muted" strokeWidth={2.5} />
+          <input
+            ref={field}
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            onFocus={startSearch}
+            onBlur={endSearch}
+            placeholder={t("search.placeholder")}
+            enterKeyHint="search"
+            className="h-11 w-full min-w-0 rounded-ctl border border-line-strong bg-paper pr-12 pl-10 text-base text-ink transition-colors duration-150 placeholder:text-muted hover:border-line-strong lg:text-small [&::-webkit-search-cancel-button]:hidden"
+          />
+          {query && (
+            <button
+              type="button"
+              aria-label={t("search.clear")}
+              onClick={clearSearch}
+              className="absolute top-0 right-0 grid size-11 cursor-pointer place-items-center rounded-ctl text-muted hover:text-ink"
+            >
+              <X aria-hidden className="size-4" strokeWidth={2.75} />
+            </button>
+          )}
+        </label>
+        <div ref={scroller} className="studio-scroller">
+          {body}
+        </div>
       </div>
-      {row && searchBox}
-      {row && results && <div className="mt-3">{results}</div>}
-    </div>
+    </>
   );
 }

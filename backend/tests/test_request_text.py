@@ -2,6 +2,8 @@ import json
 
 import pytest
 
+from app.request_text import SURROGATE_REFUSAL
+
 PLANET = "/api/auth/planet"
 
 
@@ -74,3 +76,55 @@ def test_broken_or_very_deep_json_without_a_nul_is_answered_by_the_route(login):
     deep = b"[" * 200_000 + b"]" * 200_000
     answer = member.post(PLANET, content=deep, headers=headers)
     assert answer.status_code == 400 and "null character" not in answer.text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        rb"\ud83d",
+        rb"\uDFFF tail",
+        rb"\ude00\ud83d",
+        rb"\ud83d\ud83d\ude00",
+        rb"\ud83d\\ude00",
+        rb"\\ud83d\ude00",
+        rb"\\\ud83d",
+        b"\xed\xa0\xbd",
+    ],
+)
+def test_half_a_character_is_refused_and_nothing_is_saved(login, text):
+    member = login("member")
+    headers = {"content-type": "application/json"}
+    assert member.post(PLANET, json={"name": "Before"}).status_code == 200
+    raw = b'{"name": "' + text + b'"}'
+    decoded = json.loads(raw)["name"]
+    assert any("\ud800" <= letter <= "\udfff" for letter in decoded)
+    for body in (raw, raw.decode("utf-8", "surrogatepass").encode("utf-16", "surrogatepass")):
+        refused = member.post(PLANET, content=body, headers=headers)
+        assert refused.status_code == 400, refused.text
+        assert refused.json() == {"detail": SURROGATE_REFUSAL}
+    assert member.get(PLANET).json()["name"] == "Before"
+
+
+@pytest.mark.parametrize(
+    ("text", "name"),
+    [
+        (rb"\ud83d\ude00", "\U0001f600"),
+        (rb"\uD83D\uDE00", "\U0001f600"),
+        (rb"\\ud83d", "\\ud83d"),
+        ("\U0001f600".encode(), "\U0001f600"),
+        ("행성".encode(), "행성"),
+    ],
+)
+def test_whole_characters_and_typed_escapes_are_saved(login, text, name):
+    member = login("member")
+    headers = {"content-type": "application/json"}
+    saved = member.post(PLANET, content=b'{"name": "' + text + b'"}', headers=headers)
+    assert saved.status_code == 200, saved.text
+    assert member.get(PLANET).json()["name"] == name
+
+
+def test_two_halves_encoded_apart_are_refused(anon):
+    headers = {"content-type": "application/json"}
+    body = b'{"note": "\xed\xa0\xbd\xed\xb8\x80"}'
+    refused = anon.post("/api/editor/uninstall-feedback", content=body, headers=headers)
+    assert refused.status_code == 400 and refused.json() == {"detail": SURROGATE_REFUSAL}

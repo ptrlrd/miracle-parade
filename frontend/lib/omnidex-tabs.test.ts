@@ -54,6 +54,11 @@ describe("Omnidex tab mapping", () => {
     expect(omnidexTab(forage("Tree"))).toBe("wild");
   });
 
+  it("lists a crop with the crops when it is stored as a gathered item", () => {
+    const eggplant = { kind: "forage", catalogNo: 891, extra: [{ label: { eng: "Crop" }, value: { eng: "Eggplant" } }] } as unknown as OmnidexEntity;
+    expect(omnidexTab(eggplant)).toBe("crops");
+  });
+
   it("lists materials in their own tab", () => {
     expect(omnidexCategoryOf("materials")).toBe("plants");
     expect(listedIn("gallery", { kind: "forage", id: "forage.1", subCategory: "materials" } as never)).toBe(true);

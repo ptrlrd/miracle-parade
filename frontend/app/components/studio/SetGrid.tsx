@@ -46,18 +46,26 @@ function PortraitFallback({ set }: { set: CharacterSet }) {
   );
 }
 
+const PICTURE = "relative block aspect-[4/5] w-full overflow-hidden rounded-[0.875rem] border border-line bg-raise";
+
 export function SetPicture({ set, className }: { set: CharacterSet; className?: string }) {
+  const { person } = useStudio();
+  if (person) {
+    return (
+      <span className={cn(PICTURE, className)}>
+        <PortraitFallback set={set} />
+      </span>
+    );
+  }
+  return <SetPortrait set={set} className={className} />;
+}
+
+function SetPortrait({ set, className }: { set: CharacterSet; className?: string }) {
   const [spot, setSpot] = useState<HTMLSpanElement | null>(null);
   const seen = useInView(spot, "160px");
   const portrait = useSetPortrait(set.slug, seen);
   return (
-    <span
-      ref={setSpot}
-      className={cn(
-        "relative block aspect-[4/5] w-full overflow-hidden rounded-[0.875rem] border border-line bg-raise",
-        className,
-      )}
-    >
+    <span ref={setSpot} className={cn(PICTURE, className)}>
       {portrait.src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={portrait.src} alt="" width={360} height={450} className="size-full object-contain" />
@@ -71,33 +79,33 @@ export function SetPicture({ set, className }: { set: CharacterSet; className?: 
 }
 
 export function SetCard({ set, worn }: { set: CharacterSet; worn: boolean }) {
-  const { send, prefs, openDialog, announce } = useStudio();
-  const { t, setLabel } = useStudioNames();
+  const { toggle, pending, openDialog } = useStudio();
+  const { t, setLabel, setSize } = useStudioNames();
   const name = setLabel(set);
+  const waiting = worn && set.pieces.some((id) => pending.has(id));
   return (
     <li className="relative min-w-0">
       <button
         type="button"
+        data-card
         aria-pressed={worn}
-        onClick={() => {
-          send({ type: "wearSet", slug: set.slug, keepFeatures: prefs.setFeatures === "mine" });
-          announce(t("a11y.nowWearing", { name }));
-        }}
+        aria-busy={waiting || undefined}
+        onClick={() => toggle({ kind: "set", slug: set.slug })}
         className={cardButton(worn)}
       >
-        {worn && <WornMark />}
+        {worn && <WornMark pending={waiting} />}
         <SetPicture set={set} />
-        <span className="mt-1.5 line-clamp-2 px-0.5 font-display text-small leading-tight font-extrabold break-words">
+        <span className="mt-1 line-clamp-2 px-0.5 font-display text-fine leading-tight font-extrabold break-words">
           {name}
         </span>
-        <span className="mt-auto px-0.5 pt-0.5 text-micro text-muted">
-          {t("pieceCount", { count: set.pieces.length })}
-        </span>
+        <span className="mt-auto px-0.5 pt-0.5 text-micro text-muted">{setSize(set)}</span>
       </button>
-      <DetailsButton
-        label={t("details.openFor", { name })}
-        onClick={() => openDialog({ name: "set", slug: set.slug })}
-      />
+      {worn && (
+        <DetailsButton
+          label={t("details.openFor", { name })}
+          onClick={() => openDialog({ name: "set", slug: set.slug })}
+        />
+      )}
     </li>
   );
 }

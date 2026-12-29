@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
+import { isCrop } from "@/lib/crops";
 import { entityPath, sectionTitleKey, entitySegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { absoluteUrl, GAME_NAME, jsonLd, localePath } from "@/lib/seo";
@@ -94,7 +95,7 @@ async function Breadcrumbs({ entity }: { entity: Entity }) {
         ...(description ? { description } : {}),
         ...(image ? { image } : {}),
         url,
-        additionalType: t(`kinds.${entity.kind}`),
+        additionalType: t(`kinds.${isCrop(entity) ? "crop" : entity.kind}`),
         subjectOf: game,
       },
     },

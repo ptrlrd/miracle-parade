@@ -305,7 +305,7 @@ def _crop_prices(
 ) -> tuple[list[dict[str, Any]], int]:
     if not found:
         return [], 0
-    crops = market.market_data(session).crops
+    crops = market.public_market(session).crops
     by_name = {crop.name["chs"]: crop for crop in crops.values() if crop.name.get("chs")}
     tags = [tag for tag, _ in found if tag not in by_name]
     if tags:

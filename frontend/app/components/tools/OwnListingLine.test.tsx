@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { Locale } from "@/i18n/locales";
-import { messagesFor, ownMessages, hasOwnValue } from "@/i18n/messages";
+import { englishFallback, messagesFor, ownMessages, hasOwnValue, type Messages } from "@/i18n/messages";
+import eng from "@/messages/eng.json";
 import type { OwnMarketListing } from "@/lib/editor-api";
 import { TIMED_WORDS } from "@/lib/planet-scan";
 import { StarCodeRow, type PlanetOffer } from "./MarketParts";
@@ -38,8 +39,11 @@ const scanned = {
 } as unknown as OwnMarketListing;
 const typed = { ...scanned, source: "player", scan: null } as unknown as OwnMarketListing;
 
-async function render(locale: Locale, node: ReactNode): Promise<string> {
-  const [messages, own] = await Promise.all([messagesFor(locale), ownMessages(locale)]);
+const catalogOf = (locale: Locale) => Promise.all([messagesFor(locale), ownMessages(locale)]);
+const UNTRANSLATED: Awaited<ReturnType<typeof catalogOf>> = [englishFallback(eng) as Messages, {}];
+
+async function render(locale: Locale, node: ReactNode, catalog?: typeof UNTRANSLATED): Promise<string> {
+  const [messages, own] = catalog ?? (await catalogOf(locale));
   const translated = TIMED_WORDS.filter((word) => locale === "eng" || hasOwnValue(own, `marketBoard.${word}`));
   return renderToStaticMarkup(
     <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
@@ -48,15 +52,16 @@ async function render(locale: Locale, node: ReactNode): Promise<string> {
   ).replace(/<[^>]+>/g, "");
 }
 
-function line(locale: Locale, listing: OwnMarketListing): Promise<string> {
-  return render(locale, <OwnListingLine listing={listing} keep={null} now={NOW} onScanAgain={null} />);
+function line(locale: Locale, listing: OwnMarketListing, catalog?: typeof UNTRANSLATED): Promise<string> {
+  return render(locale, <OwnListingLine listing={listing} keep={null} now={NOW} onScanAgain={null} />, catalog);
 }
 
-function row(locale: Locale, listing: OwnMarketListing): Promise<string> {
+function row(locale: Locale, listing: OwnMarketListing, catalog?: typeof UNTRANSLATED): Promise<string> {
   const offer = { ...listing, listingId: "one", price: 20 } as unknown as PlanetOffer;
   return render(
     locale,
     <StarCodeRow offer={offer} price="20" now={NOW} mine={false} admin={false} onRemove={() => undefined} />,
+    catalog,
   );
 }
 
@@ -78,16 +83,23 @@ describe("the time on a scanned listing", () => {
 
 describe("a language without these sentences yet", () => {
   it("shows a scanned listing in one language", async () => {
-    for (const text of [await line("deu", scanned), await row("deu", scanned)]) {
+    for (const text of [await line("deu", scanned, UNTRANSLATED), await row("deu", scanned, UNTRANSLATED)]) {
       expect(text).toMatch(/Scanned 12 minutes ago · Prices until \d{1,2}:01\s[AP]M/);
       expect(text).not.toContain("vor 12 Minuten");
     }
   });
 
   it("shows only the age on what a player typed", async () => {
-    for (const text of [await line("deu", typed), await row("deu", typed)]) {
+    for (const text of [await line("deu", typed, UNTRANSLATED), await row("deu", typed, UNTRANSLATED)]) {
       expect(text).toContain("vor 12 Minuten");
       expect(text).not.toContain("Player reported");
+    }
+  });
+
+  it("says all of it in that language once it is translated", async () => {
+    for (const text of [await line("deu", scanned), await row("deu", scanned)]) {
+      expect(text).toContain("vor 12 Minuten");
+      expect(text).not.toMatch(/Scanned|ago|Prices/);
     }
   });
 

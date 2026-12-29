@@ -19,9 +19,18 @@ const world = vi.hoisted(() => ({
   listed: {} as Record<string, unknown[]>,
   source: null as string | null,
   locale: "eng",
+  untranslated: [] as string[],
   messages: null as unknown,
 }));
 
+vi.mock("@/i18n/messages", async (original) => {
+  const messages = await original<typeof import("@/i18n/messages")>();
+  return {
+    ...messages,
+    hasOwnValue: (...[tree, path]: Parameters<typeof messages.hasOwnValue>) =>
+      !world.untranslated.some((key) => path === key || path.startsWith(`${key}.`)) && messages.hasOwnValue(tree, path),
+  };
+});
 vi.mock("next-intl/server", async () => {
   const { messagesFor } = await import("@/i18n/messages");
   const messages = () => messagesFor(world.locale as never);
@@ -216,6 +225,7 @@ describe("sections of an entry page", () => {
     world.listed = {};
     world.source = null;
     world.locale = "eng";
+    world.untranslated = [];
     world.messages = eng;
   });
 
@@ -381,6 +391,7 @@ describe("sections of an entry page", () => {
 
     it("keeps the translated islet lead instead of a new English one", async () => {
       world.locale = "deu";
+      world.untranslated = ["detail.islet.in"];
       world.tables = { islets: { title: {}, sections: [{ id: "taffeh-t31", title: { eng: "Taffeh Zone T31" }, columns: [], rows: [{ islet: { eng: "Cactus Islet" } }] }] } };
       const islet = { id: "islet.1", slug: "cactus", kind: "islet", name: { eng: "Cactus Islet", deu: "Kaktusinsel" }, type: "ore", zone: { table: "islets", section: "taffeh-t31" }, unlock: { value: null }, creatures: [], specialties: [] };
       const all = elements(await EntityView({ entity: { description: {}, visibility: "public", extra: [], ...islet } as unknown as Entity }));

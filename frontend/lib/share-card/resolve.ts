@@ -88,7 +88,7 @@ function fromPage(words: CardWords, page: PageCard): CardModel | null {
   });
 }
 
-async function findEntity(segment: RouteSegment, slug: string): Promise<Entity | null> {
+export async function findEntity(segment: RouteSegment, slug: string): Promise<Entity | null> {
   for (const kind of SEGMENT_KINDS[segment]) {
     const found = await getEntity(kind, slug);
     if (found) return found as Entity;

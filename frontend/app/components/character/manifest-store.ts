@@ -40,6 +40,10 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
+export function reloadManifest(): void {
+  if (state.status !== "loading") void load();
+}
+
 export function settledManifest(): Promise<ManifestState> {
   if (state.status === "ready" || state.status === "missing") return Promise.resolve(state);
   if (state.status === "idle") void (MODELS_URL ? load() : set({ status: "missing" }));

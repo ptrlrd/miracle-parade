@@ -1,5 +1,7 @@
 import { ASSETS_URL } from "@/lib/site";
+import { WARDROBE, placePicture } from "@/lib/studio-backgrounds";
 import { CARD_HEIGHT, CARD_WIDTH, cardLayout, fitLines, type Rect } from "@/lib/share-card-layout";
+import type { ShownPicture } from "./stage-background";
 
 export interface CardPiece {
   name: string;
@@ -13,6 +15,7 @@ export interface CardInput {
   pieces: CardPiece[];
   wordmark: string;
   backdrop: HTMLElement | null;
+  picture: ShownPicture | null;
 }
 
 interface Palette {
@@ -28,6 +31,7 @@ interface Palette {
   inner: string;
   outer: string;
   floor: string;
+  flat: boolean;
   display: string;
   text: string;
 }
@@ -77,6 +81,7 @@ function readPalette(backdrop: HTMLElement | null): Palette {
     inner: read("--studio-inner", host),
     outer: read("--studio-outer", host),
     floor: read("--studio-floor", host),
+    flat: host.dataset.backdrop === WARDROBE,
     display: display || "sans-serif",
     text: getComputedStyle(document.body).fontFamily || "sans-serif",
   };
@@ -118,6 +123,13 @@ function leaf(context: CanvasRenderingContext2D, x: number, y: number, size: num
   context.fill();
 }
 
+function paintPicture(context: CanvasRenderingContext2D, { picture, image }: ShownPicture, stage: Rect): void {
+  const placed = placePicture(picture, { width: image.naturalWidth, height: image.naturalHeight }, stage);
+  for (const spot of placed.spots) {
+    context.drawImage(image, stage.x + spot.x, stage.y + spot.y, placed.width, placed.height);
+  }
+}
+
 async function draw(input: CardInput, palette: Palette, icons: (HTMLImageElement | null)[] | null) {
   const canvas = document.createElement("canvas");
   canvas.width = CARD_WIDTH;
@@ -142,14 +154,16 @@ async function draw(input: CardInput, palette: Palette, icons: (HTMLImageElement
   context.beginPath();
   context.roundRect(stage.x, stage.y, stage.width, stage.height, RADIUS);
   context.clip();
-  const glow = context.createRadialGradient(
-    stage.x + stage.width / 2,
-    stage.y + stage.height * 0.4,
-    0,
-    stage.x + stage.width / 2,
-    stage.y + stage.height * 0.4,
-    stage.height * 0.75,
-  );
+  const glow = palette.flat
+    ? context.createLinearGradient(0, stage.y + stage.height, 0, stage.y)
+    : context.createRadialGradient(
+        stage.x + stage.width / 2,
+        stage.y + stage.height * 0.4,
+        0,
+        stage.x + stage.width / 2,
+        stage.y + stage.height * 0.4,
+        stage.height * 0.75,
+      );
   glow.addColorStop(0, palette.inner);
   glow.addColorStop(1, palette.outer);
   context.fillStyle = glow;
@@ -166,6 +180,7 @@ async function draw(input: CardInput, palette: Palette, icons: (HTMLImageElement
     Math.PI * 2,
   );
   context.fill();
+  if (input.picture) paintPicture(context, input.picture, stage);
   if (input.snapshot) {
     const picture = await loadImage(input.snapshot, false);
     if (picture) {

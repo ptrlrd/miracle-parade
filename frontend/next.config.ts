@@ -12,10 +12,12 @@ const nextConfig: NextConfig = {
   async rewrites() {
     const models = { source: "/models/:path*", destination: `${assets}/models/:path*` };
     const icons = { source: "/card-icons/:file", destination: `${assets}/:file` };
-    if (!backend) return [models, icons];
+    const backgrounds = { source: "/studio-backgrounds/:path*", destination: `${assets}/studio/:path*` };
+    if (!backend) return [models, icons, backgrounds];
     return [
       models,
       icons,
+      backgrounds,
       { source: "/api/auth/:path*", destination: `${backend}/api/auth/:path*` },
       { source: "/api/me", destination: `${backend}/api/me` },
       { source: "/api/editor/:path*", destination: `${backend}/api/editor/:path*` },

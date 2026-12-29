@@ -7,6 +7,7 @@ import {
   type DataTable,
 } from "@/lib/data-tables";
 import { isDish as hasDishId } from "@/lib/entity-links";
+import { sellsForNeighbors, SHOP_TABLE } from "@/lib/shop-listing";
 import type { Entity } from "@/types/game-data";
 
 type Row = Record<string, DataCell>;
@@ -128,6 +129,25 @@ function dyePairs(entity: Entity, own: readonly DataMention[], tables: NamedTabl
   return rows.length > 0 ? [mentionOf(HAIR_DYE_TABLE, table, section, rows)] : [];
 }
 
+function neighborVersionRow(entity: Entity, row: Row): Row[] {
+  if (!Array.isArray(row.item) || row.item.length !== 1) return [];
+  const [item] = row.item;
+  const isNeighborVersion = Boolean(item.ref?.startsWith("forage.")) && plain(item.name.eng) === plain(entity.name.eng);
+  return isNeighborVersion ? [{ ...row, item: [{ ...item, ref: entity.id }] }] : [];
+}
+
+function neighborPrices(entity: Entity, own: readonly DataMention[], tables: NamedTables): DataMention[] {
+  if (entity.kind !== "clothing") return [];
+  const table = tables[SHOP_TABLE];
+  if (!table || own.some((mention) => mention.key === SHOP_TABLE && sellsForNeighbors(mention.section.id))) return [];
+  return table.sections
+    .filter((section) => sellsForNeighbors(section.id))
+    .flatMap((section) => {
+      const rows = section.rows.flatMap((row) => neighborVersionRow(entity, row));
+      return rows.length > 0 ? [mentionOf(SHOP_TABLE, table, section, rows)] : [];
+    });
+}
+
 export function nameMentions(entity: Entity, own: readonly DataMention[], tables: NamedTables): DataMention[] {
   const found: DataMention[] = [];
   for (const join of JOINS) {
@@ -143,7 +163,7 @@ export function nameMentions(entity: Entity, own: readonly DataMention[], tables
       found.push(mentionOf(join.table, table, hit.section, hit.rows));
     }
   }
-  return [...found, ...dyePairs(entity, own, tables)];
+  return [...found, ...dyePairs(entity, own, tables), ...neighborPrices(entity, own, tables)];
 }
 
 export function withNamedRows(own: readonly DataMention[], named: readonly DataMention[]): DataMention[] {
@@ -158,6 +178,7 @@ const KIND_TABLES: Readonly<Partial<Record<Entity["kind"], readonly string[]>>> 
   crop: ["crop-grades", "farming"],
   item: ["drops", "crop-grades", "shops", SEASON_TABLE],
   recipe: ["quests"],
+  clothing: [SHOP_TABLE],
   currency: [SEASON_TABLE],
 };
 

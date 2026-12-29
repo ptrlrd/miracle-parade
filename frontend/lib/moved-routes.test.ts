@@ -62,8 +62,8 @@ describe("moved addresses", () => {
     expect(currentPath("/tools/market-board")).toBe("/market");
     expect(currentPath("/blueprintsx")).toBe("/blueprintsx");
     expect(currentPath("/gallery/starlit-koi")).toBe("/gallery/starlit-koi");
-    expect(readCardPath(["eng", "blueprints", "abc.png"])).toEqual({ locale: "eng", href: "/minicorner/abc" });
-    expect(readCardPath(["jpn", "gallery", "starlit-koi.png"])).toEqual({ locale: "jpn", href: "/gallery/starlit-koi" });
+    expect(readCardPath(["eng", "blueprints", "abc.png"])).toMatchObject({ locale: "eng", href: "/minicorner/abc" });
+    expect(readCardPath(["jpn", "gallery", "starlit-koi.png"])).toMatchObject({ locale: "jpn", href: "/gallery/starlit-koi" });
   });
 
   it("only ever redirects to a page that exists", () => {

@@ -82,7 +82,7 @@ describe("filtering the pose index for a character", () => {
     expect(menuGroups(filtered).map((group) => group.group).sort()).toEqual(["dance", "greet"]);
   });
 
-  it("removes the idle entry even when it is named as allowed", () => {
+  it("removes the idle for a still picture even when it is named as allowed", () => {
     const filtered = filterIndex(INDEX, ["idle", "hold", "wave"]);
     expect(filtered.idle).toBeNull();
     expect(filtered.handheldIdle).toEqual({ default: null, pieces: {} });
@@ -93,6 +93,28 @@ describe("filtering the pose index for a character", () => {
     const filtered = filterIndex(INDEX, []);
     expect(filtered.actions).toEqual([]);
     expect(filtered.groups).toEqual([]);
+  });
+
+  it("keeps the idle in the studio for a Neighbor whose poses list it", () => {
+    const filtered = filterIndex(INDEX, ["idle", "hold", "wave", "bow"], { keepIdle: true });
+    expect(filtered.idle).toBe("idle");
+    expect(filtered.handheldIdle).toEqual({ default: null, pieces: {} });
+    expect(resolveAction(filtered, [], null).clip?.id).toBe("idle");
+    expect(menuGroups(filtered)[0].actions.map((entry) => entry.id)).toEqual(["idle"]);
+    expect(isMenuAction(filtered, "idle")).toBe(false);
+  });
+
+  it("leaves a Neighbor still when the poses do not list the idle", () => {
+    const filtered = filterIndex(INDEX, ["wave", "bow"], { keepIdle: true });
+    expect(filtered.idle).toBeNull();
+    expect(resolveAction(filtered, [], null).clip).toBeNull();
+    expect(resolveAction(filtered, [], "bow").rest).toBeNull();
+  });
+
+  it("goes back to the idle after a pose that ends", () => {
+    const filtered = filterIndex(INDEX, ["idle", "wave", "bow"], { keepIdle: true });
+    expect(resolveAction(filtered, [], "bow").rest?.id).toBe("idle");
+    expect(resolveAction(filtered, [], "wave").rest).toBeNull();
   });
 
   it("does not change the index it was given", () => {

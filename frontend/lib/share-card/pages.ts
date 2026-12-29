@@ -50,6 +50,11 @@ const SITE_PAGES: Record<string, PageCard> = {
   "/developers/icons": { title: "iconIndex.pageTitle", summary: "iconIndex.lead", eyebrow: "shareCard.wiki", tone: "tools", art: "code" },
   "/images": { title: "images.title", summary: "images.lead", eyebrow: "shareCard.wiki", tone: "guides", art: "museum" },
   "/wiki": { title: "nav.wiki", summary: "wiki.lead", eyebrow: "shareCard.wiki", tone: "guides", art: "book" },
+  "/minicorner/outfits": { title: "outfitPosts.title", summary: "outfitPosts.lead", eyebrow: "shareCard.tool", tone: "tools", art: "mannequin" },
+  "/recipes/by-chef-level": { title: "chefLevels.title", summary: "chefLevels.lead", eyebrow: "shareCard.wiki", tone: "recipes", art: "pot" },
+  "/gallery/trivia": { title: "galleryRules.trivia.title", summary: "galleryRules.trivia.lead", eyebrow: "shareCard.wiki", tone: "gallery", art: "fish" },
+  "/memos": { title: "memosPage.title", summary: "memosPage.lead", eyebrow: "shareCard.wiki", tone: "guides", art: "book" },
+  "/beat-boogie": { title: "beatBoogie.title", summary: "beatBoogie.metaDescription", eyebrow: "shareCard.wiki", tone: "guides", art: "trophy" },
   "/privacy": { title: "privacy.title", summary: "privacy.lead", eyebrow: "shareCard.wiki", tone: "home", art: "planet" },
 };
 
