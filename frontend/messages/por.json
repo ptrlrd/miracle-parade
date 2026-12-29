@@ -5681,10 +5681,10 @@
     "sections": "Grupos",
     "tiers": "Níveis",
     "tierLine": "Nível {tier}: {count} para {points} pontos",
+    "pointsTotal": "{points} pontos",
     "unavailable": "A lista de conquistas não está disponível agora. Tente de novo daqui a pouco.",
     "titlesTitle": "Títulos",
     "titlesLead": "Títulos de jogador e como o jogo indica a forma de conquistar cada um. Alguns títulos também são recompensas em outras páginas, como a Árvore Luca.",
-    "titlesSummary": "Mostrar todos os {count} títulos",
     "totalPoints": "Total de pontos"
   },
   "starsea": {

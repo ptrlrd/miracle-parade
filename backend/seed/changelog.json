@@ -6,6 +6,13 @@
       {
         "date": "2026-12-29",
         "title": {
+          "eng": "Achievements are easier to scan: each one is a short row with its goal, steps and points, and all 113 titles are listed by how you earn them"
+        },
+        "href": "/achievements"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
           "eng": "Item pages now open with what the item does and how to get it, skins say where they come from, and dyeable furniture says where to buy Color Cans"
         },
         "href": "/items/shovel"

@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/locales";
 import type { DataCell, DataSection } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { tableHref } from "@/lib/table-href";
+import { slugify } from "@/lib/vignettes";
 import type { Localized } from "@/types/game-data";
 
 export const ACHIEVEMENTS_TABLE = "achievements";
@@ -15,6 +16,7 @@ export interface AchievementTier {
 
 export interface Achievement {
   key: string;
+  english: string;
   name: string;
   goal: string;
   goalEnglish: string;
@@ -26,7 +28,7 @@ function isLocalized(cell: DataCell | undefined): cell is Localized {
   return typeof cell === "object" && cell !== null && !Array.isArray(cell);
 }
 
-export function groupAchievements(section: DataSection, locale: Locale): Achievement[] {
+export function groupAchievements(section: Pick<DataSection, "rows">, locale: Locale): Achievement[] {
   const found = new Map<string, Achievement>();
   for (const row of section.rows) {
     if (!isLocalized(row.name) || !isLocalized(row.goal)) continue;
@@ -35,6 +37,7 @@ export function groupAchievements(section: DataSection, locale: Locale): Achieve
     const key = `${english}|${goalEnglish}`;
     const entry = found.get(key) ?? {
       key,
+      english,
       name: localize(row.name, locale),
       goal: localize(row.goal, locale),
       goalEnglish,
@@ -54,6 +57,10 @@ export function groupAchievements(section: DataSection, locale: Locale): Achieve
     ...entry,
     tiers: [...entry.tiers].sort((a, b) => a.tier - b.tier),
   }));
+}
+
+export function achievementAnchor(english: string): string {
+  return slugify(english);
 }
 
 const NAMED_GOALS: readonly RegExp[] = [

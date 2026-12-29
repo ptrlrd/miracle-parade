@@ -5681,10 +5681,10 @@
     "sections": "Kelompok",
     "tiers": "Tingkat",
     "tierLine": "Tingkat {tier}: {count} untuk {points} poin",
+    "pointsTotal": "{points} poin",
     "unavailable": "Daftar pencapaian tidak tersedia sekarang. Coba lagi sebentar lagi.",
     "titlesTitle": "Gelar",
     "titlesLead": "Gelar pemain dan cara game menyebut setiap gelar didapat. Beberapa gelar juga merupakan hadiah di halaman lain, seperti Luca Arbor.",
-    "titlesSummary": "Tampilkan semua {count} gelar",
     "totalPoints": "Total poin"
   },
   "starsea": {

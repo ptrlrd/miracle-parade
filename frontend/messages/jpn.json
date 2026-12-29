@@ -5764,10 +5764,10 @@
     "sections": "グループ",
     "tiers": "ランク",
     "tierLine": "ランク{tier}：{count}で{points}ポイント",
+    "pointsTotal": "{points}ポイント",
     "unavailable": "実績の一覧は今は表示できません。少し時間をおいてからもう一度お試しください。",
     "titlesTitle": "称号",
     "titlesLead": "プレイヤーの称号と、ゲームがそれぞれどう入手すると説明しているかを載せています。一部の称号は、ルカの樹など別のページでの報酬にもなっています。",
-    "titlesSummary": "{count}件の称号をすべて表示",
     "totalPoints": "合計ポイント"
   },
   "starsea": {

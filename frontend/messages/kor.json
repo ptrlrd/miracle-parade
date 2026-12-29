@@ -5681,10 +5681,10 @@
     "sections": "묶음",
     "tiers": "단계",
     "tierLine": "{tier}단계: {points}포인트에 {count}",
+    "pointsTotal": "{points}포인트",
     "unavailable": "업적 목록을 지금은 불러올 수 없습니다. 잠시 뒤에 다시 시도하세요.",
     "titlesTitle": "칭호",
     "titlesLead": "플레이어 칭호와 게임이 각 칭호를 얻는 방법을 설명합니다. 일부 칭호는 루카 나무 같은 다른 페이지의 보상이기도 합니다.",
-    "titlesSummary": "칭호 {count}개 모두 보기",
     "totalPoints": "총 포인트"
   },
   "starsea": {
