@@ -82,7 +82,7 @@ async function BrowseContent({ segment, showcase, jump, below, showcaseOnly = fa
   };
   const Directory = mode ? BrowseModeDirectory : BrowseDirectory;
   return (
-    <PageMessages names={["browse", "recipeFinder", "cookList", ...(segment === "islets" ? ["isletChests"] : [])]}>
+    <PageMessages names={["browse", "recipeFinder", "cookList", "isletChests"]}>
       {!heading && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listed) }} />}
       <Directory
         {...(mode ? { mode } : {})}
