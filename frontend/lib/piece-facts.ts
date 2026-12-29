@@ -12,6 +12,7 @@ import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { shortKey } from "@/lib/profit";
 import { countedIn, listingsFromTable } from "@/lib/shop-listing";
+import { sameSitePath } from "@/lib/visible-path";
 import type { Entity, EntityKind, ExtraDetail, Recipe, Shop, SourceLine } from "@/types/game-data";
 
 const CARD_ROW = "Obtained from";
@@ -171,6 +172,13 @@ export function buildPieceFacts(input: PieceFactsInput): PieceFacts {
   };
 }
 
+function withOwnLink<T extends { href?: string }>(entry: T): T {
+  if (entry.href === undefined || (typeof entry.href === "string" && sameSitePath(entry.href))) return entry;
+  const plain = { ...entry };
+  delete plain.href;
+  return plain;
+}
+
 export function validPieceFacts(data: unknown): PieceFacts | null {
   const { pieces, materials } = (data ?? {}) as Partial<PieceFacts>;
   if (!pieces || typeof pieces !== "object" || Array.isArray(pieces) || !Array.isArray(materials)) return null;
@@ -183,7 +191,16 @@ export function validPieceFacts(data: unknown): PieceFacts | null {
         (fact.shops === undefined || Array.isArray(fact.shops)) &&
         (fact.other === undefined || Array.isArray(fact.other)),
     );
-  return sound ? { pieces, materials } : null;
+  if (!sound) return null;
+  return {
+    pieces: Object.fromEntries(
+      Object.entries(pieces).map(([id, fact]) => [
+        id,
+        fact.shops ? { ...fact, shops: fact.shops.map(withOwnLink) } : fact,
+      ]),
+    ),
+    materials: materials.map(withOwnLink),
+  };
 }
 
 export type Way = "craft" | "buy" | "other" | "none";

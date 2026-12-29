@@ -194,6 +194,17 @@ describe("what is known about each piece", () => {
     expect(french.materials.map((material) => material.name)).toEqual(["Bois cassé", "Stone"]);
   });
 
+  it("keeps the facts but drops links that leave the site", () => {
+    const offer = { shop: "Mart", price: 5, currency: "Dough" };
+    const bolt = { key: "item.1", name: "Bolt" };
+    for (const href of ["//elsewhere.test", "https://elsewhere.test", "javascript:alert(1)", "/\\elsewhere.test", 7]) {
+      expect(validPieceFacts({ pieces: { a: { shops: [{ ...offer, href }] } }, materials: [{ ...bolt, href }] })).toEqual({
+        pieces: { a: { shops: [offer] } },
+        materials: [bolt],
+      });
+    }
+  });
+
   it("survives the trip through JSON and refuses anything else", () => {
     expect(validPieceFacts(JSON.parse(JSON.stringify(facts)))).toEqual(facts);
     for (const bad of [null, [], {}, { pieces: [], materials: [] }, { pieces: {}, materials: [{}] }, { pieces: { a: null }, materials: [] }]) {

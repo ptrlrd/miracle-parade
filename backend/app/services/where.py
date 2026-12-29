@@ -40,8 +40,7 @@ class Entry:
 
 @dataclass(frozen=True)
 class Place:
-    islet: Entry | None
-    name: dict[str, str]
+    islet: Entry
     zone: str
     zone_title: dict[str, str]
     unlock: dict[str, str] | None
@@ -163,11 +162,11 @@ def _add_places(index: Index, tables: dict[str, dict[str, Any]]) -> None:
             continue
         for row in _rows(section):
             order += 1
-            name = _text(row.get("islet"))
-            islet = islets.get(_plain_name(name))
+            islet = islets.get(_plain_name(_text(row.get("islet"))))
+            if islet is None:
+                continue
             place = Place(
                 islet,
-                islet.name if islet else name,
                 str(zone),
                 _text(section.get("title")),
                 _text(row.get("unlock")) or None,
@@ -225,16 +224,14 @@ def index(session: Session) -> Index:
 
 
 def _map_path(place: Place, item: str) -> str:
-    asked = {"zone": place.zone}
-    if place.islet:
-        asked["islet"] = place.islet.slug
-    return f"{MAP_PATH}?{urlencode({**asked, 'item': item})}"
+    asked = {"zone": place.zone, "islet": place.islet.slug, "item": item}
+    return f"{MAP_PATH}?{urlencode(asked)}"
 
 
 def _place_payload(place: Place, item: str) -> dict[str, Any]:
     return {
-        "ref": place.islet.ref if place.islet else None,
-        "name": place.name,
+        "ref": place.islet.ref,
+        "name": place.islet.name,
         "zone": {"id": place.zone, "title": place.zone_title},
         "unlock": place.unlock,
         "mapPath": _map_path(place, item),
