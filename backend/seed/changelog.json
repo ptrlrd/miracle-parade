@@ -6,6 +6,27 @@
       {
         "date": "2026-12-28",
         "title": {
+          "eng": "The home page links the tools you'll come back to and counts the days left in the season, tracker links say where your progress is kept, and the Market tells you how to get a Discord message about a price or item you want"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Redeem codes show when they end in your own time, and codes in their last three days say Ends soon"
+        },
+        "href": "/redeemable-codes"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Islet pages list what the Surprise Chests in their zone can drop"
+        },
+        "href": "/islets/snowmine-islet"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
           "eng": "An open crop or item on the Market keeps your place while new scans come in, and a list that is slow to load gets a second try by itself"
         },
         "href": "/market"

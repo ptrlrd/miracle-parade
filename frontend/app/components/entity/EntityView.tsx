@@ -179,6 +179,8 @@ import { fromSameSource, furnitureSketches, setCost, similarFurniture, type Furn
 import { dyeAreas, dyeParts, hasDyeCode } from "@/lib/dye-colors";
 import { dishTags, giftMatches, giftTags } from "@/lib/gift-match";
 import { habits } from "@/lib/routine-now";
+import { CHEST_REWARD_KINDS, chestRewards } from "@/lib/chest-rewards";
+import { cropHarvest } from "@/lib/crop-harvest";
 import { seasonEndingNow, seasonRunsNow } from "@/lib/season-now";
 import { fittingVignettes } from "@/lib/vignette-fit";
 import { VIGNETTES_TABLE } from "@/lib/vignettes";
@@ -859,6 +861,17 @@ export async function EntityView({ entity }: { entity: Entity }) {
         </>
       ),
     };
+  };
+  const harvestFacts = async (ownDays?: Field<number>): Promise<Fact[]> => {
+    const crop = extraByLabel.get(CROP_NAME_ROW)?.value.eng;
+    const { days, harvests } = cropHarvest(crop ? await getDataTable(CROP_GRADES_TABLE).catch(() => null) : null, crop);
+    const grown = ownDays?.value ?? days;
+    return [
+      ...(grown === null
+        ? []
+        : [{ label: s.growthTime, icon: "hourglass" as const, value: `${format.number(grown)} ${grown === 1 ? s.day : s.days}` }]),
+      ...(harvests === null ? [] : [{ label: s.harvests, icon: "sprout" as const, value: format.number(harvests) }]),
+    ];
   };
   const dishesSection = async (dishes: readonly Recipe[]): Promise<Section[]> => {
     if (dishes.length === 0) return [];
@@ -1625,18 +1638,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
       }
       const onIsletsToo = isletZones.length > 0 ? zonesBlock([], entity.slug) : null;
       mergedIslets = onIsletsToo !== null;
-      const growth = (
-        <Value field={entity.growthDays}>
-          {(value) => `${value} ${value === 1 ? s.day : s.days}`}
-        </Value>
-      );
+      const harvest = await harvestFacts(entity.growthDays);
       leadBlock = (
         <FactStrip
           facts={leadFacts([
             ...(sownFrom ? [{ label: s.where, icon: "pin" as const, value: sownFrom.node }] : []),
             ...(onIsletsToo ? [{ label: t("where.foundOn"), icon: "pin" as const, value: onIsletsToo.fact }] : []),
             { label: s.growIn, icon: "sprout" as const, value: <SeasonWords seasons={entity.seasons} /> },
-            ...known(entity.growthDays, { label: s.growthTime, icon: "hourglass" as const, value: growth }),
+            ...harvest,
             ...sellRow(entity.sellPrice),
           ])}
         />
@@ -1654,7 +1663,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           title: s.growing,
           rows: [
             { label: s.growIn, value: <SeasonWords seasons={entity.seasons} /> },
-            ...known(entity.growthDays, { label: s.growthTime, value: growth }),
+            ...harvest,
             ...known(entity.regrows, { label: s.regrows, value: <Value field={entity.regrows} /> }),
             ...added,
           ],
@@ -1667,6 +1676,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           .filter((row) => !(sownFrom?.hasOffer && row.eng === SEED_PRICE_ROW))
           .sort((a, b) => GROW_ROWS.indexOf(a.eng!) - GROW_ROWS.indexOf(b.eng!)),
         ...(sownFrom?.hasOffer ? [] : known(entity.seedPrice, { label: s.seedPrice, value: <Price field={entity.seedPrice} /> })),
+        ...harvest,
         ...known(entity.regrows, { label: s.regrows, value: <Value field={entity.regrows} /> }),
       ];
       for (const row of [...GROW_ROWS, CROP_NAME_ROW]) hiddenRows.add(row);
@@ -1817,6 +1827,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                       </span>,
                     )
                   : null;
+      const harvest = await harvestFacts();
       const seasonFact: Fact[] = wardrobePiece
         ? []
         : [{ label: s.season, icon: "leaf", value: <SeasonWords seasons={entity.seasons} /> }];
@@ -1844,6 +1855,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
             ...(placeless && !howToGet && (entity.seasons?.length ?? 0) % SEASONS.length === 0
               ? [...sellRow(entity.sellPrice), ...seasonFact]
               : [...seasonFact, ...sellRow(entity.sellPrice)]),
+            ...harvest,
           ])}
         />
       );
@@ -1864,6 +1876,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
               ? [{ label: s.where, value: <EntityLinks entities={planetoids} /> }]
               : []),
             ...(wardrobePiece ? [] : [{ label: s.season, value: <SeasonWords seasons={entity.seasons} /> }]),
+            ...harvest,
             ...added.map((row) =>
               row.eng === FORAGE_TYPE_ROW
                 ? { ...row, label: s.forageKind }
@@ -2864,6 +2877,26 @@ export async function EntityView({ entity }: { entity: Entity }) {
             jump: t("detail.islet.makeJump"),
             tone: "recipes",
             body: <WhatToMake rows={makes} voice={say("detail.makeGives")} />,
+          });
+        }
+      }
+      if (entity.type !== "encounter" && entity.zone) {
+        const listed = await Promise.all(CHEST_REWARD_KINDS.map((kind) => listEntities(kind).catch(() => [])));
+        const rewards = chestRewards(listed.flat(), entity.zone.section);
+        if (rewards.length > 0) {
+          const chest = say("detail.islet.chests", "detail.islet.chestsChance");
+          sections.push({
+            id: "chests",
+            title: chest.t("detail.islet.chests"),
+            tone: "gallery",
+            body: (
+              <>
+                <Para>
+                  <Spoken locale={chest.locale}>{chest.t("detail.islet.chestsChance")}</Spoken>
+                </Para>
+                <RelRow entities={rewards} />
+              </>
+            ),
           });
         }
       }

@@ -974,6 +974,18 @@
     }
   },
   "home": {
+    "todo": {
+      "title": "Things to do",
+      "lines": {
+        "blueprints": "Blueprint codes to copy, with pictures",
+        "studio": "Try on any outfit in 3D",
+        "planner": "Try furniture layouts on your floor plan",
+        "friends": "Find players to add on your server",
+        "questions": "Ask other players, or answer their questions",
+        "catchRecords": "See the biggest catches and add yours",
+        "discord": "Mobai answers wiki questions in your server"
+      }
+    },
     "heroLead": "The community wiki and database for Petit Planet. Neighbors, creatures, furniture, recipes and every planetoid in the Starsea.",
     "todayTitle": "Today on your planet",
     "todayLead": "Pick your planet's season, weather and time to see what is out. Your choices stay on this device.",
@@ -1314,6 +1326,7 @@
     "sellPrice": "Sell price",
     "seedPrice": "Seed price",
     "growthTime": "Growth time",
+    "harvests": "Harvests",
     "regrows": "Regrows",
     "set": "Set",
     "size": "Size",
@@ -1744,6 +1757,8 @@
       "meet": "Meet {name}",
       "make": "What to make with what you find",
       "makeJump": "What to make",
+      "chests": "From chests here",
+      "chestsChance": "Each of these is a chance drop from the Surprise Chests in this zone.",
       "encounterIn": "Meet <neighbor></neighbor> on <b>{name}</b>, an encounter islet in <zone></zone>."
     },
     "makeGives": "{source} gives <material></material>",
@@ -2539,6 +2554,7 @@
     "taskListsJump": "Jump to a task list"
   },
   "toolsPage": {
+    "callsKept": "Keeps your counts in this browser. No sign-in needed.",
     "title": "Tools",
     "lead": "Everything you can use on top of the wiki: a daily checklist, planners for your house, outfits and voyages, calculators, quick lookups and boards for meeting other players.",
     "main": "Start here",
@@ -2992,6 +3008,9 @@
   "server": {
     "label": "Server",
     "timeNow": "It's {time} on the {server} server",
+    "seasonEnds": "{season} ends {date}.",
+    "seasonDaysLeft": "{days, plural, =0 {{season} ends today, {date}.} one {{season} ends {date}. # day left.} other {{season} ends {date}. # days left.}}",
+    "seasonEnded": "{season} ended {date}.",
     "names": {
       "america": "America",
       "europe": "Europe",
@@ -3971,6 +3990,7 @@
     "about": "How it works",
     "lead": "See which planets pay the most for crops at the Greenmarket right now and what their Glenn's Goods is selling today, then visit with the Star Code. Listing your own planet takes a minute and needs no account.",
     "visitHint": "Enter a Star Code in the game to visit that planet. Selling and buying on other planets have daily limits.",
+    "mobaiAlert": "<link>Mobai</link> can message you when a planet posts a crop price or shop item you want: type <command>/market alert add</command> in Discord.",
     "viewLegend": "Shop",
     "views": {
       "crops": "Greenmarket",
@@ -5080,6 +5100,7 @@
     "reportFailed": "Couldn't send. Try again.",
     "noEnd": "No end date given",
     "untilDate": "Until {date}",
+    "endsSoon": "Ends soon",
     "reportAsk": "Didn't work for you?",
     "reportYes": "Yes, report it",
     "reportNo": "Cancel"
@@ -5157,6 +5178,7 @@
   },
   "memosPage": {
     "metaTitle": "Memos: Every Quest by Story and Neighbor",
+    "keepsProgress": "The Memos page keeps the ones you tick in this browser. No sign-in needed.",
     "title": "Memos",
     "lead": "Quests in Petit Planet are called Memos. Some follow the planet's own story and some belong to a Neighbor, and each one asks you to do something before the next opens. These are the Memo titles with the requirement the game notes, in the game's own order.",
     "intro": "{count} planet story Memos in game order. Tap the double check where you're up to.",

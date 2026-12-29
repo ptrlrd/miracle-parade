@@ -498,7 +498,6 @@
   --text-hero--line-height: 1.02;
 
   --spacing-gutter: clamp(1.125rem, 4vw, 2.75rem);
-  --spacing-block: 1.5rem;
   --spacing-header: 3.5rem;
   --spacing-tabbar: 3.75rem;
 }
