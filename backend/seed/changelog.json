@@ -6,6 +6,27 @@
       {
         "date": "2026-12-28",
         "title": {
+          "eng": "The home page links the tools you'll come back to and counts the days left in the season, tracker links say where your progress is kept, and the Market tells you how to get a Discord message about a price or item you want"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Redeem codes show when they end in your own time, and codes in their last three days say Ends soon"
+        },
+        "href": "/redeemable-codes"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
+          "eng": "Islet pages list what the Surprise Chests in their zone can drop"
+        },
+        "href": "/islets/snowmine-islet"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
           "eng": "The Market shows thousands of planets our partner Glenn's Goods has scanned: who pays the most for each crop, and who sells each shop item and for how much"
         },
         "href": "/market"
