@@ -1623,6 +1623,8 @@
     },
     "onThisPage": "On this page",
     "dyeCost": "Dye cost",
+    "dyeHow": "How to dye it",
+    "dyeSteps": "Open the DIY Bench, pick Dye, then choose an area and a color.",
     "dyeColorOf": "Color {n} of {count}",
     "dyeColor": "Color {n}",
     "dyeColorPlain": "Dye color",
