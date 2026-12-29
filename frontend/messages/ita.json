@@ -4228,7 +4228,6 @@
       "newschannel": "Per lo staff del server: scegli il canale in cui le notizie ufficiali vengono pubblicate automaticamente appena escono.",
       "marketBrowse": "I prezzi di oggi del Mercato giornaliero e l'assortimento del Negozio di Glenn, per server o per oggetto, con i Codici stellari.",
       "marketList": "Inserisci il tuo pianeta da Discord: il tuo Codice stellare e i tre prezzi delle colture di questa settimana. Poi dei pulsanti permettono di aggiornare i prezzi, aggiungere o togliere articoli del negozio, o ritirare l'annuncio. Con l'opzione item, i nomi del Negozio di Glenn compaiono mentre scrivi.",
-      "marketAlert": "Un messaggio privato quando un pianeta inserisce un oggetto che cerchi, o una coltura al tuo prezzo o superiore. Aggiungi, consulta e rimuovi fino a 10 avvisi.",
       "marketCrops": "Le colture richieste dal Mercato giornaliero nel periodo attuale.",
       "currency": "Una valuta e a cosa serve.",
       "help": "Cosa sa fare Mobai, più un modulo per chiedere aiuto o segnalare un problema, inviato al team del sito."
