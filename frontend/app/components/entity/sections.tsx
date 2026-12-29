@@ -27,6 +27,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { isCut } from "@/lib/cutoff";
 import { typeWithClass } from "@/lib/creature-class";
+import { isCrop } from "@/lib/crops";
 import { omnidexTab } from "@/lib/omnidex-tabs";
 import { entityHref, KIND_SEGMENT, sectionTitleKey, entitySegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -51,6 +52,7 @@ export function useTypeLabel(entity: Entity): string {
   const t = useTranslations();
   if (entity.kind === "critter") return t(`critterCategory.${entity.category}`);
   if (entity.kind === "neighbor" && entity.role === "npc") return t("detail.npc");
+  if (isCrop(entity)) return t("kinds.crop");
   return t(`kinds.${entity.kind}`);
 }
 

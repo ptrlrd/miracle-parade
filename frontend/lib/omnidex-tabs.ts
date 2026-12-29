@@ -1,3 +1,4 @@
+import { isCrop } from "@/lib/crops";
 import { localize } from "@/lib/localize";
 import { FORAGE_SUB_CATEGORIES, type ForageSubCategory, type OmnidexEntity } from "@/types/game-data";
 
@@ -70,6 +71,7 @@ export function omnidexTab(e: OmnidexEntity): OmnidexTab {
     case "forage": {
       const sub = forageSubCategory(e);
       if (sub) return FORAGE_TABS[sub];
+      if (isCrop(e)) return "crops";
       const type = typeText(e);
       if (FLOWER_TYPES.has(type)) return "flowers";
       if (WILD_TYPES.has(type)) return "wild";

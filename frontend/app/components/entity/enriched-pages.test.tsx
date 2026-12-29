@@ -105,7 +105,7 @@ async function view(entity: object) {
   const lead = all.find((node) => kindOf(node) === "Para");
   const strip = (all.find((node) => kindOf(node) === "FactStrip")?.props.facts ?? []) as unknown as Fact[];
   const box = all.find((node) => kindOf(node) === "Infobox");
-  const groups = (box?.props.groups ?? []) as unknown as { rows: { label: string }[] }[];
+  const groups = (box?.props.groups ?? []) as unknown as { rows: { label: string; value: ReactNode }[] }[];
   const sections = all.filter((node) => node.type === "section");
   const allMarkup = html(all.filter((node) => node.type === "section" || node.type === "p").map((node, at) => <div key={at}>{node.props.children}</div>));
   const markup = (id: string) => {
@@ -118,6 +118,7 @@ async function view(entity: object) {
     strip: strip.map((fact) => `${fact.label}: ${plain(html(fact.value))}`),
     stripMarkup: strip.map((fact) => html(fact.value)).join(""),
     details: groups.flatMap((group) => group.rows.map((row) => row.label)),
+    type: plain(html(groups.flatMap((group) => group.rows).find((row) => row.label === "Type")?.value)),
     allMarkup,
     all: plain(allMarkup),
     ids: sections.map((node) => node.props.id as string),
@@ -640,6 +641,36 @@ describe("where a gathered thing comes from, at the top", () => {
     expect(page.details).not.toContain("How to grow");
     const stunted = { ...found("Stunted Carrot", rows("Stunted")), kind: "crop", growthDays: nothing, regrows: nothing, seedPrice: nothing };
     expect((await view(stunted)).lead).toBe("Stunted Carrot is the Stunted grade of Carrot. Comes from poor care.");
+  });
+
+  it("treats a crop stored as a gathered item like any other crop", async () => {
+    const seeds = make("item", "1", "Eggplant Seeds", { category: "seed" });
+    const facts = [
+      row("Crop", "Eggplant"),
+      row("Grade", "Regular"),
+      row("Grown from", "Eggplant Seeds"),
+      row("Seed price", "2 Dough"),
+      row("Growth", "Eggplant Seeds → Eggplant Seedling → Eggplant Plant"),
+      row("Regrows after harvest", "Yes"),
+    ];
+    const offer = { item: [{ name: { eng: "Eggplant Seeds" } }], price: 2, currency: { eng: "Dough" }, level: 1, limit: 20 };
+    world.tables = {
+      shops: table([
+        { id: "glenn-crop-seeds-daily", title: { eng: "Glenn's Goods: Crop seeds (daily picks)" }, rows: [offer] },
+        { id: "glenn-crop-seeds", title: { eng: "Glenn's Goods: Crop seeds" }, rows: [offer] },
+      ]),
+    };
+    world.entities = [seeds];
+    const page = await view(found("Eggplant", facts));
+    expect(page.type).toBe("Crop");
+    expect(page.body("grow")).toBe("Growth Eggplant Seeds → Eggplant Seedling → Eggplant Plant Regrows after harvest Yes");
+    expect(page.details).not.toEqual(expect.arrayContaining(["Growth"]));
+    expect(page.details).not.toEqual(expect.arrayContaining(["Crop"]));
+    expect(page.strip[0].match(/Glenn's Goods/g)).toHaveLength(1);
+
+    const tree = await view(found("Apple Tree", [row("Type", "Tree"), row("Grown from", "Apple Tree Seed"), row("Growth", "Seed → Apple Tree")]));
+    expect(tree.type).toBe("Forage");
+    expect(tree.ids).not.toContain("grow");
   });
 
   it("says how long a crop takes and how often it can be harvested, once that is known", async () => {

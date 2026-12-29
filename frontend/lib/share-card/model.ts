@@ -1,5 +1,6 @@
 import type { DrawnName } from "@/app/components/icons/drawn";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { isCrop } from "@/lib/crops";
 import { localize } from "@/lib/localize";
 import type { ShopListing } from "@/lib/shop-listing";
 import { fullIcon } from "@/lib/site";
@@ -432,7 +433,7 @@ function eyebrowFor(entity: Entity, ctx: CardContext): string {
       return type ? shorten(type.split("·")[0], 28) : t("kinds.recipe");
     }
     default:
-      return t(`kinds.${entity.kind}`);
+      return t(`kinds.${isCrop(entity) ? "crop" : entity.kind}`);
   }
 }
 
