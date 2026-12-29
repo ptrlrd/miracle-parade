@@ -2610,7 +2610,6 @@
       "placeholder": "Busca por nombre o ID",
       "results": "{count, plural, =0 {No hay coincidencias} one {# coincidencia} other {# coincidencias}}",
       "clear": "Borrar búsqueda",
-      "emptyHint": "Prueba con un nombre más corto, otra forma de escribirlo o el número de la página de la wiki de una prenda.",
       "sets": "Conjuntos de ropa"
     },
     "sort": {
@@ -2618,10 +2617,6 @@
       "game": "Orden del juego",
       "name": "Nombre A–Z",
       "worn": "Puestas primero"
-    },
-    "count": {
-      "sets": "{count, plural, one {# conjunto} other {# conjuntos}}",
-      "items": "{count, plural, one {# objeto} other {# objetos}}"
     },
     "showMore": "Mostrar {count} más",
     "pieceCount": "{count, plural, one {# prenda} other {# prendas}}",
@@ -2631,23 +2626,18 @@
       "open": "Detalles",
       "openFor": "Detalles de {name}",
       "title": "Detalles",
-      "tryOn": "Probártelo",
-      "wearing": "Lo llevas puesto",
-      "wiki": "Página de la wiki: dónde conseguirlo y su precio",
       "setPage": "Abrir la página del conjunto en la wiki",
       "idLine": "{slot} · {id}",
       "replaces": "Sustituye: {slots}",
       "showOff": "Presumir",
       "pieces": "Prendas de este conjunto",
-      "close": "Cerrar",
-      "idShort": "ID {id}"
+      "close": "Cerrar"
     },
     "toolbar": {
       "label": "Herramientas de estilo",
       "random": "Conjunto al azar",
       "undo": "Deshacer",
       "redo": "Rehacer",
-      "reset": "Restablecer atuendo",
       "scan": "Escanear una captura",
       "saved": "{count, plural, =0 {Estilos guardados} one {# estilo guardado} other {# estilos guardados}}",
       "uid": "Importar desde UID"
@@ -2667,13 +2657,11 @@
     "view": {
       "label": "Vista",
       "closeUp": "Primer plano",
-      "fullBody": "Cuerpo entero",
       "resetView": "Restablecer vista",
       "autoRotate": "Girar despacio",
       "zoomIn": "Acercar",
       "zoomOut": "Alejar",
-      "backdrop": "Fondo: {name}",
-      "settings": "Ajustes"
+      "backdrop": "Fondo: {name}"
     },
     "backdrops": {
       "glow": "Brillo turquesa",
@@ -2682,7 +2670,6 @@
       "paper": "Papel claro"
     },
     "settings": {
-      "title": "Ajustes del estudio",
       "open": "Ajustes",
       "quality": "Calidad de la vista previa",
       "qualityHint": "Ligera va mejor en teléfonos antiguos; HD es la más nítida.",
@@ -2696,13 +2683,8 @@
     "loading": "Abriendo el estudio…",
     "wearingCount": "{count, plural, one {# puesta} other {# puestas}}",
     "wearingTitle": "Lo que llevas puesto",
-    "change": "Cambiar {slot}",
-    "changeShort": "Cambiar",
-    "starterTag": "Inicial",
-    "starterNote": "Atuendo inicial",
     "resetOutfit": "Restablecer atuendo",
     "draft": {
-      "discard": "Descartar cambios",
       "apply": "Que sea mi personaje",
       "applyShort": "Aplicar",
       "applied": "Este es tu personaje ahora.",
@@ -2733,7 +2715,6 @@
     },
     "share": {
       "button": "Compartir",
-      "header": "Compartir mi estilo en 3D",
       "title": "Compartir este estilo",
       "making": "Dibujando tu tarjeta…",
       "cardAlt": "Tarjeta para compartir de {name}",
@@ -2768,8 +2749,7 @@
       "tookOff": "Te quitaste {name}",
       "undid": "Se deshizo el último cambio",
       "redid": "Se rehízo el cambio",
-      "keys": "Arrastra o usa las flechas para girar, más y menos para hacer zoom, y 0 para restablecer la vista.",
-      "discarded": "Se descartaron tus cambios"
+      "keys": "Arrastra o usa las flechas para girar, más y menos para hacer zoom, y 0 para restablecer la vista."
     },
     "seo": {
       "heading": "Viste a tu personaje de Petit Planet en 3D",
@@ -2806,7 +2786,6 @@
       "accessories": "Accesorios",
       "appearance": "Apariencia"
     },
-    "dressUp": "Cambiarse de ropa",
     "swatch": {
       "skin": "Tono de piel n.º {n}",
       "hair": "Color de pelo {n}",
@@ -2826,7 +2805,6 @@
     },
     "dress": {
       "title": "¿A quién quieres vestir?",
-      "rowLabel": "Vistiendo",
       "you": "Tú",
       "lookFor": "Look para {name}",
       "pieceFailed": "Esa prenda no se cargó, así que se sigue viendo el look anterior.",

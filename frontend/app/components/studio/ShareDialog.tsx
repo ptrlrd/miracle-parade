@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState, type ReactNode, type RefObject } from "react";
-import { Check, ClipboardCopy, Download, Link2, MessageSquareText, Share2 } from "lucide-react";
+import { useCallback, useEffect, useId, useMemo, useState, type ReactNode, type RefObject } from "react";
+import { Check, ClipboardCopy, Download, Link2, MessageSquareText, RotateCcw, Share2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { OUTFIT_SHARE_PATH, lookCodeFrom } from "@/lib/blueprints";
 import { cn } from "@/lib/cn";
 import { fileSlug, shareLinks, type ShareChannel } from "@/lib/share-text";
 import { offerShareCard } from "@/lib/studio-share";
+import { makeCard, type CardState } from "@/lib/share-card-state";
+import { PassportButton, type PassportPortrait } from "./PassportPortraitAction";
 import { drawShareCard, type CardPiece } from "./share-card";
 import { StudioDialog } from "./StudioDialog";
 import { useStudioNames } from "./studio-context";
@@ -33,6 +36,7 @@ export function ShareDialog({
   backdrop,
   minicorner = true,
   neighborName = null,
+  passport = null,
   onClose,
 }: {
   title: string;
@@ -42,6 +46,7 @@ export function ShareDialog({
   backdrop: RefObject<HTMLElement | null>;
   minicorner?: boolean;
   neighborName?: string | null;
+  passport?: PassportPortrait | null;
   onClose: () => void;
 }) {
   const { t } = useStudioNames();
@@ -55,7 +60,9 @@ export function ShareDialog({
         ? t("dress.sharePostCount", { name: neighborName, count, url })
         : t("dress.sharePost", { name: neighborName, url }),
   );
-  const [card, setCard] = useState<{ blob: Blob; src: string } | null>(null);
+  const [picture, setPicture] = useState<CardState>({ status: "making" });
+  const [attempt, setAttempt] = useState(0);
+  const card = picture.status === "ready" ? picture : null;
   const [done, setDone] = useState<Done>(null);
   const [failed, setFailed] = useState<Failed>(null);
   const [abilities] = useState(() => ({ image: canCopyImage(), apps: canShareApps() }));
@@ -71,27 +78,34 @@ export function ShareDialog({
   useEffect(() => {
     let current = true;
     let made: string | null = null;
-    const picture = snapshot();
-    void drawShareCard({
-      snapshot: picture,
-      title,
-      countLabel: neighborName !== null && count === 0 ? "" : t("share.cardPieces", { count }),
-      pieces,
-      wordmark: WORDMARK,
-      backdrop: backdrop.current,
-    })
-      .then((blob) => {
-        if (!current) return;
-        made = URL.createObjectURL(blob);
-        setCard({ blob, src: made });
-        void offerShareCard(url, blob);
-      })
-      .catch(() => null);
+    const drawn = makeCard(() =>
+      drawShareCard({
+        snapshot: snapshot(),
+        title,
+        countLabel: neighborName !== null && count === 0 ? "" : t("share.cardPieces", { count }),
+        pieces,
+        wordmark: WORDMARK,
+        backdrop: backdrop.current,
+      }),
+    );
+    void drawn.then((next) => {
+      if (next.status === "ready") made = next.src;
+      if (!current) {
+        if (made) URL.revokeObjectURL(made);
+        return;
+      }
+      setPicture(next);
+      if (next.status === "ready") void offerShareCard(url, next.blob);
+    });
     return () => {
       current = false;
       if (made) URL.revokeObjectURL(made);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempt]);
+  const drawAgain = useCallback(() => {
+    setPicture({ status: "making" });
+    setAttempt((count) => count + 1);
   }, []);
 
   useEffect(() => {
@@ -160,14 +174,7 @@ export function ShareDialog({
       <div className="grid gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-5">
         <div className="min-w-0">
           <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-tile border border-line bg-panel">
-            {card ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={card.src} alt={t("share.cardAlt", { name: title })} className="size-full object-contain" />
-            ) : (
-              <p role="status" className="grid size-full place-items-center px-4 text-center text-small font-bold text-muted">
-                {t("share.making")}
-              </p>
-            )}
+            <CardPicture picture={picture} alt={t("share.cardAlt", { name: title })} onRetry={drawAgain} />
           </div>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {abilities.image && (
@@ -240,6 +247,19 @@ export function ShareDialog({
               </Link>
             )}
           </div>
+          {passport && (
+            <div>
+              <PassportButton
+                portrait={passport}
+                disabled={false}
+                onStart={() => {
+                  passport.start();
+                  onClose();
+                }}
+              />
+              {!passport.signedIn && <p className="mt-1.5 text-fine text-muted">{t("share.passportNote")}</p>}
+            </div>
+          )}
           <p role="status" className="min-h-5 text-fine font-bold text-ink">
             {status}
           </p>
@@ -249,6 +269,37 @@ export function ShareDialog({
         </div>
       </div>
     </StudioDialog>
+  );
+}
+
+export function CardPicture({
+  picture,
+  alt,
+  onRetry,
+}: {
+  picture: CardState;
+  alt: string;
+  onRetry: () => void;
+}) {
+  const t = useTranslations("studio");
+  if (picture.status === "ready") {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={picture.src} alt={alt} className="size-full object-contain" />;
+  }
+  if (picture.status === "making") {
+    return (
+      <p role="status" className="grid size-full place-items-center px-4 text-center text-small font-bold text-muted">
+        {t("share.making")}
+      </p>
+    );
+  }
+  return (
+    <div role="alert" className="flex size-full flex-col items-center justify-center gap-2 px-4 text-center">
+      <p className="text-small font-bold text-balance">{t("share.pictureFailed")}</p>
+      <ShareButton onClick={onRetry} icon={RotateCcw}>
+        {t("stage.retry")}
+      </ShareButton>
+    </div>
   );
 }
 

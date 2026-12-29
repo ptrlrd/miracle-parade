@@ -2,6 +2,7 @@ import type { CharacterManifest } from "./character";
 
 export const STUDIO_CATEGORIES = [
   "sets",
+  "headwear",
   "dress",
   "top",
   "bottom",
@@ -16,6 +17,7 @@ export const APPEARANCE_TABS = ["hair", "eyes", "eyebrows", "skin"] as const;
 export type AppearanceTab = (typeof APPEARANCE_TABS)[number];
 
 const SINGLE_SLOT: Partial<Record<StudioCategory, string>> = {
+  headwear: "hat",
   dress: "dress",
   top: "top",
   bottom: "bottom",
@@ -70,7 +72,6 @@ export function placeOrSets(manifest: CharacterManifest, slot: string): SlotPlac
 
 export interface CategoryRules {
   appearance: boolean;
-  hideEmpty: boolean;
 }
 
 export function visibleCategories(manifest: CharacterManifest, rules: CategoryRules): StudioCategory[] {
@@ -81,7 +82,6 @@ export function visibleCategories(manifest: CharacterManifest, rules: CategoryRu
   );
   return STUDIO_CATEGORIES.filter((category) => {
     if (category === "appearance" && !rules.appearance) return false;
-    if (!rules.hideEmpty) return true;
     if (category === "sets") return manifest.sets.length > 0;
     if (category === "appearance") {
       return manifest.skins.length > 0 || [...STYLE_SLOTS].some((slot) => slotsWithPieces.has(slot));

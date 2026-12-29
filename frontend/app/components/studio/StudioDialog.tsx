@@ -12,15 +12,18 @@ export function StudioDialog({
   children,
   footer,
   wide = false,
+  low = false,
 }: {
   title: ReactNode;
   onClose: () => void;
   children: ReactNode;
   footer?: ReactNode;
   wide?: boolean;
+  low?: boolean;
 }) {
   const t = useTranslations("studio.details");
   const ref = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const id = useId();
   const closing = useRef(onClose);
 
@@ -33,6 +36,7 @@ export function StudioDialog({
     if (!dialog) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (!dialog.open) dialog.showModal();
+    heading.current?.focus({ preventScroll: true });
     return () => {
       if (dialog.open) dialog.close();
       if (opener?.isConnected) opener.focus({ preventScroll: true });
@@ -52,13 +56,15 @@ export function StudioDialog({
         if (event.target === event.currentTarget) closing.current();
       }}
       className={cn(
-        "sheet m-auto max-h-[min(88dvh,46rem)] w-[calc(100%-2rem)] flex-col overflow-hidden p-0 text-ink backdrop:bg-scrim/70 open:flex",
+        "sheet m-auto w-[calc(100%-2rem)] flex-col overflow-hidden p-0 text-ink open:flex",
+        low ? "mb-0 max-h-[52dvh] rounded-b-none border-b-0 backdrop:bg-scrim/20" : "max-h-[min(88dvh,46rem)] backdrop:bg-scrim/70",
         wide ? "max-w-3xl" : "max-w-lg",
-        "max-sm:mb-0 max-sm:max-h-[88dvh] max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none max-sm:border-b-0",
+        !low && "max-sm:max-h-[88dvh]",
+        "max-sm:mb-0 max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none max-sm:border-b-0",
       )}
     >
       <div className="flex items-center justify-between gap-3 border-b-2 border-panel py-2 pr-2 pl-4 sm:pl-5">
-        <h2 id={`${id}title`} className="min-w-0 text-subhead break-words">
+        <h2 ref={heading} tabIndex={-1} id={`${id}title`} className="min-w-0 text-subhead break-words">
           {title}
         </h2>
         <button

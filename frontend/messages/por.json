@@ -2610,7 +2610,6 @@
       "placeholder": "Busque por nome ou ID",
       "results": "{count, plural, =0 {Nenhum resultado} one {# resultado} other {# resultados}}",
       "clear": "Limpar busca",
-      "emptyHint": "Tente um nome mais curto, outra grafia ou o número da página da wiki de uma peça.",
       "sets": "Conjuntos de roupas"
     },
     "sort": {
@@ -2618,10 +2617,6 @@
       "game": "Ordem do jogo",
       "name": "Nome A–Z",
       "worn": "Em uso primeiro"
-    },
-    "count": {
-      "sets": "{count, plural, one {# conjunto} other {# conjuntos}}",
-      "items": "{count, plural, one {# item} other {# itens}}"
     },
     "showMore": "Mostrar mais {count}",
     "pieceCount": "{count, plural, one {# peça} other {# peças}}",
@@ -2631,23 +2626,18 @@
       "open": "Detalhes",
       "openFor": "Detalhes de {name}",
       "title": "Detalhes",
-      "tryOn": "Experimentar",
-      "wearing": "Você está usando",
-      "wiki": "Página da wiki: onde conseguir e o preço",
       "setPage": "Abrir a página do conjunto na wiki",
       "idLine": "{slot} · {id}",
       "replaces": "Substitui: {slots}",
       "showOff": "Exibir",
       "pieces": "Peças deste conjunto",
-      "close": "Fechar",
-      "idShort": "ID {id}"
+      "close": "Fechar"
     },
     "toolbar": {
       "label": "Ferramentas de visual",
       "random": "Conjunto aleatório",
       "undo": "Desfazer",
       "redo": "Refazer",
-      "reset": "Redefinir roupa",
       "scan": "Analisar uma captura de tela",
       "saved": "{count, plural, =0 {Visuais salvos} one {# visual salvo} other {# visuais salvos}}",
       "uid": "Importar pelo UID"
@@ -2667,13 +2657,11 @@
     "view": {
       "label": "Visualização",
       "closeUp": "Close",
-      "fullBody": "Corpo inteiro",
       "resetView": "Redefinir visualização",
       "autoRotate": "Girar devagar",
       "zoomIn": "Aproximar",
       "zoomOut": "Afastar",
-      "backdrop": "Fundo: {name}",
-      "settings": "Configurações"
+      "backdrop": "Fundo: {name}"
     },
     "backdrops": {
       "glow": "Brilho turquesa",
@@ -2682,7 +2670,6 @@
       "paper": "Papel claro"
     },
     "settings": {
-      "title": "Configurações do estúdio",
       "open": "Configurações",
       "quality": "Qualidade da prévia",
       "qualityHint": "Leve pesa menos em celulares antigos; HD é a mais nítida.",
@@ -2696,13 +2683,8 @@
     "loading": "Abrindo o estúdio…",
     "wearingCount": "{count, plural, one {# em uso} other {# em uso}}",
     "wearingTitle": "O que você está usando",
-    "change": "Trocar {slot}",
-    "changeShort": "Trocar",
-    "starterTag": "Inicial",
-    "starterNote": "Traje inicial",
     "resetOutfit": "Redefinir roupa",
     "draft": {
-      "discard": "Descartar alterações",
       "apply": "Usar como meu personagem",
       "applyShort": "Aplicar",
       "applied": "Este é o seu personagem agora.",
@@ -2733,7 +2715,6 @@
     },
     "share": {
       "button": "Compartilhar",
-      "header": "Compartilhar meu visual em 3D",
       "title": "Compartilhar este visual",
       "making": "Desenhando seu cartão…",
       "cardAlt": "Cartão de compartilhamento de {name}",
@@ -2768,8 +2749,7 @@
       "tookOff": "Tirou {name}",
       "undid": "Última alteração desfeita",
       "redid": "Alteração refeita",
-      "keys": "Arraste ou use as setas para girar, mais e menos para o zoom e 0 para redefinir a visualização.",
-      "discarded": "Suas alterações foram descartadas"
+      "keys": "Arraste ou use as setas para girar, mais e menos para o zoom e 0 para redefinir a visualização."
     },
     "seo": {
       "heading": "Vista seu personagem de Petit Planet em 3D",
@@ -2806,7 +2786,6 @@
       "accessories": "Acessórios",
       "appearance": "Aparência"
     },
-    "dressUp": "Mudar Visual",
     "swatch": {
       "skin": "Tom de pele nº {n}",
       "hair": "Cor do cabelo {n}",
@@ -2826,7 +2805,6 @@
     },
     "dress": {
       "title": "Quem você quer vestir?",
-      "rowLabel": "Vestindo",
       "you": "Você",
       "lookFor": "Visual para {name}",
       "pieceFailed": "Essa peça não carregou, então o visual anterior continua na tela.",

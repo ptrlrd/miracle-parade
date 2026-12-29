@@ -3174,21 +3174,17 @@
     },
     "search": {
       "label": "Search sets and clothing",
-      "placeholder": "Search by name or ID",
+      "placeholder": "Search all clothes",
       "results": "{count, plural, =0 {Nothing matches} one {# match} other {# matches}}",
       "clear": "Clear search",
-      "emptyHint": "Try a shorter name, another spelling, or the number from a piece's wiki page.",
-      "sets": "Outfit sets"
+      "sets": "Outfit sets",
+      "none": "No clothes match \"{query}\"."
     },
     "sort": {
       "label": "Sort",
       "game": "Game order",
       "name": "Name A–Z",
       "worn": "Worn first"
-    },
-    "count": {
-      "sets": "{count, plural, one {# set} other {# sets}}",
-      "items": "{count, plural, one {# item} other {# items}}"
     },
     "showMore": "Show {count} more",
     "pieceCount": "{count, plural, one {# piece} other {# pieces}}",
@@ -3198,26 +3194,25 @@
       "open": "Details",
       "openFor": "Details for {name}",
       "title": "Details",
-      "tryOn": "Try it on",
-      "wearing": "You're wearing this",
-      "wiki": "Wiki page: where to get it and the price",
       "setPage": "Open the set's wiki page",
       "idLine": "{slot} · {id}",
       "replaces": "Replaces: {slots}",
       "showOff": "Show it off",
       "pieces": "Pieces in this set",
       "close": "Close",
-      "idShort": "ID {id}"
+      "whereTitle": "Where to get it",
+      "takeOff": "Take off",
+      "seeWiki": "See the wiki page"
     },
     "toolbar": {
       "label": "Look tools",
-      "random": "Random set",
+      "random": "Surprise me",
       "undo": "Undo",
       "redo": "Redo",
-      "reset": "Reset outfit",
       "scan": "Scan a screenshot",
       "saved": "{count, plural, =0 {Saved looks} one {# saved look} other {# saved looks}}",
-      "uid": "Import from UID"
+      "uid": "Import from UID",
+      "more": "More"
     },
     "actions": {
       "label": "Pose",
@@ -3234,13 +3229,11 @@
     "view": {
       "label": "View",
       "closeUp": "Close-up",
-      "fullBody": "Full body",
       "resetView": "Reset view",
       "autoRotate": "Turn slowly",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
-      "backdrop": "Backdrop: {name}",
-      "settings": "Settings"
+      "backdrop": "Backdrop: {name}"
     },
     "backdrops": {
       "glow": "Teal glow",
@@ -3249,9 +3242,8 @@
       "paper": "Pale paper"
     },
     "settings": {
-      "title": "Studio settings",
       "open": "Settings",
-      "quality": "Preview quality",
+      "quality": "Picture quality",
       "qualityHint": "Lite is easier on older phones; HD is the sharpest.",
       "auto": "Auto",
       "hd": "HD",
@@ -3263,13 +3255,8 @@
     "loading": "Opening the studio…",
     "wearingCount": "{count, plural, one {Wearing #} other {Wearing #}}",
     "wearingTitle": "What you're wearing",
-    "change": "Change {slot}",
-    "changeShort": "Change",
-    "starterTag": "Starter",
-    "starterNote": "Starter outfit",
     "resetOutfit": "Reset outfit",
     "draft": {
-      "discard": "Discard changes",
       "apply": "Make this my character",
       "applyShort": "Make it mine",
       "applied": "This is your character now.",
@@ -3300,7 +3287,6 @@
     },
     "share": {
       "button": "Share",
-      "header": "Share my 3D look",
       "title": "Share this look",
       "making": "Drawing your card…",
       "cardAlt": "Share card for {name}",
@@ -3327,7 +3313,9 @@
       "imageFailed": "Couldn't copy the image. Use Download PNG instead.",
       "appsFailed": "Sharing didn't open. Copy the link instead.",
       "metaDescription": "A look made in My Look ({pieces}). Open the link to see it in 3D and try it on.",
-      "minicorner": "Post to MiniCorner"
+      "minicorner": "Post to MiniCorner",
+      "pictureFailed": "The picture didn't work this time. Your link still does.",
+      "passportNote": "Opens your passport page. Sign in there to keep it on your account."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -3336,7 +3324,7 @@
       "undid": "Undid the last change",
       "redid": "Redid the change",
       "keys": "Drag or use the arrow keys to turn, plus and minus to zoom, and 0 to reset the view.",
-      "discarded": "Discarded your changes"
+      "wearingHere": "wearing something here"
     },
     "seo": {
       "heading": "Dress up your Petit Planet character in 3D",
@@ -3351,7 +3339,7 @@
       "q3": "How do I share a look?",
       "a3": "Press Share to make a picture card with your look, its name and its pieces. Copy the image or the link, or post it straight to X, Facebook, Reddit or Bluesky. The link opens the same outfit, colors and pose for anyone."
     },
-    "badLink": "Part of that link isn't in the studio, so it was left out.",
+    "badLink": "Part of that link didn't work, so we left it out.",
     "return": {
       "account": "Back to your account",
       "passport": "Back to your passport photo",
@@ -3373,7 +3361,6 @@
       "accessories": "Accessories",
       "appearance": "Appearance"
     },
-    "dressUp": "Dress Up",
     "swatch": {
       "skin": "Skin tone #{n}",
       "hair": "Hair color {n}",
@@ -3393,7 +3380,6 @@
     },
     "dress": {
       "title": "Who are you dressing?",
-      "rowLabel": "Dressing",
       "you": "You",
       "lookFor": "Look for {name}",
       "pieceFailed": "That piece did not load, so the previous look is still showing.",
@@ -3401,7 +3387,8 @@
       "shareIncludes": "The link holds the whole look for {name}. The clothes {name} starts out in are not counted.",
       "sharePost": "Check out {name}’s outfit in My Look! #PetitPlanet {url}",
       "sharePostCount": "Check out {name}’s outfit ({count, plural, one {# piece} other {# pieces}}) in My Look! #PetitPlanet {url}",
-      "shareReddit": "{name}’s outfit in My Look for Petit Planet"
+      "shareReddit": "{name}’s outfit in My Look for Petit Planet",
+      "ownLooks": "Everyone keeps their own look."
     },
     "passport": {
       "button": "Use on my passport",
@@ -3420,6 +3407,41 @@
         "body": "This browser would not save the look, so your passport did not change."
       },
       "savedMine": "Your character is now the portrait on your passport."
+    },
+    "hint": "Pick anything to try it on. Drag to turn.",
+    "offline": "You're offline. New pieces won't load until you're back.",
+    "cameOff": "{name} is on. {removed} came off.",
+    "pieceFailed": "{piece} didn't load, so nothing changed. Tap it to try again.",
+    "unknownWho": "That character isn't in the studio, so here's yours.",
+    "setPieces": "{count} of {total} pieces",
+    "back": {
+      "you": "You're back to your character.",
+      "neighbor": "{name} is back in their own clothes."
+    },
+    "stage": {
+      "loading": "Getting {name} ready…",
+      "loadingYou": "Getting your character ready…",
+      "slow": "Still loading. Your connection may be slow.",
+      "failed": "{name} didn't load. Check your connection and try again.",
+      "failedYou": "Your character didn't load. Check your connection and try again.",
+      "no3d": "This browser can't show 3D. You can still look through the clothes and see where to get them.",
+      "retry": "Try again"
+    },
+    "offers": {
+      "priced": "{shop}: {price, number} {currency}",
+      "amount": "{price, number} {currency}",
+      "yourself": "For yourself: {shop}, {price, number} {currency}",
+      "yourselfUnpriced": "For yourself: {shop}",
+      "unknown": "We don't know where to get this yet."
+    },
+    "wearing": {
+      "title": "What {name} is wearing",
+      "rest": "Everything else is {name}'s own.",
+      "restYou": "Everything else is your character's own.",
+      "total": "All of it: {amount}",
+      "missing": "Not counting {count, plural, one {# piece} other {# pieces}} without a shop price.",
+      "empty": "{name} is wearing their own clothes. Pick something to try it on.",
+      "emptyYou": "Your character is wearing their own clothes. Pick something to try it on."
     }
   },
   "look": {

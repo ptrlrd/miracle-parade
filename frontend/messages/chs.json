@@ -2610,7 +2610,6 @@
       "placeholder": "按名称或 ID 搜索",
       "results": "{count, plural, =0 {没有匹配结果} other {# 个结果}}",
       "clear": "清除搜索",
-      "emptyHint": "试试更短的名称、其他写法，或服饰百科页面上的编号。",
       "sets": "服装套装"
     },
     "sort": {
@@ -2618,10 +2617,6 @@
       "game": "游戏顺序",
       "name": "按名称",
       "worn": "已穿戴优先"
-    },
-    "count": {
-      "sets": "{count, plural, other {# 套}}",
-      "items": "{count, plural, other {# 件}}"
     },
     "showMore": "再显示 {count} 个",
     "pieceCount": "{count, plural, other {# 件}}",
@@ -2631,23 +2626,18 @@
       "open": "详情",
       "openFor": "{name}的详情",
       "title": "详情",
-      "tryOn": "试穿",
-      "wearing": "正在穿戴",
-      "wiki": "百科页面：获取方式和价格",
       "setPage": "打开套装的百科页面",
       "idLine": "{slot} · {id}",
       "replaces": "替换：{slots}",
       "showOff": "展示一下",
       "pieces": "套装中的服饰",
-      "close": "关闭",
-      "idShort": "ID {id}"
+      "close": "关闭"
     },
     "toolbar": {
       "label": "造型工具",
       "random": "随机套装",
       "undo": "撤销",
       "redo": "重做",
-      "reset": "重置穿搭",
       "scan": "扫描截图",
       "saved": "{count, plural, =0 {已保存的造型} other {# 个已保存的造型}}",
       "uid": "通过 UID 导入"
@@ -2667,13 +2657,11 @@
     "view": {
       "label": "视角",
       "closeUp": "特写",
-      "fullBody": "全身",
       "resetView": "重置视角",
       "autoRotate": "缓慢旋转",
       "zoomIn": "放大",
       "zoomOut": "缩小",
-      "backdrop": "背景：{name}",
-      "settings": "设置"
+      "backdrop": "背景：{name}"
     },
     "backdrops": {
       "glow": "青绿光晕",
@@ -2682,7 +2670,6 @@
       "paper": "浅色纸张"
     },
     "settings": {
-      "title": "工坊设置",
       "open": "设置",
       "quality": "预览画质",
       "qualityHint": "精简模式对旧手机更友好，高清最清晰。",
@@ -2696,13 +2683,8 @@
     "loading": "正在打开My Look…",
     "wearingCount": "{count, plural, other {穿戴中 #}}",
     "wearingTitle": "当前穿戴",
-    "change": "更换{slot}",
-    "changeShort": "更换",
-    "starterTag": "初始",
-    "starterNote": "初始服装",
     "resetOutfit": "重置穿搭",
     "draft": {
-      "discard": "放弃更改",
       "apply": "设为我的角色",
       "applyShort": "应用",
       "applied": "这就是你现在的角色。",
@@ -2733,7 +2715,6 @@
     },
     "share": {
       "button": "分享",
-      "header": "分享我的 3D 造型",
       "title": "分享这个造型",
       "making": "正在绘制卡片…",
       "cardAlt": "{name}的分享卡片",
@@ -2768,8 +2749,7 @@
       "tookOff": "已脱下{name}",
       "undid": "已撤销上一步更改",
       "redid": "已重做更改",
-      "keys": "拖动或使用方向键旋转，按加号和减号缩放，按 0 重置视角。",
-      "discarded": "已放弃你的更改"
+      "keys": "拖动或使用方向键旋转，按加号和减号缩放，按 0 重置视角。"
     },
     "seo": {
       "heading": "以 3D 方式装扮你的 Petit Planet 角色",
@@ -2806,7 +2786,6 @@
       "accessories": "饰品",
       "appearance": "外观"
     },
-    "dressUp": "换装",
     "swatch": {
       "skin": "肤色 #{n}",
       "hair": "发色 {n}",
@@ -2826,7 +2805,6 @@
     },
     "dress": {
       "title": "你要给谁换装？",
-      "rowLabel": "换装对象",
       "you": "你自己",
       "lookFor": "{name}的造型",
       "pieceFailed": "这件衣服没有加载出来，仍显示之前的造型。",

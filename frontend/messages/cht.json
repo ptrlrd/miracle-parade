@@ -2610,7 +2610,6 @@
       "placeholder": "依名稱或 ID 搜尋",
       "results": "{count, plural, =0 {沒有符合的結果} other {# 個結果}}",
       "clear": "清除搜尋",
-      "emptyHint": "試試較短的名稱、其他寫法，或服裝維基頁面上的編號。",
       "sets": "服飾套組"
     },
     "sort": {
@@ -2618,10 +2617,6 @@
       "game": "遊戲順序",
       "name": "依名稱",
       "worn": "已穿戴優先"
-    },
-    "count": {
-      "sets": "{count, plural, other {# 套}}",
-      "items": "{count, plural, other {# 件}}"
     },
     "showMore": "再顯示 {count} 個",
     "pieceCount": "{count, plural, other {# 件}}",
@@ -2631,23 +2626,18 @@
       "open": "詳情",
       "openFor": "{name}的詳情",
       "title": "詳情",
-      "tryOn": "試穿",
-      "wearing": "正在穿戴",
-      "wiki": "維基頁面：取得方式和價格",
       "setPage": "開啟套組的維基頁面",
       "idLine": "{slot} · {id}",
       "replaces": "取代：{slots}",
       "showOff": "展示一下",
       "pieces": "此套組的服裝",
-      "close": "關閉",
-      "idShort": "ID {id}"
+      "close": "關閉"
     },
     "toolbar": {
       "label": "造型工具",
       "random": "隨機套組",
       "undo": "復原",
       "redo": "重做",
-      "reset": "重設穿搭",
       "scan": "掃描截圖",
       "saved": "{count, plural, =0 {已儲存的造型} other {# 個已儲存的造型}}",
       "uid": "從 UID 匯入"
@@ -2667,13 +2657,11 @@
     "view": {
       "label": "視角",
       "closeUp": "特寫",
-      "fullBody": "全身",
       "resetView": "重設視角",
       "autoRotate": "緩慢旋轉",
       "zoomIn": "放大",
       "zoomOut": "縮小",
-      "backdrop": "背景：{name}",
-      "settings": "設定"
+      "backdrop": "背景：{name}"
     },
     "backdrops": {
       "glow": "青綠光暈",
@@ -2682,7 +2670,6 @@
       "paper": "淺色紙張"
     },
     "settings": {
-      "title": "工作室設定",
       "open": "設定",
       "quality": "預覽畫質",
       "qualityHint": "精簡模式對舊手機較友善，高畫質最清晰。",
@@ -2696,13 +2683,8 @@
     "loading": "正在開啟My Look…",
     "wearingCount": "{count, plural, other {穿戴中 #}}",
     "wearingTitle": "目前穿戴",
-    "change": "更換{slot}",
-    "changeShort": "更換",
-    "starterTag": "入門",
-    "starterNote": "入門服裝",
     "resetOutfit": "重設穿搭",
     "draft": {
-      "discard": "捨棄變更",
       "apply": "設為我的角色",
       "applyShort": "套用",
       "applied": "這就是你的角色了。",
@@ -2733,7 +2715,6 @@
     },
     "share": {
       "button": "分享",
-      "header": "分享我的 3D 造型",
       "title": "分享這個造型",
       "making": "正在繪製卡片…",
       "cardAlt": "{name}的分享卡片",
@@ -2768,8 +2749,7 @@
       "tookOff": "已脫下{name}",
       "undid": "已復原上一個變更",
       "redid": "已重做變更",
-      "keys": "拖曳或使用方向鍵旋轉，按加號和減號縮放，按 0 重設視角。",
-      "discarded": "已捨棄你的變更"
+      "keys": "拖曳或使用方向鍵旋轉，按加號和減號縮放，按 0 重設視角。"
     },
     "seo": {
       "heading": "以 3D 裝扮你的 Petit Planet 角色",
@@ -2806,7 +2786,6 @@
       "accessories": "飾品",
       "appearance": "外觀"
     },
-    "dressUp": "換裝",
     "swatch": {
       "skin": "膚色 #{n}",
       "hair": "髮色 {n}",
@@ -2826,7 +2805,6 @@
     },
     "dress": {
       "title": "你要為誰換裝？",
-      "rowLabel": "換裝對象",
       "you": "你自己",
       "lookFor": "{name}的造型",
       "pieceFailed": "這件衣服沒有載入，仍顯示先前的造型。",

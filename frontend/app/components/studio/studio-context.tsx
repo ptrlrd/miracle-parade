@@ -9,9 +9,11 @@ import type { CharacterManifest, CharacterPiece, CharacterSet, Look } from "@/li
 import type { AnimIndex } from "@/lib/character-actions";
 import type { DressPerson } from "@/lib/dress-characters";
 import { localize } from "@/lib/localize";
+import { offerFor, type Offer, type PieceOffers, type Wearer } from "@/lib/piece-offers";
 import type { StudioPolicy } from "@/lib/studio-policy";
-import type { StudioEvent, StudioState } from "@/lib/studio-state";
+import type { StudioEvent, StudioState, ToggleTarget } from "@/lib/studio-state";
 import type { SetNames } from "@/lib/wardrobe";
+import type { SettingsPart } from "./StudioSettings";
 
 export type { AppearanceTab, StudioCategory } from "@/lib/studio-categories";
 
@@ -22,7 +24,8 @@ export type StudioDialogName =
   | { name: "share" }
   | { name: "scan" }
   | { name: "uid" }
-  | { name: "settings" }
+  | { name: "more" }
+  | { name: "settings"; part: SettingsPart }
   | { name: "set"; slug: string }
   | { name: "piece"; id: number };
 
@@ -37,7 +40,10 @@ export interface StudioValue {
   index: AnimIndex | null;
   worn: CharacterPiece[];
   openDialog: (dialog: StudioDialogName) => void;
-  goTo: (slot: string) => void;
+  toggle: (target: ToggleTarget) => void;
+  pending: ReadonlySet<number>;
+  offers: PieceOffers;
+  wearer: Wearer;
   announce: (message: string) => void;
   policy: StudioPolicy;
   person: DressPerson | null;
@@ -72,7 +78,11 @@ export function makeStudioNames(
     return own && own !== String(piece.id) ? own : t("unnamed", { slot: slotLabel(piece.slot), id: piece.id });
   };
   const setLabel = (set: CharacterSet): string => sets[set.slug]?.name ?? localize(set.name, locale);
-  return { t, locale, lookup, slotLabel, pieceLabel, setLabel };
+  const setSize = (set: CharacterSet): string =>
+    set.total === undefined
+      ? t("pieceCount", { count: set.pieces.length })
+      : t("setPieces", { count: set.pieces.length, total: set.total });
+  return { t, locale, lookup, slotLabel, pieceLabel, setLabel, setSize };
 }
 
 export function useStudioNames() {
@@ -80,6 +90,25 @@ export function useStudioNames() {
   const locale = useLocale() as Locale;
   const { manifest, wardrobe, sets } = useStudio();
   return makeStudioNames(t, locale, manifest, wardrobe, sets);
+}
+
+export function usePieceOffers() {
+  const { offers, wearer } = useStudio();
+  const t = useTranslations("studio.offers");
+  const priced = (offer: Offer): offer is Required<Offer> => offer.price !== undefined && Boolean(offer.currency);
+  return {
+    own: (id: number): string | null => {
+      const offer = offerFor(offers, wearer, id);
+      if (!offer) return null;
+      return priced(offer) ? t("priced", offer) : offer.shop;
+    },
+    yourself: (id: number): string | null => {
+      const offer = wearer === "neighbors" ? offerFor(offers, "you", id) : null;
+      if (!offer) return null;
+      return priced(offer) ? t("yourself", offer) : t("yourselfUnpriced", { shop: offer.shop });
+    },
+    unknown: t("unknown"),
+  };
 }
 
 export function pieceEnglish(piece: CharacterPiece, wardrobe: Wardrobe): string[] {

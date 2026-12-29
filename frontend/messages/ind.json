@@ -2610,7 +2610,6 @@
       "placeholder": "Cari berdasarkan nama atau ID",
       "results": "{count, plural, =0 {Tidak ada yang cocok} other {# hasil}}",
       "clear": "Hapus pencarian",
-      "emptyHint": "Coba nama yang lebih pendek, ejaan lain, atau nomor dari halaman wiki sebuah item.",
       "sets": "Set pakaian"
     },
     "sort": {
@@ -2618,10 +2617,6 @@
       "game": "Urutan game",
       "name": "Nama A–Z",
       "worn": "Yang dipakai dulu"
-    },
-    "count": {
-      "sets": "{count, plural, other {# set}}",
-      "items": "{count, plural, other {# item}}"
     },
     "showMore": "Tampilkan {count} lagi",
     "pieceCount": "{count, plural, other {# item}}",
@@ -2631,23 +2626,18 @@
       "open": "Detail",
       "openFor": "Detail {name}",
       "title": "Detail",
-      "tryOn": "Coba pakai",
-      "wearing": "Sedang kamu pakai",
-      "wiki": "Halaman wiki: cara mendapatkan dan harganya",
       "setPage": "Buka halaman wiki set",
       "idLine": "{slot} · {id}",
       "replaces": "Menggantikan: {slots}",
       "showOff": "Pamerkan",
       "pieces": "Item dalam set ini",
-      "close": "Tutup",
-      "idShort": "ID {id}"
+      "close": "Tutup"
     },
     "toolbar": {
       "label": "Alat tampilan",
       "random": "Set acak",
       "undo": "Urungkan",
       "redo": "Ulangi",
-      "reset": "Atur ulang pakaian",
       "scan": "Pindai tangkapan layar",
       "saved": "{count, plural, =0 {Tampilan tersimpan} other {# tampilan tersimpan}}",
       "uid": "Impor dari UID"
@@ -2667,13 +2657,11 @@
     "view": {
       "label": "Tampilan",
       "closeUp": "Dekat",
-      "fullBody": "Seluruh badan",
       "resetView": "Atur ulang tampilan",
       "autoRotate": "Putar pelan",
       "zoomIn": "Perbesar",
       "zoomOut": "Perkecil",
-      "backdrop": "Latar: {name}",
-      "settings": "Pengaturan"
+      "backdrop": "Latar: {name}"
     },
     "backdrops": {
       "glow": "Cahaya toska",
@@ -2682,7 +2670,6 @@
       "paper": "Kertas pucat"
     },
     "settings": {
-      "title": "Pengaturan studio",
       "open": "Pengaturan",
       "quality": "Kualitas pratinjau",
       "qualityHint": "Ringan lebih ramah untuk ponsel lama; HD paling tajam.",
@@ -2696,13 +2683,8 @@
     "loading": "Membuka studio…",
     "wearingCount": "{count, plural, other {Dipakai #}}",
     "wearingTitle": "Yang sedang kamu pakai",
-    "change": "Ganti {slot}",
-    "changeShort": "Ganti",
-    "starterTag": "Pemula",
-    "starterNote": "Pakaian pemula",
     "resetOutfit": "Atur ulang pakaian",
     "draft": {
-      "discard": "Buang perubahan",
       "apply": "Jadikan karakterku",
       "applyShort": "Terapkan",
       "applied": "Ini sekarang karaktermu.",
@@ -2733,7 +2715,6 @@
     },
     "share": {
       "button": "Bagikan",
-      "header": "Bagikan tampilan 3D-ku",
       "title": "Bagikan tampilan ini",
       "making": "Menggambar kartumu…",
       "cardAlt": "Kartu berbagi untuk {name}",
@@ -2768,8 +2749,7 @@
       "tookOff": "Melepas {name}",
       "undid": "Perubahan terakhir diurungkan",
       "redid": "Perubahan diulangi",
-      "keys": "Seret atau gunakan tombol panah untuk memutar, plus dan minus untuk zoom, dan 0 untuk mengatur ulang tampilan.",
-      "discarded": "Perubahanmu dibuang"
+      "keys": "Seret atau gunakan tombol panah untuk memutar, plus dan minus untuk zoom, dan 0 untuk mengatur ulang tampilan."
     },
     "seo": {
       "heading": "Dandani karakter Petit Planet-mu dalam 3D",
@@ -2806,7 +2786,6 @@
       "accessories": "Aksesori",
       "appearance": "Penampilan"
     },
-    "dressUp": "Ganti Pakaian",
     "swatch": {
       "skin": "Warna kulit #{n}",
       "hair": "Warna rambut {n}",
@@ -2826,7 +2805,6 @@
     },
     "dress": {
       "title": "Siapa yang mau didandani?",
-      "rowLabel": "Mendandani",
       "you": "Kamu",
       "lookFor": "Tampilan untuk {name}",
       "pieceFailed": "Item itu gagal dimuat, jadi tampilan sebelumnya tetap ditampilkan.",

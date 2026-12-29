@@ -45,6 +45,10 @@ export function neighborManifestState(character: DressCharacter): ManifestState 
   return states.get(character.id) ?? IDLE;
 }
 
+export function reloadNeighborManifest(character: DressCharacter): void {
+  if (neighborManifestState(character).status !== "loading") void load(character);
+}
+
 export function useNeighborManifest(character: DressCharacter | null): ManifestState {
   const current = useSyncExternalStore(
     subscribe,

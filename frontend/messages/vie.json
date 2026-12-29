@@ -2610,7 +2610,6 @@
       "placeholder": "Tìm theo tên hoặc ID",
       "results": "{count, plural, =0 {Không có kết quả phù hợp} other {# kết quả}}",
       "clear": "Xóa tìm kiếm",
-      "emptyHint": "Hãy thử tên ngắn hơn, cách viết khác hoặc số trên trang wiki của món đồ.",
       "sets": "Bộ trang phục"
     },
     "sort": {
@@ -2618,10 +2617,6 @@
       "game": "Thứ tự trong game",
       "name": "Tên A–Z",
       "worn": "Đang mặc trước"
-    },
-    "count": {
-      "sets": "{count, plural, other {# bộ}}",
-      "items": "{count, plural, other {# món}}"
     },
     "showMore": "Hiện thêm {count}",
     "pieceCount": "{count, plural, other {# món}}",
@@ -2631,23 +2626,18 @@
       "open": "Chi tiết",
       "openFor": "Chi tiết về {name}",
       "title": "Chi tiết",
-      "tryOn": "Thử mặc",
-      "wearing": "Bạn đang mặc món này",
-      "wiki": "Trang wiki: cách nhận và giá",
       "setPage": "Mở trang wiki của bộ",
       "idLine": "{slot} · {id}",
       "replaces": "Thay cho: {slots}",
       "showOff": "Khoe dáng",
       "pieces": "Các món trong bộ",
-      "close": "Đóng",
-      "idShort": "ID {id}"
+      "close": "Đóng"
     },
     "toolbar": {
       "label": "Công cụ phối đồ",
       "random": "Bộ ngẫu nhiên",
       "undo": "Hoàn tác",
       "redo": "Làm lại",
-      "reset": "Đặt lại trang phục",
       "scan": "Quét ảnh chụp màn hình",
       "saved": "{count, plural, =0 {Diện mạo đã lưu} other {# diện mạo đã lưu}}",
       "uid": "Nhập từ UID"
@@ -2667,13 +2657,11 @@
     "view": {
       "label": "Góc nhìn",
       "closeUp": "Cận cảnh",
-      "fullBody": "Toàn thân",
       "resetView": "Đặt lại góc nhìn",
       "autoRotate": "Xoay chậm",
       "zoomIn": "Phóng to",
       "zoomOut": "Thu nhỏ",
-      "backdrop": "Phông nền: {name}",
-      "settings": "Cài đặt"
+      "backdrop": "Phông nền: {name}"
     },
     "backdrops": {
       "glow": "Ánh xanh ngọc",
@@ -2682,7 +2670,6 @@
       "paper": "Giấy nhạt"
     },
     "settings": {
-      "title": "Cài đặt My Look",
       "open": "Cài đặt",
       "quality": "Chất lượng xem trước",
       "qualityHint": "Nhẹ dễ chạy hơn trên điện thoại cũ; HD sắc nét nhất.",
@@ -2696,13 +2683,8 @@
     "loading": "Đang mở My Look…",
     "wearingCount": "{count, plural, other {Đang mặc #}}",
     "wearingTitle": "Bạn đang mặc gì",
-    "change": "Đổi {slot}",
-    "changeShort": "Đổi",
-    "starterTag": "Khởi đầu",
-    "starterNote": "Bộ đồ khởi đầu",
     "resetOutfit": "Đặt lại trang phục",
     "draft": {
-      "discard": "Bỏ thay đổi",
       "apply": "Đặt làm nhân vật của tôi",
       "applyShort": "Áp dụng",
       "applied": "Đây là nhân vật của bạn bây giờ.",
@@ -2733,7 +2715,6 @@
     },
     "share": {
       "button": "Chia sẻ",
-      "header": "Chia sẻ diện mạo 3D của tôi",
       "title": "Chia sẻ diện mạo này",
       "making": "Đang vẽ thẻ của bạn…",
       "cardAlt": "Thẻ chia sẻ của {name}",
@@ -2768,8 +2749,7 @@
       "tookOff": "Đã cởi {name}",
       "undid": "Đã hoàn tác thay đổi gần nhất",
       "redid": "Đã làm lại thay đổi",
-      "keys": "Kéo hoặc dùng phím mũi tên để xoay, phím cộng và trừ để thu phóng, và phím 0 để đặt lại góc nhìn.",
-      "discarded": "Đã bỏ các thay đổi của bạn"
+      "keys": "Kéo hoặc dùng phím mũi tên để xoay, phím cộng và trừ để thu phóng, và phím 0 để đặt lại góc nhìn."
     },
     "seo": {
       "heading": "Phối đồ 3D cho nhân vật Petit Planet của bạn",
@@ -2806,7 +2786,6 @@
       "accessories": "Phụ kiện",
       "appearance": "Ngoại hình"
     },
-    "dressUp": "Thay Trang Phục",
     "swatch": {
       "skin": "Tông da #{n}",
       "hair": "Màu tóc {n}",
@@ -2826,7 +2805,6 @@
     },
     "dress": {
       "title": "Bạn muốn phối đồ cho ai?",
-      "rowLabel": "Đang phối cho",
       "you": "Bạn",
       "lookFor": "Diện mạo của {name}",
       "pieceFailed": "Món đồ đó không tải được nên vẫn đang hiển thị diện mạo trước đó.",

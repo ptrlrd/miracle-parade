@@ -2693,7 +2693,6 @@
       "placeholder": "名前かIDで検索",
       "results": "{count, plural, =0 {見つかりません} other {#件}}",
       "clear": "検索をクリア",
-      "emptyHint": "短い名前や別の表記、またはWikiページにあるアイテムの番号で試してみてください。",
       "sets": "コーデセット"
     },
     "sort": {
@@ -2701,10 +2700,6 @@
       "game": "ゲーム順",
       "name": "名前順",
       "worn": "着用中を先に"
-    },
-    "count": {
-      "sets": "{count, plural, other {#セット}}",
-      "items": "{count, plural, other {#点}}"
     },
     "showMore": "さらに{count}件表示",
     "pieceCount": "{count, plural, other {#点}}",
@@ -2714,23 +2709,18 @@
       "open": "詳細",
       "openFor": "{name}の詳細",
       "title": "詳細",
-      "tryOn": "試着",
-      "wearing": "着用中",
-      "wiki": "Wikiページ：入手方法と価格",
       "setPage": "セットのWikiページを開く",
       "idLine": "{slot} · {id}",
       "replaces": "入れ替わる部位：{slots}",
       "showOff": "見せびらかす",
       "pieces": "このセットのアイテム",
-      "close": "閉じる",
-      "idShort": "ID {id}"
+      "close": "閉じる"
     },
     "toolbar": {
       "label": "コーデツール",
       "random": "ランダムなセット",
       "undo": "元に戻す",
       "redo": "やり直す",
-      "reset": "コーデをリセット",
       "scan": "スクリーンショットをスキャン",
       "saved": "{count, plural, =0 {保存したコーデ} other {保存したコーデ #件}}",
       "uid": "UIDからインポート"
@@ -2750,13 +2740,11 @@
     "view": {
       "label": "表示",
       "closeUp": "アップ",
-      "fullBody": "全身",
       "resetView": "表示をリセット",
       "autoRotate": "ゆっくり回転",
       "zoomIn": "ズームイン",
       "zoomOut": "ズームアウト",
-      "backdrop": "背景：{name}",
-      "settings": "設定"
+      "backdrop": "背景：{name}"
     },
     "backdrops": {
       "glow": "ティールの光",
@@ -2765,7 +2753,6 @@
       "paper": "淡い紙"
     },
     "settings": {
-      "title": "スタジオの設定",
       "open": "設定",
       "quality": "プレビューの画質",
       "qualityHint": "ライトは古いスマホでも軽く、HDがいちばん鮮明です。",
@@ -2779,13 +2766,8 @@
     "loading": "スタジオを開いています…",
     "wearingCount": "{count, plural, other {着用中 #}}",
     "wearingTitle": "着ているもの",
-    "change": "{slot}を変える",
-    "changeShort": "変える",
-    "starterTag": "スターター",
-    "starterNote": "スターターのコーデ",
     "resetOutfit": "コーデをリセット",
     "draft": {
-      "discard": "変更を破棄",
       "apply": "これをマイキャラクターにする",
       "applyShort": "適用",
       "applied": "これであなたのキャラクターになりました。",
@@ -2816,7 +2798,6 @@
     },
     "share": {
       "button": "シェア",
-      "header": "3Dコーデをシェア",
       "title": "このコーデをシェア",
       "making": "カードを作成中…",
       "cardAlt": "{name}のシェアカード",
@@ -2851,8 +2832,7 @@
       "tookOff": "{name}を外しました",
       "undid": "直前の変更を元に戻しました",
       "redid": "変更をやり直しました",
-      "keys": "ドラッグか矢印キーで回転、プラスとマイナスでズーム、0で表示をリセットします。",
-      "discarded": "変更を破棄しました"
+      "keys": "ドラッグか矢印キーで回転、プラスとマイナスでズーム、0で表示をリセットします。"
     },
     "seo": {
       "heading": "Petit Planetのキャラクターを3Dで着せ替え",
@@ -2889,7 +2869,6 @@
       "accessories": "アクセサリー",
       "appearance": "見た目"
     },
-    "dressUp": "着替え",
     "swatch": {
       "skin": "肌の色 #{n}",
       "hair": "髪の色 {n}",
@@ -2909,7 +2888,6 @@
     },
     "dress": {
       "title": "誰を着せ替えますか？",
-      "rowLabel": "着せ替え",
       "you": "自分",
       "lookFor": "{name}のコーデ",
       "pieceFailed": "このアイテムを読み込めなかったため、前のコーデを表示したままです。",

@@ -2610,7 +2610,6 @@
       "placeholder": "이름이나 ID로 검색",
       "results": "{count, plural, =0 {일치하는 항목 없음} other {#개 일치}}",
       "clear": "검색 지우기",
-      "emptyHint": "더 짧은 이름이나 다른 표기, 또는 아이템 위키 페이지의 번호로 검색해 보세요.",
       "sets": "의상 세트"
     },
     "sort": {
@@ -2618,10 +2617,6 @@
       "game": "게임 순서",
       "name": "이름순",
       "worn": "착용 중 먼저"
-    },
-    "count": {
-      "sets": "{count, plural, other {세트 #개}}",
-      "items": "{count, plural, other {아이템 #개}}"
     },
     "showMore": "{count}개 더 보기",
     "pieceCount": "{count, plural, other {#벌}}",
@@ -2631,23 +2626,18 @@
       "open": "상세 정보",
       "openFor": "{name} 상세 정보",
       "title": "상세 정보",
-      "tryOn": "입어 보기",
-      "wearing": "착용 중",
-      "wiki": "위키 페이지: 얻는 방법과 가격",
       "setPage": "세트 위키 페이지 열기",
       "idLine": "{slot} · {id}",
       "replaces": "대체 부위: {slots}",
       "showOff": "자랑하기",
       "pieces": "이 세트의 아이템",
-      "close": "닫기",
-      "idShort": "ID {id}"
+      "close": "닫기"
     },
     "toolbar": {
       "label": "코디 도구",
       "random": "무작위 세트",
       "undo": "실행 취소",
       "redo": "다시 실행",
-      "reset": "의상 초기화",
       "scan": "스크린샷 스캔",
       "saved": "{count, plural, =0 {저장한 스타일} other {저장한 스타일 #개}}",
       "uid": "UID에서 가져오기"
@@ -2667,13 +2657,11 @@
     "view": {
       "label": "보기",
       "closeUp": "클로즈업",
-      "fullBody": "전신",
       "resetView": "보기 초기화",
       "autoRotate": "천천히 돌리기",
       "zoomIn": "확대",
       "zoomOut": "축소",
-      "backdrop": "배경: {name}",
-      "settings": "설정"
+      "backdrop": "배경: {name}"
     },
     "backdrops": {
       "glow": "청록빛",
@@ -2682,7 +2670,6 @@
       "paper": "연한 종이"
     },
     "settings": {
-      "title": "스튜디오 설정",
       "open": "설정",
       "quality": "미리보기 화질",
       "qualityHint": "라이트는 오래된 휴대폰에서도 가볍고, HD가 가장 선명합니다.",
@@ -2696,13 +2683,8 @@
     "loading": "스튜디오를 여는 중…",
     "wearingCount": "{count, plural, other {착용 중 #}}",
     "wearingTitle": "착용 중인 아이템",
-    "change": "{slot} 바꾸기",
-    "changeShort": "바꾸기",
-    "starterTag": "기본",
-    "starterNote": "기본 의상",
     "resetOutfit": "의상 초기화",
     "draft": {
-      "discard": "변경 취소",
       "apply": "내 캐릭터로 설정",
       "applyShort": "적용",
       "applied": "이제 이것이 내 캐릭터입니다.",
@@ -2733,7 +2715,6 @@
     },
     "share": {
       "button": "공유",
-      "header": "내 3D 스타일 공유",
       "title": "이 스타일 공유",
       "making": "카드를 그리는 중…",
       "cardAlt": "{name} 공유 카드",
@@ -2768,8 +2749,7 @@
       "tookOff": "{name} 벗음",
       "undid": "마지막 변경을 취소했습니다",
       "redid": "변경을 다시 실행했습니다",
-      "keys": "드래그하거나 화살표 키로 돌리고, 더하기와 빼기로 확대·축소하며, 0으로 보기를 초기화합니다.",
-      "discarded": "변경 사항을 취소했습니다"
+      "keys": "드래그하거나 화살표 키로 돌리고, 더하기와 빼기로 확대·축소하며, 0으로 보기를 초기화합니다."
     },
     "seo": {
       "heading": "Petit Planet 캐릭터를 3D로 꾸며 보세요",
@@ -2806,7 +2786,6 @@
       "accessories": "액세서리",
       "appearance": "외모"
     },
-    "dressUp": "의상 변경",
     "swatch": {
       "skin": "피부색 #{n}",
       "hair": "머리 색 {n}",
@@ -2826,7 +2805,6 @@
     },
     "dress": {
       "title": "누구를 꾸밀까요?",
-      "rowLabel": "꾸미는 중",
       "you": "나",
       "lookFor": "{name}의 스타일",
       "pieceFailed": "해당 아이템을 불러오지 못해 이전 스타일을 그대로 보여 줍니다.",

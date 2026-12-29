@@ -2610,7 +2610,6 @@
       "placeholder": "Ada veya kimliğe göre ara",
       "results": "{count, plural, =0 {Eşleşen yok} other {# eşleşme}}",
       "clear": "Aramayı temizle",
-      "emptyHint": "Daha kısa bir ad, farklı bir yazım ya da parçanın viki sayfasındaki numarayı dene.",
       "sets": "Giysi setleri"
     },
     "sort": {
@@ -2618,10 +2617,6 @@
       "game": "Oyun sırası",
       "name": "Ad A–Z",
       "worn": "Giyilenler önce"
-    },
-    "count": {
-      "sets": "{count, plural, other {# set}}",
-      "items": "{count, plural, other {# parça}}"
     },
     "showMore": "{count} tane daha göster",
     "pieceCount": "{count, plural, other {# parça}}",
@@ -2631,23 +2626,18 @@
       "open": "Ayrıntılar",
       "openFor": "{name} ayrıntıları",
       "title": "Ayrıntılar",
-      "tryOn": "Üzerinde dene",
-      "wearing": "Bunu giyiyorsun",
-      "wiki": "Viki sayfası: nereden alınır ve fiyatı",
       "setPage": "Setin viki sayfasını aç",
       "idLine": "{slot} · {id}",
       "replaces": "Yerine geçer: {slots}",
       "showOff": "Gösteriş yap",
       "pieces": "Bu setteki parçalar",
-      "close": "Kapat",
-      "idShort": "Kimlik {id}"
+      "close": "Kapat"
     },
     "toolbar": {
       "label": "Görünüm araçları",
       "random": "Rastgele set",
       "undo": "Geri al",
       "redo": "Yinele",
-      "reset": "Kıyafeti sıfırla",
       "scan": "Ekran görüntüsü tara",
       "saved": "{count, plural, =0 {Kayıtlı görünümler} other {# kayıtlı görünüm}}",
       "uid": "UID'den içe aktar"
@@ -2667,13 +2657,11 @@
     "view": {
       "label": "Görünüm",
       "closeUp": "Yakın plan",
-      "fullBody": "Tüm boy",
       "resetView": "Görünümü sıfırla",
       "autoRotate": "Yavaşça döndür",
       "zoomIn": "Yakınlaştır",
       "zoomOut": "Uzaklaştır",
-      "backdrop": "Arka plan: {name}",
-      "settings": "Ayarlar"
+      "backdrop": "Arka plan: {name}"
     },
     "backdrops": {
       "glow": "Turkuaz ışıltı",
@@ -2682,7 +2670,6 @@
       "paper": "Soluk kâğıt"
     },
     "settings": {
-      "title": "Stüdyo ayarları",
       "open": "Ayarlar",
       "quality": "Önizleme kalitesi",
       "qualityHint": "Hafif eski telefonları yormaz; HD en keskin olanıdır.",
@@ -2696,13 +2683,8 @@
     "loading": "Stüdyo açılıyor…",
     "wearingCount": "{count, plural, other {Giyilen: #}}",
     "wearingTitle": "Üzerindekiler",
-    "change": "Değiştir: {slot}",
-    "changeShort": "Değiştir",
-    "starterTag": "Başlangıç",
-    "starterNote": "Başlangıç kıyafeti",
     "resetOutfit": "Kıyafeti sıfırla",
     "draft": {
-      "discard": "Değişiklikleri at",
       "apply": "Bunu karakterim yap",
       "applyShort": "Uygula",
       "applied": "Artık bu karakterin.",
@@ -2733,7 +2715,6 @@
     },
     "share": {
       "button": "Paylaş",
-      "header": "3D görünümümü paylaş",
       "title": "Bu görünümü paylaş",
       "making": "Kartın çiziliyor…",
       "cardAlt": "{name} paylaşım kartı",
@@ -2768,8 +2749,7 @@
       "tookOff": "Çıkarıldı: {name}",
       "undid": "Son değişiklik geri alındı",
       "redid": "Değişiklik yinelendi",
-      "keys": "Döndürmek için sürükle ya da ok tuşlarını kullan, yakınlaştırmak için artı ve eksi, görünümü sıfırlamak için 0.",
-      "discarded": "Değişikliklerin atıldı"
+      "keys": "Döndürmek için sürükle ya da ok tuşlarını kullan, yakınlaştırmak için artı ve eksi, görünümü sıfırlamak için 0."
     },
     "seo": {
       "heading": "Petit Planet karakterini 3D olarak giydir",
@@ -2806,7 +2786,6 @@
       "accessories": "Aksesuar",
       "appearance": "Görünüm"
     },
-    "dressUp": "Giysi Değiştir",
     "swatch": {
       "skin": "Ten tonu #{n}",
       "hair": "Saç rengi {n}",
@@ -2826,7 +2805,6 @@
     },
     "dress": {
       "title": "Kimi giydiriyorsun?",
-      "rowLabel": "Giydirilen",
       "you": "Sen",
       "lookFor": "{name} için görünüm",
       "pieceFailed": "Bu parça yüklenemedi, bu yüzden önceki görünüm gösterilmeye devam ediyor.",

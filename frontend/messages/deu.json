@@ -2610,7 +2610,6 @@
       "placeholder": "Nach Name oder ID suchen",
       "results": "{count, plural, =0 {Keine Treffer} one {# Treffer} other {# Treffer}}",
       "clear": "Suche löschen",
-      "emptyHint": "Versuch einen kürzeren Namen, eine andere Schreibweise oder die Nummer von der Wiki-Seite eines Teils.",
       "sets": "Outfit-Sets"
     },
     "sort": {
@@ -2618,10 +2617,6 @@
       "game": "Spielreihenfolge",
       "name": "Name A–Z",
       "worn": "Getragenes zuerst"
-    },
-    "count": {
-      "sets": "{count, plural, one {# Set} other {# Sets}}",
-      "items": "{count, plural, one {# Teil} other {# Teile}}"
     },
     "showMore": "{count} weitere anzeigen",
     "pieceCount": "{count, plural, one {# Teil} other {# Teile}}",
@@ -2631,23 +2626,18 @@
       "open": "Details",
       "openFor": "Details zu {name}",
       "title": "Details",
-      "tryOn": "Anprobieren",
-      "wearing": "Trägst du gerade",
-      "wiki": "Wiki-Seite: Fundort und Preis",
       "setPage": "Wiki-Seite des Sets öffnen",
       "idLine": "{slot} · {id}",
       "replaces": "Ersetzt: {slots}",
       "showOff": "Vorführen",
       "pieces": "Teile in diesem Set",
-      "close": "Schließen",
-      "idShort": "ID {id}"
+      "close": "Schließen"
     },
     "toolbar": {
       "label": "Look-Werkzeuge",
       "random": "Zufälliges Set",
       "undo": "Rückgängig",
       "redo": "Wiederholen",
-      "reset": "Outfit zurücksetzen",
       "scan": "Screenshot scannen",
       "saved": "{count, plural, =0 {Gespeicherte Looks} one {# gespeicherter Look} other {# gespeicherte Looks}}",
       "uid": "Aus UID importieren"
@@ -2667,13 +2657,11 @@
     "view": {
       "label": "Ansicht",
       "closeUp": "Nahaufnahme",
-      "fullBody": "Ganzkörper",
       "resetView": "Ansicht zurücksetzen",
       "autoRotate": "Langsam drehen",
       "zoomIn": "Vergrößern",
       "zoomOut": "Verkleinern",
-      "backdrop": "Hintergrund: {name}",
-      "settings": "Einstellungen"
+      "backdrop": "Hintergrund: {name}"
     },
     "backdrops": {
       "glow": "Türkiser Schein",
@@ -2682,7 +2670,6 @@
       "paper": "Helles Papier"
     },
     "settings": {
-      "title": "Studio-Einstellungen",
       "open": "Einstellungen",
       "quality": "Vorschauqualität",
       "qualityHint": "Lite schont ältere Handys, HD ist am schärfsten.",
@@ -2696,13 +2683,8 @@
     "loading": "Studio wird geöffnet …",
     "wearingCount": "{count, plural, one {# getragen} other {# getragen}}",
     "wearingTitle": "Was du trägst",
-    "change": "{slot} ändern",
-    "changeShort": "Ändern",
-    "starterTag": "Starter",
-    "starterNote": "Starter-Outfit",
     "resetOutfit": "Outfit zurücksetzen",
     "draft": {
-      "discard": "Änderungen verwerfen",
       "apply": "Als meine Figur übernehmen",
       "applyShort": "Übernehmen",
       "applied": "Das ist jetzt dein Charakter.",
@@ -2733,7 +2715,6 @@
     },
     "share": {
       "button": "Teilen",
-      "header": "Meinen 3D-Look teilen",
       "title": "Diesen Look teilen",
       "making": "Deine Karte wird gezeichnet …",
       "cardAlt": "Teilkarte für {name}",
@@ -2768,8 +2749,7 @@
       "tookOff": "{name} ausgezogen",
       "undid": "Letzte Änderung rückgängig gemacht",
       "redid": "Änderung wiederholt",
-      "keys": "Ziehen oder Pfeiltasten zum Drehen, Plus und Minus zum Zoomen und 0 zum Zurücksetzen der Ansicht.",
-      "discarded": "Deine Änderungen wurden verworfen"
+      "keys": "Ziehen oder Pfeiltasten zum Drehen, Plus und Minus zum Zoomen und 0 zum Zurücksetzen der Ansicht."
     },
     "seo": {
       "heading": "Style deine Petit-Planet-Figur in 3D",
@@ -2806,7 +2786,6 @@
       "accessories": "Accessoires",
       "appearance": "Aussehen"
     },
-    "dressUp": "Umziehen",
     "swatch": {
       "skin": "Hautton Nr. {n}",
       "hair": "Haarfarbe {n}",
@@ -2826,7 +2805,6 @@
     },
     "dress": {
       "title": "Wen willst du einkleiden?",
-      "rowLabel": "Einkleiden",
       "you": "Du",
       "lookFor": "Look für {name}",
       "pieceFailed": "Dieses Teil konnte nicht geladen werden, deshalb ist weiter der vorherige Look zu sehen.",
