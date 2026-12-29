@@ -7,14 +7,12 @@ import {
   IdCard,
   ImageUp,
   Minus,
-  Palette,
   Plus,
   Redo2,
   Rotate3d,
   ScanFace,
   Settings2,
   Shuffle,
-  Sparkles,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -22,7 +20,6 @@ import { useTranslations } from "next-intl";
 import type { CameraPreset } from "@/app/components/model/character-scene";
 import { useImportAvailable } from "@/app/components/ui/UidImport";
 import { cn } from "@/lib/cn";
-import { ActionPicker } from "./ActionPicker";
 import { StudioDialog } from "./StudioDialog";
 import { useStudio } from "./studio-context";
 import { useHistorySteps } from "./StudioToolbar";
@@ -32,18 +29,15 @@ export interface StageView {
   preset: CameraPreset;
   autoRotate: boolean;
   canRotate: boolean;
-  backdropName: string;
   onPreset: (preset: CameraPreset) => void;
   onAutoRotate: (on: boolean) => void;
   onReset: () => void;
   onZoom: (steps: number) => void;
-  onBackdrop: () => void;
 }
 
 interface MoreProps {
   view: StageView;
   savedCount: number;
-  unavailable: ReadonlySet<string>;
   onRandom: () => void;
   onClose: () => void;
 }
@@ -78,9 +72,9 @@ function Row({
   );
 }
 
-export function MoreRows({ view, savedCount, unavailable, onRandom, onClose }: MoreProps) {
+export function MoreRows({ view, savedCount, onRandom, onClose }: MoreProps) {
   const t = useTranslations("studio");
-  const { index, state, send, openDialog, manifest, policy } = useStudio();
+  const { openDialog, manifest, policy } = useStudio();
   const steps = useHistorySteps();
   const canImport = useImportAvailable();
   const close = view.preset === "close";
@@ -105,22 +99,6 @@ export function MoreRows({ view, savedCount, unavailable, onRandom, onClose }: M
       </div>
       <Row icon={Bookmark} onClick={() => openDialog({ name: "saved" })}>
         {t("toolbar.saved", { count: savedCount })}
-      </Row>
-      {index && (
-        <div className="flex min-h-11 items-center gap-3 px-3 py-1 text-small font-extrabold">
-          <Sparkles aria-hidden className={cn(ICON, "flex-none")} strokeWidth={ICON_STROKE} />
-          <span className="flex-none">{t("actions.label")}</span>
-          <ActionPicker
-            index={index}
-            value={state.action}
-            unavailable={unavailable}
-            onChange={(id) => send({ type: "action", id })}
-            className="flex-1"
-          />
-        </div>
-      )}
-      <Row icon={Palette} onClick={view.onBackdrop}>
-        {t("view.backdrop", { name: view.backdropName })}
       </Row>
       <h3 className="mt-2 px-3 text-fine font-bold text-muted">{t("view.label")}</h3>
       <div role="group" aria-label={t("view.label")} className="grid grid-cols-2 gap-0.5">

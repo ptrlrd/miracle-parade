@@ -1,24 +1,25 @@
 import { useSyncExternalStore } from "react";
+import { isBackground, type BackgroundId } from "@/lib/studio-backgrounds";
 
 export const STUDIO_PREFS_KEY = "mp-studio-prefs";
 const EVENT = "mp-studio-prefs-change";
 
 export type StudioQuality = "auto" | "hd" | "lite";
 export type SetFeatures = "set" | "mine";
-export const BACKDROPS = ["glow", "meadow", "night", "paper"] as const;
-export type Backdrop = (typeof BACKDROPS)[number];
+const VERSION = 2;
+const OLD_DEFAULT = "glow";
 
 export interface StudioPrefs {
   quality: StudioQuality;
   setFeatures: SetFeatures;
-  backdrop: Backdrop;
+  background: BackgroundId | null;
   autoRotate: boolean | null;
 }
 
 export const DEFAULT_PREFS: StudioPrefs = {
   quality: "auto",
   setFeatures: "mine",
-  backdrop: "glow",
+  background: null,
   autoRotate: null,
 };
 
@@ -30,12 +31,14 @@ export function parsePrefs(raw: string | null): StudioPrefs {
   } catch {
     return DEFAULT_PREFS;
   }
-  if (typeof data !== "object" || data === null || (data as { v?: unknown }).v !== 1) return DEFAULT_PREFS;
+  if (typeof data !== "object" || data === null) return DEFAULT_PREFS;
   const value = data as Record<string, unknown>;
+  if (value.v !== 1 && value.v !== VERSION) return DEFAULT_PREFS;
+  const background = value.v === 1 ? (value.backdrop === OLD_DEFAULT ? null : value.backdrop) : value.background;
   return {
     quality: value.quality === "hd" || value.quality === "lite" ? value.quality : "auto",
     setFeatures: value.setFeatures === "set" ? "set" : "mine",
-    backdrop: BACKDROPS.includes(value.backdrop as Backdrop) ? (value.backdrop as Backdrop) : "glow",
+    background: isBackground(background) ? background : null,
     autoRotate: typeof value.autoRotate === "boolean" ? value.autoRotate : null,
   };
 }
@@ -59,7 +62,7 @@ export function readPrefs(): StudioPrefs {
 
 export function updatePrefs(change: Partial<StudioPrefs>): void {
   const next = { ...readPrefs(), ...change };
-  const raw = JSON.stringify({ v: 1, ...next });
+  const raw = JSON.stringify({ v: VERSION, ...next });
   try {
     window.localStorage.setItem(STUDIO_PREFS_KEY, raw);
   } catch {

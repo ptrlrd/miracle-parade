@@ -2651,8 +2651,7 @@
         "emote": "İfadeler",
         "dance": "Dans",
         "rest": "Dinlenme"
-      },
-      "unavailable": "Bu poz yüklenemedi, bu yüzden karakterin şimdilik ayakta duruyor."
+      }
     },
     "view": {
       "label": "Görünüm",
@@ -2660,8 +2659,7 @@
       "resetView": "Görünümü sıfırla",
       "autoRotate": "Yavaşça döndür",
       "zoomIn": "Yakınlaştır",
-      "zoomOut": "Uzaklaştır",
-      "backdrop": "Arka plan: {name}"
+      "zoomOut": "Uzaklaştır"
     },
     "backdrops": {
       "glow": "Turkuaz ışıltı",

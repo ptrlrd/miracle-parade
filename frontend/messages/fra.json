@@ -2734,8 +2734,7 @@
         "emote": "Émotes",
         "dance": "Danse",
         "rest": "Repos"
-      },
-      "unavailable": "Cette pose n'a pas pu être chargée, ton personnage reste donc debout pour l'instant."
+      }
     },
     "view": {
       "label": "Vue",
@@ -2743,8 +2742,7 @@
       "resetView": "Réinitialiser la vue",
       "autoRotate": "Tourner lentement",
       "zoomIn": "Zoom avant",
-      "zoomOut": "Zoom arrière",
-      "backdrop": "Fond : {name}"
+      "zoomOut": "Zoom arrière"
     },
     "backdrops": {
       "glow": "Lueur turquoise",

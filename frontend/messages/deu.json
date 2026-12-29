@@ -2651,8 +2651,7 @@
         "emote": "Emotes",
         "dance": "Tanzen",
         "rest": "Ausruhen"
-      },
-      "unavailable": "Diese Pose konnte nicht geladen werden, deshalb steht deine Figur vorerst."
+      }
     },
     "view": {
       "label": "Ansicht",
@@ -2660,8 +2659,7 @@
       "resetView": "Ansicht zurücksetzen",
       "autoRotate": "Langsam drehen",
       "zoomIn": "Vergrößern",
-      "zoomOut": "Verkleinern",
-      "backdrop": "Hintergrund: {name}"
+      "zoomOut": "Verkleinern"
     },
     "backdrops": {
       "glow": "Türkiser Schein",

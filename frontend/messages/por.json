@@ -2651,8 +2651,7 @@
         "emote": "Emotes",
         "dance": "Dança",
         "rest": "Descansar"
-      },
-      "unavailable": "Não foi possível carregar essa pose, então seu personagem fica em pé por enquanto."
+      }
     },
     "view": {
       "label": "Visualização",
@@ -2660,8 +2659,7 @@
       "resetView": "Redefinir visualização",
       "autoRotate": "Girar devagar",
       "zoomIn": "Aproximar",
-      "zoomOut": "Afastar",
-      "backdrop": "Fundo: {name}"
+      "zoomOut": "Afastar"
     },
     "backdrops": {
       "glow": "Brilho turquesa",

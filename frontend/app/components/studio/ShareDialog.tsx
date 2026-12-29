@@ -12,6 +12,7 @@ import { offerShareCard } from "@/lib/studio-share";
 import { makeCard, type CardState } from "@/lib/share-card-state";
 import { PassportButton, type PassportPortrait } from "./PassportPortraitAction";
 import { drawShareCard, type CardPiece } from "./share-card";
+import type { ShownPicture } from "./stage-background";
 import { StudioDialog } from "./StudioDialog";
 import { useStudioNames } from "./studio-context";
 
@@ -34,6 +35,7 @@ export function ShareDialog({
   pieces,
   snapshot,
   backdrop,
+  background = null,
   minicorner = true,
   neighborName = null,
   passport = null,
@@ -44,6 +46,7 @@ export function ShareDialog({
   pieces: CardPiece[];
   snapshot: () => string | null;
   backdrop: RefObject<HTMLElement | null>;
+  background?: ShownPicture | null;
   minicorner?: boolean;
   neighborName?: string | null;
   passport?: PassportPortrait | null;
@@ -86,6 +89,7 @@ export function ShareDialog({
         pieces,
         wordmark: WORDMARK,
         backdrop: backdrop.current,
+        picture: background,
       }),
     );
     void drawn.then((next) => {

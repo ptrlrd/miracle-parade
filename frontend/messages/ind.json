@@ -2651,8 +2651,7 @@
         "emote": "Emote",
         "dance": "Menari",
         "rest": "Istirahat"
-      },
-      "unavailable": "Pose itu tidak bisa dimuat, jadi karaktermu berdiri dulu untuk sementara."
+      }
     },
     "view": {
       "label": "Tampilan",
@@ -2660,8 +2659,7 @@
       "resetView": "Atur ulang tampilan",
       "autoRotate": "Putar pelan",
       "zoomIn": "Perbesar",
-      "zoomOut": "Perkecil",
-      "backdrop": "Latar: {name}"
+      "zoomOut": "Perkecil"
     },
     "backdrops": {
       "glow": "Cahaya toska",

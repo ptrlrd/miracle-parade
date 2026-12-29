@@ -13,6 +13,7 @@ import { CategoryIcon } from "./CategoryIcons";
 import { CardGrid, NoneCard, PieceCard } from "./PieceCards";
 import { RovingTabs, type TabItem } from "./RovingTabs";
 import { SetCard } from "./SetGrid";
+import { CHIP_ROW, chipTab } from "./studio-ui";
 import {
   pieceEnglish,
   useStudio,
@@ -44,17 +45,6 @@ function categoryTab(selected: boolean): string {
     selected ? "bg-pick text-pick-ink" : "text-ink hover:bg-paper",
   );
 }
-
-function subTab(selected: boolean): string {
-  return cn(
-    "inline-flex min-h-11 flex-none cursor-pointer items-center gap-2 rounded-ctl border-2 px-3.5 text-small font-extrabold whitespace-nowrap transition-colors duration-150 focus-visible:outline-offset-1",
-    selected
-      ? "border-pick bg-pick text-pick-ink"
-      : "border-line bg-chip text-ink hover:border-line-strong",
-  );
-}
-
-const SUBTABS = "studio-bleed flex gap-1.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 function Paged<T>({
   items,
@@ -110,10 +100,12 @@ export function WardrobePanel({
   tab: requestedTab,
   onTab,
   onSearching,
+  hidden = false,
 }: {
   tab: StudioCategory;
   onTab: (tab: StudioCategory) => void;
   onSearching: (searching: boolean) => void;
+  hidden?: boolean;
 }) {
   const { manifest, wardrobe, sets, state, policy, announce } = useStudio();
   const uid = useId();
@@ -312,8 +304,8 @@ export function WardrobePanel({
           label={t("categories.appearance")}
           idPrefix={ids.look}
           panelId={ids.lookPanel}
-          className={SUBTABS}
-          tabClassName={subTab}
+          className={CHIP_ROW}
+          tabClassName={chipTab}
         />
         <div id={ids.lookPanel} role="tabpanel" aria-labelledby={`${ids.look}-${activeSub}`} className="min-w-0">
           {activeSub === "skin" ? (
@@ -345,8 +337,8 @@ export function WardrobePanel({
             label={categoryLabel(tab)}
             idPrefix={ids.slot}
             panelId={ids.slotPanel}
-            className={SUBTABS}
-            tabClassName={subTab}
+            className={CHIP_ROW}
+            tabClassName={chipTab}
           />
           <div id={ids.slotPanel} role="tabpanel" aria-labelledby={`${ids.slot}-${activeSlot}`} className="min-w-0">
             {slotGrid(activeSlot)}
@@ -359,7 +351,7 @@ export function WardrobePanel({
 
   return (
     <>
-      <div ref={tabsRow} className="studio-tabs">
+      <div ref={tabsRow} className={cn("studio-tabs", hidden && "hidden")}>
         <RovingTabs
           items={categories.map((id) => ({
             id,
@@ -390,7 +382,7 @@ export function WardrobePanel({
         id={ids.wardrobe}
         role="tabpanel"
         aria-labelledby={`${ids.tab}-${tab}`}
-        className="studio-panel"
+        className={cn("studio-panel", hidden && "hidden")}
       >
         <label className="relative block min-w-0 flex-none">
           <span className="sr-only">{t("search.label")}</span>

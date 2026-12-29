@@ -2734,8 +2734,7 @@
         "emote": "エモート",
         "dance": "ダンス",
         "rest": "休む"
-      },
-      "unavailable": "そのポーズを読み込めなかったので、いまは立ったままです。"
+      }
     },
     "view": {
       "label": "表示",
@@ -2743,8 +2742,7 @@
       "resetView": "表示をリセット",
       "autoRotate": "ゆっくり回転",
       "zoomIn": "ズームイン",
-      "zoomOut": "ズームアウト",
-      "backdrop": "背景：{name}"
+      "zoomOut": "ズームアウト"
     },
     "backdrops": {
       "glow": "ティールの光",

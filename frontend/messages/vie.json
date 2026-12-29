@@ -2651,8 +2651,7 @@
         "emote": "Biểu cảm",
         "dance": "Nhảy múa",
         "rest": "Nghỉ ngơi"
-      },
-      "unavailable": "Không tải được tư thế đó, nên nhân vật của bạn tạm thời đứng yên."
+      }
     },
     "view": {
       "label": "Góc nhìn",
@@ -2660,8 +2659,7 @@
       "resetView": "Đặt lại góc nhìn",
       "autoRotate": "Xoay chậm",
       "zoomIn": "Phóng to",
-      "zoomOut": "Thu nhỏ",
-      "backdrop": "Phông nền: {name}"
+      "zoomOut": "Thu nhỏ"
     },
     "backdrops": {
       "glow": "Ánh xanh ngọc",

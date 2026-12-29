@@ -2651,8 +2651,7 @@
         "emote": "表情動作",
         "dance": "跳舞",
         "rest": "休息"
-      },
-      "unavailable": "無法載入這個姿勢，角色暫時保持站立。"
+      }
     },
     "view": {
       "label": "視角",
@@ -2660,8 +2659,7 @@
       "resetView": "重設視角",
       "autoRotate": "緩慢旋轉",
       "zoomIn": "放大",
-      "zoomOut": "縮小",
-      "backdrop": "背景：{name}"
+      "zoomOut": "縮小"
     },
     "backdrops": {
       "glow": "青綠光暈",

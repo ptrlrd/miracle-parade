@@ -2651,8 +2651,7 @@
         "emote": "Gestos",
         "dance": "Baile",
         "rest": "Descansar"
-      },
-      "unavailable": "No se pudo cargar esa pose, así que tu personaje se queda de pie por ahora."
+      }
     },
     "view": {
       "label": "Vista",
@@ -2660,8 +2659,7 @@
       "resetView": "Restablecer vista",
       "autoRotate": "Girar despacio",
       "zoomIn": "Acercar",
-      "zoomOut": "Alejar",
-      "backdrop": "Fondo: {name}"
+      "zoomOut": "Alejar"
     },
     "backdrops": {
       "glow": "Brillo turquesa",

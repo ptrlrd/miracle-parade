@@ -2651,8 +2651,7 @@
         "emote": "감정 표현",
         "dance": "춤추기",
         "rest": "휴식"
-      },
-      "unavailable": "포즈를 불러오지 못해서 캐릭터가 잠시 서 있어요."
+      }
     },
     "view": {
       "label": "보기",
@@ -2660,8 +2659,7 @@
       "resetView": "보기 초기화",
       "autoRotate": "천천히 돌리기",
       "zoomIn": "확대",
-      "zoomOut": "축소",
-      "backdrop": "배경: {name}"
+      "zoomOut": "축소"
     },
     "backdrops": {
       "glow": "청록빛",

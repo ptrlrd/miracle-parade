@@ -12,13 +12,12 @@ import {
 } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { Bookmark, Share2, Shirt } from "lucide-react";
+import { Bookmark, Image as Picture, PersonStanding, Share2, Shirt, type LucideIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { CHARACTER_URL } from "@/app/components/character/manifest-store";
 import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import { useSavedLooks } from "@/app/components/character/saved-looks-store";
 import {
-  BACKDROPS,
   updatePrefs,
   useStudioPrefs,
   type StudioPrefs,
@@ -74,9 +73,11 @@ import {
   type ToggleTarget,
 } from "@/lib/studio-state";
 import type { SetNames } from "@/lib/wardrobe";
+import { BackgroundPanel } from "./BackgroundPanel";
 import { PieceDetails, SetDetails } from "./DetailsDialog";
 import { MoreMenu, type StageView } from "./MoreMenu";
 import { PassportButton, usePassportPortrait } from "./PassportPortraitAction";
+import { PosePanel, poseGroups } from "./PosePanel";
 import { readViewParam, stageViewOf } from "@/lib/passport-view";
 import { SaveLookDialog, SavedLooksDialog } from "./SaveLookDialog";
 import { StudioReturnBar } from "./StudioReturnBar";
@@ -89,10 +90,12 @@ import {
   type StudioCategory,
   type StudioValue,
 } from "./studio-context";
+import { useStageBackground, useStageSize } from "./stage-background";
+import { useStagePanel } from "./stage-panel";
 import { StudioSettings } from "./StudioSettings";
 import { StudioStage } from "./StudioStage";
 import { StudioToolbar } from "./StudioToolbar";
-import { useOnline, useReducedMotion } from "./studio-ui";
+import { ICON, ICON_STROKE, useOnline, useReducedMotion } from "./studio-ui";
 import { NoticeChip, SpokenRegion, StudioVoice } from "./studio-voice";
 import { WardrobePanel } from "./WardrobePanel";
 import { WearingSheet } from "./WearingSheet";
@@ -132,6 +135,39 @@ function StageTip({ children }: { children: ReactNode }) {
     <p className="max-w-full rounded-ctl border border-line-strong bg-chip px-3 py-1.5 text-center text-fine font-bold text-balance text-ink">
       {children}
     </p>
+  );
+}
+
+function PanelButton({
+  icon: Icon,
+  open,
+  panelId,
+  onClick,
+  className,
+  children,
+}: {
+  icon: LucideIcon;
+  open: boolean;
+  panelId: string;
+  onClick: (button: HTMLButtonElement) => void;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-controls={open ? panelId : undefined}
+      onClick={(event) => onClick(event.currentTarget)}
+      className={cn(
+        "inline-flex h-11 min-w-0 cursor-pointer items-center gap-1.5 rounded-ctl border-2 px-2.5 font-display text-small font-extrabold transition-colors duration-150",
+        open ? "border-line bg-pick text-pick-ink" : "border-line bg-chip text-ink hover:border-line-strong",
+        className,
+      )}
+    >
+      <Icon aria-hidden className={cn(ICON, "flex-none max-sm:hidden")} strokeWidth={ICON_STROKE} />
+      <span className="truncate">{children}</span>
+    </button>
   );
 }
 
@@ -186,9 +222,11 @@ export function StudioApp({
   const wearingButton = useRef<HTMLButtonElement | null>(null);
   const [tab, setTab] = useState<StudioCategory>("sets");
   const [searching, setSearching] = useState(false);
+  const shell = useRef<HTMLDivElement | null>(null);
   const [stageStatus, setStageStatus] = useState<StageStatus>("loading");
   const stageReady = stageStatus === "ready";
   const [dialog, setDialog] = useState<StudioDialogName | null>(null);
+  const { id: panelId, open: panel, toggle: togglePanel, close: closePanel } = useStagePanel(shell, dialog !== null);
   const [preset, setPreset] = useState<CameraPreset>("full");
   const [rotateOverride, setRotateOverride] = useState<boolean | null>(null);
   const [unavailable, setUnavailable] = useState<ReadonlySet<string>>(() => new Set());
@@ -298,6 +336,10 @@ export function StudioApp({
     return () => window.removeEventListener("keydown", keys);
   }, [send, announce, dialog, t, canUndo, canRedo]);
 
+  const stageSize = useStageSize(backdrop);
+  const background = useStageBackground(prefs.background, stageSize, () => notify(t("background.failed"), LONG_NOTICE));
+
+  const posed = useMemo(() => poseGroups(index).length > 0, [index]);
   const badPose = person === null && index !== null && state.action !== null && !isMenuAction(index, state.action);
   const linkChecked = useRef(false);
   useEffect(() => {
@@ -470,11 +512,11 @@ export function StudioApp({
   const clipFailed = (id: string) => {
     setUnavailable((known) => new Set([...known, id]));
     if (state.action === id) dispatch({ type: "action", id: null });
-    notify(t("actions.unavailable"));
+    notify(t("actions.failed"), LONG_NOTICE);
   };
-  const cycleBackdrop = () => {
-    const at = BACKDROPS.indexOf(prefs.backdrop);
-    updatePrefs({ backdrop: BACKDROPS[(at + 1) % BACKDROPS.length] });
+  const choosePose = (id: string | null) => {
+    if (id) setUnavailable((known) => new Set([...known].filter((entry) => entry !== id)));
+    send({ type: "action", id });
   };
   const resetView = () => {
     setPreset("full");
@@ -498,7 +540,6 @@ export function StudioApp({
     preset,
     autoRotate,
     canRotate: !reduced,
-    backdropName: t(`backdrops.${prefs.backdrop}`),
     onPreset: (next) => {
       setPreset(next);
       if (next === "close") setRotateOverride(false);
@@ -509,13 +550,12 @@ export function StudioApp({
     },
     onReset: resetView,
     onZoom: (steps) => stage.current?.zoom(steps),
-    onBackdrop: cycleBackdrop,
   };
 
   return (
     <StudioContext.Provider value={value}>
       <StudioReturnBar target={returnTo} applied={applied} />
-      <div className="studio-shell" data-searching={searching || undefined}>
+      <div ref={shell} className="studio-shell" data-searching={(searching && !panel) || undefined}>
         <div className="studio-stage">
           <StudioStage
             look={state.look}
@@ -523,7 +563,8 @@ export function StudioApp({
             quality={quality}
             cameraPreset={preset}
             autoRotate={autoRotate}
-            backdrop={prefs.backdrop}
+            backdrop={background.base}
+            picture={background.shown?.picture ?? null}
             label={stageLabel}
             name={person?.name ?? null}
             handle={stage}
@@ -545,27 +586,71 @@ export function StudioApp({
               </div>
             }
             bottom={
-              <div className="pointer-events-none absolute inset-x-3 bottom-2 z-10 flex flex-col items-center gap-1.5 lg:bottom-3">
-                <NoticeChip voice={voice} />
-                {!online ? (
-                  <StageTip>{t("offline")}</StageTip>
-                ) : hinting && stageReady ? (
-                  <StageTip>{t("hint")}</StageTip>
-                ) : null}
-              </div>
+              <>
+                <div className="pointer-events-none absolute inset-x-3 bottom-14 z-10 flex flex-col items-center gap-1.5 md:inset-x-40 md:bottom-3">
+                  <NoticeChip voice={voice} />
+                  {!online ? (
+                    <StageTip>{t("offline")}</StageTip>
+                  ) : hinting && stageReady && !panel ? (
+                    <StageTip>{t("hint")}</StageTip>
+                  ) : null}
+                </div>
+                <div className="pointer-events-none absolute inset-x-2 bottom-1 z-10 flex justify-between gap-2 *:pointer-events-auto lg:inset-x-3 lg:bottom-3">
+                  {posed && (
+                    <PanelButton
+                      icon={PersonStanding}
+                      open={panel === "pose"}
+                      panelId={panelId}
+                      onClick={(button) => togglePanel("pose", button)}
+                    >
+                      {t("actions.label")}
+                    </PanelButton>
+                  )}
+                  <PanelButton
+                    icon={Picture}
+                    open={panel === "background"}
+                    panelId={panelId}
+                    onClick={(button) => togglePanel("background", button)}
+                    className="ml-auto"
+                  >
+                    {t("background.label")}
+                  </PanelButton>
+                </div>
+              </>
             }
           />
           {dialog?.name === "more" && (
             <MoreMenu
               view={view}
               savedCount={savedLooks.length}
-              unavailable={unavailable}
               onRandom={random}
               onClose={close}
             />
           )}
         </div>
-        <WardrobePanel tab={tab} onTab={setTab} onSearching={setSearching} />
+        <WardrobePanel tab={tab} onTab={setTab} onSearching={setSearching} hidden={panel !== null} />
+        {panel === "pose" && index && (
+          <PosePanel
+            key="pose"
+            panelId={panelId}
+            index={index}
+            value={state.action}
+            still={reduced}
+            onChange={choosePose}
+            onClose={closePanel}
+          />
+        )}
+        {panel === "background" && (
+          <BackgroundPanel
+            key="background"
+            panelId={panelId}
+            value={background.id}
+            loading={background.loading}
+            stage={stageSize}
+            onPick={background.pick}
+            onClose={closePanel}
+          />
+        )}
         <div className="studio-bar flex items-center gap-2">
           <button
             ref={wearingButton}
@@ -649,6 +734,7 @@ export function StudioApp({
           pieces={cardPieces}
           snapshot={() => stage.current?.snapshot(SNAPSHOT) ?? null}
           backdrop={backdrop}
+          background={background.shown}
           minicorner={policy.minicorner}
           neighborName={person?.name ?? null}
           passport={person !== null && !fromPassport ? portrait : null}

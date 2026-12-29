@@ -3,10 +3,12 @@
 import { Suspense, useLayoutEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { reloadManifest, useCharacterManifest } from "@/app/components/character/manifest-store";
+import { useStudioPrefs } from "@/app/components/character/studio-prefs-store";
 import { reloadNeighborManifest, useNeighborManifest } from "@/app/components/character/neighbor-manifest-store";
 import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import { readWho, withWho, type DressPerson } from "@/lib/dress-characters";
 import type { PieceOffers } from "@/lib/piece-offers";
+import { baseOfBackground } from "@/lib/studio-backgrounds";
 import { RETURN_PARAM, WEAR_EVENT, withReturn } from "@/lib/studio-return";
 import type { SetNames } from "@/lib/wardrobe";
 import { NeighborStudio } from "./NeighborStudio";
@@ -118,10 +120,11 @@ function StudioWaiting({
   picker?: ReactNode;
   onRetry?: () => void;
 }) {
+  const { background } = useStudioPrefs();
   return (
     <div className="studio-shell">
       <div className="studio-stage">
-        <div data-backdrop="glow" className="studio-backdrop relative size-full overflow-hidden rounded-panel max-lg:rounded-none">
+        <div data-backdrop={baseOfBackground(background)} className="studio-backdrop relative size-full overflow-hidden rounded-panel max-lg:rounded-none">
           <div className="absolute top-1 left-2 z-20 lg:top-3 lg:left-3">{picker}</div>
           <StageState state={missing ? "failed" : "loading"} name={name} onRetry={onRetry} />
         </div>

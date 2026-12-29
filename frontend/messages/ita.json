@@ -2651,8 +2651,7 @@
         "emote": "Emote",
         "dance": "Danza",
         "rest": "Riposo"
-      },
-      "unavailable": "Non è stato possibile caricare quella posa, quindi per ora il tuo personaggio resta in piedi."
+      }
     },
     "view": {
       "label": "Vista",
@@ -2660,8 +2659,7 @@
       "resetView": "Reimposta vista",
       "autoRotate": "Ruota lentamente",
       "zoomIn": "Ingrandisci",
-      "zoomOut": "Riduci",
-      "backdrop": "Sfondo: {name}"
+      "zoomOut": "Riduci"
     },
     "backdrops": {
       "glow": "Bagliore turchese",

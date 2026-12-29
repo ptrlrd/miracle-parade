@@ -13,6 +13,7 @@ import {
 import type { CameraPreset, Motion } from "@/app/components/model/character-scene";
 import type { Look } from "@/lib/character";
 import { cn } from "@/lib/cn";
+import { pictureStyle, type PictureBackground } from "@/lib/studio-backgrounds";
 import { canShow3d, StageState } from "./StageState";
 
 const ORBIT_KEYS: Record<string, [number, number]> = {
@@ -33,6 +34,7 @@ export function StudioStage({
   name,
   handle,
   backdropRef,
+  picture,
   onStatus,
   onClipFailed,
   onAutoRotateStop,
@@ -56,6 +58,7 @@ export function StudioStage({
   name: string | null;
   handle: RefObject<StageHandle | null>;
   backdropRef?: RefObject<HTMLDivElement | null>;
+  picture?: PictureBackground | null;
   onStatus?: (status: StageStatus) => void;
   onClipFailed: (id: string) => void;
   onAutoRotateStop: () => void;
@@ -96,6 +99,9 @@ export function StudioStage({
       data-backdrop={backdrop}
       className={cn("studio-backdrop relative isolate overflow-hidden rounded-panel", className)}
     >
+      {picture && (
+        <div aria-hidden data-picture={picture.id} className="absolute inset-0" style={pictureStyle(picture)} />
+      )}
       {top}
       <div
         tabIndex={0}

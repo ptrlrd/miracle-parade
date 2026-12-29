@@ -21,6 +21,18 @@ export function cardButton(active: boolean): string {
   );
 }
 
+export function chipTab(selected: boolean): string {
+  return cn(
+    "inline-flex min-h-11 flex-none cursor-pointer items-center gap-2 rounded-ctl border-2 px-3.5 text-small font-extrabold whitespace-nowrap transition-colors duration-150 focus-visible:outline-offset-1",
+    selected
+      ? "border-pick bg-pick text-pick-ink"
+      : "border-line bg-chip text-ink hover:border-line-strong",
+  );
+}
+
+export const CHIP_ROW =
+  "studio-bleed flex gap-1.5 overflow-x-auto py-1 lg:flex-wrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+
 function subscribeTo(query: string): (change: () => void) => () => void {
   return (change) => {
     const list = window.matchMedia(query);

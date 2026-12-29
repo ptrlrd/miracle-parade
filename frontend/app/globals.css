@@ -1574,6 +1574,12 @@ body {
     --studio-outer: var(--panel);
     --studio-floor: color-mix(in srgb, var(--panel-edge) 70%, transparent);
   }
+  .studio-backdrop[data-backdrop="wardrobe"] {
+    --studio-inner: color-mix(in srgb, color-mix(in srgb, var(--lantern) 14%, var(--snow)) 88%, var(--night));
+    --studio-outer: color-mix(in srgb, var(--lantern) 72%, var(--snow));
+    --studio-floor: transparent;
+    background: linear-gradient(var(--studio-outer), var(--studio-inner));
+  }
   @media (width < 64rem) {
     :root[data-cook-bar] .cook-lift-ask {
       --ask-lift: 5.5rem;
@@ -1731,6 +1737,15 @@ body {
   .studio-cards > * {
     content-visibility: auto;
     contain-intrinsic-size: auto 12rem;
+  }
+  .studio-tiles > * {
+    content-visibility: visible;
+  }
+  .studio-tabs.studio-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
 }
 
