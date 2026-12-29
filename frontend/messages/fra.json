@@ -5762,7 +5762,7 @@
     "pageTitle": "Succès : chaque objectif, palier et récompense en points",
     "lead": "Chaque succès de P'tite Planète par groupe, avec l'objectif, ce qu'il faut pour chaque palier et les points qu'il rapporte, ainsi que chaque titre et la façon de l'obtenir.",
     "sections": "Groupes",
-    "tiers": "Paliers",
+    "tiers": "Paliers :",
     "tierLine": "Palier {tier} : {count} pour {points} points",
     "pointsTotal": "{points} points",
     "unavailable": "La liste des succès n'est pas disponible pour le moment. Réessaie dans un instant.",

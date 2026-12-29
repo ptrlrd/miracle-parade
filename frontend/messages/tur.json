@@ -5679,7 +5679,7 @@
     "pageTitle": "Başarımlar: her hedef, kademe ve puan ödülü",
     "lead": "Petit Planet'teki her başarım, gruplarına göre; hedefi, her kademe için gereken miktar ve verdiği puanla birlikte. Bir de her unvan ve nasıl kazanıldığı.",
     "sections": "Gruplar",
-    "tiers": "Kademeler",
+    "tiers": "Kademeler:",
     "tierLine": "Kademe {tier}: {points} puan için {count}",
     "pointsTotal": "{points} puan",
     "unavailable": "Başarım listesi şu anda kullanılamıyor. Birazdan tekrar dene.",

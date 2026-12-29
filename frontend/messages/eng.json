@@ -6302,7 +6302,7 @@
     "pageTitle": "Achievements: every goal, tier and point reward",
     "lead": "Every achievement in Petit Planet by group, with the goal, how much you need for each tier and the points it pays, plus every title and how it is earned.",
     "sections": "Groups",
-    "tiers": "Tiers",
+    "tiers": "Tiers:",
     "tierLine": "Tier {tier}: {count} for {points} points",
     "pointsTotal": "{points} points",
     "unavailable": "The achievement list is not available right now. Try again in a moment.",

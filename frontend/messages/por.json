@@ -5679,7 +5679,7 @@
     "pageTitle": "Conquistas: cada meta, nível e recompensa em pontos",
     "lead": "Cada conquista de Petit Planet por grupo, com a meta, quanto você precisa para cada nível e os pontos que ela paga, além de todos os títulos e como cada um é conquistado.",
     "sections": "Grupos",
-    "tiers": "Níveis",
+    "tiers": "Níveis:",
     "tierLine": "Nível {tier}: {count} para {points} pontos",
     "pointsTotal": "{points} pontos",
     "unavailable": "A lista de conquistas não está disponível agora. Tente de novo daqui a pouco.",

@@ -5679,7 +5679,7 @@
     "pageTitle": "Thành tựu: mọi mục tiêu, bậc và phần thưởng điểm",
     "lead": "Mọi thành tựu trong Petit Planet theo nhóm, cùng mục tiêu, số lượng cần cho mỗi bậc và số điểm trả thưởng, cùng mọi danh hiệu và cách nhận từng danh hiệu.",
     "sections": "Nhóm",
-    "tiers": "Bậc",
+    "tiers": "Bậc:",
     "tierLine": "Bậc {tier}: {count} cho {points} điểm",
     "pointsTotal": "{points} điểm",
     "unavailable": "Danh sách thành tựu hiện chưa có. Thử lại sau ít phút.",

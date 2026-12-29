@@ -52,7 +52,7 @@ export function StepKey({ labels, className }: { labels: AchievementLabels; clas
   const t = useTranslations("achievements");
   return (
     <p aria-hidden className={cn("flex flex-wrap items-center gap-x-1.5 text-fine text-muted", className)}>
-      <span className="font-bold">{t("tiers")}:</span>
+      <span className="font-bold">{t("tiers")}</span>
       <span>{labels.count}</span>
       <span>/</span>
       <Points>{labels.points}</Points>

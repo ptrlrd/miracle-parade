@@ -5679,7 +5679,7 @@
     "pageTitle": "Logros: cada meta, nivel y recompensa de puntos",
     "lead": "Cada logro de Petit Planet por grupo, con la meta, cuánto necesitas para cada nivel y los puntos que paga, además de cada título y cómo se consigue.",
     "sections": "Grupos",
-    "tiers": "Niveles",
+    "tiers": "Niveles:",
     "tierLine": "Nivel {tier}: {count} por {points} puntos",
     "pointsTotal": "{points} puntos",
     "unavailable": "La lista de logros no está disponible ahora. Inténtalo de nuevo en un momento.",

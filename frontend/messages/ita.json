@@ -5679,7 +5679,7 @@
     "pageTitle": "Obiettivi: ogni traguardo, livello e ricompensa in punti",
     "lead": "Ogni obiettivo di Petit Planet per gruppo, con il traguardo, quanto serve per ogni livello e i punti che paga, oltre a ogni titolo e a come si ottiene.",
     "sections": "Gruppi",
-    "tiers": "Livelli",
+    "tiers": "Livelli:",
     "tierLine": "Livello {tier}: {count} per {points} punti",
     "pointsTotal": "{points} punti",
     "unavailable": "L'elenco degli obiettivi non è disponibile in questo momento. Riprova tra un momento.",
