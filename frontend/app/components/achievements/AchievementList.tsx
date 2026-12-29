@@ -27,6 +27,8 @@ export interface AchievementLabels {
 const COLUMNS =
   "md:grid-cols-[minmax(0,9rem)_minmax(0,1fr)_minmax(0,17rem)_4.75rem] lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,24rem)_7rem]";
 
+const TAP_LINK = "link max-sm:-my-3 max-sm:inline-block max-sm:min-w-11 max-sm:py-3";
+
 function Points({ children, className }: { children: string; className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-1 tabular-nums", className)}>
@@ -112,9 +114,9 @@ export function AchievementList({
                 wide && COLUMNS,
               )}
             >
-              <p className="min-w-0 text-lead leading-snug font-bold text-pretty">
+              <p className="min-w-0 text-lead leading-snug font-bold text-pretty break-words">
                 {achievement.nameHref ? (
-                  <Link href={achievement.nameHref} className="link tap tap-flat">
+                  <Link href={achievement.nameHref} className={TAP_LINK}>
                     {achievement.name}
                   </Link>
                 ) : (
@@ -139,7 +141,7 @@ export function AchievementList({
                   />
                 )}
                 {achievement.goalHref ? (
-                  <Link href={achievement.goalHref} className="link tap tap-flat min-w-0">
+                  <Link href={achievement.goalHref} className={cn(TAP_LINK, "min-w-0")}>
                     {achievement.goal}
                   </Link>
                 ) : (
