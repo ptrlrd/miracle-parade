@@ -205,6 +205,14 @@ describe("what is known about each piece", () => {
     }
   });
 
+  it("skips an empty shop row", () => {
+    const offer = { shop: "Mart", price: 5, currency: "Dough" };
+    expect(validPieceFacts({ pieces: { a: { shops: [null, offer] } }, materials: [] })).toEqual({
+      pieces: { a: { shops: [offer] } },
+      materials: [],
+    });
+  });
+
   it("survives the trip through JSON and refuses anything else", () => {
     expect(validPieceFacts(JSON.parse(JSON.stringify(facts)))).toEqual(facts);
     for (const bad of [null, [], {}, { pieces: [], materials: [] }, { pieces: {}, materials: [{}] }, { pieces: { a: null }, materials: [] }]) {

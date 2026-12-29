@@ -196,7 +196,7 @@ export function validPieceFacts(data: unknown): PieceFacts | null {
     pieces: Object.fromEntries(
       Object.entries(pieces).map(([id, fact]) => [
         id,
-        fact.shops ? { ...fact, shops: fact.shops.map(withOwnLink) } : fact,
+        fact.shops ? { ...fact, shops: fact.shops.filter(Boolean).map(withOwnLink) } : fact,
       ]),
     ),
     materials: materials.map(withOwnLink),
