@@ -1757,6 +1757,8 @@
       "meet": "Meet {name}",
       "make": "What to make with what you find",
       "makeJump": "What to make",
+      "chests": "From chests here",
+      "chestsChance": "Each of these is a chance drop from the Surprise Chests in this zone.",
       "encounterIn": "Meet <neighbor></neighbor> on <b>{name}</b>, an encounter islet in <zone></zone>."
     },
     "makeGives": "{source} gives <material></material>",

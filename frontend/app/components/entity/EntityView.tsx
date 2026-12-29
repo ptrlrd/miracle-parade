@@ -178,6 +178,7 @@ import { fromSameSource, furnitureSketches, setCost, similarFurniture, type Furn
 import { dyeAreas, dyeParts, hasDyeCode } from "@/lib/dye-colors";
 import { dishTags, giftMatches, giftTags } from "@/lib/gift-match";
 import { habits } from "@/lib/routine-now";
+import { CHEST_REWARD_KINDS, chestRewards } from "@/lib/chest-rewards";
 import { cropHarvest } from "@/lib/crop-harvest";
 import { seasonEndingNow, seasonRunsNow } from "@/lib/season-now";
 import { fittingVignettes } from "@/lib/vignette-fit";
@@ -2875,6 +2876,26 @@ export async function EntityView({ entity }: { entity: Entity }) {
             jump: t("detail.islet.makeJump"),
             tone: "recipes",
             body: <WhatToMake rows={makes} voice={say("detail.makeGives")} />,
+          });
+        }
+      }
+      if (entity.type !== "encounter" && entity.zone) {
+        const listed = await Promise.all(CHEST_REWARD_KINDS.map((kind) => listEntities(kind).catch(() => [])));
+        const rewards = chestRewards(listed.flat(), entity.zone.section);
+        if (rewards.length > 0) {
+          const chest = say("detail.islet.chests", "detail.islet.chestsChance");
+          sections.push({
+            id: "chests",
+            title: chest.t("detail.islet.chests"),
+            tone: "gallery",
+            body: (
+              <>
+                <Para>
+                  <Spoken locale={chest.locale}>{chest.t("detail.islet.chestsChance")}</Spoken>
+                </Para>
+                <RelRow entities={rewards} />
+              </>
+            ),
           });
         }
       }
