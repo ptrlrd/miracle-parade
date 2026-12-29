@@ -6,7 +6,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
 import { Studio } from "@/app/components/studio/Studio";
 import { StudioSeo } from "@/app/components/studio/StudioSeo";
-import { StudioShareButton } from "@/app/components/studio/StudioShareButton";
 import type { Locale } from "@/i18n/locales";
 import { listEntities } from "@/lib/api";
 import { LOOK_PARAM, STUDIO_PATH } from "@/lib/character";
@@ -111,10 +110,10 @@ async function OutfitStudioPage({ searchParams }: Props) {
       <PageBand
         crumb={{ href: "/tools", label: t("nav.tools") }}
         title={t("studio.title")}
-        actions={<StudioShareButton people={people} className="max-sm:hidden" />}
+        row
       />
-      <PageBody className="gap-3 sm:gap-4 lg:gap-5">
-        <Studio wardrobe={catalog.wardrobe} sets={catalog.sets} people={people} />
+      <PageBody tight className="pt-0! lg:pt-4!">
+        <Studio wardrobe={catalog.wardrobe} sets={catalog.sets} offers={catalog.offers} people={people} />
         <StudioSeo pieces={catalog.counts.pieces} sets={catalog.counts.sets} lead={t("studio.lead")} />
       </PageBody>
       <Suspense fallback={null}>

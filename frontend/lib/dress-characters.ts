@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/locales";
 import { localize } from "@/lib/localize";
 import { MODELS_URL } from "@/lib/site";
+import type { CharacterManifest, PoseStep } from "@/lib/character";
 import type { Neighbor } from "@/types/game-data";
 
 export type DressSize = "small" | "medium" | "big";
@@ -62,6 +63,22 @@ export function publicDressPeople(
     if (!neighbor) return [];
     return [{ ...character, name: localize(neighbor.name, locale) || character.slug, icon: neighbor.icon ?? null }];
   });
+}
+
+const STANCES: Readonly<Record<string, readonly PoseStep[]>> = {
+  manna: [
+    { bone: "Tail_B_A01", rotation: [-0.0091, -0.0867, -0.1041, 0.9907] },
+    { bone: "Tail_B_A02", rotation: [-0.0149, -0.121, -0.121, 0.9851] },
+    { bone: "Tail_B_A03", rotation: [-0.0106, -0.1214, -0.0865, 0.9888] },
+    { bone: "Tail_B_A04", rotation: [-0.0043, -0.1218, -0.0346, 0.9919] },
+    { bone: "Tail_B_A05", rotation: [0.0024, -0.0697, 0.0348, 0.997] },
+    { bone: "Tail_B_A06", rotation: [0.0, 0.0, 0.1219, 0.9925] },
+  ],
+};
+
+export function withStance(manifest: CharacterManifest, character: DressCharacter): CharacterManifest {
+  const stance = STANCES[character.slug];
+  return stance ? { ...manifest, body: { ...manifest.body, stance: [...stance] } } : manifest;
 }
 
 export function dressManifestUrl(character: DressCharacter): string {

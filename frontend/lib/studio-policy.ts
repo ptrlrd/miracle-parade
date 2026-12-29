@@ -11,7 +11,6 @@ export interface StudioPolicy {
   random: boolean;
   minicorner: boolean;
   neverBare: boolean;
-  hideEmptyCategories: boolean;
 }
 
 export function studioPolicy(character: DressCharacter | null): StudioPolicy {
@@ -26,6 +25,5 @@ export function studioPolicy(character: DressCharacter | null): StudioPolicy {
     random: player,
     minicorner: player,
     neverBare: !player,
-    hideEmptyCategories: !player,
   };
 }

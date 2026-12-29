@@ -830,6 +830,18 @@
     }
   },
   "home": {
+    "todo": {
+      "title": "Yang bisa dilakukan",
+      "lines": {
+        "blueprints": "Kode cetak biru untuk disalin, lengkap dengan gambar",
+        "studio": "Coba setiap pakaian dalam 3D",
+        "planner": "Coba tata letak furnitur di denah lantaimu",
+        "friends": "Temukan pemain di servermu untuk ditambahkan",
+        "questions": "Tanya pemain lain, atau jawab pertanyaan mereka",
+        "catchRecords": "Lihat tangkapan terbesar dan tambahkan punyamu",
+        "discord": "Mobai menjawab pertanyaan wiki di servermu"
+      }
+    },
     "heroLead": "Wiki dan database komunitas untuk Petit Planet. Tetangga, hewan, furnitur, resep, dan setiap planetoid di Starsea.",
     "todayTitle": "Hari ini di planetmu",
     "todayLead": "Pilih musim, cuaca, dan waktu di planetmu untuk melihat apa saja yang sedang muncul. Pilihanmu tersimpan di perangkat ini.",
@@ -1068,6 +1080,8 @@
       }
     },
     "labels": {
+      "role": "Peran",
+      "zone": "Zona",
       "sortCatalog": "Urutan bawaan",
       "sortOmnidex": "Urutan Omnidex",
       "sortName": "Nama (A ke Z)",
@@ -1128,7 +1142,9 @@
       "style": "Gaya",
       "kind": "Kategori game",
       "request": "Permintaan penataan",
-      "spentAt": "Dipakai di"
+      "spentAt": "Dipakai di",
+      "find": "Yang bisa ditemukan",
+      "about": "Tentang"
     },
     "showMore": "Tampilkan lagi (sisa {count})",
     "metaTitles": {
@@ -1145,7 +1161,9 @@
       "potted": "Permintaan tanaman pot",
       "table": "Permintaan meja"
     },
-    "findLoading": "Memuat semua entri agar peramban bisa mencarinya semua."
+    "findLoading": "Memuat semua entri agar peramban bisa mencarinya semua.",
+    "itemBox": "{count, plural, other {# kemungkinan item}}",
+    "itemGrows": "Menumbuhkan {crop}"
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1164,6 +1182,7 @@
     "sellPrice": "Harga jual",
     "seedPrice": "Harga benih",
     "growthTime": "Waktu tumbuh",
+    "harvests": "Jumlah panen",
     "regrows": "Tumbuh kembali",
     "set": "Set",
     "size": "Ukuran",
@@ -1400,7 +1419,38 @@
       "houseConflict": "Teks dan data game tidak cocok di sini; kami menampilkan yang diperiksa misi.",
       "inGame": "Di dalam game",
       "seasonEndTitle": "Saat musim berakhir",
+      "seasonEnds": "Musim ini berakhir {date}. Setelah itu kamu tidak bisa mengklaim Kenang-Kenangannya.",
+      "seasonEnded": "Musim ini sudah berakhir {date}. Kamu tidak bisa lagi mengklaim Kenang-Kenangannya.",
       "seasonEndConverts": "Sisanya berubah menjadi {currency}."
+    },
+    "islet": {
+      "in": {
+        "ore": "<b>{name}</b> adalah Islet bijih di <zone></zone>.",
+        "crop": "<b>{name}</b> adalah Islet hasil panen di <zone></zone>.",
+        "specialty": "<b>{name}</b> adalah Islet produk lokal di <zone></zone>.",
+        "saltwater-fish": "<b>{name}</b> adalah Islet ikan air asin di <zone></zone>.",
+        "freshwater-fish": "<b>{name}</b> adalah Islet ikan air tawar di <zone></zone>.",
+        "mixed-fish": "<b>{name}</b> adalah Islet ikan air tawar dan ikan laut di <zone></zone>.",
+        "insect": "<b>{name}</b> adalah Islet serangga di <zone></zone>.",
+        "shore": "<b>{name}</b> adalah Islet hewan pesisir di <zone></zone>.",
+        "gameplay": "<b>{name}</b> adalah Islet gameplay di <zone></zone>.",
+        "encounter": "<b>{name}</b> adalah Islet pertemuan di <zone></zone>.",
+        "other": "<b>{name}</b> adalah Islet di <zone></zone>."
+      },
+      "openStart": "Terbuka dari awal.",
+      "openLandings": "{count, plural, other {Terbuka setelah kamu mendarat di # Islet berbeda.}}",
+      "lookFor": "Cari <items></items>.",
+      "features": "{count, plural, other {Ada # hewan unggulan.}}",
+      "fishCount": "{count} ikan",
+      "creatureCount": "{count, plural, other {# hewan}}",
+      "openAfter": "{count, plural, other {Setelah # Islet}}",
+      "tiers": "Versi yang kamu datangi tergantung keberuntungan: {chances}.",
+      "meet": "Temui {name}",
+      "make": "Yang bisa dibuat dari temuanmu",
+      "makeJump": "Yang bisa dibuat",
+      "chests": "Dari peti di sini",
+      "chestsChance": "Masing-masing punya peluang keluar dari Surprise Box di zona ini.",
+      "encounterIn": "Temui <neighbor></neighbor> di <b>{name}</b>, Islet pertemuan di <zone></zone>."
     }
   },
   "plate": {
@@ -2016,6 +2066,7 @@
     "taskListsJump": "Lompat ke daftar tugas"
   },
   "toolsPage": {
+    "callsKept": "Menyimpan hitunganmu di browser ini. Tidak perlu masuk.",
     "title": "Alat",
     "lead": "Semua yang bisa kamu pakai di atas wiki: daftar periksa harian, perencana rumah, pakaian dan pelayaran, kalkulator, pencarian cepat, dan papan untuk bertemu pemain lain.",
     "main": "Mulai dari sini",
@@ -2171,6 +2222,14 @@
       }
     },
     "topics": "Detail di halaman",
+    "howItWorks": "Cara kerjanya",
+    "voyageSteps": {
+      "anchors": "<b>Dapatkan <link>Star Anchor</link>.</b> 2 yang pertama gratis di Loomix Mart. Setelah itu dijual 3 per hari seharga 300 Footprint per buah, dan kamu bisa menyimpan 10.",
+      "leave": "<b>Berangkat dari Stasiun Planet.</b> <link>Elsasani</link> yang menyetir.",
+      "zone": "<b>Pilih <link>zona Starsea</link>.</b> Masing-masing punya 12 Islet: 8 terbuka dari awal, dan 4 lagi setelah kamu mendarat di 8 Islet berbeda.",
+      "land": "<b>Mendarat di Islet.</b> Setiap pendaratan memakai 1 Star Anchor. <link>Lihat isi tiap Islet</link> sebelum memakainya.",
+      "bring": "<b>Ajak Tetangga.</b> Masing-masing punya kemampuan mengumpulkan sendiri. <link>Temukan pendamping terbaik</link> untuk yang ingin kamu kumpulkan."
+    },
     "openHub": "Buka ikhtisar"
   },
   "greennote": {
@@ -2427,6 +2486,9 @@
   "server": {
     "label": "Server",
     "timeNow": "Sekarang pukul {time} di server {server}",
+    "seasonEnds": "{season} berakhir {date}.",
+    "seasonDaysLeft": "{days, plural, =0 {{season} berakhir hari ini, {date}.} other {{season} berakhir {date}. Sisa # hari.}}",
+    "seasonEnded": "{season} sudah berakhir {date}.",
     "names": {
       "america": "Amerika",
       "europe": "Eropa",
@@ -2607,21 +2669,17 @@
     },
     "search": {
       "label": "Cari set dan pakaian",
-      "placeholder": "Cari berdasarkan nama atau ID",
+      "placeholder": "Cari semua pakaian",
       "results": "{count, plural, =0 {Tidak ada yang cocok} other {# hasil}}",
       "clear": "Hapus pencarian",
-      "emptyHint": "Coba nama yang lebih pendek, ejaan lain, atau nomor dari halaman wiki sebuah item.",
-      "sets": "Set pakaian"
+      "sets": "Set pakaian",
+      "none": "Tidak ada pakaian yang cocok dengan \"{query}\"."
     },
     "sort": {
       "label": "Urutkan",
       "game": "Urutan game",
       "name": "Nama A–Z",
       "worn": "Yang dipakai dulu"
-    },
-    "count": {
-      "sets": "{count, plural, other {# set}}",
-      "items": "{count, plural, other {# item}}"
     },
     "showMore": "Tampilkan {count} lagi",
     "pieceCount": "{count, plural, other {# item}}",
@@ -2631,26 +2689,25 @@
       "open": "Detail",
       "openFor": "Detail {name}",
       "title": "Detail",
-      "tryOn": "Coba pakai",
-      "wearing": "Sedang kamu pakai",
-      "wiki": "Halaman wiki: cara mendapatkan dan harganya",
       "setPage": "Buka halaman wiki set",
       "idLine": "{slot} · {id}",
       "replaces": "Menggantikan: {slots}",
       "showOff": "Pamerkan",
       "pieces": "Item dalam set ini",
       "close": "Tutup",
-      "idShort": "ID {id}"
+      "whereTitle": "Tempat mendapatkannya",
+      "takeOff": "Lepas",
+      "seeWiki": "Lihat halaman wiki"
     },
     "toolbar": {
       "label": "Alat tampilan",
-      "random": "Set acak",
+      "random": "Beri aku kejutan",
       "undo": "Urungkan",
       "redo": "Ulangi",
-      "reset": "Atur ulang pakaian",
       "scan": "Pindai tangkapan layar",
       "saved": "{count, plural, =0 {Tampilan tersimpan} other {# tampilan tersimpan}}",
-      "uid": "Impor dari UID"
+      "uid": "Impor dari UID",
+      "more": "Lainnya"
     },
     "actions": {
       "label": "Pose",
@@ -2662,18 +2719,17 @@
         "dance": "Menari",
         "rest": "Istirahat"
       },
-      "unavailable": "Pose itu tidak bisa dimuat, jadi karaktermu berdiri dulu untuk sementara."
+      "groupsLabel": "Jenis pose",
+      "still": "Animasi dimatikan di perangkatmu, jadi pose tetap diam.",
+      "failed": "Pose itu gagal dimuat. Coba lagi, atau pilih yang lain."
     },
     "view": {
       "label": "Tampilan",
       "closeUp": "Dekat",
-      "fullBody": "Seluruh badan",
       "resetView": "Atur ulang tampilan",
       "autoRotate": "Putar pelan",
       "zoomIn": "Perbesar",
-      "zoomOut": "Perkecil",
-      "backdrop": "Latar: {name}",
-      "settings": "Pengaturan"
+      "zoomOut": "Perkecil"
     },
     "backdrops": {
       "glow": "Cahaya toska",
@@ -2682,9 +2738,8 @@
       "paper": "Kertas pucat"
     },
     "settings": {
-      "title": "Pengaturan studio",
       "open": "Pengaturan",
-      "quality": "Kualitas pratinjau",
+      "quality": "Kualitas gambar",
       "qualityHint": "Ringan lebih ramah untuk ponsel lama; HD paling tajam.",
       "auto": "Otomatis",
       "hd": "HD",
@@ -2696,13 +2751,8 @@
     "loading": "Membuka studio…",
     "wearingCount": "{count, plural, other {Dipakai #}}",
     "wearingTitle": "Yang sedang kamu pakai",
-    "change": "Ganti {slot}",
-    "changeShort": "Ganti",
-    "starterTag": "Pemula",
-    "starterNote": "Pakaian pemula",
     "resetOutfit": "Atur ulang pakaian",
     "draft": {
-      "discard": "Buang perubahan",
       "apply": "Jadikan karakterku",
       "applyShort": "Terapkan",
       "applied": "Ini sekarang karaktermu.",
@@ -2733,7 +2783,6 @@
     },
     "share": {
       "button": "Bagikan",
-      "header": "Bagikan tampilan 3D-ku",
       "title": "Bagikan tampilan ini",
       "making": "Menggambar kartumu…",
       "cardAlt": "Kartu berbagi untuk {name}",
@@ -2760,7 +2809,9 @@
       "imageFailed": "Tidak bisa menyalin gambar. Gunakan Unduh PNG saja.",
       "appsFailed": "Berbagi tidak terbuka. Salin tautannya saja.",
       "metaDescription": "Tampilan yang dibuat di My Look ({pieces}). Buka tautannya untuk melihatnya dalam 3D dan mencobanya.",
-      "minicorner": "Kirim ke MiniCorner"
+      "minicorner": "Kirim ke MiniCorner",
+      "pictureFailed": "Gambarnya gagal dibuat kali ini. Tautanmu tetap berfungsi.",
+      "passportNote": "Membuka halaman paspormu. Masuk di sana untuk menyimpannya di akunmu."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2769,7 +2820,7 @@
       "undid": "Perubahan terakhir diurungkan",
       "redid": "Perubahan diulangi",
       "keys": "Seret atau gunakan tombol panah untuk memutar, plus dan minus untuk zoom, dan 0 untuk mengatur ulang tampilan.",
-      "discarded": "Perubahanmu dibuang"
+      "wearingHere": "ada yang dipakai di sini"
     },
     "seo": {
       "heading": "Dandani karakter Petit Planet-mu dalam 3D",
@@ -2784,7 +2835,7 @@
       "q3": "Bagaimana cara membagikan tampilan?",
       "a3": "Tekan Bagikan untuk membuat kartu gambar berisi tampilan, namanya, dan item-itemnya. Salin gambar atau tautannya, atau langsung posting ke X, Facebook, Reddit, atau Bluesky. Tautan itu membuka pakaian, warna, dan pose yang sama untuk siapa pun."
     },
-    "badLink": "Sebagian tautan itu tidak ada di studio, jadi dilewati.",
+    "badLink": "Sebagian tautan itu tidak berfungsi, jadi kami lewati.",
     "return": {
       "account": "Kembali ke akunmu",
       "passport": "Kembali ke foto paspormu",
@@ -2806,7 +2857,6 @@
       "accessories": "Aksesori",
       "appearance": "Penampilan"
     },
-    "dressUp": "Ganti Pakaian",
     "swatch": {
       "skin": "Warna kulit #{n}",
       "hair": "Warna rambut {n}",
@@ -2826,7 +2876,6 @@
     },
     "dress": {
       "title": "Siapa yang mau didandani?",
-      "rowLabel": "Mendandani",
       "you": "Kamu",
       "lookFor": "Tampilan untuk {name}",
       "pieceFailed": "Item itu gagal dimuat, jadi tampilan sebelumnya tetap ditampilkan.",
@@ -2834,7 +2883,8 @@
       "shareIncludes": "Tautan ini memuat seluruh tampilan untuk {name}. Pakaian awal {name} tidak dihitung.",
       "sharePost": "Lihat outfit {name} di My Look! #PetitPlanet {url}",
       "sharePostCount": "Lihat outfit {name} ({count} item) di My Look! #PetitPlanet {url}",
-      "shareReddit": "Outfit {name} di My Look untuk Petit Planet"
+      "shareReddit": "Outfit {name} di My Look untuk Petit Planet",
+      "ownLooks": "Setiap karakter menyimpan tampilannya sendiri."
     },
     "passport": {
       "button": "Pakai untuk paspor saya",
@@ -2853,6 +2903,132 @@
         "body": "Peramban ini tidak bisa menyimpan tampilan, jadi paspormu tidak berubah."
       },
       "savedMine": "Karaktermu sekarang jadi potret di paspormu."
+    },
+    "hint": "Pilih apa saja untuk dicoba. Geser untuk memutar.",
+    "offline": "Kamu sedang offline. Item baru tidak akan dimuat sampai kamu online lagi.",
+    "cameOff": "{name} dipakai. {removed} dilepas.",
+    "pieceFailed": "{piece} gagal dimuat, jadi tidak ada yang berubah. Ketuk untuk mencoba lagi.",
+    "unknownWho": "Karakter itu tidak ada di studio, jadi ini karaktermu.",
+    "setPieces": "{count} dari {total} item",
+    "back": {
+      "you": "Kembali ke karaktermu.",
+      "neighbor": "{name} kembali memakai pakaiannya sendiri."
+    },
+    "stage": {
+      "loading": "Menyiapkan {name}…",
+      "loadingYou": "Menyiapkan karaktermu…",
+      "slow": "Masih memuat. Koneksimu mungkin lambat.",
+      "failed": "{name} gagal dimuat. Periksa koneksimu dan coba lagi.",
+      "failedYou": "Karaktermu gagal dimuat. Periksa koneksimu dan coba lagi.",
+      "no3d": "Browser ini tidak bisa menampilkan 3D. Kamu tetap bisa melihat-lihat pakaian dan tempat mendapatkannya.",
+      "retry": "Coba lagi"
+    },
+    "offers": {
+      "priced": "{shop}: {price, number} {currency}",
+      "amount": "{price, number} {currency}",
+      "yourself": "Untuk dirimu: {shop}, {price, number} {currency}",
+      "yourselfUnpriced": "Untuk dirimu: {shop}",
+      "unknown": "Kami belum tahu di mana mendapatkannya."
+    },
+    "wearing": {
+      "title": "Yang sedang dipakai {name}",
+      "rest": "Selebihnya milik {name} sendiri.",
+      "restYou": "Selebihnya milik karaktermu sendiri.",
+      "total": "Semuanya: {amount}",
+      "missing": "Tidak termasuk {count, plural, other {# item}} tanpa harga toko.",
+      "empty": "{name} memakai pakaiannya sendiri. Pilih sesuatu untuk dicoba.",
+      "emptyYou": "Karaktermu memakai pakaiannya sendiri. Pilih sesuatu untuk dicoba."
+    },
+    "panel": {
+      "done": "Selesai"
+    },
+    "background": {
+      "label": "Latar",
+      "plain": "Lemari dan warna polos",
+      "groupsLabel": "Jenis latar",
+      "failed": "Latar itu gagal dimuat. Coba yang lain.",
+      "groups": {
+        "soft": "Warna lembut",
+        "sky": "Langit berbintang",
+        "meadow": "Padang rumput dan hutan",
+        "water": "Pantai dan danau",
+        "snow": "Salju dan es",
+        "pattern": "Pola"
+      },
+      "names": {
+        "wardrobe": "Lemari",
+        "cream-mist": "Kabut krem",
+        "teal-mist": "Kabut toska",
+        "lilac-mist": "Kabut lila",
+        "golden-mist": "Kabut emas",
+        "pastel-shimmer": "Kilau pastel",
+        "dawn-glow": "Cahaya fajar",
+        "spring-green": "Hijau musim semi",
+        "soft-green": "Hijau lembut",
+        "window-light": "Cahaya jendela",
+        "deep-blue": "Biru tua",
+        "blue-swirl": "Pusaran biru",
+        "river-of-stars": "Sungai bintang",
+        "sprout-hourglass": "Jam pasir tunas",
+        "starlit-sea": "Laut berbintang",
+        "shooting-stars": "Bintang jatuh",
+        "midnight-glow": "Cahaya tengah malam",
+        "dusk-planets": "Planet saat senja",
+        "floating-planets": "Planet melayang",
+        "stardust": "Debu bintang",
+        "purple-nebula": "Nebula ungu",
+        "blue-nebula": "Nebula biru",
+        "comet-hills": "Bukit komet",
+        "meteor-shower": "Hujan meteor",
+        "star-garland": "Untaian bintang",
+        "rainbow-meadow": "Padang pelangi",
+        "rainy-meadow": "Padang saat hujan",
+        "night-valley": "Lembah malam",
+        "moon-meadow": "Padang di bawah bulan",
+        "falling-lights": "Cahaya berjatuhan",
+        "pink-tree": "Pohon merah muda",
+        "autumn-tree": "Pohon musim gugur",
+        "sunny-cliffs": "Tebing cerah",
+        "garden-gate": "Gerbang taman",
+        "wheat-terraces": "Terasering gandum",
+        "garden-path": "Jalan setapak taman",
+        "breezy-woods": "Hutan semilir",
+        "puffy-meadow": "Padang empuk",
+        "wheat-at-sundown": "Gandum saat senja",
+        "savanna-sunset": "Senja di sabana",
+        "peach-grove": "Kebun persik",
+        "cloud-bunny": "Kelinci awan",
+        "forest-glow": "Cahaya hutan",
+        "sandy-beach": "Pantai berpasir",
+        "night-lake": "Danau malam",
+        "orchard-beach": "Pantai kebun buah",
+        "quiet-shore": "Pesisir tenang",
+        "night-beach": "Pantai malam",
+        "winter-shore": "Pesisir musim dingin",
+        "winter-sky": "Langit musim dingin",
+        "midnight-snow": "Salju tengah malam",
+        "snowy-island": "Pulau bersalju",
+        "snowy-haze": "Kabut salju",
+        "frosty-blur": "Buram beku",
+        "snowy-garden": "Taman bersalju",
+        "snowy-beach": "Pantai bersalju",
+        "snowy-courtyard": "Halaman bersalju",
+        "snowy-canyon": "Ngarai bersalju",
+        "snowy-pines": "Pinus bersalju",
+        "snowy-pond": "Kolam bersalju",
+        "snowflake-night": "Malam kepingan salju",
+        "ice-cave": "Gua es",
+        "lime-splash": "Cipratan limau",
+        "green-stage": "Panggung hijau",
+        "pink-hearts": "Hati merah muda",
+        "lilac-lace": "Renda lila",
+        "stars-and-dots": "Bintang dan titik",
+        "big-stars": "Bintang besar",
+        "little-leaves": "Daun kecil",
+        "purple-faces": "Wajah ungu",
+        "wooden-boards": "Papan kayu",
+        "orange-tiles": "Ubin oranye"
+      }
     }
   },
   "look": {
@@ -2966,6 +3142,7 @@
     "failed": "Daftar item tidak bisa dimuat.",
     "retry": "Coba lagi",
     "tryThese": "Material yang paling sering dipakai",
+    "example": "Contohnya",
     "count": "{count, plural, other {# hasil}}",
     "noMatch": "Tidak ada item yang cocok dengan \"{query}\". Periksa ejaannya atau coba nama yang lebih pendek.",
     "sources": "Asalnya",
@@ -3400,6 +3577,7 @@
     "about": "Cara kerjanya",
     "lead": "Lihat planet mana yang saat ini membayar paling mahal untuk tanaman panen di Greenmarket dan apa yang dijual Glenn's Goods mereka hari ini, lalu kunjungi dengan Star Code. Memdaftarkan planetmu hanya butuh semenit dan tidak perlu akun.",
     "visitHint": "Masukkan Star Code di dalam game untuk mengunjungi planet itu. Penjualan dan pembelian di planet lain memiliki batas harian.",
+    "mobaiAlert": "<link>Mobai</link> bisa mengirimimu pesan saat sebuah planet memposting harga tanaman panen atau barang toko yang kamu cari: ketik <command>/market alert add</command> di Discord.",
     "viewLegend": "Toko",
     "views": {
       "crops": "Greenmarket",
@@ -3501,7 +3679,18 @@
       "noPrice": "Harga belum dicantumkan",
       "onlyGoods": "Belum ada harga tanaman, tetapi hari ini {count} planet sudah mendaftarkan stok {place}.",
       "onlyCrops": "Belum ada stok {place}, tetapi {count} planet sudah memasang harga tanaman.",
-      "seeView": "Lihat {place}"
+      "seeView": "Lihat {place}",
+      "refreshFailed": "Tidak bisa memperbarui. Ini harga terakhir yang kami muat.",
+      "refreshFailedCrops": "Tidak bisa memperbarui, dan semua harga yang sudah dimuat tidak berlaku lagi. Halaman ini mencoba lagi setiap menit.",
+      "refreshFailedGoods": "Tidak bisa memperbarui, dan semua stok yang sudah dimuat tidak berlaku lagi. Halaman ini mencoba lagi setiap menit."
+    },
+    "filling": {
+      "crops": "Harga berganti pada {time}. Hasil pindaian masih berdatangan, jadi daftar ini akan terisi dalam beberapa jam ke depan.",
+      "goods": "Glenn's Goods berganti stok pada {time}. Hasil pindaian masih berdatangan, jadi daftar ini akan terisi dalam beberapa jam ke depan.",
+      "untimed": "Hasil pindaian masih berdatangan, jadi daftar ini akan terisi dalam beberapa jam ke depan.",
+      "noCrop": "Harga berganti pada {time}. Belum ada planet dengan harga {name}, tapi hasil pindaian masih berdatangan.",
+      "noGood": "Glenn's Goods berganti stok pada {time}. Belum ada planet yang menjual {name}, tapi hasil pindaian masih berdatangan.",
+      "noneUntimed": "Belum ada planet yang punya {name}, tapi hasil pindaian masih berdatangan."
     },
     "filters": {
       "label": "Jenis",
@@ -3517,7 +3706,11 @@
       "copy": "Salin",
       "page": "{name} di wiki",
       "sellers": "{count, plural, other {# planet menjualnya hari ini}}",
-      "buyers": "{count, plural, other {# planet mendaftarkan harga}}"
+      "buyers": "{count, plural, other {# planet mendaftarkan harga}}",
+      "more": "Tampilkan planet lainnya",
+      "first": "Ini {shown} dari {count, number} planet, mulai dari yang termurah.",
+      "sellersFailed": "Planet hasil pindaian yang menjual ini tidak bisa dimuat sekarang.",
+      "buyersFailed": "Planet hasil pindaian yang membeli ini tidak bisa dimuat sekarang."
     },
     "crops": {
       "noPrice": "Belum ada harga",
@@ -3787,6 +3980,98 @@
           "title": "Tukar"
         }
       }
+    },
+    "planetScan": {
+      "lead": "Pindai planetmu dan harga tanaman panennya masuk ke Pasar.",
+      "button": "Pindai planetku",
+      "starting": "Memulai pemindaian",
+      "credit": "Pemindaian dilakukan oleh mitra kami, <link>Glenn's Goods</link>",
+      "creditPlain": "Pemindaian dilakukan oleh mitra kami, Glenn's Goods",
+      "otherServer": "Planet ini ada di {server}. Server yang kamu simpan adalah {saved}, dan itu tidak berubah.",
+      "replacesOther": "Sekarang kamu mendaftarkan {code}. Memindai planet ini akan menggantikannya.",
+      "replacesTyped": "Harga hasil pindaian menggantikan yang kamu ketik. Barang tokomu tetap.",
+      "keep": "Biarkan planetku tetap terdaftar",
+      "keepHint": "Planetmu dipindai lagi setiap kali harga berubah, selama {days} hari. Kamu bisa mematikannya di sini.",
+      "keepUntil": "Dipindai lagi setiap kali harga berubah sampai {date}.",
+      "keepOff": "Planetmu tidak lagi dipindai ulang.",
+      "overwrite": "Browser ini juga mendaftarkan {code} tanpa akun. Memindai sekarang akan menghapus daftar itu.",
+      "overwriteYes": "Hapus dan pindai",
+      "overwriteNo": "Simpan keduanya",
+      "overwriteSave": "Browser ini juga mendaftarkan {code} tanpa akun. Tekan tombolnya sekali lagi untuk menghapus daftar itu dan menyimpan yang ini.",
+      "keepEnded": "{code} tidak lagi dipindai ulang. Pindai untuk memulai lagi.",
+      "otherWays": "Cara lain untuk mendaftar",
+      "byUid": "Impor dari UID",
+      "waiting": "Dalam antrean",
+      "place": "Posisi antrean: {position}",
+      "seconds": "Sekitar {seconds} detik",
+      "minutes": "{minutes, plural, other {Sekitar # menit}}",
+      "working": "Memindai {code}",
+      "canClose": "Kamu bisa menutup ini. Planetmu masuk ke Pasar setelah pemindaian selesai.",
+      "slow": "Ini lebih lama dari biasanya. Pemindaian masih berjalan.",
+      "paused": "Pemindai sedang istirahat sebentar. Posisimu di antrean tetap disimpan.",
+      "offline": "Kamu sedang offline. Pemindaian masih berjalan.",
+      "stop": "Hentikan pemindaian",
+      "stopped": "Pemindaian dihentikan. Tidak ada yang didaftarkan.",
+      "close": "Tutup",
+      "show": "Tampilkan",
+      "again": "Pindai lagi",
+      "againIn": "Pindai lagi dalam {minutes} mnt",
+      "done": "Planetmu sudah terdaftar",
+      "until": "Harga ini tampil sampai {time}.",
+      "ownStock": "{count, plural, other {# barang}} di tokomu",
+      "stock": "{count, plural, other {# barang}} di toko",
+      "seeStock": "Lihat di glennsgoods.com",
+      "addItems": "Tambahkan barang yang kamu jual",
+      "finish": "Selesai",
+      "running": "Memindai {code}",
+      "failedLine": "Pemindaian {code} gagal.",
+      "missed": "Pemindaian terakhir gagal. Yang berikutnya setelah perubahan harga berikutnya.",
+      "scanned": "Dipindai {age}",
+      "scannedUntil": "Dipindai {age} · Harga sampai {time}",
+      "ended": "Harga hasil pindaian berakhir pada {time}.",
+      "partnerPrices": "Dipindai oleh Glenn's Goods · Harga sampai {time}",
+      "partnerStock": "Dipindai oleh Glenn's Goods · Stok berganti pada {time}",
+      "checked": "Diperbarui {age}",
+      "reported": "Dilaporkan pemain {age}",
+      "problems": {
+        "empty": "Ketik Star Code-mu dulu.",
+        "noPrices": "Greenmarket-mu sedang tidak punya harga, jadi tidak ada yang bisa didaftarkan. Daftarmu tidak berubah.",
+        "closed": "Planet ini tidak bisa dipindai sekarang. Coba lagi nanti, atau daftarkan dengan cara lain sekarang.",
+        "gone": "{code} tidak dipakai. Periksa Star Code-mu di dalam game.",
+        "shape": "{code} bukan Star Code. Bentuknya seperti USA-1234567908.",
+        "busy": "Pemindai menerima banyak permintaan. Tunggu tombolnya muncul lagi, lalu pindai.",
+        "daily": "{code} sudah mencapai batas pindai hari ini. Pindai lagi besok, atau daftarkan dengan cara lain sekarang.",
+        "down": "Pemindai sedang tidak merespons. Daftarmu tidak berubah.",
+        "oldPrices": "Harga baru saja berubah, dan pemindai belum membaca planetmu lagi. Coba sebentar lagi.",
+        "full": "Antrean sedang penuh. Tunggu tombolnya muncul lagi, lalu pindai.",
+        "lost": "Pemindaian tidak selesai. Pindai lagi.",
+        "limit": "Kamu baru saja memindai berkali-kali. Tunggu tombolnya muncul lagi, lalu pindai.",
+        "dayScans": "Jatah pindaimu hari ini sudah habis. Pindai lagi besok, atau daftarkan planetmu dengan cara lain sekarang.",
+        "dayCodes": "Kamu sudah memindai planet berbeda sebanyak batas hari ini. Pindai lagi salah satunya, atau kembali besok.",
+        "newListings": "Terlalu banyak daftar baru dari jaringan ini hari ini. Masuk untuk mendaftarkan planetmu, atau coba lagi besok.",
+        "unavailable": "Pemindaian sedang tidak tersedia. Daftarkan planetmu dengan cara lain."
+      }
+    },
+    "officialPosts": {
+      "open": "Tampilkan postingan pasarku",
+      "title": "Postinganmu di pasar resmi",
+      "lead": "Ketik UID-mu untuk melihat apa saja yang sudah kamu posting.",
+      "uid": "UID",
+      "button": "Tampilkan postinganku",
+      "again": "Cari lagi",
+      "loading": "Mencari postinganmu",
+      "count": "{count, plural, other {# postingan}}",
+      "read": "Dibaca dari pasar resmi {age}.",
+      "credit": "Dari mitra kami, <link>Glenn's Goods</link>",
+      "stale": "Data ini dibaca {age}. Postingan yang lebih baru belum ada.",
+      "unnamed": "Item tidak dikenal",
+      "noCode": "Tanpa Star Code",
+      "noCodeHint": "Pengunjung tidak bisa menemukan planetmu dari postingan tanpa Star Code. Centang kotak untuk menampilkannya saat memposting.",
+      "notRead": "Pasar resmi untuk {server} belum dibaca. Kembali lagi nanti.",
+      "none": "Tidak ada postingan dari UID {uid} di {server}. Postingan baru bisa butuh waktu untuk muncul. Yang lama hilang saat pemain lain memposting.",
+      "badUid": "UID terdiri dari 9 angka. Kamu bisa menemukannya di profilmu dalam game.",
+      "failed": "Postinganmu tidak bisa dimuat sekarang. Coba lagi beberapa menit lagi.",
+      "limited": "Kamu baru saja mencari berkali-kali. Tunggu satu menit, lalu cari lagi."
     }
   },
   "starseaCall": {
@@ -4204,11 +4489,30 @@
     "join": "Gabung ke Discord kami",
     "dashboard": "Buka dasbor",
     "addNote": "Untuk menambahkan bot, kamu perlu izin Kelola Server di server yang kamu pilih. Kalau ingin mencoba perintahnya dulu, gabung ke Discord kami, tempat Mobai sudah berjalan. Setelah bot ditambahkan, staf servermu masuk ke dasbor dengan Discord untuk memilih channel berita dan menyalakan atau mematikan fitur.",
+    "benefitsTitle": "Yang bisa Mobai lakukan untukmu",
+    "benefits": {
+      "checkin": "Melakukan check-in harian Petit Planet di HoYoLAB untukmu, setelah kamu menautkan akun.",
+      "codes": "Menukarkan kode baru untukmu. Hadiahnya dikirim lewat surat dalam game.",
+      "market": "Memindai planetmu dan memasukkan harga tanaman panennya ke Pasar, serta mengirimimu pesan saat ada planet yang punya apa yang kamu cari.",
+      "passport": "Mengubah data dalam game-mu menjadi Paspor Planet yang bisa dibagikan.",
+      "answers": "Mencari apa saja di wiki, atau menjawab pertanyaan yang kamu ajukan dengan kata-katamu sendiri.",
+      "reminders": "Mengingatkanmu tentang ulang tahun Tetangga, dan hal lain yang tidak ingin kamu lupakan."
+    },
+    "hoyolabTitle": "Perintah HoYoLAB",
+    "hoyolabLead": "Tautkan akun HoYoLAB-mu di <setup>halaman HoYoLAB-mu</setup>, setelah masuk dengan Discord dan sebaiknya di komputer. Itu berlaku untuk check-in harian dan kode baru. Jika /hoyolab link menawarkannya, kamu juga bisa menautkan di Discord, tapi hanya untuk check-in harian.",
+    "hoyolabSafety": "Penautan membutuhkan cookie yang membuatmu tetap masuk ke HoYoLAB, bukan kata sandimu. Sebelum setuju, kamu akan melihat apa saja yang disimpan dan risikonya bagi akunmu. Jangan pernah menempelkan cookie di pesan atau perintah. Selengkapnya di <privacy>halaman privasi</privacy>.",
+    "askTitle": "Ajukan pertanyaan",
     "lookupsTitle": "Perintah pencarian",
     "lookupsLead": "Mulai ketik sebuah nama dan Discord akan menyarankan hasil yang cocok. Setiap jawaban berupa kartu singkat yang menautkan ke halaman lengkapnya di situs ini.",
     "marketTitle": "Perintah Pasar",
     "marketLead": "<market>Pasar</market> di Discord: harga beli dan barang jualan planet para pemain hari ini, lengkap dengan Star Code untuk berkunjung.",
     "timelyTitle": "Progresmu dan apa yang sedang berlangsung",
+    "profileTitle": "Profilmu",
+    "profileLead": "Datamu disimpan di akunmu di sini, jadi sama di situs dan di Discord.",
+    "remindersTitle": "Pengingat",
+    "remindersLead": "Semuanya dikirim lewat pesan langsung, jadi biarkan itu terbuka. Pengingat ulang tahun dikirim sekitar pukul 14:00 UTC.",
+    "blueprintsTitle": "Perintah cetak biru",
+    "blueprintsLead": "Temukan cetak biru yang dibagikan pemain di <library>perpustakaan cetak biru</library>.",
     "extrasTitle": "Juga tersedia",
     "commands": {
       "lookup": "Cari di seluruh wiki sekaligus.",
@@ -4221,21 +4525,45 @@
       "guide": "Cari panduan menurut judulnya.",
       "catchnow": "Hewan yang bisa kamu tangkap jam ini di servermu, dari yang paling langka.",
       "birthdays": "Ulang tahun Tetangga yang akan datang.",
-      "codes": "Kode penukaran yang dilaporkan pemain, masing-masing dengan tautan ke halaman penukaran resmi.",
+      "codes": "Kode penukaran yang belum kedaluwarsa, beserta hadiahnya. Masing-masing ditandai aktif atau belum dikonfirmasi dan menautkan ke halaman penukaran resmi.",
       "reset": "Berapa lama lagi sampai reset harian di servermu.",
       "news": "Berita resmi Petit Planet terbaru.",
       "collection": "Progres koleksimu sendiri dalam bentuk batang, dari akun yang kamu pakai untuk masuk ke situs ini. Hanya kamu yang melihatnya kecuali kamu memilih membagikannya.",
-      "newschannel": "Untuk staf server: pilih channel tempat berita resmi diposting otomatis begitu terbit.",
+      "newschannel": "Untuk staf dengan izin \"Kelola Server\": pilih channel tempat berita resmi diposting begitu terbit, atau matikan.",
       "marketBrowse": "Harga Greenmarket dan stok Glenn's Goods hari ini, per server atau per barang, dengan Star Code.",
-      "marketList": "Daftarkan planetmu dari Discord: Star Code dan tiga harga tanaman minggu ini. Setelah itu ada tombol untuk memperbarui harga, menambah atau menghapus barang toko, atau menarik daftarmu. Dengan opsi item, nama barang Glenn's Goods muncul saat kamu mengetik.",
+      "marketList": "Daftarkan planetmu: impor harga tanaman panen dari UID, ketik sendiri, atau lampirkan tangkapan layar papan Greenmarket-mu. Setelah itu ada tombol untuk memperbarui harga, menambah atau menghapus barang toko, atau menarik daftarmu.",
       "marketCrops": "Tanaman yang dicari Greenmarket pada periode ini.",
-      "currency": "Sebuah mata uang dan kegunaannya.",
-      "help": "Apa saja yang bisa dilakukan Mobai, serta formulir untuk meminta bantuan atau melaporkan masalah kepada tim situs."
+      "currency": "Sebuah mata uang: tempat mendapatkan dan membelanjakannya.",
+      "help": "Apa saja yang bisa dilakukan Mobai, serta formulir untuk meminta bantuan atau melaporkan masalah kepada tim situs.",
+      "hoyolabLink": "Cara menautkan akunmu, dengan tombol ke halaman tempat melakukannya.",
+      "hoyolabStatus": "Tautanmu, check-in terakhir, kode terbaru, dan apa saja yang sedang dijeda.",
+      "hoyolabCheckin": "Lakukan check-in hari ini sekarang tanpa menunggu giliran Mobai.",
+      "hoyolabRedeem": "Tukarkan satu kode, atau semua kode yang masih berlaku dan belum kamu coba. Perlu tautan yang dibuat di situs. Kamu bisa memulai sendiri check-in atau penukaran total 3 kali sehari.",
+      "hoyolabAuto": "Nyalakan atau matikan check-in harian dan kode baru secara terpisah. Check-in biasanya berjalan dalam 15 jam setelah reset HoYoLAB pada tengah malam (UTC+8), di waktu yang berbeda untuk tiap pemain.",
+      "hoyolabNotify": "Pilih apa yang Mobai kirimkan kepadamu: hanya masalah (bawaan), setiap hasil, atau tidak sama sekali. Masalah itu misalnya cookie yang tidak berfungsi lagi, captcha, atau check-in yang tidak sempat ia lakukan.",
+      "hoyolabUnlink": "Hapus cookie, riwayat check-in, dan riwayat kodemu saat itu juga. Ini tidak mengeluarkanmu dari HoYoLAB.",
+      "ask": "Tanyakan apa saja tentang Petit Planet, maksimal 300 karakter. Jawabannya berasal dari situs ini dengan tautan ke halamannya, dan bisa saja salah. Kamu juga bisa menyebut Mobai atau mengiriminya pesan langsung.",
+      "marketScan": "Pindai planetmu dengan Star Code dan masukkan harga tanaman panennya ke Pasar. Kosongkan kodenya untuk memakai yang tersimpan. Nyalakan keep_listed untuk memindainya lagi setiap kali harga berubah selama 14 hari.",
+      "marketAlertAdd": "Dapatkan pesan langsung saat sebuah planet memposting tanaman panen dengan harga yang kamu tentukan atau lebih, atau barang toko dengan harga yang kamu tentukan atau kurang. Kamu bisa punya hingga 10 notifikasi.",
+      "marketAlertList": "Lihat notifikasimu.",
+      "marketAlertRemove": "Hentikan salah satu notifikasimu.",
+      "profileView": "Lihat Paspor Planet-mu, atau isi datamu jika belum. Hanya kamu yang melihatnya.",
+      "profileEdit": "Ubah nama dalam game, nama planet, UID, server, Star Code, dan Tetangga favoritmu. Kamu juga bisa memilih hingga tiga teman terbaik dan paspor lebar atau tinggi.",
+      "profileUid": "Impor dari UID: ketik UID-mu untuk mengisi data, harga tanaman panen, dan pakaianmu, lalu periksa. Satu tombol menyimpan profilmu, mendaftarkan planetmu di Pasar, dan menampilkan paspormu.",
+      "profileShare": "Posting paspormu di channel. Siapa pun di sana bisa menekan tombol info untuk melihat nama dalam game, Star Code, UID, dan servermu, jika kamu sudah menyimpannya.",
+      "remindView": "Lihat pengingat ulang tahun mana yang menyala.",
+      "remindOn": "Nyalakan pengingat ulang tahun: untuk Tetangga favoritmu, sehari sebelumnya dan pada harinya, atau untuk Tetangga mana pun, pada harinya.",
+      "remindOff": "Matikan satu pengingat ulang tahun, atau keduanya.",
+      "remindMe": "Pasang pengingat sekali pakai dengan pesanmu sendiri, hingga 30 hari ke depan. Tulis waktunya seperti 10m, 2h, atau 1d.",
+      "reminders": "Pengingat sekali pakaimu di server ini, beserta nomornya.",
+      "remindCancel": "Batalkan pengingat sekali pakai berdasarkan nomornya.",
+      "blueprintSearch": "Temukan hingga lima cetak biru berdasarkan nama, server, atau tempat, mulai dari yang paling disukai, terbaru, atau sedang tren.",
+      "blueprintShow": "Satu cetak biru dengan kode, gambar, dan item yang dipakainya. Tempel tautannya atau ketik namanya."
     },
     "extras": {
       "official": "Berita resmi di sebuah channel: pengumuman baru HoYoverse dan postingan resmi Petit Planet, dikirim ke channel yang kamu atur dengan /newschannel.",
       "moderation": "Alat moderasi untuk staf server: peringatan, automod, log audit, dan pesan sambutan.",
-      "community": "Polling, pengingat, saran, dan pengumuman terjadwal."
+      "community": "Polling, saran, dan pengumuman terjadwal."
     },
     "unofficial": "Mobai adalah proyek penggemar tidak resmi dan tidak berafiliasi dengan HoYoverse. Data game-nya berasal dari API publik Miracle Parade.",
     "copyCommand": "Salin perintah {command}"
@@ -4344,6 +4672,7 @@
     "reportFailed": "Gagal mengirim. Coba lagi.",
     "noEnd": "Tanggal berakhir tidak disebutkan",
     "untilDate": "Sampai {date}",
+    "endsSoon": "Segera berakhir",
     "reportAsk": "Tidak berhasil?",
     "reportYes": "Ya, laporkan",
     "reportNo": "Batal"
@@ -4421,6 +4750,7 @@
   },
   "memosPage": {
     "metaTitle": "Memo: setiap quest menurut cerita dan Tetangga",
+    "keepsProgress": "Halaman Memo menyimpan yang kamu centang di browser ini. Tidak perlu masuk.",
     "title": "Memo",
     "lead": "Quest di Petit Planet disebut Memo. Sebagian mengikuti cerita planet dan sebagian milik seorang Tetangga, dan masing-masing meminta kamu melakukan sesuatu sebelum yang berikutnya terbuka. Berikut judul Memo beserta syarat yang dicatat game, dalam urutan game.",
     "intro": "{count} Memo cerita planet dalam urutan game. Ketuk tanda centang ganda di tempat kamu berada.",
@@ -5391,5 +5721,52 @@
     "hint": "Pilih hingga {max}, sesuai urutan yang kamu mau di kartumu.",
     "pickedAs": "{name}, nomor {position}",
     "saveFailed": "Detailmu tersimpan, tetapi hobinya belum. Tekan Simpan untuk mencoba lagi."
+  },
+  "where": {
+    "comesFrom": "Berasal dari",
+    "grows": "Tempat tumbuhnya",
+    "foundOn": "Ditemukan di",
+    "drops": "Menjatuhkan",
+    "showMap": "Tampilkan di peta",
+    "seeEach": "Lihat tempat tumbuh masing-masing",
+    "kinds": "{count, plural, other {# jenis pohon}}",
+    "perDrop": "{chance}% per hasil",
+    "chop": "Tebang {article, select, an {} other {}}<tree></tree> untuk mendapatkan <b>{name}</b>.",
+    "unnamed": "Tumbuh di Islet di Starsea. Kami belum tahu Islet yang mana.",
+    "unnamedIslets": "<link>Islet di Starsea</link>. Kami belum tahu yang mana.",
+    "isletCount": "{count, plural, other {# Islet}}",
+    "moreIslets": "{count} lainnya",
+    "unknown": "Kami belum tahu di mana ini tumbuh.",
+    "itemGrows": "<b>{name}</b> tumbuh di <islets></islets>.",
+    "itemFound": "<b>{name}</b> ditemukan di <islets></islets>.",
+    "noIslet": "Kami belum tahu Islet untuk {name}.",
+    "showAll": "Tampilkan semua Islet",
+    "foundIn": "Ditemukan di {zone}.",
+    "show": "Tampilkan",
+    "browseAll": "Jelajahi semua pohon dan tumbuhan",
+    "dropsLine": "Menjatuhkan {names}",
+    "fromLine": "Dari {names}",
+    "whenChopped": "Saat ditebang",
+    "whenShaken": "Saat digoyangkan",
+    "usedInDishes": "{count, plural, other {Dipakai di # hidangan}}",
+    "breakAlways": "Hancurkan {article, select, an {} other {}}{deposits} untuk mendapatkan <b>{name}</b>: setiap pukulan menjatuhkannya.",
+    "breakChance": "Hancurkan {article, select, an {} other {}}{deposits} untuk mendapatkan <b>{name}</b>: setiap pukulan punya peluang {chance}.",
+    "breakOthers": "Deposit lain menjatuhkannya dengan peluang paling besar {chance}.",
+    "lookOn": "Cari di <islets></islets>."
+  },
+  "isletChests": {
+    "chest": "Peti",
+    "rareChest": "Peti langka",
+    "chestOpened": "Peti sudah dibuka",
+    "rareChestOpened": "Peti langka sudah dibuka",
+    "chestOpenedOn": "Peti di {name} sudah dibuka",
+    "rareChestOpenedOn": "Peti langka di {name} sudah dibuka",
+    "rareCount": "{count} dari {total} peti langka sudah dibuka",
+    "chestCount": "{count} dari {total} peti sudah dibuka",
+    "rareAll": "Semua {total} peti langka sudah dibuka!",
+    "chestAll": "Semua {total} peti sudah dibuka!",
+    "showLeft": "Tampilkan yang tersisa",
+    "allDone": "Kamu sudah membuka semua peti.",
+    "showAll": "Tampilkan semua Islet"
   }
 }

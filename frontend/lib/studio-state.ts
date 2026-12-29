@@ -3,6 +3,7 @@ import {
   knownPicks,
   lookFromParams,
   OWN_COLOR,
+  publicPiece,
   sameLook,
   wear,
   wearRemembering,
@@ -41,6 +42,7 @@ export interface StudioState {
 export type StudioEvent =
   | { type: "wear"; id: number }
   | { type: "takeOff"; slot: string }
+  | { type: "takeOffSet"; slug: string }
   | { type: "wearSet"; slug: string; keepFeatures: boolean }
   | { type: "color"; key: LookColor; value: string | null }
   | { type: "random"; seed: number; keepFeatures?: boolean }
@@ -71,6 +73,7 @@ export function baseOf(
   saved: Look | null,
 ): { look: Look; source: LookSource } {
   if (saved) return { look: { ...saved, pieces: knownPicks(manifest, saved.pieces) }, source: CUSTOM };
+  if (manifest.ownClothes) return { look: { pieces: {} }, source: CUSTOM };
   const starter = withStarter(manifest, null);
   if (Object.keys(starter.pieces).length > 0) {
     return { look: { ...(starter.skin ? { skin: starter.skin } : {}), pieces: {} }, source: CUSTOM };
@@ -177,6 +180,52 @@ function dressInSet(
   return next;
 }
 
+function isClothing(manifest: CharacterManifest, slot: string): boolean {
+  return manifest.slots.some((entry) => entry.id === slot && !entry.bodyLook);
+}
+
+function withoutSet(manifest: CharacterManifest, look: Look, set: CharacterSet): Record<string, number> {
+  return Object.fromEntries(
+    Object.entries(look.pieces).filter(([slot, id]) => !isClothing(manifest, slot) || !set.pieces.includes(id)),
+  );
+}
+
+export function cameOff(manifest: CharacterManifest, state: StudioState, event: StudioEvent): number[] {
+  const before = state.look;
+  if (event.type === "wearSet" && matchingSet(manifest, before)) return [];
+  const left = knownPicks(manifest, reduceStudio(manifest, state, event).look.pieces);
+  return Object.entries(knownPicks(manifest, before.pieces))
+    .filter(([slot]) => isClothing(manifest, slot) && !(slot in left))
+    .map(([, id]) => id);
+}
+
+export type ToggleTarget = { kind: "piece"; id: number } | { kind: "set"; slug: string };
+
+export function toggleEvent(
+  manifest: CharacterManifest,
+  look: Look,
+  target: ToggleTarget,
+  keepFeatures: boolean,
+): StudioEvent | null {
+  if (target.kind === "piece") {
+    const piece = publicPiece(manifest, target.id);
+    if (!piece) return null;
+    return knownPicks(manifest, look.pieces)[piece.slot] === piece.id
+      ? { type: "takeOff", slot: piece.slot }
+      : { type: "wear", id: piece.id };
+  }
+  const set = manifest.sets.find((entry) => entry.slug === target.slug);
+  if (!set) return null;
+  return wearsExactly(manifest, look, set)
+    ? { type: "takeOffSet", slug: set.slug }
+    : { type: "wearSet", slug: set.slug, keepFeatures };
+}
+
+export function newlyChosen(manifest: CharacterManifest, before: Look, after: Look): number[] {
+  const had = new Set(Object.values(knownPicks(manifest, before.pieces)));
+  return Object.values(knownPicks(manifest, after.pieces)).filter((id) => !had.has(id));
+}
+
 export function partnerPiece(manifest: CharacterManifest, slot: string, id: number): number | null {
   const inSlot = (set: CharacterSet | undefined) =>
     set?.pieces.find((other) => manifest.pieces[String(other)]?.slot === slot) ?? null;
@@ -197,7 +246,7 @@ export function completeHalves(
 ): Record<string, number> {
   const piece = manifest.pieces[String(id)];
   const partner = piece ? PARTNERS[piece.slot] : undefined;
-  if (!piece || !partner || partner in after) return after;
+  if (!piece || !partner || partner in after || manifest.ownClothes) return after;
   const freed = Object.entries(before).some(([slot, worn]) => {
     if (slot in after && after[slot] === worn) return false;
     return manifest.pieces[String(worn)]?.blocks.includes(partner) ?? false;
@@ -239,6 +288,12 @@ export function reduceStudio(
         Object.entries(state.look.pieces).filter(([slot]) => slot !== event.slot),
       );
       return commit(manifest, state, { ...state.look, pieces }, CUSTOM);
+    }
+    case "takeOffSet": {
+      const set = manifest.sets.find((entry) => entry.slug === event.slug);
+      if (!set) return state;
+      const pieces = withoutSet(manifest, state.look, set);
+      return commit(manifest, state, { ...state.look, pieces }, CUSTOM, {});
     }
     case "wearSet": {
       const set = manifest.sets.find((entry) => entry.slug === event.slug);

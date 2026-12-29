@@ -30,6 +30,7 @@ export interface CharacterSet {
   slug: string;
   name: Localized;
   pieces: number[];
+  total?: number;
 }
 
 export interface CharacterSkin {
@@ -57,6 +58,7 @@ export interface CharacterManifest {
     pose: PoseStep[];
     handheldPose: PoseStep[];
     retarget: Retarget | null;
+    stance?: PoseStep[];
   };
   slots: CharacterSlot[];
   pieces: Record<string, CharacterPiece>;
@@ -69,6 +71,7 @@ export interface CharacterManifest {
   eyeColors: CharacterSkin[];
   defaultEyeColor: string | null;
   poses: string[];
+  ownClothes?: boolean;
 }
 
 export const LOOK_COLORS = ["skin", "hair_color", "eye_color"] as const;

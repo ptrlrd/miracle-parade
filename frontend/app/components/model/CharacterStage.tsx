@@ -4,8 +4,10 @@ import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } f
 import { useTranslations } from "next-intl";
 import { CHARACTER_URL, useCharacterManifest, type ManifestState } from "@/app/components/character/manifest-store";
 import { resolveOutfit, type Look } from "@/lib/character";
+import type { ActionEntry } from "@/lib/character-actions";
 import { refusalOutcome } from "@/lib/dressed";
 import { cn } from "@/lib/cn";
+import { NEIGHBOR_PHOTO_FRAMING, NEIGHBOR_STUDIO_FRAMING } from "@/lib/stage-framing";
 import { StageNote } from "./ModelCanvas";
 import type { CameraPreset, CharacterScene, Motion } from "./character-scene";
 import type { SnapshotOptions } from "./orbit-stage";
@@ -32,6 +34,8 @@ export interface StageHandle {
   playingClip: () => string | null;
   playbackTime: () => number | null;
   seek: (time: number) => boolean;
+  showOff: (action: ActionEntry) => void;
+  endShowOff: () => void;
 }
 
 export interface StageSource {
@@ -70,6 +74,7 @@ export function CharacterStage({
   source,
   neverBare = false,
   trimTail = false,
+  lively = false,
   onRefused,
   onShown,
 }: {
@@ -95,6 +100,7 @@ export function CharacterStage({
   source?: StageSource;
   neverBare?: boolean;
   trimTail?: boolean;
+  lively?: boolean;
   onRefused?: () => void;
   onShown?: (look: Look) => void;
 }) {
@@ -130,7 +136,11 @@ export function CharacterStage({
           ...(still === undefined ? {} : { still }),
           antialias,
           pan,
-          ...(neverBare ? { margin: 1.3 } : {}),
+          ...(lively
+            ? { framing: NEIGHBOR_STUDIO_FRAMING, lively: true }
+            : neverBare
+              ? { framing: NEIGHBOR_PHOTO_FRAMING }
+              : {}),
           ...(trimTail ? { trimTail: true } : {}),
           ...(touchAction ? { touchAction } : {}),
         }),
@@ -157,7 +167,7 @@ export function CharacterStage({
       setScene(null);
       setRevealed(false);
     };
-  }, [manifest, base, clipBase, antialias, touchAction, still, pan, neverBare, trimTail]);
+  }, [manifest, base, clipBase, antialias, touchAction, still, pan, neverBare, trimTail, lively]);
 
   useEffect(() => {
     if (state.status === "missing") listeners.current.onStatus?.("failed");
@@ -245,6 +255,8 @@ export function CharacterStage({
       playingClip: () => (scene ? scene.playingClip() : null),
       playbackTime: () => (scene ? scene.playbackTime() : null),
       seek: (time) => (scene ? scene.seek(time) : false),
+      showOff: (action) => void scene?.showOff(action),
+      endShowOff: () => scene?.endShowOff(),
     }),
     [scene],
   );

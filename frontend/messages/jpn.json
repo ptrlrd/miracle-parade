@@ -1163,6 +1163,8 @@
       }
     },
     "labels": {
+      "role": "役割",
+      "zone": "星域",
       "sortCatalog": "標準の並び順",
       "sortOmnidex": "万象フォリオ順",
       "sortName": "名前順",
@@ -1223,7 +1225,9 @@
       "style": "スタイル",
       "kind": "ゲーム内の分類",
       "request": "ハウス依頼",
-      "spentAt": "使い道"
+      "spentAt": "使い道",
+      "find": "見つかるもの",
+      "about": "紹介"
     },
     "showMore": "もっと見る（残り{count}件）",
     "metaTitles": {
@@ -1240,7 +1244,9 @@
       "potted": "鉢植えの依頼",
       "table": "テーブルの依頼"
     },
-    "findLoading": "ブラウザで全件を検索できるよう、すべての項目を読み込んでいます。"
+    "findLoading": "ブラウザで全件を検索できるよう、すべての項目を読み込んでいます。",
+    "itemBox": "{count, plural, other {出る可能性のあるアイテム#種}}",
+    "itemGrows": "{crop}が育つ"
   },
   "detail": {
     "itemId": "ID {value}",
@@ -1259,6 +1265,7 @@
     "sellPrice": "売値",
     "seedPrice": "種の値段",
     "growthTime": "成長日数",
+    "harvests": "収穫回数",
     "regrows": "再収穫",
     "set": "シリーズ",
     "size": "サイズ",
@@ -1495,7 +1502,38 @@
       "houseConflict": "ゲーム内のテキストとデータが食い違っています。ここではクエストが確認する内容を載せています。",
       "inGame": "ゲーム内の説明",
       "seasonEndTitle": "シーズン終了時",
+      "seasonEnds": "シーズンは{date}に終了します。そのあとは、このシーズンの記念ギフトを受け取れません。",
+      "seasonEnded": "シーズンは{date}に終了しました。このシーズンの記念ギフトはもう受け取れません。",
       "seasonEndConverts": "残ったものは{currency}に変わります。"
+    },
+    "islet": {
+      "in": {
+        "ore": "<b>{name}</b>は<zone></zone>にある鉱石のスターランドです。",
+        "crop": "<b>{name}</b>は<zone></zone>にある作物のスターランドです。",
+        "specialty": "<b>{name}</b>は<zone></zone>にある特産のスターランドです。",
+        "saltwater-fish": "<b>{name}</b>は<zone></zone>にある海魚のスターランドです。",
+        "freshwater-fish": "<b>{name}</b>は<zone></zone>にある川魚のスターランドです。",
+        "mixed-fish": "<b>{name}</b>は<zone></zone>にある川魚と海魚のスターランドです。",
+        "insect": "<b>{name}</b>は<zone></zone>にある昆虫のスターランドです。",
+        "shore": "<b>{name}</b>は<zone></zone>にある沿岸生物のスターランドです。",
+        "gameplay": "<b>{name}</b>は<zone></zone>にある遊び方のスターランドです。",
+        "encounter": "<b>{name}</b>は<zone></zone>にある出会いのスターランドです。",
+        "other": "<b>{name}</b>は<zone></zone>にあるスターランドです。"
+      },
+      "openStart": "最初から行けます。",
+      "openLandings": "{count, plural, other {#か所のスターランドに上陸すると行けるようになります。}}",
+      "lookFor": "<items></items>を探しましょう。",
+      "features": "{count, plural, other {注目の生き物は#種です。}}",
+      "fishCount": "魚{count}種",
+      "creatureCount": "{count, plural, other {生き物#種}}",
+      "openAfter": "{count, plural, other {#か所に上陸後}}",
+      "tiers": "どのバージョンに上陸するかは運しだいです：{chances}。",
+      "meet": "{name}に会う",
+      "make": "見つけたもので作れるもの",
+      "makeJump": "作れるもの",
+      "chests": "ここの宝箱から出るもの",
+      "chestsChance": "どれも、この星域のサプライズチェストから確率で出ます。",
+      "encounterIn": "<b>{name}</b>では<neighbor></neighbor>に会えます。<zone></zone>にある出会いのスターランドです。"
     }
   },
   "plate": {
@@ -2111,6 +2149,7 @@
     "taskListsJump": "タスクリストへ移動"
   },
   "toolsPage": {
+    "callsKept": "回数はこのブラウザに保存されます。ログインは不要です。",
     "title": "ツール",
     "lead": "Wikiをもとにしたツール集です。デイリーチェックリスト、家やコーデ、航行のプランナー、計算ツール、すぐ引ける早見表、ほかのプレイヤーと出会える掲示板があります。",
     "main": "まずはここから",
@@ -2266,6 +2305,14 @@
       }
     },
     "topics": "ページの詳細",
+    "howItWorks": "遊び方",
+    "voyageSteps": {
+      "anchors": "<b><link>スターアンカー</link>を手に入れる。</b>最初の2個はルミーマートで無料でもらえます。その後は1日3個まで、1個300トレイルで買え、10個まで持てます。",
+      "leave": "<b>星のピアから出発する。</b>運転は<link>エササーニ</link>が担当します。",
+      "zone": "<b><link>星域</link>を選ぶ。</b>それぞれに12のスターランドがあります。最初に行けるのは8か所で、8か所に上陸すると残りの4か所も開放されます。",
+      "land": "<b>スターランドに上陸する。</b>上陸するたびにスターアンカーを1個使います。使う前に、<link>各スターランドで見つかるもの</link>を確認しましょう。",
+      "bring": "<b>ご近所さんを連れて行く。</b>ご近所さんにはそれぞれ得意な採集スキルがあります。集めたいものに合わせて<link>ぴったりの同行者を探しましょう</link>。"
+    },
     "openHub": "概要を開く"
   },
   "greennote": {
@@ -2705,21 +2752,17 @@
     },
     "search": {
       "label": "セットと服を検索",
-      "placeholder": "名前かIDで検索",
+      "placeholder": "すべての服を検索",
       "results": "{count, plural, =0 {見つかりません} other {#件}}",
       "clear": "検索をクリア",
-      "emptyHint": "短い名前や別の表記、またはWikiページにあるアイテムの番号で試してみてください。",
-      "sets": "コーデセット"
+      "sets": "コーデセット",
+      "none": "「{query}」に一致する服はありません。"
     },
     "sort": {
       "label": "並び替え",
       "game": "ゲーム順",
       "name": "名前順",
       "worn": "着用中を先に"
-    },
-    "count": {
-      "sets": "{count, plural, other {#セット}}",
-      "items": "{count, plural, other {#点}}"
     },
     "showMore": "さらに{count}件表示",
     "pieceCount": "{count, plural, other {#点}}",
@@ -2729,26 +2772,25 @@
       "open": "詳細",
       "openFor": "{name}の詳細",
       "title": "詳細",
-      "tryOn": "試着",
-      "wearing": "着用中",
-      "wiki": "Wikiページ：入手方法と価格",
       "setPage": "セットのWikiページを開く",
       "idLine": "{slot} · {id}",
       "replaces": "入れ替わる部位：{slots}",
       "showOff": "見せびらかす",
       "pieces": "このセットのアイテム",
       "close": "閉じる",
-      "idShort": "ID {id}"
+      "whereTitle": "入手方法",
+      "takeOff": "外す",
+      "seeWiki": "Wikiページを見る"
     },
     "toolbar": {
       "label": "コーデツール",
-      "random": "ランダムなセット",
+      "random": "おまかせ",
       "undo": "元に戻す",
       "redo": "やり直す",
-      "reset": "コーデをリセット",
       "scan": "スクリーンショットをスキャン",
       "saved": "{count, plural, =0 {保存したコーデ} other {保存したコーデ #件}}",
-      "uid": "UIDからインポート"
+      "uid": "UIDからインポート",
+      "more": "その他"
     },
     "actions": {
       "label": "ポーズ",
@@ -2760,18 +2802,17 @@
         "dance": "ダンス",
         "rest": "休む"
       },
-      "unavailable": "そのポーズを読み込めなかったので、いまは立ったままです。"
+      "groupsLabel": "ポーズの種類",
+      "still": "お使いのデバイスで動きがオフになっているため、ポーズは静止したままです。",
+      "failed": "ポーズを読み込めませんでした。もう一度試すか、別のポーズを選んでください。"
     },
     "view": {
       "label": "表示",
       "closeUp": "アップ",
-      "fullBody": "全身",
       "resetView": "表示をリセット",
       "autoRotate": "ゆっくり回転",
       "zoomIn": "ズームイン",
-      "zoomOut": "ズームアウト",
-      "backdrop": "背景：{name}",
-      "settings": "設定"
+      "zoomOut": "ズームアウト"
     },
     "backdrops": {
       "glow": "ティールの光",
@@ -2780,9 +2821,8 @@
       "paper": "淡い紙"
     },
     "settings": {
-      "title": "スタジオの設定",
       "open": "設定",
-      "quality": "プレビューの画質",
+      "quality": "画質",
       "qualityHint": "ライトは古いスマホでも軽く、HDがいちばん鮮明です。",
       "auto": "自動",
       "hd": "HD",
@@ -2794,13 +2834,8 @@
     "loading": "スタジオを開いています…",
     "wearingCount": "{count, plural, other {着用中 #}}",
     "wearingTitle": "着ているもの",
-    "change": "{slot}を変える",
-    "changeShort": "変える",
-    "starterTag": "スターター",
-    "starterNote": "スターターのコーデ",
     "resetOutfit": "コーデをリセット",
     "draft": {
-      "discard": "変更を破棄",
       "apply": "これをマイキャラクターにする",
       "applyShort": "適用",
       "applied": "これであなたのキャラクターになりました。",
@@ -2831,7 +2866,6 @@
     },
     "share": {
       "button": "シェア",
-      "header": "3Dコーデをシェア",
       "title": "このコーデをシェア",
       "making": "カードを作成中…",
       "cardAlt": "{name}のシェアカード",
@@ -2858,7 +2892,9 @@
       "imageFailed": "画像をコピーできませんでした。代わりに「PNGをダウンロード」を使ってください。",
       "appsFailed": "シェアを開けませんでした。代わりにリンクをコピーしてください。",
       "metaDescription": "My Lookで作ったコーデ（{pieces}）。リンクを開くと3Dで見て試着できます。",
-      "minicorner": "プラネタグラムに投稿"
+      "minicorner": "プラネタグラムに投稿",
+      "pictureFailed": "今回は画像を作れませんでした。リンクはそのまま使えます。",
+      "passportNote": "パスポートのページを開きます。そこでログインすると、アカウントに保存できます。"
     },
     "a11y": {
       "stage": "{name}：{pieces}。{action}",
@@ -2867,7 +2903,7 @@
       "undid": "直前の変更を元に戻しました",
       "redid": "変更をやり直しました",
       "keys": "ドラッグか矢印キーで回転、プラスとマイナスでズーム、0で表示をリセットします。",
-      "discarded": "変更を破棄しました"
+      "wearingHere": "ここに着用中のものがあります"
     },
     "seo": {
       "heading": "Petit Planetのキャラクターを3Dで着せ替え",
@@ -2882,7 +2918,7 @@
       "q3": "コーデをシェアするには？",
       "a3": "「シェア」を押すと、コーデとその名前、アイテムが入った画像カードを作れます。画像やリンクをコピーするか、X、Facebook、Reddit、Blueskyに直接投稿できます。リンクを開くと、誰でも同じ服・色・ポーズで見られます。"
     },
-    "badLink": "リンクの一部がスタジオにないため、省きました。",
+    "badLink": "リンクの一部が使えなかったため、省きました。",
     "return": {
       "account": "アカウントに戻る",
       "passport": "パスポートの写真に戻る",
@@ -2904,7 +2940,6 @@
       "accessories": "アクセサリー",
       "appearance": "見た目"
     },
-    "dressUp": "着替え",
     "swatch": {
       "skin": "肌の色 #{n}",
       "hair": "髪の色 {n}",
@@ -2924,7 +2959,6 @@
     },
     "dress": {
       "title": "誰を着せ替えますか？",
-      "rowLabel": "着せ替え",
       "you": "自分",
       "lookFor": "{name}のコーデ",
       "pieceFailed": "このアイテムを読み込めなかったため、前のコーデを表示したままです。",
@@ -2932,7 +2966,8 @@
       "shareIncludes": "リンクには{name}のコーデがすべて入っています。{name}が最初に着ている服は数に含まれません。",
       "sharePost": "{name}のコーデを見てね！ #PetitPlanet {url}",
       "sharePostCount": "{name}のコーデ（{count}点）を見てね！ #PetitPlanet {url}",
-      "shareReddit": "Petit Planet：{name}のコーデ"
+      "shareReddit": "Petit Planet：{name}のコーデ",
+      "ownLooks": "キャラクターごとにコーデは別々に残ります。"
     },
     "passport": {
       "button": "パスポートに使う",
@@ -2951,6 +2986,132 @@
         "body": "このブラウザがコーデを保存できなかったため、パスポートは変わっていません。"
       },
       "savedMine": "あなたのキャラクターがパスポートのポートレートになりました。"
+    },
+    "hint": "好きなものを選んで試着できます。ドラッグで回転します。",
+    "offline": "オフラインです。接続が戻るまで、新しい服は読み込めません。",
+    "cameOff": "{name}を着ました。{removed}は外れました。",
+    "pieceFailed": "{piece}を読み込めなかったため、何も変わっていません。タップするともう一度試せます。",
+    "unknownWho": "そのキャラクターはスタジオにいないため、自分のキャラクターを表示しています。",
+    "setPieces": "{total}点中{count}点",
+    "back": {
+      "you": "自分のキャラクターに戻りました。",
+      "neighbor": "{name}は自分の服に戻りました。"
+    },
+    "stage": {
+      "loading": "{name}を準備しています…",
+      "loadingYou": "キャラクターを準備しています…",
+      "slow": "まだ読み込み中です。通信が遅いのかもしれません。",
+      "failed": "{name}を読み込めませんでした。接続を確認して、もう一度試してください。",
+      "failedYou": "キャラクターを読み込めませんでした。接続を確認して、もう一度試してください。",
+      "no3d": "このブラウザでは3Dを表示できません。服を見たり、入手方法を確認したりはできます。",
+      "retry": "もう一度試す"
+    },
+    "offers": {
+      "priced": "{shop}：{price, number} {currency}",
+      "amount": "{price, number} {currency}",
+      "yourself": "自分用：{shop}、{price, number} {currency}",
+      "yourselfUnpriced": "自分用：{shop}",
+      "unknown": "入手方法はまだわかっていません。"
+    },
+    "wearing": {
+      "title": "{name}が着ているもの",
+      "rest": "そのほかは{name}がもともと着ているものです。",
+      "restYou": "そのほかはキャラクターがもともと着ているものです。",
+      "total": "全部で：{amount}",
+      "missing": "ショップ価格のない{count, plural, other {#点}}は含みません。",
+      "empty": "{name}は自分の服を着ています。好きなものを選んで試着しましょう。",
+      "emptyYou": "キャラクターは自分の服を着ています。好きなものを選んで試着しましょう。"
+    },
+    "panel": {
+      "done": "完了"
+    },
+    "background": {
+      "label": "背景",
+      "plain": "クローゼットと無地",
+      "groupsLabel": "背景の種類",
+      "failed": "背景を読み込めませんでした。別の背景を試してください。",
+      "groups": {
+        "soft": "やわらかい色",
+        "sky": "星空",
+        "meadow": "草原と森",
+        "water": "ビーチと湖",
+        "snow": "雪と氷",
+        "pattern": "模様"
+      },
+      "names": {
+        "wardrobe": "クローゼット",
+        "cream-mist": "クリームの霞",
+        "teal-mist": "ティールの霞",
+        "lilac-mist": "ライラックの霞",
+        "golden-mist": "金色の霞",
+        "pastel-shimmer": "パステルのきらめき",
+        "dawn-glow": "夜明けの光",
+        "spring-green": "春の緑",
+        "soft-green": "やわらかな緑",
+        "window-light": "窓辺の光",
+        "deep-blue": "深い青",
+        "blue-swirl": "青い渦",
+        "river-of-stars": "星の川",
+        "sprout-hourglass": "新芽の砂時計",
+        "starlit-sea": "星明かりの海",
+        "shooting-stars": "流れ星",
+        "midnight-glow": "真夜中の光",
+        "dusk-planets": "夕暮れの惑星",
+        "floating-planets": "浮かぶ惑星",
+        "stardust": "星くず",
+        "purple-nebula": "紫の星雲",
+        "blue-nebula": "青い星雲",
+        "comet-hills": "彗星の丘",
+        "meteor-shower": "流星群",
+        "star-garland": "星のガーランド",
+        "rainbow-meadow": "虹の草原",
+        "rainy-meadow": "雨の草原",
+        "night-valley": "夜の谷",
+        "moon-meadow": "月夜の草原",
+        "falling-lights": "舞い落ちる光",
+        "pink-tree": "ピンクの木",
+        "autumn-tree": "秋の木",
+        "sunny-cliffs": "晴れた崖",
+        "garden-gate": "庭の門",
+        "wheat-terraces": "小麦の段々畑",
+        "garden-path": "庭の小道",
+        "breezy-woods": "そよ風の森",
+        "puffy-meadow": "ふわふわの草原",
+        "wheat-at-sundown": "夕暮れの小麦畑",
+        "savanna-sunset": "サバンナの夕日",
+        "peach-grove": "桃の果樹園",
+        "cloud-bunny": "雲のうさぎ",
+        "forest-glow": "森の光",
+        "sandy-beach": "砂浜",
+        "night-lake": "夜の湖",
+        "orchard-beach": "果樹園のビーチ",
+        "quiet-shore": "静かな岸辺",
+        "night-beach": "夜のビーチ",
+        "winter-shore": "冬の岸辺",
+        "winter-sky": "冬の空",
+        "midnight-snow": "真夜中の雪",
+        "snowy-island": "雪の島",
+        "snowy-haze": "雪がすみ",
+        "frosty-blur": "霜のぼかし",
+        "snowy-garden": "雪の庭",
+        "snowy-beach": "雪のビーチ",
+        "snowy-courtyard": "雪の中庭",
+        "snowy-canyon": "雪の渓谷",
+        "snowy-pines": "雪の松林",
+        "snowy-pond": "雪の池",
+        "snowflake-night": "雪の結晶の夜",
+        "ice-cave": "氷の洞窟",
+        "lime-splash": "ライムのしぶき",
+        "green-stage": "緑のステージ",
+        "pink-hearts": "ピンクのハート",
+        "lilac-lace": "ライラックのレース",
+        "stars-and-dots": "星と水玉",
+        "big-stars": "大きな星",
+        "little-leaves": "小さな葉っぱ",
+        "purple-faces": "紫の顔",
+        "wooden-boards": "木の板",
+        "orange-tiles": "オレンジのタイル"
+      }
     }
   },
   "look": {
@@ -3064,6 +3225,7 @@
     "failed": "アイテムリストを読み込めませんでした。",
     "retry": "もう一度試す",
     "tryThese": "よく使う素材",
+    "example": "例",
     "count": "{count, plural, other {#件}}",
     "noMatch": "「{query}」に一致するアイテムはありません。つづりを確認するか、短い名前で試してください。",
     "sources": "入手場所",
@@ -3498,6 +3660,7 @@
     "about": "使い方",
     "lead": "いま青果市で作物を高く買い取っている星や、今日のグレンマートの品ぞろえを確認して、星空コードで訪問できます。自分の星の掲載は1分ほどで、アカウントは不要です。",
     "visitHint": "ゲーム内で星空コードを入力すると、その星を訪問できます。ほかの星での売買には1日の上限があります。",
+    "mobaiAlert": "欲しい作物価格やショップ商品がどこかの星に出ると、<link>Mobai</link>がメッセージでお知らせします。Discordで<command>/market alert add</command>と入力してください。",
     "viewLegend": "ショップ",
     "views": {
       "crops": "青果市",
@@ -3599,7 +3762,18 @@
       "noPrice": "価格未掲載",
       "onlyGoods": "作物の価格はまだありませんが、今日は{count}個の星が{place}の在庫を掲載しています。",
       "onlyCrops": "{place}の在庫はまだありませんが、{count}個の星が作物の価格を投稿しています。",
-      "seeView": "{place}を見る"
+      "seeView": "{place}を見る",
+      "refreshFailed": "更新できませんでした。最後に読み込んだ価格を表示しています。",
+      "refreshFailedCrops": "更新できませんでした。読み込み済みの価格はすべて期限切れです。このページは1分ごとに再試行します。",
+      "refreshFailedGoods": "更新できませんでした。読み込み済みの在庫はすべて期限切れです。このページは1分ごとに再試行します。"
+    },
+    "filling": {
+      "crops": "価格は{time}にリセットされました。スキャン結果はまだ届いている途中なので、リストは数時間かけて増えていきます。",
+      "goods": "グレンマートの商品は{time}に入れ替わりました。スキャン結果はまだ届いている途中なので、リストは数時間かけて増えていきます。",
+      "untimed": "スキャン結果はまだ届いている途中なので、リストは数時間かけて増えていきます。",
+      "noCrop": "価格は{time}にリセットされました。{name}の価格がある星はまだありませんが、スキャン結果はまだ届いています。",
+      "noGood": "グレンマートの商品は{time}に入れ替わりました。{name}を売っている星はまだありませんが、スキャン結果はまだ届いています。",
+      "noneUntimed": "{name}がある星はまだありませんが、スキャン結果はまだ届いています。"
     },
     "filters": {
       "label": "種類",
@@ -3615,7 +3789,11 @@
       "copy": "コピー",
       "page": "{name}のページを見る",
       "sellers": "{count, plural, other {今日は#個の星で販売中}}",
-      "buyers": "{count, plural, other {#個の星が価格を掲載}}"
+      "buyers": "{count, plural, other {#個の星が価格を掲載}}",
+      "more": "もっと星を表示",
+      "first": "{count, number}個の星のうち{shown}個を、安い順に表示しています。",
+      "sellersFailed": "これを売っているスキャン済みの星を、今は読み込めません。",
+      "buyersFailed": "これを買い取るスキャン済みの星を、今は読み込めません。"
     },
     "crops": {
       "noPrice": "価格未掲載",
@@ -3885,6 +4063,98 @@
           "title": "トレード"
         }
       }
+    },
+    "planetScan": {
+      "lead": "星をスキャンすると、作物の価格がマーケットに載ります。",
+      "button": "自分の星をスキャン",
+      "starting": "スキャンを始めています",
+      "credit": "スキャンはパートナーの<link>Glenn's Goods</link>が行います",
+      "creditPlain": "スキャンはパートナーのGlenn's Goodsが行います",
+      "otherServer": "この星は{server}にあります。保存済みのサーバーは{saved}で、変わりません。",
+      "replacesOther": "今は{code}を掲載しています。この星をスキャンすると入れ替わります。",
+      "replacesTyped": "スキャンした価格が、入力した価格と入れ替わります。ショップの商品はそのままです。",
+      "keep": "星の掲載を続ける",
+      "keepHint": "{days}日間、価格が変わるたびに星をもう一度スキャンします。ここでオフにできます。",
+      "keepUntil": "{date}まで、価格が変わるたびにもう一度スキャンします。",
+      "keepOff": "星の自動スキャンは終了しました。",
+      "overwrite": "このブラウザには、アカウントなしで掲載した{code}もあります。今スキャンすると、その掲載は削除されます。",
+      "overwriteYes": "削除してスキャン",
+      "overwriteNo": "両方残す",
+      "overwriteSave": "このブラウザには、アカウントなしで掲載した{code}もあります。もう一度ボタンを押すと、その掲載を削除してこちらを保存します。",
+      "keepEnded": "{code}の自動スキャンは終了しました。もう一度スキャンすると再開できます。",
+      "otherWays": "ほかの掲載方法",
+      "byUid": "UIDからインポート",
+      "waiting": "順番待ち中",
+      "place": "順番：{position}番目",
+      "seconds": "約{seconds}秒",
+      "minutes": "{minutes, plural, other {約#分}}",
+      "working": "{code}をスキャン中",
+      "canClose": "閉じても大丈夫です。スキャンが終わると、星がマーケットに載ります。",
+      "slow": "いつもより時間がかかっています。スキャンは続いています。",
+      "paused": "スキャナーは少し休憩中です。順番はそのまま残ります。",
+      "offline": "オフラインです。スキャンは続いています。",
+      "stop": "スキャンを中止",
+      "stopped": "スキャンを中止しました。何も掲載されていません。",
+      "close": "閉じる",
+      "show": "表示",
+      "again": "もう一度スキャン",
+      "againIn": "あと{minutes}分で再スキャンできます",
+      "done": "星を掲載しました",
+      "until": "この価格は{time}まで表示されます。",
+      "ownStock": "自分のショップに{count, plural, other {#点}}",
+      "stock": "ショップに{count, plural, other {#点}}",
+      "seeStock": "glennsgoods.comで見る",
+      "addItems": "売っている商品を追加",
+      "finish": "完了",
+      "running": "{code}をスキャン中",
+      "failedLine": "{code}のスキャンに失敗しました。",
+      "missed": "前回のスキャンは失敗しました。次は、次の価格変更のあとです。",
+      "scanned": "スキャン：{age}",
+      "scannedUntil": "スキャン：{age}・価格は{time}まで",
+      "ended": "スキャンした価格は{time}に終了しました。",
+      "partnerPrices": "Glenn's Goodsがスキャン・価格は{time}まで",
+      "partnerStock": "Glenn's Goodsがスキャン・在庫の入れ替えは{time}",
+      "checked": "更新：{age}",
+      "reported": "プレイヤーの投稿：{age}",
+      "problems": {
+        "empty": "先に星空コードを入力してください。",
+        "noPrices": "今は青果市に価格がないため、掲載できるものがありません。掲載内容は変わっていません。",
+        "closed": "今はこの星をスキャンできません。あとでもう一度試すか、別の方法で掲載してください。",
+        "gone": "{code}は使われていません。ゲーム内で星空コードを確認してください。",
+        "shape": "{code}は星空コードではありません。USA-1234567908のような形です。",
+        "busy": "スキャナーにリクエストが集中しています。ボタンが戻ったら、もう一度スキャンしてください。",
+        "daily": "{code}は今日のスキャン回数の上限に達しました。明日もう一度スキャンするか、今すぐ別の方法で掲載してください。",
+        "down": "今はスキャナーが応答していません。掲載内容は変わっていません。",
+        "oldPrices": "価格が変わったばかりで、スキャナーはまだ星を読み直していません。少ししてからもう一度試してください。",
+        "full": "今は順番待ちがいっぱいです。ボタンが戻ったら、もう一度スキャンしてください。",
+        "lost": "スキャンが完了しませんでした。もう一度スキャンしてください。",
+        "limit": "短い時間に何度もスキャンしました。ボタンが戻ったら、もう一度スキャンしてください。",
+        "dayScans": "今日のスキャン回数を使い切りました。明日もう一度スキャンするか、今すぐ別の方法で星を掲載してください。",
+        "dayCodes": "今日スキャンできる星の数の上限に達しました。スキャン済みの星をもう一度スキャンするか、明日また来てください。",
+        "newListings": "このネットワークからの新しい掲載が、今日は多すぎます。ログインして掲載するか、明日もう一度試してください。",
+        "unavailable": "今はスキャンを利用できません。別の方法で星を掲載してください。"
+      }
+    },
+    "officialPosts": {
+      "open": "公式マーケットの自分の投稿を見る",
+      "title": "公式マーケットでの自分の投稿",
+      "lead": "UIDを入力すると、自分の投稿が見られます。",
+      "uid": "UID",
+      "button": "投稿を表示",
+      "again": "もう一度調べる",
+      "loading": "投稿を探しています",
+      "count": "{count, plural, other {投稿#件}}",
+      "read": "公式マーケットの読み込み：{age}",
+      "credit": "パートナーの<link>Glenn's Goods</link>より",
+      "stale": "{age}のデータです。新しい投稿は含まれていません。",
+      "unnamed": "不明なアイテム",
+      "noCode": "星空コードなし",
+      "noCodeHint": "星空コードのない投稿からは、訪問者が星を見つけられません。投稿するときに、コードを表示するチェックを入れてください。",
+      "notRead": "{server}の公式マーケットはまだ読み込まれていません。あとでまた来てください。",
+      "none": "{server}にUID {uid}の投稿はありません。新しい投稿は表示まで時間がかかることがあります。古い投稿は、ほかのプレイヤーの投稿が増えると消えます。",
+      "badUid": "UIDは9桁の数字です。ゲーム内のプロフィールで確認できます。",
+      "failed": "今は投稿を読み込めません。数分後にもう一度試してください。",
+      "limited": "短い時間に何度も調べました。1分待ってから、もう一度調べてください。"
     }
   },
   "starseaCall": {
@@ -4302,11 +4572,30 @@
     "join": "Discordに参加",
     "dashboard": "ダッシュボードを開く",
     "addNote": "ボットを追加するには、追加先サーバーの「サーバー管理」権限が必要です。先にコマンドを試したい場合は、Mobaiが稼働している私たちのDiscordに参加してください。追加後は、サーバーのスタッフがDiscordでダッシュボードにサインインし、ニュース用チャンネルの選択や機能のオン・オフを行えます。",
+    "benefitsTitle": "Mobaiにできること",
+    "benefits": {
+      "checkin": "アカウントを連携すると、HoYoLABでPetit Planetのデイリーチェックインを代わりに行います。",
+      "codes": "新しいコードを代わりに引き換えます。報酬はゲーム内メールで届きます。",
+      "market": "星をスキャンして作物の価格をマーケットに載せ、欲しいものがある星が出たらメッセージで知らせます。",
+      "passport": "ゲーム内の情報から、シェアできるプラネットパスポートを作ります。",
+      "answers": "ウィキの内容を何でも調べたり、自分の言葉で聞いた質問に答えたりします。",
+      "reminders": "ご近所さんの誕生日や、忘れたくないことをお知らせします。"
+    },
+    "hoyolabTitle": "HoYoLABのコマンド",
+    "hoyolabLead": "Discordでログインして、<setup>HoYoLABページ</setup>でHoYoLABアカウントを連携します。パソコンでの操作がおすすめです。これでデイリーチェックインと新しいコードの両方が使えます。/hoyolab link で案内が出た場合はDiscordからも連携できますが、使えるのはデイリーチェックインだけです。",
+    "hoyolabSafety": "連携に必要なのはHoYoLABのログイン状態を保つCookieで、パスワードを聞くことはありません。同意する前に、保存される内容とアカウントへのリスクを確認できます。Cookieをメッセージやコマンドに貼り付けないでください。詳しくは<privacy>プライバシーのページ</privacy>へ。",
+    "askTitle": "質問する",
     "lookupsTitle": "検索コマンド",
     "lookupsLead": "名前を入力し始めると、Discordが候補を表示します。回答はどれも短いカードで、このサイトの詳細ページにリンクします。",
     "marketTitle": "マーケットのコマンド",
     "marketLead": "Discordで使える<market>マーケット</market>：プレイヤーの星の今日の買取価格と品ぞろえを、訪問用の星空コードつきで確認できます。",
     "timelyTitle": "あなたの進み具合と今起きていること",
+    "profileTitle": "プロフィール",
+    "profileLead": "情報はこのサイトのアカウントに保存されるので、サイトでもDiscordでも同じです。",
+    "remindersTitle": "リマインダー",
+    "remindersLead": "お知らせはすべてダイレクトメッセージで届くので、受け取れるようにしておいてください。誕生日のお知らせは14:00 UTCごろに届きます。",
+    "blueprintsTitle": "設計図のコマンド",
+    "blueprintsLead": "プレイヤーが共有した設計図を<library>設計図ライブラリ</library>から探します。",
     "extrasTitle": "そのほかの機能",
     "commands": {
       "lookup": "ウィキ全体をまとめて検索します。",
@@ -4319,21 +4608,45 @@
       "guide": "タイトルからガイドを探します。",
       "catchnow": "あなたのサーバーで今の時間に捕まえられる生き物を、レア度の高い順に表示します。",
       "birthdays": "もうすぐ誕生日のご近所さん。",
-      "codes": "プレイヤーから報告された引き換えコード。それぞれ公式の引き換えページにリンクします。",
+      "codes": "期限切れになっていない引き換えコードと報酬。それぞれ有効か未確認かがわかり、公式の引き換えページにリンクします。",
       "reset": "あなたのサーバーのデイリーリセットまでの時間。",
       "news": "Petit Planetの最新の公式ニュース。",
       "collection": "このサイトにサインインしているアカウントのコレクション進捗をバーで表示します。共有を選ばない限り、あなたにしか見えません。",
-      "newschannel": "サーバースタッフ向け：公式ニュースが出るたびに自動投稿されるチャンネルを選びます。",
+      "newschannel": "「サーバー管理」権限のあるスタッフ向け：公式ニュースが出たときに投稿するチャンネルを選ぶか、オフにします。",
       "marketBrowse": "今日の青果市の価格とグレンマートの品ぞろえを、サーバー別またはアイテム別に星空コードつきで表示します。",
-      "marketList": "Discordから自分の星を掲載します。星空コードと今週の作物3種の価格を入力すると、価格の更新、ショップ商品の追加・削除、掲載の取り下げができるボタンが表示されます。itemオプションでは、入力中にグレンマートの商品名が候補に出ます。",
+      "marketList": "自分の星を掲載します。作物の価格はUIDからインポート、手入力、または青果市の掲示板のスクリーンショットで入れられます。そのあとボタンで、価格の更新、ショップ商品の追加・削除、掲載の取り下げができます。",
       "marketCrops": "現在の青果市の期間で対象になっている作物。",
-      "currency": "通貨とその使い道。",
-      "help": "Mobaiにできることの一覧と、質問や不具合の報告をサイトの運営チームに送れるフォーム。"
+      "currency": "通貨の入手場所と使い道。",
+      "help": "Mobaiにできることの一覧と、質問や不具合の報告をサイトの運営チームに送れるフォーム。",
+      "hoyolabLink": "アカウントの連携方法。連携ページへのボタンもつきます。",
+      "hoyolabStatus": "連携の状態、前回のチェックイン、最近のコード、停止中のもの。",
+      "hoyolabCheckin": "Mobaiの順番を待たずに、今日のチェックインを今すぐ行います。",
+      "hoyolabRedeem": "コードを1つ、またはまだ試していない有効なコードをすべて引き換えます。サイトでの連携が必要です。自分で行うチェックインと引き換えは、合わせて1日3回までです。",
+      "hoyolabAuto": "デイリーチェックインと新しいコードを別々にオン・オフします。チェックインはふつう、HoYoLABの0時（UTC+8）のリセットから15時間以内に、プレイヤーごとに違う時刻で行われます。",
+      "hoyolabNotify": "Mobaiから届くメッセージを選びます：問題があったときだけ（初期設定）、毎回の結果、なし。問題とは、Cookieが使えなくなった、画像認証が出た、チェックインが間に合わなかった、などです。",
+      "hoyolabUnlink": "Cookie、チェックイン履歴、コード履歴をすぐに削除します。HoYoLABからログアウトされることはありません。",
+      "ask": "Petit Planetについて300文字まで何でも聞けます。答えはこのサイトの内容からで、ページへのリンクがつきますが、間違っていることもあります。Mobaiへのメンションやダイレクトメッセージでも聞けます。",
+      "marketScan": "星空コードで星をスキャンし、作物の価格をマーケットに載せます。コードを省くと保存済みのものを使います。keep_listedをオンにすると、14日間、価格が変わるたびにもう一度スキャンします。",
+      "marketAlertAdd": "作物が指定した価格以上、またはショップ商品が指定した価格以下でどこかの星に載ると、ダイレクトメッセージが届きます。通知は10件まで設定できます。",
+      "marketAlertList": "設定した通知を見ます。",
+      "marketAlertRemove": "通知を1つ止めます。",
+      "profileView": "自分のプラネットパスポートを見ます。まだ情報がなければ入力できます。見えるのは自分だけです。",
+      "profileEdit": "ゲーム内の名前、星の名前、UID、サーバー、星空コード、好きなご近所さんを変更します。親友を3人まで選んだり、パスポートを横長か縦長にしたりもできます。",
+      "profileUid": "UIDからインポート：UIDを入力すると情報、作物の価格、コーデが入るので、内容を確認します。ボタン1つでプロフィールを保存し、星をマーケットに載せ、パスポートを表示します。",
+      "profileShare": "パスポートをチャンネルに投稿します。そこにいる人は誰でも、情報ボタンを押すと、保存済みのゲーム内の名前、星空コード、UID、サーバーを見られます。",
+      "remindView": "オンにしている誕生日のお知らせを見ます。",
+      "remindOn": "誕生日のお知らせをオンにします。好きなご近所さんは前日と当日、ほかのご近所さんは当日に届きます。",
+      "remindOff": "誕生日のお知らせを1つ、または両方オフにします。",
+      "remindMe": "好きなメッセージで1回だけのリマインダーを設定します。30日先まで。時間は10m、2h、1dのように書きます。",
+      "reminders": "このサーバーで設定した1回だけのリマインダーと、その番号。",
+      "remindCancel": "番号を指定して、1回だけのリマインダーを取り消します。",
+      "blueprintSearch": "名前、サーバー、場所で設計図を5件まで探します。いいねの多い順、新しい順、話題順で並べられます。",
+      "blueprintShow": "設計図1件のコード、画像、使われているアイテム。リンクを貼るか、名前を入力してください。"
     },
     "extras": {
       "official": "チャンネルへの公式ニュース：HoYoverseの新しいお知らせとPetit Planetの公式投稿を、/newschannelで設定したチャンネルに送ります。",
       "moderation": "サーバースタッフ向けのモデレーション機能：警告、自動モデレーション、監査ログ、ウェルカムメッセージ。",
-      "community": "投票、リマインダー、提案、予約投稿のお知らせ。"
+      "community": "投票、提案、予約投稿のお知らせ。"
     },
     "unofficial": "Mobaiは非公式のファンプロジェクトで、HoYoverseとは関係ありません。ゲームデータはMiracle Paradeの公開APIから取得しています。",
     "copyCommand": "コマンド {command} をコピー"
@@ -4442,6 +4755,7 @@
     "reportFailed": "送信できませんでした。もう一度お試しください。",
     "noEnd": "期限の発表なし",
     "untilDate": "{date}まで",
+    "endsSoon": "まもなく終了",
     "reportAsk": "使えませんでしたか？",
     "reportYes": "はい、報告する",
     "reportNo": "キャンセル"
@@ -4519,6 +4833,7 @@
   },
   "memosPage": {
     "metaTitle": "メモ帳：ストーリーとご近所さんごとの全クエスト",
+    "keepsProgress": "チェックしたメモ帳は、メモ帳のページがこのブラウザに保存します。ログインは不要です。",
     "title": "メモ帳",
     "lead": "プチプラネットのクエストは「メモ帳」と呼ばれます。惑星自身のストーリーに沿うものと、ご近所さんのものがあります。どのメモ帳も、次が開く前に何かをするよう求めてきます。ここでは、ゲームが示す条件とあわせて、ゲームの順番どおりにメモ帳のタイトルを並べています。",
     "intro": "惑星ストーリーのメモ帳は{count}件、ゲームの順番どおりです。今どこまで進んだかは、二重のチェックをタップして示してください。",
@@ -5489,6 +5804,53 @@
     "hint": "最大{max}件まで、カードに載せたい順に選んでください。",
     "pickedAs": "{name}、{position}番目",
     "saveFailed": "詳細は保存されましたが、趣味は保存されませんでした。もう一度「保存」を押してください。"
+  },
+  "where": {
+    "comesFrom": "入手元",
+    "grows": "育つ場所",
+    "foundOn": "見つかる場所",
+    "drops": "ドロップ",
+    "showMap": "マップで見る",
+    "seeEach": "それぞれの育つ場所を見る",
+    "kinds": "{count, plural, other {木#種類}}",
+    "perDrop": "1回につき{chance}%",
+    "chop": "{article, select, an {} other {}}<tree></tree>を伐採すると<b>{name}</b>が手に入ります。",
+    "unnamed": "星の海のスターランドで育ちます。どのスターランドかはまだわかっていません。",
+    "unnamedIslets": "<link>星の海のスターランド</link>。どのスターランドかはまだわかっていません。",
+    "isletCount": "{count, plural, other {スターランド#か所}}",
+    "moreIslets": "ほか{count}件",
+    "unknown": "育つ場所はまだわかっていません。",
+    "itemGrows": "<b>{name}</b>は<islets></islets>で育ちます。",
+    "itemFound": "<b>{name}</b>は<islets></islets>で見つかります。",
+    "noIslet": "{name}が見つかるスターランドはまだわかっていません。",
+    "showAll": "すべてのスターランドを表示",
+    "foundIn": "{zone}で見つかります。",
+    "show": "表示",
+    "browseAll": "すべての木と植物を見る",
+    "dropsLine": "{names}をドロップ",
+    "fromLine": "{names}から",
+    "whenChopped": "伐採したとき",
+    "whenShaken": "揺らしたとき",
+    "usedInDishes": "{count, plural, other {#品の料理に使用}}",
+    "breakAlways": "{article, select, an {} other {}}{deposits}を砕くと<b>{name}</b>が手に入ります。叩くたびに必ず落ちます。",
+    "breakChance": "{article, select, an {} other {}}{deposits}を砕くと<b>{name}</b>が手に入ります。1回叩くごとの確率は{chance}です。",
+    "breakOthers": "ほかの採取ポイントから落ちる確率は、高くても{chance}です。",
+    "lookOn": "<islets></islets>で探しましょう。"
+  },
+  "isletChests": {
+    "chest": "宝箱",
+    "rareChest": "レア宝箱",
+    "chestOpened": "宝箱を開けた",
+    "rareChestOpened": "レア宝箱を開けた",
+    "chestOpenedOn": "{name}の宝箱を開けた",
+    "rareChestOpenedOn": "{name}のレア宝箱を開けた",
+    "rareCount": "レア宝箱 {total}個中{count}個を開けました",
+    "chestCount": "宝箱 {total}個中{count}個を開けました",
+    "rareAll": "レア宝箱{total}個をすべて開けました！",
+    "chestAll": "宝箱{total}個をすべて開けました！",
+    "showLeft": "残りだけ表示",
+    "allDone": "すべての宝箱を開けました。",
+    "showAll": "すべてのスターランドを表示"
   },
   "isletMap": {
     "spot": {

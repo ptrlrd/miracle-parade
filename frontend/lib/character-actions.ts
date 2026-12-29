@@ -224,11 +224,16 @@ export function showOffAction(index: AnimIndex, slot: string): ActionEntry | nul
   );
 }
 
-export function filterIndex(index: AnimIndex, allowed: readonly string[]): AnimIndex {
+export function filterIndex(
+  index: AnimIndex,
+  allowed: readonly string[],
+  { keepIdle = false }: { keepIdle?: boolean } = {},
+): AnimIndex {
   const ids = new Set(allowed);
   const actions = index.actions.filter((action) => ids.has(action.id));
   const groups = index.groups.filter((group) => actions.some((action) => action.group === group));
-  return { fps: index.fps, idle: null, handheldIdle: { default: null, pieces: {} }, groups, actions };
+  const idle = keepIdle && index.idle !== null && ids.has(index.idle) ? index.idle : null;
+  return { fps: index.fps, idle, handheldIdle: { default: null, pieces: {} }, groups, actions };
 }
 
 export function restrictPose(

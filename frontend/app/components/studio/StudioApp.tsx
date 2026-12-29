@@ -3,27 +3,26 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useReducer,
   useRef,
   useState,
   useSyncExternalStore,
+  type ReactNode,
 } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { Bookmark, Check, Share2, Shirt, Undo } from "lucide-react";
+import { Bookmark, Image as Picture, PersonStanding, Share2, Shirt, type LucideIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { CHARACTER_URL } from "@/app/components/character/manifest-store";
 import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import { useSavedLooks } from "@/app/components/character/saved-looks-store";
 import {
-  BACKDROPS,
   updatePrefs,
   useStudioPrefs,
   type StudioPrefs,
 } from "@/app/components/character/studio-prefs-store";
-import type { StageHandle, StageQuality, StageSource } from "@/app/components/model/CharacterStage";
+import type { DressedState, StageHandle, StageQuality, StageSource, StageStatus } from "@/app/components/model/CharacterStage";
 import type { CameraPreset, Motion } from "@/app/components/model/character-scene";
 import { Button, IconTile, buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -50,26 +49,35 @@ import {
 import { cn } from "@/lib/cn";
 import { DRESSUP_URL, withWho, type DressPerson } from "@/lib/dress-characters";
 import type { SavedLook } from "@/lib/saved-looks";
+import { dressedSlot, isQuickChange, showOffFor } from "@/lib/show-off";
 import { studioUrl } from "@/lib/share-text";
-import { placeOrSets, visibleCategories } from "@/lib/studio-categories";
+import { NO_OFFERS, type PieceOffers } from "@/lib/piece-offers";
+import { studioHint } from "@/lib/studio-hint";
 import { studioPolicy } from "@/lib/studio-policy";
 import { memoryKey, recall, remember, studioMemory } from "@/lib/studio-memory";
 import { RETURN_PARAM, WEAR_EVENT, studioReturn, withReturn } from "@/lib/studio-return";
 import {
   baseOf,
+  cameOff,
   canApply,
   createStudioState,
   isDraft,
   isTypingTarget,
+  newlyChosen,
   reduceStudio,
   shortcutOf,
   titleSource,
+  toggleEvent,
   type StudioEvent,
   type StudioState,
+  type ToggleTarget,
 } from "@/lib/studio-state";
 import type { SetNames } from "@/lib/wardrobe";
+import { BackgroundPanel } from "./BackgroundPanel";
 import { PieceDetails, SetDetails } from "./DetailsDialog";
-import { PassportPortraitAction } from "./PassportPortraitAction";
+import { MoreMenu, type StageView } from "./MoreMenu";
+import { PassportButton, usePassportPortrait } from "./PassportPortraitAction";
+import { PosePanel, poseGroups } from "./PosePanel";
 import { readViewParam, stageViewOf } from "@/lib/passport-view";
 import { SaveLookDialog, SavedLooksDialog } from "./SaveLookDialog";
 import { StudioReturnBar } from "./StudioReturnBar";
@@ -78,17 +86,17 @@ import { ShareDialog } from "./ShareDialog";
 import {
   makeStudioNames,
   StudioContext,
-  type AppearanceTab,
   type StudioDialogName,
   type StudioCategory,
   type StudioValue,
 } from "./studio-context";
+import { useStageBackground, useStageSize } from "./stage-background";
+import { useStagePanel } from "./stage-panel";
 import { StudioSettings } from "./StudioSettings";
 import { StudioStage } from "./StudioStage";
 import { StudioToolbar } from "./StudioToolbar";
-import { SHARE_EVENT } from "./studio-ui";
+import { ICON, ICON_STROKE, useOnline, useReducedMotion } from "./studio-ui";
 import { NoticeChip, SpokenRegion, StudioVoice } from "./studio-voice";
-import { ViewControls } from "./ViewControls";
 import { WardrobePanel } from "./WardrobePanel";
 import { WearingSheet } from "./WearingSheet";
 
@@ -111,27 +119,8 @@ function ScanLoading() {
   );
 }
 
-const REDUCED = "(prefers-reduced-motion: reduce)";
 const LONG_NOTICE = 9000;
 const SNAPSHOT = { width: 1120, height: 1260, type: "image/png" };
-export const STAGE_HEIGHT = "h-[clamp(17rem,55svh,30rem)] md:h-[max(45svh,16rem)] lg:h-auto lg:min-h-0 lg:flex-1";
-export const STUDIO_GRID =
-  "flex flex-col gap-3 md:gap-4 lg:grid lg:h-[clamp(30rem,calc(100svh-18.5rem),54rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-5";
-
-function subscribeReduced(change: () => void): () => void {
-  const query = window.matchMedia(REDUCED);
-  query.addEventListener("change", change);
-  return () => query.removeEventListener("change", change);
-}
-
-function useReducedMotion(): boolean {
-  return useSyncExternalStore(
-    subscribeReduced,
-    () => window.matchMedia(REDUCED).matches,
-    () => false,
-  );
-}
-
 function qualityOf(prefs: StudioPrefs): StageQuality {
   if (prefs.quality === "lite") return { antialias: false, pixelRatioCap: 1, frameCap: 30 };
   if (prefs.quality === "hd") return { antialias: true, pixelRatioCap: 2, frameCap: null };
@@ -141,10 +130,53 @@ function qualityOf(prefs: StudioPrefs): StageQuality {
   return { antialias: true, pixelRatioCap: small ? 1.5 : 2, frameCap: null };
 }
 
+function StageTip({ children }: { children: ReactNode }) {
+  return (
+    <p className="max-w-full rounded-ctl border border-line-strong bg-chip px-3 py-1.5 text-center text-fine font-bold text-balance text-ink">
+      {children}
+    </p>
+  );
+}
+
+function PanelButton({
+  icon: Icon,
+  open,
+  panelId,
+  onClick,
+  className,
+  children,
+}: {
+  icon: LucideIcon;
+  open: boolean;
+  panelId: string;
+  onClick: (button: HTMLButtonElement) => void;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-controls={open ? panelId : undefined}
+      onClick={(event) => onClick(event.currentTarget)}
+      className={cn(
+        "inline-flex h-11 min-w-0 cursor-pointer items-center gap-1.5 rounded-ctl border-2 px-2.5 font-display text-small font-extrabold transition-colors duration-150",
+        open ? "border-line bg-pick text-pick-ink" : "border-line bg-chip text-ink hover:border-line-strong",
+        className,
+      )}
+    >
+      <Icon aria-hidden className={cn(ICON, "flex-none max-sm:hidden")} strokeWidth={ICON_STROKE} />
+      <span className="truncate">{children}</span>
+    </button>
+  );
+}
+
 export function StudioApp({
   manifest,
   wardrobe,
   sets,
+  offers = NO_OFFERS,
+  picker,
   search: arrivalSearch,
   person,
   saved,
@@ -156,6 +188,8 @@ export function StudioApp({
   manifest: CharacterManifest;
   wardrobe: Wardrobe;
   sets: SetNames;
+  offers?: PieceOffers;
+  picker: ReactNode;
   search: string;
   person: DressPerson | null;
   saved: Look | null;
@@ -170,7 +204,6 @@ export function StudioApp({
   const prefs = useStudioPrefs();
   const reduced = useReducedMotion();
   const dirty = useRef(false);
-  const shownLook = useRef<Look | null>(null);
   const [state, dispatch] = useReducer(
     (current: StudioState, event: StudioEvent) => reduceStudio(manifest, current, event),
     null,
@@ -186,18 +219,14 @@ export function StudioApp({
   );
   const stage = useRef<StageHandle | null>(null);
   const backdrop = useRef<HTMLDivElement | null>(null);
-  const wardrobePanel = useRef<HTMLDivElement | null>(null);
-  const [tab, setTab] = useState<StudioCategory>(
-    () =>
-      visibleCategories(manifest, {
-        appearance: policy.appearance,
-        hideEmpty: policy.hideEmptyCategories,
-      })[0] ?? "sets",
-  );
-  const [stageReady, setStageReady] = useState(false);
-  const [slot, setSlot] = useState("");
-  const [sub, setSub] = useState<AppearanceTab>("hair");
+  const wearingButton = useRef<HTMLButtonElement | null>(null);
+  const [tab, setTab] = useState<StudioCategory>("sets");
+  const [searching, setSearching] = useState(false);
+  const shell = useRef<HTMLDivElement | null>(null);
+  const [stageStatus, setStageStatus] = useState<StageStatus>("loading");
+  const stageReady = stageStatus === "ready";
   const [dialog, setDialog] = useState<StudioDialogName | null>(null);
+  const { id: panelId, open: panel, toggle: togglePanel, close: closePanel } = useStagePanel(shell, dialog !== null);
   const [preset, setPreset] = useState<CameraPreset>("full");
   const [rotateOverride, setRotateOverride] = useState<boolean | null>(null);
   const [unavailable, setUnavailable] = useState<ReadonlySet<string>>(() => new Set());
@@ -209,11 +238,29 @@ export function StudioApp({
   const [applied, setApplied] = useState(false);
   const { announce, notify } = voice;
 
-  const send = useCallback((event: StudioEvent) => {
-    dirty.current = true;
-    setApplied(false);
-    dispatch(event);
-  }, []);
+  const hinting = useSyncExternalStore(studioHint.subscribe, studioHint.wanted, () => false);
+  const online = useOnline();
+  const [shown, setShown] = useState<{ look: Look; lost: number } | null>(null);
+  const change = useRef<{ name: string; removed: number[] } | null>(null);
+  const newSlot = useRef<string | null>(null);
+  const changedAt = useRef<number | null>(null);
+  const send = useCallback(
+    (event: StudioEvent) => {
+      dirty.current = true;
+      stage.current?.endShowOff();
+      const slot = dressedSlot(manifest, event);
+      if (event.type !== "action") {
+        const now = performance.now();
+        newSlot.current = isQuickChange(changedAt.current, now) ? null : slot;
+        changedAt.current = now;
+        change.current = null;
+        studioHint.dismiss();
+      }
+      setApplied(false);
+      dispatch(event);
+    },
+    [manifest],
+  );
 
   useEffect(() => () => voice.dispose(), [voice]);
 
@@ -224,14 +271,6 @@ export function StudioApp({
   useEffect(() => {
     remember(studioMemory, memoryKey(slug), manifest, state);
   }, [slug, manifest, state]);
-
-  useLayoutEffect(() => {
-    const root = document.documentElement;
-    root.dataset.studioBar = "";
-    return () => {
-      delete root.dataset.studioBar;
-    };
-  }, []);
 
   useEffect(() => {
     const next = baseOf(manifest, saved);
@@ -262,14 +301,13 @@ export function StudioApp({
 
 
   const fromPassport = returnTo?.key === "passport";
-  const passportAction = person !== null || fromPassport;
   const capture = useCallback(
     () => ({ view: stage.current?.readView() ?? null, at: stage.current?.playbackTime() ?? null }),
     [],
   );
   const [arrivalView] = useState(() => {
     const view = readViewParam(new URLSearchParams(arrivalSearch).get("cam"));
-    return view ? stageViewOf(view) : null;
+    return view ? stageViewOf(view, person !== null) : null;
   });
   const arrivalApplied = useRef(false);
   useEffect(() => {
@@ -278,18 +316,6 @@ export function StudioApp({
   }, [stageReady, arrivalView]);
 
   const shareable = !policy.neverBare || stageReady;
-  const shareableNow = useRef(shareable);
-  useEffect(() => {
-    shareableNow.current = shareable;
-  });
-
-  useEffect(() => {
-    const open = () => {
-      if (shareableNow.current) setDialog({ name: "share" });
-    };
-    window.addEventListener(SHARE_EVENT, open);
-    return () => window.removeEventListener(SHARE_EVENT, open);
-  }, []);
 
   const translate = useTranslations("studio");
   const activeLocale = useLocale() as Locale;
@@ -310,6 +336,10 @@ export function StudioApp({
     return () => window.removeEventListener("keydown", keys);
   }, [send, announce, dialog, t, canUndo, canRedo]);
 
+  const stageSize = useStageSize(backdrop);
+  const background = useStageBackground(prefs.background, stageSize, () => notify(t("background.failed"), LONG_NOTICE));
+
+  const posed = useMemo(() => poseGroups(index).length > 0, [index]);
   const badPose = person === null && index !== null && state.action !== null && !isMenuAction(index, state.action);
   const linkChecked = useRef(false);
   useEffect(() => {
@@ -331,8 +361,8 @@ export function StudioApp({
     );
     window.history.replaceState(window.history.state, "", url);
     window.dispatchEvent(new Event(WEAR_EVENT));
-    voice.notify(t("badLink"), LONG_NOTICE);
-  }, [index, actionsMissing, linkIssue, badPose, packedLink, manifest, state, voice, t, returnTo, slug]);
+    voice.notify(t(unknownWho ? "unknownWho" : "badLink"), LONG_NOTICE);
+  }, [unknownWho, index, actionsMissing, linkIssue, badPose, packedLink, manifest, state, voice, t, returnTo, slug]);
 
   const outfit = useMemo(() => resolveOutfit(manifest, state.look), [manifest, state.look]);
   const worn = useMemo(() => outfit.worn.map((entry) => entry.piece), [outfit]);
@@ -367,6 +397,38 @@ export function StudioApp({
       : source.kind === "saved"
         ? (savedLooks.find((entry) => entry.id === source.id)?.name ?? customTitle)
         : customTitle;
+  const showOffNewPiece = () => {
+    const action = showOffFor({ index, slot: newSlot.current, pose: state.action, reduced, unavailable });
+    newSlot.current = null;
+    if (action) stage.current?.showOff(action);
+  };
+  const names = (ids: readonly number[]) =>
+    new Intl.ListFormat(locale, { type: "conjunction" }).format(
+      ids.flatMap((id) => {
+        const piece = manifest.pieces[String(id)];
+        return piece ? [pieceLabel(piece)] : [];
+      }),
+    );
+  const undress = () => {
+    if (!shown) return;
+    const missed = change.current?.name || names(newlyChosen(manifest, shown.look, state.look));
+    newSlot.current = null;
+    send({ type: "revert", look: shown.look });
+    notify(missed ? t("pieceFailed", { piece: missed }) : t("dress.pieceFailed"), LONG_NOTICE);
+  };
+  const dressed = ({ lost }: DressedState) => {
+    if (shown && lost > shown.lost && newlyChosen(manifest, shown.look, state.look).length > 0) {
+      undress();
+      return;
+    }
+    setShown({ look: state.look, lost });
+    const made = change.current;
+    change.current = null;
+    if (made) voice.dismiss();
+    if (made && made.removed.length > 0) notify(t("cameOff", { name: made.name, removed: names(made.removed) }));
+    else if (made) announce(t("a11y.nowWearing", { name: made.name }));
+    showOffNewPiece();
+  };
   const actionLabel =
     index && isMenuAction(index, state.action) ? actionName(findAction(index, state.action)!, locale) : "";
   const stageLabel = t("a11y.stage", {
@@ -380,38 +442,43 @@ export function StudioApp({
   const draft = isDraft(manifest, state);
   const applicable = onApply === null ? false : saved ? canApply(manifest, state.look, saved) : draft;
 
-  const goTo = useCallback(
-    (target: string) => {
-      const place = placeOrSets(manifest, target);
-      setTab(place.category);
-      if (place.sub) setSub(place.sub);
-      else if (place.slot) setSlot(place.slot);
-      window.requestAnimationFrame(() =>
-        wardrobePanel.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }),
-      );
-    },
-    [manifest, reduced],
-  );
+  const pending = useMemo<ReadonlySet<number>>(() => {
+    const chosen = Object.values(knownPicks(manifest, state.look.pieces));
+    if (stageStatus === "failed") return new Set();
+    const there = new Set(shown ? Object.values(knownPicks(manifest, shown.look.pieces)) : []);
+    return new Set(chosen.filter((id) => !there.has(id)));
+  }, [manifest, state.look.pieces, shown, stageStatus]);
 
-  const value = useMemo<StudioValue>(
-    () => ({
-      manifest,
-      wardrobe,
-      sets,
-      state,
-      send,
-      saved,
-      prefs,
-      index,
-      worn,
-      openDialog: setDialog,
-      goTo,
-      announce,
-      policy,
-      person,
-    }),
-    [manifest, wardrobe, sets, state, send, saved, prefs, index, worn, goTo, announce, policy, person],
-  );
+  const toggle = (target: ToggleTarget) => {
+    const event = toggleEvent(manifest, state.look, target, prefs.setFeatures === "mine");
+    if (!event) return;
+    const set = target.kind === "set" ? manifest.sets.find((entry) => entry.slug === target.slug) : null;
+    const name = target.kind === "piece" ? names([target.id]) : set ? setLabel(set) : "";
+    const removed = cameOff(manifest, state, event);
+    send(event);
+    if (event.type === "wear" || event.type === "wearSet") change.current = { name, removed };
+    else announce(t("a11y.tookOff", { name }));
+  };
+
+  const value: StudioValue = {
+    manifest,
+    wardrobe,
+    sets,
+    offers,
+    wearer: person ? "neighbors" : "you",
+    state,
+    send,
+    toggle,
+    pending,
+    saved,
+    prefs,
+    index,
+    worn,
+    openDialog: setDialog,
+    announce,
+    policy,
+    person,
+  };
 
   const stageSource = useMemo<StageSource | undefined>(
     () =>
@@ -429,6 +496,12 @@ export function StudioApp({
     onApply(state.look);
     dispatch({ type: "applied" });
     setApplied(true);
+    wearingButton.current?.focus({ preventScroll: true });
+  };
+  const reset = () => {
+    send({ type: "reset" });
+    setDialog(null);
+    notify(person ? t("back.neighbor", { name: person.name }) : t("back.you"));
   };
   const loadSaved = (entry: SavedLook) => {
     send({ type: "load", look: entry.look, source: { kind: "saved", id: entry.id } });
@@ -439,11 +512,11 @@ export function StudioApp({
   const clipFailed = (id: string) => {
     setUnavailable((known) => new Set([...known, id]));
     if (state.action === id) dispatch({ type: "action", id: null });
-    notify(t("actions.unavailable"));
+    notify(t("actions.failed"), LONG_NOTICE);
   };
-  const cycleBackdrop = () => {
-    const at = BACKDROPS.indexOf(prefs.backdrop);
-    updatePrefs({ backdrop: BACKDROPS[(at + 1) % BACKDROPS.length] });
+  const choosePose = (id: string | null) => {
+    if (id) setUnavailable((known) => new Set([...known].filter((entry) => entry !== id)));
+    send({ type: "action", id });
   };
   const resetView = () => {
     setPreset("full");
@@ -458,126 +531,136 @@ export function StudioApp({
     name: pieceLabel(piece),
     icon: cardIconSource(wardrobe[piece.id]?.icon),
   }));
-  const preview = clothes.slice(0, 3);
   const close = () => setDialog(null);
 
-  const titleChip = (
-    <p className="pointer-events-none max-w-full truncate rounded-ctl border border-line-strong bg-chip px-3.5 py-1 font-display text-small font-extrabold text-ink sm:text-lead">
-      {title}
-    </p>
-  );
-
-  const stageWrap = cn(
-    "z-20 md:bg-ground md:pt-1 md:pb-2 md:max-lg:sticky md:max-lg:top-(--spacing-header)",
-    "lg:static lg:mx-0 lg:flex lg:min-h-0 lg:flex-col lg:gap-2.5 lg:bg-transparent lg:p-0",
-  );
+  const portrait = usePassportPortrait({ person, look: state.look, pose, capture });
+  const passportInBar = fromPassport && portrait.offered;
+  const goldInBar = passportInBar || applicable;
+  const view: StageView = {
+    preset,
+    autoRotate,
+    canRotate: !reduced,
+    onPreset: (next) => {
+      setPreset(next);
+      if (next === "close") setRotateOverride(false);
+    },
+    onAutoRotate: (on) => {
+      setRotateOverride(on);
+      updatePrefs({ autoRotate: on });
+    },
+    onReset: resetView,
+    onZoom: (steps) => stage.current?.zoom(steps),
+  };
 
   return (
     <StudioContext.Provider value={value}>
-      <div className="flex flex-col gap-3 max-lg:pb-20 lg:gap-4">
-        <StudioReturnBar target={returnTo} applied={applied} />
-        {passportAction && (
-          <PassportPortraitAction
-            person={person}
+      <StudioReturnBar target={returnTo} applied={applied} />
+      <div ref={shell} className="studio-shell" data-searching={(searching && !panel) || undefined}>
+        <div className="studio-stage">
+          <StudioStage
             look={state.look}
-            pose={pose}
-            capture={capture}
-            emphasis={fromPassport}
-            disabled={!shareable}
-            className="w-full lg:hidden"
+            motion={motion}
+            quality={quality}
+            cameraPreset={preset}
+            autoRotate={autoRotate}
+            backdrop={background.base}
+            picture={background.shown?.picture ?? null}
+            label={stageLabel}
+            name={person?.name ?? null}
+            handle={stage}
+            backdropRef={backdrop}
+            onClipFailed={clipFailed}
+            onAutoRotateStop={() => setRotateOverride(false)}
+            onResetView={resetView}
+            source={stageSource}
+            neverBare={policy.neverBare}
+            lively={person !== null}
+            onDressed={dressed}
+            onRefused={undress}
+            onStatus={setStageStatus}
+            className="size-full max-lg:rounded-none"
+            top={
+              <div className="pointer-events-none absolute inset-x-2 top-1 z-10 flex items-start justify-between gap-2 *:pointer-events-auto lg:inset-x-3 lg:top-3">
+                {picker}
+                <StudioToolbar moreOpen={dialog?.name === "more"} onMore={() => setDialog({ name: "more" })} />
+              </div>
+            }
+            bottom={
+              <>
+                <div className="pointer-events-none absolute inset-x-3 bottom-14 z-10 flex flex-col items-center gap-1.5 md:inset-x-40 md:bottom-3">
+                  <NoticeChip voice={voice} />
+                  {!online ? (
+                    <StageTip>{t("offline")}</StageTip>
+                  ) : hinting && stageReady && !panel ? (
+                    <StageTip>{t("hint")}</StageTip>
+                  ) : null}
+                </div>
+                <div className="pointer-events-none absolute inset-x-2 bottom-1 z-10 flex justify-between gap-2 *:pointer-events-auto lg:inset-x-3 lg:bottom-3">
+                  {posed && (
+                    <PanelButton
+                      icon={PersonStanding}
+                      open={panel === "pose"}
+                      panelId={panelId}
+                      onClick={(button) => togglePanel("pose", button)}
+                    >
+                      {t("actions.label")}
+                    </PanelButton>
+                  )}
+                  <PanelButton
+                    icon={Picture}
+                    open={panel === "background"}
+                    panelId={panelId}
+                    onClick={(button) => togglePanel("background", button)}
+                    className="ml-auto"
+                  >
+                    {t("background.label")}
+                  </PanelButton>
+                </div>
+              </>
+            }
+          />
+          {dialog?.name === "more" && (
+            <MoreMenu
+              view={view}
+              savedCount={savedLooks.length}
+              onRandom={random}
+              onClose={close}
+            />
+          )}
+        </div>
+        <WardrobePanel tab={tab} onTab={setTab} onSearching={setSearching} hidden={panel !== null} />
+        {panel === "pose" && index && (
+          <PosePanel
+            key="pose"
+            panelId={panelId}
+            index={index}
+            value={state.action}
+            still={reduced}
+            onChange={choosePose}
+            onClose={closePanel}
           />
         )}
-        <div className={STUDIO_GRID}>
-          <div className={stageWrap}>
-            <StudioToolbar
-              savedCount={savedLooks.length}
-              unavailable={unavailable}
-              onRandom={random}
-              className="max-lg:hidden"
-            />
-            <StudioStage
-              look={state.look}
-              motion={motion}
-              quality={quality}
-              cameraPreset={preset}
-              autoRotate={autoRotate}
-              backdrop={prefs.backdrop}
-              label={stageLabel}
-              handle={stage}
-              backdropRef={backdrop}
-              onClipFailed={clipFailed}
-              onAutoRotateStop={() => setRotateOverride(false)}
-              onResetView={resetView}
-              source={stageSource}
-              neverBare={policy.neverBare}
-              onRefused={() => {
-                const shown = shownLook.current;
-                if (shown) send({ type: "revert", look: shown });
-                notify(t("dress.pieceFailed"), LONG_NOTICE);
-              }}
-              onShown={(look) => {
-                shownLook.current = look;
-              }}
-              onStatus={(status) => setStageReady(status === "ready")}
-              className={cn(STAGE_HEIGHT, "w-full")}
-              top={
-                <>
-                  <div className="absolute inset-x-2 top-2 lg:hidden">
-                    <StudioToolbar savedCount={savedLooks.length} unavailable={unavailable} onRandom={random} />
-                  </div>
-                  <div className="absolute top-3 left-3 max-w-[calc(100%-5rem)] max-lg:hidden">{titleChip}</div>
-                </>
-              }
-              bottom={
-                <>
-                  <div className="absolute bottom-2 left-2 max-w-[calc(100%-4.5rem)] lg:hidden">{titleChip}</div>
-                  <ViewControls
-                    preset={preset}
-                    autoRotate={autoRotate}
-                    canRotate={!reduced}
-                    backdropName={t(`backdrops.${prefs.backdrop}`)}
-                    onPreset={(next) => {
-                      setPreset(next);
-                      if (next === "close") setRotateOverride(false);
-                    }}
-                    onAutoRotate={(on) => {
-                      setRotateOverride(on);
-                      updatePrefs({ autoRotate: on });
-                    }}
-                    onReset={resetView}
-                    onZoom={(steps) => stage.current?.zoom(steps)}
-                    onBackdrop={cycleBackdrop}
-                    onSettings={() => setDialog({ name: "settings" })}
-                    className="absolute right-2 bottom-2 lg:right-3 lg:bottom-3"
-                  />
-                  <NoticeChip
-                    voice={voice}
-                    className="pointer-events-none absolute inset-x-14 top-16 flex justify-center lg:inset-x-auto lg:top-auto lg:bottom-3 lg:left-3 lg:max-w-[min(26rem,calc(100%-5rem))] lg:justify-start"
-                  />
-                </>
-              }
-            />
-          </div>
-          <WardrobePanel
-            tab={tab}
-            onTab={setTab}
-            slot={slot}
-            onSlot={setSlot}
-            sub={sub}
-            onSub={setSub}
-            panelRef={wardrobePanel}
-            className="lg:min-h-0"
+        {panel === "background" && (
+          <BackgroundPanel
+            key="background"
+            panelId={panelId}
+            value={background.id}
+            loading={background.loading}
+            stage={stageSize}
+            onPick={background.pick}
+            onClose={closePanel}
           />
-        </div>
-
-        <div className="flex items-center gap-2 rounded-ctl border border-line bg-panel p-2 max-lg:fixed max-lg:inset-x-3 max-lg:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+0.5rem)] max-lg:z-30 max-lg:bg-sheet sm:max-lg:inset-x-6 lg:border-0 lg:p-2.5">
+        )}
+        <div className="studio-bar flex items-center gap-2">
           <button
+            ref={wearingButton}
             type="button"
+            aria-haspopup="dialog"
             onClick={() => setDialog({ name: "wearing" })}
-            className="inline-flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-ctl border border-line-strong bg-chip py-1 pr-4 pl-1.5 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong max-sm:pl-3"
+            className="inline-flex min-h-11 flex-none cursor-pointer items-center gap-2 rounded-ctl border border-line-strong bg-chip px-3 py-1 font-display text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong"
           >
-            <span aria-hidden className="flex -space-x-3 max-sm:hidden">
-              {preview.map((piece) => (
+            <span aria-hidden className={cn("flex -space-x-2 max-lg:hidden", clothes.length === 0 && "hidden")}>
+              {clothes.slice(0, 5).map((piece) => (
                 <IconTile
                   key={piece.id}
                   entity={{ id: piece.ref, kind: "clothing", icon: wardrobe[piece.id]?.icon }}
@@ -586,32 +669,19 @@ export function StudioApp({
                 />
               ))}
             </span>
-            <Shirt aria-hidden className="size-5 flex-none sm:hidden" strokeWidth={2.25} />
-            <span className="truncate">{t("wearingCount", { count: clothes.length })}</span>
+            <Shirt aria-hidden className={cn("size-5 flex-none max-sm:hidden", clothes.length > 0 && "lg:hidden")} strokeWidth={2.25} />
+            <span className="whitespace-nowrap">{t("wearingCount", { count: clothes.length })}</span>
           </button>
-          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            {draft && (
-              <button
-                type="button"
-                onClick={() => {
-                  send({ type: "discard" });
-                  announce(t("a11y.discarded"));
-                }}
-                className={cn(buttonClasses({ variant: "quiet" }), "max-md:hidden")}
-              >
-                <Undo aria-hidden className="size-4" strokeWidth={2.5} />
-                {t("draft.discard")}
-              </button>
-            )}
+          <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               aria-label={t("save.button")}
               title={t("save.button")}
               onClick={() => setDialog({ name: "save" })}
-              className={cn(buttonClasses({ variant: "secondary" }), "max-sm:size-11 max-sm:px-0")}
+              className={cn(buttonClasses({ variant: "secondary", size: "compact" }), goldInBar ? "max-sm:w-11 max-sm:flex-none max-sm:px-0" : "min-w-11 max-sm:px-3")}
             >
-              <Bookmark aria-hidden className="size-4" strokeWidth={2.5} />
-              <span className="max-sm:sr-only">{t("save.button")}</span>
+              <Bookmark aria-hidden className={cn("size-4 flex-none", !goldInBar && "max-sm:hidden")} strokeWidth={2.5} />
+              <span className={cn("min-w-0 truncate", goldInBar && "max-sm:sr-only")}>{t("save.submit")}</span>
             </button>
             <button
               type="button"
@@ -619,36 +689,28 @@ export function StudioApp({
               title={t("share.button")}
               disabled={!shareable}
               onClick={() => setDialog({ name: "share" })}
-              className={cn(buttonClasses({ variant: "secondary" }), "max-sm:size-11 max-sm:px-0")}
+              className={cn(buttonClasses({ variant: "secondary", size: "compact" }), goldInBar ? "max-sm:w-11 max-sm:flex-none max-sm:px-0" : "min-w-11 max-sm:px-3")}
             >
-              <Share2 aria-hidden className="size-4" strokeWidth={2.5} />
-              <span className="max-sm:sr-only">{t("share.button")}</span>
+              <Share2 aria-hidden className={cn("size-4 flex-none", !goldInBar && "max-sm:hidden")} strokeWidth={2.5} />
+              <span className={cn("min-w-0 truncate", goldInBar && "max-sm:sr-only")}>{t("share.button")}</span>
             </button>
-            {passportAction && (
-              <PassportPortraitAction
-                person={person}
-                look={state.look}
-                pose={pose}
-                capture={capture}
-                emphasis={fromPassport}
-                disabled={!shareable}
-                className="max-lg:hidden"
-              />
+            {passportInBar && (
+              <PassportButton portrait={portrait} disabled={!shareable} emphasis className="min-w-0 max-sm:px-3" />
             )}
-            {onApply && (
-              <Button disabled={!applicable} onClick={apply} className="max-sm:px-3.5">
-                {saved && !applicable && <Check aria-hidden className="size-4" strokeWidth={3} />}
-                <span className="sm:hidden">{t("draft.applyShort")}</span>
-                <span className="max-sm:hidden">{t("draft.apply")}</span>
+            {applicable && (
+              <Button size="compact" onClick={apply} className="min-w-0 max-sm:px-3">
+                <span className="truncate sm:hidden">{t("draft.applyShort")}</span>
+                <span className="truncate max-sm:hidden">{t("draft.apply")}</span>
               </Button>
             )}
           </div>
         </div>
         <SpokenRegion voice={voice} />
       </div>
+      {portrait.dialogs}
 
-      {dialog?.name === "wearing" && <WearingSheet onClose={close} />}
-      {dialog?.name === "settings" && <StudioSettings onClose={close} />}
+      {dialog?.name === "wearing" && <WearingSheet pieces={clothes} onReset={reset} onClose={close} />}
+      {dialog?.name === "settings" && <StudioSettings part={dialog.part} onClose={close} />}
       {dialog?.name === "set" && <SetDetails slug={dialog.slug} onClose={close} />}
       {dialog?.name === "piece" && <PieceDetails id={dialog.id} onClose={close} />}
       {dialog?.name === "save" && (
@@ -672,8 +734,10 @@ export function StudioApp({
           pieces={cardPieces}
           snapshot={() => stage.current?.snapshot(SNAPSHOT) ?? null}
           backdrop={backdrop}
+          background={background.shown}
           minicorner={policy.minicorner}
           neighborName={person?.name ?? null}
+          passport={person !== null && !fromPassport ? portrait : null}
           onClose={close}
         />
       )}
