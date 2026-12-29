@@ -4,9 +4,20 @@ from sqlalchemy import select
 from app.config import get_settings
 from app.deps import read_limiter
 from app.models import MarketListing, PlanetKeep, PlanetScan, User
+from app.request_text import SURROGATE_REFUSAL
 from app.services import market, planet_scan
 from app.services.editing import SCOPE_MARKET
-from tests.test_market import LISTING, TOKEN, listed, open_market, wanted_period
+from tests.test_market import (
+    BROKEN_BODIES,
+    HELD_WANTED,
+    LISTING,
+    TOKEN,
+    listed,
+    names_nothing_held,
+    open_market,
+    sent_raw,
+    wanted_period,
+)
 from tests.test_overlay import bearer, me, signed_in_overlay
 from tests.test_planet_scan import CODE, KEY, OTHER, partner, rested, stocked
 
@@ -262,6 +273,8 @@ BAD_CALLS = [
     ("/mine", {**LISTING, "crops": [{"id": "tomato", "price": 9999}]}),
     ("/mine", {**LISTING, "crops": [{"id": "tomato", "price": 20}] * 201}),
     ("/mine", {**LISTING, "shop": ["furniture.hidden-throne"]}),
+    ("/mine", {**LISTING, "crops": [*LISTING["crops"], {"id": "berry", "price": 20}]}),
+    ("/mine", {**LISTING, "crops": [*LISTING["crops"], {"id": "berry", "price": 9999}]}),
     ("/mine", {**LISTING, "crops": [], "shop": []}),
     ("/planet-scan", {"starCode": "nope"}),
     ("/planet-scan", {"starCode": "E" * 61}),
@@ -322,9 +335,44 @@ def test_the_catalog_names_nothing_unreleased(signed_in, db, stocked):
     assert shown["servers"]["europe"]["wanted"] == [["tomato"]]
     for secret in ("berry", "Berry", "hidden-throne"):
         assert secret not in served.text
-    on_site = member.get(f"{SITE}/catalog").json()
-    assert shown["shop"] == on_site["shop"] and shown["limits"] == on_site["limits"]
-    assert shown["crops"] == [crop for crop in on_site["crops"] if crop["id"] != "berry"]
+    assert shown == member.get(f"{SITE}/catalog").json()
+
+
+def test_a_held_crop_is_neither_required_nor_named_nor_accepted(signed_in, db, stocked):
+    overlay, _member = signed_in
+    open_market(db, HELD_WANTED)
+    tomato, wheat = {"id": "tomato", "price": 20}, {"id": "wheat", "price": 6}
+    for crops, detail in (
+        ([], "Add the prices for Tomato and Wheat: every listing needs this week's market prices."),
+        ([tomato], "Add the price for Wheat too: this week's market wants Tomato and Wheat."),
+    ):
+        refused = names_nothing_held(overlay.post("/mine", {**LISTING, "crops": crops}))
+        assert refused.status_code == 422 and refused.json() == {"detail": detail}
+    held = overlay.post("/mine", {**LISTING, "crops": [tomato, wheat, {"id": "berry", "price": 9}]})
+    assert held.status_code == 422
+    assert held.json() == {"detail": "'berry' is not a crop the Greenmarket buys."}
+    assert db.scalars(select(MarketListing)).all() == []
+    saved = overlay.post("/mine", {**LISTING, "crops": [tomato, wheat]})
+    assert answered(names_nothing_held(saved))["listing"]["crops"] == [tomato, wheat]
+
+
+@pytest.mark.parametrize("changes", BROKEN_BODIES)
+def test_a_body_with_half_a_character_is_refused(signed_in, db, stocked, changes):
+    overlay, _member = signed_in
+    raw = sent_raw({**LISTING, **changes})
+    headers = {**overlay.headers, **raw["headers"]}
+    refused = overlay.client.post(f"{OVERLAY}/mine", content=raw["content"], headers=headers)
+    assert refused.status_code == 400, refused.text
+    assert refused.json() == {"detail": SURROGATE_REFUSAL}
+    assert refused.headers["cache-control"] == "no-store"
+    assert db.scalars(select(MarketListing)).all() == []
+
+
+def test_a_scan_from_the_overlay_leaves_out_a_held_crop(signed_in, db, stocked, partner):
+    overlay, _member = signed_in
+    partner.planets[CODE] = partner.planet(CODE, ((1, "Tomato", 40), (2, "Secret Berry", 20)))
+    done = answered(names_nothing_held(overlay.post("/planet-scan", SCAN)))
+    assert done["listing"]["crops"] == [{"id": "tomato", "price": 40}]
 
 
 def test_the_profile_has_the_saved_server(signed_in, anon):

@@ -1,3 +1,4 @@
+import json
 import logging
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
@@ -6,9 +7,11 @@ import pytest
 from sqlalchemy import select, update
 
 from app.config import get_settings
+from app.deps import write_limiter
 from app.models import Entity, MarketListing, MarketObservation, MarketReport, User
+from app.request_text import SURROGATE_REFUSAL
 from app.services import friends, market, notify, push
-from app.services.editing import SCOPE_COLLECTIONS, SCOPE_MARKET
+from app.services.editing import SCOPE_COLLECTIONS, SCOPE_MARKET, Invalid
 from app.services.importer import import_data
 
 BASE = "/api/editor/market"
@@ -441,8 +444,8 @@ def test_the_catalog_lists_what_can_be_posted(anon, db, stocked):
     assert anon.get(f"{BASE}/catalog").json()["servers"]["europe"]["wanted"] == []
     open_market(db)
     catalog = anon.get(f"{BASE}/catalog").json()
-    assert [crop["id"] for crop in catalog["crops"]] == ["tomato", "pumpkin", "wheat", "berry"]
-    tomato, pumpkin, _wheat, berry = catalog["crops"]
+    assert [crop["id"] for crop in catalog["crops"]] == ["tomato", "pumpkin", "wheat"]
+    tomato, pumpkin, _wheat = catalog["crops"]
     assert tomato == {
         "id": "tomato",
         "name": {"eng": "Tomato", "jpn": "Tomatoのなまえ", "chs": "Tomato-chs"},
@@ -460,7 +463,6 @@ def test_the_catalog_lists_what_can_be_posted(anon, db, stocked):
     assert pumpkin["entity"] is None and (pumpkin["min"], pumpkin["max"]) == (25, 100)
     assert pumpkin["icon"] == PUMPKIN_ICON
     assert _wheat["icon"] == "https://cdn.example.com/icons/forage.wheat.webp"
-    assert berry["entity"] is None and berry["icon"] is None
     assert {item["id"]: item["price"] for item in catalog["shop"]} == {
         "furniture.star-lamp": 300,
         "furniture.cloud-sofa": 900,
@@ -884,7 +886,7 @@ def test_the_missing_crop_message_names_them_all(anon, db, stocked):
     assert two.json()["detail"] == (
         "Add the price for Wheat too: this week's market wants Tomato, Pumpkin and Wheat."
     )
-    extra_only = post(anon, crops=[{"id": "berry", "price": 20}])
+    extra_only = post(anon, crops=[], shop=["furniture.star-lamp"])
     assert extra_only.status_code == 422
     assert extra_only.json()["detail"] == (
         "Add the prices for Tomato, Pumpkin and Wheat: "
@@ -1682,8 +1684,10 @@ def test_the_public_board_names_no_unreleased_crop_and_no_account(login, anon, d
     berry = wanted_period("2020-01-08T06:00:00", "2999-01-01T05:59:59", ["Secret Berry", "Tomato"])
     open_market(db, {"seasons": [], "market": [berry]})
     member = login("member", "secret-discord-name")
+    assert post(member, crops=[{"id": "tomato", "price": 30}]).status_code == 200
     crops = [{"id": "berry", "price": 20}, {"id": "tomato", "price": 30}]
-    assert post(member, crops=crops).status_code == 200
+    db.execute(update(MarketListing).values(crops=crops))
+    db.commit()
     user = db.scalars(select(User)).one()
     for client in (anon, member.client):
         served = client.get(V1_BOARD, params={"server": "europe"})
@@ -1697,3 +1701,174 @@ def test_the_public_board_is_documented_and_the_private_routes_are_not(anon):
     paths = anon.get("/openapi.json").json()["paths"]
     assert paths[V1_BOARD]["get"]["description"]
     assert not [path for path in paths if "/editor/" in path or "/overlay/" in path]
+
+
+HELD_WANTED = {
+    "seasons": [],
+    "market": [
+        wanted_period(
+            "2020-01-08T06:00:00",
+            "2999-01-01T05:59:59",
+            ["Secret Berry", "Tomato", "Wheat"],
+            ["Secret Berry"],
+        )
+    ],
+}
+SECRETS = ("berry", "Berry", "hidden-throne", "Hidden Throne")
+
+
+def names_nothing_held(response):
+    assert not [secret for secret in SECRETS if secret in response.text], response.text
+    return response
+
+
+def test_the_site_catalog_names_nothing_held(anon, db, stocked):
+    open_market(db, HELD_WANTED)
+    catalog = names_nothing_held(anon.get(f"{BASE}/catalog")).json()
+    assert [crop["id"] for crop in catalog["crops"]] == ["tomato", "pumpkin", "wheat"]
+    assert all(each["wanted"] == [["tomato", "wheat"]] for each in catalog["servers"].values())
+
+
+def test_a_held_crop_that_is_wanted_is_neither_required_nor_named(anon, db, stocked):
+    open_market(db, HELD_WANTED)
+    tomato, wheat = {"id": "tomato", "price": 20}, {"id": "wheat", "price": 6}
+    none = names_nothing_held(post(anon, crops=[]))
+    assert none.json()["detail"] == (
+        "Add the prices for Tomato and Wheat: every listing needs this week's market prices."
+    )
+    one = names_nothing_held(post(anon, crops=[tomato]))
+    assert one.json()["detail"] == (
+        "Add the price for Wheat too: this week's market wants Tomato and Wheat."
+    )
+    assert names_nothing_held(post(anon, crops=[tomato, wheat])).status_code == 200
+
+
+def test_a_week_that_wants_only_held_crops_requires_none(anon, db, stocked):
+    berry = wanted_period("2020-01-08T06:00:00", "2999-01-01T05:59:59", ["Secret Berry"])
+    open_market(db, {"seasons": [], "market": [berry]})
+    assert post(anon, crops=[]).status_code == 200
+    assert board(anon)["wanted"] == []
+
+
+@pytest.mark.parametrize("price", [20, 9999])
+def test_a_held_crop_or_item_is_refused_like_an_unknown_one(anon, db, stocked, price):
+    for key in ("berry", "nothing"):
+        refused = post(anon, crops=[*LISTING["crops"], {"id": key, "price": price}])
+        assert refused.status_code == 422
+        assert refused.json() == {"detail": f"'{key}' is not a crop the Greenmarket buys."}
+    for key in ("furniture.hidden-throne", "furniture.nothing"):
+        for item in (key, {"id": key, "price": price}):
+            write_limiter.reset()
+            refused = post(anon, shop=[item])
+            assert refused.status_code == 422
+            detail = f"'{key}' is not in the daily stock of Glenn's Goods."
+            assert refused.json() == {"detail": detail}
+    assert db.scalars(select(MarketListing)).all() == []
+
+
+def test_what_is_held_after_it_was_listed_disappears_everywhere(anon, db, stocked):
+    open_market(db, HELD_WANTED)
+    crops = [{"id": "tomato", "price": 30}, {"id": "wheat", "price": 6}]
+    saved = post(anon, crops=crops, shop=["furniture.star-lamp", "furniture.cloud-sofa"]).json()
+    token, listing_id = saved["token"], saved["listing"]["id"]
+    db.execute(
+        update(MarketListing).values(
+            crops=[*crops, {"id": "berry", "price": 20}],
+            shop=["furniture.star-lamp", {"id": "furniture.hidden-throne", "price": 9}],
+        )
+    )
+    db.commit()
+    params = {"server": "europe"}
+    answers = {
+        "mine": anon.get(f"{BASE}/mine", headers={TOKEN: token}),
+        "listings": anon.get(f"{BASE}/listings"),
+        "card": anon.get(f"{BASE}/listings/{listing_id}/card"),
+        "board": anon.get(f"{BASE}/board", params=params),
+        "v1 board": anon.get(V1_BOARD, params=params),
+    }
+    for response in answers.values():
+        assert response.status_code == 200, response.text
+        names_nothing_held(response)
+    own = answers["mine"].json()["listing"]
+    assert own["crops"] == crops
+    assert own["shop"] == ["furniture.star-lamp"] and own["shopPrices"] == {}
+    for item in ("berry", "furniture.hidden-throne"):
+        asked = {**params, "item": item}
+        for path in (f"{BASE}/offers", "/v1/market/offers"):
+            assert anon.get(path, params=asked).status_code == 404
+        assert anon.get(f"{BASE}/listings", params={"entity": item}).json()["listings"] == []
+
+
+def test_passport_prices_leave_out_a_held_crop(db, stocked):
+    tomato, berry = {"id": "tomato", "price": 20}, {"id": "berry", "price": 20}
+    with pytest.raises(Invalid, match="is not a crop the Greenmarket buys"):
+        market.checked_passport_prices(db, "europe", [("tomato", 20), ("berry", 20)])
+    stored = {**market.checked_passport_prices(db, "europe", [("tomato", 20)])}
+    stored["crops"] = [tomato, berry]
+    assert market.passport_prices_state(db, stored) == {"server": "europe", "crops": [tomato]}
+
+
+def test_thirteen_released_crops_are_all_listed_wanted_and_accepted(anon, db):
+    names = [f"Crop {chr(65 + at)}" for at in range(13)]
+    keys = [f"plant-{at}" for at in range(13)]
+    crops = [
+        species(key, name, 10 + at, 40 + at, f"crop.{key}")
+        for at, (key, name) in enumerate(zip(keys, names, strict=True))
+    ]
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [grown(f"crop.{key}", name) for key, name in zip(keys, names, strict=True)],
+            "datasets": {
+                "greenmarket-crops": {
+                    "title": {"eng": "Crops"},
+                    "sections": [section("crops", crops)],
+                }
+            },
+        },
+    )
+    db.commit()
+    wanted = [names[at : at + 3] for at in (0, 3)]
+    period = wanted_period("2020-01-08T06:00:00", "2999-01-01T05:59:59", *wanted)
+    open_market(db, {"seasons": [], "market": [period]})
+    catalog = anon.get(f"{BASE}/catalog").json()
+    ranges = [(crop["id"], crop["min"], crop["max"]) for crop in catalog["crops"]]
+    assert ranges == [(key, 10 + at, 40 + at) for at, key in enumerate(keys)]
+    assert catalog["servers"]["europe"]["wanted"] == [keys[:3], keys[3:6]]
+    prices = [{"id": key, "price": 20 + at} for at, key in enumerate(keys)]
+    saved = post(anon, crops=prices, shop=[])
+    assert saved.status_code == 200 and saved.json()["listing"]["crops"] == prices
+    assert {crop["id"] for crop in board(anon)["crops"]} == set(keys)
+
+
+BROKEN_BODIES = [
+    {"shop": ["x\udfff"]},
+    {"shop": [{"id": "x\ud800", "price": 5}]},
+    {"crops": [{"id": "\ud83dtomato", "price": 40}]},
+    {"name": "Mochi\udfff"},
+    {"\udfff": 1},
+]
+
+
+def sent_raw(body):
+    return {"content": json.dumps(body), "headers": {"content-type": "application/json"}}
+
+
+@pytest.mark.parametrize("changes", BROKEN_BODIES)
+@pytest.mark.parametrize("who", ["visitor", "member"])
+def test_a_body_with_half_a_character_is_refused(anon, login, db, stocked, who, changes):
+    client = anon if who == "visitor" else login("member")
+    refused = client.post(f"{BASE}/mine", **sent_raw({**LISTING, **changes}))
+    assert refused.status_code == 400, refused.text
+    assert refused.json() == {"detail": SURROGATE_REFUSAL}
+    assert db.scalars(select(MarketListing)).all() == []
+
+
+@pytest.mark.parametrize("changes", [{"crops": [("x\udfff", 5)]}, {"shop": [("x\udfff", 5)]}])
+def test_a_refusal_of_an_unprintable_id_can_be_sent(db, stocked, changes):
+    body = {"star_code": "EUR-ABCD1234", "server": "europe", "name": ""}
+    with pytest.raises(Invalid) as refused:
+        market.check_listing(db, **body, **{"crops": [], "shop": [], **changes})
+    assert "'x?' is not" in refused.value.message
+    assert refused.value.message.encode()

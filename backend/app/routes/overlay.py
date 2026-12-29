@@ -460,7 +460,7 @@ def market_catalog(
     read_limiter.check(
         f"{client_address(request)}|market", get_settings().read_rate_limit_per_minute
     )
-    return _saved(db, market.public_catalog(db))
+    return _saved(db, market.catalog(db))
 
 
 @app_router.get(
