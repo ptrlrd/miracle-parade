@@ -6529,6 +6529,21 @@
     "likesBecause": "Likes: {tags}",
     "dislikesBecause": "Dislikes: {tags}"
   },
+  "isletChests": {
+    "chest": "Chest",
+    "rareChest": "Rare chest",
+    "chestOpened": "Chest opened",
+    "rareChestOpened": "Rare chest opened",
+    "chestOpenedOn": "Chest opened on {name}",
+    "rareChestOpenedOn": "Rare chest opened on {name}",
+    "rareCount": "{count} of {total} rare chests opened",
+    "chestCount": "{count} of {total} chests opened",
+    "rareAll": "All {total} rare chests opened!",
+    "chestAll": "All {total} chests opened!",
+    "showLeft": "Show what's left",
+    "allDone": "You've opened every chest.",
+    "showAll": "Show all islets"
+  },
   "isletMap": {
     "title": "Map of {name}",
     "jump": "Map",

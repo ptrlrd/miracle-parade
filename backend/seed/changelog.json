@@ -27,6 +27,13 @@
       {
         "date": "2026-12-28",
         "title": {
+          "eng": "Tick off the chest and rare chest on each islet, see how many are left, and show only those"
+        },
+        "href": "/islets"
+      },
+      {
+        "date": "2026-12-28",
+        "title": {
           "eng": "The Market shows thousands of planets our partner Glenn's Goods has scanned: who pays the most for each crop, and who sells each shop item and for how much"
         },
         "href": "/market"
