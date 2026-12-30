@@ -6,6 +6,13 @@
       {
         "date": "2026-12-29",
         "title": {
+          "eng": "Snowspring Planet has its own page: a map of the stops and five Wandering Star puzzles with steps and pictures"
+        },
+        "href": "/guides/snowspring-planet"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
           "eng": "Achievements are easier to scan: each one is a short row with its goal, steps and points, and all 113 titles are listed by how you earn them"
         },
         "href": "/achievements"

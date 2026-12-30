@@ -6898,5 +6898,8 @@
     "compare": "Compare the chances by Chef Level",
     "dishesTitle": "Dishes that can become this",
     "dishesJump": "Dishes"
+  },
+  "place": {
+    "seasonOver": "This place came with the season, so you may not be able to visit it now."
   }
 }

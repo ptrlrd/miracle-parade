@@ -14,6 +14,7 @@ import type { Locale } from "@/i18n/locales";
 import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { localize } from "@/lib/localize";
+import { robotsFor, UNINDEXED_PAGES } from "@/lib/index-policy";
 import { faqPageData, plainText, splitFaq, splitQa, tableOfContents } from "@/lib/markdown";
 import type { FaqItem, FaqSection, QaSplit, TocEntry } from "@/lib/markdown";
 import {
@@ -72,6 +73,7 @@ export async function writtenMetadata(
       modifiedTime: page.updatedAt,
     },
     twitter: twitterCard(share.images),
+    ...(UNINDEXED_PAGES.includes(href) ? { robots: robotsFor(href, locale) } : {}),
   };
 }
 
@@ -140,6 +142,7 @@ export async function WrittenArticle({
   appendix,
   tone = "starsea",
   trimBody,
+  foldQuestions = true,
 }: {
   page: WrittenPage;
   href: string;
@@ -151,6 +154,7 @@ export async function WrittenArticle({
   appendix?: { toc: TocEntry[]; node: ReactNode } | null;
   tone?: LeafTone;
   trimBody?: (markdown: string) => string;
+  foldQuestions?: boolean;
 }) {
   const [t, format, locale] = await Promise.all([
     getTranslations(),
@@ -163,7 +167,7 @@ export async function WrittenArticle({
   const body = trimBody ? trimBody(written) : written;
   const toc = [...tableOfContents(body), ...(appendix?.toc ?? [])];
   const { before, faq, after } = splitFaq(body);
-  const qa = faq ? null : splitQa(body);
+  const qa = faq || !foldQuestions ? null : splitQa(body);
   const qaTotal = qa?.sections.reduce((sum, section) => sum + section.items.length, 0) ?? 0;
   const faqItems = faq?.items ?? qa?.sections.flatMap((section) => section.items) ?? [];
   const showToc = toc.length > 2;

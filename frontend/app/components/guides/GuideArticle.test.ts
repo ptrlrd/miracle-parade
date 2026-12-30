@@ -32,6 +32,14 @@ vi.mock("@/i18n/navigation", () => ({ Link: () => null }));
 vi.mock("@/lib/api", () => ({ getGuide: async (slug: string) => ({ ...guide, slug }) }));
 vi.mock("@/lib/data-tables", () => ({ getDataTable: async () => table }));
 vi.mock("@/lib/today", () => ({ today: async () => "2026-12-26" }));
+const asked = vi.hoisted(() => [] as string[]);
+vi.mock("@/lib/season-now", () => ({
+  seasonName: () => "the guide's own name",
+  seasonEndNow: async (season: string) => {
+    asked.push(season);
+    return { at: 0, over: false };
+  },
+}));
 
 import { GuideArticle, guideMetadata } from "./GuideArticle";
 
@@ -45,5 +53,26 @@ describe("guide dates", () => {
   it("leaves every other guide's date alone", async () => {
     const article = await GuideArticle({ slug: "making-money" });
     expect(article.props.page.updatedAt).toBe(guide.updatedAt);
+  });
+});
+
+describe("a guide to a place that came with a season", () => {
+  it("shows the season line of its own season, by the season's translated name", async () => {
+    asked.length = 0;
+    const article = await GuideArticle({ slug: "snowspring-planet" });
+    expect(asked).toEqual(["season-of-snowfall"]);
+    expect(article.props.lead.props).toMatchObject({ season: "detail.seasonOfSnowfall", overNote: "place.seasonOver" });
+    expect(article.props.foldQuestions).toBe(false);
+  });
+
+  it("changes nothing for the season guide and for guides without a season", async () => {
+    asked.length = 0;
+    const season = await GuideArticle({ slug: "season-of-snowfall" });
+    expect(season.props.lead.props).toMatchObject({ season: "the guide's own name", overNote: undefined });
+    expect(season.props.foldQuestions).toBe(true);
+    const plain = await GuideArticle({ slug: "making-money" });
+    expect(plain.props.lead).toBeUndefined();
+    expect(plain.props.foldQuestions).toBe(true);
+    expect(asked).toEqual(["season-of-snowfall"]);
   });
 });

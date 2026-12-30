@@ -131,3 +131,21 @@ def test_renamed_tools_answer_to_their_old_local_names():
     assert "カレンダー" in aliases["/calendar"]
     assert "穿搭工坊" in aliases["/tools/outfit-studio"]
     assert "Friend board" in aliases["/tools/friend-board"]
+
+
+def test_guide_source_titles_leave_out_heading_ids():
+    body = "\n\n".join(
+        [
+            "## 1. Guicang Grove {#guicang-grove}",
+            "### Light the three braziers {#star-braziers}",
+            "Walk up to each brazier and use the action button to light it.",
+            "### Use {braces} freely",
+            "Only an id at the end of a heading is left out of its title.",
+        ]
+    )
+    guide = entry("guide", "snowspring-planet", "Snowspring Planet", notes=named(body))
+    corpus = corpus_of([guide])
+    titles = [chunk.title for chunk in corpus.chunks if chunk.path == "/guides/snowspring-planet"]
+    assert "Snowspring Planet: Light the three braziers" in titles
+    assert "Snowspring Planet: Use {braces} freely" in titles
+    assert not any("{#" in title for title in titles)

@@ -10,6 +10,7 @@ import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { SeasonDaysLeft } from "@/app/components/server/SeasonDaysLeft";
 import { seasonEndNow, seasonName } from "@/lib/season-now";
+import { placeSeason } from "@/lib/place-guides";
 import { SEASON_GUIDE } from "@/lib/site";
 import { VIGNETTES_TABLE } from "@/lib/vignettes";
 import { entityPath } from "@/lib/entity-links";
@@ -61,13 +62,16 @@ export async function GuideArticle({ slug }: { slug: string }) {
   const dated = guide.slug === REDEEM_GUIDE_SLUG;
   const codes = dated ? readRedeemTable(await getDataTable(REDEEM_TABLE)) : [];
   const locale = (await getLocale()) as Locale;
-  const ending = guide.slug === SEASON_GUIDE ? await seasonEndNow(guide.slug) : null;
+  const place = placeSeason(guide.slug);
+  const season = guide.slug === SEASON_GUIDE ? guide.slug : place?.season;
+  const ending = season ? await seasonEndNow(season) : null;
   const tone = guideTone(category);
   const appendix = await guideAppendix(guide.slug, locale, tone, localize(guide.notes, locale));
   return (
     <WrittenArticle
       tone={tone}
       trimBody={codes.length > 0 ? withoutCodeList : undefined}
+      foldQuestions={!place}
       page={guide}
       appendix={appendix}
       href={entityPath(guide)}
@@ -79,7 +83,12 @@ export async function GuideArticle({ slug }: { slug: string }) {
         codes.length > 0 ? (
           <RedeemCodeTable codes={codes} today={await today()} locale={locale} tone={tone} />
         ) : ending ? (
-          <SeasonDaysLeft season={seasonName(guide.name, locale)} ending={ending} className="font-bold" />
+          <SeasonDaysLeft
+            season={place ? t(place.name) : seasonName(guide.name, locale)}
+            ending={ending}
+            overNote={place ? t("place.seasonOver") : undefined}
+            className="font-bold"
+          />
         ) : guide.slug === VIGNETTES_TABLE ? (
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small sm:text-base">
             <Link href="/vignettes" className="link font-extrabold">

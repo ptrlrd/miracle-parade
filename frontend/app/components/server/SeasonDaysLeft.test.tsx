@@ -14,12 +14,12 @@ import { SeasonDaysLeft } from "./SeasonDaysLeft";
 
 const AT = Date.parse("2027-02-22T23:59:59+08:00");
 
-function shown(now: string | null, server: GameServer = "america", over = false): string {
+function shown(now: string | null, server: GameServer = "america", over = false, overNote?: string): string {
   world.now = now;
   world.server = server;
   return renderToStaticMarkup(
     <NextIntlClientProvider locale="eng" messages={eng as never} timeZone="UTC">
-      <SeasonDaysLeft season="Season of Snowfall" ending={{ at: AT, over }} />
+      <SeasonDaysLeft season="Season of Snowfall" ending={{ at: AT, over }} overNote={overNote} />
     </NextIntlClientProvider>,
   ).replace(/<[^>]*>/g, "");
 }
@@ -42,6 +42,13 @@ describe("the days a season has left", () => {
   it("turns to the past once the season is over", () => {
     expect(shown("2027-02-22T15:59:00Z")).toBe("Season of Snowfall ends today, February 22.");
     expect(shown("2027-02-22T16:00:00Z")).toBe("Season of Snowfall ended February 22, 2027.");
+  });
+
+  it("adds the note about the place only once the season is over", () => {
+    const note = eng.place.seasonOver;
+    expect(shown("2027-02-22T15:59:00Z", "america", false, note)).toBe("Season of Snowfall ends today, February 22.");
+    expect(shown("2027-02-22T16:00:00Z", "america", false, note)).toBe(`Season of Snowfall ended February 22, 2027. ${note}`);
+    expect(shown(null, "america", true, note)).toBe(`Season of Snowfall ended February 22, 2027. ${note}`);
   });
 
   it("promises no count before the visitor's clock is known", () => {
