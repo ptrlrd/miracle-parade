@@ -6913,11 +6913,19 @@
     "perDayMore": "One more a day",
     "empty": "Set the stages you've reached to see if you'll finish.",
     "finish": "You'll make it, with about {spare} to spare.",
+    "finishJust": "You'll just make it.",
     "short": "You'll be about {short} short.",
-    "detail": "You need {need} more and can earn about {earn} in {days, plural, one {# day} other {# days}}.",
+    "detail": "You need {need} more and can earn about {earn} in {days, plural, one {# game day} other {# game days}}, counting today.",
+    "detailLater": "You need {need} more and can earn about {earn} in {days, plural, one {# game day} other {# game days}}, starting tomorrow.",
+    "detailNoDays": "You need {need} more and there are no game days left to earn them.",
+    "enough": "You already have all the Archiboos you need.",
     "still": "You can still finish {names}.",
+    "stillSome": "You can still finish {count} of the {total} tracks you have left.",
+    "namesLanguage": "en",
     "pick": "Pick the Keepsakes you want most.",
     "done": "You've finished every track. Nice!",
+    "doneFree": "You've finished every free track. Nice!",
+    "note": "This counts Daily Footprints only: {daily} a day, or {withPass} with the {pass}. Archiboos from story rewards, events and the pass's one-time bonus are extra, so add them to \"{have}\".",
     "startOver": "Start over"
   }
 }

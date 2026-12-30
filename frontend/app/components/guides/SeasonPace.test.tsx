@@ -49,11 +49,21 @@ const answer = (html: string) =>
 const chosen = (over: Partial<PaceChoices> = {}): PaceChoices => ({ reached: {}, have: 0, pass: false, perDay: null, ...over });
 const all = (stage: number) => Object.fromEntries(TRACKS.map((track) => [track.id, stage]));
 
+function ticked(html: () => string): string {
+  world.ticked = ["footprints"];
+  try {
+    return html();
+  } finally {
+    world.ticked = [];
+  }
+}
+
 describe("the season pacing calculator", () => {
   it("asks for the stages before anything is entered, with every control already there", () => {
     const html = shown(null);
     expect(answer(html)).toBe("Set the stages you&#x27;ve reached to see if you&#x27;ll finish.");
     expect(html).toContain("Will you finish in time?");
+    expect(html).toContain('id="season-pace"');
     for (const label of ["Medowlyn", "Rebella", "Heyu", "Travel Pass", "Archiboos you have", "Archiboos a day"]) {
       expect(html).toContain(label);
     }
@@ -61,45 +71,83 @@ describe("the season pacing calculator", () => {
     expect(html).not.toContain("Start over");
   });
 
+  it("says what it counts and where the extras go", () => {
+    expect(shown(null)).toContain(
+      "This counts Daily Footprints only: 4 a day, or 5 with the Travel Pass. Archiboos from story rewards, events and the pass&#x27;s one-time bonus are extra, so add them to &quot;Archiboos you have&quot;.",
+    );
+  });
+
   it("shows the same prompt before the visitor's clock is known", () => {
     expect(answer(shown(chosen(), null))).toBe("Set the stages you&#x27;ve reached to see if you&#x27;ll finish.");
   });
 
-  it("says how far short a player starting today is and who they can still finish", () => {
+  it("counts the tracks that fit when any two of three would do", () => {
     const html = shown(chosen());
     expect(answer(html)).toBe(
-      "You&#x27;ll be about 83 short. You need 303 more and can earn about 220 in 55 days. You can still finish Medowlyn and Rebella.",
+      "You&#x27;ll be about 83 short. You need 303 more and can earn about 220 in 55 game days, counting today. You can still finish 2 of the 3 tracks you have left.",
     );
     expect(html).toContain("Start over");
   });
 
-  it("earns one day less once today's Daily Footprints are ticked", () => {
-    world.ticked = ["footprints"];
-    expect(answer(shown(chosen()))).toContain("can earn about 216 in 54 days");
-    world.ticked = [];
+  it("names the Neighbors when the choice is forced, in English while the sentence is English", () => {
+    const reached = { medowlyn: 0, rebella: 6, heyu: 9 };
+    expect(answer(shown(chosen({ reached }), "2027-02-02T04:00:00Z"))).toContain(
+      "You can still finish Rebella and Heyu.",
+    );
+  });
+
+  it("starts tomorrow once today's Daily Footprints are ticked", () => {
+    expect(answer(ticked(() => shown(chosen())))).toContain(
+      "can earn about 216 in 54 game days, starting tomorrow.",
+    );
   });
 
   it("says when the player will make it", () => {
     expect(answer(shown(chosen({ reached: all(5), have: 20 })))).toBe(
-      "You&#x27;ll make it, with about 51 to spare. You need 169 more and can earn about 220 in 55 days.",
+      "You&#x27;ll make it, with about 51 to spare. You need 169 more and can earn about 220 in 55 game days, counting today.",
+    );
+  });
+
+  it("never shows a zero", () => {
+    expect(answer(shown(chosen({ reached: all(10), have: 50 })))).toBe(
+      "You&#x27;ll make it, with about 234 to spare. You already have all the Archiboos you need.",
+    );
+    expect(answer(shown(chosen({ reached: all(10), have: 36, perDay: 0 })))).toBe(
+      "You&#x27;ll just make it. You already have all the Archiboos you need.",
+    );
+    expect(answer(shown(chosen({ reached: all(5), perDay: 3, have: 24 })))).toBe(
+      "You&#x27;ll just make it. You need 165 more and can earn about 165 in 55 game days, counting today.",
+    );
+    expect(answer(ticked(() => shown(chosen({ reached: all(10) }), "2027-02-22T04:00:00Z")))).toBe(
+      "You&#x27;ll be about 36 short. You need 36 more and there are no game days left to earn them. Pick the Keepsakes you want most.",
     );
   });
 
   it("asks the player to choose when no track can be finished", () => {
     expect(answer(shown(chosen(), "2027-02-19T04:00:00Z"))).toBe(
-      "You&#x27;ll be about 291 short. You need 303 more and can earn about 12 in 3 days. Pick the Keepsakes you want most.",
+      "You&#x27;ll be about 291 short. You need 303 more and can earn about 12 in 3 game days, counting today. Pick the Keepsakes you want most.",
     );
   });
 
   it("counts the pass stage and one more a day with the pass", () => {
     const html = shown(chosen({ pass: true }));
-    expect(answer(html)).toContain("You need 342 more and can earn about 275 in 55 days.");
+    expect(answer(html)).toContain("You need 342 more and can earn about 275 in 55 game days, counting today.");
     expect(html).toContain('aria-checked="true"');
     expect(html).toMatch(/aria-label="Archiboos a day"[^>]*value="5"/);
   });
 
-  it("congratulates a player who has finished every track", () => {
-    expect(answer(shown(chosen({ reached: all(11) })))).toBe("You&#x27;ve finished every track. Nice!");
+  it("shows the usual number when an older visit saved it as the player's own", () => {
+    expect(shown(chosen({ pass: false, perDay: 4 }))).toMatch(/aria-label="Archiboos a day"[^>]*value="4"/);
+    expect(shown(chosen({ pass: true, perDay: 5 }))).toMatch(/aria-label="Archiboos a day"[^>]*value="5"/);
+    expect(shown(chosen({ pass: true, perDay: 7 }))).toMatch(/aria-label="Archiboos a day"[^>]*value="7"/);
+  });
+
+  it("says every free track without the pass and every track with it", () => {
+    expect(answer(shown(chosen({ reached: all(11) })))).toBe("You&#x27;ve finished every free track. Nice!");
+    expect(answer(shown(chosen({ reached: all(12), pass: true })))).toBe(
+      "You&#x27;ve finished every track. Nice!",
+    );
+    expect(answer(shown(chosen({ reached: all(11), pass: true })))).toContain("You need 39 more");
   });
 
   it("is gone once the season is over", () => {

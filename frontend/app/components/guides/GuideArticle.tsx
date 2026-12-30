@@ -12,7 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { SeasonDaysLeft } from "@/app/components/server/SeasonDaysLeft";
 import { PageMessages } from "@/app/components/shell/PageMessages";
 import { DAILY_TABLE } from "@/lib/daily-footprints";
-import { dailyAmount, readSeasonTracks, SEASON_PACE_TABLE } from "@/lib/season-pace";
+import { dailyAmount, readSeasonTracks, SEASON_PACE_ANCHOR, SEASON_PACE_TABLE } from "@/lib/season-pace";
 import { seasonEndNow, seasonName } from "@/lib/season-now";
 import { SEASON_GUIDE } from "@/lib/site";
 import { VIGNETTES_TABLE } from "@/lib/vignettes";
@@ -90,6 +90,19 @@ export async function GuideArticle({ slug }: { slug: string }) {
       tag={category && t(`guides.category.${category}`)}
       words={{ noBody: t("guides.noBody"), footer: t("guides.footer"), edit: t("guides.edit") }}
       heading={dated ? await datedHeading(guide.name) : undefined}
+      afterOpening={
+        pace && ending ? (
+          <PageMessages names={["seasonPace"]}>
+            <SeasonPace
+              tracks={pace.tracks}
+              passLabel={pace.passLabel}
+              daily={pace.daily}
+              ending={ending}
+              className="mt-6"
+            />
+          </PageMessages>
+        ) : undefined
+      }
       lead={
         codes.length > 0 ? (
           <RedeemCodeTable codes={codes} today={await today()} locale={locale} tone={tone} />
@@ -97,15 +110,11 @@ export async function GuideArticle({ slug }: { slug: string }) {
           <>
             <SeasonDaysLeft season={seasonName(guide.name, locale)} ending={ending} className="font-bold" />
             {pace && (
-              <PageMessages names={["seasonPace"]}>
-                <SeasonPace
-                  tracks={pace.tracks}
-                  passLabel={pace.passLabel}
-                  daily={pace.daily}
-                  ending={ending}
-                  className="mt-4"
-                />
-              </PageMessages>
+              <p className="mt-1">
+                <a href={`#${SEASON_PACE_ANCHOR}`} className="link inline-flex min-h-11 items-center font-extrabold">
+                  {t("seasonPace.title")}
+                </a>
+              </p>
             )}
           </>
         ) : guide.slug === VIGNETTES_TABLE ? (

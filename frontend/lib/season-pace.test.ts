@@ -12,7 +12,9 @@ import {
   seasonPace,
   topStage,
   trackLeft,
+  withoutUsualPerDay,
   withPass,
+  withPerDay,
   type PaceChoices,
 } from "./season-pace";
 
@@ -47,6 +49,7 @@ const season = (rows: ReturnType<typeof keepsakeRows>): DataTable => ({
 
 const TRACKS = readSeasonTracks(season(keepsakeRows()), "eng")!.tracks;
 const choices = (over: Partial<PaceChoices> = {}): PaceChoices => ({ ...NO_CHOICES, ...over });
+const all = (stage: number) => Object.fromEntries(TRACKS.map((track) => [track.id, stage]));
 const at = (text: string) => Date.parse(text);
 
 describe("the season's Keepsake tracks", () => {
@@ -153,19 +156,20 @@ describe("whether the player finishes", () => {
       earn: 220,
       days: 55,
       short: 83,
-      still: ["Medowlyn", "Rebella"],
+      still: { kind: "some", count: 2, of: 3 },
     });
   });
 
-  it("names the Neighbors with the least left first", () => {
+  it("names the Neighbors when only one pair fits", () => {
     const reached = { [ids[0]]: 0, [ids[1]]: 6, [ids[2]]: 9 };
     const result = seasonPace(TRACKS, choices({ reached }), 4, 20);
-    expect(result).toMatchObject({ kind: "short", need: 177, earn: 80, short: 97, still: ["Heyu", "Rebella"] });
+    expect(result).toMatchObject({ kind: "short", need: 177, earn: 80, short: 97 });
+    expect(result).toMatchObject({ still: { kind: "named", names: ["Rebella", "Heyu"] } });
   });
 
   it("says when not even one can be finished", () => {
-    expect(seasonPace(TRACKS, choices(), 4, 10)).toMatchObject({ kind: "short", short: 263, still: [] });
-    expect(seasonPace(TRACKS, choices(), 4, 0)).toMatchObject({ kind: "short", earn: 0, short: 303, still: [] });
+    expect(seasonPace(TRACKS, choices(), 4, 10)).toMatchObject({ kind: "short", short: 263, still: { kind: "none" } });
+    expect(seasonPace(TRACKS, choices(), 4, 0)).toMatchObject({ kind: "short", earn: 0, short: 303, still: { kind: "none" } });
   });
 
   it("counts what the player already holds", () => {
@@ -194,10 +198,9 @@ describe("whether the player finishes", () => {
   });
 
   it("is done when every track is at its last stage", () => {
-    const all = (stage: number) => Object.fromEntries(ids.map((id) => [id, stage]));
-    expect(seasonPace(TRACKS, choices({ reached: all(11) }), 4, 55)).toEqual({ kind: "done" });
+    expect(seasonPace(TRACKS, choices({ reached: all(11) }), 4, 55)).toEqual({ kind: "done", free: true });
     expect(seasonPace(TRACKS, choices({ reached: all(11), pass: true }), 4, 55)).toMatchObject({ need: 39 });
-    expect(seasonPace(TRACKS, choices({ reached: all(12), pass: true }), 4, 55)).toEqual({ kind: "done" });
+    expect(seasonPace(TRACKS, choices({ reached: all(12), pass: true }), 4, 55)).toEqual({ kind: "done", free: false });
   });
 });
 
@@ -217,10 +220,85 @@ describe("what the browser keeps", () => {
 
   it("pulls stage 12 back to 11 when the pass is turned off", () => {
     const [first] = TRACKS;
-    const on = withPass(choices({ reached: { [first.id]: 12 }, pass: true }), TRACKS, true);
+    const on = withPass(choices({ reached: { [first.id]: 12 }, pass: true }), TRACKS, true, 4);
     expect(on.reached[first.id]).toBe(12);
-    const off = withPass(on, TRACKS, false);
+    const off = withPass(on, TRACKS, false, 4);
     expect(off.pass).toBe(false);
     expect(off.reached[first.id]).toBe(11);
+  });
+});
+
+describe("when several tracks could still be finished", () => {
+  const [medowlyn, rebella, heyu] = TRACKS;
+  const stillAt = (from: PaceChoices, days: number) => {
+    const result = seasonPace(TRACKS, from, 4, days);
+    return result.kind === "short" ? result.still : null;
+  };
+
+  it("names Neighbors only when no other choice fits", () => {
+    const ahead = choices({ reached: { [heyu.id]: 9 } });
+    expect(stillAt(ahead, 10)).toEqual({ kind: "named", names: ["Heyu"] });
+    const two = choices({ reached: { [heyu.id]: 9, [rebella.id]: 6 } });
+    expect(stillAt(two, 20)).toEqual({ kind: "named", names: ["Rebella", "Heyu"] });
+  });
+
+  it("counts the tracks when any of several would do", () => {
+    expect(stillAt(choices(), 30)).toEqual({ kind: "some", count: 1, of: 3 });
+    const one = choices({ reached: { [medowlyn.id]: 11 } });
+    expect(stillAt(one, 30)).toEqual({ kind: "some", count: 1, of: 2 });
+  });
+
+  it("counts them when a dearer track could stand in for a cheaper one", () => {
+    const near = choices({ reached: { [medowlyn.id]: 10, [rebella.id]: 9, [heyu.id]: 9 } });
+    expect(trackLeft(medowlyn, near)).toBe(12);
+    expect(stillAt(near, 6)).toEqual({ kind: "some", count: 1, of: 3 });
+    expect(stillAt(near, 3)).toEqual({ kind: "named", names: ["Medowlyn"] });
+  });
+});
+
+describe("the Archiboos a day box", () => {
+  const set = choices({ reached: all(5) });
+  const tap = (from: PaceChoices, by: number) => withPerDay(from, 4, perDayOf(from, 4) + by);
+
+  it("follows the pass after a tap down and a tap up with the pass on", () => {
+    const on = withPass(set, TRACKS, true, 4);
+    const touched = tap(tap(on, -1), 1);
+    expect(perDayOf(touched, 4)).toBe(5);
+    expect(touched.perDay).toBeNull();
+    const off = withPass(touched, TRACKS, false, 4);
+    expect(perDayOf(off, 4)).toBe(4);
+    expect(seasonPace(TRACKS, off, 4, 40)).toMatchObject({ kind: "short", need: 189, earn: 160, short: 29 });
+    expect(seasonPace(TRACKS, { ...off, perDay: 5 }, 4, 40).kind).toBe("finish");
+  });
+
+  it("follows the pass after a tap up and a tap down with the pass off", () => {
+    const touched = tap(tap(set, 1), -1);
+    expect(perDayOf(touched, 4)).toBe(4);
+    expect(touched.perDay).toBeNull();
+    expect(perDayOf(withPass(touched, TRACKS, true, 4), 4)).toBe(5);
+  });
+
+  it("keeps a number the player really chose, through the pass and back", () => {
+    const seven = tap(tap(tap(set, 1), 1), 1);
+    expect(seven.perDay).toBe(7);
+    const on = withPass(seven, TRACKS, true, 4);
+    expect(perDayOf(on, 4)).toBe(7);
+    expect(perDayOf(withPass(on, TRACKS, false, 4), 4)).toBe(7);
+  });
+
+  it("lets go of a chosen number once it equals the usual one", () => {
+    const four = tap(withPass(set, TRACKS, true, 4), -1);
+    expect(four.perDay).toBe(4);
+    const off = withPass(four, TRACKS, false, 4);
+    expect(off.perDay).toBeNull();
+    expect(perDayOf(withPass(off, TRACKS, true, 4), 4)).toBe(5);
+  });
+
+  it("repairs a number an older visit saved although it was the usual one", () => {
+    const old = choices({ pass: true, perDay: 5 });
+    expect(withoutUsualPerDay(old, 4).perDay).toBeNull();
+    expect(perDayOf(withPass(old, TRACKS, false, 4), 4)).toBe(4);
+    const free = choices({ perDay: 4 });
+    expect(perDayOf(withPass(free, TRACKS, true, 4), 4)).toBe(5);
   });
 });

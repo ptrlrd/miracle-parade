@@ -5,6 +5,7 @@ import type { Localized } from "@/types/game-data";
 
 export const SEASON_PACE_TABLE = "season-of-snowfall";
 export const SEASON_PACE_KEY = "mp-season-snowfall";
+export const SEASON_PACE_ANCHOR = "season-pace";
 export const FOOTPRINTS_TASK = "footprints";
 export const PASS_DAILY_BONUS = 1;
 export const MOST_HELD = 999;
@@ -37,10 +38,15 @@ export interface PaceChoices {
 
 export const NO_CHOICES: PaceChoices = Object.freeze({ reached: {}, have: 0, pass: false, perDay: null });
 
+export type StillFits =
+  | { kind: "none" }
+  | { kind: "named"; names: string[] }
+  | { kind: "some"; count: number; of: number };
+
 export type PaceResult =
-  | { kind: "done" }
+  | { kind: "done"; free: boolean }
   | { kind: "finish"; need: number; earn: number; days: number; spare: number }
-  | { kind: "short"; need: number; earn: number; days: number; short: number; still: string[] };
+  | { kind: "short"; need: number; earn: number; days: number; short: number; still: StillFits };
 
 function isLocalized(cell: DataCell | undefined): cell is Localized {
   return typeof cell === "object" && cell !== null && !Array.isArray(cell);
@@ -120,6 +126,38 @@ export function perDayOf(choices: PaceChoices, daily: number): number {
   return choices.perDay ?? startingPerDay(daily, choices.pass);
 }
 
+export function withoutUsualPerDay(choices: PaceChoices, daily: number): PaceChoices {
+  return choices.perDay === startingPerDay(daily, choices.pass) ? { ...choices, perDay: null } : choices;
+}
+
+export function withPerDay(choices: PaceChoices, daily: number, perDay: number): PaceChoices {
+  return withoutUsualPerDay({ ...choices, perDay }, daily);
+}
+
+function setsThatFit(lefts: readonly number[], size: number, budget: number, from = 0): number {
+  if (size === 0) return 1;
+  let found = 0;
+  for (let at = from; at <= lefts.length - size && found < 2; at += 1) {
+    if (lefts[at] <= budget) found += setsThatFit(lefts, size - 1, budget - lefts[at], at + 1);
+  }
+  return found;
+}
+
+function stillFits(open: readonly { name: string; left: number }[], budget: number): StillFits {
+  const cheapest = [...open].sort((a, b) => a.left - b.left);
+  const names: string[] = [];
+  let spent = 0;
+  for (const each of cheapest) {
+    if (spent + each.left > budget) break;
+    spent += each.left;
+    names.push(each.name);
+  }
+  if (names.length === 0) return { kind: "none" };
+  const forced = setsThatFit(cheapest.map((each) => each.left), names.length, budget) === 1;
+  if (!forced) return { kind: "some", count: names.length, of: open.length };
+  return { kind: "named", names: open.filter((each) => names.includes(each.name)).map((each) => each.name) };
+}
+
 export function earningDays(endMs: number, nowMs: number, resetHour: number, doneToday: boolean): number {
   const reset = resetHour * HOUR_MS;
   const today = Math.floor((nowMs - reset) / DAY_MS) * DAY_MS + reset;
@@ -130,19 +168,13 @@ export function earningDays(endMs: number, nowMs: number, resetHour: number, don
 export function seasonPace(tracks: readonly KeepsakeTrack[], choices: PaceChoices, daily: number, days: number): PaceResult {
   const left = tracks.map((track) => ({ name: track.name, left: trackLeft(track, choices) }));
   const total = left.reduce((sum, each) => sum + each.left, 0);
-  if (total === 0) return { kind: "done" };
+  if (total === 0) return { kind: "done", free: !choices.pass && tracks.some((track) => track.pass.length > 0) };
   const have = Math.max(0, choices.have);
   const earn = Math.max(0, perDayOf(choices, daily)) * Math.max(0, days);
   const budget = have + earn;
   const need = Math.max(0, total - have);
   if (budget >= total) return { kind: "finish", need, earn, days, spare: budget - total };
-  const still: string[] = [];
-  let spent = 0;
-  for (const each of left.filter((one) => one.left > 0).sort((a, b) => a.left - b.left)) {
-    if (spent + each.left > budget) break;
-    spent += each.left;
-    still.push(each.name);
-  }
+  const still = stillFits(left.filter((one) => one.left > 0), budget);
   return { kind: "short", need, earn, days, short: total - budget, still };
 }
 
@@ -174,8 +206,13 @@ export function parseChoices(raw: string | null): PaceChoices | null {
   }
 }
 
-export function withPass(choices: PaceChoices, tracks: readonly KeepsakeTrack[], pass: boolean): PaceChoices {
-  const next = { ...choices, pass };
+export function withPass(
+  choices: PaceChoices,
+  tracks: readonly KeepsakeTrack[],
+  pass: boolean,
+  daily: number,
+): PaceChoices {
+  const next = withoutUsualPerDay({ ...withoutUsualPerDay(choices, daily), pass }, daily);
   const reached = Object.fromEntries(tracks.map((track) => [track.id, stageReached(track, next)]));
   return { ...next, reached };
 }
