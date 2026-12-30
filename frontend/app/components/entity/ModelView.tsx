@@ -51,6 +51,7 @@ export function ModelView({
         <CharacterStage
           look={mergeLooks(manifest, saved, picksFromIds(manifest, [pieceId]))}
           label={label}
+          coveredOnly
           className="h-80"
         />
       ) : (
