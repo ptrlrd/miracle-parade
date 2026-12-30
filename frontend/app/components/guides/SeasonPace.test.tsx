@@ -73,7 +73,7 @@ describe("the season pacing calculator", () => {
 
   it("says what it counts and where the extras go", () => {
     expect(shown(null)).toContain(
-      "This counts Daily Footprints only: 4 a day, or 5 with the Travel Pass. Archiboos from story rewards, events and the pass&#x27;s one-time bonus are extra, so add them to &quot;Archiboos you have&quot;.",
+      "This counts Daily Footprints only: 4 a day, or 5 with the Travel Pass. The Archiboos the Wonder Travel Pass gives right away are extra, so add them to &quot;Archiboos you have&quot;.",
     );
   });
 

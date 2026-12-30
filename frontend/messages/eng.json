@@ -6925,7 +6925,7 @@
     "pick": "Pick the Keepsakes you want most.",
     "done": "You've finished every track. Nice!",
     "doneFree": "You've finished every free track. Nice!",
-    "note": "This counts Daily Footprints only: {daily} a day, or {withPass} with the {pass}. Archiboos from story rewards, events and the pass's one-time bonus are extra, so add them to \"{have}\".",
+    "note": "This counts Daily Footprints only: {daily} a day, or {withPass} with the {pass}. The Archiboos the Wonder Travel Pass gives right away are extra, so add them to \"{have}\".",
     "startOver": "Start over"
   }
 }

@@ -63,7 +63,7 @@ export function typedAmount(typed: string): string {
 
 export function wholeAmount(typed: string): number | null {
   const whole = typed
-    .replace(/\..*$/s, "")
+    .replace(/\.[^]*$/, "")
     .replace(/,\d{1,2}\s*$/, "")
     .replace(/\D/g, "");
   return whole ? Number(whole) : null;
