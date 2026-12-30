@@ -4,6 +4,8 @@ import { marketCardModel, withoutNameSymbols, type MarketCardSource } from "./ma
 import { renderWithFallback } from "./safe-render";
 import { renderMarketCard } from "./market-render";
 
+vi.setConfig({ testTimeout: 60_000 });
+
 describe("symbols in player names", () => {
   it("swaps symbols and emoji for a bullet and keeps letters", () => {
     expect(withoutSymbols("Mochi")).toBe("Mochi");

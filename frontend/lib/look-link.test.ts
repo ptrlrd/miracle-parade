@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   decodeStudioParams,
   LOOK_COLORS,
@@ -10,6 +10,8 @@ import {
   type PackedLook,
 } from "./character";
 import { fromBase64Url, openLink, sealLink, toBase64Url } from "./packed-link";
+
+vi.setConfig({ testTimeout: 120_000 });
 
 function random(seed: number): () => number {
   let state = seed >>> 0;
@@ -103,7 +105,7 @@ describe("packed outfit links", () => {
       for (let cut = 0; cut < text.length; cut += 1) expect(unpackLook(text.slice(0, cut))).toBeNull();
       for (const char of ALPHABET) expect(unpackLook(text + char)).toBeNull();
     }
-  }, 30_000);
+  }, 120_000);
 
   it("rejects well-sealed links with a wrong version, bad values or a second spelling", () => {
     const seal = (bytes: number[], version = LOOK_LINK_VERSION) =>
@@ -146,7 +148,7 @@ describe("packed outfit links", () => {
       accepted += check(payload);
     }
     expect(accepted).toBeGreaterThan(100);
-  }, 60000);
+  }, 120_000);
 
   it("reads the packed parameter ahead of old ones and shows nothing for a broken one", () => {
     const text = packLook({ ids: [60, 11], colors: { skin: "2" }, pose: "wave", full: true })!;

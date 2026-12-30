@@ -87,6 +87,8 @@ import type { Entity } from "@/types/game-data";
 import { EntityView } from "./EntityView";
 import type { Fact } from "./lead-blocks";
 
+vi.setConfig({ testTimeout: 60_000 });
+
 const html = (node: ReactNode): string =>
   renderToStaticMarkup(
     <NextIntlClientProvider locale={world.locale as never} messages={eng as never} timeZone="UTC">

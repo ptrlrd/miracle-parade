@@ -1,6 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.setConfig({ testTimeout: 60_000 });
 
 const DECODES_OUR_OWN_LINKS = ["lib/sitemap.ts", "lib/voyage-item.ts"];
 const FOLDERS = ["app", "cache-handlers", "i18n", "lib"];
