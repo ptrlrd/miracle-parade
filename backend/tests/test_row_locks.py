@@ -1,3 +1,4 @@
+import itertools
 import socket
 import threading
 import time
@@ -21,6 +22,7 @@ from tests.test_push import CHROME, device
 
 SERVER_THREADS = 40
 CALLERS = SERVER_THREADS + 20
+CROWD = SERVER_THREADS * 5
 PILE_UP_SECONDS = 20
 ANSWER_WITHIN_SECONDS = 5
 ALL_DONE_WITHIN_SECONDS = 25
@@ -107,12 +109,30 @@ def hold_the_first(monkeypatch, engine, owner, name, flush=False):
     return released
 
 
+def hold_a_full_house(monkeypatch, owner, name):
+    original = getattr(owner, name)
+    entered = itertools.count()
+    full = threading.Barrier(SERVER_THREADS)
+    released = threading.Event()
+
+    def held(session, *args, **values):
+        answer = original(session, *args, **values)
+        if next(entered) < SERVER_THREADS:
+            full.wait(timeout=PILE_UP_SECONDS)
+            time.sleep(1)
+            released.set()
+        return answer
+
+    monkeypatch.setattr(owner, name, held)
+    return released
+
+
 def hammer(base, headers, path, bodies, released=None):
     gate = threading.Barrier(len(bodies))
 
     def call(body):
-        gate.wait(timeout=30)
         with httpx.Client(timeout=ALL_DONE_WITHIN_SECONDS) as client:
+            gate.wait(timeout=30)
             try:
                 if body is None:
                     return client.get(f"{base}{path}", headers=headers).status_code
@@ -192,5 +212,14 @@ def test_many_calls_with_one_bot_key_leave_the_site_answering(served, engine, mo
     base, headers = served
     released = hold_the_first(monkeypatch, engine, auth_service, "api_key_for", flush=True)
     (health, _), answers = hammer(base, headers["bot"], "/api/me", [None] * CALLERS, released)
+    assert health == 200
+    assert set(answers) == {200}
+
+
+@pytest.mark.parametrize("path", ["/api/me", "/api/auth/push"])
+def test_a_crowd_of_signed_in_reads_leaves_the_site_answering(served, push_on, monkeypatch, path):
+    base, headers = served
+    released = hold_a_full_house(monkeypatch, auth_service, "session_for_token")
+    (health, _), answers = hammer(base, headers["member"], path, [None] * CROWD, released)
     assert health == 200
     assert set(answers) == {200}

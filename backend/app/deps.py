@@ -41,10 +41,11 @@ def get_principal(request: Request, db: Session = Depends(get_session)) -> Princ
 
     cookie = request.cookies.get(SESSION_COOKIE)
     token = unsign_session(cookie) if cookie else None
-    row = auth_service.session_for_token(db, token) if token else None
-    if row is None:
-        return None
-    user = row.user
+    with ended(db):
+        row = auth_service.session_for_token(db, token) if token else None
+        if row is None:
+            return None
+        user = row.user
     return Principal(user, Actor(user.id, user.role, is_bot=user.is_bot), row)
 
 
