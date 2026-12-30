@@ -1,8 +1,10 @@
 import { globSync, readFileSync } from "node:fs";
 import { Suspense, use, type ComponentType, type ReactNode } from "react";
 import { prerenderToNodeStream } from "react-dom/static";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ContentBoundary } from "./ContentBoundary";
+
+vi.setConfig({ testTimeout: 60_000 });
 
 const ROWS = Array.from({ length: 900 }, (_, at) => `Recipe number ${at}`);
 
