@@ -15,12 +15,13 @@ from app.db import get_session
 from app.main import app
 from app.models import PushSubscription
 from app.services import auth as auth_service
-from app.services import push
+from app.services import market, overlay, push
 from tests.test_overlay import bearer, signed_in_overlay
 from tests.test_push import CHROME, device
 
 SERVER_THREADS = 40
 CALLERS = SERVER_THREADS + 20
+PILE_UP_SECONDS = 20
 ANSWER_WITHIN_SECONDS = 5
 ALL_DONE_WITHIN_SECONDS = 25
 
@@ -75,7 +76,38 @@ def served(engine, anon, login, session_factory, monkeypatch):
         engine.dispose()
 
 
-def hammer(base, headers, path, bodies):
+def waiting_for_a_row(engine):
+    with engine.connect() as connection:
+        return connection.scalar(
+            text(
+                "SELECT count(*) FROM pg_stat_activity "
+                "WHERE datname = current_database() AND wait_event_type = 'Lock'"
+            )
+        )
+
+
+def hold_the_first(monkeypatch, engine, owner, name, flush=False):
+    original = getattr(owner, name)
+    taken = threading.Lock()
+    released = threading.Event()
+
+    def held(session, *args, **values):
+        answer = original(session, *args, **values)
+        if taken.acquire(blocking=False):
+            if flush:
+                session.flush()
+            until = time.monotonic() + PILE_UP_SECONDS
+            while waiting_for_a_row(engine) < SERVER_THREADS - 1 and time.monotonic() < until:
+                time.sleep(0.1)
+            time.sleep(0.5)
+            released.set()
+        return answer
+
+    monkeypatch.setattr(owner, name, held)
+    return released
+
+
+def hammer(base, headers, path, bodies, released=None):
     gate = threading.Barrier(len(bodies))
 
     def call(body):
@@ -89,7 +121,11 @@ def hammer(base, headers, path, bodies):
                 return type(error).__name__
 
     def bystander():
-        time.sleep(1)
+        if released is None:
+            time.sleep(1)
+        else:
+            assert released.wait(PILE_UP_SECONDS + 10)
+            time.sleep(0.5)
         started = time.monotonic()
         try:
             status = httpx.get(f"{base}/api/health", timeout=ANSWER_WITHIN_SECONDS).status_code
@@ -130,26 +166,31 @@ def test_refused_subscribes_at_the_device_limit_leave_the_site_answering(served,
     assert db.query(PushSubscription).count() == 10
 
 
-def test_many_first_passport_reads_by_one_account_leave_the_site_answering(served):
+def test_many_first_passport_reads_by_one_account_leave_the_site_answering(
+    served, engine, monkeypatch
+):
     base, headers = served
+    released = hold_the_first(monkeypatch, engine, market, "passport_state")
     (health, _), answers = hammer(
-        base, headers["member"], "/api/editor/market/passport", [None] * CALLERS
+        base, headers["member"], "/api/editor/market/passport", [None] * CALLERS, released
     )
     assert health == 200
     assert set(answers) == {200}
 
 
-def test_many_overlay_reads_with_one_token_leave_the_site_answering(served):
+def test_many_overlay_reads_with_one_token_leave_the_site_answering(served, engine, monkeypatch):
     base, headers = served
+    released = hold_the_first(monkeypatch, engine, overlay, "user_for_token", flush=True)
     (health, _), answers = hammer(
-        base, headers["overlay"], "/v1/overlay/cooklist", [None] * CALLERS
+        base, headers["overlay"], "/v1/overlay/cooklist", [None] * CALLERS, released
     )
     assert health == 200
     assert set(answers) == {200}
 
 
-def test_many_calls_with_one_bot_key_leave_the_site_answering(served):
+def test_many_calls_with_one_bot_key_leave_the_site_answering(served, engine, monkeypatch):
     base, headers = served
-    (health, _), answers = hammer(base, headers["bot"], "/api/me", [None] * CALLERS)
+    released = hold_the_first(monkeypatch, engine, auth_service, "api_key_for", flush=True)
+    (health, _), answers = hammer(base, headers["bot"], "/api/me", [None] * CALLERS, released)
     assert health == 200
     assert set(answers) == {200}
