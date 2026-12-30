@@ -1401,7 +1401,7 @@
     "onThisPage": "Bu sayfada",
     "dyeCost": "Boyama maliyeti",
     "dyeHow": "Nasıl boyanır",
-    "dyeSteps": "Zanaat Tezgahı'nı aç, \"Dye\" seçeneğini seç, sonra bir bölge ve bir renk seç.",
+    "dyeSteps": "Zanaat Tezgahı'nı aç, \"Boya\" seçeneğini seç, sonra bir bölge ve bir renk seç.",
     "seasonOfSnowfall": "Kar Sezonu",
     "skins": "Kılıflar",
     "skinOf": "Kılıf sahibi",
@@ -5694,7 +5694,7 @@
     "titlesLead": "Oyuncu unvanları ve oyunun her birinin nasıl kazanıldığını nasıl anlattığı. Bazı unvanlar Luca Ağacı gibi başka sayfalardaki ödüller de.",
     "titleGroups": {
       "skills": "Beceriler ve gezegen",
-      "loomix": "Loomix Co.'dan",
+      "loomix": "Loomix Birliği'nden",
       "more": "Diğer unvanlar"
     },
     "totalPoints": "Toplam puan"
@@ -5819,7 +5819,7 @@
     "pick": "En çok istediğin Yadigarları seç.",
     "done": "Bütün yolları bitirdin. Harika!",
     "doneFree": "Bütün ücretsiz yolları bitirdin. Harika!",
-    "note": "Burada yalnızca Günlük Ayak İzleri sayılır: günde {daily}, {pass} ile {withPass}. Wonder Travel Pass'in hemen verdiği Archiboo'lar buna dahil değil, o yüzden onları \"{have}\" alanına ekle.",
+    "note": "Burada yalnızca Günlük Ayak İzleri sayılır: günde {daily}, {pass} ile {withPass}. Mucize Seyahat Kartı'nın hemen verdiği Archiboo'lar buna dahil değil, o yüzden onları \"{have}\" alanına ekle.",
     "startOver": "Baştan başla"
   }
 }

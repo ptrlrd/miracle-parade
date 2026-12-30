@@ -1401,7 +1401,7 @@
     "onThisPage": "本頁內容",
     "dyeCost": "染色費用",
     "dyeHow": "如何染色",
-    "dyeSteps": "打開手工圖桌，選擇「Dye」，然後選擇區域和顏色。",
+    "dyeSteps": "打開手工圖桌，選擇「染色」，然後選擇區域和顏色。",
     "seasonOfSnowfall": "沐雪季",
     "skins": "造型",
     "skinOf": "造型所屬工具",
@@ -5694,7 +5694,7 @@
     "titlesLead": "玩家稱號，以及遊戲說明每一個稱號如何取得。有些稱號同時也是其他頁面的獎勵，例如露卡樹。",
     "titleGroups": {
       "skills": "能力與星球",
-      "loomix": "來自 Loomix Co.",
+      "loomix": "來自絡米星聯",
       "more": "更多稱號"
     },
     "totalPoints": "總點數"
@@ -5819,7 +5819,7 @@
     "pick": "挑選你最想要的紀念禮吧。",
     "done": "所有路線都完成了，太棒了！",
     "doneFree": "所有免費路線都完成了，太棒了！",
-    "note": "這裡只計算每日足跡：每天 {daily} 個，持有{pass}時為 {withPass} 個。Wonder Travel Pass 立即贈送的阿奇寶另計，請把它們加到「{have}」中。",
+    "note": "這裡只計算每日足跡：每天 {daily} 個，持有{pass}時為 {withPass} 個。奇遇旅行季卡立即贈送的阿奇寶另計，請把它們加到「{have}」中。",
     "startOver": "重新開始"
   }
 }

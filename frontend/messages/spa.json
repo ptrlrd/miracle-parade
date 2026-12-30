@@ -1401,7 +1401,7 @@
     "onThisPage": "En esta página",
     "dyeCost": "Costo del tinte",
     "dyeHow": "Cómo teñirlo",
-    "dyeSteps": "Abre la mesa de bricolaje, elige \"Dye\" y luego una zona y un color.",
+    "dyeSteps": "Abre la mesa de bricolaje, elige \"Tintar\" y luego una zona y un color.",
     "seasonOfSnowfall": "Temporada Nevada",
     "skins": "Aspectos",
     "skinOf": "Aspecto de",
@@ -5819,7 +5819,7 @@
     "pick": "Elige los Recuerdos que más quieras.",
     "done": "Has terminado todas las rutas. ¡Genial!",
     "doneFree": "Has terminado todas las rutas gratuitas. ¡Genial!",
-    "note": "Esto solo cuenta las Huellas diarias: {daily} al día, o {withPass} con {pass}. Los archibúes que el Wonder Travel Pass da al momento son aparte, así que súmalos a \"{have}\".",
+    "note": "Esto solo cuenta las Huellas diarias: {daily} al día, o {withPass} con {pass}. Los archibúes que el Pase de viaje maravilloso da al momento son aparte, así que súmalos a \"{have}\".",
     "startOver": "Empezar de nuevo"
   }
 }

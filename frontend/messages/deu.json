@@ -1401,7 +1401,7 @@
     "onThisPage": "Auf dieser Seite",
     "dyeCost": "Färbekosten",
     "dyeHow": "So färbst du es",
-    "dyeSteps": "Öffne die Werkbank, wähle „Dye“ und dann einen Bereich und eine Farbe.",
+    "dyeSteps": "Öffne die Werkbank, wähle „Färben“ und dann einen Bereich und eine Farbe.",
     "seasonOfSnowfall": "Schneefall-Saison",
     "skins": "Skins",
     "skinOf": "Skin für",
@@ -5819,7 +5819,7 @@
     "pick": "Such dir die Andenken aus, die du am liebsten möchtest.",
     "done": "Du hast jeden Pfad abgeschlossen. Super!",
     "doneFree": "Du hast jeden kostenlosen Pfad abgeschlossen. Super!",
-    "note": "Hier zählen nur die Täglichen Fußspuren: {daily} pro Tag oder {withPass} mit {pass}. Die Archiboos, die der Wonder Travel Pass sofort gibt, kommen dazu. Trag sie also bei „{have}“ ein.",
+    "note": "Hier zählen nur die Täglichen Fußspuren: {daily} pro Tag oder {withPass} mit {pass}. Die Archiboos, die die Wunder-Reisekarte sofort gibt, kommen dazu. Trag sie also bei „{have}“ ein.",
     "startOver": "Neu beginnen"
   }
 }

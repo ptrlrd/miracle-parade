@@ -1401,7 +1401,7 @@
     "onThisPage": "Nesta página",
     "dyeCost": "Custo de tingimento",
     "dyeHow": "Como tingir",
-    "dyeSteps": "Abra a Bancada de Produção, escolha \"Dye\" e depois uma área e uma cor.",
+    "dyeSteps": "Abra a Bancada de Produção, escolha \"Tingir\" e depois uma área e uma cor.",
     "seasonOfSnowfall": "Aventura Invernal",
     "skins": "Personalizações",
     "skinOf": "Personalização de",
@@ -5819,7 +5819,7 @@
     "pick": "Escolha as Lembranças que você mais quer.",
     "done": "Você terminou todas as trilhas. Boa!",
     "doneFree": "Você terminou todas as trilhas gratuitas. Boa!",
-    "note": "Isto conta só as Pegadas diárias: {daily} por dia, ou {withPass} com {pass}. Os Archiboos que o Wonder Travel Pass dá na hora são extras, então some-os em \"{have}\".",
+    "note": "Isto conta só as Pegadas diárias: {daily} por dia, ou {withPass} com {pass}. Os Archiboos que o Passe de Aventura dá na hora são extras, então some-os em \"{have}\".",
     "startOver": "Recomeçar"
   }
 }

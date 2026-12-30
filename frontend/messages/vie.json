@@ -1401,7 +1401,7 @@
     "onThisPage": "Trên trang này",
     "dyeCost": "Chi phí nhuộm",
     "dyeHow": "Cách nhuộm",
-    "dyeSteps": "Mở Bàn Thủ Công, chọn \"Dye\", rồi chọn một vùng và một màu.",
+    "dyeSteps": "Mở Bàn Thủ Công, chọn \"Nhuộm\", rồi chọn một vùng và một màu.",
     "seasonOfSnowfall": "Mùa Tuyết Phủ",
     "skins": "Skin",
     "skinOf": "Skin của",
@@ -5819,7 +5819,7 @@
     "pick": "Hãy chọn những Quà kỷ niệm bạn muốn nhất.",
     "done": "Bạn đã hoàn thành mọi lộ trình. Tuyệt lắm!",
     "doneFree": "Bạn đã hoàn thành mọi lộ trình miễn phí. Tuyệt lắm!",
-    "note": "Phần này chỉ tính Dấu Chân Hàng Ngày: {daily} mỗi ngày, hoặc {withPass} khi có {pass}. Số Archiboo mà Wonder Travel Pass tặng ngay là phần thêm, nên hãy cộng chúng vào \"{have}\".",
+    "note": "Phần này chỉ tính Dấu Chân Hàng Ngày: {daily} mỗi ngày, hoặc {withPass} khi có {pass}. Số Archiboo mà Thẻ Du Hành Kỳ Ngộ tặng ngay là phần thêm, nên hãy cộng chúng vào \"{have}\".",
     "startOver": "Bắt đầu lại"
   }
 }

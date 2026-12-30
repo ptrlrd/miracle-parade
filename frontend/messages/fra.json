@@ -1484,7 +1484,7 @@
     "onThisPage": "Sur cette page",
     "dyeCost": "Coût de la teinture",
     "dyeHow": "Comment le teindre",
-    "dyeSteps": "Ouvre l'établi, choisis « Dye », puis une zone et une couleur.",
+    "dyeSteps": "Ouvre l'établi, choisis « Teinture », puis une zone et une couleur.",
     "seasonOfSnowfall": "Saison des neiges",
     "skins": "Skins",
     "skinOf": "Skin de",
@@ -5777,7 +5777,7 @@
     "titlesLead": "Les titres des joueurs et la façon dont le jeu indique l'obtention de chacun. Certains titres sont aussi des récompenses sur d'autres pages, comme l'Arbre de Luca.",
     "titleGroups": {
       "skills": "Compétences et planète",
-      "loomix": "De Loomix Co.",
+      "loomix": "De Loomix Cie",
       "more": "Autres titres"
     },
     "totalPoints": "Total des points"
@@ -5902,7 +5902,7 @@
     "pick": "Choisis les Souvenirs que tu veux le plus.",
     "done": "Tu as fini tous les parcours. Bravo !",
     "doneFree": "Tu as fini tous les parcours gratuits. Bravo !",
-    "note": "Seules les Empreintes quotidiennes sont comptées : {daily} par jour, ou {withPass} avec {pass}. Les Archibous que le Wonder Travel Pass donne tout de suite sont en plus, alors ajoute-les à « {have} ».",
+    "note": "Seules les Empreintes quotidiennes sont comptées : {daily} par jour, ou {withPass} avec {pass}. Les Archibous que le Pass de voyage merveilleux donne tout de suite sont en plus, alors ajoute-les à « {have} ».",
     "startOver": "Recommencer"
   }
 }

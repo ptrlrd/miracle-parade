@@ -1401,7 +1401,7 @@
     "onThisPage": "In questa pagina",
     "dyeCost": "Costo della tintura",
     "dyeHow": "Come tingerlo",
-    "dyeSteps": "Apri il banco da lavoro, scegli \"Dye\", poi un'area e un colore.",
+    "dyeSteps": "Apri il banco da lavoro, scegli \"Tintura\", poi un'area e un colore.",
     "seasonOfSnowfall": "Stagione della neve",
     "skins": "Skin",
     "skinOf": "Skin di",
@@ -5819,7 +5819,7 @@
     "pick": "Scegli i Regali commemorativi che vuoi di più.",
     "done": "Hai finito tutti i percorsi. Grande!",
     "doneFree": "Hai finito tutti i percorsi gratuiti. Grande!",
-    "note": "Qui contano solo le Impronte giornaliere: {daily} al giorno, o {withPass} con {pass}. Gli Archibù che il Wonder Travel Pass dà subito sono in più, quindi aggiungili a \"{have}\".",
+    "note": "Qui contano solo le Impronte giornaliere: {daily} al giorno, o {withPass} con {pass}. Gli Archibù che il Pass di viaggio meraviglioso dà subito sono in più, quindi aggiungili a \"{have}\".",
     "startOver": "Ricomincia"
   }
 }
