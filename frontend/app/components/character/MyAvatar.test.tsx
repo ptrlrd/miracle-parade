@@ -114,6 +114,10 @@ describe("my character", () => {
     expect(stageOf().motion).toBeNull();
   });
 
+  it("is never drawn without its covering clothes", () => {
+    expect(stageOf().coveredOnly).toBe(true);
+  });
+
   it("eases from the standing pose into an idle that arrives late", () => {
     expect(stageOf().easeIn).toBe(true);
   });

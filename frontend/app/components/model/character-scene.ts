@@ -230,6 +230,7 @@ export class CharacterScene {
   private readonly swayTurn = new Quaternion();
   private swaySeconds = 0;
   private reach: Reach | null = null;
+  refusedPieces = 0;
   onReveal: (() => void) | null = null;
   onClipFailed: ((id: string) => void) | null = null;
 
@@ -672,7 +673,10 @@ export class CharacterScene {
     if (this.gone || turn !== this.turn) return 0;
     if (strict) {
       const loaded = outfit.worn.map((_, at) => Boolean(ready[at]?.piece));
-      if (dressVerdict(outfit.worn, loaded) === "refuse") return null;
+      if (dressVerdict(outfit.worn, loaded) === "refuse") {
+        this.refusedPieces = loaded.filter((there) => !there).length;
+        return null;
+      }
       this.outfit = outfit;
     }
     let missing = this.apply(outfit, ready);

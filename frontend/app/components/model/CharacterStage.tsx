@@ -73,6 +73,7 @@ export function CharacterStage({
   onUnavailable,
   source,
   neverBare = false,
+  coveredOnly = false,
   trimTail = false,
   lively = false,
   easeIn = false,
@@ -100,6 +101,7 @@ export function CharacterStage({
   onUnavailable?: () => void;
   source?: StageSource;
   neverBare?: boolean;
+  coveredOnly?: boolean;
   trimTail?: boolean;
   lively?: boolean;
   easeIn?: boolean;
@@ -186,10 +188,11 @@ export function CharacterStage({
     if (!scene || !outfit) return;
     let stopped = false;
     scene
-      .show(outfit, neverBare)
+      .show(outfit, neverBare || coveredOnly)
       .then((lost) => {
         if (stopped) return;
         if (lost === null) {
+          setMissing(scene.refusedPieces);
           if (refusalOutcome(scene.hasShown) === "keep") {
             listeners.current.onRefused?.();
           } else {
@@ -207,7 +210,7 @@ export function CharacterStage({
       .catch(() => {
         if (stopped) return;
         if (dressedOnly) setFailed(true);
-        if (neverBare && !scene.hasShown) {
+        if ((neverBare || coveredOnly) && !scene.hasShown) {
           setFailed(true);
           listeners.current.onStatus?.("failed");
         }
@@ -215,7 +218,7 @@ export function CharacterStage({
     return () => {
       stopped = true;
     };
-  }, [scene, outfit, lookKey, dressedOnly, neverBare]);
+  }, [scene, outfit, lookKey, dressedOnly, neverBare, coveredOnly]);
 
   useEffect(() => {
     if (scene && motion !== undefined) scene.setMotion(motion);
@@ -298,7 +301,7 @@ export function CharacterStage({
         ) : !shown ? (
           <StageNote progress={dressedOnly}>{t("loading")}</StageNote>
         ) : null)}
-      {shown && missing > 0 && (
+      {(shown || failed) && missing > 0 && (
         <p
           role="status"
           className="pointer-events-none absolute inset-x-0 bottom-1 px-3 text-center text-micro font-bold text-muted"

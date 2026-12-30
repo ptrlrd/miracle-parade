@@ -51,6 +51,7 @@ export function SetTryOn({ setSlug, returnKey, label, fallback }: SetTryOnProps)
         look={look}
         label={label}
         dressedOnly
+        coveredOnly
         autoRotate={false}
         onUnavailable={fail}
         className="infobox-pic h-[22rem] sm:h-[28rem]"
