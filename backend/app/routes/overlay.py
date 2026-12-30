@@ -16,7 +16,7 @@ from pydantic import (
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.db import get_session
+from app.db import ended, get_session
 from app.deps import (
     Principal,
     check_csrf,
@@ -130,7 +130,8 @@ def _bearer(request: Request) -> str:
 
 
 def overlay_user(request: Request, db: Session = Depends(get_session)) -> User:
-    user = overlay.user_for_token(db, _bearer(request))
+    with ended(db):
+        user = overlay.user_for_token(db, _bearer(request))
     if user is None:
         raise HTTPException(401, "Sign in again from the overlay.", headers=NO_STORE)
     return user

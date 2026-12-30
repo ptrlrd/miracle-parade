@@ -1,4 +1,5 @@
 import logging
+from inspect import iscoroutinefunction
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
@@ -6,10 +7,12 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse, Response
+from fastapi.routing import APIRoute
 from prometheus_fastapi_instrumentator import Instrumentator
 
 from app import metrics
 from app.config import get_settings
+from app.db import ending
 from app.deps import export_limiter, rate_key, read_limiter
 from app.kinds import ENTITY_KINDS
 from app.request_text import ReadableRequests
@@ -256,6 +259,10 @@ def create_app() -> FastAPI:
     app.include_router(market.v1_router)
     app.include_router(public.router, prefix="/api", include_in_schema=False)
     app.include_router(public.router, prefix="/v1")
+
+    for route in app.routes:
+        if isinstance(route, APIRoute) and not iscoroutinefunction(route.dependant.call):
+            route.dependant.call = ending(route.dependant.call)
 
     Instrumentator(
         excluded_handlers=["/metrics", "/api/health", "/v1/health", "/docs", "/openapi.json"],

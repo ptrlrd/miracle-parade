@@ -1,11 +1,13 @@
 import base64
 import json
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 import requests
 
 from app import cli
-from app.config import get_settings
+from app.config import Settings, get_settings
 from app.models import PushSubscription
 from app.services import push
 
@@ -243,3 +245,160 @@ def test_subscribing_is_rate_limited_per_account(login, push_on, monkeypatch):
     answers = [member.post("/api/auth/push", json=device()).status_code for _ in range(3)]
     assert answers == [200, 200, 429]
     assert login("editor").post("/api/auth/push", json=device()).status_code == 200
+
+
+def test_a_blank_host_setting_means_the_built_in_list(monkeypatch):
+    monkeypatch.setenv("MP_PUSH_HOSTS", "  ")
+    assert Settings().push_host_list == Settings.model_fields["push_hosts"].default.split(",")
+    monkeypatch.setenv("MP_PUSH_HOSTS", "push.test")
+    assert Settings().push_host_list == ["push.test"]
+
+
+def test_turning_off_is_rate_limited_per_account(login, push_on, monkeypatch):
+    member = login("member")
+    assert member.post("/api/auth/push", json=device()).status_code == 200
+    monkeypatch.setattr(get_settings(), "write_rate_limit_per_minute", 2)
+    body = {"endpoint": f"{CHROME}-gone"}
+    answers = [member.post("/api/auth/push/remove", json=body).status_code for _ in range(3)]
+    assert answers == [200, 200, 429]
+    assert member.post("/api/auth/push", json=device(topic="market")).status_code == 200
+    assert login("editor").post("/api/auth/push/remove", json=body).status_code == 200
+
+
+def test_hidden_devices_do_not_count_toward_the_ten(login, db, push_on):
+    member = login("member")
+    owner = user_id_of(member, db)
+    for number in range(10):
+        store(db, owner, f"https://push.example.com/{number}")
+    assert member.get("/api/auth/push").json()["endpoints"] == []
+    for number in range(10):
+        assert member.post("/api/auth/push", json=device(f"{CHROME}{number}")).status_code == 200
+    assert member.post("/api/auth/push", json=device(f"{CHROME}-new")).status_code == 409
+    assert len(member.get("/api/auth/push").json()["endpoints"]) == 10
+    assert db.query(PushSubscription).count() == 20
+
+
+def at_once(calls):
+    gate = threading.Barrier(len(calls))
+
+    def run(call):
+        gate.wait(timeout=30)
+        return call()
+
+    with ThreadPoolExecutor(len(calls)) as pool:
+        return [future.result(timeout=120) for future in [pool.submit(run, c) for c in calls]]
+
+
+def same_account(login, count):
+    return [login("member", "racer", "id-racer") for _ in range(count)]
+
+
+def rows(db):
+    db.expire_all()
+    return db.query(PushSubscription).all()
+
+
+ROUNDS = 6
+
+
+def test_turning_both_topics_off_at_once_forgets_the_device(login, db, push_on):
+    one, two = same_account(login, 2)
+    for _ in range(ROUNDS):
+        assert one.post("/api/auth/push", json=device()).status_code == 200
+        assert one.post("/api/auth/push", json=device(topic="market")).status_code == 200
+        answers = at_once(
+            [
+                lambda: one.post("/api/auth/push/remove", json={"endpoint": CHROME}),
+                lambda: two.post(
+                    "/api/auth/push/remove", json={"endpoint": CHROME, "topic": "market"}
+                ),
+            ]
+        )
+        assert [answer.status_code for answer in answers] == [200, 200]
+        assert sorted(answer.json()["subscribed"] for answer in answers) == [False, True]
+        assert rows(db) == []
+
+
+def test_one_topic_off_and_the_other_on_at_once_keeps_the_device(login, db, push_on):
+    one, two = same_account(login, 2)
+    for _ in range(ROUNDS):
+        assert one.post("/api/auth/push", json=device(resetHour=22)).status_code == 200
+        off, on = at_once(
+            [
+                lambda: one.post("/api/auth/push/remove", json={"endpoint": CHROME}),
+                lambda: two.post("/api/auth/push", json=device(topic="market")),
+            ]
+        )
+        assert (off.status_code, on.status_code) == (200, 200)
+        assert on.json() == {"subscribed": True}
+        (kept,) = rows(db)
+        assert (kept.wants_reset, kept.wants_market) == (False, True)
+        state = one.get("/api/auth/push").json()
+        assert (state["endpoints"], state["marketEndpoints"]) == ([], [CHROME])
+        body = {"endpoint": CHROME, "topic": "market"}
+        assert one.post("/api/auth/push/remove", json=body).json() == {"subscribed": False}
+
+
+def test_both_topics_turned_on_at_once_are_both_kept(login, db, push_on):
+    one, two = same_account(login, 2)
+    for _ in range(ROUNDS):
+        answers = at_once(
+            [
+                lambda: one.post("/api/auth/push", json=device(resetHour=5)),
+                lambda: two.post("/api/auth/push", json=device(topic="market")),
+            ]
+        )
+        assert [answer.status_code for answer in answers] == [200, 200]
+        (kept,) = rows(db)
+        assert (kept.wants_reset, kept.wants_market, kept.reset_hour) == (True, True, 5)
+        db.delete(kept)
+        db.commit()
+
+
+def test_many_new_devices_at_once_stop_at_ten(login, db, push_on):
+    clients = same_account(login, 16)
+    answers = at_once(
+        [
+            lambda client=client, number=number: client.post(
+                "/api/auth/push", json=device(f"{CHROME}{number}")
+            )
+            for number, client in enumerate(clients)
+        ]
+    )
+    assert sorted(answer.status_code for answer in answers) == [200] * 10 + [409] * 6
+    assert len(rows(db)) == 10
+    assert len(clients[0].get("/api/auth/push").json()["endpoints"]) == 10
+
+
+def test_the_same_new_device_from_many_tabs_is_stored_once(login, db, push_on):
+    clients = same_account(login, 8)
+    for _ in range(3):
+        answers = at_once(
+            [
+                lambda client=client: client.post("/api/auth/push", json=device())
+                for client in clients
+            ]
+        )
+        assert [answer.status_code for answer in answers] == [200] * 8
+        (kept,) = rows(db)
+        assert kept.wants_reset
+        db.delete(kept)
+        db.commit()
+
+
+def test_two_accounts_claiming_one_new_device_at_once_leave_one_owner(login, db, push_on):
+    first, second = login("member"), login("editor")
+    for _ in range(ROUNDS):
+        answers = at_once(
+            [
+                lambda: first.post("/api/auth/push", json=device(topic="market")),
+                lambda: second.post("/api/auth/push", json=device()),
+            ]
+        )
+        assert [answer.status_code for answer in answers] == [200, 200]
+        (kept,) = rows(db)
+        assert (kept.wants_reset, kept.wants_market) in ((True, False), (False, True))
+        states = [client.get("/api/auth/push").json() for client in (first, second)]
+        assert sum(len(s["endpoints"]) + len(s["marketEndpoints"]) for s in states) == 1
+        db.delete(kept)
+        db.commit()

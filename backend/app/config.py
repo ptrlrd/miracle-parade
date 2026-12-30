@@ -130,6 +130,11 @@ class Settings(BaseSettings):
     def cors_origin_list(self) -> list[str]:
         return [x.strip() for x in self.cors_origins.split(",") if x.strip()]
 
+    @field_validator("push_hosts", mode="before")
+    @classmethod
+    def _built_in_hosts_when_blank(cls, value: Any) -> Any:
+        return PUSH_HOSTS if isinstance(value, str) and not value.strip() else value
+
     @field_validator("hoyolab_enabled", mode="before")
     @classmethod
     def _read_switch(cls, value: Any) -> Any:
