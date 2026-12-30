@@ -1,5 +1,7 @@
-from collections.abc import Iterator
-from contextlib import contextmanager
+from collections.abc import Callable, Iterator
+from contextlib import ExitStack, contextmanager
+from functools import wraps
+from typing import Any
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
@@ -20,6 +22,18 @@ def ended(session: Session) -> Iterator[None]:
     except BaseException:
         session.rollback()
         raise
+
+
+def ending(call: Callable[..., Any]) -> Callable[..., Any]:
+    @wraps(call)
+    def handler(*args: Any, **values: Any) -> Any:
+        with ExitStack() as held:
+            for value in values.values():
+                if isinstance(value, Session):
+                    held.enter_context(ended(value))
+            return call(*args, **values)
+
+    return handler
 
 
 def get_session() -> Iterator[Session]:

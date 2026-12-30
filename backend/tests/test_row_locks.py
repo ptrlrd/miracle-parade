@@ -14,7 +14,9 @@ from app.config import get_settings
 from app.db import get_session
 from app.main import app
 from app.models import PushSubscription
+from app.services import auth as auth_service
 from app.services import push
+from tests.test_overlay import bearer, signed_in_overlay
 from tests.test_push import CHROME, device
 
 SERVER_THREADS = 40
@@ -31,10 +33,18 @@ def push_on(monkeypatch):
 
 
 @pytest.fixture
-def served(engine, login, monkeypatch):
-    member = login("member")
+def served(engine, anon, login, session_factory, monkeypatch):
+    monkeypatch.setattr(get_settings(), "write_rate_limit_per_minute", 10_000)
+    token, member = signed_in_overlay(anon, login)
+    with session_factory() as session:
+        _, key = auth_service.create_bot(session, "helper")
+        session.commit()
     cookies = "; ".join(f"{name}={value}" for name, value in member.client.cookies.items())
-    headers = {"Cookie": cookies, "X-CSRF-Token": member.csrf}
+    headers = {
+        "member": {"Cookie": cookies, "X-CSRF-Token": member.csrf},
+        "overlay": bearer(token),
+        "bot": {"Authorization": f"Bearer {key}"},
+    }
     sized = create_engine(engine.url, pool_size=20, max_overflow=20)
     monkeypatch.setattr(database, "SessionLocal", sessionmaker(bind=sized, expire_on_commit=False))
     app.dependency_overrides.pop(get_session)
@@ -72,6 +82,8 @@ def hammer(base, headers, path, bodies):
         gate.wait(timeout=30)
         with httpx.Client(timeout=ALL_DONE_WITHIN_SECONDS) as client:
             try:
+                if body is None:
+                    return client.get(f"{base}{path}", headers=headers).status_code
                 return client.post(f"{base}{path}", json=body, headers=headers).status_code
             except httpx.HTTPError as error:
                 return type(error).__name__
@@ -94,26 +106,34 @@ def hammer(base, headers, path, bodies):
 def test_removing_an_unknown_device_many_times_at_once_leaves_the_site_answering(served, push_on):
     base, headers = served
     (health, _), answers = hammer(
-        base, headers, "/api/auth/push/remove", [{"endpoint": f"{CHROME}-gone"}] * CALLERS
+        base, headers["member"], "/api/auth/push/remove", [{"endpoint": f"{CHROME}-gone"}] * CALLERS
     )
     assert health == 200
-    assert set(answers) <= {200, 429}
-    assert answers.count(200) > 0
+    assert set(answers) == {200}
 
 
 def test_refused_subscribes_at_the_device_limit_leave_the_site_answering(served, push_on, db):
     base, headers = served
     for number in range(10):
         answer = httpx.post(
-            f"{base}/api/auth/push", json=device(f"{CHROME}{number}"), headers=headers
+            f"{base}/api/auth/push", json=device(f"{CHROME}{number}"), headers=headers["member"]
         )
         assert answer.status_code == 200
     (health, _), answers = hammer(
         base,
-        headers,
+        headers["member"],
         "/api/auth/push",
         [device(f"{CHROME}-extra-{number}") for number in range(CALLERS)],
     )
     assert health == 200
     assert set(answers) == {409}
     assert db.query(PushSubscription).count() == 10
+
+
+def test_many_first_passport_reads_by_one_account_leave_the_site_answering(served):
+    base, headers = served
+    (health, _), answers = hammer(
+        base, headers["member"], "/api/editor/market/passport", [None] * CALLERS
+    )
+    assert health == 200
+    assert set(answers) == {200}
