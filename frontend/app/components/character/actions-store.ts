@@ -7,9 +7,15 @@ export type ActionsState =
   | { status: "idle" | "loading" | "missing" }
   | { status: "ready"; index: AnimIndex };
 
+export const RETRY_AFTER_FAILURE_MS = 2_000;
+export const LONGEST_RETRY_WAIT_MS = 60_000;
+export const RETRY_AFTER_NOT_THERE_MS = 5 * 60_000;
+
 const IDLE: ActionsState = { status: "idle" };
 
 let state: ActionsState = IDLE;
+let retryAt = 0;
+let failures = 0;
 const listeners = new Set<() => void>();
 
 function set(next: ActionsState): void {
@@ -17,14 +23,27 @@ function set(next: ActionsState): void {
   for (const listener of listeners) listener();
 }
 
+function missing(wait: number): void {
+  retryAt = Date.now() + wait;
+  set({ status: "missing" });
+}
+
+function failed(): void {
+  failures += 1;
+  missing(Math.min(LONGEST_RETRY_WAIT_MS, RETRY_AFTER_FAILURE_MS * 2 ** (failures - 1)));
+}
+
 async function load(): Promise<void> {
   set({ status: "loading" });
   try {
     const response = await fetch(`${CHARACTER_URL}/anim/index.json`);
+    if (response.status === 404 || response.status === 410) return missing(RETRY_AFTER_NOT_THERE_MS);
     const index = response.ok ? readAnimIndex(await response.json()) : null;
-    set(index ? { status: "ready", index } : { status: "missing" });
+    if (!index) return failed();
+    failures = 0;
+    set({ status: "ready", index });
   } catch {
-    set({ status: "missing" });
+    failed();
   }
 }
 
@@ -33,14 +52,23 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
+export function actionsState(): ActionsState {
+  return state;
+}
+
+export function askForActions(): void {
+  if (!MODELS_URL) {
+    if (state.status === "idle") set({ status: "missing" });
+    return;
+  }
+  const due = state.status === "missing" && Date.now() >= retryAt;
+  if (state.status === "idle" || due) void load();
+}
+
 export function useCharacterActions(wanted = true): ActionsState {
-  const current = useSyncExternalStore(
-    subscribe,
-    () => state,
-    () => IDLE,
-  );
+  const current = useSyncExternalStore(subscribe, actionsState, () => IDLE);
   useEffect(() => {
-    if (wanted && state.status === "idle") void (MODELS_URL ? load() : set({ status: "missing" }));
+    if (wanted) askForActions();
   }, [wanted]);
   return current;
 }
