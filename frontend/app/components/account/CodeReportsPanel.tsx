@@ -16,7 +16,8 @@ export function CodeReportsPanel() {
     codes: ReportedCode[] | null;
   } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
-  const [problem, setProblem] = useState(false);
+  const [asking, setAsking] = useState<string | null>(null);
+  const [problem, setProblem] = useState<"handleFailed" | "expireFailed" | null>(null);
 
   useEffect(() => {
     let current = true;
@@ -36,11 +37,11 @@ export function CodeReportsPanel() {
   const result = loaded?.attempt === attempt ? loaded : null;
   const codes = result?.codes;
 
-  async function handle(code: string) {
+  async function settle(code: string, send: (code: string) => Promise<unknown>, failure: "handleFailed" | "expireFailed") {
     setBusy(code);
-    setProblem(false);
+    setProblem(null);
     try {
-      await editorApi.clearCodeReports(code);
+      await send(code);
       setLoaded(
         (now) =>
           now && {
@@ -48,8 +49,9 @@ export function CodeReportsPanel() {
             codes: now.codes?.filter((row) => row.code !== code) ?? null,
           },
       );
+      setAsking(null);
     } catch {
-      setProblem(true);
+      setProblem(failure);
     } finally {
       setBusy(null);
     }
@@ -92,7 +94,7 @@ export function CodeReportsPanel() {
                   {t("last")}
                 </th>
                 <th scope="col" className="py-1.5 pl-3">
-                  <span className="sr-only">{t("handled")}</span>
+                  <span className="sr-only">{t("actions")}</span>
                 </th>
               </tr>
             </thead>
@@ -118,14 +120,37 @@ export function CodeReportsPanel() {
                     })}
                   </td>
                   <td className="py-1.5 pl-3 text-right">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      disabled={busy !== null}
-                      onClick={() => void handle(row.code)}
-                    >
-                      {t("handled")}
-                    </Button>
+                    <div className="flex flex-wrap items-center justify-end gap-2">
+                      {asking === row.code ? (
+                        <>
+                          <span className="font-bold">{t("expireConfirm", { code: row.code })}</span>
+                          <Button
+                            size="sm"
+                            disabled={busy !== null}
+                            onClick={() => void settle(row.code, editorApi.expireCode, "expireFailed")}
+                          >
+                            {t("expire")}
+                          </Button>
+                          <Button variant="quiet" size="sm" disabled={busy !== null} onClick={() => setAsking(null)}>
+                            {t("cancel")}
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            disabled={busy !== null}
+                            onClick={() => void settle(row.code, editorApi.clearCodeReports, "handleFailed")}
+                          >
+                            {t("handled")}
+                          </Button>
+                          <Button variant="secondary" size="sm" disabled={busy !== null} onClick={() => setAsking(row.code)}>
+                            {t("expire")}
+                          </Button>
+                        </>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -133,7 +158,7 @@ export function CodeReportsPanel() {
           </table>
         </div>
       )}
-      {problem && <p role="alert">{t("handleFailed")}</p>}
+      {problem && <p role="alert">{t(problem)}</p>}
     </div>
   );
 }

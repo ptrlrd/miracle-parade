@@ -4,6 +4,83 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Links that point to a section of another page now open at that section"
+        },
+        "href": "/guides/wandering-star-locations"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Snowspring Planet has its own page: a map of the stops and five Wandering Star puzzles with steps and pictures"
+        },
+        "href": "/guides/snowspring-planet"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "The Season of Snowfall guide now works out whether you will finish your Neighbor Keepsakes before the season ends"
+        },
+        "href": "/guides/season-of-snowfall"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Every tool now has its own place in the menu, from the House planner to the Discord bot, and an open menu is no longer covered by the bars on the page"
+        },
+        "href": "/tools"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Your character on the account page now breathes and moves gently instead of standing still"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Achievements are easier to scan: each one is a short row with its goal, steps and points, and all 113 titles are listed by how you earn them"
+        },
+        "href": "/achievements"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Item pages now open with what the item does and how to get it, skins say where they come from, and dyeable furniture says where to buy Color Cans"
+        },
+        "href": "/items/shovel"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Lists, item pages, islets, guides and the home page now show their content with JavaScript turned off"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Islet maps now show the first treasure chests, on Garden, Garlic Garden and Autumnbreeze Islet, and the Garlic Garden and Garden puzzles have clearer steps with pictures"
+        },
+        "href": "/islets/garlic-garden-islet"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Fixed the Neighbors' eyes in My Look and in shared link pictures: they now have their eye whites, highlights and pupils, as they do in the game"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
+          "eng": "Clearer wording on the Starsea, calendar, flower breeding and item finder pages, and quality names in the recipe finder now match the game in every language"
+        },
+        "href": "/starsea"
+      },
+      {
         "date": "2026-12-28",
         "title": {
           "eng": "My Look, the Market, the Discord bot page, the islet chest checklist and the home page tools are now in all 15 languages"

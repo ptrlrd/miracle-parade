@@ -60,7 +60,7 @@ export default function Modal({
         if (e.target === e.currentTarget) onClose();
       }}
       className={cn(
-        "on-sheet fixed inset-0 z-50 m-0 size-full max-h-none max-w-none p-0 text-ink open:flex",
+        "on-sheet fixed inset-0 z-full m-0 size-full max-h-none max-w-none p-0 text-ink open:flex",
         scrim,
         className,
       )}

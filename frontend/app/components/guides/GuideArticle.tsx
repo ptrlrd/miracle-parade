@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { RedeemCodeTable } from "@/app/components/guides/RedeemCodeTable";
+import { SeasonPace } from "@/app/components/guides/SeasonPace";
 import { guideAppendix } from "@/app/components/guides/GuideTables";
 import { WrittenArticle, writtenMetadata } from "@/app/components/guides/WrittenArticle";
 import { getGuide, type Guide } from "@/lib/api";
@@ -9,7 +10,11 @@ import { getDataTable } from "@/lib/data-tables";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { SeasonDaysLeft } from "@/app/components/server/SeasonDaysLeft";
+import { PageMessages } from "@/app/components/shell/PageMessages";
+import { DAILY_TABLE } from "@/lib/daily-footprints";
+import { dailyAmount, readSeasonTracks, SEASON_PACE_ANCHOR, SEASON_PACE_TABLE } from "@/lib/season-pace";
 import { seasonEndNow, seasonName } from "@/lib/season-now";
+import { placeSeason } from "@/lib/place-guides";
 import { SEASON_GUIDE } from "@/lib/site";
 import { VIGNETTES_TABLE } from "@/lib/vignettes";
 import { entityPath } from "@/lib/entity-links";
@@ -53,6 +58,16 @@ async function datedHeading(name: Parameters<typeof localize>[0]): Promise<strin
   });
 }
 
+async function seasonPaceFacts(locale: Locale) {
+  const [season, tasks] = await Promise.all([
+    getDataTable(SEASON_PACE_TABLE).catch(() => null),
+    getDataTable(DAILY_TABLE).catch(() => null),
+  ]);
+  const tracks = readSeasonTracks(season, locale);
+  const daily = dailyAmount(tasks);
+  return tracks && daily !== null ? { ...tracks, daily } : null;
+}
+
 export async function GuideArticle({ slug }: { slug: string }) {
   const guide = await datedGuide(slug);
   if (!guide) notFound();
@@ -61,13 +76,18 @@ export async function GuideArticle({ slug }: { slug: string }) {
   const dated = guide.slug === REDEEM_GUIDE_SLUG;
   const codes = dated ? readRedeemTable(await getDataTable(REDEEM_TABLE)) : [];
   const locale = (await getLocale()) as Locale;
-  const ending = guide.slug === SEASON_GUIDE ? await seasonEndNow(guide.slug) : null;
+  const place = placeSeason(guide.slug);
+  const isSeasonGuide = guide.slug === SEASON_GUIDE;
+  const season = isSeasonGuide ? guide.slug : place?.season;
+  const ending = season ? await seasonEndNow(season) : null;
+  const pace = isSeasonGuide && ending && !ending.over ? await seasonPaceFacts(locale) : null;
   const tone = guideTone(category);
   const appendix = await guideAppendix(guide.slug, locale, tone, localize(guide.notes, locale));
   return (
     <WrittenArticle
       tone={tone}
       trimBody={codes.length > 0 ? withoutCodeList : undefined}
+      foldQuestions={!place}
       page={guide}
       appendix={appendix}
       href={entityPath(guide)}
@@ -75,11 +95,38 @@ export async function GuideArticle({ slug }: { slug: string }) {
       tag={category && t(`guides.category.${category}`)}
       words={{ noBody: t("guides.noBody"), footer: t("guides.footer"), edit: t("guides.edit") }}
       heading={dated ? await datedHeading(guide.name) : undefined}
+      afterOpening={
+        pace && ending ? (
+          <PageMessages names={["seasonPace"]}>
+            <SeasonPace
+              tracks={pace.tracks}
+              passLabel={pace.passLabel}
+              daily={pace.daily}
+              ending={ending}
+              className="mt-6"
+            />
+          </PageMessages>
+        ) : undefined
+      }
       lead={
         codes.length > 0 ? (
           <RedeemCodeTable codes={codes} today={await today()} locale={locale} tone={tone} />
         ) : ending ? (
-          <SeasonDaysLeft season={seasonName(guide.name, locale)} ending={ending} className="font-bold" />
+          <>
+            <SeasonDaysLeft
+              season={place ? t(place.name) : seasonName(guide.name, locale)}
+              ending={ending}
+              overNote={place ? t("place.seasonOver") : undefined}
+              className="font-bold"
+            />
+            {pace && (
+              <p className="mt-1">
+                <a href={`#${SEASON_PACE_ANCHOR}`} className="link inline-flex min-h-11 items-center font-extrabold">
+                  {t("seasonPace.title")}
+                </a>
+              </p>
+            )}
+          </>
         ) : guide.slug === VIGNETTES_TABLE ? (
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small sm:text-base">
             <Link href="/vignettes" className="link font-extrabold">

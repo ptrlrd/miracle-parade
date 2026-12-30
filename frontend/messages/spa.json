@@ -15,7 +15,7 @@
     "birthdays": "Cumpleaños",
     "noBirthdays": "Sin cumpleaños",
     "seasons": "Temporadas",
-    "seasonsLead": "Las fechas de cada temporada, según el calendario del propio juego.",
+    "seasonsLead": "Las fechas de cada temporada.",
     "season": "Temporada",
     "from": "Desde",
     "to": "Hasta",
@@ -328,7 +328,12 @@
       "reports": "Avisos",
       "last": "Último aviso",
       "handled": "Marcar como resuelto",
-      "handleFailed": "No se pudo marcar. Inténtalo de nuevo."
+      "handleFailed": "No se pudo marcar. Inténtalo de nuevo.",
+      "actions": "Acciones",
+      "expire": "Marcar como caducado",
+      "expireConfirm": "¿Mostrar {code} como caducado a todo el mundo?",
+      "cancel": "Cancelar",
+      "expireFailed": "No se pudo marcar como caducado. Inténtalo de nuevo."
     },
     "overlay": {
       "title": "Sesiones del overlay",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "En esta página",
     "dyeCost": "Costo del tinte",
+    "dyeHow": "Cómo teñirlo",
+    "dyeSteps": "Abre la mesa de bricolaje, elige \"Tintar\" y luego una zona y un color.",
     "seasonOfSnowfall": "Temporada Nevada",
     "skins": "Aspectos",
     "skinOf": "Aspecto de",
@@ -1416,7 +1423,7 @@
       "houseCraft": "Fabrícalo en la mesa de bricolaje",
       "houseHandedOver": "Los objetos se entregan al vecino y se consumen.",
       "houseSeeAll": "Ver los {count} que sirven",
-      "houseConflict": "El texto y los datos del juego no coinciden aquí; mostramos lo que comprueba la misión.",
+      "houseConflict": "El texto de la misión dice otra cosa aquí; mostramos lo que comprueba la misión.",
       "inGame": "En el juego",
       "seasonEndTitle": "Cuando termina la temporada",
       "seasonEnds": "La temporada termina el {date}. Después ya no podrás reclamar sus Recuerdos.",
@@ -2375,7 +2382,7 @@
       },
       "limit": {
         "q": "¿Hay un límite de 10 flores nuevas al día?",
-        "a": "El texto del juego no indica ninguno. Los jugadores cuentan que solo unas 10 flores de un planeta pueden cruzarse cada día, pero las fuentes no coinciden y nadie lo ha confirmado. Toma el 10 como un dato aportado por jugadores."
+        "a": "El juego no indica ninguno. Los jugadores cuentan que solo unas 10 flores de un planeta pueden cruzarse cada día, pero las fuentes no coinciden y nadie lo ha confirmado. Toma el 10 como un dato aportado por jugadores."
       },
       "pairs": {
         "q": "¿Cuántas parejas debería plantar?",
@@ -2512,7 +2519,7 @@
     "title": "Viaje por el Mar de Estrellas",
     "pageTitle": "Viaje por el Mar de Estrellas: todos los islastros, qué vive allí y a quién llevar",
     "lead": "Los 36 islastros de las tres zonas del Mar de Estrellas: qué tipo de lugar es cada uno, cuándo aparece, sus probabilidades de nivel, las criaturas y especialidades que destaca y qué vecinos conviene llevar.",
-    "note": "Las criaturas y especialidades destacadas son las que el juego muestra en la vista previa de cada islastro; también pueden aparecer otras criaturas comunes. Un islastro aparece en uno de varios niveles de calidad, y las probabilidades de nivel son las de cada uno, leídas de los datos del juego. Los acompañantes sugeridos se eligen según la habilidad de recolección de cada vecino y el tipo de islastro.",
+    "note": "Las criaturas y especialidades destacadas son las que el juego muestra en la vista previa de cada islastro; también pueden aparecer otras criaturas comunes. Un islastro aparece en uno de varios niveles de calidad, y las probabilidades de nivel son las de cada uno. Los acompañantes sugeridos se eligen según la habilidad de recolección de cada vecino y el tipo de islastro.",
     "empty": "La lista de islastros todavía no se ha importado.",
     "zones": "Zonas del Mar de Estrellas",
     "filter": "Busca un islastro, una criatura o un objeto",
@@ -3147,8 +3154,8 @@
     "noMatch": "Ningún objeto coincide con «{query}». Revisa la ortografía o prueba con un nombre más corto.",
     "sources": "De dónde sale",
     "uses": "Para qué sirve",
-    "noSources": "Los datos no indican ningún origen para este objeto.",
-    "noUses": "Los datos no indican ningún uso para este objeto.",
+    "noSources": "Todavía no sabemos dónde conseguir este objeto.",
+    "noUses": "Todavía no conocemos ningún uso para este objeto.",
     "sourceCount": "{count, plural, one {# origen} other {# orígenes}}",
     "useCount": "{count, plural, one {# uso} other {# usos}}",
     "openPage": "Abrir la página de {name}",
@@ -3156,7 +3163,7 @@
     "showMore": "Mostrar {count} más",
     "materials": "Materiales",
     "find": "Buscar {name}",
-    "note": "Se arma con las fichas y las páginas de referencia de este sitio. Cuando el juego no dice nada de un objeto, no se muestra nada, así que una lista vacía no significa que el objeto no tenga origen ni uso.",
+    "note": "Abarca las fichas y las páginas de referencia de este sitio. Una lista vacía no significa que el objeto no tenga origen ni uso.",
     "types": {
       "shop": "A la venta en",
       "craft": "Se fabrica con",
@@ -3181,7 +3188,7 @@
   },
   "bondQuests": {
     "title": "Misiones de afinidad y peticiones",
-    "intro": "Cada nivel de afinidad se abre tras una tarea de historia de la Misión de afinidad, y estas son las cosas que {name} te pide que traigas o hagas por el camino. Los datos no dicen qué petición corresponde a cada nivel.",
+    "intro": "Cada nivel de afinidad se abre tras una tarea de historia de la Misión de afinidad, y estas son las cosas que {name} te pide que traigas o hagas por el camino. No se sabe qué petición corresponde a cada nivel.",
     "homes": "Los muebles para sus peticiones de Decohogar aparecen más abajo.",
     "sharedMeal": "Cuando {name} viva en tu planeta, puedes <link>compartir una comida</link> en tu casa y conseguir +1 de afinidad y un regalo."
   },
@@ -4063,7 +4070,7 @@
       "count": "{count, plural, one {# anuncio} other {# anuncios}}",
       "read": "Leído del mercado oficial {age}.",
       "credit": "De nuestro socio <link>Glenn's Goods</link>",
-      "stale": "Estos datos son de {age}. Faltan los anuncios más nuevos.",
+      "stale": "Esto es de {age}. Faltan los anuncios más nuevos.",
       "unnamed": "Objeto desconocido",
       "noCode": "Sin código estelar",
       "noCodeHint": "Los visitantes no pueden encontrar tu planeta desde un anuncio sin código estelar. Marca la casilla que lo muestra al publicar.",
@@ -4293,7 +4300,7 @@
     "anyChef": "Cualquier Nivel culinario",
     "chefLevel": "Nivel culinario {level}",
     "chefNote": "Los platos sin Nivel culinario registrado se quedan en la lista.",
-    "gradeNote": "Un objeto cuenta para cada grupo al que pertenece, así que una Manzana que tengas llena un espacio de Fruta. Los espacios Raro y Estelar solo aceptan objetos listados con esa calidad; un objeto de calidad desconocida nunca los llena.",
+    "gradeNote": "Un objeto cuenta para cada grupo al que pertenece, así que una Manzana que tengas llena un espacio de Fruta. Los espacios Raro y Excepcional solo aceptan objetos listados con esa calidad; un objeto de calidad desconocida nunca los llena.",
     "chefFrom": "Desde el Nivel culinario {level}",
     "strength": "Energía {amount}",
     "sells": "Se vende por {amount} {currency}",
@@ -4375,7 +4382,7 @@
     },
     "added": "Se añadió {name}",
     "gradeRare": "Raro",
-    "gradeStellar": "Estelar",
+    "gradeStellar": "Excepcional",
     "needsGrade": "Hace falta: {name} ({grade}). Tu {held} no es {grade}.",
     "gradeHigher": "Tu {held} ({grade}) llena el espacio {slot}. Un ingrediente de más calidad puede cambiar el plato que cocinas."
   },
@@ -5679,12 +5686,17 @@
     "pageTitle": "Logros: cada meta, nivel y recompensa de puntos",
     "lead": "Cada logro de Petit Planet por grupo, con la meta, cuánto necesitas para cada nivel y los puntos que paga, además de cada título y cómo se consigue.",
     "sections": "Grupos",
-    "tiers": "Niveles",
+    "tiers": "Niveles:",
     "tierLine": "Nivel {tier}: {count} por {points} puntos",
+    "pointsTotal": "{points} puntos",
     "unavailable": "La lista de logros no está disponible ahora. Inténtalo de nuevo en un momento.",
     "titlesTitle": "Títulos",
     "titlesLead": "Títulos de jugador y cómo dice el juego que se consigue cada uno. Algunos títulos también son recompensas de otras páginas, como el árbol Luca.",
-    "titlesSummary": "Mostrar los {count} títulos",
+    "titleGroups": {
+      "skills": "Habilidades y planeta",
+      "loomix": "De Loomix Co.",
+      "more": "Más títulos"
+    },
     "totalPoints": "Puntos totales"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "Ficha alegre",
       "sentinel": "Poste guardián del bosque legendario"
     }
+  },
+  "place": {
+    "seasonOver": "Este lugar llegó con la temporada, así que quizá no puedas visitarlo ahora."
+  },
+  "seasonPace": {
+    "title": "¿Terminarás a tiempo?",
+    "stages": "Etapa alcanzada",
+    "stageOf": "{name}, etapa alcanzada",
+    "stageLess": "Una etapa menos para {name}",
+    "stageMore": "Una etapa más para {name}",
+    "have": "Archibúes que tienes",
+    "haveLess": "Un archibú menos",
+    "haveMore": "Un archibú más",
+    "perDay": "Archibúes al día",
+    "perDayLess": "Uno menos al día",
+    "perDayMore": "Uno más al día",
+    "empty": "Indica las etapas que has alcanzado para ver si terminarás.",
+    "finish": "Lo conseguirás, y te sobrarán unos {spare}.",
+    "finishJust": "Lo conseguirás por los pelos.",
+    "short": "Te faltarán unos {short}.",
+    "detail": "Necesitas {need} más y puedes ganar unos {earn} en {days, plural, one {# día de juego} other {# días de juego}}, contando hoy.",
+    "detailLater": "Necesitas {need} más y puedes ganar unos {earn} en {days, plural, one {# día de juego} other {# días de juego}}, a partir de mañana.",
+    "detailNoDays": "Necesitas {need} más y no quedan días de juego para ganarlos.",
+    "enough": "Ya tienes todos los archibúes que necesitas.",
+    "still": "Aún puedes terminar {names}.",
+    "stillSome": "Aún puedes terminar {count} de las {total} rutas que te quedan.",
+    "namesLanguage": "es",
+    "pick": "Elige los Recuerdos que más quieras.",
+    "done": "Has terminado todas las rutas. ¡Genial!",
+    "doneFree": "Has terminado todas las rutas gratuitas. ¡Genial!",
+    "note": "Esto solo cuenta las Huellas diarias: {daily} al día, o {withPass} con {pass}. Los archibúes que el Pase de viaje maravilloso da al momento son aparte, así que súmalos a \"{have}\".",
+    "startOver": "Empezar de nuevo"
   }
 }

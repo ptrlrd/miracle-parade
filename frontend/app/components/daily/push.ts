@@ -46,10 +46,10 @@ export async function pushStatus(): Promise<PushStatus> {
 
 export async function enablePush(locale: string, resetHour: number): Promise<PushStatus> {
   if (!supported()) return "unsupported";
-  const state = await editorApi.pushState();
-  if (!state.available) return "unavailable";
   const permission = await Notification.requestPermission();
   if (permission !== "granted") return permission === "denied" ? "blocked" : "off";
+  const state = await editorApi.pushState();
+  if (!state.available) return "unavailable";
   const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
   await navigator.serviceWorker.ready;
   const subscription =
@@ -64,6 +64,7 @@ export async function enablePush(locale: string, resetHour: number): Promise<Pus
     auth: encoded(subscription.getKey("auth")),
     locale,
     resetHour,
+    topic: "reset",
   });
   return "on";
 }
@@ -71,8 +72,8 @@ export async function enablePush(locale: string, resetHour: number): Promise<Pus
 export async function disablePush(): Promise<PushStatus> {
   const subscription = await current();
   if (subscription) {
-    await editorApi.pushUnsubscribe(subscription.endpoint);
-    await subscription.unsubscribe();
+    const { subscribed } = await editorApi.pushUnsubscribe(subscription.endpoint, "reset");
+    if (!subscribed) await subscription.unsubscribe();
   }
   return "off";
 }

@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from "react";
+import { useDressRoster } from "@/app/components/character/dress-roster-context";
+import type { DressCharacter } from "@/lib/dress-characters";
 import {
   NEIGHBOR_PORTRAIT_KEY,
   parseStoredPortrait,
@@ -9,17 +11,23 @@ import {
 
 const EVENT = "mp-passport-neighbor-change";
 
-let cache: { raw: string | null; value: StoredPortrait | null } = { raw: null, value: null };
+type Offered = readonly DressCharacter[];
 
-export function readStoredPortrait(): StoredPortrait | null {
+let cache: { raw: string | null; offered: Offered | null; value: StoredPortrait | null } = {
+  raw: null,
+  offered: null,
+  value: null,
+};
+
+export function readStoredPortrait(offered: Offered): StoredPortrait | null {
   let raw: string | null;
   try {
     raw = window.localStorage.getItem(NEIGHBOR_PORTRAIT_KEY);
   } catch {
     return cache.value;
   }
-  if (raw === cache.raw) return cache.value;
-  cache = { raw, value: parseStoredPortrait(raw) };
+  if (raw === cache.raw && offered === cache.offered) return cache.value;
+  cache = { raw, offered, value: parseStoredPortrait(raw, offered) };
   return cache.value;
 }
 
@@ -38,8 +46,8 @@ export function keepPortrait(portrait: NeighborPortrait): boolean {
   return write({ ...portrait, on: true });
 }
 
-export function switchPortrait(on: boolean): boolean {
-  const stored = readStoredPortrait();
+export function switchPortrait(on: boolean, offered: Offered): boolean {
+  const stored = readStoredPortrait(offered);
   return stored ? write({ ...stored, on }) : false;
 }
 
@@ -78,5 +86,10 @@ export function usePortraitUsed(): string | null {
 }
 
 export function useStoredPortrait(): StoredPortrait | null {
-  return useSyncExternalStore(subscribe, readStoredPortrait, () => null);
+  const offered = useDressRoster();
+  return useSyncExternalStore(
+    subscribe,
+    () => readStoredPortrait(offered),
+    () => null,
+  );
 }

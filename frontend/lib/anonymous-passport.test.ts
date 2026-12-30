@@ -14,6 +14,7 @@ import {
   withoutPictureless,
 } from "@/lib/anonymous-passport";
 import type { AnonymousPassportState } from "@/lib/editor-api";
+import { DRESS_CHARACTERS } from "@/lib/dress-roster";
 import { readRecipe } from "@/lib/passport-recipe";
 import type { UidPreview } from "@/lib/uid-import";
 
@@ -47,7 +48,7 @@ const PREVIEW: UidPreview = {
 
 describe("the default portrait recipe", () => {
   it("is a valid recipe with no pose and the first frame", () => {
-    expect(readRecipe(DEFAULT_PORTRAIT_RECIPE)).toEqual(DEFAULT_PORTRAIT_RECIPE);
+    expect(readRecipe(DEFAULT_PORTRAIT_RECIPE, DRESS_CHARACTERS)).toEqual(DEFAULT_PORTRAIT_RECIPE);
     expect(DEFAULT_PORTRAIT_RECIPE.pose).toBeNull();
     expect(DEFAULT_PORTRAIT_RECIPE.at).toBe(0);
   });

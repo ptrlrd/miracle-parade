@@ -140,6 +140,8 @@ class PushSubscription(Base):
     auth: Mapped[str] = mapped_column(Text)
     locale: Mapped[str] = mapped_column(Text, default="eng", server_default=text("'eng'"))
     reset_hour: Mapped[int] = mapped_column(Integer, default=11, server_default=text("11"))
+    wants_reset: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"))
+    wants_market: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

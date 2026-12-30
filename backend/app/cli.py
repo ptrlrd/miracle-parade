@@ -128,6 +128,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     commands.add_parser("reset-push", help="wait for the daily reset, then notify subscribers")
     commands.add_parser("send-reset-push", help="notify subscribers of the daily reset now")
+    refused = commands.add_parser(
+        "refused-push",
+        help="count the stored devices whose push address is not a browser push service; "
+        "nothing is ever sent to them",
+    )
+    refused.add_argument("--delete", action="store_true", help="also delete them")
     dev = commands.add_parser(
         "dev-session",
         help="development only: sign a local test account in without Discord",
@@ -246,6 +252,8 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(report))
             if report["failed"]:
                 return 1
+        elif args.command == "refused-push":
+            print(json.dumps(push.refused_report(session, args.delete), indent=2))
         elif args.command in ("reset-push", "send-reset-push"):
             hour = None
             if args.command == "reset-push":

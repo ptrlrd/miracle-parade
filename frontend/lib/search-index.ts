@@ -1,6 +1,6 @@
 import type { SearchGroup, SearchResult } from "@/lib/api";
 import { COMMUNITY_ROOT, communityPageHref } from "@/lib/community";
-import { inspoCardPath } from "@/lib/inspo";
+import { inspoCardPath, type HasFurniture } from "@/lib/inspo";
 import type { EntityKind } from "@/types/game-data";
 
 export interface IndexEntry {
@@ -218,14 +218,14 @@ function typoPoints(item: PreparedEntry, q: string, limit: number): number {
   return hit ? TYPO : 0;
 }
 
-function entryHref(entry: IndexEntry): string {
+function entryHref(entry: IndexEntry, hasFurniture: HasFurniture): string {
   if ((entry.kind as string) === "page") {
     return entry.sectionSlug ? communityPageHref(entry.sectionSlug, entry.slug) : COMMUNITY_ROOT;
   }
-  return (entry.kind === "recipe" && inspoCardPath(entry.slug)) || `/${SECTION[entry.kind]}/${encodeURIComponent(entry.slug)}`;
+  return (entry.kind === "recipe" && inspoCardPath(entry.slug, hasFurniture)) || `/${SECTION[entry.kind]}/${encodeURIComponent(entry.slug)}`;
 }
 
-function toResult(entry: IndexEntry, matchedBy?: "id" | "catalog"): SearchResult {
+function toResult(entry: IndexEntry, hasFurniture: HasFurniture, matchedBy?: "id" | "catalog"): SearchResult {
   return {
     ref: { kind: entry.kind, id: entry.id },
     id: entry.id,
@@ -233,7 +233,7 @@ function toResult(entry: IndexEntry, matchedBy?: "id" | "catalog"): SearchResult
     slug: entry.slug,
     name: entry.name,
     description: entry.description ?? "",
-    href: entryHref(entry),
+    href: entryHref(entry, hasFurniture),
     catalogNo: entry.catalogNo,
     ...(matchedBy ? { matchedBy } : {}),
     art: {
@@ -276,6 +276,8 @@ export function searchIndex(index: PreparedEntry[], query: string, perGroup: num
       .filter((hit) => hit.points > 0);
     scored = [...close, ...scored];
   }
+  const hasFurniture: HasFurniture = (slug) =>
+    index.some(({ entry }) => entry.kind === "furniture" && entry.slug === slug);
   const byKind = new Map<EntityKind, { item: PreparedEntry; points: number; by?: "id" | "catalog" }[]>();
   for (const hit of scored) {
     const list = byKind.get(hit.item.entry.kind) ?? [];
@@ -287,7 +289,7 @@ export function searchIndex(index: PreparedEntry[], query: string, perGroup: num
       const top = hits
         .sort((a, b) => b.points - a.points || a.item.entry.catalogNo - b.item.entry.catalogNo)
         .slice(0, perGroup);
-      return { kind, best: top[0].points, results: top.map((hit) => toResult(hit.item.entry, hit.by)) };
+      return { kind, best: top[0].points, results: top.map((hit) => toResult(hit.item.entry, hasFurniture, hit.by)) };
     })
     .sort((a, b) => b.best - a.best)
     .map(({ kind, results }) => ({ kind, results }));

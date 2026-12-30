@@ -15,7 +15,7 @@
     "birthdays": "Sinh nhật",
     "noBirthdays": "Không có sinh nhật",
     "seasons": "Các mùa",
-    "seasonsLead": "Ngày bắt đầu và kết thúc của từng mùa, theo lịch của chính trò chơi.",
+    "seasonsLead": "Ngày bắt đầu và kết thúc của từng mùa.",
     "season": "Mùa",
     "from": "Từ",
     "to": "Đến",
@@ -328,7 +328,12 @@
       "reports": "Số báo cáo",
       "last": "Báo cáo gần nhất",
       "handled": "Đánh dấu đã xử lý",
-      "handleFailed": "Không đánh dấu được. Hãy thử lại."
+      "handleFailed": "Không đánh dấu được. Hãy thử lại.",
+      "actions": "Thao tác",
+      "expire": "Đánh dấu hết hạn",
+      "expireConfirm": "Hiển thị {code} là đã hết hạn cho mọi người?",
+      "cancel": "Hủy",
+      "expireFailed": "Không đánh dấu hết hạn được. Hãy thử lại."
     },
     "overlay": {
       "title": "Lớp phủ đã đăng nhập",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "Trên trang này",
     "dyeCost": "Chi phí nhuộm",
+    "dyeHow": "Cách nhuộm",
+    "dyeSteps": "Mở Bàn Thủ Công, chọn \"Nhuộm\", rồi chọn một vùng và một màu.",
     "seasonOfSnowfall": "Mùa Tuyết Phủ",
     "skins": "Skin",
     "skinOf": "Skin của",
@@ -1416,7 +1423,7 @@
       "houseCraft": "Chế tạo tại Bàn Thủ Công",
       "houseHandedOver": "Vật phẩm được trao cho hàng xóm và bị tiêu hao.",
       "houseSeeAll": "Xem tất cả {count} món phù hợp",
-      "houseConflict": "Văn bản và dữ liệu của game không khớp ở đây; chúng tôi liệt kê những gì nhiệm vụ kiểm tra.",
+      "houseConflict": "Mô tả nhiệm vụ ở đây ghi khác; chúng tôi liệt kê những gì nhiệm vụ kiểm tra.",
       "inGame": "Trong trò chơi",
       "seasonEndTitle": "Khi mùa kết thúc",
       "seasonEnds": "Mùa này kết thúc vào {date}. Sau đó bạn không nhận được Quà Kỷ Niệm của mùa này nữa.",
@@ -2375,7 +2382,7 @@
       },
       "limit": {
         "q": "Có giới hạn 10 hoa mới mỗi ngày không?",
-        "a": "Văn bản trong game không nêu giới hạn nào. Người chơi cho biết mỗi ngày chỉ khoảng 10 bông hoa trên một hành tinh có thể lai, nhưng các nguồn không thống nhất và chưa ai xác nhận. Hãy coi con số 10 là thông tin do người chơi báo lại."
+        "a": "Game không nêu giới hạn nào. Người chơi cho biết mỗi ngày chỉ khoảng 10 bông hoa trên một hành tinh có thể lai, nhưng các nguồn không thống nhất và chưa ai xác nhận. Hãy coi con số 10 là thông tin do người chơi báo lại."
       },
       "pairs": {
         "q": "Nên trồng bao nhiêu cặp?",
@@ -2512,7 +2519,7 @@
     "title": "Du Hành Biển Sao",
     "pageTitle": "Du Hành Biển Sao: mọi Đảo Sao, những gì sống ở đó và nên dẫn ai theo",
     "lead": "Toàn bộ 36 Đảo Sao trên ba vùng Biển Sao: mỗi đảo thuộc loại nào, xuất hiện khi nào, tỷ lệ từng bậc, các sinh vật và đặc sản nổi bật, và nên dẫn theo hàng xóm nào.",
-    "note": "Sinh vật và đặc sản nổi bật là những thứ trò chơi cho xem trước trên mỗi Đảo Sao; các sinh vật thường gặp khác cũng có thể xuất hiện. Mỗi Đảo Sao xuất hiện ở một trong nhiều bậc chất lượng, và tỷ lệ từng bậc là xác suất của mỗi bậc, đọc từ dữ liệu trò chơi. Gợi ý bạn đồng hành ghép kỹ năng thu thập của từng hàng xóm với loại Đảo Sao.",
+    "note": "Sinh vật và đặc sản nổi bật là những thứ trò chơi cho xem trước trên mỗi Đảo Sao; các sinh vật thường gặp khác cũng có thể xuất hiện. Mỗi Đảo Sao xuất hiện ở một trong nhiều bậc chất lượng, và tỷ lệ từng bậc là xác suất của mỗi bậc. Gợi ý bạn đồng hành ghép kỹ năng thu thập của từng hàng xóm với loại Đảo Sao.",
     "empty": "Danh sách Đảo Sao chưa được nhập.",
     "zones": "Các vùng Biển Sao",
     "filter": "Tìm Đảo Sao, sinh vật hoặc vật phẩm",
@@ -3147,8 +3154,8 @@
     "noMatch": "Không có vật phẩm nào khớp với \"{query}\". Hãy kiểm tra chính tả hoặc thử tên ngắn hơn.",
     "sources": "Đến từ đâu",
     "uses": "Dùng để làm gì",
-    "noSources": "Dữ liệu không ghi nguồn nào cho vật phẩm này.",
-    "noUses": "Dữ liệu không ghi công dụng nào cho vật phẩm này.",
+    "noSources": "Chúng tôi chưa biết lấy vật phẩm này ở đâu.",
+    "noUses": "Chúng tôi chưa biết công dụng của vật phẩm này.",
     "sourceCount": "{count, plural, other {# nguồn}}",
     "useCount": "{count, plural, other {# công dụng}}",
     "openPage": "Mở trang của {name}",
@@ -3156,7 +3163,7 @@
     "showMore": "Xem thêm {count}",
     "materials": "Nguyên liệu",
     "find": "Tìm {name}",
-    "note": "Được tổng hợp từ các mục và trang tham chiếu trên trang này. Khi dữ liệu không nói gì về một vật phẩm, không có gì được hiển thị, nên danh sách trống không có nghĩa là vật phẩm đó không có nguồn hay công dụng.",
+    "note": "Bao gồm các mục và trang tham chiếu trên trang này. Danh sách trống không có nghĩa là vật phẩm đó không có nguồn hay công dụng.",
     "types": {
       "shop": "Bán tại",
       "craft": "Chế tạo từ",
@@ -3181,7 +3188,7 @@
   },
   "bondQuests": {
     "title": "Nhiệm Vụ Độ Thân Thiết và yêu cầu",
-    "intro": "Mỗi cấp Độ Thiện Cảm mở ra sau một nhiệm vụ câu chuyện Nhiệm Vụ Độ Thân Thiết, và đây là những thứ {name} nhờ bạn mang tới hoặc làm dọc đường. Dữ liệu không cho biết yêu cầu nào thuộc cấp nào.",
+    "intro": "Mỗi cấp Độ Thiện Cảm mở ra sau một nhiệm vụ câu chuyện Nhiệm Vụ Độ Thân Thiết, và đây là những thứ {name} nhờ bạn mang tới hoặc làm dọc đường. Chưa rõ yêu cầu nào thuộc cấp nào.",
     "homes": "Nội thất cho các yêu cầu Trang Trí Homi của họ được liệt kê ở phía dưới.",
     "sharedMeal": "Khi {name} đã sống trên hành tinh của bạn, bạn có thể <link>tụ họp ăn uống</link> tại nhà để nhận +1 Độ Thân Thiết và một món quà."
   },
@@ -4063,7 +4070,7 @@
       "count": "{count, plural, other {# bài đăng}}",
       "read": "Đọc từ chợ chính thức {age}.",
       "credit": "Từ đối tác <link>Glenn's Goods</link> của chúng tôi",
-      "stale": "Dữ liệu này được đọc {age}. Chưa có các bài đăng mới hơn.",
+      "stale": "Đây là nội dung từ {age}. Chưa có các bài đăng mới hơn.",
       "unnamed": "Vật phẩm không rõ",
       "noCode": "Không có Mã Trời Sao",
       "noCodeHint": "Nếu bài đăng không có Mã Trời Sao, khách sẽ không tìm được hành tinh của bạn. Khi đăng, hãy đánh dấu ô hiển thị mã.",
@@ -4293,7 +4300,7 @@
     "anyChef": "Mọi Cấp Đầu Bếp",
     "chefLevel": "Cấp Đầu Bếp {level}",
     "chefNote": "Món chưa ghi nhận Cấp Đầu Bếp vẫn ở lại trong danh sách.",
-    "gradeNote": "Một vật phẩm được tính cho mọi nhóm mà nó thuộc về, nên Táo bạn có sẽ lấp ô Trái cây. Ô Hiếm và Stellar chỉ nhận vật phẩm được ghi chất lượng đó; vật phẩm chưa rõ chất lượng sẽ không lấp được.",
+    "gradeNote": "Một vật phẩm được tính cho mọi nhóm mà nó thuộc về, nên Táo bạn có sẽ lấp ô Trái cây. Ô Hiếm và Đặc Biệt chỉ nhận vật phẩm được ghi chất lượng đó; vật phẩm chưa rõ chất lượng sẽ không lấp được.",
     "chefFrom": "Từ Cấp Đầu Bếp {level}",
     "strength": "Sức Mạnh {amount}",
     "sells": "Bán được {amount} {currency}",
@@ -4375,7 +4382,7 @@
     },
     "added": "Đã thêm {name}",
     "gradeRare": "Hiếm",
-    "gradeStellar": "Stellar",
+    "gradeStellar": "Đặc Biệt",
     "needsGrade": "Cần: {name} ({grade}). {held} của bạn không phải {grade}.",
     "gradeHigher": "{held} ({grade}) của bạn lấp ô {slot}. Nguyên liệu chất lượng cao hơn có thể đổi món bạn nấu."
   },
@@ -5679,12 +5686,17 @@
     "pageTitle": "Thành tựu: mọi mục tiêu, bậc và phần thưởng điểm",
     "lead": "Mọi thành tựu trong Petit Planet theo nhóm, cùng mục tiêu, số lượng cần cho mỗi bậc và số điểm trả thưởng, cùng mọi danh hiệu và cách nhận từng danh hiệu.",
     "sections": "Nhóm",
-    "tiers": "Bậc",
+    "tiers": "Bậc:",
     "tierLine": "Bậc {tier}: {count} cho {points} điểm",
+    "pointsTotal": "{points} điểm",
     "unavailable": "Danh sách thành tựu hiện chưa có. Thử lại sau ít phút.",
     "titlesTitle": "Danh hiệu",
     "titlesLead": "Danh hiệu người chơi và cách game ghi nhận từng danh hiệu được nhận. Một số danh hiệu cũng là phần thưởng ở các trang khác, như Cây Luca.",
-    "titlesSummary": "Hiện tất cả {count} danh hiệu",
+    "titleGroups": {
+      "skills": "Kỹ năng và hành tinh",
+      "loomix": "Từ Loomix Co.",
+      "more": "Danh hiệu khác"
+    },
     "totalPoints": "Tổng điểm"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "Quân Cờ Vui Nhộn",
       "sentinel": "Cọc Gác Rừng Truyền Thuyết"
     }
+  },
+  "place": {
+    "seasonOver": "Địa điểm này xuất hiện cùng mùa, nên có thể bây giờ bạn không ghé thăm được."
+  },
+  "seasonPace": {
+    "title": "Bạn có kịp hoàn thành không?",
+    "stages": "Giai đoạn đã đạt",
+    "stageOf": "{name}, giai đoạn đã đạt",
+    "stageLess": "Giảm một giai đoạn cho {name}",
+    "stageMore": "Tăng một giai đoạn cho {name}",
+    "have": "Archiboo bạn đang có",
+    "haveLess": "Giảm một Archiboo",
+    "haveMore": "Tăng một Archiboo",
+    "perDay": "Archiboo mỗi ngày",
+    "perDayLess": "Giảm một mỗi ngày",
+    "perDayMore": "Tăng một mỗi ngày",
+    "empty": "Đặt các giai đoạn bạn đã đạt để xem bạn có kịp hoàn thành không.",
+    "finish": "Bạn sẽ kịp, và còn dư khoảng {spare}.",
+    "finishJust": "Bạn sẽ vừa kịp.",
+    "short": "Bạn sẽ thiếu khoảng {short}.",
+    "detail": "Bạn cần thêm {need} và có thể kiếm khoảng {earn} trong {days, plural, one {# ngày trong trò chơi} other {# ngày trong trò chơi}}, tính cả hôm nay.",
+    "detailLater": "Bạn cần thêm {need} và có thể kiếm khoảng {earn} trong {days, plural, one {# ngày trong trò chơi} other {# ngày trong trò chơi}}, bắt đầu từ ngày mai.",
+    "detailNoDays": "Bạn cần thêm {need} và không còn ngày nào trong trò chơi để kiếm chúng.",
+    "enough": "Bạn đã có đủ số Archiboo cần thiết.",
+    "still": "Bạn vẫn có thể hoàn thành {names}.",
+    "stillSome": "Bạn vẫn có thể hoàn thành {count} trong {total} lộ trình còn lại.",
+    "namesLanguage": "vi",
+    "pick": "Hãy chọn những Quà kỷ niệm bạn muốn nhất.",
+    "done": "Bạn đã hoàn thành mọi lộ trình. Tuyệt lắm!",
+    "doneFree": "Bạn đã hoàn thành mọi lộ trình miễn phí. Tuyệt lắm!",
+    "note": "Phần này chỉ tính Dấu Chân Hàng Ngày: {daily} mỗi ngày, hoặc {withPass} khi có {pass}. Số Archiboo mà Thẻ Du Hành Kỳ Ngộ tặng ngay là phần thêm, nên hãy cộng chúng vào \"{have}\".",
+    "startOver": "Bắt đầu lại"
   }
 }

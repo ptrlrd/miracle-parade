@@ -11,11 +11,13 @@ export default function ProfileLook({
   body,
   name,
   onUnavailable,
+  onRecovered,
 }: {
   wearing: string[];
   body: unknown;
   name: string;
   onUnavailable: () => void;
+  onRecovered?: () => void;
 }) {
   const t = useTranslations("profile");
   const source = useCharacterManifest();
@@ -31,8 +33,10 @@ export default function ProfileLook({
       look={look}
       label={t("characterLabel", { name })}
       dressedOnly
+      coveredOnly
       autoRotate={false}
       onUnavailable={onUnavailable}
+      onRecovered={onRecovered}
       className="h-full"
     />
   );

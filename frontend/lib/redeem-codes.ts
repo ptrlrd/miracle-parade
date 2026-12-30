@@ -90,6 +90,16 @@ export function usableCodes(codes: readonly RedeemCode[], now: number): RedeemCo
     .sort((a, b) => order.indexOf(codeStatus(a, now)) - order.indexOf(codeStatus(b, now)));
 }
 
+export function startOfDay(today: string): number {
+  return Date.parse(`${today}T00:00:00Z`);
+}
+
+export function homeCodes(table: DataTable | null | undefined, today: string): string[] {
+  return usableCodes(readRedeemTable(table), startOfDay(today))
+    .sort((a, b) => (b.firstSeen ?? "").localeCompare(a.firstSeen ?? ""))
+    .map((code) => code.code);
+}
+
 export function lastChecked(codes: readonly RedeemCode[]): string | null {
   return codes.reduce<string | null>(
     (latest, code) => (code.checked && (!latest || code.checked > latest) ? code.checked : latest),

@@ -14,7 +14,7 @@ export function WornMark({ pending = false }: { pending?: boolean }) {
     <span
       aria-hidden
       data-mark={pending ? "pending" : "worn"}
-      className="absolute top-1.5 left-1.5 z-10 grid size-6 place-items-center rounded-ctl border border-line bg-action text-action-ink"
+      className="absolute top-1.5 left-1.5 z-lift grid size-6 place-items-center rounded-ctl border border-line bg-action text-action-ink"
     >
       <Icon className={cn("size-3.5", pending && "animate-spin")} strokeWidth={3.5} />
     </span>
@@ -29,7 +29,7 @@ export function DetailsButton({ label, onClick }: { label: string; onClick: () =
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="absolute top-0 right-0 z-10 grid size-11 cursor-pointer place-items-center rounded-ctl text-ink before:absolute before:inset-1.5 before:rounded-ctl before:border-2 before:border-line before:bg-chip before:transition-colors before:duration-150 hover:before:border-line-strong"
+      className="absolute top-0 right-0 z-lift grid size-11 cursor-pointer place-items-center rounded-ctl text-ink before:absolute before:inset-1.5 before:rounded-ctl before:border-2 before:border-line before:bg-chip before:transition-colors before:duration-150 hover:before:border-line-strong"
     >
       <Info aria-hidden className="relative size-[1.125rem]" strokeWidth={2.5} />
     </button>

@@ -1,4 +1,7 @@
-export default function Loading() {
+import type { ReactNode } from "react";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
+
+function Loading() {
   return (
     <div aria-hidden className="min-h-svh motion-safe:animate-pulse">
       <div className="band-night">
@@ -12,4 +15,8 @@ export default function Loading() {
       </div>
     </div>
   );
+}
+
+export default function Template({ children }: { children: ReactNode }) {
+  return <ContentBoundary fallback={<Loading />}>{children}</ContentBoundary>;
 }

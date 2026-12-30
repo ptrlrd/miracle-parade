@@ -15,7 +15,7 @@
     "birthdays": "Anniversaires",
     "noBirthdays": "Aucun anniversaire",
     "seasons": "Saisons",
-    "seasonsLead": "Les dates de chaque saison, d'après le calendrier du jeu.",
+    "seasonsLead": "Les dates de chaque saison.",
     "season": "Saison",
     "from": "Du",
     "to": "Au",
@@ -411,7 +411,12 @@
       "reports": "Signalements",
       "last": "Dernier signalement",
       "handled": "Marquer comme traité",
-      "handleFailed": "Impossible de marquer comme traité. Réessaie."
+      "handleFailed": "Impossible de marquer comme traité. Réessaie.",
+      "actions": "Actions",
+      "expire": "Marquer comme expiré",
+      "expireConfirm": "Afficher {code} comme expiré pour tout le monde ?",
+      "cancel": "Annuler",
+      "expireFailed": "Impossible de marquer comme expiré. Réessaie."
     },
     "overlay": {
       "title": "Connexions de l'overlay",
@@ -1478,6 +1483,8 @@
     },
     "onThisPage": "Sur cette page",
     "dyeCost": "Coût de la teinture",
+    "dyeHow": "Comment le teindre",
+    "dyeSteps": "Ouvre l'établi, choisis « Teinture », puis une zone et une couleur.",
     "seasonOfSnowfall": "Saison des neiges",
     "skins": "Skins",
     "skinOf": "Skin de",
@@ -1499,7 +1506,7 @@
       "houseCraft": "À fabriquer à l'établi",
       "houseHandedOver": "Les objets sont remis au voisin et consommés.",
       "houseSeeAll": "Voir les {count} qui conviennent",
-      "houseConflict": "Le texte du jeu et les données se contredisent ici ; nous indiquons ce que la quête vérifie.",
+      "houseConflict": "L'énoncé de la quête dit autre chose ici ; nous indiquons ce que la quête vérifie.",
       "inGame": "Dans le jeu",
       "seasonEndTitle": "À la fin de la saison",
       "seasonEnds": "La saison se termine le {date}. Ensuite, tu ne pourras plus récupérer ses Souvenirs.",
@@ -2458,7 +2465,7 @@
       },
       "limit": {
         "q": "Y a-t-il une limite de 10 nouvelles fleurs par jour ?",
-        "a": "Le texte du jeu n'en mentionne aucune. Des joueurs rapportent que seules une dizaine de fleurs par planète peuvent se croiser chaque jour, mais les sources ne sont pas d'accord et personne ne l'a confirmé. Considère ce chiffre de 10 comme un témoignage de joueurs."
+        "a": "Le jeu n'en mentionne aucune. Des joueurs rapportent que seules une dizaine de fleurs par planète peuvent se croiser chaque jour, mais les sources ne sont pas d'accord et personne ne l'a confirmé. Considère ce chiffre de 10 comme un témoignage de joueurs."
       },
       "pairs": {
         "q": "Combien de paires faut-il planter ?",
@@ -2595,7 +2602,7 @@
     "title": "Voyage stellaire",
     "pageTitle": "Voyage stellaire : chaque îlot, ce qui y vit et qui emmener",
     "lead": "Les 36 îlots des trois zones de la Mer stellaire : le type de chaque lieu, quand il apparaît, ses chances de rang, les créatures et spécialités qu'il met en avant, et les voisins qu'il vaut mieux emmener.",
-    "note": "Les créatures et spécialités en vedette sont celles que le jeu présente en aperçu sur chaque îlot ; d'autres créatures courantes peuvent aussi apparaître. Un îlot apparaît à l'un de plusieurs rangs de qualité, et les chances de rang indiquent la probabilité de chacun, d'après les données du jeu. Les compagnons conseillés associent l'aptitude de collecte de chaque voisin au type de l'îlot.",
+    "note": "Les créatures et spécialités en vedette sont celles que le jeu présente en aperçu sur chaque îlot ; d'autres créatures courantes peuvent aussi apparaître. Un îlot apparaît à l'un de plusieurs rangs de qualité, et les chances de rang indiquent la probabilité de chacun. Les compagnons conseillés associent l'aptitude de collecte de chaque voisin au type de l'îlot.",
     "empty": "La liste des îlots n'a pas encore été importée.",
     "zones": "Zones de la Mer stellaire",
     "filter": "Trouver un îlot, une créature ou un objet",
@@ -3230,8 +3237,8 @@
     "noMatch": "Aucun objet ne correspond à « {query} ». Vérifie l'orthographe ou essaie un nom plus court.",
     "sources": "D'où il vient",
     "uses": "À quoi il sert",
-    "noSources": "Les données n'indiquent aucune provenance pour cet objet.",
-    "noUses": "Les données n'indiquent aucune utilisation pour cet objet.",
+    "noSources": "Nous ne savons pas encore où obtenir cet objet.",
+    "noUses": "Nous ne connaissons pas encore d'utilisation pour cet objet.",
     "sourceCount": "{count, plural, one {# provenance} other {# provenances}}",
     "useCount": "{count, plural, one {# utilisation} other {# utilisations}}",
     "openPage": "Ouvrir la page de {name}",
@@ -3239,7 +3246,7 @@
     "showMore": "Afficher {count} de plus",
     "materials": "Matériaux",
     "find": "Rechercher {name}",
-    "note": "Établi à partir des fiches et des pages de référence de ce site. Quand les données ne disent rien d'un objet, rien n'est affiché : une liste vide ne veut donc pas dire que l'objet n'a ni provenance ni utilisation.",
+    "note": "Couvre les fiches et les pages de référence de ce site. Une liste vide ne veut pas dire que l'objet n'a ni provenance ni utilisation.",
     "types": {
       "shop": "En vente chez",
       "craft": "Fabriqué avec",
@@ -4146,7 +4153,7 @@
       "count": "{count, plural, one {# annonce} other {# annonces}}",
       "read": "Lu sur le marché officiel {age}.",
       "credit": "Fourni par notre partenaire <link>Glenn's Goods</link>",
-      "stale": "Données lues {age}. Les annonces plus récentes manquent.",
+      "stale": "Dernière lecture : {age}. Les annonces plus récentes manquent.",
       "unnamed": "Objet inconnu",
       "noCode": "Pas de code stellaire",
       "noCodeHint": "Sans code stellaire dans l'annonce, les visiteurs ne trouvent pas ta planète. Coche la case qui l'affiche au moment de publier.",
@@ -4376,7 +4383,7 @@
     "anyChef": "Tout Niveau en cuisine",
     "chefLevel": "Niveau en cuisine {level}",
     "chefNote": "Les plats sans Niveau en cuisine enregistré restent dans la liste.",
-    "gradeNote": "Un objet compte pour chaque groupe auquel il appartient : une pomme en main remplit donc un emplacement Fruit. Les emplacements Rare et Stellaire n’acceptent que les objets listés avec cette qualité ; un objet de qualité inconnue n’en remplit jamais.",
+    "gradeNote": "Un objet compte pour chaque groupe auquel il appartient : une pomme en main remplit donc un emplacement Fruit. Les emplacements Rare et Spécial n’acceptent que les objets listés avec cette qualité ; un objet de qualité inconnue n’en remplit jamais.",
     "chefFrom": "À partir du Niveau en cuisine {level}",
     "strength": "Force {amount}",
     "sells": "Se vend {amount} {currency}",
@@ -4458,7 +4465,7 @@
     },
     "added": "{name} ajouté",
     "gradeRare": "Rare",
-    "gradeStellar": "Stellaire",
+    "gradeStellar": "Spécial",
     "needsGrade": "Il faut : {name} ({grade}). Ton {held} n'est pas {grade}.",
     "gradeHigher": "Ton {held} ({grade}) remplit l'emplacement {slot}. Un ingrédient de meilleure qualité peut changer le plat que tu cuisines."
   },
@@ -5762,12 +5769,17 @@
     "pageTitle": "Succès : chaque objectif, palier et récompense en points",
     "lead": "Chaque succès de P'tite Planète par groupe, avec l'objectif, ce qu'il faut pour chaque palier et les points qu'il rapporte, ainsi que chaque titre et la façon de l'obtenir.",
     "sections": "Groupes",
-    "tiers": "Paliers",
+    "tiers": "Paliers :",
     "tierLine": "Palier {tier} : {count} pour {points} points",
+    "pointsTotal": "{points} points",
     "unavailable": "La liste des succès n'est pas disponible pour le moment. Réessaie dans un instant.",
     "titlesTitle": "Titres",
     "titlesLead": "Les titres des joueurs et la façon dont le jeu indique l'obtention de chacun. Certains titres sont aussi des récompenses sur d'autres pages, comme l'Arbre de Luca.",
-    "titlesSummary": "Afficher les {count} titres",
+    "titleGroups": {
+      "skills": "Compétences et planète",
+      "loomix": "De Loomix Cie",
+      "more": "Autres titres"
+    },
     "totalPoints": "Total des points"
   },
   "starsea": {
@@ -5860,5 +5872,37 @@
       "game-piece": "Pièce de jeu",
       "sentinel": "Pilier gardien forêt légendaire"
     }
+  },
+  "place": {
+    "seasonOver": "Ce lieu est arrivé avec la saison, tu ne peux peut-être plus le visiter maintenant."
+  },
+  "seasonPace": {
+    "title": "Vas-tu finir à temps ?",
+    "stages": "Étape atteinte",
+    "stageOf": "{name}, étape atteinte",
+    "stageLess": "Une étape de moins pour {name}",
+    "stageMore": "Une étape de plus pour {name}",
+    "have": "Archibous que tu as",
+    "haveLess": "Un Archibou de moins",
+    "haveMore": "Un Archibou de plus",
+    "perDay": "Archibous par jour",
+    "perDayLess": "Un de moins par jour",
+    "perDayMore": "Un de plus par jour",
+    "empty": "Indique les étapes que tu as atteintes pour voir si tu finiras.",
+    "finish": "Tu vas y arriver, avec environ {spare} en trop.",
+    "finishJust": "Tu vas y arriver de justesse.",
+    "short": "Il t'en manquera environ {short}.",
+    "detail": "Il t'en faut encore {need} et tu peux en gagner environ {earn} en {days, plural, one {# jour de jeu} other {# jours de jeu}}, en comptant aujourd'hui.",
+    "detailLater": "Il t'en faut encore {need} et tu peux en gagner environ {earn} en {days, plural, one {# jour de jeu} other {# jours de jeu}}, à partir de demain.",
+    "detailNoDays": "Il t'en faut encore {need} et il ne reste aucun jour de jeu pour les gagner.",
+    "enough": "Tu as déjà tous les Archibous qu'il te faut.",
+    "still": "Tu peux encore finir {names}.",
+    "stillSome": "Tu peux encore finir {count} des {total} parcours qu'il te reste.",
+    "namesLanguage": "fr",
+    "pick": "Choisis les Souvenirs que tu veux le plus.",
+    "done": "Tu as fini tous les parcours. Bravo !",
+    "doneFree": "Tu as fini tous les parcours gratuits. Bravo !",
+    "note": "Seules les Empreintes quotidiennes sont comptées : {daily} par jour, ou {withPass} avec {pass}. Les Archibous que le Pass de voyage merveilleux donne tout de suite sont en plus, alors ajoute-les à « {have} ».",
+    "startOver": "Recommencer"
   }
 }

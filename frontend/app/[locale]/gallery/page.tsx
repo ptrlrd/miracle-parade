@@ -3,6 +3,7 @@ import { getLocale } from "next-intl/server";
 import { BrowsePage, browseMetadata } from "@/app/components/browse/BrowsePage";
 import { GalleryJumpBar, GalleryRules } from "@/app/components/gallery/GalleryRules";
 import { MyPlanetNote } from "@/app/components/planet/MyPlanetNote";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import type { Locale } from "@/i18n/locales";
 import { listEntities } from "@/lib/api";
 import { localize } from "@/lib/localize";
@@ -23,9 +24,9 @@ export default async function GalleryPage() {
       <BrowsePage
         segment="gallery"
         jump={
-          <Suspense fallback={<div aria-hidden className="h-[45px] border-b border-line" />}>
+          <ContentBoundary fallback={<div aria-hidden className="h-[45px] border-b border-line" />}>
             <GalleryJumpBar />
-          </Suspense>
+          </ContentBoundary>
         }
         showcase={
           <Suspense fallback={<div aria-hidden className="h-[52px]" />}>
@@ -33,9 +34,9 @@ export default async function GalleryPage() {
           </Suspense>
         }
       />
-      <Suspense fallback={null}>
+      <ContentBoundary fallback={null}>
         <GalleryRules />
-      </Suspense>
+      </ContentBoundary>
     </>
   );
 }

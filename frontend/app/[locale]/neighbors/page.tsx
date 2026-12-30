@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import { BrowsePage, browseMetadata } from "@/app/components/browse/BrowsePage";
 import { BrowseShell } from "@/app/components/browse/BrowseShell";
 import { GiftPlanNote } from "@/app/components/gift-plan/GiftPlanNote";
@@ -34,8 +34,8 @@ async function Neighbors({ searchParams }: Props) {
 
 export default function NeighborsPage({ searchParams }: Props) {
   return (
-    <Suspense fallback={<BrowseShell segment="neighbors" />}>
+    <ContentBoundary fallback={<BrowseShell segment="neighbors" />}>
       <Neighbors searchParams={searchParams} />
-    </Suspense>
+    </ContentBoundary>
   );
 }

@@ -1,5 +1,5 @@
 import { clothingNumber, decodeStudioParams, LOOK_PARAM, packLook, unpackLook } from "@/lib/character";
-import { DRESS_CHARACTERS, DRESS_PARAM, dressCharacterBySlug } from "@/lib/dress-characters";
+import { DRESS_PARAM, findDressCharacter, type DressCharacter } from "@/lib/dress-characters";
 import type { EntityRef } from "@/types/game-data";
 
 export const STUDIO_CARDS_PATH = "/api/editor/studio-cards";
@@ -29,37 +29,44 @@ export function searchFrom(values: SearchValues): string {
 
 const CHARACTER_CODE = /^n([0-9]{1,6})\.(.+)$/;
 
-export function cardCodeFor(look: string, who: string | null | undefined): string {
-  const character = dressCharacterBySlug(who);
+export function cardCodeFor(
+  look: string,
+  who: string | null | undefined,
+  offered: readonly DressCharacter[],
+): string {
+  const character = findDressCharacter(who, offered);
   return character ? `n${character.id}.${look}` : look;
 }
 
-export function splitCardCode(code: string): { look: string; characterId: number | null } {
+export function splitCardCode(
+  code: string,
+  offered: readonly DressCharacter[],
+): { look: string; characterId: number | null } {
   const found = CHARACTER_CODE.exec(code);
   const id = found ? Number(found[1]) : null;
-  return found && DRESS_CHARACTERS.some((character) => character.id === id)
+  return found && offered.some((character) => character.id === id)
     ? { look: found[2], characterId: id }
     : { look: code, characterId: null };
 }
 
-export function cardCodeFromSearch(search: string): string | null {
+export function cardCodeFromSearch(search: string, offered: readonly DressCharacter[]): string | null {
   const params = new URLSearchParams(search);
   const who = params.get(DRESS_PARAM);
   if (params.has(LOOK_PARAM)) {
     const code = params.get(LOOK_PARAM);
-    return code && unpackLook(code) ? cardCodeFor(code, who) : null;
+    return code && unpackLook(code) ? cardCodeFor(code, who, offered) : null;
   }
   const look = decodeStudioParams(search);
   if (!look.present) return null;
   const packed = packLook(look);
-  return packed ? cardCodeFor(packed, who) : null;
+  return packed ? cardCodeFor(packed, who, offered) : null;
 }
 
-export function cardCodeFromUrl(url: string): string | null {
+export function cardCodeFromUrl(url: string, offered: readonly DressCharacter[]): string | null {
   try {
     const params = new URL(url).searchParams;
     const code = params.get(LOOK_PARAM);
-    return code && unpackLook(code) ? cardCodeFor(code, params.get(DRESS_PARAM)) : null;
+    return code && unpackLook(code) ? cardCodeFor(code, params.get(DRESS_PARAM), offered) : null;
   } catch {
     return null;
   }
@@ -95,7 +102,7 @@ export function matchingSetName<Name>(
   return null;
 }
 
-const offered = new Set<string>();
+const sent = new Set<string>();
 let unavailable = false;
 
 async function fitCard(blob: Blob): Promise<Blob | null> {
@@ -111,10 +118,14 @@ async function fitCard(blob: Blob): Promise<Blob | null> {
   return smaller && smaller.type === "image/webp" && smaller.size <= MAX_CARD_BYTES ? smaller : null;
 }
 
-export async function offerShareCard(url: string, card: Blob): Promise<void> {
-  const code = cardCodeFromUrl(url);
-  if (!code || unavailable || offered.has(code)) return;
-  offered.add(code);
+export async function offerShareCard(
+  url: string,
+  card: Blob,
+  offered: readonly DressCharacter[],
+): Promise<void> {
+  const code = cardCodeFromUrl(url, offered);
+  if (!code || unavailable || sent.has(code)) return;
+  sent.add(code);
   try {
     const body = await fitCard(card);
     if (!body) return;

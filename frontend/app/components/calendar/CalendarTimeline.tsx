@@ -157,7 +157,7 @@ function Lane({
   return (
     <li className="flex items-center gap-2 py-0.5">
       <span
-        className="sticky left-0 z-20 -ml-3 w-27 flex-none self-stretch truncate bg-raise py-1 pl-3 text-fine leading-6 font-bold sm:static sm:ml-0 sm:w-50 sm:bg-transparent sm:pl-0"
+        className="sticky left-0 z-edge -ml-3 w-27 flex-none self-stretch truncate bg-raise py-1 pl-3 text-fine leading-6 font-bold sm:static sm:ml-0 sm:w-50 sm:bg-transparent sm:pl-0"
         title={label}
       >
         {label}
@@ -253,7 +253,7 @@ export function CalendarTimeline({
           <div className="flex h-6">
             <span
               aria-hidden
-              className="sticky left-0 z-20 -ml-3 w-29 flex-none bg-raise sm:static sm:ml-0 sm:w-52 sm:bg-transparent"
+              className="sticky left-0 z-edge -ml-3 w-29 flex-none bg-raise sm:static sm:ml-0 sm:w-52 sm:bg-transparent"
             />
             <div className="relative flex-1 text-fine text-muted">
               {ticks.map((tick) => (
@@ -290,7 +290,7 @@ export function CalendarTimeline({
               ))}
               <span
                 ref={todayMark}
-                className="absolute inset-y-0 z-10 border-l-2 border-action-press"
+                className="absolute inset-y-0 z-lift border-l-2 border-action-press"
                 style={{ left: `${todayAt}%` }}
               >
                 <span className="absolute -top-6 -translate-x-1/2 rounded-ctl bg-action px-2 text-fine font-extrabold text-action-ink">

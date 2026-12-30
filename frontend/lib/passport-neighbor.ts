@@ -1,5 +1,5 @@
 import { isPoseId, readLook, type Look } from "@/lib/character";
-import { dressCharacterBySlug, neighborEntityId } from "@/lib/dress-characters";
+import { findDressCharacter, neighborEntityId, type DressCharacter } from "@/lib/dress-characters";
 import { LIMITS, readView, within, type PhotoView } from "@/lib/photo-view";
 
 export const NEIGHBOR_PORTRAIT_KEY = "mp-passport-neighbor";
@@ -27,8 +27,8 @@ export function readNeighborLook(raw: unknown): Look | null {
   return isObject(raw) && isObject(raw.pieces) && Object.keys(raw.pieces).length === 0 ? { pieces: {} } : null;
 }
 
-export function readNeighborPortrait(raw: unknown): NeighborPortrait | null {
-  if (!isObject(raw) || typeof raw.who !== "string" || !dressCharacterBySlug(raw.who)) return null;
+export function readNeighborPortrait(raw: unknown, offered: readonly DressCharacter[]): NeighborPortrait | null {
+  if (!isObject(raw) || typeof raw.who !== "string" || !findDressCharacter(raw.who, offered)) return null;
   const look = readNeighborLook(raw.look);
   if (!look) return null;
   return {
@@ -40,7 +40,7 @@ export function readNeighborPortrait(raw: unknown): NeighborPortrait | null {
   };
 }
 
-export function parseStoredPortrait(raw: string | null): StoredPortrait | null {
+export function parseStoredPortrait(raw: string | null, offered: readonly DressCharacter[]): StoredPortrait | null {
   if (!raw) return null;
   let data: unknown;
   try {
@@ -49,7 +49,7 @@ export function parseStoredPortrait(raw: string | null): StoredPortrait | null {
     return null;
   }
   if (!isObject(data) || data.v !== NEIGHBOR_PORTRAIT_VERSION) return null;
-  const portrait = readNeighborPortrait(data);
+  const portrait = readNeighborPortrait(data, offered);
   return portrait ? { ...portrait, on: data.on !== false } : null;
 }
 
@@ -65,8 +65,8 @@ export function serializeStoredPortrait(portrait: StoredPortrait): string {
   });
 }
 
-export function portraitRef(who: string): string | null {
-  const character = dressCharacterBySlug(who);
+export function portraitRef(who: string, offered: readonly DressCharacter[]): string | null {
+  const character = findDressCharacter(who, offered);
   return character ? neighborEntityId(character) : null;
 }
 

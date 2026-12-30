@@ -77,7 +77,7 @@ export function CookListBar({ data, siteKeys, failed, onRetry, onNeed }: CookLis
       <section
         aria-label={t("barLabel")}
         hidden={!visible}
-        className="on-sheet fixed inset-x-4 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+0.5rem)] z-30 mx-auto flex min-h-[3.25rem] max-w-[40rem] items-center justify-between gap-x-2 rounded-[1.25rem] border-[3px] border-sheet-border bg-sheet px-3.5 py-1 text-small font-extrabold text-ink shadow-[0_4px_0_var(--edge)] lg:bottom-[max(1rem,env(safe-area-inset-bottom))]"
+        className="on-sheet fixed inset-x-4 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+0.5rem)] z-dock mx-auto flex min-h-[3.25rem] max-w-[40rem] items-center justify-between gap-x-2 rounded-[1.25rem] border-[3px] border-sheet-border bg-sheet px-3.5 py-1 text-small font-extrabold text-ink shadow-[0_4px_0_var(--edge)] lg:bottom-[max(1rem,env(safe-area-inset-bottom))]"
       >
         <p role="status" className="min-w-0 flex-1 leading-tight tabular-nums">
           {undo ? <UndoLine undo={undo} /> : t("picked", { count })}

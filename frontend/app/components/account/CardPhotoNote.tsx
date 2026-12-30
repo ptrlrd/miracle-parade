@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useDressRoster } from "@/app/components/character/dress-roster-context";
 import { UpdateCardPhoto } from "@/app/components/tools/UpdateCardPhoto";
 import { editorApi } from "@/lib/editor-api";
 import { readRecipe, type PhotoRecipe } from "@/lib/passport-recipe";
@@ -13,6 +14,7 @@ export type PhotoState = {
 };
 
 export function usePhotoState(): [PhotoState, (retake: boolean) => void] {
+  const offered = useDressRoster();
   const [state, setState] = useState<PhotoState>({ hasPhoto: null, recipe: null, retake: false });
 
   useEffect(() => {
@@ -21,7 +23,7 @@ export function usePhotoState(): [PhotoState, (retake: boolean) => void] {
       .passportState()
       .then((passport) => {
         if (!current) return;
-        const recipe = passport.photo ? readRecipe(passport.recipe) : null;
+        const recipe = passport.photo ? readRecipe(passport.recipe, offered) : null;
         setState({
           hasPhoto: Boolean(passport.photo),
           recipe,
@@ -32,7 +34,7 @@ export function usePhotoState(): [PhotoState, (retake: boolean) => void] {
     return () => {
       current = false;
     };
-  }, []);
+  }, [offered]);
 
   return [state, (retake) => setState((now) => ({ ...now, retake }))];
 }

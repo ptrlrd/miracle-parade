@@ -230,7 +230,7 @@ export function SaveButton({ blueprintId, className }: { blueprintId: string; cl
       {open && (
         <div
           id={`${uid}-menu`}
-          className="absolute top-full left-0 z-20 mt-1.5 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-2 rounded-ctl border border-line-strong bg-paper p-2.5 shadow-bar"
+          className="absolute top-full left-0 z-drop mt-1.5 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-2 rounded-ctl border border-line-strong bg-paper p-2.5 shadow-bar"
         >
           {others.length === 0 && <p className="text-fine text-muted">{t("noCollections")}</p>}
           {others.length > 0 && (

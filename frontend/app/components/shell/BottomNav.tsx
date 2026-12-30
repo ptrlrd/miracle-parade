@@ -15,7 +15,7 @@ function Tabs({ pathname }: { pathname: string | null }) {
   const t = useTranslations("nav");
   const s = useShellStrings();
   return (
-    <nav aria-label={s.sections} className="fixed inset-x-0 bottom-0 z-30 max-w-dvw lg:hidden">
+    <nav aria-label={s.sections} className="fixed inset-x-0 bottom-0 z-dock max-w-dvw lg:hidden">
       <div className="on-bar border-t border-night-line bg-bar px-1.5 pb-[env(safe-area-inset-bottom)]">
         <ul className="grid grid-cols-5">
           {DATABASE_NAV.filter((item) => item.key !== "clothing" && item.key !== "npcs" && !UNCOLLECTED_SEGMENTS.includes(item.key)).map((item) => {

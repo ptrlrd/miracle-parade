@@ -25,8 +25,20 @@ describe("folding Inspo Card recipes into the item page", () => {
     expect(entityHref({ kind: "recipe", slug: "fruity-popcorn" })).toBe("/recipes/fruity-popcorn");
   });
 
+  it("keeps a card on its own page while the furniture has none", () => {
+    const card = { kind: "recipe" as const, slug: "inspo-card-diy-bench" };
+    expect(entityHref(card, () => false)).toBe("/recipes/inspo-card-diy-bench");
+    expect(entityHref(card, (slug) => slug === "diy-bench")).toBe("/furniture/diy-bench#craft");
+    const alone = prepareIndex([
+      { id: "recipe.1", kind: "recipe", slug: card.slug, name: "Inspo Card: DIY Bench", catalogNo: 1 },
+      { id: "clothing.1", kind: "clothing", slug: "diy-bench", name: "Bench Hat", catalogNo: 1 },
+    ]);
+    expect(searchIndex(alone, "inspo", 5)[0].results[0].href).toBe("/recipes/inspo-card-diy-bench");
+  });
+
   it("links search results for a card to the item section", () => {
     const index = prepareIndex([
+      { id: "furniture.1", kind: "furniture", slug: "diy-bench", name: "Workbench", catalogNo: 1 },
       { id: "recipe.1", kind: "recipe", slug: "inspo-card-diy-bench", name: "Inspo Card: DIY Bench", catalogNo: 1 },
     ]);
     const [group] = searchIndex(index, "diy bench", 5);

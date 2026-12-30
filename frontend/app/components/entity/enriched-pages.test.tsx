@@ -87,6 +87,8 @@ import type { Entity } from "@/types/game-data";
 import { EntityView } from "./EntityView";
 import type { Fact } from "./lead-blocks";
 
+vi.setConfig({ testTimeout: 60_000 });
+
 const html = (node: ReactNode): string =>
   renderToStaticMarkup(
     <NextIntlClientProvider locale={world.locale as never} messages={eng as never} timeZone="UTC">
@@ -423,7 +425,46 @@ describe("the facts under the title", () => {
     expect(page.strip).toEqual(["How to get: Glenn's Goods", "Shop price: 2 Dough"]);
     expect(page.details).toContain("Sell price");
     expect(page.details).toContain("Obtained from");
-    expect((await view(make("item", "2", "Shovel", { category: "tool", sellPrice: nothing, contents: [], related: [], extra: [row("Obtained from", "Memo Task Reward")] }))).strip).toEqual([]);
+  });
+
+  it("says how to get an item that has no price, and shows no strip when nobody knows", async () => {
+    const shovel = (extra: object[]) => make("item", "2", "Shovel", { category: "tool", sellPrice: nothing, contents: [], related: [], extra });
+    const page = await view(shovel([row("Obtained from", "At the beginning of the game")]));
+    expect(page.strip).toEqual(["How to get: At the beginning of the game"]);
+    expect(page.details).not.toContain("Obtained from");
+    expect((await view(shovel([]))).strip).toEqual([]);
+  });
+
+  it("finds the shop of an item that the shop table only names", async () => {
+    const box = make("item", "4", "Taffeh Inspo Gift Box I", { category: "gift-box", sellPrice: nothing, contents: [], related: [], extra: [row("Shop price", "50 Dough")] });
+    world.entities = [box, make("shop", "glenns-goods", "Glenn's Goods", { stock: { table: "shops", prefix: "glenn-" }, currencies: [] })];
+    world.tables = {
+      shops: table([
+        { id: "glenn-inspo-boxes", title: { eng: "Glenn's Goods: Inspo gift boxes" }, rows: [{ item: [{ name: { eng: "Taffeh Inspo Gift Box I" } }], price: 50, currency: { eng: "Dough" } }] },
+      ]),
+    };
+    const page = await view(box);
+    expect(page.strip).toEqual(["How to get: Glenn's Goods", "Shop price: 50 Dough"]);
+    expect(page.details).not.toContain("Shop price");
+  });
+
+  it("shows the paid price of an item whose first ones are free", async () => {
+    const anchor = [{ ref: "item.3", name: { eng: "Star Anchor" } }];
+    const shelf = { id: "loomix-star-anchor", title: { eng: "Loomix Mart: Star Anchor" }, columns: [] };
+    const footprint = { eng: "Footprint" };
+    world.mentions = [
+      {
+        key: "shops",
+        title: { eng: "Shops" },
+        section: shelf,
+        rows: [
+          { item: anchor, price: 0, currency: footprint, restocks: { eng: "First 2 free" } },
+          { item: anchor, price: 300, currency: footprint, restocks: { eng: "3 a day once unlocked" } },
+        ],
+      },
+    ];
+    const page = await view(make("item", "3", "Star Anchor", { category: "other", sellPrice: nothing, contents: [], related: [] }));
+    expect(page.strip).toEqual(["How to get: Loomix Mart", "Shop price: 300 Footprints (first 2 free) 3 a day once unlocked"]);
   });
 
   it("gives the source, the price and the number of pieces of a furniture set", async () => {

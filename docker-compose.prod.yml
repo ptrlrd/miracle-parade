@@ -71,6 +71,7 @@ services:
       MP_SENTRY_DSN: ${MP_SENTRY_DSN:-}
       MP_VAPID_PUBLIC_KEY: ${MP_VAPID_PUBLIC_KEY:-}
       MP_VAPID_PRIVATE_KEY: ${MP_VAPID_PRIVATE_KEY:-}
+      MP_PUSH_HOSTS: ${MP_PUSH_HOSTS:-}
       MPU_R2_ACCOUNT_ID: ${MPU_R2_ACCOUNT_ID:-}
       MPU_R2_ACCESS_KEY_ID: ${MPU_R2_ACCESS_KEY_ID:-}
       MPU_R2_SECRET_ACCESS: ${MPU_R2_SECRET_ACCESS:-}
@@ -168,6 +169,7 @@ services:
       MP_SECRET_KEY: ${MP_SECRET_KEY}
       MP_VAPID_PUBLIC_KEY: ${MP_VAPID_PUBLIC_KEY:-}
       MP_VAPID_PRIVATE_KEY: ${MP_VAPID_PRIVATE_KEY:-}
+      MP_PUSH_HOSTS: ${MP_PUSH_HOSTS:-}
     command: sh -c "while true; do python -m app.cli reset-push || sleep 60; done"
     depends_on:
       backend:

@@ -232,7 +232,7 @@ export function LucaArborTree({
       onKeyDown={expanded ? (event) => trapTab(event, section.current) : undefined}
       className={cn(
         "flex min-w-0 flex-col gap-2",
-        expanded && "fixed inset-0 z-50 bg-ground p-3 sm:p-5",
+        expanded && "fixed inset-0 z-full bg-ground p-3 sm:p-5",
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">

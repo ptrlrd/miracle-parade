@@ -1,17 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { listEntities } from "./api";
+import { readManifest } from "./character";
 import {
-  DRESS_CHARACTERS,
   DRESSUP_URL,
-  dressCharacterByEntityId,
-  dressCharacterBySlug,
   dressManifestUrl,
   dressStudioHref,
+  findDressCharacter,
   neighborEntityId,
-  publicDressPeople,
   readWho,
+  withCurrentBody,
+  withStance,
   withWho,
 } from "./dress-characters";
+import {
+  DRESS_CHARACTERS,
+  dressCharacterByEntityId,
+  publicDressCharacters,
+  publicDressPeople,
+} from "./dress-roster";
+
+const dressCharacterBySlug = (slug: string | null | undefined) => findDressCharacter(slug, DRESS_CHARACTERS);
 
 describe("the dress-up roster", () => {
   it("lists eighteen characters with unique ids and slugs", () => {
@@ -54,6 +62,30 @@ describe("the dress-up roster", () => {
   });
 });
 
+describe("the body model address", () => {
+  const manifestFor = (file: string) => readManifest({ body: { file, segments: { chest: ["top_205"] } }, pieces: {} })!;
+
+  it("moves a body to the current folder and keeps everything else", () => {
+    const before = manifestFor("b/1010.glb");
+    const after = withCurrentBody(before);
+    expect(after.body.file).toBe("b2/1010.glb");
+    expect({ ...after, body: { ...after.body, file: before.body.file } }).toEqual(before);
+    expect(before.body.file).toBe("b/1010.glb");
+  });
+
+  it("leaves bodies alone that are already current or kept elsewhere", () => {
+    for (const file of ["b2/1010.glb", "body.glb", "x/b/1010.glb"]) {
+      expect(withCurrentBody(manifestFor(file)).body.file).toBe(file);
+    }
+  });
+
+  it("keeps the stance a character gets", () => {
+    const manna = withCurrentBody(withStance(manifestFor("b/11.glb"), dressCharacterBySlug("manna")!));
+    expect(manna.body.file).toBe("b2/11.glb");
+    expect(manna.body.stance).toHaveLength(6);
+  });
+});
+
 describe("the people the studio offers", () => {
   const everyone = DRESS_CHARACTERS.map((character) => ({
     id: neighborEntityId(character),
@@ -68,6 +100,13 @@ describe("the people the studio offers", () => {
     expect(people).toHaveLength(16);
     expect(people.map((person) => neighborEntityId(person)).filter((id) => hidden.includes(id))).toEqual([]);
     expect(people.map((person) => person.name).filter((name) => !name.startsWith("Name of "))).toEqual([]);
+  });
+
+  it("gives the passport the same characters as the studio", () => {
+    for (const neighbors of [released, everyone, []]) {
+      const slugs = publicDressPeople(neighbors, "eng").map((person) => person.slug);
+      expect(publicDressCharacters(neighbors).map((character) => character.slug)).toEqual(slugs);
+    }
   });
 
   it("offers the neighbor with its own settings once it is public", () => {

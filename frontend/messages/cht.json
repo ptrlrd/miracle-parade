@@ -15,7 +15,7 @@
     "birthdays": "生日",
     "noBirthdays": "沒有生日",
     "seasons": "季節",
-    "seasonsLead": "各個季節的起訖日期，取自遊戲本身的時程。",
+    "seasonsLead": "各個季節的起訖日期。",
     "season": "季節",
     "from": "開始",
     "to": "結束",
@@ -328,7 +328,12 @@
       "reports": "回報數",
       "last": "最近回報",
       "handled": "標為已處理",
-      "handleFailed": "無法標為已處理，請重試。"
+      "handleFailed": "無法標為已處理，請重試。",
+      "actions": "操作",
+      "expire": "標為已過期",
+      "expireConfirm": "要向所有人顯示 {code} 已過期嗎？",
+      "cancel": "取消",
+      "expireFailed": "無法標為已過期，請重試。"
     },
     "overlay": {
       "title": "懸浮視窗登入",
@@ -431,7 +436,7 @@
     "furniture": "家具",
     "furniture-sets": "家具套組",
     "clothing": "服裝",
-    "outfit-sets": "服飾套組",
+    "outfit-sets": "服飾套裝",
     "recipes": "配方",
     "items": "道具",
     "starsea": "星海",
@@ -478,7 +483,7 @@
     "shop": "商店",
     "banner": "星海喚舟獎池",
     "furniture-set": "家具套組",
-    "outfit-set": "服飾套組",
+    "outfit-set": "服飾套裝",
     "item": "道具",
     "islet": "星嶼",
     "guide": "攻略",
@@ -497,7 +502,7 @@
     "shop": "商店",
     "banner": "星海喚舟獎池",
     "furniture-set": "家具套組",
-    "outfit-set": "服飾套組",
+    "outfit-set": "服飾套裝",
     "item": "道具",
     "islet": "星嶼",
     "guide": "攻略",
@@ -676,7 +681,7 @@
   "isletType": {
     "ore": "礦石",
     "crop": "作物",
-    "specialty": "當地特產",
+    "specialty": "特產",
     "saltwater-fish": "海魚",
     "freshwater-fish": "河魚",
     "mixed-fish": "河魚和海魚",
@@ -884,7 +889,7 @@
       "starsea-call": "獎池、抽取、兌換",
       "islets": "生物、特產",
       "furniture-sets": "套組裡的每一件家具",
-      "outfit-sets": "套組裡的每一件服裝",
+      "outfit-sets": "套裝裡的每一件服裝",
       "images": "表情、貼圖和所有圖示"
     },
     "neighborsAll": "全部 {count} 位友鄰",
@@ -1064,9 +1069,9 @@
         "searchPlaceholder": "搜尋家具套組"
       },
       "outfit-sets": {
-        "noun": "個套組",
-        "intro": "《星布谷地》中的所有服飾套組，以及每個套組包含的所有服裝。",
-        "searchPlaceholder": "搜尋服飾套組"
+        "noun": "個套裝",
+        "intro": "《星布谷地》中的所有服飾套裝，以及每個套裝包含的所有服裝。",
+        "searchPlaceholder": "搜尋服飾套裝"
       },
       "items": {
         "noun": "件道具",
@@ -1284,7 +1289,7 @@
       "banner": "<b>{name}</b>是一個星海喚舟獎池。",
       "bannerTracker": "可以用<link>{tracker}</link>記錄你的喚舟次數。",
       "furniture-set": "<b>{name}</b>是一個家具套組，{count, plural, other {共 # 件}}。",
-      "outfit-set": "<b>{name}</b>是一個服飾套組，{count, plural, other {共 # 件}}。",
+      "outfit-set": "<b>{name}</b>是一個服飾套裝，{count, plural, other {共 # 件}}。",
       "item": {
         "tool": "<b>{name}</b>是一件工具。",
         "consumable": "<b>{name}</b>是一種消耗品。",
@@ -1297,7 +1302,7 @@
       "islet": {
         "ore": "<b>{name}</b>是星海中的一座礦石星嶼。",
         "crop": "<b>{name}</b>是星海中的一座作物星嶼。",
-        "specialty": "<b>{name}</b>是星海中的一座當地特產星嶼。",
+        "specialty": "<b>{name}</b>是星海中的一座特產星嶼。",
         "saltwater-fish": "<b>{name}</b>是星海中的一座海魚星嶼。",
         "freshwater-fish": "<b>{name}</b>是星海中的一座河魚星嶼。",
         "mixed-fish": "<b>{name}</b>是星海中的一座河魚和海魚星嶼。",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "本頁內容",
     "dyeCost": "染色費用",
+    "dyeHow": "如何染色",
+    "dyeSteps": "打開手工圖桌，選擇「染色」，然後選擇區域和顏色。",
     "seasonOfSnowfall": "沐雪季",
     "skins": "造型",
     "skinOf": "造型所屬工具",
@@ -1416,7 +1423,7 @@
       "houseCraft": "在手工圖桌製作",
       "houseHandedOver": "這些物品會交給友鄰並被消耗。",
       "houseSeeAll": "查看全部 {count} 件符合條件的",
-      "houseConflict": "遊戲文字與資料在此不一致；這裡列出任務實際檢查的內容。",
+      "houseConflict": "這裡與任務敘述不同；我們列出任務實際檢查的內容。",
       "inGame": "遊戲內描述",
       "seasonEndTitle": "賽季結束時",
       "seasonEnds": "本季將於{date}結束。之後就無法再領取本季的紀念禮。",
@@ -1427,7 +1434,7 @@
       "in": {
         "ore": "<b>{name}</b>是<zone></zone>的一座礦石星嶼。",
         "crop": "<b>{name}</b>是<zone></zone>的一座作物星嶼。",
-        "specialty": "<b>{name}</b>是<zone></zone>的一座當地特產星嶼。",
+        "specialty": "<b>{name}</b>是<zone></zone>的一座特產星嶼。",
         "saltwater-fish": "<b>{name}</b>是<zone></zone>的一座海魚星嶼。",
         "freshwater-fish": "<b>{name}</b>是<zone></zone>的一座河魚星嶼。",
         "mixed-fish": "<b>{name}</b>是<zone></zone>的一座河魚和海魚星嶼。",
@@ -2208,7 +2215,7 @@
       "starsea-voyage": {
         "name": "星海旅行",
         "blurb": "在星海航行、星嶼和同伴。",
-        "body": "星嶼是你在星海旅行中登陸的小島。三個星海區域各有十二座星嶼，停靠時需要一個星錨。每座星嶼都有自己的特色生物和當地特產，你帶上的每位友鄰也各有自己的採集技能。"
+        "body": "星嶼是你在星海旅行中登陸的小島。三個星海區域各有十二座星嶼，停靠時需要一個星錨。每座星嶼都有自己的特色生物和特產，你帶上的每位友鄰也各有自己的採集技能。"
       },
       "money": {
         "name": "貨幣與商店",
@@ -2375,7 +2382,7 @@
       },
       "limit": {
         "q": "每天最多只能長出10朵新花嗎？",
-        "a": "遊戲文字中沒有寫到這樣的上限。有玩家回報，一顆星球上每天只有大約10朵花能培育，但各方說法不一，也沒有人證實過。請把10這個數字當作玩家的回報。"
+        "a": "遊戲中沒有寫到這樣的上限。有玩家回報，一顆星球上每天只有大約10朵花能培育，但各方說法不一，也沒有人證實過。請把10這個數字當作玩家的回報。"
       },
       "pairs": {
         "q": "應該種幾組配對？",
@@ -2512,7 +2519,7 @@
     "title": "星海旅行",
     "pageTitle": "星海旅行：每座星嶼、住在那裡的生物，以及該帶誰同行",
     "lead": "三個星海區域中的全部 36 座星嶼：每座星嶼是什麼樣的地方、何時出現、等級機率、主打的生物與特產，以及最適合帶哪些友鄰同行。",
-    "note": "主打生物與特產是遊戲在每座星嶼上預覽的項目；其他常見的生物也可能出現。星嶼會以數種品質等級之一出現，等級機率就是各等級的出現機率，取自遊戲資料。夥伴推薦是依照每位友鄰的採集能力與星嶼種類配對而成。",
+    "note": "主打生物與特產是遊戲在每座星嶼上預覽的項目；其他常見的生物也可能出現。星嶼會以數種品質等級之一出現，等級機率就是各等級的出現機率。夥伴推薦是依照每位友鄰的採集能力與星嶼種類配對而成。",
     "empty": "星嶼清單尚未匯入。",
     "zones": "星海區域",
     "filter": "尋找星嶼、生物或物品",
@@ -2521,7 +2528,7 @@
     "tiers": "等級機率",
     "tier": "等級 {n}",
     "creatures": "主打生物",
-    "specialties": "星嶼特產",
+    "specialties": "特產",
     "companions": "最適合{skill}的夥伴",
     "encounters": "邂逅星嶼",
     "encountersLead": "旅行途中可能遇見友鄰的小型星嶼。",
@@ -2630,7 +2637,7 @@
     },
     "title": "穿搭盒子",
     "pageTitle": "穿搭盒子：以 3D 裝扮你的角色",
-    "lead": "用維基中的每一套服飾套組和每一件服裝以 3D 裝扮角色，擺個姿勢，然後儲存造型或分享成圖片。",
+    "lead": "用維基中的每一套服飾套裝和每一件服裝以 3D 裝扮角色，擺個姿勢，然後儲存造型或分享成圖片。",
     "stageLabel": "穿著所選服裝的角色",
     "none": "無",
     "takeOff": "脫下{name}",
@@ -2668,11 +2675,11 @@
       "hairstyle": "髮型"
     },
     "search": {
-      "label": "搜尋套組和服裝",
+      "label": "搜尋套裝和服裝",
       "placeholder": "搜尋所有服裝",
       "results": "{count, plural, =0 {沒有符合的結果} other {# 個結果}}",
       "clear": "清除搜尋",
-      "sets": "服飾套組",
+      "sets": "服飾套裝",
       "none": "沒有符合「{query}」的服裝。"
     },
     "sort": {
@@ -2689,11 +2696,11 @@
       "open": "詳情",
       "openFor": "{name}的詳情",
       "title": "詳情",
-      "setPage": "開啟套組的維基頁面",
+      "setPage": "開啟套裝的維基頁面",
       "idLine": "{slot} · {id}",
       "replaces": "取代：{slots}",
       "showOff": "展示一下",
-      "pieces": "此套組的服裝",
+      "pieces": "此套裝的服裝",
       "close": "關閉",
       "whereTitle": "取得方式",
       "takeOff": "脫下",
@@ -2744,8 +2751,8 @@
       "auto": "自動",
       "hd": "高畫質",
       "lite": "精簡",
-      "setFeatures": "試穿套組時",
-      "setFeaturesSet": "使用套組的髮型和眼睛",
+      "setFeatures": "試穿套裝時",
+      "setFeaturesSet": "使用套裝的髮型和眼睛",
       "setFeaturesMine": "保留我的"
     },
     "loading": "正在開啟My Look…",
@@ -2824,12 +2831,12 @@
     },
     "seo": {
       "heading": "以 3D 裝扮你的 Petit Planet 角色",
-      "intro": "My Look收錄了維基中的 {pieces} 件服裝和 {sets} 套服飾套組。一鍵試穿整套，或一件件混搭；更換髮型、眼睛和膚色，再挑一個姿勢。喜歡的造型可以儲存在這台裝置上，也可以分享一張圖片卡片，附上能開啟同一造型的連結。",
+      "intro": "My Look收錄了維基中的 {pieces} 件服裝和 {sets} 套服飾套裝。一鍵試穿整套，或一件件混搭；更換髮型、眼睛和膚色，再挑一個姿勢。喜歡的造型可以儲存在這台裝置上，也可以分享一張圖片卡片，附上能開啟同一造型的連結。",
       "clothingLink": "瀏覽所有服裝",
-      "setsLink": "瀏覽所有服飾套組",
+      "setsLink": "瀏覽所有服飾套裝",
       "faqHeading": "常見問題",
       "q1": "可以把這套穿搭用在我自己的角色上嗎？",
-      "a1": "按下「設為我的角色」，造型就會保存在這個瀏覽器中。之後套組頁面和你的帳號頁面都會在這個角色身上展示服裝，而不是初始角色。",
+      "a1": "按下「設為我的角色」，造型就會保存在這個瀏覽器中。之後套裝頁面和你的帳號頁面都會在這個角色身上展示服裝，而不是初始角色。",
       "q2": "為什麼我的上身或下身服裝不見了？",
       "a2": "有些服裝會佔用不只一個部位。連身裝會同時取代上身和下身，所以穿上它就會脫下另外兩件；重新穿上上身時，如果工作室還記得之前的下身，也會一起穿回來。",
       "q3": "要怎麼分享造型？",
@@ -2841,14 +2848,14 @@
       "passport": "回到你的護照照片",
       "profile": "回到你的小街角個人頁",
       "post": "回到你的服裝貼文",
-      "set": "回到服裝套組",
+      "set": "回到服飾套裝",
       "clothing": "回到服裝頁面",
       "call": "回到星海喚舟頁面",
       "creator": "回到你的公開頁面"
     },
     "categories": {
       "label": "換裝類別",
-      "sets": "服裝套組",
+      "sets": "服飾套裝",
       "dress": "連身服",
       "top": "上衣",
       "bottom": "下身",
@@ -3147,8 +3154,8 @@
     "noMatch": "沒有符合「{query}」的物品。檢查一下拼字，或試試更短的名稱。",
     "sources": "取得方式",
     "uses": "用途",
-    "noSources": "資料中沒有列出這項物品的取得方式。",
-    "noUses": "資料中沒有列出這項物品的用途。",
+    "noSources": "目前還不知道這項物品的取得方式。",
+    "noUses": "目前還不知道這項物品的用途。",
     "sourceCount": "{count, plural, other {# 種取得方式}}",
     "useCount": "{count, plural, other {# 種用途}}",
     "openPage": "開啟{name}的頁面",
@@ -3156,7 +3163,7 @@
     "showMore": "再顯示 {count} 個",
     "materials": "素材",
     "find": "查詢{name}",
-    "note": "依據本站的條目和資料表整理而成。資料中沒有提到的內容不會顯示，所以清單是空的並不代表這項物品沒有取得方式或用途。",
+    "note": "涵蓋本站的條目和參考頁面。清單是空的並不代表這項物品沒有取得方式或用途。",
     "types": {
       "shop": "販售地點",
       "craft": "製作素材",
@@ -4063,7 +4070,7 @@
       "count": "{count, plural, other {#則貼文}}",
       "read": "讀取自官方行情，{age}。",
       "credit": "來自我們的合作夥伴 <link>Glenn's Goods</link>",
-      "stale": "這是{age}的資料，缺少較新的貼文。",
+      "stale": "這是{age}的內容，缺少較新的貼文。",
       "unnamed": "未知物品",
       "noCode": "沒有星空碼",
       "noCodeHint": "貼文裡沒有星空碼，訪客就找不到你的星球。發布時請勾選顯示星空碼的選項。",
@@ -4293,7 +4300,7 @@
     "anyChef": "不限廚師等級",
     "chefLevel": "廚師等級 {level}",
     "chefNote": "沒有廚師等級紀錄的料理會保留在列表中。",
-    "gradeNote": "物品會計入它所屬的每個類別，所以手上的蘋果可以滿足「水果」欄位。「精選」和「星輝」欄位只接受標明該品質的物品，品質未知的物品不會填入。",
+    "gradeNote": "物品會計入它所屬的每個類別，所以手上的蘋果可以滿足「水果」欄位。「珍稀」和「特等」欄位只接受標明該品質的物品，品質未知的物品不會填入。",
     "chefFrom": "廚師等級 {level} 起",
     "strength": "體力 {amount}",
     "sells": "售價 {amount} {currency}",
@@ -4374,8 +4381,8 @@
       "noneAmount": "有配方會用到你選的素材，但數量還不夠。請提高數量或加入更多，看看能做什麼。"
     },
     "added": "已加入 {name}",
-    "gradeRare": "精選",
-    "gradeStellar": "星輝",
+    "gradeRare": "珍稀",
+    "gradeStellar": "特等",
     "needsGrade": "需要：{name}（{grade}）。你的{held}不是{grade}。",
     "gradeHigher": "你的{held}（{grade}）填入了{slot}欄位。更高品質的食材可能改變烹飪出的菜餚。"
   },
@@ -5679,12 +5686,17 @@
     "pageTitle": "成就：每個目標、等級與點數獎勵",
     "lead": "《星布谷地》中的每一項成就，依群組排列，附上目標、每個等級所需的數量與可獲得的點數，以及每個稱號和取得方式。",
     "sections": "群組",
-    "tiers": "等級",
+    "tiers": "等級：",
     "tierLine": "等級 {tier}：{count}，可獲得 {points} 點",
+    "pointsTotal": "{points} 點",
     "unavailable": "目前無法取得成就清單。請稍後再試。",
     "titlesTitle": "稱號",
     "titlesLead": "玩家稱號，以及遊戲說明每一個稱號如何取得。有些稱號同時也是其他頁面的獎勵，例如露卡樹。",
-    "titlesSummary": "顯示全部 {count} 個稱號",
+    "titleGroups": {
+      "skills": "能力與星球",
+      "loomix": "來自絡米星聯",
+      "more": "更多稱號"
+    },
     "totalPoints": "總點數"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "戲遊棋子",
       "sentinel": "傳說森林守衛樁"
     }
+  },
+  "place": {
+    "seasonOver": "這個地點是隨賽季出現的，現在可能無法前往。"
+  },
+  "seasonPace": {
+    "title": "來得及完成嗎？",
+    "stages": "已達到的階段",
+    "stageOf": "{name}，已達到的階段",
+    "stageLess": "{name} 減少一個階段",
+    "stageMore": "{name} 增加一個階段",
+    "have": "你擁有的阿奇寶",
+    "haveLess": "減少一個阿奇寶",
+    "haveMore": "增加一個阿奇寶",
+    "perDay": "每天獲得的阿奇寶",
+    "perDayLess": "每天減少一個",
+    "perDayMore": "每天增加一個",
+    "empty": "設定你已達到的階段，看看能否完成。",
+    "finish": "可以完成，還能多出約 {spare} 個。",
+    "finishJust": "剛好可以完成。",
+    "short": "大約還差 {short} 個。",
+    "detail": "你還需要 {need} 個，算上今天，在 {days, plural, one {# 個遊戲日} other {# 個遊戲日}}內大約能獲得 {earn} 個。",
+    "detailLater": "你還需要 {need} 個，從明天起，在 {days, plural, one {# 個遊戲日} other {# 個遊戲日}}內大約能獲得 {earn} 個。",
+    "detailNoDays": "你還需要 {need} 個，但已經沒有可以獲得它們的遊戲日了。",
+    "enough": "你需要的阿奇寶已經全部到手了。",
+    "still": "你仍然可以完成{names}。",
+    "stillSome": "在剩下的 {total} 條路線中，你仍然可以完成 {count} 條。",
+    "namesLanguage": "zh-Hant",
+    "pick": "挑選你最想要的紀念禮吧。",
+    "done": "所有路線都完成了，太棒了！",
+    "doneFree": "所有免費路線都完成了，太棒了！",
+    "note": "這裡只計算每日足跡：每天 {daily} 個，持有{pass}時為 {withPass} 個。奇遇旅行季卡立即贈送的阿奇寶另計，請把它們加到「{have}」中。",
+    "startOver": "重新開始"
   }
 }

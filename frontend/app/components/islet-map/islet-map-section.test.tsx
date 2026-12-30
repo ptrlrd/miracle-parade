@@ -1,7 +1,9 @@
 import type { ReactElement } from "react";
+import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { Voices } from "@/i18n/voices";
+import eng from "@/messages/eng.json";
 import type { Islet, IsletMap, IsletSpot } from "@/types/game-data";
 
 vi.mock("@/i18n/navigation", () => ({ Link: () => null, useRouter: () => ({}), usePathname: () => "/" }));
@@ -47,7 +49,11 @@ function page(shown: IsletMap, spots: IsletSpot[] = []): string {
     say,
     locale: "jpn",
   });
-  return renderToStaticMarkup(section?.body as ReactElement);
+  return renderToStaticMarkup(
+    <NextIntlClientProvider locale="eng" messages={eng} timeZone="UTC">
+      {section?.body as ReactElement}
+    </NextIntlClientProvider>,
+  );
 }
 
 const swatches = (html: string, hiddenIn: string) =>
@@ -118,6 +124,19 @@ describe("the words of a spot", () => {
 
   it("are the position alone when there is no note", () => {
     expect(positions([spot("a", 1), spot("b", 9, "By the tree.")])).toEqual(["isletMap.position.left"]);
+  });
+});
+
+describe("a chest on the map", () => {
+  const chest: IsletSpot = { id: "chest-1", type: "chest", x: 5, z: 5, sure: true, note: { eng: "By the lantern." } };
+
+  it("has a pin, its note and no picture box unless there is a picture", () => {
+    const plain = page(map, [chest]);
+    expect(plain).toContain('data-spot="chest-1"');
+    expect(plain).toContain("By the lantern.");
+    expect(plain).not.toContain("prose-wiki");
+    const shown = page(map, [{ ...chest, picture: "icons/guides/islets/garden-rare-chest.webp" }]);
+    expect(shown).toContain('src="https://cdn.miracleparade.com/icons/guides/islets/garden-rare-chest.webp"');
   });
 });
 

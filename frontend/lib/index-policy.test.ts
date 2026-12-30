@@ -52,10 +52,10 @@ describe("index policy", () => {
     expect(JSON.parse(backend)).toEqual(leftOutPages);
   });
 
-  it("marks three utility pages and leaves the other utility pages alone", () => {
-    expect(UNINDEXED_PAGES).toEqual(["/images", "/developers/icons", "/minicorner/questions"]);
+  it("marks the utility pages and the held guide and leaves the other utility pages alone", () => {
+    expect(UNINDEXED_PAGES).toEqual(["/images", "/developers/icons", "/minicorner/questions", "/guides/snowspring-planet"]);
     for (const path of UNINDEXED_PAGES) expect(robotsFor(path, "eng")).toEqual({ index: false, follow: true });
-    for (const path of ["/privacy", "/developers", "/changelog", "/minicorner"]) expect(robotsFor(path, "eng")).toBeUndefined();
+    for (const path of ["/privacy", "/developers", "/changelog", "/minicorner", "/guides", "/guides/wandering-star-locations", "/guides/season-of-snowfall"]) expect(robotsFor(path, "eng")).toBeUndefined();
   });
 
   it("tells only Google to skip the other languages", () => {

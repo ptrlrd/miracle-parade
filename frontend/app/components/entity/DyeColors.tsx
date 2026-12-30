@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 import type { DyeArea, DyePart } from "@/lib/dye-colors";
@@ -26,6 +27,24 @@ export function DyeAreas({ areas }: { areas: readonly DyeArea[] }) {
             ))}
           </ul>
         </div>
+      ))}
+    </div>
+  );
+}
+
+export interface DyeingFact {
+  id: string;
+  label: ReactNode;
+  body: ReactNode;
+}
+
+export function DyeingFacts({ facts }: { facts: readonly DyeingFact[] }) {
+  return (
+    <div className="mt-5 grid max-w-measure gap-2 text-small">
+      {facts.map(({ id, label, body }) => (
+        <p key={id}>
+          <span className="font-extrabold">{label}:</span> {body}
+        </p>
       ))}
     </div>
   );

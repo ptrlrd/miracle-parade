@@ -1,4 +1,5 @@
 import type { Look } from "@/lib/character";
+import type { DressCharacter } from "@/lib/dress-characters";
 import { DEFAULT_BACKGROUND, isBackgroundId, type PhotoBackgroundId } from "@/lib/passport-backgrounds";
 import { LIMITS, readView, round, within, type PhotoView } from "@/lib/photo-view";
 import { readNeighborPortrait, type NeighborPortrait } from "@/lib/passport-neighbor";
@@ -32,7 +33,7 @@ export interface Fitting {
   distance: number;
 }
 
-export function readRecipe(raw: unknown): PhotoRecipe | null {
+export function readRecipe(raw: unknown, offered: readonly DressCharacter[]): PhotoRecipe | null {
   if (typeof raw !== "object" || raw === null) return null;
   const recipe = raw as Record<string, unknown>;
   if (recipe.v !== RECIPE_VERSION) return null;
@@ -43,7 +44,7 @@ export function readRecipe(raw: unknown): PhotoRecipe | null {
   if (!view) return null;
   const base: PhotoRecipe = { v: RECIPE_VERSION, bg: recipe.bg, pose: recipe.pose, at: recipe.at, view };
   if (recipe.who === undefined && recipe.look === undefined) return base;
-  const neighbor = readNeighborPortrait({ who: recipe.who, look: recipe.look, pose: null });
+  const neighbor = readNeighborPortrait({ who: recipe.who, look: recipe.look, pose: null }, offered);
   return neighbor ? { ...base, who: neighbor.who, look: neighbor.look } : null;
 }
 
@@ -55,13 +56,16 @@ export function recipeBackground(recipe: PhotoRecipe): PhotoBackgroundId {
   return isBackgroundId(recipe.bg) ? recipe.bg : DEFAULT_BACKGROUND;
 }
 
-export function makeRecipe(input: {
+interface RecipeInput {
   background: PhotoBackgroundId;
   pose: string | null;
   at: number | null;
   view: PhotoView;
   neighbor?: { who: string; look: Look } | null;
-}): PhotoRecipe | null {
+  offered: readonly DressCharacter[];
+}
+
+export function makeRecipe(input: RecipeInput): PhotoRecipe | null {
   const at = input.at === null ? 0 : Math.min(Math.max(input.at, 0), LIMITS.at[1]);
   const view = readView({
     turn: round(input.view.turn),
@@ -73,14 +77,21 @@ export function makeRecipe(input: {
   });
   if (!view || !Number.isFinite(at)) return null;
   const pose = input.pose && RECIPE_POSE.test(input.pose) ? input.pose : null;
-  return readRecipe({
+  const raw = {
     v: RECIPE_VERSION,
     bg: input.background,
     pose,
     at: round(at),
     view,
     ...(input.neighbor ? { who: input.neighbor.who, look: input.neighbor.look } : {}),
-  });
+  };
+  return readRecipe(raw, input.offered);
+}
+
+export function recipeToSave({ view, ...input }: Omit<RecipeInput, "view"> & { view: PhotoView | null }): PhotoRecipe | null {
+  const recipe = view ? makeRecipe({ ...input, view }) : null;
+  if (input.neighbor && !recipe) throw new Error("A Neighbor's photo needs its recipe.");
+  return recipe;
 }
 
 export function viewOf(frame: CameraFrame, fit: Fitting): PhotoView {

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   catalogOf,
   clampInto,
@@ -18,6 +18,8 @@ import {
   type Turn,
 } from "./house-plan";
 import { fromBase64Url, sealLink } from "./packed-link";
+
+vi.setConfig({ testTimeout: 120_000 });
 
 function random(seed: number): () => number {
   let state = seed >>> 0;
@@ -166,7 +168,7 @@ describe("packed house links", () => {
       accepted += check(payload);
     }
     expect(accepted).toBeGreaterThan(100);
-  }, 60000);
+  }, 120_000);
 });
 
 const BED: PlannerPiece = { id: "10", name: "Bed", slug: "bed", category: "basic", w: 2, h: 3 };

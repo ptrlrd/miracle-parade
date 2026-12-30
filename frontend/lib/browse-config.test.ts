@@ -706,3 +706,31 @@ describe("the house request filter on furniture", () => {
     expect(config.facets.find((each) => each.key === "request")?.options ?? []).toEqual([]);
   });
 });
+
+describe("Inspo Card tiles", () => {
+  const ctx: BrowseContext = { locale: "eng", t: (key) => key, get: () => undefined, all: [] };
+  const card = {
+    id: "recipe.1",
+    kind: "recipe",
+    slug: "inspo-card-diy-bench",
+    name: { eng: "Inspo Card: DIY Bench" },
+    description: {},
+    catalogNo: 1,
+    visibility: "public",
+    output: { kind: "furniture", id: "furniture.1" },
+    outputQty: 1,
+    materials: [],
+    unlock: { value: null },
+    sellPrice: { value: null },
+  } as unknown as Entity;
+  const href = (owned: string[]) =>
+    buildBrowseData(DIRECTORIES.recipes as DirectoryDef<Entity>, [card], {
+      ...ctx,
+      hasFurniture: (slug) => owned.includes(slug),
+    }).items[0].href;
+
+  it("open the furniture page only when there is one", () => {
+    expect(href(["diy-bench"])).toBe("/furniture/diy-bench#craft");
+    expect(href(["other-bench"])).toBe("/recipes/inspo-card-diy-bench");
+  });
+});

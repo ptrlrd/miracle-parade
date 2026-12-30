@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import { PACIFIC_ZONE } from "@/lib/pacific";
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { PageSkeleton } from "@/app/components/shell/PageSkeleton";
@@ -93,8 +93,8 @@ async function Section({ params }: Props) {
 
 export default function CommunitySectionPage(props: Props) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <ContentBoundary fallback={<PageSkeleton />}>
       <Section {...props} />
-    </Suspense>
+    </ContentBoundary>
   );
 }

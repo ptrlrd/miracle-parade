@@ -23,7 +23,12 @@ URLS_PER_REQUEST = 10_000
 INDEXED_LOCALES = ("eng",)
 
 UNINDEXED_SECTIONS = ("clothing", "items", "furniture-sets", "outfit-sets")
-UNINDEXED_PAGES = ("/images", "/developers/icons", "/minicorner/questions")
+UNINDEXED_PAGES = (
+    "/images",
+    "/developers/icons",
+    "/minicorner/questions",
+    "/guides/snowspring-planet",
+)
 LEFT_OUT_PAGES: dict[str, list[str]] = json.loads(
     (Path(__file__).parent.parent / "left_out_pages.json").read_text(encoding="utf-8")
 )

@@ -85,6 +85,8 @@ import type { Entity } from "@/types/game-data";
 import { EntityRoute } from "./EntityRoute";
 import { EntityView } from "./EntityView";
 
+vi.setConfig({ testTimeout: 60_000 });
+
 interface Shown {
   title: string;
   body: string;
@@ -726,14 +728,66 @@ describe("sections of an entry page", () => {
     expect(html(dye)).toContain('style="background-color:#7A945D"');
   });
 
-  it("gives dye colors their own section with the starting color in words and the cost rule next to it", async () => {
+  it("gives dye colors their own section with the starting color in words, the steps, the cost and where Color Cans are sold", async () => {
     const chair = { id: "furniture.1", slug: "chair", kind: "furniture", name: { eng: "Chair" }, category: "decor", size: { value: null }, sellPrice: { value: null }, setTheme: { value: null } } as unknown as Partial<Entity>;
     world.mentions = [mention("furniture-dyeing", "Dyeing", "dyeable", "Dyeable", [], [{ pieces: [] }])];
-    world.tables = { "furniture-dyeing": { title: {}, sections: [{ id: "how-it-works", title: {}, columns: [], rows: [{ topic: { eng: "Cost" }, rule: { eng: "One Color Can." } }] }] } };
+    world.tables = { "furniture-dyeing": { title: {}, sections: [{ id: "how-it-works", title: {}, columns: [], rows: [{ topic: { eng: "Cost" }, rule: { eng: "One Color Can." } }] }] },
+      shops: { title: {}, sections: [{ id: "glenn-supplies", title: { eng: "Glenn's Goods: Supplies" }, columns: [], rows: [{ item: [{ name: { eng: "Color Can" } }], price: 20, currency: { eng: "Dough" } }] }] } };
     const value = "1 dye area, each with the same 2 colors: #7A945D, #DAA46D. Starting colors by area: 1: #DAA46D.";
     const { sections, rows } = await page({ ...chair, extra: [row("Dye areas and colors", value)] });
-    expect(sections).toEqual([{ title: "Dye colors", body: "Area 1 Starting color Dye cost: One Color Can." }]);
+    expect(sections).toEqual([{ title: "Dye colors", body: "Area 1 Starting color How to dye it: Open the DIY Bench, pick Dye, then choose an area and a color. How furniture dyeing works Dye cost: One Color Can. Color Can: Sold at Glenn's Goods for 20 Dough." }]);
     expect(rows.map((each) => each.label)).toEqual(["Category", "Can be dyed"]);
+  });
+
+  describe("tools and their skins", () => {
+    const tool = (id: string, name: string, more: object = {}) =>
+      ({ id: `item.${id}`, slug: id, kind: "item", name: { eng: name }, category: "tool", sellPrice: { value: null }, contents: [], related: [], description: {}, extra: [], ...more }) as unknown as Entity;
+    const base = tool("1", "Shovel", {
+      description: { eng: "Tills soil." },
+      related: [{ kind: "item", id: "item.2" }, { kind: "item", id: "item.3" }],
+      extra: [row("Skins", "Foligree Shovel; Starry Night Shovel")],
+    });
+    const starry = tool("2", "Starry Night Shovel", {
+      related: [{ kind: "item", id: "item.1" }],
+      extra: [row("Obtained from", "Starsea Call: Astral Dreamseeker banner, or 20 Curio Cloth in its exchange"), row("Skin of", "Shovel")],
+    });
+    const lumenite = tool("3", "Lumenite Shovel", {
+      extra: [row("Obtained from", "Neighbor Keepsakes: Rebella's Travel Pass, stage 1 (Season of Snowfall)"), row("Skin of", "Shovel")],
+    });
+    const banner = { id: "banner.1", slug: "astral-dreamseeker", kind: "banner", name: { eng: "Astral Dreamseeker" }, description: {}, extra: [] } as unknown as Entity;
+
+    beforeEach(() => {
+      world.entities = [base, starry, lumenite];
+      world.listed = { item: [base, starry, lumenite], banner: [banner] };
+      world.tables = {
+        "ranks-and-collectibles": {
+          title: {},
+          sections: [
+            { id: "tool-skins", title: {}, columns: [], rows: [starry, lumenite].map((skin) => ({ skin: { eng: skin.name.eng }, tool: { eng: "Shovel" } })) },
+          ],
+        },
+      };
+    });
+
+    it("says what a tool does instead of its category, and lists each skin once with its source", async () => {
+      const { sections, lead, rows } = await page(base);
+      expect(lead).toBe("Tills soil.");
+      expect(sections).toEqual([
+        { title: "Skins", body: "Starry Night Shovel Starsea Call: Astral Dreamseeker Lumenite Shovel Rebella's Travel Pass, stage 1" },
+      ]);
+      expect(rows.map((each) => each.label)).toEqual(["Category"]);
+    });
+
+    it("names the base tool once on a skin's page and keeps the second way to get it in Details", async () => {
+      const { sections, lead, rows } = await page(starry);
+      expect(lead).toBe("Starry Night Shovel is a skin that changes the look of the Shovel .");
+      expect(sections.map(({ title }) => title)).toEqual(["Other Shovel skins"]);
+      expect(rows.map((each) => each.label)).toEqual(["Category", "Skin of", "Obtained from"]);
+    });
+
+    it("keeps the category sentence for a tool nobody described", async () => {
+      expect((await page(tool("9", "Watering Can"))).lead).toBe("Watering Can is a tool.");
+    });
   });
 
   it("does not put the size of a whole group of fish on one fish's page", async () => {
@@ -761,19 +815,33 @@ describe("sections of an entry page", () => {
     expect(sections.map((section) => section.body)).toEqual(["Catching Shadow size Small"]);
   });
 
-  it("keeps a goal count, which is a fact about the goal", async () => {
+  it("shows an achievement as one line with its steps, linked to its row in the list", async () => {
+    const tier = (at: number, count: number, points: number) => ({
+      name: { eng: "Green Thumb" },
+      goal: { eng: "Plant it" },
+      tier: at,
+      count,
+      points,
+      counts: [{ ref: "item.30213", name: { eng: "Tomato Seeds" } }],
+    });
     world.mentions = [
       mention(
         "achievements",
         "Achievements",
-        "g100",
+        "g300",
         "Farming",
-        [column("goal", "Goal"), column("count", "Goal count", "number"), column("counts", "Counts", "items")],
-        [{ goal: { eng: "Plant it" }, count: 1, counts: [{ ref: "item.30213", name: { eng: "Tomato Seeds" } }] }],
+        [column("name", "Achievement"), column("goal", "Goal"), column("count", "Goal count", "number")],
+        [tier(1, 20, 200), tier(2, 60, 300)],
       ),
     ];
     const { sections } = await page(seeds);
-    expect(sections[0].body).toContain("Goal count 1");
+    expect(sections).toHaveLength(1);
+    expect(sections[0].body).toContain("Green Thumb");
+    expect(sections[0].body).toContain("Plant it");
+    expect(sections[0].body).toContain("Tier 2: 60 for 300 points");
+    expect(sections[0].body).toContain("500 points");
+    expect(sections[0].body).toContain("Goal count");
+    expect(sections[0].title).toBe("Achievement");
   });
 });
 

@@ -1,4 +1,3 @@
-import { INLINE_CONTENT } from "@/lib/inline-content";
 import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -106,7 +105,7 @@ async function Breadcrumbs({ entity }: { entity: Entity }) {
 export function EntityRoute({ lookup }: { lookup: Promise<Entity | null> }) {
   return (
     <PageMessages names={["catchRecords", "cookList", "craftPlan", "detail", "isletChests", "oreCalculator", "studio"]}>
-      <ContentBoundary inline={INLINE_CONTENT} fallback={<EntityDetailSkeleton />}>
+      <ContentBoundary fallback={<EntityDetailSkeleton />}>
         <Resolved lookup={lookup} />
       </ContentBoundary>
     </PageMessages>

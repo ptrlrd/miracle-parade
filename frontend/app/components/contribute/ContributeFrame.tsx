@@ -125,7 +125,7 @@ export function ContributeFrame({
       {editor && (
         <nav
           aria-label={t("title")}
-          className="on-sheet relative z-[1] -mb-1 flex items-end gap-1.5 overflow-x-auto px-4 sm:-mb-[5px] sm:px-[1.625rem]"
+          className="on-sheet relative z-lift -mb-1 flex items-end gap-1.5 overflow-x-auto px-4 sm:-mb-[5px] sm:px-[1.625rem]"
         >
           {TABS.filter((item) => item.key !== "review" || editor.permissions.review).map((item) => (
             <Link

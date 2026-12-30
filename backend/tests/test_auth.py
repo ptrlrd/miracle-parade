@@ -386,7 +386,7 @@ def test_push_subscriptions_and_the_reset_notice(login, anon, db, monkeypatch):
     public, private = push.new_keys()
     member = login("member")
     sub = {
-        "endpoint": "https://push.test/abc",
+        "endpoint": "https://fcm.googleapis.com/fcm/send/abc",
         "p256dh": "k" * 40,
         "auth": "a" * 16,
         "locale": "jpn",
@@ -400,13 +400,14 @@ def test_push_subscriptions_and_the_reset_notice(login, anon, db, monkeypatch):
         "available": True,
         "publicKey": public,
         "endpoints": [],
+        "marketEndpoints": [],
     }
     assert member.post("/api/auth/push", json=sub).json() == {"subscribed": True}
     assert member.post("/api/auth/push", json=sub).json() == {"subscribed": True}
     assert member.post("/api/auth/push", json={**sub, "endpoint": "http://x"}).status_code == 422
     assert member.get("/api/auth/push").json()["endpoints"] == [sub["endpoint"]]
 
-    gone = {**sub, "endpoint": "https://push.test/gone"}
+    gone = {**sub, "endpoint": "https://fcm.googleapis.com/fcm/send/gone"}
     assert login("editor").post("/api/auth/push", json=gone).status_code == 200
     sent = []
 
@@ -419,24 +420,34 @@ def test_push_subscriptions_and_the_reset_notice(login, anon, db, monkeypatch):
         sent.append((subscription_info["endpoint"], data, kwargs["vapid_claims"]))
 
     monkeypatch.setattr(push, "webpush", fake)
-    assert push.send_reset(db, 22) == {"sent": 0, "removed": 0, "failed": 0}
+    assert push.send_reset(db, 22) == {"sent": 0, "removed": 0, "failed": 0, "refused": 0}
     assert member.post("/api/auth/push", json={**sub, "resetHour": 7}).status_code == 422
     assert member.post("/api/auth/push", json={**sub, "resetHour": 22}).status_code == 200
-    assert push.send_reset(db, 11) == {"sent": 0, "removed": 1, "failed": 0}
-    assert push.send_reset(db, 22) == {"sent": 1, "removed": 0, "failed": 0}
+    assert push.send_reset(db, 11) == {"sent": 0, "removed": 1, "failed": 0, "refused": 0}
+    assert push.send_reset(db, 22) == {"sent": 1, "removed": 0, "failed": 0, "refused": 0}
     assert sent[0][0] == sub["endpoint"] and "デイリーリセット" in sent[0][1]
     assert json.loads(sent[0][1])["url"] == "/dailies"
     assert sent[0][2] == {"sub": "https://miracleparade.com"}
     assert db.query(PushSubscription).count() == 1
 
-    french = {**sub, "endpoint": "https://push.test/fr", "locale": "fra", "resetHour": 5}
-    unknown = {**sub, "endpoint": "https://push.test/xx", "locale": "xyz", "resetHour": 5}
+    french = {
+        **sub,
+        "endpoint": "https://fcm.googleapis.com/fcm/send/fr",
+        "locale": "fra",
+        "resetHour": 5,
+    }
+    unknown = {
+        **sub,
+        "endpoint": "https://fcm.googleapis.com/fcm/send/xx",
+        "locale": "xyz",
+        "resetHour": 5,
+    }
     assert login("admin").post("/api/auth/push", json=french).status_code == 200
     assert login("editor").post("/api/auth/push", json=unknown).status_code == 200
     stored = {row.endpoint: row.locale for row in db.query(PushSubscription).all()}
     assert (stored[french["endpoint"]], stored[unknown["endpoint"]]) == ("fra", "eng")
     del sent[:]
-    assert push.send_reset(db, 5) == {"sent": 2, "removed": 0, "failed": 0}
+    assert push.send_reset(db, 5) == {"sent": 2, "removed": 0, "failed": 0, "refused": 0}
     assert all(json.loads(data)["title"] == "Daily reset" for _, data, _ in sent)
     for endpoint in (french["endpoint"], unknown["endpoint"]):
         db.query(PushSubscription).filter(PushSubscription.endpoint == endpoint).delete()

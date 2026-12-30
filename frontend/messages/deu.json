@@ -15,7 +15,7 @@
     "birthdays": "Geburtstage",
     "noBirthdays": "Keine Geburtstage",
     "seasons": "Saisons",
-    "seasonsLead": "Von wann bis wann jede Saison läuft, nach dem Zeitplan des Spiels.",
+    "seasonsLead": "Von wann bis wann jede Saison läuft.",
     "season": "Saison",
     "from": "Von",
     "to": "Bis",
@@ -328,7 +328,12 @@
       "reports": "Meldungen",
       "last": "Zuletzt gemeldet",
       "handled": "Als erledigt markieren",
-      "handleFailed": "Konnte nicht markiert werden. Versuch es erneut."
+      "handleFailed": "Konnte nicht markiert werden. Versuch es erneut.",
+      "actions": "Aktionen",
+      "expire": "Als abgelaufen markieren",
+      "expireConfirm": "{code} für alle als abgelaufen anzeigen?",
+      "cancel": "Abbrechen",
+      "expireFailed": "Konnte nicht als abgelaufen markiert werden. Versuch es erneut."
     },
     "overlay": {
       "title": "Overlay-Anmeldungen",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "Auf dieser Seite",
     "dyeCost": "Färbekosten",
+    "dyeHow": "So färbst du es",
+    "dyeSteps": "Öffne die Werkbank, wähle „Färben“ und dann einen Bereich und eine Farbe.",
     "seasonOfSnowfall": "Schneefall-Saison",
     "skins": "Skins",
     "skinOf": "Skin für",
@@ -1416,7 +1423,7 @@
       "houseCraft": "An der Werkbank herstellen",
       "houseHandedOver": "Die Gegenstände werden übergeben und verbraucht.",
       "houseSeeAll": "Alle {count} passenden ansehen",
-      "houseConflict": "Spieltext und Daten widersprechen sich hier; wir zeigen, was die Quest prüft.",
+      "houseConflict": "Im Questtext steht hier etwas anderes; wir zeigen, was die Quest prüft.",
       "inGame": "Im Spiel",
       "seasonEndTitle": "Wenn die Saison endet",
       "seasonEnds": "Die Saison endet am {date}. Danach kannst du ihre Andenken nicht mehr abholen.",
@@ -2375,7 +2382,7 @@
       },
       "limit": {
         "q": "Gibt es eine Grenze von 10 neuen Blumen pro Tag?",
-        "a": "Im Text des Spiels steht keine. Spieler berichten, dass sich auf einem Planeten pro Tag nur etwa 10 Blumen kreuzen können, aber die Quellen widersprechen sich und niemand hat es bestätigt. Betrachte die 10 als Spielerbericht."
+        "a": "Das Spiel nennt keine. Spieler berichten, dass sich auf einem Planeten pro Tag nur etwa 10 Blumen kreuzen können, aber die Quellen widersprechen sich und niemand hat es bestätigt. Betrachte die 10 als Spielerbericht."
       },
       "pairs": {
         "q": "Wie viele Paare soll ich pflanzen?",
@@ -2512,7 +2519,7 @@
     "title": "Sternenreise",
     "pageTitle": "Sternenreise: jede Sterneninsel, was dort lebt und wen du mitnehmen solltest",
     "lead": "Alle 36 Sterneninseln in den drei Zonen des Sternenmeers: was für ein Ort jede ist, wann sie auftaucht, ihre Stufenchancen, die Lebewesen und Spezialitäten, die es dort gibt, und welche Nachbarn du am besten mitnimmst.",
-    "note": "Als besondere Lebewesen und Spezialitäten gelten die, die das Spiel für jede Sterneninsel in der Vorschau zeigt; andere alltägliche Lebewesen können ebenfalls auftauchen. Eine Sterneninsel erscheint in einer von mehreren Qualitätsstufen, und die Stufenchancen sind die Wahrscheinlichkeiten dafür, aus den Spieldaten gelesen. Die Begleiter-Tipps gleichen die Sammelfähigkeit jedes Nachbarn mit der Art der Sterneninsel ab.",
+    "note": "Als besondere Lebewesen und Spezialitäten gelten die, die das Spiel für jede Sterneninsel in der Vorschau zeigt; andere alltägliche Lebewesen können ebenfalls auftauchen. Eine Sterneninsel erscheint in einer von mehreren Qualitätsstufen, und die Stufenchancen sind die Wahrscheinlichkeiten dafür. Die Begleiter-Tipps gleichen die Sammelfähigkeit jedes Nachbarn mit der Art der Sterneninsel ab.",
     "empty": "Die Liste der Sterneninseln wurde noch nicht importiert.",
     "zones": "Zonen des Sternenmeers",
     "filter": "Sterneninsel, Lebewesen oder Gegenstand finden",
@@ -3121,7 +3128,7 @@
     "onlyOn": "Nur auf {place}",
     "ends": "Endet",
     "none": "Von den erfassten Einträgen ist unter diesen Bedingungen nichts unterwegs. Versuch es mit einer anderen Uhrzeit, Saison oder anderem Wetter.",
-    "note": "„Endet zuerst“ stellt nach oben, was zuerst verschwindet: erst ein Zeitfenster, das bald schließt, dann das Wetter, dann die Saison. Wo die Spieldaten keine Beschränkung nennen, steht der Eintrag unter jederzeit.",
+    "note": "„Endet zuerst“ stellt nach oben, was zuerst verschwindet: erst ein Zeitfenster, das bald schließt, dann das Wetter, dann die Saison. Wo keine Beschränkung bekannt ist, steht der Eintrag unter jederzeit.",
     "showGroup": "Alle {count} zeigen",
     "jumpLabel": "Zu einem Ort springen",
     "sellsFor": "Verkaufspreis: {price} Moneten",
@@ -3147,8 +3154,8 @@
     "noMatch": "Kein Gegenstand passt zu „{query}“. Prüfe die Schreibweise oder versuch es mit einem kürzeren Namen.",
     "sources": "Woher es kommt",
     "uses": "Wofür es gebraucht wird",
-    "noSources": "Die Daten nennen keine Quelle für diesen Gegenstand.",
-    "noUses": "Die Daten nennen keine Verwendung für diesen Gegenstand.",
+    "noSources": "Wir wissen noch nicht, woher man diesen Gegenstand bekommt.",
+    "noUses": "Wir kennen noch keine Verwendung für diesen Gegenstand.",
     "sourceCount": "{count, plural, one {# Quelle} other {# Quellen}}",
     "useCount": "{count, plural, one {# Verwendung} other {# Verwendungen}}",
     "openPage": "Seite von {name} öffnen",
@@ -3156,7 +3163,7 @@
     "showMore": "{count} weitere anzeigen",
     "materials": "Materialien",
     "find": "{name} suchen",
-    "note": "Zusammengestellt aus den Einträgen und Referenzseiten dieser Website. Wo die Daten nichts über einen Gegenstand sagen, wird nichts angezeigt. Eine leere Liste heißt also nicht, dass der Gegenstand keine Quelle oder Verwendung hat.",
+    "note": "Umfasst die Einträge und Referenzseiten dieser Website. Eine leere Liste heißt nicht, dass der Gegenstand keine Quelle oder Verwendung hat.",
     "types": {
       "shop": "Erhältlich bei",
       "craft": "Hergestellt aus",
@@ -3181,7 +3188,7 @@
   },
   "bondQuests": {
     "title": "Vertrautheitsaufträge und Bitten",
-    "intro": "Jede Vertrautheitsstufe öffnet sich nach einem Vertrautheitsauftrag, und das hier sind die Dinge, die {name} unterwegs von dir haben oder erledigt sehen möchte. Die Daten sagen nicht, welche Bitte zu welcher Stufe gehört.",
+    "intro": "Jede Vertrautheitsstufe öffnet sich nach einem Vertrautheitsauftrag, und das hier sind die Dinge, die {name} unterwegs von dir haben oder erledigt sehen möchte. Welche Bitte zu welcher Stufe gehört, ist nicht bekannt.",
     "homes": "Die Möbel für die Homi-Dekor-Bitten stehen weiter unten.",
     "sharedMeal": "Sobald {name} auf deinem Planeten wohnt, könnt ihr bei dir zu Hause <link>gemeinsam essen</link>. Das bringt +1 Vertrautheit und ein Geschenk."
   },
@@ -5679,12 +5686,17 @@
     "pageTitle": "Erfolge: jedes Ziel, jede Stufe und jede Punkte-Belohnung",
     "lead": "Jeder Erfolg in Petit Planet nach Gruppe, mit dem Ziel, wie viel du für jede Stufe brauchst und den Punkten, die er bringt, dazu jeder Titel und wie man ihn bekommt.",
     "sections": "Gruppen",
-    "tiers": "Stufen",
+    "tiers": "Stufen:",
     "tierLine": "Stufe {tier}: {count} für {points} Punkte",
+    "pointsTotal": "{points} Punkte",
     "unavailable": "Die Erfolgsliste ist gerade nicht verfügbar. Versuch es gleich noch einmal.",
     "titlesTitle": "Titel",
     "titlesLead": "Spielertitel und wie das Spiel angibt, wie man jeden bekommt. Manche Titel sind auch Belohnungen auf anderen Seiten, etwa beim Luca-Baum.",
-    "titlesSummary": "Alle {count} Titel zeigen",
+    "titleGroups": {
+      "skills": "Fähigkeiten und Planet",
+      "loomix": "Von Loomix Co.",
+      "more": "Weitere Titel"
+    },
     "totalPoints": "Punkte gesamt"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "Fröhli-Spielfigur",
       "sentinel": "Legendenwald-Wächter"
     }
+  },
+  "place": {
+    "seasonOver": "Dieser Ort kam mit der Saison, vielleicht kannst du ihn jetzt nicht mehr besuchen."
+  },
+  "seasonPace": {
+    "title": "Schaffst du es rechtzeitig?",
+    "stages": "Erreichte Stufe",
+    "stageOf": "{name}, erreichte Stufe",
+    "stageLess": "Eine Stufe weniger für {name}",
+    "stageMore": "Eine Stufe mehr für {name}",
+    "have": "Archiboos, die du hast",
+    "haveLess": "Ein Archiboo weniger",
+    "haveMore": "Ein Archiboo mehr",
+    "perDay": "Archiboos pro Tag",
+    "perDayLess": "Einer weniger pro Tag",
+    "perDayMore": "Einer mehr pro Tag",
+    "empty": "Stell die Stufen ein, die du erreicht hast, um zu sehen, ob du fertig wirst.",
+    "finish": "Du schaffst es und hast etwa {spare} übrig.",
+    "finishJust": "Du schaffst es gerade so.",
+    "short": "Dir fehlen am Ende etwa {short}.",
+    "detail": "Du brauchst noch {need} und kannst in {days, plural, one {# Spieltag} other {# Spieltagen}} etwa {earn} verdienen, heute mitgezählt.",
+    "detailLater": "Du brauchst noch {need} und kannst in {days, plural, one {# Spieltag} other {# Spieltagen}} etwa {earn} verdienen, ab morgen gerechnet.",
+    "detailNoDays": "Du brauchst noch {need}, und es sind keine Spieltage mehr übrig, um sie zu verdienen.",
+    "enough": "Du hast schon alle Archiboos, die du brauchst.",
+    "still": "Du kannst noch {names} abschließen.",
+    "stillSome": "Du kannst noch {count} der {total} Pfade abschließen, die dir bleiben.",
+    "namesLanguage": "de",
+    "pick": "Such dir die Andenken aus, die du am liebsten möchtest.",
+    "done": "Du hast jeden Pfad abgeschlossen. Super!",
+    "doneFree": "Du hast jeden kostenlosen Pfad abgeschlossen. Super!",
+    "note": "Hier zählen nur die Täglichen Fußspuren: {daily} pro Tag oder {withPass} mit {pass}. Die Archiboos, die die Wunder-Reisekarte sofort gibt, kommen dazu. Trag sie also bei „{have}“ ein.",
+    "startOver": "Neu beginnen"
   }
 }

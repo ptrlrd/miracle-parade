@@ -9,10 +9,12 @@ import { useServer } from "./server-store";
 export function SeasonDaysLeft({
   season,
   ending,
+  overNote,
   className,
 }: {
   season: string;
   ending: { at: number; over: boolean };
+  overNote?: string;
   className?: string;
 }) {
   const t = useTranslations("server");
@@ -29,6 +31,7 @@ export function SeasonDaysLeft({
         : now === null
           ? t("seasonEnds", { season, date })
           : t("seasonDaysLeft", { season, date, days: serverDaysUntil(ending.at, now, server) })}
+      {over && overNote ? ` ${overNote}` : null}
     </p>
   );
 }

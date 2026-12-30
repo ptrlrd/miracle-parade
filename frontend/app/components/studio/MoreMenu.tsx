@@ -178,7 +178,7 @@ function MorePopover({ children, onClose }: { children: ReactNode; onClose: () =
         event.stopPropagation();
         closing.current();
       }}
-      className="absolute top-16 right-3 z-20 flex max-h-[calc(100%-4.75rem)] w-80 max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-tile border-2 border-line-strong bg-sheet text-ink shadow-pop"
+      className="absolute top-16 right-3 z-drop flex max-h-[calc(100%-4.75rem)] w-80 max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-tile border-2 border-line-strong bg-sheet text-ink shadow-pop"
     >
       <div className="flex items-center justify-between gap-3 border-b-2 border-panel py-1 pr-1 pl-4">
         <h2 ref={heading} id={id} tabIndex={-1} className="text-subhead">

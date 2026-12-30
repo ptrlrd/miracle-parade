@@ -8,7 +8,7 @@ from fastapi import Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.db import get_session
+from app.db import ended, get_session
 from app.models import User, UserSession
 from app.security import same, unsign_session
 from app.services import auth as auth_service
@@ -29,19 +29,23 @@ def get_principal(request: Request, db: Session = Depends(get_session)) -> Princ
     header = request.headers.get("authorization", "")
     if header:
         scheme, _, key = header.partition(" ")
-        api_key = auth_service.api_key_for(db, key.strip()) if scheme.lower() == "bearer" else None
-        if api_key is None:
-            raise HTTPException(401, "Invalid API key.")
-        owner = api_key.owner
-        actor = Actor(owner.id, owner.role, is_bot=True, scopes=frozenset(api_key.scopes or []))
-        return Principal(owner, actor)
+        with ended(db):
+            api_key = (
+                auth_service.api_key_for(db, key.strip()) if scheme.lower() == "bearer" else None
+            )
+            if api_key is None:
+                raise HTTPException(401, "Invalid API key.")
+            owner = api_key.owner
+            scopes = frozenset(api_key.scopes or [])
+        return Principal(owner, Actor(owner.id, owner.role, is_bot=True, scopes=scopes))
 
     cookie = request.cookies.get(SESSION_COOKIE)
     token = unsign_session(cookie) if cookie else None
-    row = auth_service.session_for_token(db, token) if token else None
-    if row is None:
-        return None
-    user = row.user
+    with ended(db):
+        row = auth_service.session_for_token(db, token) if token else None
+        if row is None:
+            return None
+        user = row.user
     return Principal(user, Actor(user.id, user.role, is_bot=user.is_bot), row)
 
 

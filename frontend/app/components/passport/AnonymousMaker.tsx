@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { usePieceIndex, type PieceIndex } from "@/app/components/blueprints/BlueprintParts";
+import { useDressRoster } from "@/app/components/character/dress-roster-context";
 import { PieceSearch } from "@/app/components/blueprints/BlueprintForm";
 import { settledManifest } from "@/app/components/character/manifest-store";
 import { Notice } from "@/app/components/contribute/shared";
@@ -186,6 +187,7 @@ export function AnonymousMaker() {
   const composedRef = useRef<{ key: string; url: string; blob: Blob } | null>(null);
   const composerRef = useRef<Composer<{ url: string; blob: Blob }> | null>(null);
   const [composeFailed, setComposeFailed] = useState("");
+  const offered = useDressRoster();
   const stored = useStoredPortrait();
   const neighborOn = stored !== null && stored.on;
   const lookKey = portraitKey(stored, state?.look ?? null);
@@ -628,7 +630,7 @@ export function AnonymousMaker() {
               portrait={stored}
               hasOwn={Boolean(state?.look)}
               hasPassport={state !== null}
-              onSwitch={(on) => void switchPortrait(on)}
+              onSwitch={(on) => void switchPortrait(on, offered)}
               onRemove={() => void forgetPortrait()}
             />
           )}

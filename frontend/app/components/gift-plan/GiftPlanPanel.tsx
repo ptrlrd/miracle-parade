@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import { unstable_rethrow } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
@@ -40,8 +40,8 @@ async function LoadedPlan() {
 
 export function GiftPlanPanel() {
   return (
-    <Suspense fallback={<div aria-hidden className="min-h-svh rounded-ctl bg-panel motion-safe:animate-pulse" />}>
+    <ContentBoundary fallback={<div aria-hidden className="min-h-svh rounded-ctl bg-panel motion-safe:animate-pulse" />}>
       <LoadedPlan />
-    </Suspense>
+    </ContentBoundary>
   );
 }

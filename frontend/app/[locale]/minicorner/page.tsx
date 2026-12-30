@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Suspense } from "react";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import { Bookmark, Plus } from "lucide-react";
 import { BlueprintPicks } from "@/app/components/blueprints/BlueprintPicks";
 import { BlueprintGallery } from "@/app/components/blueprints/BlueprintGallery";
@@ -59,13 +59,13 @@ async function BlueprintsPage() {
       <PageBody>
         <MiniCornerTabs current="blueprint" />
         <YourChecklists />
-        <Suspense fallback={null}>
+        <ContentBoundary fallback={null}>
           <BlueprintPicks />
-        </Suspense>
+        </ContentBoundary>
         <BlueprintGallery tags={tags} />
-        <Suspense fallback={null}>
+        <ContentBoundary fallback={null}>
           <MiniCornerRanks />
-        </Suspense>
+        </ContentBoundary>
       </PageBody>
     </>
   );

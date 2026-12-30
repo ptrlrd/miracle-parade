@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import { PageBand, PageBody } from "@/app/components/shell/PageBand";
 import { PageMessages } from "@/app/components/shell/PageMessages";
 import type { Metadata } from "next";
@@ -65,8 +65,8 @@ async function PagedContent({ segment, params }: { segment: RouteSegment; params
 
 export function BrowsePaged({ segment, params }: { segment: RouteSegment; params: Params }) {
   return (
-    <Suspense fallback={<BrowseShell segment={segment} />}>
+    <ContentBoundary fallback={<BrowseShell segment={segment} />}>
       <PagedContent segment={segment} params={params} />
-    </Suspense>
+    </ContentBoundary>
   );
 }

@@ -96,7 +96,7 @@ function LocaleMenu({ pathname, className }: SwitcherProps & { pathname: string 
         id={listId}
         hidden={!open}
         aria-label={t("language")}
-        className="on-sheet absolute top-full right-0 z-40 mt-2 grid w-[min(21rem,calc(100vw-2.5rem))] grid-cols-2 gap-1 rounded-panel border border-line bg-sheet p-2 text-left shadow-pop"
+        className="on-sheet absolute top-full right-0 z-drop mt-2 grid max-h-[calc(100dvh-7rem)] w-[min(21rem,calc(100vw-2.5rem))] grid-cols-2 gap-1 overflow-y-auto overscroll-contain rounded-panel border border-line bg-sheet p-2 text-left shadow-pop"
       >
         {LOCALES.map((code) => (
           <li key={code} className="min-w-0">

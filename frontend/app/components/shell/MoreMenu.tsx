@@ -18,32 +18,31 @@ import { nextReset } from "@/lib/daily-reset";
 import { timeLeft } from "@/lib/market-board";
 import { useCommunitySections } from "./community-sections";
 import { DiscordIcon, Icon, InstagramIcon, KofiIcon, TikTokIcon, XIcon, YouTubeIcon } from "./icons";
+import { fittingColumns } from "./label-width";
 import LocaleSwitcher from "./LocaleSwitcher";
+import { activeEntry, PHONE_GROUPS, PHONE_TOP_ENTRY, type MenuNames } from "./menu-groups";
+import { MenuScroller } from "./MenuScroller";
 import Modal from "./Modal";
-import { isActive, isNew, MENU_ITEMS, PASSPORT_ITEM, type NavItemKey } from "./nav";
+import { isActive, isNew, PASSPORT_ITEM } from "./nav";
 import { NewBadge } from "./NewBadge";
-import { SectionArt, type ArtKey } from "./SectionArt";
-import { ArtMark } from "@/app/components/icons/ArtMark";
+import { ArtMark, type MarkName } from "@/app/components/icons/ArtMark";
+import { useMenuLabels } from "./use-menu-labels";
 import { useShellStrings } from "./strings";
 
-const APPS: { key: NavItemKey | typeof PASSPORT_ITEM.key; href: string }[] = MENU_ITEMS.flatMap((item) =>
-  item.key === "market" ? [item, PASSPORT_ITEM] : [item],
-);
-const appArt = (active: boolean) =>
-  cn(
-    "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-    active && "outline-[3px] outline-offset-2 outline-focus",
-  );
 const SOCIAL_APPS = {
   X: { icon: XIcon, tile: "bg-social-x text-snow" },
   Instagram: { icon: InstagramIcon, tile: "bg-(image:--social-instagram) text-snow" },
   TikTok: { icon: TikTokIcon, tile: "bg-social-tiktok text-snow" },
   YouTube: { icon: YouTubeIcon, tile: "bg-social-youtube text-snow" },
 };
-const TILE =
-  "flex size-[3.75rem] items-center justify-center rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5";
-const APP_LINK = "group/app flex flex-col items-center gap-1.5 rounded-ctl text-center";
-const APP_LABEL = "line-clamp-3 max-w-full font-display text-[0.8125rem] leading-tight font-extrabold tracking-tight hyphens-auto [overflow-wrap:anywhere]";
+const TILE = "flex size-10 items-center justify-center rounded-[28%]";
+const APP_LINK =
+  "group/app flex h-full flex-col items-center gap-[5px] rounded-ctl px-px py-px text-center transition-colors duration-150 hover:bg-hover";
+const APP_LABEL = "text-micro leading-[1.15] font-bold tracking-tight text-balance [word-break:keep-all]";
+const PANEL = "rounded-panel bg-ground-deep px-1 pt-2 pb-1.5";
+const PANEL_HEADING = "mb-1 px-2 text-fine leading-tight font-bold text-ink";
+const TOP_LINK =
+  "flex min-h-12 items-center gap-2 rounded-panel bg-ground-deep px-2 py-1 text-small leading-tight font-bold text-ink transition-colors duration-150 hover:bg-hover";
 const PAGES = [
   { key: "about", href: "/about", art: "book", label: "menuAbout" },
   { key: "api", href: "/developers", art: "code", label: "menuApi" },
@@ -68,31 +67,74 @@ function ResetClock() {
   return <span className="tabular-nums">{t("phoneReset", timeLeft(nextReset(now, resetHour).getTime(), now))}</span>;
 }
 
+function App({
+  href,
+  art,
+  label,
+  active,
+  onOpen,
+}: {
+  href: string;
+  art: MarkName;
+  label: string;
+  active: boolean;
+  onOpen: () => void;
+}) {
+  return (
+    <li className="min-w-0">
+      <Link href={href} onClick={onOpen} aria-current={active ? "page" : undefined} className={APP_LINK}>
+        <ArtMark name={art} className={cn("size-10", active && "outline-2 outline-focus")} />
+        <span data-app-label className={APP_LABEL}>{label}</span>
+      </Link>
+    </li>
+  );
+}
+
+function AppGroup({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  const observer = useRef<ResizeObserver | null>(null);
+  const [columns, setColumns] = useState(4);
+  const fit = useCallback((list: HTMLUListElement | null) => {
+    observer.current?.disconnect();
+    observer.current = null;
+    if (!list) return;
+    const measure = () => setColumns(fittingColumns(list));
+    observer.current = new ResizeObserver(measure);
+    observer.current.observe(list);
+    void document.fonts.ready.then(measure);
+  }, []);
+  return (
+    <section aria-labelledby={`menu-${id}`} className={PANEL}>
+      <h3 id={`menu-${id}`} className={PANEL_HEADING}>
+        {label}
+      </h3>
+      <ul ref={fit} className="grid gap-y-1" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+        {children}
+      </ul>
+    </section>
+  );
+}
+
 function CommunityApps({ pathname, onOpen }: { pathname: string | null; onOpen: () => void }) {
+  const t = useTranslations("nav");
   const sections = useCommunitySections();
-  return sections.map((section) => {
-    const href = communitySectionHref(section.slug);
-    const active = isActive(pathname, href);
-    return (
-      <li key={`community-${section.slug}`} className="min-w-0">
-        <Link
-          href={href}
-          onClick={onOpen}
-          aria-current={active ? "page" : undefined}
-          className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
-        >
-          <SectionArt
-            section="community"
-            className={cn(
-              "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-              active && "outline-[3px] outline-offset-2 outline-action-press",
-            )}
+  if (sections.length === 0) return null;
+  return (
+    <AppGroup id="community" label={t("groups.community")}>
+      {sections.map((section) => {
+        const href = communitySectionHref(section.slug);
+        return (
+          <App
+            key={section.slug}
+            href={href}
+            art="community"
+            label={section.name}
+            active={isActive(pathname, href)}
+            onOpen={onOpen}
           />
-          <span className={APP_LABEL}>{section.name}</span>
-        </Link>
-      </li>
-    );
-  });
+        );
+      })}
+    </AppGroup>
+  );
 }
 
 function OutsideApp({
@@ -116,13 +158,13 @@ function OutsideApp({
     <li className="min-w-0">
       <a href={href} target="_blank" rel={rel} onClick={onOpen} className={APP_LINK}>
         <span className={cn(TILE, shade, tile)}>{children}</span>
-        <span className={APP_LABEL}>{label}</span>
+        <span data-app-label className={APP_LABEL}>{label}</span>
       </a>
     </li>
   );
 }
 
-function Menu({ pathname }: { pathname: string | null }) {
+function Menu({ pathname, names }: { pathname: string | null; names: MenuNames }) {
   const t = useTranslations("nav");
   const shell = useTranslations("shell");
   const site = useTranslations("site");
@@ -130,19 +172,8 @@ function Menu({ pathname }: { pathname: string | null }) {
   const account = useAccount();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  const observer = useRef<ResizeObserver | null>(null);
-  const [more, setMore] = useState(false);
-  const measure = (list: HTMLElement) =>
-    setMore(list.scrollHeight - list.scrollTop - list.clientHeight > 8);
-  const apps = useCallback((list: HTMLDivElement | null) => {
-    observer.current?.disconnect();
-    observer.current = null;
-    if (!list) return;
-    observer.current = new ResizeObserver(() => measure(list));
-    observer.current.observe(list);
-    if (list.firstElementChild) observer.current.observe(list.firstElementChild);
-  }, []);
-
+  const { entryLabel, groupLabel } = useMenuLabels(names);
+  const currentEntry = activeEntry(pathname);
   return (
     <>
       <button
@@ -159,132 +190,118 @@ function Menu({ pathname }: { pathname: string | null }) {
         <Modal
           onClose={close}
           label={s.menu}
-          className="items-end justify-center p-3 sm:items-center lg:items-start lg:justify-end lg:p-0"
+          className="items-end justify-center p-2 sm:items-center lg:items-start lg:justify-end lg:p-0 short:items-center short:p-1.5"
         >
-          <div className="on-sheet flex max-h-[92dvh] w-full max-w-[23rem] flex-col rounded-[2.75rem] border-[6px] border-bar bg-sheet ring-1 ring-night-line px-5 pt-5 pb-4 text-ink shadow-pop lg:mt-[calc(var(--spacing-header)+0.75rem)] lg:mr-[calc(max(0px,(100vw-80.5rem)/2)+var(--spacing-gutter))] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:max-w-[36rem] xl:max-w-[41rem] lg:rounded-[2.25rem] lg:px-6 lg:pt-6">
-            <div className="flex items-center justify-between gap-3 text-fine font-extrabold text-muted">
+          <div className="on-sheet flex max-h-[calc(100dvh-1rem)] w-full max-w-[26rem] flex-col rounded-[2.25rem] border-[5px] border-bar bg-sheet px-2 pt-2 pb-2 text-ink shadow-pop ring-1 ring-night-line lg:mt-[calc(var(--spacing-header)+0.75rem)] lg:mr-[calc(max(0px,(100vw-80.5rem)/2)+var(--spacing-gutter))] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:max-w-[41rem] lg:px-4 lg:pt-4 short:max-h-[calc(100dvh-0.75rem)] short:max-w-[44rem]">
+            <h2 className="sr-only">{site("name")}</h2>
+            <p className="text-center text-micro font-bold text-muted short:sr-only">
               <ResetClock />
-              <LocaleSwitcher />
-            </div>
-            <h2 className="mt-2 text-headline leading-tight">{site("name")}</h2>
-            {account.status === "signedIn" ? (
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <p className="text-fine font-bold text-muted">{shell("phoneUser", { name: account.me.user.username })}</p>
-                <SignOutButton size="compact" />
-              </div>
-            ) : (
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <p className="text-fine font-bold text-muted">{shell("phoneSignIn")}</p>
-                <SignInLink />
-              </div>
+            </p>
+            {account.status === "signedIn" && (
+              <p className="shrink-0 truncate px-6 text-center text-micro font-bold text-muted">
+                {shell("phoneUser", { name: account.me.user.username })}
+              </p>
             )}
-            <InstallLink onOpen={close} className="link mt-1 block self-start text-left text-fine font-extrabold" />
-            <div className="relative mt-3 flex min-h-0 flex-1 flex-col">
-              <div
-                ref={apps}
-                onScroll={(event) => measure(event.currentTarget)}
-                className="-mx-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-2"
-              >
-            <ul className="grid grid-cols-4 gap-x-2 gap-y-3.5 lg:grid-cols-6 lg:gap-x-3 lg:gap-y-4 xl:grid-cols-7">
-              {APPS.map((item) => {
-                const active = isActive(pathname, item.href);
-                return (
-                  <li key={item.key} className="min-w-0">
-                    <Link
-                      href={item.href}
-                      onClick={close}
-                      aria-current={active ? "page" : undefined}
-                      className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
-                    >
-                      <span className="relative">
-                        {item.key === PASSPORT_ITEM.key ? (
-                          <ArtMark name="planet" className={appArt(active)} />
-                        ) : (
-                          <SectionArt section={item.key as ArtKey} className={appArt(active)} />
-                        )}
-                        {isNew(item.key) && (
-                          <NewBadge decorative label={t("new")} className="absolute -top-1.5 -right-3" />
-                        )}
-                      </span>
-                      <span className={APP_LABEL}>
-                        {t(item.key)}
-                        {isNew(item.key) && <span className="sr-only">, {t("new")}</span>}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-              <CommunityApps pathname={pathname} onOpen={close} />
-              {PAGES.map((page) => {
-                const active = isActive(pathname, page.href);
-                return (
-                  <li key={page.key} className="min-w-0">
-                    <Link
-                      href={page.href}
-                      onClick={close}
-                      aria-current={active ? "page" : undefined}
-                      className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
-                    >
-                      <ArtMark
-                        name={page.art}
-                        className={cn(
-                          "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-                          active && "outline-[3px] outline-offset-2 outline-focus",
-                        )}
-                      />
-                      <span className={APP_LABEL}>{shell(page.label)}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-              <OutsideApp
-                href={KOFI_URL}
-                label={shell("menuKofi")}
-                tile="bg-tile-coral text-ink"
-                shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
-                onOpen={close}
-              >
-                <KofiIcon className="size-7" />
-              </OutsideApp>
-              <OutsideApp
-                href={DISCORD_URL}
-                label={shell("menuDiscord")}
-                tile="bg-tile-blue text-ink"
-                shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
-                onOpen={close}
-              >
-                <DiscordIcon className="size-7" />
-              </OutsideApp>
-              {SOCIAL_LINKS.map((link) => {
-                const app = SOCIAL_APPS[link.network];
-                return (
-                  <OutsideApp
-                    key={link.network}
-                    href={link.href}
-                    rel="noopener me"
-                    label={link.network}
-                    tile={app.tile}
-                    shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.18)]"
-                    onOpen={close}
-                  >
-                    <app.icon className="size-7" />
-                  </OutsideApp>
-                );
-              })}
-            </ul>
-              </div>
-              {more && (
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-sheet to-transparent pt-8 pb-0.5"
-                >
-                  <span className="flex size-8 items-center justify-center rounded-full bg-bar text-snow">
-                    <Icon name="chevron" className="size-4 rotate-90" />
-                  </span>
-                </span>
-              )}
+            <div className="flex items-center justify-between gap-2 px-3">
+              {account.status === "signedIn" ? <SignOutButton size="compact" /> : <SignInLink />}
+              <LocaleSwitcher className="inline-flex shrink-0" />
             </div>
-            <div className="on-bar mt-3 flex shrink-0 items-center justify-between rounded-full bg-bar px-2.5 py-1.5">
+            <div className="mt-2 flex min-h-0 flex-1 flex-col">
+              <MenuScroller className="pb-2">
+                <div className="flex flex-col gap-1.5">
+                  <ul className="grid grid-cols-2 gap-1.5">
+                    <li className="min-w-0">
+                      <Link
+                        href={PASSPORT_ITEM.href}
+                        onClick={close}
+                        aria-current={isActive(pathname, PASSPORT_ITEM.href) ? "page" : undefined}
+                        className={cn(TOP_LINK, isActive(pathname, PASSPORT_ITEM.href) && "shadow-[inset_0_0_0_3px_var(--c-focus)]")}
+                      >
+                        <ArtMark name="planet" className="size-9" />
+                        <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                          {t("passport")}
+                          {isNew(PASSPORT_ITEM.key) && <NewBadge label={t("new")} />}
+                        </span>
+                      </Link>
+                    </li>
+                    <li className="min-w-0">
+                      <Link
+                        href={PHONE_TOP_ENTRY.href}
+                        onClick={close}
+                        aria-current={PHONE_TOP_ENTRY.id === currentEntry ? "page" : undefined}
+                        className={cn(TOP_LINK, PHONE_TOP_ENTRY.id === currentEntry && "shadow-[inset_0_0_0_3px_var(--c-focus)]")}
+                      >
+                        <ArtMark name={PHONE_TOP_ENTRY.art} className="size-9" />
+                        <span className="min-w-0">{entryLabel(PHONE_TOP_ENTRY)}</span>
+                      </Link>
+                    </li>
+                  </ul>
+                  {PHONE_GROUPS.map((entries) => (
+                    <AppGroup key={entries.key} id={entries.key} label={groupLabel(entries)}>
+                      {entries.entries.map((entry) => (
+                        <App
+                          key={entry.id}
+                          href={entry.href}
+                          art={entry.art}
+                          label={entryLabel(entry)}
+                          active={entry.id === currentEntry}
+                          onOpen={close}
+                        />
+                      ))}
+                    </AppGroup>
+                  ))}
+                  <CommunityApps pathname={pathname} onOpen={close} />
+                  <AppGroup id="site" label={site("name")}>
+                    {PAGES.map((page) => (
+                      <App
+                        key={page.key}
+                        href={page.href}
+                        art={page.art}
+                        label={shell(page.label)}
+                        active={isActive(pathname, page.href)}
+                        onOpen={close}
+                      />
+                    ))}
+                    <OutsideApp
+                      href={KOFI_URL}
+                      label={shell("menuKofi")}
+                      tile="bg-tile-coral text-ink"
+                      shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
+                      onOpen={close}
+                    >
+                      <KofiIcon className="size-6" />
+                    </OutsideApp>
+                    <OutsideApp
+                      href={DISCORD_URL}
+                      label={shell("menuDiscord")}
+                      tile="bg-tile-blue text-ink"
+                      shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
+                      onOpen={close}
+                    >
+                      <DiscordIcon className="size-6" />
+                    </OutsideApp>
+                    {SOCIAL_LINKS.map((link) => {
+                      const app = SOCIAL_APPS[link.network];
+                      return (
+                        <OutsideApp
+                          key={link.network}
+                          href={link.href}
+                          rel="noopener me"
+                          label={link.network}
+                          tile={app.tile}
+                          shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.18)]"
+                          onOpen={close}
+                        >
+                          <app.icon className="size-6" />
+                        </OutsideApp>
+                      );
+                    })}
+                  </AppGroup>
+                  <InstallLink onOpen={close} className="link min-h-11 self-center px-3 text-fine font-bold" />
+                </div>
+              </MenuScroller>
+            </div>
+            <div className="on-bar flex shrink-0 items-center justify-between rounded-full bg-bar px-3 py-1 short:py-0">
               <Link href="/" onClick={close} aria-label={t("home")} className={DOCK}>
                 <Icon name="home" />
               </Link>
@@ -306,14 +323,14 @@ function Menu({ pathname }: { pathname: string | null }) {
   );
 }
 
-function ActiveMenu() {
-  return <Menu pathname={usePathname()} />;
+function ActiveMenu({ names }: { names: MenuNames }) {
+  return <Menu pathname={usePathname()} names={names} />;
 }
 
-export default function MoreMenu() {
+export default function MoreMenu({ names }: { names: MenuNames }) {
   return (
-    <Suspense fallback={<Menu pathname={null} />}>
-      <ActiveMenu />
+    <Suspense fallback={<Menu pathname={null} names={names} />}>
+      <ActiveMenu names={names} />
     </Suspense>
   );
 }

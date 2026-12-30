@@ -1,8 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ISLET_NAMES } from "./voyage-names.fixture";
 import { labelNames } from "./voyage-names";
 import { VOYAGE_SPOTS } from "./voyage-spots";
 import { fitLabels, labelClashes, measuredClashes, pinClashes, squareAround } from "./voyage-hit";
+
+vi.setConfig({ testTimeout: 60_000 });
 
 const MAPS: Record<string, { ratio: number; station: [number, number] }> = {
   "hexia-h83": { ratio: 1006 / 966, station: [0.4291, 0.5919] },

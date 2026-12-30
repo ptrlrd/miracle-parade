@@ -70,6 +70,7 @@ WORD = re.compile(r"[^\W_]+")
 PLAIN_WORD = re.compile(r"[a-z]+")
 SPACELESS = re.compile(r"[฀-๿぀-ヿ㐀-鿿가-힯]")
 HEADING = re.compile(r"^#{1,4}\s+(.*)$", re.MULTILINE)
+HEADING_ID = re.compile(r"\s*\{#[\w-]+\}\s*$")
 MARKUP = re.compile(r"!\[[^\]]*\]\([^)]*\)|\[([^\]]*)\]\([^)]*\)|[*_`>#|]+")
 STOPWORD_LIST = (
     "a an and are at be can do does for from get have how i in is it me my of on or the there "
@@ -385,7 +386,7 @@ def _entity_chunks(
         sections = [(name, body[: starts[0][0]] if starts else body)]
         for at, (_start, end, heading) in enumerate(starts):
             until = starts[at + 1][0] if at + 1 < len(starts) else len(body)
-            sections.append((f"{name}: {_plain(heading)}", body[end:until]))
+            sections.append((f"{name}: {_plain(HEADING_ID.sub('', heading))}", body[end:until]))
         for title, section in sections:
             for text in _passages(section):
                 if len(text) >= PASSAGE_MIN and len(found) <= GUIDE_PASSAGES:
@@ -549,7 +550,7 @@ def _grown(index: where.Index, key: str, locale: str) -> dict[str, list[str]]:
             for drop in sources
         ]
     places = [
-        f"{_localize(place.name, locale)} ({_localize(place.zone_title, locale)})"
+        f"{_localize(place.islet.name, locale)} ({_localize(place.zone_title, locale)})"
         for place in where.places_of(index, key)
     ]
     if key in index.drops or where.tree_keys(index, key):

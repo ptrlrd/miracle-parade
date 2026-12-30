@@ -1,5 +1,5 @@
 import { COMMUNITY_ROOT, communityPageHref } from "@/lib/community";
-import { inspoCardPath } from "@/lib/inspo";
+import { inspoCardPath, type HasFurniture } from "@/lib/inspo";
 import { REDEEM_GUIDE_SLUG } from "@/lib/redeem-codes";
 import { SITE_URL } from "@/lib/site";
 import type { EntityKind } from "@/types/game-data";
@@ -165,8 +165,8 @@ export function entityPath(entity: PageLink): string {
   return `/${KIND_SEGMENT[entity.kind]}/${entity.slug}`;
 }
 
-export function entityHref(entity: PageLink): string {
-  return (entity.kind === "recipe" && inspoCardPath(entity.slug)) || entityPath(entity);
+export function entityHref(entity: PageLink, hasFurniture?: HasFurniture): string {
+  return (entity.kind === "recipe" && inspoCardPath(entity.slug, hasFurniture)) || entityPath(entity);
 }
 
 export const SECTION_LETTER: Record<RouteSegment, string> = {

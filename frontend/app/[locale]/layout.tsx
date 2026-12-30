@@ -23,6 +23,8 @@ import { IN_PAGE_LINKS_SCRIPT } from "@/lib/in-page-links";
 import { DEFAULT_LOOK, LOOK_INIT_SCRIPT } from "@/lib/theme";
 import { fontClasses } from "./fonts";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return PRERENDERED_LOCALES.map((locale) => ({ locale }));
 }

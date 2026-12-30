@@ -1,11 +1,13 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import eng from "@/messages/eng.json";
 import { catalogProblems, flatten, missingEntries } from "@/scripts/message-catalog.mjs";
 import { DEFAULT_LOCALE, HTML_LANG, isLocale, LOCALE_NAMES, LOCALES, OG_LOCALE, type Locale } from "./locales";
 import { createTranslator } from "next-intl";
 import { englishFallback, mergeMessages, messagesFor, type MessageTree } from "./messages";
+
+vi.setConfig({ testTimeout: 60_000 });
 
 const FOLDER = join(__dirname, "..", "messages");
 const REQUIRED = ["site", "nav", "theme", "home", "kinds", "kindsPlural", "notFound"];

@@ -9,11 +9,15 @@ import { ClaimOffer } from "./ClaimOffer";
 import { PassportDress } from "./PassportDress";
 import { SampleFigure } from "./PassportStage";
 
+export function PassportMakerWaiting() {
+  return <div aria-hidden className="min-h-[28rem] rounded-panel bg-raise" />;
+}
+
 export function PassportMaker() {
   const view = useSessionView();
   const account = useAccount();
   const t = useTranslations("passportPage");
-  if (view === "pending") return <div aria-hidden className="min-h-[28rem] rounded-panel bg-raise" />;
+  if (view === "pending") return <PassportMakerWaiting />;
   if (view === "signedIn") {
     return (
       <PassportPanel

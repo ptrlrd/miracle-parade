@@ -15,7 +15,7 @@
     "birthdays": "Aniversários",
     "noBirthdays": "Nenhum aniversário",
     "seasons": "Estações",
-    "seasonsLead": "As datas de cada estação, conforme o calendário do próprio jogo.",
+    "seasonsLead": "As datas de cada estação.",
     "season": "Estação",
     "from": "De",
     "to": "Até",
@@ -328,7 +328,12 @@
       "reports": "Avisos",
       "last": "Último aviso",
       "handled": "Marcar como resolvido",
-      "handleFailed": "Não foi possível marcar. Tente de novo."
+      "handleFailed": "Não foi possível marcar. Tente de novo.",
+      "actions": "Ações",
+      "expire": "Marcar como expirado",
+      "expireConfirm": "Mostrar {code} como expirado para todo mundo?",
+      "cancel": "Cancelar",
+      "expireFailed": "Não foi possível marcar como expirado. Tente de novo."
     },
     "overlay": {
       "title": "Sessões do overlay",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "Nesta página",
     "dyeCost": "Custo de tingimento",
+    "dyeHow": "Como tingir",
+    "dyeSteps": "Abra a Bancada de Produção, escolha \"Tingir\" e depois uma área e uma cor.",
     "seasonOfSnowfall": "Aventura Invernal",
     "skins": "Personalizações",
     "skinOf": "Personalização de",
@@ -1416,7 +1423,7 @@
       "houseCraft": "Crie na Bancada de Produção",
       "houseHandedOver": "Os itens são entregues ao vizinho e consumidos.",
       "houseSeeAll": "Ver os {count} que servem",
-      "houseConflict": "O texto e os dados do jogo divergem aqui; mostramos o que a missão verifica.",
+      "houseConflict": "O texto da missão diz outra coisa aqui; mostramos o que a missão verifica.",
       "inGame": "No jogo",
       "seasonEndTitle": "Quando a temporada termina",
       "seasonEnds": "A temporada termina em {date}. Depois disso, não dá mais para resgatar as Lembranças dela.",
@@ -2375,7 +2382,7 @@
       },
       "limit": {
         "q": "Existe um limite de 10 flores novas por dia?",
-        "a": "O texto do jogo não menciona nenhum. Jogadores relatam que só cerca de 10 flores de um planeta podem cruzar por dia, mas as fontes divergem e ninguém confirmou. Trate o 10 como um relato de jogadores."
+        "a": "O jogo não menciona nenhum. Jogadores relatam que só cerca de 10 flores de um planeta podem cruzar por dia, mas as fontes divergem e ninguém confirmou. Trate o 10 como um relato de jogadores."
       },
       "pairs": {
         "q": "Quantos pares devo plantar?",
@@ -2512,7 +2519,7 @@
     "title": "Passeio Estelar",
     "pageTitle": "Passeio Estelar: todas as astroilhas, o que vive nelas e quem levar",
     "lead": "Todas as 36 astroilhas das três zonas do Mar Estelar: que tipo de lugar é cada uma, quando aparece, as chances de cada nível, as criaturas e especialidades em destaque e quais vizinhos vale mais a pena levar.",
-    "note": "As criaturas e especialidades em destaque são as que o jogo mostra na prévia de cada astroilha; outras criaturas comuns também podem aparecer. Uma astroilha aparece em um de vários níveis de qualidade, e as chances de nível são as probabilidades de cada um, lidas dos dados do jogo. As sugestões de acompanhantes combinam a habilidade de coleta de cada vizinho com o tipo da astroilha.",
+    "note": "As criaturas e especialidades em destaque são as que o jogo mostra na prévia de cada astroilha; outras criaturas comuns também podem aparecer. Uma astroilha aparece em um de vários níveis de qualidade, e as chances de nível são as probabilidades de cada um. As sugestões de acompanhantes combinam a habilidade de coleta de cada vizinho com o tipo da astroilha.",
     "empty": "A lista de astroilhas ainda não foi importada.",
     "zones": "Zonas do Mar Estelar",
     "filter": "Encontre uma astroilha, criatura ou item",
@@ -3147,8 +3154,8 @@
     "noMatch": "Nenhum item corresponde a \"{query}\". Confira a grafia ou tente um nome mais curto.",
     "sources": "De onde vem",
     "uses": "Para que serve",
-    "noSources": "Os dados não listam nenhuma origem para este item.",
-    "noUses": "Os dados não listam nenhum uso para este item.",
+    "noSources": "Ainda não sabemos onde conseguir este item.",
+    "noUses": "Ainda não conhecemos nenhum uso para este item.",
     "sourceCount": "{count, plural, one {# origem} other {# origens}}",
     "useCount": "{count, plural, one {# uso} other {# usos}}",
     "openPage": "Abrir a página de {name}",
@@ -3156,7 +3163,7 @@
     "showMore": "Mostrar mais {count}",
     "materials": "Materiais",
     "find": "Buscar {name}",
-    "note": "Feito a partir das fichas e das páginas de referência deste site. Quando os dados não dizem nada sobre um item, nada é mostrado, então uma lista vazia não quer dizer que o item não tem origem ou uso.",
+    "note": "Abrange as fichas e as páginas de referência deste site. Uma lista vazia não quer dizer que o item não tem origem ou uso.",
     "types": {
       "shop": "À venda em",
       "craft": "Fabricado com",
@@ -4063,7 +4070,7 @@
       "count": "{count, plural, one {# anúncio} other {# anúncios}}",
       "read": "Lido do mercado oficial {age}.",
       "credit": "Do nosso parceiro <link>Glenn's Goods</link>",
-      "stale": "Dados lidos {age}. Faltam anúncios mais novos.",
+      "stale": "Atualizado {age}. Faltam anúncios mais novos.",
       "unnamed": "Item desconhecido",
       "noCode": "Sem Código Estelar",
       "noCodeHint": "Sem um Código Estelar no anúncio, os visitantes não encontram seu planeta. Marque a caixa que mostra o código na hora de publicar.",
@@ -4293,7 +4300,7 @@
     "anyChef": "Qualquer Nível de culinária",
     "chefLevel": "Nível de culinária {level}",
     "chefNote": "Pratos sem Nível de culinária registrado continuam na lista.",
-    "gradeNote": "Um item conta para cada grupo a que pertence, então uma Maçã que você tem preenche um espaço de Fruta. Espaços Raro e Estelar só aceitam itens listados com essa qualidade; um item de qualidade desconhecida nunca os preenche.",
+    "gradeNote": "Um item conta para cada grupo a que pertence, então uma Maçã que você tem preenche um espaço de Fruta. Espaços Raro e Especial só aceitam itens listados com essa qualidade; um item de qualidade desconhecida nunca os preenche.",
     "chefFrom": "A partir do Nível de culinária {level}",
     "strength": "Força {amount}",
     "sells": "É vendido por {amount} {currency}",
@@ -4375,7 +4382,7 @@
     },
     "added": "{name} adicionado",
     "gradeRare": "Raro",
-    "gradeStellar": "Estelar",
+    "gradeStellar": "Especial",
     "needsGrade": "Precisa de: {name} ({grade}). Seu {held} não é {grade}.",
     "gradeHigher": "Seu {held} ({grade}) preenche o espaço {slot}. Um ingrediente de qualidade maior pode mudar o prato que você cozinha."
   },
@@ -5679,12 +5686,17 @@
     "pageTitle": "Conquistas: cada meta, nível e recompensa em pontos",
     "lead": "Cada conquista de Petit Planet por grupo, com a meta, quanto você precisa para cada nível e os pontos que ela paga, além de todos os títulos e como cada um é conquistado.",
     "sections": "Grupos",
-    "tiers": "Níveis",
+    "tiers": "Níveis:",
     "tierLine": "Nível {tier}: {count} para {points} pontos",
+    "pointsTotal": "{points} pontos",
     "unavailable": "A lista de conquistas não está disponível agora. Tente de novo daqui a pouco.",
     "titlesTitle": "Títulos",
     "titlesLead": "Títulos de jogador e como o jogo indica a forma de conquistar cada um. Alguns títulos também são recompensas em outras páginas, como a Árvore Luca.",
-    "titlesSummary": "Mostrar todos os {count} títulos",
+    "titleGroups": {
+      "skills": "Habilidades e planeta",
+      "loomix": "Da Loomix Co.",
+      "more": "Mais títulos"
+    },
     "totalPoints": "Total de pontos"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "Peça de Jogo",
       "sentinel": "Poste de Guardião do Bosque Lendário"
     }
+  },
+  "place": {
+    "seasonOver": "Este lugar veio com a temporada, então talvez você não consiga visitá-lo agora."
+  },
+  "seasonPace": {
+    "title": "Você vai terminar a tempo?",
+    "stages": "Etapa alcançada",
+    "stageOf": "{name}, etapa alcançada",
+    "stageLess": "Uma etapa a menos para {name}",
+    "stageMore": "Uma etapa a mais para {name}",
+    "have": "Archiboos que você tem",
+    "haveLess": "Um Archiboo a menos",
+    "haveMore": "Um Archiboo a mais",
+    "perDay": "Archiboos por dia",
+    "perDayLess": "Um a menos por dia",
+    "perDayMore": "Um a mais por dia",
+    "empty": "Defina as etapas que você alcançou para ver se vai terminar.",
+    "finish": "Você vai conseguir, com cerca de {spare} de sobra.",
+    "finishJust": "Você vai conseguir por pouco.",
+    "short": "Vão faltar cerca de {short}.",
+    "detail": "Você precisa de mais {need} e pode ganhar cerca de {earn} em {days, plural, one {# dia de jogo} other {# dias de jogo}}, contando hoje.",
+    "detailLater": "Você precisa de mais {need} e pode ganhar cerca de {earn} em {days, plural, one {# dia de jogo} other {# dias de jogo}}, a partir de amanhã.",
+    "detailNoDays": "Você precisa de mais {need} e não restam dias de jogo para ganhá-los.",
+    "enough": "Você já tem todos os Archiboos de que precisa.",
+    "still": "Você ainda pode terminar {names}.",
+    "stillSome": "Você ainda pode terminar {count} das {total} trilhas que faltam.",
+    "namesLanguage": "pt",
+    "pick": "Escolha as Lembranças que você mais quer.",
+    "done": "Você terminou todas as trilhas. Boa!",
+    "doneFree": "Você terminou todas as trilhas gratuitas. Boa!",
+    "note": "Isto conta só as Pegadas diárias: {daily} por dia, ou {withPass} com {pass}. Os Archiboos que o Passe de Aventura dá na hora são extras, então some-os em \"{have}\".",
+    "startOver": "Recomeçar"
   }
 }

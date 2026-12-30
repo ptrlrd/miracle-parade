@@ -215,7 +215,7 @@ export function RecipePicker({
           role="listbox"
           aria-label={t("cook.suggestions")}
           hidden={!open || suggestions.length === 0}
-          className="absolute inset-x-0 top-full z-30 mt-1 flex flex-col overflow-hidden rounded-ctl border-2 border-line-strong bg-paper shadow-[0_3px_0_var(--edge)]"
+          className="absolute inset-x-0 top-full z-drop mt-1 flex flex-col overflow-hidden rounded-ctl border-2 border-line-strong bg-paper shadow-[0_3px_0_var(--edge)]"
         >
           {suggestions.map((item, at) => {
             const art = ingredientArt(item);

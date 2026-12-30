@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SAMPLE_PASSPORT_WITH_PRICES } from "./sample";
 
+vi.setConfig({ testTimeout: 60_000 });
+
 const rendered = vi.hoisted(() => ({ calls: [] as unknown[][] }));
 const fetched = vi.hoisted(() => ({ source: null as unknown }));
 

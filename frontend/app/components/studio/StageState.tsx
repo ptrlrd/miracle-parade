@@ -39,7 +39,7 @@ export function StageState({
   const waiting = slow ? t("slow") : name ? t("loading", { name }) : t("loadingYou");
   const broken = state === "no3d" ? t("no3d") : name ? t("failed", { name }) : t("failedYou");
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center px-4 pt-12 pb-3 text-center">
+    <div className="pointer-events-none absolute inset-0 z-lift grid place-items-center px-4 pt-12 pb-3 text-center">
       <div
         role="status"
         className="inline-flex max-w-full flex-col items-center gap-2 rounded-ctl border border-line-strong bg-chip px-4 py-2 font-display text-small font-extrabold text-balance text-ink"

@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 
 from app.config import get_settings
 from app.models import Entity, SearchSubmission
+from app.services.importer import import_data
 from app.services.indexnow import (
     INDEXED_LOCALES,
     LEFT_OUT_PAGES,
@@ -113,9 +114,16 @@ def test_left_out_and_utility_pages_are_never_submitted():
         "/images",
         "/developers/icons",
         "/minicorner/questions",
+        "/guides/snowspring-planet",
     ]:
         assert not is_submittable(path), path
-    for path in ["/gallery", "/gallery/stunted-tomato", "/recipes/red-hind", "/developers"]:
+    for path in [
+        "/gallery",
+        "/gallery/stunted-tomato",
+        "/recipes/red-hind",
+        "/developers",
+        "/guides/wandering-star-locations",
+    ]:
         assert is_submittable(path), path
 
 
@@ -129,6 +137,28 @@ def test_a_changed_left_out_page_is_not_sent(db, seeded, monkeypatch):
     urls = sent[0]["urlList"]
     assert any(url.endswith("/furniture/moon-lamp") for url in urls)
     assert not any(url.endswith(f"/gallery/{koi.slug}") for url in urls)
+
+
+def test_the_held_guide_is_not_sent_when_it_is_imported(db, seeded, monkeypatch):
+    production(monkeypatch)
+    rows = [
+        {
+            "key": f"guide.{slug}",
+            "kind": "guide",
+            "slug": slug,
+            "visibility": "public",
+            "name": {"eng": slug},
+            "game": {},
+        }
+        for slug in ("snowspring-planet", "another-planet")
+    ]
+    import_data(db, {"format": 1, "entities": rows})
+    db.commit()
+    sent = []
+    submit_changes(db, lambda body: sent.append(body) or 200)
+    urls = sent[0]["urlList"]
+    assert "https://miracleparade.com/guides/another-planet" in urls
+    assert "https://miracleparade.com/guides/snowspring-planet" not in urls
 
 
 def site_source(name):

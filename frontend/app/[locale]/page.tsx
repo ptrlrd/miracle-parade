@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import DailyReset from "@/app/components/home/DailyReset";
 import NextBirthday from "@/app/components/home/NextBirthday";
@@ -26,6 +26,7 @@ import { SpecimenArt } from "@/app/components/art/SpecimenArt";
 import { CalendarDays, Clock, Gift, Star, type LucideIcon } from "lucide-react";
 import { BlueprintPicks } from "@/app/components/blueprints/BlueprintPicks";
 import { Link } from "@/i18n/navigation";
+import { ContentBoundary } from "@/app/components/server/ContentBoundary";
 import { SeasonDaysLeft } from "@/app/components/server/SeasonDaysLeft";
 import { seasonEndNow, seasonName as endingSeason } from "@/lib/season-now";
 import { SEASON_GUIDE } from "@/lib/site";
@@ -46,12 +47,11 @@ import { getTodayEntries } from "@/lib/today-entries";
 import { artSource } from "@/lib/placeholder-art";
 import { BANNER_GUIDE_SLUG, linkBanners, parseBanners, withOfficialDates } from "@/lib/banners";
 import {
-  readRedeemTable,
+  homeCodes,
   REDEEM_GUIDE_SLUG,
   REDEEM_TABLE,
   redeemCodes,
   redeemUrl,
-  usableCodes,
 } from "@/lib/redeem-codes";
 import { getDataTable } from "@/lib/data-tables";
 import { today } from "@/lib/today";
@@ -148,7 +148,7 @@ async function SeasonPanel({
   return (
     <section
       aria-labelledby="home-season"
-      className="on-sheet glow-lantern relative z-[2] rounded-[1.375rem] bg-surface-flat p-5 sm:p-6"
+      className="on-sheet glow-lantern relative z-lift rounded-[1.375rem] bg-surface-flat p-5 sm:p-6"
     >
       <h2 id="home-season" className="text-[1.5rem] leading-tight font-semibold sm:text-[1.75rem]">
         {title}
@@ -252,12 +252,7 @@ async function HomePage() {
     linkBanners(parseBanners(bannerGuide?.notes?.eng ?? ""), pools),
     pools,
   );
-  const listed = usableCodes(
-    readRedeemTable(await getDataTable(REDEEM_TABLE)),
-    Date.parse(`${date}T00:00:00Z`),
-  )
-    .sort((a, b) => (b.firstSeen ?? "").localeCompare(a.firstSeen ?? ""))
-    .map((code) => code.code);
+  const listed = homeCodes(await getDataTable(REDEEM_TABLE), date);
   const codes = listed.length > 0 ? listed : redeemCodes(codeGuide?.notes?.eng ?? "");
   const codesHref = "/redeemable-codes";
   const bannersHref = `/guides/${BANNER_GUIDE_SLUG}`;
@@ -364,7 +359,7 @@ async function HomePage() {
             <circle className="node" cx="96" cy="70" r="3" />
           </g>
         </svg>
-        <div className="container-page relative z-[2]">
+        <div className="container-page relative z-lift">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
             <div className="min-w-0">
               <h1 id="home-title" className="max-w-[15ch] text-hero text-balance">
@@ -567,9 +562,9 @@ async function HomePage() {
           </div>
         </section>
 
-        <Suspense fallback={null}>
+        <ContentBoundary fallback={null}>
           <BlueprintPicks limit={3} more />
-        </Suspense>
+        </ContentBoundary>
       </div>
 
       <section aria-label={t("home.peopleTabs")} className="band-night py-14 lg:py-16">

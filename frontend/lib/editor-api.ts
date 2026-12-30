@@ -73,10 +73,13 @@ export interface DailyChanges {
   removeCustom?: string[];
 }
 
+export type PushTopic = "reset" | "market";
+
 export interface PushState {
   available: boolean;
   publicKey: string;
   endpoints: string[];
+  marketEndpoints: string[];
 }
 
 export interface PushKeys {
@@ -85,6 +88,7 @@ export interface PushKeys {
   auth: string;
   locale: string;
   resetHour: number;
+  topic: PushTopic;
 }
 
 export type EditorEntity = Entity & {
@@ -959,6 +963,8 @@ export const editorApi = {
   codeReports: () => call<{ codes: ReportedCode[] }>("GET", "/api/editor/codes/reports"),
   clearCodeReports: (code: string) =>
     call<{ cleared: string }>("POST", `/api/editor/codes/${enc(code)}/reports/clear`),
+  expireCode: (code: string) =>
+    call<{ expired: string; until: string }>("POST", `/api/editor/codes/${enc(code)}/expire`),
   removeMarketListing: (listingId: string) =>
     call<{ removed: string }>("POST", `/api/editor/market/listings/${enc(listingId)}/remove`),
   friendCards: (
@@ -1143,8 +1149,8 @@ export const editorApi = {
     call<{ stars: NonNullable<PlanetProfile["stars"]> }>("POST", "/api/auth/planet/stars", body, {}, undefined, leaving),
   pushState: () => call<PushState>("GET", "/api/auth/push"),
   pushSubscribe: (body: PushKeys) => call<{ subscribed: boolean }>("POST", "/api/auth/push", body),
-  pushUnsubscribe: (endpoint: string) =>
-    call<{ subscribed: boolean }>("POST", "/api/auth/push/remove", { endpoint }),
+  pushUnsubscribe: (endpoint: string, topic: PushTopic) =>
+    call<{ subscribed: boolean }>("POST", "/api/auth/push/remove", { endpoint, topic }),
 
   namingQueue: (params: { kind?: EntityKind; limit?: number; offset?: number } = {}) =>
     call<{ total: number; items: EditorEntity[] }>(

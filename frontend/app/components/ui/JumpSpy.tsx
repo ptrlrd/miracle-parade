@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { hashOf } from "@/lib/hash";
+import { cameWithTheDocument } from "@/lib/hash-arrival";
+import { sectionInView } from "@/lib/section-in-view";
 
 const BAND_TOP = 100;
 const LINE = 140;
@@ -64,7 +66,7 @@ export function JumpSpy({ ids }: { ids: string[] }) {
     };
 
     const settle = () => {
-      if (settledAt === window.location.href) return;
+      if (settledAt === window.location.href || !cameWithTheDocument()) return;
       settledAt = window.location.href;
       const id = hashOf(window.location.hash);
       const target = targets.find((element) => element.id === id);
@@ -104,12 +106,15 @@ export function JumpSpy({ ids }: { ids: string[] }) {
     window.addEventListener("keydown", releaseOnKey);
 
     function decide() {
-      if (pinned) return;
-      const reached = targets.filter(
-        (element) => inBand.has(element.id) && element.getBoundingClientRect().top <= LINE,
-      );
-      const pick = reached.at(-1) ?? targets.find((element) => inBand.has(element.id));
-      if (pick) show(pick.id);
+      if (pinned || (inBand.size === 0 && atEnd())) return;
+      const marks = targets.map((element) => ({
+        id: element.id,
+        top: element.getBoundingClientRect().top,
+        inBand: inBand.has(element.id),
+        shown: element.getClientRects().length > 0,
+      }));
+      const id = sectionInView(marks, LINE);
+      if (id) show(id);
     };
 
     const observer = new IntersectionObserver(
@@ -126,10 +131,10 @@ export function JumpSpy({ ids }: { ids: string[] }) {
 
     const onScroll = () => {
       pin();
-      if (!pinned && atEnd() && targets.length > 0) {
-        const last = targets.at(-1)!;
-        if (last.getBoundingClientRect().top < window.innerHeight) show(last.id);
-      }
+      if (pinned) return;
+      const last = targets.at(-1)!;
+      if (atEnd() && last.getBoundingClientRect().top < window.innerHeight) show(last.id);
+      else if (inBand.size === 0) decide();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {

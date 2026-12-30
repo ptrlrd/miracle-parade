@@ -1,7 +1,6 @@
 import { withMessages } from "@/app/components/shell/withMessages";
 import { PageSkeleton } from "@/app/components/shell/PageSkeleton";
 import { ContentBoundary } from "@/app/components/server/ContentBoundary";
-import { INLINE_CONTENT } from "@/lib/inline-content";
 import type { Metadata } from "next";
 import { GuideArticle, guideMetadata } from "@/app/components/guides/GuideArticle";
 import { buildTimeSlugs } from "@/lib/site";
@@ -26,7 +25,7 @@ async function Article({ params }: Props) {
 
 function GuidePage(props: Props) {
   return (
-    <ContentBoundary inline={INLINE_CONTENT} fallback={<PageSkeleton />}>
+    <ContentBoundary fallback={<PageSkeleton />}>
       <Article {...props} />
     </ContentBoundary>
   );

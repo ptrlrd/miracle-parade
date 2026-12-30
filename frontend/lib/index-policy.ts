@@ -14,6 +14,7 @@ export const UNINDEXED_PAGES: readonly string[] = [
   "/images",
   "/developers/icons",
   "/minicorner/questions",
+  "/guides/snowspring-planet",
 ];
 
 const LEFT_OUT_PATHS: ReadonlySet<string> = new Set(

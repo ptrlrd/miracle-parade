@@ -90,14 +90,14 @@ export function NotificationBell({ className }: { className?: string }) {
       {open && (
         <div
           id={`${uid}-list`}
-          className="on-sheet absolute top-full right-0 z-40 mt-2 w-80 max-w-[calc(100vw-1.5rem)] rounded-panel border-4 border-sheet-border bg-sheet p-2 text-left text-ink shadow-pop"
+          className="on-sheet absolute top-full right-0 z-drop mt-2 w-80 max-w-[calc(100vw-1.5rem)] rounded-panel border-4 border-sheet-border bg-sheet p-2 text-left text-ink shadow-pop"
         >
           <p className="px-2 pt-1 pb-2 font-display text-lead font-extrabold">{t("notifications")}</p>
           {failed && <p className="px-2 pb-2 text-small text-muted">{t("notificationsUnreachable")}</p>}
           {!failed && !items && <p className="px-2 pb-2 text-small text-muted">{t("loading")}</p>}
           {items && items.length === 0 && <p className="px-2 pb-2 text-small text-muted">{t("noNotifications")}</p>}
           {items && items.length > 0 && (
-            <ul className="flex max-h-[min(24rem,70vh)] flex-col overflow-y-auto">
+            <ul className="flex max-h-[min(24rem,calc(100dvh-9rem))] flex-col overflow-y-auto overscroll-contain">
               {items.map((item) => (
                 <li key={item.id}>
                   <Link

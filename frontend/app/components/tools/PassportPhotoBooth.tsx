@@ -5,6 +5,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Camera, Minus, Pause, Play, 
 import { useTranslations } from "next-intl";
 import { useCharacterActions } from "@/app/components/character/actions-store";
 import { useCharacterManifest } from "@/app/components/character/manifest-store";
+import { useDressRoster } from "@/app/components/character/dress-roster-context";
 import { CharacterStage, type DressedState, type StageHandle, type StageStatus } from "@/app/components/model/CharacterStage";
 import { useNeighborName } from "@/app/components/passport/use-neighbor-name";
 import { ActionPicker } from "@/app/components/studio/ActionPicker";
@@ -25,7 +26,7 @@ import {
   blobBase64,
   composePhoto,
 } from "@/lib/passport-photo";
-import { makeRecipe } from "@/lib/passport-recipe";
+import { recipeToSave } from "@/lib/passport-recipe";
 import { NEIGHBOR_FIGURE_VIEW } from "@/lib/passport-still";
 import { viewParam } from "@/lib/passport-view";
 import type { PhotoView } from "@/lib/photo-view";
@@ -80,6 +81,7 @@ export default function PassportPhotoBooth({
   const [subject, setSubject] = useState<Subject>(neighbor ? "neighbor" : "me");
   const asNeighbor = neighbor !== null && subject === "neighbor";
   const name = useNeighborName(neighbor?.who ?? null);
+  const offered = useDressRoster();
   const own = useCharacterManifest(!asNeighbor);
   const scene = useNeighborScene(asNeighbor ? neighbor.who : null);
   const ownActions = useCharacterActions(!asNeighbor);
@@ -158,7 +160,7 @@ export default function PassportPhotoBooth({
   };
 
   async function use() {
-    const view = handle.current?.readView();
+    const view = handle.current?.readView() ?? null;
     const at = handle.current?.playbackTime() ?? null;
     const figure = handle.current?.snapshot({ width: PHOTO_SIZE.width, height: PHOTO_SIZE.height, type: "image/png" });
     if (!figure) {
@@ -168,16 +170,15 @@ export default function PassportPhotoBooth({
     setBusy(true);
     setProblem("");
     try {
+      const recipe = recipeToSave({
+        background,
+        pose: index && isMenuAction(index, pose) ? pose : null,
+        at,
+        view,
+        neighbor: asNeighbor ? { who: neighbor.who, look: neighbor.look } : null,
+        offered,
+      });
       const picture = await composePhoto(figure, background);
-      const recipe = view
-        ? makeRecipe({
-            background,
-            pose: index && isMenuAction(index, pose) ? pose : null,
-            at,
-            view,
-            neighbor: asNeighbor ? { who: neighbor.who, look: neighbor.look } : null,
-          })
-        : null;
       const result = await editorApi.setPassportPhoto(await blobBase64(picture), recipe);
       onSaved(result.photo);
     } catch (error) {
@@ -301,7 +302,7 @@ export default function PassportPhotoBooth({
             style={{ aspectRatio: `${PHOTO_RATIO.width} / ${PHOTO_RATIO.height}` }}
             className="relative isolate mx-auto w-[min(100%,calc(36dvh*5/7))] max-md:[@media(height<700px)]:w-[min(100%,calc(28dvh*5/7))] shrink-0 overflow-hidden md:col-start-1 md:row-span-2 md:row-start-1 md:mx-0 md:w-[min(18rem,calc(56dvh*5/7))] rounded-tile border border-line outline-offset-2 focus-visible:outline-[3px] focus-visible:outline-focus"
           >
-            <PhotoBackdrop id={background} className="absolute inset-0 -z-10 size-full" />
+            <PhotoBackdrop id={background} className="absolute inset-0 z-under size-full" />
             <CharacterStage
               key={subject}
               ref={handle}

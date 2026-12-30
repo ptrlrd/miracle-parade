@@ -105,7 +105,7 @@ export async function HairDyeGrid({ table, section, locale, lookup }: DataVisual
             <tr className="bg-panel">
               <th
                 scope="col"
-                className="sticky left-0 z-[1] min-w-24 border-e-2 border-line bg-panel p-2 text-start"
+                className="sticky left-0 z-edge min-w-24 border-e-2 border-line bg-panel p-2 text-start"
               >
                 <span className="sr-only">{t("corner")}</span>
               </th>
@@ -121,7 +121,7 @@ export async function HairDyeGrid({ table, section, locale, lookup }: DataVisual
               <tr key={rowKey} className="border-t border-line">
                 <th
                   scope="row"
-                  className="sticky left-0 z-[1] min-w-24 border-e-2 border-line bg-panel p-2 text-start align-middle"
+                  className="sticky left-0 z-edge min-w-24 border-e-2 border-line bg-panel p-2 text-start align-middle"
                 >
                   {identity(rowKey)}
                 </th>

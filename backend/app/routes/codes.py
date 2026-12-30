@@ -70,3 +70,12 @@ def clear_reports(
 ) -> dict[str, Any]:
     code_reports.clear(db, actor, code)
     return {"cleared": code.upper()}
+
+
+@router.post("/{code}/expire")
+def expire_code(
+    code: str = CODE,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    return code_reports.expire(db, actor, code)

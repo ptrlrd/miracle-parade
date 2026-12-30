@@ -19,7 +19,7 @@ import {
   SEGMENT_KINDS,
   type RouteSegment,
 } from "@/lib/entity-links";
-import { inspoCardPath } from "@/lib/inspo";
+import { inspoCardItemSlug, inspoCardPath } from "@/lib/inspo";
 import { localize } from "@/lib/localize";
 import { currentPath } from "@/lib/moved-routes";
 import { buildLookup, type NameLookup, type NameRow } from "@/lib/name-lookup";
@@ -657,6 +657,12 @@ function score(entity: Entity, q: string, locale: Locale): number {
   return 0;
 }
 
+async function searchResultHref(result: SearchResult): Promise<string> {
+  const item = result.kind === "recipe" ? inspoCardItemSlug(result.slug) : null;
+  if (item && (await hasEntityPage("furniture", item))) return inspoCardPath(result.slug)!;
+  return currentPath(result.href);
+}
+
 export async function search(
   query: string,
   locale: Locale = DEFAULT_LOCALE,
@@ -668,13 +674,14 @@ export async function search(
   if (remote()) {
     const path = `/api/search${buildQuery({ q: query.trim(), lang: locale, limit: perGroup })}`;
     const found = (await backendGetFresh<SearchResponse>(path))?.groups ?? [];
-    return found.map((group) => ({
-      ...group,
-      results: group.results.map((result) => ({
-        ...result,
-        href: (result.kind === "recipe" && inspoCardPath(result.slug)) || currentPath(result.href),
+    return Promise.all(
+      found.map(async (group) => ({
+        ...group,
+        results: await Promise.all(
+          group.results.map(async (result) => ({ ...result, href: await searchResultHref(result) })),
+        ),
       })),
-    }));
+    );
   }
   const groups: (SearchGroup & { best: number })[] = [];
   for (const kind of ENTITY_KINDS) {
@@ -690,7 +697,7 @@ export async function search(
         slug: entity.slug,
         name: localize(entity.name, locale),
         description: localize(entity.description, locale),
-        href: entityHref(entity),
+        href: entityHref(entity, (item) => PUBLIC.furniture.some((each) => each.slug === item)),
         catalogNo: entity.catalogNo,
         art: artSource(entity),
         ...("category" in entity ? { category: entity.category } : {}),

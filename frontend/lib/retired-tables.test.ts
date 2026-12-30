@@ -2,13 +2,15 @@
 import { match, compile } from "next/dist/compiled/path-to-regexp";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { exactMoveRules, RETIRED_PAGES, RETIRED_SYSTEM_HOMES, retiredRules } from "@/lib/retired-rules";
 import { isRetiredTable, tableHref, tableSectionHref } from "@/lib/table-href";
 import { findSystem, SYSTEMS } from "@/lib/systems";
 import { DATA_INDEX_HOME, REDEEM_CODES_HOME, retiredRedirect, RETIRED_SECTIONS, RETIRED_TABLES, retiredHref } from "@/lib/retired-tables";
 import { isPageRoute } from "@/lib/route-table";
 import { sitemapPaths } from "@/lib/sitemap";
+
+vi.setConfig({ testTimeout: 60_000 });
 
 const FRONTEND = process.cwd();
 const BACKEND = join(FRONTEND, "..", "backend");

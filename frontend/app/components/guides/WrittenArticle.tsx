@@ -14,7 +14,8 @@ import type { Locale } from "@/i18n/locales";
 import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { localize } from "@/lib/localize";
-import { faqPageData, plainText, splitFaq, splitQa, tableOfContents } from "@/lib/markdown";
+import { robotsFor, UNINDEXED_PAGES } from "@/lib/index-policy";
+import { faqPageData, plainText, splitFaq, splitOpening, splitQa, tableOfContents } from "@/lib/markdown";
 import type { FaqItem, FaqSection, QaSplit, TocEntry } from "@/lib/markdown";
 import {
   absoluteUrl,
@@ -72,6 +73,7 @@ export async function writtenMetadata(
       modifiedTime: page.updatedAt,
     },
     twitter: twitterCard(share.images),
+    ...(UNINDEXED_PAGES.includes(href) ? { robots: robotsFor(href, locale) } : {}),
   };
 }
 
@@ -109,10 +111,22 @@ function FaqBlock({ faq }: { faq: FaqSection }) {
   );
 }
 
-function QaBlock({ qa, filter }: { qa: QaSplit; filter: ReactNode }) {
+function Opened({ markdown, slot }: { markdown: string; slot?: ReactNode }) {
+  if (!slot) return markdown ? <Markdown className="prose-wide mt-6">{markdown}</Markdown> : null;
+  const { opening, rest } = splitOpening(markdown);
   return (
     <>
-      {qa.before && <Markdown className="prose-wide mt-6">{qa.before}</Markdown>}
+      {opening && <Markdown className="prose-wide mt-6">{opening}</Markdown>}
+      {slot}
+      {rest && <Markdown className="prose-wide mt-8">{rest}</Markdown>}
+    </>
+  );
+}
+
+function QaBlock({ qa, filter, afterOpening }: { qa: QaSplit; filter: ReactNode; afterOpening?: ReactNode }) {
+  return (
+    <>
+      <Opened markdown={qa.before} slot={afterOpening} />
       {filter}
       <div id="qa-list">
         {qa.sections.map((section) => (
@@ -137,9 +151,11 @@ export async function WrittenArticle({
   words,
   heading,
   lead,
+  afterOpening,
   appendix,
   tone = "starsea",
   trimBody,
+  foldQuestions = true,
 }: {
   page: WrittenPage;
   href: string;
@@ -148,9 +164,11 @@ export async function WrittenArticle({
   words: { noBody: string; footer: string; edit: string };
   heading?: string;
   lead?: ReactNode;
+  afterOpening?: ReactNode;
   appendix?: { toc: TocEntry[]; node: ReactNode } | null;
   tone?: LeafTone;
   trimBody?: (markdown: string) => string;
+  foldQuestions?: boolean;
 }) {
   const [t, format, locale] = await Promise.all([
     getTranslations(),
@@ -163,7 +181,7 @@ export async function WrittenArticle({
   const body = trimBody ? trimBody(written) : written;
   const toc = [...tableOfContents(body), ...(appendix?.toc ?? [])];
   const { before, faq, after } = splitFaq(body);
-  const qa = faq ? null : splitQa(body);
+  const qa = faq || !foldQuestions ? null : splitQa(body);
   const qaTotal = qa?.sections.reduce((sum, section) => sum + section.items.length, 0) ?? 0;
   const faqItems = faq?.items ?? qa?.sections.flatMap((section) => section.items) ?? [];
   const showToc = toc.length > 2;
@@ -200,6 +218,7 @@ export async function WrittenArticle({
   const content = qa ? (
     <QaBlock
       qa={qa}
+      afterOpening={afterOpening}
       filter={
         <QaFilter
           target="qa-list"
@@ -216,12 +235,12 @@ export async function WrittenArticle({
     />
   ) : faq ? (
     <>
-      {before && <Markdown className="prose-wide mt-6">{before}</Markdown>}
+      <Opened markdown={before} slot={afterOpening} />
       <FaqBlock faq={faq} />
       {after && <Markdown className="prose-wide mt-8">{after}</Markdown>}
     </>
   ) : body ? (
-    <Markdown className="prose-wide mt-6">{body}</Markdown>
+    <Opened markdown={body} slot={afterOpening} />
   ) : (
     <p className="mt-6 text-muted">{words.noBody}</p>
   );
