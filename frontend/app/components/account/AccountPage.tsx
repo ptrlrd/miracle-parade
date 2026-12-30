@@ -149,8 +149,9 @@ export function AccountPage({
       <AccountBand
         me={me}
         title={bandTitle}
-        lead={waiting ? "\u00a0" : !me ? signedOutLead : undefined}
-        action={waiting ? <span aria-hidden className="block h-12 w-24" /> : !me ? signedOutAction : undefined}
+        waiting={waiting}
+        lead={!me ? signedOutLead : undefined}
+        action={!me ? signedOutAction : undefined}
       />
       <PageBody className="min-h-[calc(100svh-17.5rem)]">
         {waiting ? (

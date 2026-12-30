@@ -34,11 +34,13 @@ export function AccountBand({
   title,
   lead,
   action,
+  waiting = false,
 }: {
   me: Me | null;
   title: string;
   lead?: ReactNode;
   action?: ReactNode;
+  waiting?: boolean;
 }) {
   const e = useTranslations("editor");
   return (
@@ -56,11 +58,24 @@ export function AccountBand({
             </span>
             <Tag>{e(`role.${me.user.role}`)}</Tag>
           </span>
+        ) : waiting ? (
+          <span aria-hidden className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>{"\u00a0"}</span>
+            <Tag className="invisible">{"\u00a0"}</Tag>
+          </span>
         ) : (
           lead
         )
       }
-      actions={me ? <AccountAvatar user={me.user} className="size-14 text-headline sm:size-16" /> : action}
+      actions={
+        me ? (
+          <AccountAvatar user={me.user} className="size-14 text-headline sm:size-16" />
+        ) : waiting ? (
+          <span aria-hidden className="block size-14 sm:size-16" />
+        ) : (
+          action
+        )
+      }
     />
   );
 }

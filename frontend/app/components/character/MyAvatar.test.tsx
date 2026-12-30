@@ -14,6 +14,8 @@ interface StageProps {
   quality?: StageQuality;
   autoRotate?: boolean;
   lively?: boolean;
+  easeIn?: boolean;
+  coveredOnly?: boolean;
 }
 
 const page = vi.hoisted(() => ({
@@ -110,6 +112,14 @@ describe("my character", () => {
   it.each(["loading", "missing"])("stands in today's pose while the motion list is %s", (status) => {
     page.actions = { status };
     expect(stageOf().motion).toBeNull();
+  });
+
+  it("is never drawn without its covering clothes", () => {
+    expect(stageOf().coveredOnly).toBe(true);
+  });
+
+  it("eases from the standing pose into an idle that arrives late", () => {
+    expect(stageOf().easeIn).toBe(true);
   });
 
   it("draws at most 30 frames a second, does not spin, and keeps its framing", () => {

@@ -23,3 +23,24 @@ export type StageOutcome = "keep" | "unavailable";
 export function refusalOutcome(shownBefore: boolean): StageOutcome {
   return shownBefore ? "keep" : "unavailable";
 }
+
+export interface StageTrouble {
+  broken: boolean;
+  refused: boolean;
+  late: boolean;
+}
+
+export type StageEvent = "broken" | "refused" | "late" | "covered";
+
+export const NO_TROUBLE: StageTrouble = { broken: false, refused: false, late: false };
+
+export function stageTrouble(state: StageTrouble, event: StageEvent): StageTrouble {
+  if (event === "covered") return state.refused || state.late ? { ...state, refused: false, late: false } : state;
+  return state[event] ? state : { ...state, [event]: true };
+}
+
+export function inTrouble(state: StageTrouble): boolean {
+  return state.broken || state.refused || state.late;
+}
+
+export const WAITING_STAGE = "pointer-events-none absolute top-0 left-0 size-px overflow-hidden opacity-0";

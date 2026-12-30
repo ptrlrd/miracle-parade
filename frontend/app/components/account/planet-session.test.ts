@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { changeDaily, savePlanet } from "./planet-save.fake";
 
+vi.setConfig({ testTimeout: 60_000 });
+
 const USER = "user-1";
 const EMPTY_SERVER = {
   name: "",

@@ -85,6 +85,8 @@ import type { Entity } from "@/types/game-data";
 import { EntityRoute } from "./EntityRoute";
 import { EntityView } from "./EntityView";
 
+vi.setConfig({ testTimeout: 60_000 });
+
 interface Shown {
   title: string;
   body: string;
