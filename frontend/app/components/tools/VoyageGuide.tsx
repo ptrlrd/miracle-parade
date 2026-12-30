@@ -731,7 +731,7 @@ function ZoneMap({
               left: Math.min(Math.max(open.center.x, 80), Math.max(width - 80, 80)),
               top: open.rect.bottom + 4,
             }}
-            className="absolute z-10 flex w-40 -translate-x-1/2 flex-col rounded-ctl bg-paper p-1 text-ink shadow-pop"
+            className="absolute z-drop flex w-40 -translate-x-1/2 flex-col rounded-ctl bg-paper p-1 text-ink shadow-pop"
           >
             {open.members.map((member) => (
               <button

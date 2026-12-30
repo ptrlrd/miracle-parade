@@ -94,7 +94,7 @@ export function HoverCard({ card, children, display = "block", className }: Hove
           <div
             aria-hidden
             style={{ ...position, width: CARD_WIDTH }}
-            className="pointer-events-none fixed z-40 hidden transition-opacity duration-150 ease-out md:block starting:opacity-0"
+            className="pointer-events-none fixed z-float hidden transition-opacity duration-150 ease-out md:block starting:opacity-0"
           >
             {card}
           </div>,

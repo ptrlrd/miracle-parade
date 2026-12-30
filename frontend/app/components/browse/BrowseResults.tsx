@@ -199,10 +199,10 @@ export function EntityTile({
         id={item.id}
         kind={item.kind}
         name={item.name}
-        className="absolute top-1.5 right-1.5 z-10"
+        className="absolute top-1.5 right-1.5 z-lift"
       />
       {item.kind === "critter" && (
-        <div className="absolute top-1.5 left-1.5 z-10 flex items-center">
+        <div className="absolute top-1.5 left-1.5 z-lift flex items-center">
           <StarsCycle id={item.id} name={item.name} />
           <RadiantToggle id={item.id} kind={item.kind} name={item.name} />
         </div>

@@ -35,7 +35,7 @@ function CookListButtonView({
       aria-label={t(picked ? "inListLabel" : "addLabel", { name })}
       onClick={toggle}
       className={cn(
-        "relative z-10 flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-ctl border-2 px-2 py-1 text-center text-fine leading-tight font-extrabold transition-colors duration-150",
+        "relative z-lift flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-ctl border-2 px-2 py-1 text-center text-fine leading-tight font-extrabold transition-colors duration-150",
         picked
           ? "border-pick bg-pick text-pick-ink"
           : "border-line-strong bg-transparent text-ink hover:bg-raise",

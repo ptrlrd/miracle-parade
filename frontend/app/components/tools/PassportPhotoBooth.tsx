@@ -302,7 +302,7 @@ export default function PassportPhotoBooth({
             style={{ aspectRatio: `${PHOTO_RATIO.width} / ${PHOTO_RATIO.height}` }}
             className="relative isolate mx-auto w-[min(100%,calc(36dvh*5/7))] max-md:[@media(height<700px)]:w-[min(100%,calc(28dvh*5/7))] shrink-0 overflow-hidden md:col-start-1 md:row-span-2 md:row-start-1 md:mx-0 md:w-[min(18rem,calc(56dvh*5/7))] rounded-tile border border-line outline-offset-2 focus-visible:outline-[3px] focus-visible:outline-focus"
           >
-            <PhotoBackdrop id={background} className="absolute inset-0 -z-10 size-full" />
+            <PhotoBackdrop id={background} className="absolute inset-0 z-under size-full" />
             <CharacterStage
               key={subject}
               ref={handle}

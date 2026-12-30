@@ -6,6 +6,13 @@
       {
         "date": "2026-12-29",
         "title": {
+          "eng": "Every tool now has its own place in the menu, from the House planner to the Discord bot, and an open menu is no longer covered by the bars on the page"
+        },
+        "href": "/tools"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
           "eng": "Achievements are easier to scan: each one is a short row with its goal, steps and points, and all 113 titles are listed by how you earn them"
         },
         "href": "/achievements"

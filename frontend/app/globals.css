@@ -336,7 +336,7 @@
 .kookoo-sky {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-index-under);
   overflow: hidden;
   pointer-events: none;
   color: var(--chain);
@@ -371,6 +371,24 @@
   --font-weight-extrabold: 700;
   --font-weight-black: 800;
 }
+
+@theme static {
+  --z-index-under: -1;
+  --z-index-cover: 1;
+  --z-index-lift: 2;
+  --z-index-edge: 3;
+  --z-index-bar: 10;
+  --z-index-drop: 20;
+  --z-index-dock: 30;
+  --z-index-float: 40;
+  --z-index-notice: 50;
+  --z-index-header: 60;
+  --z-index-full: 70;
+  --z-index-skip: 80;
+}
+
+@custom-variant short (@media (height < 30rem));
+@custom-variant low-mouse (@media (height < 40rem) and (not (pointer: coarse)));
 
 @theme inline {
   --container-measure: var(--measure);
@@ -1603,14 +1621,14 @@ body {
   .studio-stage {
     position: sticky;
     top: var(--spacing-header);
-    z-index: 20;
+    z-index: var(--z-index-bar);
     height: var(--studio-stage);
     background: var(--ground);
   }
   .studio-tabs {
     position: sticky;
     top: calc(var(--spacing-header) + var(--studio-stage));
-    z-index: 20;
+    z-index: var(--z-index-bar);
     height: var(--studio-tabs);
     padding-inline: var(--spacing-gutter);
     overflow: hidden;
@@ -1635,7 +1653,7 @@ body {
     position: fixed;
     inset-inline: 0;
     bottom: calc(var(--spacing-tabbar) + env(safe-area-inset-bottom));
-    z-index: 30;
+    z-index: var(--z-index-dock);
     height: var(--studio-bar);
     padding-inline: var(--spacing-gutter);
     background: var(--sheet);
@@ -2080,7 +2098,7 @@ html.ask-open-phone body {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: var(--z-index-cover);
   }
   @media (hover: hover) {
     .entry-card:hover {
@@ -2242,7 +2260,7 @@ html.ask-open-phone body {
   .vignette-detail:target {
     position: fixed;
     inset: 0;
-    z-index: 60;
+    z-index: var(--z-index-full);
     display: flex;
     align-items: flex-end;
     justify-content: center;

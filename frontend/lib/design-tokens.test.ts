@@ -52,6 +52,24 @@ describe("design tokens in components", () => {
     ).toEqual([]);
   });
 
+  it("takes every layer from the --z-index tokens, listed from the lowest to the highest", () => {
+    const css = readFileSync(join(ROOT, "app/globals.css"), "utf8");
+    const layers = [...css.matchAll(/^\s*--z-index-([a-z]+): (-?\d+);/gm)].map((m) => ({ name: m[1], at: Number(m[2]) }));
+    expect(layers.map((layer) => layer.name)).toEqual([
+      "under", "cover", "lift", "edge", "bar", "drop", "dock", "float", "notice", "header", "full", "skip",
+    ]);
+    expect(layers.map((layer) => layer.at)).toEqual(layers.map((layer) => layer.at).sort((a, b) => a - b));
+    expect([...css.matchAll(/z-index:(?!\s*var\(--z-index-)[^;]+;/g)].map((m) => m[0])).toEqual([]);
+    const hits: string[] = [];
+    for (const f of files) {
+      const src = readFileSync(f, "utf8");
+      for (const m of src.matchAll(/(?<=[\s"'`:])-?z-(?:\d+|\[[^\]]+\])(?=[\s"'`])|\bzIndex\b/g)) {
+        hits.push(`${rel(f)}:${src.slice(0, m.index).split("\n").length} ${m[0]}`);
+      }
+    }
+    expect(hits, "Use a layer utility such as z-bar or z-dock. See Layers in DESIGN.md.").toEqual([]);
+  });
+
   it("does not hardcode hex colors", () => {
     const hits: string[] = [];
     for (const f of files) {

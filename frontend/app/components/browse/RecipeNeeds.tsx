@@ -49,7 +49,7 @@ function NeedLabel({ need }: { need: RecipeNeed }) {
     <li
       ref={ref}
       aria-hidden
-      className="group/label pointer-events-none absolute top-0 left-0 z-10 w-max max-w-[min(16rem,calc(100%-4px))] rounded-ctl bg-pick px-2.5 py-1 text-fine font-bold [overflow-wrap:anywhere] text-pick-ink"
+      className="group/label pointer-events-none absolute top-0 left-0 z-lift w-max max-w-[min(16rem,calc(100%-4px))] rounded-ctl bg-pick px-2.5 py-1 text-fine font-bold [overflow-wrap:anywhere] text-pick-ink"
     >
       {need.name} ×{need.count}
       <span className="absolute -bottom-1 left-[var(--pointer)] size-2 -translate-x-1/2 rotate-45 bg-pick group-data-below/label:-top-1 group-data-below/label:bottom-auto" />

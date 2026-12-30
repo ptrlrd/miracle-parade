@@ -42,9 +42,9 @@ const RING = 2 * Math.PI * 19;
 const PHONE = "(max-width: 639px)";
 const TOUCH = "(pointer: coarse)";
 const SPOT =
-  "cook-lift-ask fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+var(--ask-lift,1.75rem))] size-14 rounded-full border-[3px] border-paper shadow-[0_4px_0_var(--edge)] lg:right-6 lg:bottom-6 lg:size-20 lg:border-4 lg:shadow-[0_5px_0_var(--edge)]";
+  "cook-lift-ask fixed right-3 z-float bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+var(--ask-lift,1.75rem))] size-14 rounded-full border-[3px] border-paper shadow-[0_4px_0_var(--edge)] lg:right-6 lg:bottom-6 lg:size-20 lg:border-4 lg:shadow-[0_5px_0_var(--edge)]";
 const WINDOW =
-  "fixed inset-x-0 top-[var(--ask-top,0px)] z-50 h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+6.25rem)] sm:z-40 sm:h-auto sm:w-[23.75rem] lg:top-auto lg:right-6 lg:bottom-32 lg:h-[min(35rem,calc(100dvh-13.25rem))]";
+  "fixed inset-x-0 top-[var(--ask-top,0px)] z-full h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+6.25rem)] sm:z-float sm:h-auto sm:w-[23.75rem] lg:top-auto lg:right-6 lg:bottom-32 lg:h-[min(35rem,calc(100dvh-13.25rem))]";
 const CALM = "[-webkit-tap-highlight-color:transparent] touch-manipulation";
 
 function matches(query: string): boolean {
@@ -609,7 +609,7 @@ export function AskSite() {
                 id={`${uid}-stickers`}
                 role="group"
                 aria-label={t("stickers")}
-                className="absolute bottom-full left-2 z-10 mb-2 grid max-w-[calc(100%-1rem)] grid-cols-5 gap-1 rounded-[1.25rem] border-2 border-bar-raise bg-bar p-2 shadow-[0_4px_0_var(--edge)]"
+                className="absolute bottom-full left-2 z-drop mb-2 grid max-w-[calc(100%-1rem)] grid-cols-5 gap-1 rounded-[1.25rem] border-2 border-bar-raise bg-bar p-2 shadow-[0_4px_0_var(--edge)]"
               >
                 {SENT_STICKERS.map((sticker) => (
                   <button

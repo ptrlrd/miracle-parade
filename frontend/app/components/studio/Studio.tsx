@@ -128,7 +128,7 @@ function StudioWaiting({
     <div className="studio-shell">
       <div className="studio-stage">
         <div data-backdrop={baseOfBackground(background)} className="studio-backdrop relative size-full overflow-hidden rounded-panel max-lg:rounded-none">
-          <div className="absolute top-1 left-2 z-20 lg:top-3 lg:left-3">{picker}</div>
+          <div className="absolute top-1 left-2 z-edge lg:top-3 lg:left-3">{picker}</div>
           <StageState state={missing ? "failed" : "loading"} name={name} onRetry={onRetry} />
         </div>
       </div>

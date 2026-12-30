@@ -117,8 +117,27 @@ One centered column, 1288px with a fluid gutter. Page types:
 
 Inner pages end flat. Hills, afterglow and the constellation appear on the home page only.
 
+## Layers
+
+One ordered set of `--z-index-*` tokens in `app/globals.css`, used as `z-bar`, `z-dock` and so on. A numeric z-index fails `lib/design-tokens.test.ts`. From the lowest to the highest:
+
+| Token | What sits there |
+|---|---|
+| `under`, `cover`, `lift`, `edge` | Parts of one piece: a backdrop behind it, the stretched card link, a control above that link, a pinned table column |
+| `bar` | Rows pinned under the header: the jump row, Market filters, the studio stage and tabs, Back to top |
+| `drop` | A small menu opened from the page |
+| `dock` | Bars at the bottom of the window: the studio bar, the cooking list, the phone tab bar |
+| `float` | The Ask button and its window, hover previews |
+| `notice` | Consent, install and sign-in notices, short status messages |
+| `header` | The site header with everything it opens: Browse, languages, notifications |
+| `full` | A layer that takes the whole window, such as the Ask window on a phone |
+| `skip` | The skip link |
+
+The header is its own stacking context, so a menu inside it is only as high as `header`; the value on the menu itself does not reach the page. Dialogs (the phone menu, search, studio dialogs) use the browser's top layer and sit above all of these.
+
 ## Components
 
+- **Menus**: `app/components/shell/menu-groups.ts` holds the groups for both menus, seven entries or fewer each. A tool sits in the group of the thing it is for; Tools lists them all. An open menu always fits the window: its content scrolls inside it, with an arrow while there is more below.
 - **Buttons**: rectangular, 8px, 44px tall. Primary lantern with `lantern-ink`; secondary `raise` fill; quiet. No pills, no colored nav dots, no corner brackets.
 - **Chips and tags**: `chip` fill, selected is `pick`. Tags are 6px rectangles.
 - **Inputs**: `paper` fill with a 1px `line-strong` ring, 48px (44px compact).

@@ -1,12 +1,13 @@
 "use client";
 
-import { Suspense, useCallback, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { UserRound } from "lucide-react";
 import { SignInLink } from "@/app/components/account/AccountButton";
 import { SignOutButton } from "@/app/components/account/SignOutButton";
 import { useAccount } from "@/app/components/account/account-store";
 import { iconButtonClasses } from "@/app/components/ui/Button";
+import { ScrollFade } from "@/app/components/ui/ScrollFade";
 import { InstallLink } from "@/app/components/install/InstallLink";
 import { Link, usePathname } from "@/i18n/navigation";
 import ThemeToggle from "@/app/components/ThemeToggle";
@@ -19,21 +20,15 @@ import { timeLeft } from "@/lib/market-board";
 import { useCommunitySections } from "./community-sections";
 import { DiscordIcon, Icon, InstagramIcon, KofiIcon, TikTokIcon, XIcon, YouTubeIcon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
+import { activeEntry, PHONE_GROUPS, PHONE_TOP_ENTRY, type MenuNames } from "./menu-groups";
+import { MenuScroller } from "./MenuScroller";
 import Modal from "./Modal";
-import { isActive, isNew, MENU_ITEMS, PASSPORT_ITEM, type NavItemKey } from "./nav";
+import { isActive, isNew, PASSPORT_ITEM } from "./nav";
 import { NewBadge } from "./NewBadge";
-import { SectionArt, type ArtKey } from "./SectionArt";
-import { ArtMark } from "@/app/components/icons/ArtMark";
+import { ArtMark, type MarkName } from "@/app/components/icons/ArtMark";
+import { useMenuLabels } from "./use-menu-labels";
 import { useShellStrings } from "./strings";
 
-const APPS: { key: NavItemKey | typeof PASSPORT_ITEM.key; href: string }[] = MENU_ITEMS.flatMap((item) =>
-  item.key === "market" ? [item, PASSPORT_ITEM] : [item],
-);
-const appArt = (active: boolean) =>
-  cn(
-    "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-    active && "outline-[3px] outline-offset-2 outline-focus",
-  );
 const SOCIAL_APPS = {
   X: { icon: XIcon, tile: "bg-social-x text-snow" },
   Instagram: { icon: InstagramIcon, tile: "bg-(image:--social-instagram) text-snow" },
@@ -43,7 +38,11 @@ const SOCIAL_APPS = {
 const TILE =
   "flex size-[3.75rem] items-center justify-center rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5";
 const APP_LINK = "group/app flex flex-col items-center gap-1.5 rounded-ctl text-center";
-const APP_LABEL = "line-clamp-3 max-w-full font-display text-[0.8125rem] leading-tight font-extrabold tracking-tight hyphens-auto [overflow-wrap:anywhere]";
+const APP_GRID = "-mx-1.5 grid grid-cols-4 gap-y-3.5 lg:grid-cols-7 lg:gap-y-4 short:grid-cols-7";
+const GROUP_HEADING = "mb-2 px-1 text-fine font-bold text-muted outline-none";
+const TOP_LINK =
+  "flex min-h-14 items-center gap-2.5 rounded-panel border border-line px-2 py-1.5 text-small leading-tight font-bold text-ink transition-colors duration-150 hover:bg-hover";
+const APP_LABEL = "w-full text-micro leading-tight font-bold tracking-tight hyphens-auto [overflow-wrap:anywhere]";
 const PAGES = [
   { key: "about", href: "/about", art: "book", label: "menuAbout" },
   { key: "api", href: "/developers", art: "code", label: "menuApi" },
@@ -68,31 +67,103 @@ function ResetClock() {
   return <span className="tabular-nums">{t("phoneReset", timeLeft(nextReset(now, resetHour).getTime(), now))}</span>;
 }
 
+function App({
+  href,
+  art,
+  label,
+  active,
+  onOpen,
+}: {
+  href: string;
+  art: MarkName;
+  label: string;
+  active: boolean;
+  onOpen: () => void;
+}) {
+  return (
+    <li className="min-w-0">
+      <Link href={href} onClick={onOpen} aria-current={active ? "page" : undefined} className={APP_LINK}>
+        <ArtMark
+          name={art}
+          className={cn(
+            "size-[3.75rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
+            active && "outline-[3px] outline-offset-2 outline-focus",
+          )}
+        />
+        <span className={APP_LABEL}>{label}</span>
+      </Link>
+    </li>
+  );
+}
+
+function AppGroup({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return (
+    <section data-menu-group={id} aria-labelledby={`menu-${id}`}>
+      <h3 id={`menu-${id}`} tabIndex={-1} className={GROUP_HEADING}>
+        {label}
+      </h3>
+      <ul className={APP_GRID}>{children}</ul>
+    </section>
+  );
+}
+
 function CommunityApps({ pathname, onOpen }: { pathname: string | null; onOpen: () => void }) {
+  const t = useTranslations("nav");
   const sections = useCommunitySections();
-  return sections.map((section) => {
-    const href = communitySectionHref(section.slug);
-    const active = isActive(pathname, href);
-    return (
-      <li key={`community-${section.slug}`} className="min-w-0">
-        <Link
-          href={href}
-          onClick={onOpen}
-          aria-current={active ? "page" : undefined}
-          className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
-        >
-          <SectionArt
-            section="community"
-            className={cn(
-              "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-              active && "outline-[3px] outline-offset-2 outline-action-press",
-            )}
+  if (sections.length === 0) return null;
+  return (
+    <AppGroup id="community" label={t("groups.community")}>
+      {sections.map((section) => {
+        const href = communitySectionHref(section.slug);
+        return (
+          <App
+            key={section.slug}
+            href={href}
+            art="community"
+            label={section.name}
+            active={isActive(pathname, href)}
+            onOpen={onOpen}
           />
-          <span className={APP_LABEL}>{section.name}</span>
-        </Link>
-      </li>
-    );
-  });
+        );
+      })}
+    </AppGroup>
+  );
+}
+
+function GroupJumps({
+  current,
+  groups,
+  onJump,
+}: {
+  current: string;
+  groups: { key: string; label: string }[];
+  onJump: (key: string) => void;
+}) {
+  const s = useShellStrings();
+  const row = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    row.current?.querySelector("[aria-current]")?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [current]);
+  return (
+    <nav aria-label={s.sections} className="-mx-2 border-t border-line lg:hidden short:hidden">
+      <ScrollFade className="overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul ref={row} className="flex w-max flex-nowrap">
+          {groups.map((group) => (
+            <li key={group.key} className="flex-none">
+              <button
+                type="button"
+                aria-current={group.key === current ? "true" : undefined}
+                onClick={() => onJump(group.key)}
+                className="jump-link cursor-pointer"
+              >
+                {group.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </ScrollFade>
+    </nav>
+  );
 }
 
 function OutsideApp({
@@ -122,7 +193,7 @@ function OutsideApp({
   );
 }
 
-function Menu({ pathname }: { pathname: string | null }) {
+function Menu({ pathname, names }: { pathname: string | null; names: MenuNames }) {
   const t = useTranslations("nav");
   const shell = useTranslations("shell");
   const site = useTranslations("site");
@@ -130,18 +201,34 @@ function Menu({ pathname }: { pathname: string | null }) {
   const account = useAccount();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  const observer = useRef<ResizeObserver | null>(null);
-  const [more, setMore] = useState(false);
-  const measure = (list: HTMLElement) =>
-    setMore(list.scrollHeight - list.scrollTop - list.clientHeight > 8);
-  const apps = useCallback((list: HTMLDivElement | null) => {
-    observer.current?.disconnect();
-    observer.current = null;
-    if (!list) return;
-    observer.current = new ResizeObserver(() => measure(list));
-    observer.current.observe(list);
-    if (list.firstElementChild) observer.current.observe(list.firstElementChild);
-  }, []);
+  const { entryLabel, groupLabel } = useMenuLabels(names);
+  const currentEntry = activeEntry(pathname);
+  const list = useRef<HTMLDivElement>(null);
+  const picked = useRef<string | null>(null);
+  const [group, setGroup] = useState<string>(PHONE_GROUPS[0].key);
+
+  const groupsIn = () => [
+    ...(list.current?.querySelectorAll<HTMLElement>("[data-menu-group]") ?? []),
+  ];
+  const follow = (scroller: HTMLElement) => {
+    const atEnd = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 8;
+    if (atEnd && picked.current) return setGroup(picked.current);
+    const edge = scroller.getBoundingClientRect().top + 16;
+    const reached = groupsIn().filter(
+      (section) =>
+        section.getBoundingClientRect().top <= edge && PHONE_GROUPS.some((entry) => entry.key === section.dataset.menuGroup),
+    );
+    setGroup(reached.at(-1)?.dataset.menuGroup ?? PHONE_GROUPS[0].key);
+  };
+  const jump = (key: string) => {
+    const target = groupsIn().find((section) => section.dataset.menuGroup === key);
+    if (!target) return;
+    picked.current = key;
+    setGroup(key);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+    target.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+  };
 
   return (
     <>
@@ -159,132 +246,137 @@ function Menu({ pathname }: { pathname: string | null }) {
         <Modal
           onClose={close}
           label={s.menu}
-          className="items-end justify-center p-3 sm:items-center lg:items-start lg:justify-end lg:p-0"
+          className="items-end justify-center p-3 sm:items-center lg:items-start lg:justify-end lg:p-0 short:items-center short:p-1.5"
         >
-          <div className="on-sheet flex max-h-[92dvh] w-full max-w-[23rem] flex-col rounded-[2.75rem] border-[6px] border-bar bg-sheet ring-1 ring-night-line px-5 pt-5 pb-4 text-ink shadow-pop lg:mt-[calc(var(--spacing-header)+0.75rem)] lg:mr-[calc(max(0px,(100vw-80.5rem)/2)+var(--spacing-gutter))] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:max-w-[36rem] xl:max-w-[41rem] lg:rounded-[2.25rem] lg:px-6 lg:pt-6">
-            <div className="flex items-center justify-between gap-3 text-fine font-extrabold text-muted">
-              <ResetClock />
-              <LocaleSwitcher />
-            </div>
-            <h2 className="mt-2 text-headline leading-tight">{site("name")}</h2>
-            {account.status === "signedIn" ? (
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <p className="text-fine font-bold text-muted">{shell("phoneUser", { name: account.me.user.username })}</p>
-                <SignOutButton size="compact" />
+          <div className="on-sheet flex max-h-[92dvh] w-full max-w-[23rem] flex-col rounded-[2.75rem] border-[6px] border-bar bg-sheet ring-1 ring-night-line px-5 pt-5 pb-4 text-ink shadow-pop lg:mt-[calc(var(--spacing-header)+0.75rem)] lg:mr-[calc(max(0px,(100vw-80.5rem)/2)+var(--spacing-gutter))] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:max-w-[41rem] lg:rounded-[2.25rem] lg:px-6 lg:pt-6 short:max-h-[calc(100dvh-0.75rem)] short:max-w-[44rem] short:rounded-[1.75rem] short:pt-2 short:pb-2">
+            <div className="short:flex short:flex-row-reverse short:items-center short:justify-between short:gap-4">
+              <div className="flex items-center justify-between gap-3 text-fine font-extrabold text-muted">
+                <ResetClock />
+                <LocaleSwitcher />
               </div>
-            ) : (
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <p className="text-fine font-bold text-muted">{shell("phoneSignIn")}</p>
-                <SignInLink />
-              </div>
-            )}
-            <InstallLink onOpen={close} className="link mt-1 block self-start text-left text-fine font-extrabold" />
-            <div className="relative mt-3 flex min-h-0 flex-1 flex-col">
-              <div
-                ref={apps}
-                onScroll={(event) => measure(event.currentTarget)}
-                className="-mx-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-2"
-              >
-            <ul className="grid grid-cols-4 gap-x-2 gap-y-3.5 lg:grid-cols-6 lg:gap-x-3 lg:gap-y-4 xl:grid-cols-7">
-              {APPS.map((item) => {
-                const active = isActive(pathname, item.href);
-                return (
-                  <li key={item.key} className="min-w-0">
-                    <Link
-                      href={item.href}
-                      onClick={close}
-                      aria-current={active ? "page" : undefined}
-                      className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
-                    >
-                      <span className="relative">
-                        {item.key === PASSPORT_ITEM.key ? (
-                          <ArtMark name="planet" className={appArt(active)} />
-                        ) : (
-                          <SectionArt section={item.key as ArtKey} className={appArt(active)} />
-                        )}
-                        {isNew(item.key) && (
-                          <NewBadge decorative label={t("new")} className="absolute -top-1.5 -right-3" />
-                        )}
-                      </span>
-                      <span className={APP_LABEL}>
-                        {t(item.key)}
-                        {isNew(item.key) && <span className="sr-only">, {t("new")}</span>}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-              <CommunityApps pathname={pathname} onOpen={close} />
-              {PAGES.map((page) => {
-                const active = isActive(pathname, page.href);
-                return (
-                  <li key={page.key} className="min-w-0">
-                    <Link
-                      href={page.href}
-                      onClick={close}
-                      aria-current={active ? "page" : undefined}
-                      className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
-                    >
-                      <ArtMark
-                        name={page.art}
-                        className={cn(
-                          "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-                          active && "outline-[3px] outline-offset-2 outline-focus",
-                        )}
-                      />
-                      <span className={APP_LABEL}>{shell(page.label)}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-              <OutsideApp
-                href={KOFI_URL}
-                label={shell("menuKofi")}
-                tile="bg-tile-coral text-ink"
-                shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
-                onOpen={close}
-              >
-                <KofiIcon className="size-7" />
-              </OutsideApp>
-              <OutsideApp
-                href={DISCORD_URL}
-                label={shell("menuDiscord")}
-                tile="bg-tile-blue text-ink"
-                shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
-                onOpen={close}
-              >
-                <DiscordIcon className="size-7" />
-              </OutsideApp>
-              {SOCIAL_LINKS.map((link) => {
-                const app = SOCIAL_APPS[link.network];
-                return (
-                  <OutsideApp
-                    key={link.network}
-                    href={link.href}
-                    rel="noopener me"
-                    label={link.network}
-                    tile={app.tile}
-                    shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.18)]"
-                    onOpen={close}
-                  >
-                    <app.icon className="size-7" />
-                  </OutsideApp>
-                );
-              })}
-            </ul>
-              </div>
-              {more && (
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-sheet to-transparent pt-8 pb-0.5"
-                >
-                  <span className="flex size-8 items-center justify-center rounded-full bg-bar text-snow">
-                    <Icon name="chevron" className="size-4 rotate-90" />
-                  </span>
-                </span>
+              <h2 className="mt-2 text-headline leading-tight short:sr-only">{site("name")}</h2>
+              {account.status === "signedIn" ? (
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5 short:mt-0">
+                  <p className="text-fine font-bold text-muted">{shell("phoneUser", { name: account.me.user.username })}</p>
+                  <SignOutButton size="compact" />
+                </div>
+              ) : (
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5 short:mt-0">
+                  <p className="text-fine font-bold text-muted">{shell("phoneSignIn")}</p>
+                  <SignInLink />
+                </div>
               )}
+              <InstallLink onOpen={close} className="link mt-1 block self-start text-left text-fine font-extrabold" />
             </div>
-            <div className="on-bar mt-3 flex shrink-0 items-center justify-between rounded-full bg-bar px-2.5 py-1.5">
+            <div
+              ref={list}
+              onPointerDown={() => {
+                picked.current = null;
+              }}
+              onWheel={() => {
+                picked.current = null;
+              }}
+              className="-mx-2 mt-3 flex min-h-0 flex-1 flex-col short:mt-1.5"
+            >
+              <MenuScroller onScroll={follow} className="px-2 pt-1 pb-3">
+                <div className="flex flex-col gap-5">
+                  <ul className="grid grid-cols-2 gap-2">
+                    <li className="min-w-0">
+                      <Link
+                        href={PASSPORT_ITEM.href}
+                        onClick={close}
+                        aria-current={isActive(pathname, PASSPORT_ITEM.href) ? "page" : undefined}
+                        className={cn(TOP_LINK, isActive(pathname, PASSPORT_ITEM.href) && "bg-peach")}
+                      >
+                        <ArtMark name="planet" className="size-10" />
+                        <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 hyphens-auto [overflow-wrap:anywhere]">
+                          {t("passport")}
+                          {isNew(PASSPORT_ITEM.key) && <NewBadge label={t("new")} />}
+                        </span>
+                      </Link>
+                    </li>
+                    <li className="min-w-0">
+                      <Link
+                        href={PHONE_TOP_ENTRY.href}
+                        onClick={close}
+                        aria-current={PHONE_TOP_ENTRY.id === currentEntry ? "page" : undefined}
+                        className={cn(TOP_LINK, PHONE_TOP_ENTRY.id === currentEntry && "bg-peach")}
+                      >
+                        <ArtMark name={PHONE_TOP_ENTRY.art} className="size-10" />
+                        <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{entryLabel(PHONE_TOP_ENTRY)}</span>
+                      </Link>
+                    </li>
+                  </ul>
+                  {PHONE_GROUPS.map((entries) => (
+                    <AppGroup key={entries.key} id={entries.key} label={groupLabel(entries)}>
+                      {entries.entries.map((entry) => (
+                        <App
+                          key={entry.id}
+                          href={entry.href}
+                          art={entry.art}
+                          label={entryLabel(entry)}
+                          active={entry.id === currentEntry}
+                          onOpen={close}
+                        />
+                      ))}
+                    </AppGroup>
+                  ))}
+                  <CommunityApps pathname={pathname} onOpen={close} />
+                  <AppGroup id="site" label={site("name")}>
+                    {PAGES.map((page) => (
+                      <App
+                        key={page.key}
+                        href={page.href}
+                        art={page.art}
+                        label={shell(page.label)}
+                        active={isActive(pathname, page.href)}
+                        onOpen={close}
+                      />
+                    ))}
+                    <OutsideApp
+                      href={KOFI_URL}
+                      label={shell("menuKofi")}
+                      tile="bg-tile-coral text-ink"
+                      shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
+                      onOpen={close}
+                    >
+                      <KofiIcon className="size-7" />
+                    </OutsideApp>
+                    <OutsideApp
+                      href={DISCORD_URL}
+                      label={shell("menuDiscord")}
+                      tile="bg-tile-blue text-ink"
+                      shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
+                      onOpen={close}
+                    >
+                      <DiscordIcon className="size-7" />
+                    </OutsideApp>
+                    {SOCIAL_LINKS.map((link) => {
+                      const app = SOCIAL_APPS[link.network];
+                      return (
+                        <OutsideApp
+                          key={link.network}
+                          href={link.href}
+                          rel="noopener me"
+                          label={link.network}
+                          tile={app.tile}
+                          shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.18)]"
+                          onOpen={close}
+                        >
+                          <app.icon className="size-7" />
+                        </OutsideApp>
+                      );
+                    })}
+                  </AppGroup>
+                </div>
+              </MenuScroller>
+            </div>
+            <GroupJumps
+              current={group}
+              groups={PHONE_GROUPS.map((entry) => ({ key: entry.key, label: groupLabel(entry) }))}
+              onJump={jump}
+            />
+            <div className="on-bar mt-2 flex shrink-0 items-center justify-between rounded-full bg-bar px-2.5 py-1.5 short:mt-1 short:py-0">
               <Link href="/" onClick={close} aria-label={t("home")} className={DOCK}>
                 <Icon name="home" />
               </Link>
@@ -306,14 +398,14 @@ function Menu({ pathname }: { pathname: string | null }) {
   );
 }
 
-function ActiveMenu() {
-  return <Menu pathname={usePathname()} />;
+function ActiveMenu({ names }: { names: MenuNames }) {
+  return <Menu pathname={usePathname()} names={names} />;
 }
 
-export default function MoreMenu() {
+export default function MoreMenu({ names }: { names: MenuNames }) {
   return (
-    <Suspense fallback={<Menu pathname={null} />}>
-      <ActiveMenu />
+    <Suspense fallback={<Menu pathname={null} names={names} />}>
+      <ActiveMenu names={names} />
     </Suspense>
   );
 }

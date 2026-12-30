@@ -113,7 +113,7 @@ const ScanLookDialog = dynamic(() => import("./ScanLookDialog"), {
 function ScanLoading() {
   const t = useTranslations("studio");
   return (
-    <p role="status" className="fixed inset-x-0 bottom-6 z-50 mx-auto w-fit rounded-ctl border border-line-strong bg-chip px-4 py-2 font-display text-small font-extrabold text-ink">
+    <p role="status" className="fixed inset-x-0 bottom-6 z-notice mx-auto w-fit rounded-ctl border border-line-strong bg-chip px-4 py-2 font-display text-small font-extrabold text-ink">
       {t("loading")}
     </p>
   );
@@ -580,14 +580,14 @@ export function StudioApp({
             onStatus={setStageStatus}
             className="size-full max-lg:rounded-none"
             top={
-              <div className="pointer-events-none absolute inset-x-2 top-1 z-10 flex items-start justify-between gap-2 *:pointer-events-auto lg:inset-x-3 lg:top-3">
+              <div className="pointer-events-none absolute inset-x-2 top-1 z-lift flex items-start justify-between gap-2 *:pointer-events-auto lg:inset-x-3 lg:top-3">
                 {picker}
                 <StudioToolbar moreOpen={dialog?.name === "more"} onMore={() => setDialog({ name: "more" })} />
               </div>
             }
             bottom={
               <>
-                <div className="pointer-events-none absolute inset-x-3 bottom-14 z-10 flex flex-col items-center gap-1.5 md:inset-x-40 md:bottom-3">
+                <div className="pointer-events-none absolute inset-x-3 bottom-14 z-lift flex flex-col items-center gap-1.5 md:inset-x-40 md:bottom-3">
                   <NoticeChip voice={voice} />
                   {!online ? (
                     <StageTip>{t("offline")}</StageTip>
@@ -595,7 +595,7 @@ export function StudioApp({
                     <StageTip>{t("hint")}</StageTip>
                   ) : null}
                 </div>
-                <div className="pointer-events-none absolute inset-x-2 bottom-1 z-10 flex justify-between gap-2 *:pointer-events-auto lg:inset-x-3 lg:bottom-3">
+                <div className="pointer-events-none absolute inset-x-2 bottom-1 z-lift flex justify-between gap-2 *:pointer-events-auto lg:inset-x-3 lg:bottom-3">
                   {posed && (
                     <PanelButton
                       icon={PersonStanding}

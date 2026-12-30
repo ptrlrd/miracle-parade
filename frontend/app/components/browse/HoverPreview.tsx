@@ -147,7 +147,7 @@ export function HoverPreview({
 }) {
   if (!active) return null;
   const frame =
-    "on-sheet pointer-events-none fixed z-40 rounded-panel border-4 border-sheet-border bg-sheet p-3.5 opacity-100 shadow-pop transition-opacity duration-150 starting:opacity-0";
+    "on-sheet pointer-events-none fixed z-float rounded-panel border-4 border-sheet-border bg-sheet p-3.5 opacity-100 shadow-pop transition-opacity duration-150 starting:opacity-0";
   if (active.type === "link") {
     const { link, style } = active;
     return (

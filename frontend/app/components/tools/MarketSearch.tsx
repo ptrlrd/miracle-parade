@@ -148,7 +148,7 @@ export function MarketSearch({
       <div
         hidden={!open}
         className={cn(
-          "absolute inset-x-0 top-full z-20 mt-1.5 rounded-ctl border border-line-strong bg-paper p-1.5 shadow-pop",
+          "absolute inset-x-0 top-full z-drop mt-1.5 rounded-ctl border border-line-strong bg-paper p-1.5 shadow-pop",
           !compact && "sm:max-w-[30rem]",
         )}
       >

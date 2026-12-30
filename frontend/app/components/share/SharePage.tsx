@@ -107,7 +107,7 @@ export function SharePage({ title, className }: { title: string; className?: str
           role="group"
           aria-label={t("title")}
           className={cn(
-            "on-sheet absolute top-full z-30 mt-2 flex w-60 flex-col gap-0.5 rounded-panel border border-line bg-paper p-1.5 text-ink shadow-pop",
+            "on-sheet absolute top-full z-drop mt-2 flex w-60 flex-col gap-0.5 rounded-panel border border-line bg-paper p-1.5 text-ink shadow-pop",
             toRight ? "right-0" : "left-0",
           )}
         >
