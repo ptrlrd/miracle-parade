@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request, Res
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 from sqlalchemy.orm import Session
 
-from app.db import get_session
+from app.db import ended, get_session
 from app.deps import (
     HOUR_SECONDS,
     Principal,
@@ -200,7 +200,8 @@ def _found(
     db: Session = Depends(get_session),
 ) -> User | None:
     read_limiter.check(f"hoyolab-lookup:{discord_id}", hoyolab_links.BOT_LOOKUPS_PER_MINUTE)
-    return hoyolab_links.person(db, discord_id)
+    with ended(db):
+        return hoyolab_links.person(db, discord_id)
 
 
 def _acting(discord_id: str = DISCORD_ID, user: User | None = Depends(_found)) -> User | None:

@@ -16,7 +16,9 @@ from app.db import get_session
 from app.main import app
 from app.models import PushSubscription
 from app.services import auth as auth_service
-from app.services import market, overlay, push
+from app.services import hoyolab_links, market, overlay, push
+from app.services.editing import SCOPE_HOYOLAB
+from tests.hoyolab_people import IDS
 from tests.test_overlay import bearer, signed_in_overlay
 from tests.test_push import CHROME, device
 
@@ -221,5 +223,25 @@ def test_a_crowd_of_signed_in_reads_leaves_the_site_answering(served, push_on, m
     base, headers = served
     released = hold_a_full_house(monkeypatch, auth_service, "session_for_token")
     (health, _), answers = hammer(base, headers["member"], path, [None] * CROWD, released)
+    assert health == 200
+    assert set(answers) == {200}
+
+
+def test_a_crowd_of_link_lookups_by_one_bot_leaves_the_site_answering(
+    served, session_factory, monkeypatch
+):
+    base, _ = served
+    monkeypatch.setattr(hoyolab_links, "BOT_LOOKUPS_PER_MINUTE", 10_000)
+    with session_factory() as session:
+        _, key = auth_service.create_bot(session, "links", scopes=(SCOPE_HOYOLAB,))
+        session.commit()
+    released = hold_a_full_house(monkeypatch, hoyolab_links, "person")
+    (health, _), answers = hammer(
+        base,
+        {"Authorization": f"Bearer {key}"},
+        f"/api/editor/hoyolab/discord/{IDS['member']}",
+        [None] * CROWD,
+        released,
+    )
     assert health == 200
     assert set(answers) == {200}
