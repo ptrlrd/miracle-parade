@@ -7,6 +7,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { keepBelowHeader } from "@/lib/keep-below-header";
 import { FoundTag, StarsLine } from "@/app/components/found";
 import { IconTile, Rarity, RuledList, RuledRow, Tag } from "@/app/components/ui";
 import { applies, BrowseValueView } from "./BrowseValueView";
@@ -151,7 +152,7 @@ export function HoverPreview({
   if (active.type === "link") {
     const { link, style } = active;
     return (
-      <div aria-hidden style={{ ...style, width: WIDTH }} className={frame}>
+      <div key={link.label} ref={keepBelowHeader} aria-hidden style={{ ...style, width: WIDTH }} className={frame}>
         <div className="flex items-start gap-3">
           <IconTile entity={link.art} />
           <div className="min-w-0 flex-1">
@@ -171,7 +172,7 @@ export function HoverPreview({
   const tags = config.preview.tags.filter((key) => applies(item.fields[key]));
   const facts = config.preview.facts.filter((key) => applies(item.fields[key]));
   return (
-    <div aria-hidden style={{ ...style, width: WIDTH }} className={frame}>
+    <div key={item.id} ref={keepBelowHeader} aria-hidden style={{ ...style, width: WIDTH }} className={frame}>
       <div className="flex items-start gap-3">
         <IconTile entity={item.art} size="lg" />
         <div className="min-w-0 flex-1">

@@ -11,6 +11,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
+import { keepBelowHeader } from "@/lib/keep-below-header";
 
 const OPEN_DELAY_MS = 140;
 const CARD_WIDTH = 304;
@@ -92,6 +93,7 @@ export function HoverCard({ card, children, display = "block", className }: Hove
       {position &&
         createPortal(
           <div
+            ref={keepBelowHeader}
             aria-hidden
             style={{ ...position, width: CARD_WIDTH }}
             className="pointer-events-none fixed z-float hidden transition-opacity duration-150 ease-out md:block starting:opacity-0"
