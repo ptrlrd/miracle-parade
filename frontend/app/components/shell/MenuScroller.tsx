@@ -6,11 +6,9 @@ import { Icon } from "./icons";
 
 export function MenuScroller({
   className,
-  onScroll,
   children,
 }: {
   className?: string;
-  onScroll?: (list: HTMLDivElement) => void;
   children: ReactNode;
 }) {
   const observer = useRef<ResizeObserver | null>(null);
@@ -29,10 +27,7 @@ export function MenuScroller({
     <div className="relative flex min-h-0 flex-1 flex-col">
       <div
         ref={attach}
-        onScroll={(event) => {
-          measure(event.currentTarget);
-          onScroll?.(event.currentTarget);
-        }}
+        onScroll={(event) => measure(event.currentTarget)}
         className={cn("relative min-h-0 flex-1 overflow-y-auto overscroll-contain", className)}
       >
         {children}

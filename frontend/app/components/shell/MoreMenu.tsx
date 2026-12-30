@@ -1,13 +1,12 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Suspense, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { UserRound } from "lucide-react";
 import { SignInLink } from "@/app/components/account/AccountButton";
 import { SignOutButton } from "@/app/components/account/SignOutButton";
 import { useAccount } from "@/app/components/account/account-store";
 import { iconButtonClasses } from "@/app/components/ui/Button";
-import { ScrollFade } from "@/app/components/ui/ScrollFade";
 import { InstallLink } from "@/app/components/install/InstallLink";
 import { Link, usePathname } from "@/i18n/navigation";
 import ThemeToggle from "@/app/components/ThemeToggle";
@@ -19,6 +18,7 @@ import { nextReset } from "@/lib/daily-reset";
 import { timeLeft } from "@/lib/market-board";
 import { useCommunitySections } from "./community-sections";
 import { DiscordIcon, Icon, InstagramIcon, KofiIcon, TikTokIcon, XIcon, YouTubeIcon } from "./icons";
+import { wideLabel } from "./label-width";
 import LocaleSwitcher from "./LocaleSwitcher";
 import { activeEntry, PHONE_GROUPS, PHONE_TOP_ENTRY, type MenuNames } from "./menu-groups";
 import { MenuScroller } from "./MenuScroller";
@@ -35,14 +35,15 @@ const SOCIAL_APPS = {
   TikTok: { icon: TikTokIcon, tile: "bg-social-tiktok text-snow" },
   YouTube: { icon: YouTubeIcon, tile: "bg-social-youtube text-snow" },
 };
-const TILE =
-  "flex size-[3.75rem] items-center justify-center rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5";
-const APP_LINK = "group/app flex flex-col items-center gap-1.5 rounded-ctl text-center";
-const APP_GRID = "-mx-1.5 grid grid-cols-4 gap-y-3.5 lg:grid-cols-7 lg:gap-y-4 short:grid-cols-7";
-const GROUP_HEADING = "mb-2 px-1 text-fine font-bold text-muted outline-none";
+const TILE = "flex size-10 items-center justify-center rounded-[28%]";
+const CELL = "min-w-min flex-none basis-1/4 group-data-wide/panel:basis-1/3 lg:basis-[14.28%]! short:basis-[14.28%]!";
+const APP_LINK =
+  "group/app flex h-full flex-col items-center gap-0.5 rounded-ctl px-px py-0.5 text-center transition-colors duration-150 hover:bg-hover";
+const APP_LABEL = "text-micro leading-[1.15] font-bold tracking-tight text-balance [word-break:keep-all]";
+const PANEL = "group/panel rounded-panel bg-ground-deep px-1 pt-2 pb-1.5";
+const PANEL_HEADING = "mb-1 px-2 text-fine leading-tight font-bold text-ink";
 const TOP_LINK =
-  "flex min-h-14 items-center gap-2.5 rounded-panel border border-line px-2 py-1.5 text-small leading-tight font-bold text-ink transition-colors duration-150 hover:bg-hover";
-const APP_LABEL = "w-full text-micro leading-tight font-bold tracking-tight hyphens-auto [overflow-wrap:anywhere]";
+  "flex min-h-12 items-center gap-2 rounded-panel bg-ground-deep px-2 py-1 text-small leading-tight font-bold text-ink transition-colors duration-150 hover:bg-hover";
 const PAGES = [
   { key: "about", href: "/about", art: "book", label: "menuAbout" },
   { key: "api", href: "/developers", art: "code", label: "menuApi" },
@@ -81,28 +82,32 @@ function App({
   onOpen: () => void;
 }) {
   return (
-    <li className="min-w-0">
+    <li className={CELL} style={wideLabel(label)}>
       <Link href={href} onClick={onOpen} aria-current={active ? "page" : undefined} className={APP_LINK}>
-        <ArtMark
-          name={art}
-          className={cn(
-            "size-[3.75rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-            active && "outline-[3px] outline-offset-2 outline-focus",
-          )}
-        />
+        <ArtMark name={art} className={cn("size-10", active && "outline-[3px] outline-offset-1 outline-focus")} />
         <span className={APP_LABEL}>{label}</span>
       </Link>
     </li>
   );
 }
 
-function AppGroup({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+function AppGroup({
+  id,
+  label,
+  names = [],
+  children,
+}: {
+  id: string;
+  label: string;
+  names?: string[];
+  children: ReactNode;
+}) {
   return (
-    <section data-menu-group={id} aria-labelledby={`menu-${id}`}>
-      <h3 id={`menu-${id}`} tabIndex={-1} className={GROUP_HEADING}>
+    <section data-wide={names.some(wideLabel) || undefined} aria-labelledby={`menu-${id}`} className={PANEL}>
+      <h3 id={`menu-${id}`} className={PANEL_HEADING}>
         {label}
       </h3>
-      <ul className={APP_GRID}>{children}</ul>
+      <ul className="flex flex-wrap gap-y-1">{children}</ul>
     </section>
   );
 }
@@ -112,7 +117,7 @@ function CommunityApps({ pathname, onOpen }: { pathname: string | null; onOpen: 
   const sections = useCommunitySections();
   if (sections.length === 0) return null;
   return (
-    <AppGroup id="community" label={t("groups.community")}>
+    <AppGroup id="community" label={t("groups.community")} names={sections.map((section) => section.name)}>
       {sections.map((section) => {
         const href = communitySectionHref(section.slug);
         return (
@@ -127,42 +132,6 @@ function CommunityApps({ pathname, onOpen }: { pathname: string | null; onOpen: 
         );
       })}
     </AppGroup>
-  );
-}
-
-function GroupJumps({
-  current,
-  groups,
-  onJump,
-}: {
-  current: string;
-  groups: { key: string; label: string }[];
-  onJump: (key: string) => void;
-}) {
-  const s = useShellStrings();
-  const row = useRef<HTMLUListElement>(null);
-  useEffect(() => {
-    row.current?.querySelector("[aria-current]")?.scrollIntoView({ inline: "center", block: "nearest" });
-  }, [current]);
-  return (
-    <nav aria-label={s.sections} className="-mx-2 border-t border-line lg:hidden short:hidden">
-      <ScrollFade className="overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <ul ref={row} className="flex w-max flex-nowrap">
-          {groups.map((group) => (
-            <li key={group.key} className="flex-none">
-              <button
-                type="button"
-                aria-current={group.key === current ? "true" : undefined}
-                onClick={() => onJump(group.key)}
-                className="jump-link cursor-pointer"
-              >
-                {group.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </ScrollFade>
-    </nav>
   );
 }
 
@@ -184,7 +153,7 @@ function OutsideApp({
   children: ReactNode;
 }) {
   return (
-    <li className="min-w-0">
+    <li className={CELL}>
       <a href={href} target="_blank" rel={rel} onClick={onOpen} className={APP_LINK}>
         <span className={cn(TILE, shade, tile)}>{children}</span>
         <span className={APP_LABEL}>{label}</span>
@@ -203,33 +172,6 @@ function Menu({ pathname, names }: { pathname: string | null; names: MenuNames }
   const close = () => setOpen(false);
   const { entryLabel, groupLabel } = useMenuLabels(names);
   const currentEntry = activeEntry(pathname);
-  const list = useRef<HTMLDivElement>(null);
-  const picked = useRef<string | null>(null);
-  const [group, setGroup] = useState<string>(PHONE_GROUPS[0].key);
-
-  const groupsIn = () => [
-    ...(list.current?.querySelectorAll<HTMLElement>("[data-menu-group]") ?? []),
-  ];
-  const follow = (scroller: HTMLElement) => {
-    const atEnd = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 8;
-    if (atEnd && picked.current) return setGroup(picked.current);
-    const edge = scroller.getBoundingClientRect().top + 16;
-    const reached = groupsIn().filter(
-      (section) =>
-        section.getBoundingClientRect().top <= edge && PHONE_GROUPS.some((entry) => entry.key === section.dataset.menuGroup),
-    );
-    setGroup(reached.at(-1)?.dataset.menuGroup ?? PHONE_GROUPS[0].key);
-  };
-  const jump = (key: string) => {
-    const target = groupsIn().find((section) => section.dataset.menuGroup === key);
-    if (!target) return;
-    picked.current = key;
-    setGroup(key);
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
-    target.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
-  };
-
   return (
     <>
       <button
@@ -246,50 +188,35 @@ function Menu({ pathname, names }: { pathname: string | null; names: MenuNames }
         <Modal
           onClose={close}
           label={s.menu}
-          className="items-end justify-center p-3 sm:items-center lg:items-start lg:justify-end lg:p-0 short:items-center short:p-1.5"
+          className="items-end justify-center p-2 sm:items-center lg:items-start lg:justify-end lg:p-0 short:items-center short:p-1.5"
         >
-          <div className="on-sheet flex max-h-[92dvh] w-full max-w-[23rem] flex-col rounded-[2.75rem] border-[6px] border-bar bg-sheet ring-1 ring-night-line px-5 pt-5 pb-4 text-ink shadow-pop lg:mt-[calc(var(--spacing-header)+0.75rem)] lg:mr-[calc(max(0px,(100vw-80.5rem)/2)+var(--spacing-gutter))] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:max-w-[41rem] lg:rounded-[2.25rem] lg:px-6 lg:pt-6 short:max-h-[calc(100dvh-0.75rem)] short:max-w-[44rem] short:rounded-[1.75rem] short:pt-2 short:pb-2">
-            <div className="short:flex short:flex-row-reverse short:items-center short:justify-between short:gap-4">
-              <div className="flex items-center justify-between gap-3 text-fine font-extrabold text-muted">
-                <ResetClock />
-                <LocaleSwitcher />
-              </div>
-              <h2 className="mt-2 text-headline leading-tight short:sr-only">{site("name")}</h2>
-              {account.status === "signedIn" ? (
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5 short:mt-0">
-                  <p className="text-fine font-bold text-muted">{shell("phoneUser", { name: account.me.user.username })}</p>
-                  <SignOutButton size="compact" />
-                </div>
-              ) : (
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5 short:mt-0">
-                  <p className="text-fine font-bold text-muted">{shell("phoneSignIn")}</p>
-                  <SignInLink />
-                </div>
-              )}
-              <InstallLink onOpen={close} className="link mt-1 block self-start text-left text-fine font-extrabold" />
+          <div className="on-sheet flex max-h-[calc(100dvh-1rem)] w-full max-w-[26rem] flex-col rounded-[2.25rem] border-[5px] border-bar bg-sheet px-2 pt-2 pb-2 text-ink shadow-pop ring-1 ring-night-line lg:mt-[calc(var(--spacing-header)+0.75rem)] lg:mr-[calc(max(0px,(100vw-80.5rem)/2)+var(--spacing-gutter))] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:max-w-[41rem] lg:px-4 lg:pt-4 short:max-h-[calc(100dvh-0.75rem)] short:max-w-[44rem]">
+            <h2 className="sr-only">{site("name")}</h2>
+            <p className="text-center text-micro font-bold text-muted short:sr-only">
+              <ResetClock />
+            </p>
+            {account.status === "signedIn" && (
+              <p className="shrink-0 truncate px-6 text-center text-micro font-bold text-muted">
+                {shell("phoneUser", { name: account.me.user.username })}
+              </p>
+            )}
+            <div className="flex items-center justify-between gap-2 px-3">
+              {account.status === "signedIn" ? <SignOutButton size="compact" /> : <SignInLink />}
+              <LocaleSwitcher className="inline-flex shrink-0" />
             </div>
-            <div
-              ref={list}
-              onPointerDown={() => {
-                picked.current = null;
-              }}
-              onWheel={() => {
-                picked.current = null;
-              }}
-              className="-mx-2 mt-3 flex min-h-0 flex-1 flex-col short:mt-1.5"
-            >
-              <MenuScroller onScroll={follow} className="px-2 pt-1 pb-3">
-                <div className="flex flex-col gap-5">
-                  <ul className="grid grid-cols-2 gap-2">
+            <div className="mt-2 flex min-h-0 flex-1 flex-col">
+              <MenuScroller className="pb-2">
+                <div className="flex flex-col gap-1.5">
+                  <ul className="grid grid-cols-2 gap-1.5">
                     <li className="min-w-0">
                       <Link
                         href={PASSPORT_ITEM.href}
                         onClick={close}
                         aria-current={isActive(pathname, PASSPORT_ITEM.href) ? "page" : undefined}
-                        className={cn(TOP_LINK, isActive(pathname, PASSPORT_ITEM.href) && "bg-peach")}
+                        className={cn(TOP_LINK, isActive(pathname, PASSPORT_ITEM.href) && "shadow-[inset_0_0_0_3px_var(--c-focus)]")}
                       >
-                        <ArtMark name="planet" className="size-10" />
-                        <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 hyphens-auto [overflow-wrap:anywhere]">
+                        <ArtMark name="planet" className="size-9" />
+                        <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
                           {t("passport")}
                           {isNew(PASSPORT_ITEM.key) && <NewBadge label={t("new")} />}
                         </span>
@@ -300,15 +227,20 @@ function Menu({ pathname, names }: { pathname: string | null; names: MenuNames }
                         href={PHONE_TOP_ENTRY.href}
                         onClick={close}
                         aria-current={PHONE_TOP_ENTRY.id === currentEntry ? "page" : undefined}
-                        className={cn(TOP_LINK, PHONE_TOP_ENTRY.id === currentEntry && "bg-peach")}
+                        className={cn(TOP_LINK, PHONE_TOP_ENTRY.id === currentEntry && "shadow-[inset_0_0_0_3px_var(--c-focus)]")}
                       >
-                        <ArtMark name={PHONE_TOP_ENTRY.art} className="size-10" />
-                        <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{entryLabel(PHONE_TOP_ENTRY)}</span>
+                        <ArtMark name={PHONE_TOP_ENTRY.art} className="size-9" />
+                        <span className="min-w-0">{entryLabel(PHONE_TOP_ENTRY)}</span>
                       </Link>
                     </li>
                   </ul>
                   {PHONE_GROUPS.map((entries) => (
-                    <AppGroup key={entries.key} id={entries.key} label={groupLabel(entries)}>
+                    <AppGroup
+                      key={entries.key}
+                      id={entries.key}
+                      label={groupLabel(entries)}
+                      names={entries.entries.map(entryLabel)}
+                    >
                       {entries.entries.map((entry) => (
                         <App
                           key={entry.id}
@@ -322,7 +254,7 @@ function Menu({ pathname, names }: { pathname: string | null; names: MenuNames }
                     </AppGroup>
                   ))}
                   <CommunityApps pathname={pathname} onOpen={close} />
-                  <AppGroup id="site" label={site("name")}>
+                  <AppGroup id="site" label={site("name")} names={PAGES.map((page) => shell(page.label))}>
                     {PAGES.map((page) => (
                       <App
                         key={page.key}
@@ -340,7 +272,7 @@ function Menu({ pathname, names }: { pathname: string | null; names: MenuNames }
                       shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
                       onOpen={close}
                     >
-                      <KofiIcon className="size-7" />
+                      <KofiIcon className="size-6" />
                     </OutsideApp>
                     <OutsideApp
                       href={DISCORD_URL}
@@ -349,7 +281,7 @@ function Menu({ pathname, names }: { pathname: string | null; names: MenuNames }
                       shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
                       onOpen={close}
                     >
-                      <DiscordIcon className="size-7" />
+                      <DiscordIcon className="size-6" />
                     </OutsideApp>
                     {SOCIAL_LINKS.map((link) => {
                       const app = SOCIAL_APPS[link.network];
@@ -363,20 +295,16 @@ function Menu({ pathname, names }: { pathname: string | null; names: MenuNames }
                           shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.18)]"
                           onOpen={close}
                         >
-                          <app.icon className="size-7" />
+                          <app.icon className="size-6" />
                         </OutsideApp>
                       );
                     })}
                   </AppGroup>
+                  <InstallLink onOpen={close} className="link min-h-11 self-center px-3 text-fine font-bold" />
                 </div>
               </MenuScroller>
             </div>
-            <GroupJumps
-              current={group}
-              groups={PHONE_GROUPS.map((entry) => ({ key: entry.key, label: groupLabel(entry) }))}
-              onJump={jump}
-            />
-            <div className="on-bar mt-2 flex shrink-0 items-center justify-between rounded-full bg-bar px-2.5 py-1.5 short:mt-1 short:py-0">
+            <div className="on-bar flex shrink-0 items-center justify-between rounded-full bg-bar px-3 py-1 short:py-0">
               <Link href="/" onClick={close} aria-label={t("home")} className={DOCK}>
                 <Icon name="home" />
               </Link>

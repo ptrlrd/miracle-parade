@@ -137,7 +137,7 @@ The header is its own stacking context, so a menu inside it is only as high as `
 
 ## Components
 
-- **Menus**: `app/components/shell/menu-groups.ts` holds the groups for both menus, seven entries or fewer each. A tool sits in the group of the thing it is for; Tools lists them all. An open menu always fits the window: its content scrolls inside it, with an arrow while there is more below.
+- **Menus**: `app/components/shell/menu-groups.ts` holds the groups for both menus, seven entries or fewer each. A tool sits in the group of the thing it is for; Tools lists them all. An open menu always fits the window: its content scrolls inside it, with an arrow while there is more below. On a phone each group is one compact panel of 40px icons, four across, or three where a name needs the room (`label-width.ts`); a name takes two lines at most and never breaks inside a word.
 - **Buttons**: rectangular, 8px, 44px tall. Primary lantern with `lantern-ink`; secondary `raise` fill; quiet. No pills, no colored nav dots, no corner brackets.
 - **Chips and tags**: `chip` fill, selected is `pick`. Tags are 6px rectangles.
 - **Inputs**: `paper` fill with a 1px `line-strong` ring, 48px (44px compact).
