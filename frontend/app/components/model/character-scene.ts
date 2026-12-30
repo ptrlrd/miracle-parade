@@ -57,6 +57,8 @@ const SPARE_PIECES = 16;
 const KEPT_DYES = 4;
 const KEPT_CLIPS = 12;
 const CROSSFADE = 0.25;
+const EASE_IN = 0.3;
+const HELD_POSE = "held-pose";
 const REACH_SAMPLES = 12;
 const WIDE_SHOW_OFF = 0.35;
 const SHOW_OFF_ROOM = 0.4;
@@ -87,6 +89,7 @@ export interface SceneOptions extends StageOptions {
   clipBase?: string;
   trimTail?: boolean;
   lively?: boolean;
+  easeIn?: boolean;
 }
 
 interface Graft {
@@ -240,6 +243,7 @@ export class CharacterScene {
     private readonly clipBase: string,
     private readonly trimTail: boolean,
     private readonly lively: boolean,
+    private readonly easeIn: boolean,
   ) {
     this.skinNames = new Set(manifest.body.skinMaterials);
     this.root.add(body.scene);
@@ -305,6 +309,7 @@ export class CharacterScene {
       settings.clipBase ?? base,
       settings.trimTail ?? false,
       settings.lively ?? false,
+      settings.easeIn ?? false,
     );
   }
 
@@ -1017,6 +1022,7 @@ export class CharacterScene {
       return;
     }
     if (this.gone || want !== this.clipTurn) return;
+    const held = this.mode !== "clip" && this.easeIn && this.revealed ? this.heldPose(source) : null;
     if (this.mode !== "clip") {
       this.stopClips();
       this.resetBody();
@@ -1025,17 +1031,40 @@ export class CharacterScene {
     }
     this.mode = "clip";
     this.makeRoom(this.lively && entry.group !== IDLE_GROUP ? this.reachOf(source) : null);
-    this.fadeTo(entry, source);
+    this.fadeTo(entry, source, held);
     this.showHandheld();
   }
 
-  private fadeTo(entry: ActionEntry, source: AnimationClip): void {
+  private heldPose(source: AnimationClip): AnimationClip | null {
+    const tracks = this.bound(source).tracks.flatMap((track) => {
+      const { nodeName, propertyName } = PropertyBinding.parseTrackName(track.name);
+      const node = PropertyBinding.findNode(this.root, nodeName) as Object3D | null;
+      if (!node) return [];
+      if (propertyName === "quaternion") {
+        const now = node.quaternion.toArray();
+        return [new QuaternionKeyframeTrack(track.name, [0, 1], [...now, ...now])];
+      }
+      if (propertyName === "position" || propertyName === "scale") {
+        const now = node[propertyName].toArray();
+        return [new VectorKeyframeTrack(track.name, [0, 1], [...now, ...now])];
+      }
+      return [];
+    });
+    return tracks.length > 0 ? new AnimationClip(HELD_POSE, 1, tracks) : null;
+  }
+
+  private fadeTo(entry: ActionEntry, source: AnimationClip, held: AnimationClip | null = null): void {
     const previous = this.playing;
     this.retireRest();
     const action = this.start(entry, source);
     if (previous && previous.action !== action) {
       action.crossFadeFrom(previous.action, CROSSFADE, false);
       this.retired.push({ action: previous.action, clip: previous.clip });
+    } else if (held) {
+      const still = this.mixer.clipAction(held, this.root);
+      still.reset().play();
+      action.crossFadeFrom(still, EASE_IN, false);
+      this.retired.push({ action: still, clip: held });
     }
     this.stage.animator = this.animate;
     this.stage.invalidate();

@@ -75,6 +75,7 @@ export function CharacterStage({
   neverBare = false,
   trimTail = false,
   lively = false,
+  easeIn = false,
   onRefused,
   onShown,
 }: {
@@ -101,6 +102,7 @@ export function CharacterStage({
   neverBare?: boolean;
   trimTail?: boolean;
   lively?: boolean;
+  easeIn?: boolean;
   onRefused?: () => void;
   onShown?: (look: Look) => void;
 }) {
@@ -142,6 +144,7 @@ export function CharacterStage({
               ? { framing: NEIGHBOR_PHOTO_FRAMING }
               : {}),
           ...(trimTail ? { trimTail: true } : {}),
+          ...(easeIn ? { easeIn: true } : {}),
           ...(touchAction ? { touchAction } : {}),
         }),
       )
@@ -167,7 +170,7 @@ export function CharacterStage({
       setScene(null);
       setRevealed(false);
     };
-  }, [manifest, base, clipBase, antialias, touchAction, still, pan, neverBare, trimTail, lively]);
+  }, [manifest, base, clipBase, antialias, touchAction, still, pan, neverBare, trimTail, lively, easeIn]);
 
   useEffect(() => {
     if (state.status === "missing") listeners.current.onStatus?.("failed");
