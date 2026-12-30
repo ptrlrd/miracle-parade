@@ -1,14 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Check, Link2, Minus, Plus } from "lucide-react";
 import { buttonClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 
 const WRITE_DELAY_MS = 300;
 const COPIED_MS = 2000;
+const AMOUNT_TEXT_LENGTH = 12;
 const STEP_BUTTON =
-  "inline-flex flex-none cursor-pointer items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-55";
+  "inline-flex flex-none cursor-pointer items-center justify-center rounded-ctl border border-line-strong bg-chip text-ink transition-colors duration-150 hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-55 aria-disabled:cursor-not-allowed aria-disabled:opacity-55";
 const ROUND_BUTTON = `${STEP_BUTTON} size-11 sm:size-10`;
 const TOUCH_BUTTON = `${STEP_BUTTON} size-11`;
 
@@ -56,13 +57,32 @@ export function useAddressState<T>(
   return { value, change, link };
 }
 
-export function wholeDigits(typed: string): string {
-  return /^\s*(\d*)/.exec(typed)?.[1] ?? "";
+export function typedAmount(typed: string): string {
+  return typed.replace(/[^\d.,\s-]/g, "").slice(0, AMOUNT_TEXT_LENGTH);
+}
+
+export function wholeAmount(typed: string): number | null {
+  const whole = typed
+    .replace(/\..*$/s, "")
+    .replace(/,\d{1,2}\s*$/, "")
+    .replace(/\D/g, "");
+  return whole ? Number(whole) : null;
+}
+
+export function takenAmount(typed: string, min: number, max: number): number | null {
+  const amount = wholeAmount(typed);
+  return amount === null || amount < min ? null : Math.min(max, amount);
 }
 
 export function shownAmount(draft: string | null, value: number, min: number): string {
   if (draft === null) return String(value);
-  return draft === "" || Number(draft) === value || Number(draft) < min ? draft : String(value);
+  const amount = wholeAmount(draft);
+  return amount === null || amount === value || amount < min ? draft : String(value);
+}
+
+export function stepped(value: number, by: 1 | -1, min: number, max: number): number | null {
+  const next = value + by;
+  return next < min || next > max ? null : next;
 }
 
 export function QuantityStepper({
@@ -82,19 +102,19 @@ export function QuantityStepper({
 }) {
   const button = touch ? TOUCH_BUTTON : ROUND_BUTTON;
   const [draft, setDraft] = useState<string | null>(null);
-  const less = useRef<HTMLButtonElement>(null);
-  const more = useRef<HTMLButtonElement>(null);
+  const step = (by: 1 | -1) => {
+    const next = stepped(value, by, min, max);
+    if (next === null) return;
+    setDraft(null);
+    onChange(next);
+  };
   return (
     <span className="inline-flex items-center gap-1.5">
       <button
-        ref={less}
         type="button"
         aria-label={labels.less}
-        disabled={value <= min}
-        onClick={() => {
-          if (value - 1 <= min) more.current?.focus();
-          onChange(value - 1);
-        }}
+        aria-disabled={stepped(value, -1, min, max) === null}
+        onClick={() => step(-1)}
         className={button}
       >
         <Minus aria-hidden className="size-4" strokeWidth={3} />
@@ -102,17 +122,16 @@ export function QuantityStepper({
       <input
         type="text"
         inputMode="numeric"
-        pattern="[0-9]*"
         autoComplete="off"
         enterKeyHint="done"
         aria-label={labels.amount}
         value={shownAmount(draft, value, min)}
         onFocus={(event) => event.target.select()}
         onChange={(event) => {
-          const typed = wholeDigits(event.target.value).slice(0, String(max).length);
+          const typed = typedAmount(event.target.value);
           setDraft(typed);
-          const amount = Number(typed);
-          if (typed && amount >= min) onChange(Math.min(max, amount));
+          const amount = takenAmount(typed, min, max);
+          if (amount !== null) onChange(amount);
         }}
         onBlur={() => setDraft(null)}
         className={cn(
@@ -122,13 +141,9 @@ export function QuantityStepper({
       />
       <button
         type="button"
-        ref={more}
         aria-label={labels.more}
-        disabled={value >= max}
-        onClick={() => {
-          if (value + 1 >= max) less.current?.focus();
-          onChange(value + 1);
-        }}
+        aria-disabled={stepped(value, 1, min, max) === null}
+        onClick={() => step(1)}
         className={button}
       >
         <Plus aria-hidden className="size-4" strokeWidth={3} />
