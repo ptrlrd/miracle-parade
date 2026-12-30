@@ -6,6 +6,13 @@
       {
         "date": "2026-12-29",
         "title": {
+          "eng": "Links that point to a section of another page now open at that section"
+        },
+        "href": "/guides/wandering-star-locations"
+      },
+      {
+        "date": "2026-12-29",
+        "title": {
           "eng": "Snowspring Planet has its own page: a map of the stops and five Wandering Star puzzles with steps and pictures"
         },
         "href": "/guides/snowspring-planet"

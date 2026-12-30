@@ -7,6 +7,7 @@ import { InPageLinks } from "@/app/components/ui/InPageLinks";
 import BackToTop from "./BackToTop";
 import BottomNav from "./BottomNav";
 import Footer from "./Footer";
+import { HashArrival } from "./HashArrival";
 import Header from "./Header";
 import PageCounter from "./PageCounter";
 import { useShellStrings } from "./strings";
@@ -33,6 +34,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <GlobalSearch pages={pages} />
       <Suspense fallback={null}>
         <PageCounter />
+        <HashArrival />
       </Suspense>
     </div>
   );

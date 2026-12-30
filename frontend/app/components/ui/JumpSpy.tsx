@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { hashOf } from "@/lib/hash";
+import { cameWithTheDocument } from "@/lib/hash-arrival";
 
 const BAND_TOP = 100;
 const LINE = 140;
@@ -64,7 +65,7 @@ export function JumpSpy({ ids }: { ids: string[] }) {
     };
 
     const settle = () => {
-      if (settledAt === window.location.href) return;
+      if (settledAt === window.location.href || !cameWithTheDocument()) return;
       settledAt = window.location.href;
       const id = hashOf(window.location.hash);
       const target = targets.find((element) => element.id === id);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { shownElementById } from "@/lib/hash";
 import { hashTargetId, IN_PAGE_HANDLER_KEY, isPlainClick, jumpBehavior } from "@/lib/in-page-links";
 
 function headingOf(target: HTMLElement): HTMLElement {
@@ -8,7 +9,7 @@ function headingOf(target: HTMLElement): HTMLElement {
   return target.querySelector<HTMLElement>("h1,h2,h3,h4,h5,h6") ?? target;
 }
 
-function focusOn(target: HTMLElement) {
+export function focusOn(target: HTMLElement) {
   const focusable = headingOf(target);
   if (!focusable.hasAttribute("tabindex")) focusable.setAttribute("tabindex", "-1");
   focusable.focus({ preventScroll: true });
@@ -22,7 +23,7 @@ export function InPageLinks() {
       if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
       const id = hashTargetId(link.getAttribute("href"));
       if (id === null) return;
-      const target: HTMLElement | null = id === "" ? document.documentElement : document.getElementById(id);
+      const target: HTMLElement | null = id === "" ? document.documentElement : shownElementById(id);
       if (!target) return;
       event.preventDefault();
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
