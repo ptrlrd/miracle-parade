@@ -651,7 +651,11 @@ export class CharacterScene {
     return this.revealed;
   }
 
-  async show(outfit: Outfit, strict = false): Promise<number | null> {
+  async show(
+    outfit: Outfit,
+    strict = false,
+    onLate?: (missing: number) => void,
+  ): Promise<number | null> {
     const turn = ++this.turn;
     if (!strict) this.outfit = outfit;
     const ready: (Ready | undefined)[] = new Array(outfit.worn.length);
@@ -675,6 +679,19 @@ export class CharacterScene {
       const loaded = outfit.worn.map((_, at) => Boolean(ready[at]?.piece));
       if (dressVerdict(outfit.worn, loaded) === "refuse") {
         this.refusedPieces = loaded.filter((there) => !there).length;
+        const slow = requests.filter((_, at) => ready[at] === undefined);
+        if (slow.length > 0) {
+          void Promise.all(slow).then(() => {
+            if (this.gone || turn !== this.turn) return;
+            const arrived = outfit.worn.map((_, at) => Boolean(ready[at]?.piece));
+            this.refusedPieces = arrived.filter((there) => !there).length;
+            if (dressVerdict(outfit.worn, arrived) === "refuse") return;
+            this.outfit = outfit;
+            const missing = this.apply(outfit, ready);
+            void this.trim();
+            onLate?.(missing);
+          });
+        }
         return null;
       }
       this.outfit = outfit;

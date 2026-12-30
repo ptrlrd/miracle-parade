@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
+import { useEffect, useImperativeHandle, useMemo, useReducer, useRef, useState, type Ref } from "react";
 import { useTranslations } from "next-intl";
 import { CHARACTER_URL, useCharacterManifest, type ManifestState } from "@/app/components/character/manifest-store";
 import { resolveOutfit, type Look } from "@/lib/character";
 import type { ActionEntry } from "@/lib/character-actions";
-import { refusalOutcome } from "@/lib/dressed";
+import { NO_TROUBLE, inTrouble, refusalOutcome, stageTrouble } from "@/lib/dressed";
 import { cn } from "@/lib/cn";
 import { NEIGHBOR_PHOTO_FRAMING, NEIGHBOR_STUDIO_FRAMING } from "@/lib/stage-framing";
 import { StageNote } from "./ModelCanvas";
@@ -71,6 +71,7 @@ export function CharacterStage({
   notes = true,
   dressedOnly = false,
   onUnavailable,
+  onRecovered,
   source,
   neverBare = false,
   coveredOnly = false,
@@ -99,6 +100,7 @@ export function CharacterStage({
   notes?: boolean;
   dressedOnly?: boolean;
   onUnavailable?: () => void;
+  onRecovered?: () => void;
   source?: StageSource;
   neverBare?: boolean;
   coveredOnly?: boolean;
@@ -116,7 +118,9 @@ export function CharacterStage({
   const manifest = state.status === "ready" ? state.manifest : null;
   const host = useRef<HTMLDivElement>(null);
   const [scene, setScene] = useState<CharacterScene | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [trouble, tell] = useReducer(stageTrouble, NO_TROUBLE);
+  const failed = inTrouble(trouble);
+  const wasUnavailable = useRef(false);
   const [revealed, setRevealed] = useState(false);
   const [missing, setMissing] = useState(0);
   const [dressedKey, setDressedKey] = useState<string | null>(null);
@@ -163,7 +167,7 @@ export function CharacterStage({
       })
       .catch(() => {
         if (stopped) return;
-        setFailed(true);
+        tell("broken");
         listeners.current.onStatus?.("failed");
       });
     return () => {
@@ -187,8 +191,21 @@ export function CharacterStage({
   useEffect(() => {
     if (!scene || !outfit) return;
     let stopped = false;
+    const wearing = (lost: number) => {
+      if (stopped) return;
+      setMissing(lost);
+      if (dressedOnly && outfit.worn.length > 0 && lost >= outfit.worn.length) {
+        tell("refused");
+      } else {
+        tell("covered");
+        setDressedKey(lookKey);
+        if (wasUnavailable.current && scene.hasShown) listeners.current.onStatus?.("ready");
+      }
+      listeners.current.onDressed?.({ worn: outfit.worn.length, lost });
+      if (neverBare) listeners.current.onShown?.(JSON.parse(lookKey) as Look);
+    };
     scene
-      .show(outfit, neverBare || coveredOnly)
+      .show(outfit, neverBare || coveredOnly, wearing)
       .then((lost) => {
         if (stopped) return;
         if (lost === null) {
@@ -196,22 +213,18 @@ export function CharacterStage({
           if (refusalOutcome(scene.hasShown) === "keep") {
             listeners.current.onRefused?.();
           } else {
-            setFailed(true);
+            tell("refused");
             listeners.current.onStatus?.("failed");
           }
           return;
         }
-        setMissing(lost);
-        if (dressedOnly && outfit.worn.length > 0 && lost >= outfit.worn.length) setFailed(true);
-        else setDressedKey(lookKey);
-        listeners.current.onDressed?.({ worn: outfit.worn.length, lost });
-        if (neverBare) listeners.current.onShown?.(JSON.parse(lookKey) as Look);
+        wearing(lost);
       })
       .catch(() => {
         if (stopped) return;
-        if (dressedOnly) setFailed(true);
+        if (dressedOnly) tell("refused");
         if ((neverBare || coveredOnly) && !scene.hasShown) {
-          setFailed(true);
+          tell("refused");
           listeners.current.onStatus?.("failed");
         }
       });
@@ -273,13 +286,15 @@ export function CharacterStage({
 
   useEffect(() => {
     if (!dressedOnly || dressed || unavailable) return;
-    const timer = window.setTimeout(() => setFailed(true), DRESS_TIMEOUT);
+    const timer = window.setTimeout(() => tell("late"), DRESS_TIMEOUT);
     return () => window.clearTimeout(timer);
   }, [dressedOnly, dressed, unavailable]);
 
   useEffect(() => {
     if (unavailable) onUnavailable?.();
-  }, [unavailable, onUnavailable]);
+    else if (shown) onRecovered?.();
+    wasUnavailable.current = unavailable;
+  }, [unavailable, shown, onUnavailable, onRecovered]);
 
   return (
     <div
@@ -291,7 +306,7 @@ export function CharacterStage({
       className={cn(
         "relative w-full overflow-hidden",
         dressedOnly && "[&>canvas]:transition-opacity [&>canvas]:duration-300 motion-reduce:[&>canvas]:transition-none",
-        dressedOnly && !dressed && "[&>canvas]:opacity-0",
+        ((dressedOnly && !dressed) || unavailable) && "[&>canvas]:opacity-0",
         className,
       )}
     >
