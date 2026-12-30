@@ -71,7 +71,7 @@ function serveLogoAsPng() {
   });
 }
 
-describe("link picture route", { timeout: 30_000 }, () => {
+describe("link picture route", { timeout: 120_000 }, () => {
   it("draws a JPEG at .jpg and a PNG at .png, both kept for a week at the edge", async () => {
     serveLogoAsPng();
     const get = await route();

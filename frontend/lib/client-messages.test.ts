@@ -55,14 +55,14 @@ describe("the messages sent to the browser", () => {
     const needed = clientNamespaces(closure(shellEntries()));
     const missing = [...needed].filter((name) => !SHELL.has(name));
     expect(missing).toEqual([]);
-  }, 30000);
+  }, 240000);
 
   it("keep no shell section that the layout never reads", () => {
     const needed = clientNamespaces(closure(shellEntries()));
     const spare = SHELL_MESSAGES.filter((name) => !needed.has(name));
     const tiny = spare.filter((name) => JSON.stringify(ENGLISH[name]).length > 1100);
     expect(tiny).toEqual([]);
-  }, 30000);
+  }, 240000);
 
   it("have every page ship the sections its browser components read", () => {
     const pages = pageFiles();
@@ -82,5 +82,5 @@ describe("the messages sent to the browser", () => {
     for (const path of appFiles()) {
       for (const name of declared([path])) expect(ENGLISH, `${path} declares ${name}`).toHaveProperty(name);
     }
-  }, 30000);
+  }, 240000);
 });

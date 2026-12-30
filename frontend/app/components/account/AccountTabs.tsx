@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useScrollEdges } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { hashOf } from "@/lib/hash";
+import { hashOf, stepToHash } from "@/lib/hash";
 
 const noHash = () => "";
 const liveHash = () => hashOf(window.location.hash);
@@ -86,6 +86,7 @@ export function AccountTabs({
             <a
               key={tab.key}
               href={`#${tab.key}`}
+              onClick={(event) => stepToHash(event, tab.key, window)}
               aria-current={here ? "page" : undefined}
               className={className}
             >

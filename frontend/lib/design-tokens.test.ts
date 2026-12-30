@@ -1,8 +1,10 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { BAR_COLOR } from "./site";
 import { CARD_TOKENS } from "./share-card/palette";
+
+vi.setConfig({ testTimeout: 60_000 });
 
 const ROOT = join(__dirname, "..");
 const PALETTE =

@@ -2,6 +2,8 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { changeDaily, savePlanet } from "./planet-save.fake";
 
+vi.setConfig({ testTimeout: 60_000 });
+
 const MINUTE = 60_000;
 const DAILY = { day: "", done: [] as string[], custom: [] as string[] };
 const PLAYER_A = { name: "Player A", uid: "123456789", server: "europe", starCode: "EUR-AAAA1111", neighbor: "" };

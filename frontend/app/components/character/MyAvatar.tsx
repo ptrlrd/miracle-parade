@@ -68,6 +68,8 @@ export function MyAvatar({ returnKey, className }: { returnKey: string; classNam
           label={t("stageLabel")}
           autoRotate={false}
           motion={motion}
+          easeIn
+          coveredOnly
           quality={IDLE_QUALITY}
           onClipFailed={onClipFailed}
           className="infobox-pic h-[22rem] sm:h-[26rem]"

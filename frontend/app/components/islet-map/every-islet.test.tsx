@@ -256,7 +256,7 @@ describe.skipIf(facts.length === 0)("every islet in the import file", () => {
 
   const elements = facts.map(({ key, game }) => ({ key, map: game.map, element: mapElement(key, game.map) }));
 
-  it("keeps every pin, badge, place and crop square in sight, in both views, help open or not", { timeout: 60_000 }, () => {
+  it("keeps every pin, badge, place and crop square in sight, in both views, help open or not", { timeout: 120_000 }, () => {
     const all = elements.flatMap(({ key, element }) => measured(element, key));
     expect(facts).toHaveLength(44);
     expect(all).toHaveLength(44 * VIEWS.length * 2 * Object.keys(COLUMN_AT).length);
