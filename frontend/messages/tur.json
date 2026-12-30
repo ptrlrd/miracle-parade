@@ -328,7 +328,12 @@
       "reports": "Bildirim",
       "last": "Son bildirim",
       "handled": "Çözüldü olarak işaretle",
-      "handleFailed": "İşaretlenemedi. Tekrar dene."
+      "handleFailed": "İşaretlenemedi. Tekrar dene.",
+      "actions": "İşlemler",
+      "expire": "Süresi doldu olarak işaretle",
+      "expireConfirm": "{code} herkese süresi dolmuş olarak gösterilsin mi?",
+      "cancel": "İptal",
+      "expireFailed": "Süresi doldu olarak işaretlenemedi. Tekrar dene."
     },
     "overlay": {
       "title": "Overlay oturumları",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "Bu sayfada",
     "dyeCost": "Boyama maliyeti",
+    "dyeHow": "Nasıl boyanır",
+    "dyeSteps": "Zanaat Tezgahı'nı aç, \"Dye\" seçeneğini seç, sonra bir bölge ve bir renk seç.",
     "seasonOfSnowfall": "Kar Sezonu",
     "skins": "Kılıflar",
     "skinOf": "Kılıf sahibi",
@@ -5685,6 +5692,11 @@
     "unavailable": "Başarım listesi şu anda kullanılamıyor. Birazdan tekrar dene.",
     "titlesTitle": "Unvanlar",
     "titlesLead": "Oyuncu unvanları ve oyunun her birinin nasıl kazanıldığını nasıl anlattığı. Bazı unvanlar Luca Ağacı gibi başka sayfalardaki ödüller de.",
+    "titleGroups": {
+      "skills": "Beceriler ve gezegen",
+      "loomix": "Loomix Co.'dan",
+      "more": "Diğer unvanlar"
+    },
     "totalPoints": "Toplam puan"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "Oyun Taşı",
       "sentinel": "Efsanevi Orman Muhafızı Direği"
     }
+  },
+  "place": {
+    "seasonOver": "Bu yer sezonla birlikte geldi, bu yüzden şu anda ziyaret edemeyebilirsin."
+  },
+  "seasonPace": {
+    "title": "Zamanında bitirebilecek misin?",
+    "stages": "Ulaşılan aşama",
+    "stageOf": "{name}, ulaşılan aşama",
+    "stageLess": "{name} için bir aşama az",
+    "stageMore": "{name} için bir aşama fazla",
+    "have": "Sahip olduğun Archiboo'lar",
+    "haveLess": "Bir Archiboo az",
+    "haveMore": "Bir Archiboo fazla",
+    "perDay": "Günlük Archiboo",
+    "perDayLess": "Günde bir az",
+    "perDayMore": "Günde bir fazla",
+    "empty": "Bitirip bitiremeyeceğini görmek için ulaştığın aşamaları ayarla.",
+    "finish": "Yetiştireceksin, yaklaşık {spare} tane de artacak.",
+    "finishJust": "Ucu ucuna yetiştireceksin.",
+    "short": "Yaklaşık {short} tane eksik kalacak.",
+    "detail": "{need} tane daha gerekiyor ve bugün dahil {days, plural, one {# oyun gününde} other {# oyun gününde}} yaklaşık {earn} tane kazanabilirsin.",
+    "detailLater": "{need} tane daha gerekiyor ve yarından itibaren {days, plural, one {# oyun gününde} other {# oyun gününde}} yaklaşık {earn} tane kazanabilirsin.",
+    "detailNoDays": "{need} tane daha gerekiyor ve bunları kazanacak oyun günü kalmadı.",
+    "enough": "Gereken bütün Archiboo'lar zaten sende.",
+    "still": "Şunları hâlâ bitirebilirsin: {names}.",
+    "stillSome": "Kalan {total} yoldan {count} tanesini hâlâ bitirebilirsin.",
+    "namesLanguage": "tr",
+    "pick": "En çok istediğin Yadigarları seç.",
+    "done": "Bütün yolları bitirdin. Harika!",
+    "doneFree": "Bütün ücretsiz yolları bitirdin. Harika!",
+    "note": "Burada yalnızca Günlük Ayak İzleri sayılır: günde {daily}, {pass} ile {withPass}. Wonder Travel Pass'in hemen verdiği Archiboo'lar buna dahil değil, o yüzden onları \"{have}\" alanına ekle.",
+    "startOver": "Baştan başla"
   }
 }

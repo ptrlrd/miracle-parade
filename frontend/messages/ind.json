@@ -328,7 +328,12 @@
       "reports": "Laporan",
       "last": "Terakhir dilaporkan",
       "handled": "Tandai selesai",
-      "handleFailed": "Gagal menandai selesai. Coba lagi."
+      "handleFailed": "Gagal menandai selesai. Coba lagi.",
+      "actions": "Tindakan",
+      "expire": "Tandai kedaluwarsa",
+      "expireConfirm": "Tampilkan {code} sebagai kedaluwarsa untuk semua orang?",
+      "cancel": "Batal",
+      "expireFailed": "Gagal menandai kedaluwarsa. Coba lagi."
     },
     "overlay": {
       "title": "Overlay yang masuk",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "Di halaman ini",
     "dyeCost": "Biaya pewarnaan",
+    "dyeHow": "Cara mewarnainya",
+    "dyeSteps": "Buka Meja Kerja DIY, pilih \"Dye\", lalu pilih area dan warna.",
     "seasonOfSnowfall": "Musim Turunnya Salju",
     "skins": "Skin",
     "skinOf": "Skin untuk",
@@ -5685,6 +5692,11 @@
     "unavailable": "Daftar pencapaian tidak tersedia sekarang. Coba lagi sebentar lagi.",
     "titlesTitle": "Gelar",
     "titlesLead": "Gelar pemain dan cara game menyebut setiap gelar didapat. Beberapa gelar juga merupakan hadiah di halaman lain, seperti Luca Arbor.",
+    "titleGroups": {
+      "skills": "Keahlian dan planet",
+      "loomix": "Dari Loomix Co.",
+      "more": "Gelar lainnya"
+    },
     "totalPoints": "Total poin"
   },
   "starsea": {
@@ -5768,5 +5780,37 @@
     "showLeft": "Tampilkan yang tersisa",
     "allDone": "Kamu sudah membuka semua peti.",
     "showAll": "Tampilkan semua Islet"
+  },
+  "place": {
+    "seasonOver": "Tempat ini hadir bersama musimnya, jadi mungkin kamu tidak bisa mengunjunginya sekarang."
+  },
+  "seasonPace": {
+    "title": "Apakah kamu akan selesai tepat waktu?",
+    "stages": "Tahap yang dicapai",
+    "stageOf": "{name}, tahap yang dicapai",
+    "stageLess": "Kurangi satu tahap untuk {name}",
+    "stageMore": "Tambah satu tahap untuk {name}",
+    "have": "Archiboo yang kamu punya",
+    "haveLess": "Kurangi satu Archiboo",
+    "haveMore": "Tambah satu Archiboo",
+    "perDay": "Archiboo per hari",
+    "perDayLess": "Kurangi satu per hari",
+    "perDayMore": "Tambah satu per hari",
+    "empty": "Atur tahap yang sudah kamu capai untuk melihat apakah kamu akan selesai.",
+    "finish": "Kamu akan berhasil, dengan sisa sekitar {spare}.",
+    "finishJust": "Kamu akan berhasil, pas-pasan.",
+    "short": "Kamu akan kurang sekitar {short}.",
+    "detail": "Kamu butuh {need} lagi dan bisa mendapat sekitar {earn} dalam {days, plural, one {# hari game} other {# hari game}}, termasuk hari ini.",
+    "detailLater": "Kamu butuh {need} lagi dan bisa mendapat sekitar {earn} dalam {days, plural, one {# hari game} other {# hari game}}, mulai besok.",
+    "detailNoDays": "Kamu butuh {need} lagi dan tidak ada hari game tersisa untuk mendapatkannya.",
+    "enough": "Kamu sudah punya semua Archiboo yang kamu butuhkan.",
+    "still": "Kamu masih bisa menyelesaikan {names}.",
+    "stillSome": "Kamu masih bisa menyelesaikan {count} dari {total} jalur yang tersisa.",
+    "namesLanguage": "id",
+    "pick": "Pilih Kenang-kenangan yang paling kamu inginkan.",
+    "done": "Kamu sudah menyelesaikan semua jalur. Mantap!",
+    "doneFree": "Kamu sudah menyelesaikan semua jalur gratis. Mantap!",
+    "note": "Ini hanya menghitung Footprint Harian: {daily} per hari, atau {withPass} dengan {pass}. Archiboo yang langsung diberikan Wonder Travel Pass adalah tambahan, jadi masukkan ke \"{have}\".",
+    "startOver": "Mulai ulang"
   }
 }

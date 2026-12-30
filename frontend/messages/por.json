@@ -328,7 +328,12 @@
       "reports": "Avisos",
       "last": "Último aviso",
       "handled": "Marcar como resolvido",
-      "handleFailed": "Não foi possível marcar. Tente de novo."
+      "handleFailed": "Não foi possível marcar. Tente de novo.",
+      "actions": "Ações",
+      "expire": "Marcar como expirado",
+      "expireConfirm": "Mostrar {code} como expirado para todo mundo?",
+      "cancel": "Cancelar",
+      "expireFailed": "Não foi possível marcar como expirado. Tente de novo."
     },
     "overlay": {
       "title": "Sessões do overlay",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "Nesta página",
     "dyeCost": "Custo de tingimento",
+    "dyeHow": "Como tingir",
+    "dyeSteps": "Abra a Bancada de Produção, escolha \"Dye\" e depois uma área e uma cor.",
     "seasonOfSnowfall": "Aventura Invernal",
     "skins": "Personalizações",
     "skinOf": "Personalização de",
@@ -5685,6 +5692,11 @@
     "unavailable": "A lista de conquistas não está disponível agora. Tente de novo daqui a pouco.",
     "titlesTitle": "Títulos",
     "titlesLead": "Títulos de jogador e como o jogo indica a forma de conquistar cada um. Alguns títulos também são recompensas em outras páginas, como a Árvore Luca.",
+    "titleGroups": {
+      "skills": "Habilidades e planeta",
+      "loomix": "Da Loomix Co.",
+      "more": "Mais títulos"
+    },
     "totalPoints": "Total de pontos"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "Peça de Jogo",
       "sentinel": "Poste de Guardião do Bosque Lendário"
     }
+  },
+  "place": {
+    "seasonOver": "Este lugar veio com a temporada, então talvez você não consiga visitá-lo agora."
+  },
+  "seasonPace": {
+    "title": "Você vai terminar a tempo?",
+    "stages": "Etapa alcançada",
+    "stageOf": "{name}, etapa alcançada",
+    "stageLess": "Uma etapa a menos para {name}",
+    "stageMore": "Uma etapa a mais para {name}",
+    "have": "Archiboos que você tem",
+    "haveLess": "Um Archiboo a menos",
+    "haveMore": "Um Archiboo a mais",
+    "perDay": "Archiboos por dia",
+    "perDayLess": "Um a menos por dia",
+    "perDayMore": "Um a mais por dia",
+    "empty": "Defina as etapas que você alcançou para ver se vai terminar.",
+    "finish": "Você vai conseguir, com cerca de {spare} de sobra.",
+    "finishJust": "Você vai conseguir por pouco.",
+    "short": "Vão faltar cerca de {short}.",
+    "detail": "Você precisa de mais {need} e pode ganhar cerca de {earn} em {days, plural, one {# dia de jogo} other {# dias de jogo}}, contando hoje.",
+    "detailLater": "Você precisa de mais {need} e pode ganhar cerca de {earn} em {days, plural, one {# dia de jogo} other {# dias de jogo}}, a partir de amanhã.",
+    "detailNoDays": "Você precisa de mais {need} e não restam dias de jogo para ganhá-los.",
+    "enough": "Você já tem todos os Archiboos de que precisa.",
+    "still": "Você ainda pode terminar {names}.",
+    "stillSome": "Você ainda pode terminar {count} das {total} trilhas que faltam.",
+    "namesLanguage": "pt",
+    "pick": "Escolha as Lembranças que você mais quer.",
+    "done": "Você terminou todas as trilhas. Boa!",
+    "doneFree": "Você terminou todas as trilhas gratuitas. Boa!",
+    "note": "Isto conta só as Pegadas diárias: {daily} por dia, ou {withPass} com {pass}. Os Archiboos que o Wonder Travel Pass dá na hora são extras, então some-os em \"{have}\".",
+    "startOver": "Recomeçar"
   }
 }

@@ -328,7 +328,12 @@
       "reports": "报告数",
       "last": "最近报告",
       "handled": "标为已处理",
-      "handleFailed": "无法标为已处理，请重试。"
+      "handleFailed": "无法标为已处理，请重试。",
+      "actions": "操作",
+      "expire": "标为已过期",
+      "expireConfirm": "要向所有人显示 {code} 已过期吗？",
+      "cancel": "取消",
+      "expireFailed": "无法标为已过期，请重试。"
     },
     "overlay": {
       "title": "悬浮窗登录",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "本页内容",
     "dyeCost": "染色费用",
+    "dyeHow": "如何染色",
+    "dyeSteps": "打开手工图桌，选择“Dye”，然后选择区域和颜色。",
     "seasonOfSnowfall": "沐雪季",
     "skins": "皮肤",
     "skinOf": "皮肤所属工具",
@@ -5685,6 +5692,11 @@
     "unavailable": "成就列表目前无法显示。请稍后再试。",
     "titlesTitle": "称号",
     "titlesLead": "玩家称号，以及游戏中对每个称号获取方式的说明。部分称号同时也是其他页面上的奖励，例如露卡树。",
+    "titleGroups": {
+      "skills": "能力与星球",
+      "loomix": "来自 Loomix Co.",
+      "more": "更多称号"
+    },
     "totalPoints": "总点数"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "戏游棋子",
       "sentinel": "传说森林守卫桩"
     }
+  },
+  "place": {
+    "seasonOver": "这个地点是随赛季出现的，现在可能无法前往。"
+  },
+  "seasonPace": {
+    "title": "能按时完成吗？",
+    "stages": "已达到的阶段",
+    "stageOf": "{name}，已达到的阶段",
+    "stageLess": "{name} 减少一个阶段",
+    "stageMore": "{name} 增加一个阶段",
+    "have": "你拥有的阿奇宝",
+    "haveLess": "减少一个阿奇宝",
+    "haveMore": "增加一个阿奇宝",
+    "perDay": "每天获得的阿奇宝",
+    "perDayLess": "每天减少一个",
+    "perDayMore": "每天增加一个",
+    "empty": "设置你已达到的阶段，看看能否完成。",
+    "finish": "可以完成，还能多出约 {spare} 个。",
+    "finishJust": "刚好可以完成。",
+    "short": "大约还差 {short} 个。",
+    "detail": "你还需要 {need} 个，算上今天，在 {days, plural, one {# 个游戏日} other {# 个游戏日}}内大约能获得 {earn} 个。",
+    "detailLater": "你还需要 {need} 个，从明天起，在 {days, plural, one {# 个游戏日} other {# 个游戏日}}内大约能获得 {earn} 个。",
+    "detailNoDays": "你还需要 {need} 个，但已经没有可以获得它们的游戏日了。",
+    "enough": "你需要的阿奇宝已经全部到手了。",
+    "still": "你仍然可以完成{names}。",
+    "stillSome": "在剩下的 {total} 条路线中，你仍然可以完成 {count} 条。",
+    "namesLanguage": "zh-Hans",
+    "pick": "挑选你最想要的纪念礼吧。",
+    "done": "所有路线都完成了，太棒了！",
+    "doneFree": "所有免费路线都完成了，太棒了！",
+    "note": "这里只计算每日足迹：每天 {daily} 个，持有{pass}时为 {withPass} 个。Wonder Travel Pass 立即赠送的阿奇宝另计，请把它们加到“{have}”中。",
+    "startOver": "重新开始"
   }
 }

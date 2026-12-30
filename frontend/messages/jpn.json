@@ -411,7 +411,12 @@
       "reports": "報告数",
       "last": "最終報告",
       "handled": "対応済みにする",
-      "handleFailed": "対応済みにできませんでした。もう一度お試しください。"
+      "handleFailed": "対応済みにできませんでした。もう一度お試しください。",
+      "actions": "操作",
+      "expire": "期限切れにする",
+      "expireConfirm": "{code}を全員に期限切れとして表示しますか？",
+      "cancel": "キャンセル",
+      "expireFailed": "期限切れにできませんでした。もう一度お試しください。"
     },
     "overlay": {
       "title": "オーバーレイのサインイン",
@@ -1478,6 +1483,8 @@
     },
     "onThisPage": "このページの内容",
     "dyeCost": "染料のコスト",
+    "dyeHow": "染め方",
+    "dyeSteps": "工作台を開いて「Dye」を選び、染める部分と色を選びます。",
     "seasonOfSnowfall": "雪見シーズン",
     "skins": "スキン",
     "skinOf": "スキンの対象",
@@ -5768,6 +5775,11 @@
     "unavailable": "実績の一覧は今は表示できません。少し時間をおいてからもう一度お試しください。",
     "titlesTitle": "称号",
     "titlesLead": "プレイヤーの称号と、ゲームがそれぞれどう入手すると説明しているかを載せています。一部の称号は、ルカの樹など別のページでの報酬にもなっています。",
+    "titleGroups": {
+      "skills": "スキルと星",
+      "loomix": "Loomix Co.から",
+      "more": "そのほかの称号"
+    },
     "totalPoints": "合計ポイント"
   },
   "starsea": {
@@ -5860,5 +5872,37 @@
       "game-piece": "ゲームの駒",
       "sentinel": "伝説の森の守護杭"
     }
+  },
+  "place": {
+    "seasonOver": "この場所はシーズンと一緒に登場したため、今は行けないかもしれません。"
+  },
+  "seasonPace": {
+    "title": "期間内に終わる？",
+    "stages": "到達した段階",
+    "stageOf": "{name}、到達した段階",
+    "stageLess": "{name}の段階を1つ減らす",
+    "stageMore": "{name}の段階を1つ増やす",
+    "have": "持っているアーキボ",
+    "haveLess": "アーキボを1つ減らす",
+    "haveMore": "アーキボを1つ増やす",
+    "perDay": "1日あたりのアーキボ",
+    "perDayLess": "1日あたり1つ減らす",
+    "perDayMore": "1日あたり1つ増やす",
+    "empty": "到達した段階を設定すると、終わるかどうかがわかります。",
+    "finish": "間に合います。約{spare}個余ります。",
+    "finishJust": "ぎりぎり間に合います。",
+    "short": "約{short}個足りません。",
+    "detail": "あと{need}個必要で、今日を含めて{days, plural, one {ゲーム内の#日} other {ゲーム内の#日}}で約{earn}個もらえます。",
+    "detailLater": "あと{need}個必要で、明日から{days, plural, one {ゲーム内の#日} other {ゲーム内の#日}}で約{earn}個もらえます。",
+    "detailNoDays": "あと{need}個必要ですが、もらえるゲーム内の日が残っていません。",
+    "enough": "必要なアーキボはもうすべて持っています。",
+    "still": "{names}はまだ終わらせられます。",
+    "stillSome": "残り{total}本のコースのうち{count}本はまだ終わらせられます。",
+    "namesLanguage": "ja",
+    "pick": "いちばん欲しい記念ギフトを選びましょう。",
+    "done": "すべてのコースが終わりました。おめでとう！",
+    "doneFree": "無料のコースがすべて終わりました。おめでとう！",
+    "note": "デイリートレイルの分だけを数えています：1日{daily}個、{pass}があれば{withPass}個です。Wonder Travel Passですぐにもらえるアーキボは別なので、「{have}」に足してください。",
+    "startOver": "やり直す"
   }
 }

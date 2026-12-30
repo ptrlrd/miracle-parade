@@ -328,7 +328,12 @@
       "reports": "Số báo cáo",
       "last": "Báo cáo gần nhất",
       "handled": "Đánh dấu đã xử lý",
-      "handleFailed": "Không đánh dấu được. Hãy thử lại."
+      "handleFailed": "Không đánh dấu được. Hãy thử lại.",
+      "actions": "Thao tác",
+      "expire": "Đánh dấu hết hạn",
+      "expireConfirm": "Hiển thị {code} là đã hết hạn cho mọi người?",
+      "cancel": "Hủy",
+      "expireFailed": "Không đánh dấu hết hạn được. Hãy thử lại."
     },
     "overlay": {
       "title": "Lớp phủ đã đăng nhập",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "Trên trang này",
     "dyeCost": "Chi phí nhuộm",
+    "dyeHow": "Cách nhuộm",
+    "dyeSteps": "Mở Bàn Thủ Công, chọn \"Dye\", rồi chọn một vùng và một màu.",
     "seasonOfSnowfall": "Mùa Tuyết Phủ",
     "skins": "Skin",
     "skinOf": "Skin của",
@@ -5685,6 +5692,11 @@
     "unavailable": "Danh sách thành tựu hiện chưa có. Thử lại sau ít phút.",
     "titlesTitle": "Danh hiệu",
     "titlesLead": "Danh hiệu người chơi và cách game ghi nhận từng danh hiệu được nhận. Một số danh hiệu cũng là phần thưởng ở các trang khác, như Cây Luca.",
+    "titleGroups": {
+      "skills": "Kỹ năng và hành tinh",
+      "loomix": "Từ Loomix Co.",
+      "more": "Danh hiệu khác"
+    },
     "totalPoints": "Tổng điểm"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "Quân Cờ Vui Nhộn",
       "sentinel": "Cọc Gác Rừng Truyền Thuyết"
     }
+  },
+  "place": {
+    "seasonOver": "Địa điểm này xuất hiện cùng mùa, nên có thể bây giờ bạn không ghé thăm được."
+  },
+  "seasonPace": {
+    "title": "Bạn có kịp hoàn thành không?",
+    "stages": "Giai đoạn đã đạt",
+    "stageOf": "{name}, giai đoạn đã đạt",
+    "stageLess": "Giảm một giai đoạn cho {name}",
+    "stageMore": "Tăng một giai đoạn cho {name}",
+    "have": "Archiboo bạn đang có",
+    "haveLess": "Giảm một Archiboo",
+    "haveMore": "Tăng một Archiboo",
+    "perDay": "Archiboo mỗi ngày",
+    "perDayLess": "Giảm một mỗi ngày",
+    "perDayMore": "Tăng một mỗi ngày",
+    "empty": "Đặt các giai đoạn bạn đã đạt để xem bạn có kịp hoàn thành không.",
+    "finish": "Bạn sẽ kịp, và còn dư khoảng {spare}.",
+    "finishJust": "Bạn sẽ vừa kịp.",
+    "short": "Bạn sẽ thiếu khoảng {short}.",
+    "detail": "Bạn cần thêm {need} và có thể kiếm khoảng {earn} trong {days, plural, one {# ngày trong trò chơi} other {# ngày trong trò chơi}}, tính cả hôm nay.",
+    "detailLater": "Bạn cần thêm {need} và có thể kiếm khoảng {earn} trong {days, plural, one {# ngày trong trò chơi} other {# ngày trong trò chơi}}, bắt đầu từ ngày mai.",
+    "detailNoDays": "Bạn cần thêm {need} và không còn ngày nào trong trò chơi để kiếm chúng.",
+    "enough": "Bạn đã có đủ số Archiboo cần thiết.",
+    "still": "Bạn vẫn có thể hoàn thành {names}.",
+    "stillSome": "Bạn vẫn có thể hoàn thành {count} trong {total} lộ trình còn lại.",
+    "namesLanguage": "vi",
+    "pick": "Hãy chọn những Quà kỷ niệm bạn muốn nhất.",
+    "done": "Bạn đã hoàn thành mọi lộ trình. Tuyệt lắm!",
+    "doneFree": "Bạn đã hoàn thành mọi lộ trình miễn phí. Tuyệt lắm!",
+    "note": "Phần này chỉ tính Dấu Chân Hàng Ngày: {daily} mỗi ngày, hoặc {withPass} khi có {pass}. Số Archiboo mà Wonder Travel Pass tặng ngay là phần thêm, nên hãy cộng chúng vào \"{have}\".",
+    "startOver": "Bắt đầu lại"
   }
 }

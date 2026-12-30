@@ -328,7 +328,12 @@
       "reports": "Segnalazioni",
       "last": "Ultima segnalazione",
       "handled": "Segna come gestito",
-      "handleFailed": "Impossibile segnare come gestito. Riprova."
+      "handleFailed": "Impossibile segnare come gestito. Riprova.",
+      "actions": "Azioni",
+      "expire": "Segna come scaduto",
+      "expireConfirm": "Mostrare {code} come scaduto a tutti?",
+      "cancel": "Annulla",
+      "expireFailed": "Impossibile segnare come scaduto. Riprova."
     },
     "overlay": {
       "title": "Accessi dell'overlay",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "In questa pagina",
     "dyeCost": "Costo della tintura",
+    "dyeHow": "Come tingerlo",
+    "dyeSteps": "Apri il banco da lavoro, scegli \"Dye\", poi un'area e un colore.",
     "seasonOfSnowfall": "Stagione della neve",
     "skins": "Skin",
     "skinOf": "Skin di",
@@ -5685,6 +5692,11 @@
     "unavailable": "L'elenco degli obiettivi non è disponibile in questo momento. Riprova tra un momento.",
     "titlesTitle": "Titoli",
     "titlesLead": "I titoli dei giocatori e il modo in cui il gioco dice di ottenerli. Alcuni titoli sono anche ricompense in altre pagine, come l'Albero di Lua.",
+    "titleGroups": {
+      "skills": "Abilità e pianeta",
+      "loomix": "Da Loomix Co.",
+      "more": "Altri titoli"
+    },
     "totalPoints": "Punti totali"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "Pedina allegra",
       "sentinel": "Palo di guardia Bosco leggendario"
     }
+  },
+  "place": {
+    "seasonOver": "Questo luogo è arrivato con la stagione, quindi forse ora non puoi visitarlo."
+  },
+  "seasonPace": {
+    "title": "Finirai in tempo?",
+    "stages": "Fase raggiunta",
+    "stageOf": "{name}, fase raggiunta",
+    "stageLess": "Una fase in meno per {name}",
+    "stageMore": "Una fase in più per {name}",
+    "have": "Archibù che hai",
+    "haveLess": "Un Archibù in meno",
+    "haveMore": "Un Archibù in più",
+    "perDay": "Archibù al giorno",
+    "perDayLess": "Uno in meno al giorno",
+    "perDayMore": "Uno in più al giorno",
+    "empty": "Imposta le fasi che hai raggiunto per vedere se finirai.",
+    "finish": "Ce la farai, con circa {spare} di scorta.",
+    "finishJust": "Ce la farai per un soffio.",
+    "short": "Te ne mancheranno circa {short}.",
+    "detail": "Te ne servono altri {need} e puoi guadagnarne circa {earn} in {days, plural, one {# giornata di gioco} other {# giornate di gioco}}, contando oggi.",
+    "detailLater": "Te ne servono altri {need} e puoi guadagnarne circa {earn} in {days, plural, one {# giornata di gioco} other {# giornate di gioco}}, a partire da domani.",
+    "detailNoDays": "Te ne servono altri {need} e non restano giornate di gioco per guadagnarli.",
+    "enough": "Hai già tutti gli Archibù che ti servono.",
+    "still": "Puoi ancora finire {names}.",
+    "stillSome": "Puoi ancora finire {count} dei {total} percorsi che ti restano.",
+    "namesLanguage": "it",
+    "pick": "Scegli i Regali commemorativi che vuoi di più.",
+    "done": "Hai finito tutti i percorsi. Grande!",
+    "doneFree": "Hai finito tutti i percorsi gratuiti. Grande!",
+    "note": "Qui contano solo le Impronte giornaliere: {daily} al giorno, o {withPass} con {pass}. Gli Archibù che il Wonder Travel Pass dà subito sono in più, quindi aggiungili a \"{have}\".",
+    "startOver": "Ricomincia"
   }
 }

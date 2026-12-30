@@ -328,7 +328,12 @@
       "reports": "Avisos",
       "last": "Último aviso",
       "handled": "Marcar como resuelto",
-      "handleFailed": "No se pudo marcar. Inténtalo de nuevo."
+      "handleFailed": "No se pudo marcar. Inténtalo de nuevo.",
+      "actions": "Acciones",
+      "expire": "Marcar como caducado",
+      "expireConfirm": "¿Mostrar {code} como caducado a todo el mundo?",
+      "cancel": "Cancelar",
+      "expireFailed": "No se pudo marcar como caducado. Inténtalo de nuevo."
     },
     "overlay": {
       "title": "Sesiones del overlay",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "En esta página",
     "dyeCost": "Costo del tinte",
+    "dyeHow": "Cómo teñirlo",
+    "dyeSteps": "Abre la mesa de bricolaje, elige \"Dye\" y luego una zona y un color.",
     "seasonOfSnowfall": "Temporada Nevada",
     "skins": "Aspectos",
     "skinOf": "Aspecto de",
@@ -5685,6 +5692,11 @@
     "unavailable": "La lista de logros no está disponible ahora. Inténtalo de nuevo en un momento.",
     "titlesTitle": "Títulos",
     "titlesLead": "Títulos de jugador y cómo dice el juego que se consigue cada uno. Algunos títulos también son recompensas de otras páginas, como el árbol Luca.",
+    "titleGroups": {
+      "skills": "Habilidades y planeta",
+      "loomix": "De Loomix Co.",
+      "more": "Más títulos"
+    },
     "totalPoints": "Puntos totales"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "Ficha alegre",
       "sentinel": "Poste guardián del bosque legendario"
     }
+  },
+  "place": {
+    "seasonOver": "Este lugar llegó con la temporada, así que quizá no puedas visitarlo ahora."
+  },
+  "seasonPace": {
+    "title": "¿Terminarás a tiempo?",
+    "stages": "Etapa alcanzada",
+    "stageOf": "{name}, etapa alcanzada",
+    "stageLess": "Una etapa menos para {name}",
+    "stageMore": "Una etapa más para {name}",
+    "have": "Archibúes que tienes",
+    "haveLess": "Un archibú menos",
+    "haveMore": "Un archibú más",
+    "perDay": "Archibúes al día",
+    "perDayLess": "Uno menos al día",
+    "perDayMore": "Uno más al día",
+    "empty": "Indica las etapas que has alcanzado para ver si terminarás.",
+    "finish": "Lo conseguirás, y te sobrarán unos {spare}.",
+    "finishJust": "Lo conseguirás por los pelos.",
+    "short": "Te faltarán unos {short}.",
+    "detail": "Necesitas {need} más y puedes ganar unos {earn} en {days, plural, one {# día de juego} other {# días de juego}}, contando hoy.",
+    "detailLater": "Necesitas {need} más y puedes ganar unos {earn} en {days, plural, one {# día de juego} other {# días de juego}}, a partir de mañana.",
+    "detailNoDays": "Necesitas {need} más y no quedan días de juego para ganarlos.",
+    "enough": "Ya tienes todos los archibúes que necesitas.",
+    "still": "Aún puedes terminar {names}.",
+    "stillSome": "Aún puedes terminar {count} de las {total} rutas que te quedan.",
+    "namesLanguage": "es",
+    "pick": "Elige los Recuerdos que más quieras.",
+    "done": "Has terminado todas las rutas. ¡Genial!",
+    "doneFree": "Has terminado todas las rutas gratuitas. ¡Genial!",
+    "note": "Esto solo cuenta las Huellas diarias: {daily} al día, o {withPass} con {pass}. Los archibúes que el Wonder Travel Pass da al momento son aparte, así que súmalos a \"{have}\".",
+    "startOver": "Empezar de nuevo"
   }
 }

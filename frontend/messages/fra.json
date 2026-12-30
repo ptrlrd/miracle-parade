@@ -411,7 +411,12 @@
       "reports": "Signalements",
       "last": "Dernier signalement",
       "handled": "Marquer comme traité",
-      "handleFailed": "Impossible de marquer comme traité. Réessaie."
+      "handleFailed": "Impossible de marquer comme traité. Réessaie.",
+      "actions": "Actions",
+      "expire": "Marquer comme expiré",
+      "expireConfirm": "Afficher {code} comme expiré pour tout le monde ?",
+      "cancel": "Annuler",
+      "expireFailed": "Impossible de marquer comme expiré. Réessaie."
     },
     "overlay": {
       "title": "Connexions de l'overlay",
@@ -1478,6 +1483,8 @@
     },
     "onThisPage": "Sur cette page",
     "dyeCost": "Coût de la teinture",
+    "dyeHow": "Comment le teindre",
+    "dyeSteps": "Ouvre l'établi, choisis « Dye », puis une zone et une couleur.",
     "seasonOfSnowfall": "Saison des neiges",
     "skins": "Skins",
     "skinOf": "Skin de",
@@ -5768,6 +5775,11 @@
     "unavailable": "La liste des succès n'est pas disponible pour le moment. Réessaie dans un instant.",
     "titlesTitle": "Titres",
     "titlesLead": "Les titres des joueurs et la façon dont le jeu indique l'obtention de chacun. Certains titres sont aussi des récompenses sur d'autres pages, comme l'Arbre de Luca.",
+    "titleGroups": {
+      "skills": "Compétences et planète",
+      "loomix": "De Loomix Co.",
+      "more": "Autres titres"
+    },
     "totalPoints": "Total des points"
   },
   "starsea": {
@@ -5860,5 +5872,37 @@
       "game-piece": "Pièce de jeu",
       "sentinel": "Pilier gardien forêt légendaire"
     }
+  },
+  "place": {
+    "seasonOver": "Ce lieu est arrivé avec la saison, tu ne peux peut-être plus le visiter maintenant."
+  },
+  "seasonPace": {
+    "title": "Vas-tu finir à temps ?",
+    "stages": "Étape atteinte",
+    "stageOf": "{name}, étape atteinte",
+    "stageLess": "Une étape de moins pour {name}",
+    "stageMore": "Une étape de plus pour {name}",
+    "have": "Archibous que tu as",
+    "haveLess": "Un Archibou de moins",
+    "haveMore": "Un Archibou de plus",
+    "perDay": "Archibous par jour",
+    "perDayLess": "Un de moins par jour",
+    "perDayMore": "Un de plus par jour",
+    "empty": "Indique les étapes que tu as atteintes pour voir si tu finiras.",
+    "finish": "Tu vas y arriver, avec environ {spare} en trop.",
+    "finishJust": "Tu vas y arriver de justesse.",
+    "short": "Il t'en manquera environ {short}.",
+    "detail": "Il t'en faut encore {need} et tu peux en gagner environ {earn} en {days, plural, one {# jour de jeu} other {# jours de jeu}}, en comptant aujourd'hui.",
+    "detailLater": "Il t'en faut encore {need} et tu peux en gagner environ {earn} en {days, plural, one {# jour de jeu} other {# jours de jeu}}, à partir de demain.",
+    "detailNoDays": "Il t'en faut encore {need} et il ne reste aucun jour de jeu pour les gagner.",
+    "enough": "Tu as déjà tous les Archibous qu'il te faut.",
+    "still": "Tu peux encore finir {names}.",
+    "stillSome": "Tu peux encore finir {count} des {total} parcours qu'il te reste.",
+    "namesLanguage": "fr",
+    "pick": "Choisis les Souvenirs que tu veux le plus.",
+    "done": "Tu as fini tous les parcours. Bravo !",
+    "doneFree": "Tu as fini tous les parcours gratuits. Bravo !",
+    "note": "Seules les Empreintes quotidiennes sont comptées : {daily} par jour, ou {withPass} avec {pass}. Les Archibous que le Wonder Travel Pass donne tout de suite sont en plus, alors ajoute-les à « {have} ».",
+    "startOver": "Recommencer"
   }
 }

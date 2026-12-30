@@ -328,7 +328,12 @@
       "reports": "Meldungen",
       "last": "Zuletzt gemeldet",
       "handled": "Als erledigt markieren",
-      "handleFailed": "Konnte nicht markiert werden. Versuch es erneut."
+      "handleFailed": "Konnte nicht markiert werden. Versuch es erneut.",
+      "actions": "Aktionen",
+      "expire": "Als abgelaufen markieren",
+      "expireConfirm": "{code} für alle als abgelaufen anzeigen?",
+      "cancel": "Abbrechen",
+      "expireFailed": "Konnte nicht als abgelaufen markiert werden. Versuch es erneut."
     },
     "overlay": {
       "title": "Overlay-Anmeldungen",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "Auf dieser Seite",
     "dyeCost": "Färbekosten",
+    "dyeHow": "So färbst du es",
+    "dyeSteps": "Öffne die Werkbank, wähle „Dye“ und dann einen Bereich und eine Farbe.",
     "seasonOfSnowfall": "Schneefall-Saison",
     "skins": "Skins",
     "skinOf": "Skin für",
@@ -5685,6 +5692,11 @@
     "unavailable": "Die Erfolgsliste ist gerade nicht verfügbar. Versuch es gleich noch einmal.",
     "titlesTitle": "Titel",
     "titlesLead": "Spielertitel und wie das Spiel angibt, wie man jeden bekommt. Manche Titel sind auch Belohnungen auf anderen Seiten, etwa beim Luca-Baum.",
+    "titleGroups": {
+      "skills": "Fähigkeiten und Planet",
+      "loomix": "Von Loomix Co.",
+      "more": "Weitere Titel"
+    },
     "totalPoints": "Punkte gesamt"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "Fröhli-Spielfigur",
       "sentinel": "Legendenwald-Wächter"
     }
+  },
+  "place": {
+    "seasonOver": "Dieser Ort kam mit der Saison, vielleicht kannst du ihn jetzt nicht mehr besuchen."
+  },
+  "seasonPace": {
+    "title": "Schaffst du es rechtzeitig?",
+    "stages": "Erreichte Stufe",
+    "stageOf": "{name}, erreichte Stufe",
+    "stageLess": "Eine Stufe weniger für {name}",
+    "stageMore": "Eine Stufe mehr für {name}",
+    "have": "Archiboos, die du hast",
+    "haveLess": "Ein Archiboo weniger",
+    "haveMore": "Ein Archiboo mehr",
+    "perDay": "Archiboos pro Tag",
+    "perDayLess": "Einer weniger pro Tag",
+    "perDayMore": "Einer mehr pro Tag",
+    "empty": "Stell die Stufen ein, die du erreicht hast, um zu sehen, ob du fertig wirst.",
+    "finish": "Du schaffst es und hast etwa {spare} übrig.",
+    "finishJust": "Du schaffst es gerade so.",
+    "short": "Dir fehlen am Ende etwa {short}.",
+    "detail": "Du brauchst noch {need} und kannst in {days, plural, one {# Spieltag} other {# Spieltagen}} etwa {earn} verdienen, heute mitgezählt.",
+    "detailLater": "Du brauchst noch {need} und kannst in {days, plural, one {# Spieltag} other {# Spieltagen}} etwa {earn} verdienen, ab morgen gerechnet.",
+    "detailNoDays": "Du brauchst noch {need}, und es sind keine Spieltage mehr übrig, um sie zu verdienen.",
+    "enough": "Du hast schon alle Archiboos, die du brauchst.",
+    "still": "Du kannst noch {names} abschließen.",
+    "stillSome": "Du kannst noch {count} der {total} Pfade abschließen, die dir bleiben.",
+    "namesLanguage": "de",
+    "pick": "Such dir die Andenken aus, die du am liebsten möchtest.",
+    "done": "Du hast jeden Pfad abgeschlossen. Super!",
+    "doneFree": "Du hast jeden kostenlosen Pfad abgeschlossen. Super!",
+    "note": "Hier zählen nur die Täglichen Fußspuren: {daily} pro Tag oder {withPass} mit {pass}. Die Archiboos, die der Wonder Travel Pass sofort gibt, kommen dazu. Trag sie also bei „{have}“ ein.",
+    "startOver": "Neu beginnen"
   }
 }

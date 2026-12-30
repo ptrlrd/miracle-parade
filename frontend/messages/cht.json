@@ -328,7 +328,12 @@
       "reports": "回報數",
       "last": "最近回報",
       "handled": "標為已處理",
-      "handleFailed": "無法標為已處理，請重試。"
+      "handleFailed": "無法標為已處理，請重試。",
+      "actions": "操作",
+      "expire": "標為已過期",
+      "expireConfirm": "要向所有人顯示 {code} 已過期嗎？",
+      "cancel": "取消",
+      "expireFailed": "無法標為已過期，請重試。"
     },
     "overlay": {
       "title": "懸浮視窗登入",
@@ -1395,6 +1400,8 @@
     },
     "onThisPage": "本頁內容",
     "dyeCost": "染色費用",
+    "dyeHow": "如何染色",
+    "dyeSteps": "打開手工圖桌，選擇「Dye」，然後選擇區域和顏色。",
     "seasonOfSnowfall": "沐雪季",
     "skins": "造型",
     "skinOf": "造型所屬工具",
@@ -5685,6 +5692,11 @@
     "unavailable": "目前無法取得成就清單。請稍後再試。",
     "titlesTitle": "稱號",
     "titlesLead": "玩家稱號，以及遊戲說明每一個稱號如何取得。有些稱號同時也是其他頁面的獎勵，例如露卡樹。",
+    "titleGroups": {
+      "skills": "能力與星球",
+      "loomix": "來自 Loomix Co.",
+      "more": "更多稱號"
+    },
     "totalPoints": "總點數"
   },
   "starsea": {
@@ -5777,5 +5789,37 @@
       "game-piece": "戲遊棋子",
       "sentinel": "傳說森林守衛樁"
     }
+  },
+  "place": {
+    "seasonOver": "這個地點是隨賽季出現的，現在可能無法前往。"
+  },
+  "seasonPace": {
+    "title": "來得及完成嗎？",
+    "stages": "已達到的階段",
+    "stageOf": "{name}，已達到的階段",
+    "stageLess": "{name} 減少一個階段",
+    "stageMore": "{name} 增加一個階段",
+    "have": "你擁有的阿奇寶",
+    "haveLess": "減少一個阿奇寶",
+    "haveMore": "增加一個阿奇寶",
+    "perDay": "每天獲得的阿奇寶",
+    "perDayLess": "每天減少一個",
+    "perDayMore": "每天增加一個",
+    "empty": "設定你已達到的階段，看看能否完成。",
+    "finish": "可以完成，還能多出約 {spare} 個。",
+    "finishJust": "剛好可以完成。",
+    "short": "大約還差 {short} 個。",
+    "detail": "你還需要 {need} 個，算上今天，在 {days, plural, one {# 個遊戲日} other {# 個遊戲日}}內大約能獲得 {earn} 個。",
+    "detailLater": "你還需要 {need} 個，從明天起，在 {days, plural, one {# 個遊戲日} other {# 個遊戲日}}內大約能獲得 {earn} 個。",
+    "detailNoDays": "你還需要 {need} 個，但已經沒有可以獲得它們的遊戲日了。",
+    "enough": "你需要的阿奇寶已經全部到手了。",
+    "still": "你仍然可以完成{names}。",
+    "stillSome": "在剩下的 {total} 條路線中，你仍然可以完成 {count} 條。",
+    "namesLanguage": "zh-Hant",
+    "pick": "挑選你最想要的紀念禮吧。",
+    "done": "所有路線都完成了，太棒了！",
+    "doneFree": "所有免費路線都完成了，太棒了！",
+    "note": "這裡只計算每日足跡：每天 {daily} 個，持有{pass}時為 {withPass} 個。Wonder Travel Pass 立即贈送的阿奇寶另計，請把它們加到「{have}」中。",
+    "startOver": "重新開始"
   }
 }
