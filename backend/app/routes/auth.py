@@ -20,7 +20,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.db import get_session
+from app.db import ended, get_session
 from app.deps import (
     SESSION_COOKIE,
     Principal,
@@ -606,47 +606,49 @@ def push_subscribe(
     if not push.enabled():
         raise HTTPException(503, "Notifications are not set up.")
     user_id = principal.user.id
-    db.refresh(principal.user, with_for_update=True)
     locale = body.locale if body.locale in get_settings().locale_list else "eng"
-    sub = None
-    for _ in range(SUBSCRIBE_TRIES):
-        mine = db.scalars(
-            select(PushSubscription.endpoint).where(PushSubscription.user_id == user_id)
-        ).all()
-        if body.endpoint not in mine:
-            if sum(push.allowed_endpoint(endpoint) for endpoint in mine) >= MAX_DEVICES:
-                raise HTTPException(409, "Too many devices. Turn notifications off on one first.")
-            db.execute(
-                insert(PushSubscription)
-                .values(
-                    endpoint=body.endpoint,
-                    user_id=user_id,
-                    p256dh=body.p256dh,
-                    auth=body.auth,
-                    wants_reset=False,
-                    wants_market=False,
+    with ended(db):
+        db.refresh(principal.user, with_for_update=True)
+        sub = None
+        for _ in range(SUBSCRIBE_TRIES):
+            mine = db.scalars(
+                select(PushSubscription.endpoint).where(PushSubscription.user_id == user_id)
+            ).all()
+            if body.endpoint not in mine:
+                if sum(push.allowed_endpoint(endpoint) for endpoint in mine) >= MAX_DEVICES:
+                    raise HTTPException(
+                        409, "Too many devices. Turn notifications off on one first."
+                    )
+                db.execute(
+                    insert(PushSubscription)
+                    .values(
+                        endpoint=body.endpoint,
+                        user_id=user_id,
+                        p256dh=body.p256dh,
+                        auth=body.auth,
+                        wants_reset=False,
+                        wants_market=False,
+                    )
+                    .on_conflict_do_nothing(index_elements=["endpoint"])
                 )
-                .on_conflict_do_nothing(index_elements=["endpoint"])
+            sub = db.scalar(
+                select(PushSubscription)
+                .where(PushSubscription.endpoint == body.endpoint)
+                .with_for_update()
+                .execution_options(populate_existing=True)
             )
-        sub = db.scalar(
-            select(PushSubscription)
-            .where(PushSubscription.endpoint == body.endpoint)
-            .with_for_update()
-            .execution_options(populate_existing=True)
-        )
-        if sub is not None:
-            break
-    if sub is None:
-        raise HTTPException(409, "This device changed just now. Try again.")
-    if sub.user_id != user_id:
-        sub.user_id = user_id
-        sub.wants_reset = sub.wants_market = False
-    sub.p256dh, sub.auth, sub.locale = body.p256dh, body.auth, locale
-    if body.topic == "reset":
-        sub.wants_reset, sub.reset_hour = True, body.reset_hour
-    else:
-        sub.wants_market = True
-    db.commit()
+            if sub is not None:
+                break
+        if sub is None:
+            raise HTTPException(409, "This device changed just now. Try again.")
+        if sub.user_id != user_id:
+            sub.user_id = user_id
+            sub.wants_reset = sub.wants_market = False
+        sub.p256dh, sub.auth, sub.locale = body.p256dh, body.auth, locale
+        if body.topic == "reset":
+            sub.wants_reset, sub.reset_hour = True, body.reset_hour
+        else:
+            sub.wants_market = True
     return {"subscribed": True}
 
 
@@ -664,21 +666,21 @@ def push_unsubscribe(
 ) -> dict[str, Any]:
     check_csrf(request, principal)
     user_id = principal.user.id
-    db.refresh(principal.user, with_for_update=True)
-    sub = db.scalar(
-        select(PushSubscription)
-        .where(PushSubscription.endpoint == body.endpoint, PushSubscription.user_id == user_id)
-        .with_for_update()
-        .execution_options(populate_existing=True)
+    mine = select(PushSubscription).where(
+        PushSubscription.endpoint == body.endpoint, PushSubscription.user_id == user_id
     )
-    if sub is None:
-        return {"subscribed": False}
-    if body.topic == "reset":
-        sub.wants_reset = False
-    else:
-        sub.wants_market = False
-    still_wanted = sub.wants_reset or sub.wants_market
-    if not still_wanted:
-        db.delete(sub)
-    db.commit()
+    with ended(db):
+        if db.scalar(select(mine.exists())) is not True:
+            return {"subscribed": False}
+        db.refresh(principal.user, with_for_update=True)
+        sub = db.scalar(mine.with_for_update().execution_options(populate_existing=True))
+        if sub is None:
+            return {"subscribed": False}
+        if body.topic == "reset":
+            sub.wants_reset = False
+        else:
+            sub.wants_market = False
+        still_wanted = sub.wants_reset or sub.wants_market
+        if not still_wanted:
+            db.delete(sub)
     return {"subscribed": still_wanted}
