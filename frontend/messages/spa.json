@@ -3188,7 +3188,7 @@
   },
   "bondQuests": {
     "title": "Misiones de afinidad y peticiones",
-    "intro": "Cada nivel de afinidad se abre tras una tarea de historia de la Misión de afinidad, y estas son las cosas que {name} te pide que traigas o hagas por el camino. Los datos no dicen qué petición corresponde a cada nivel.",
+    "intro": "Cada nivel de afinidad se abre tras una tarea de historia de la Misión de afinidad, y estas son las cosas que {name} te pide que traigas o hagas por el camino. No se sabe qué petición corresponde a cada nivel.",
     "homes": "Los muebles para sus peticiones de Decohogar aparecen más abajo.",
     "sharedMeal": "Cuando {name} viva en tu planeta, puedes <link>compartir una comida</link> en tu casa y conseguir +1 de afinidad y un regalo."
   },
@@ -4070,7 +4070,7 @@
       "count": "{count, plural, one {# anuncio} other {# anuncios}}",
       "read": "Leído del mercado oficial {age}.",
       "credit": "De nuestro socio <link>Glenn's Goods</link>",
-      "stale": "Estos datos son de {age}. Faltan los anuncios más nuevos.",
+      "stale": "Esto es de {age}. Faltan los anuncios más nuevos.",
       "unnamed": "Objeto desconocido",
       "noCode": "Sin código estelar",
       "noCodeHint": "Los visitantes no pueden encontrar tu planeta desde un anuncio sin código estelar. Marca la casilla que lo muestra al publicar.",

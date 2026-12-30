@@ -4070,7 +4070,7 @@
       "count": "{count, plural, other {# postingan}}",
       "read": "Dibaca dari pasar resmi {age}.",
       "credit": "Dari mitra kami, <link>Glenn's Goods</link>",
-      "stale": "Data ini dibaca {age}. Postingan yang lebih baru belum ada.",
+      "stale": "Ini dari {age}. Postingan yang lebih baru belum ada.",
       "unnamed": "Item tidak dikenal",
       "noCode": "Tanpa Star Code",
       "noCodeHint": "Pengunjung tidak bisa menemukan planetmu dari postingan tanpa Star Code. Centang kotak untuk menampilkannya saat memposting.",

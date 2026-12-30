@@ -4070,7 +4070,7 @@
       "count": "{count, plural, one {# annuncio} other {# annunci}}",
       "read": "Letto dal mercato ufficiale {age}.",
       "credit": "Dal nostro partner <link>Glenn's Goods</link>",
-      "stale": "Dati letti {age}. Mancano gli annunci più recenti.",
+      "stale": "Aggiornato {age}. Mancano gli annunci più recenti.",
       "unnamed": "Oggetto sconosciuto",
       "noCode": "Nessun Codice stellare",
       "noCodeHint": "Da un annuncio senza Codice stellare i visitatori non possono trovare il tuo pianeta. Quando pubblichi, spunta la casella che lo mostra.",

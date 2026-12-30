@@ -4070,7 +4070,7 @@
       "count": "{count, plural, one {# anúncio} other {# anúncios}}",
       "read": "Lido do mercado oficial {age}.",
       "credit": "Do nosso parceiro <link>Glenn's Goods</link>",
-      "stale": "Dados lidos {age}. Faltam anúncios mais novos.",
+      "stale": "Atualizado {age}. Faltam anúncios mais novos.",
       "unnamed": "Item desconhecido",
       "noCode": "Sem Código Estelar",
       "noCodeHint": "Sem um Código Estelar no anúncio, os visitantes não encontram seu planeta. Marque a caixa que mostra o código na hora de publicar.",

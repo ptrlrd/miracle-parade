@@ -3188,7 +3188,7 @@
   },
   "bondQuests": {
     "title": "Nhiệm Vụ Độ Thân Thiết và yêu cầu",
-    "intro": "Mỗi cấp Độ Thiện Cảm mở ra sau một nhiệm vụ câu chuyện Nhiệm Vụ Độ Thân Thiết, và đây là những thứ {name} nhờ bạn mang tới hoặc làm dọc đường. Dữ liệu không cho biết yêu cầu nào thuộc cấp nào.",
+    "intro": "Mỗi cấp Độ Thiện Cảm mở ra sau một nhiệm vụ câu chuyện Nhiệm Vụ Độ Thân Thiết, và đây là những thứ {name} nhờ bạn mang tới hoặc làm dọc đường. Chưa rõ yêu cầu nào thuộc cấp nào.",
     "homes": "Nội thất cho các yêu cầu Trang Trí Homi của họ được liệt kê ở phía dưới.",
     "sharedMeal": "Khi {name} đã sống trên hành tinh của bạn, bạn có thể <link>tụ họp ăn uống</link> tại nhà để nhận +1 Độ Thân Thiết và một món quà."
   },
@@ -4070,7 +4070,7 @@
       "count": "{count, plural, other {# bài đăng}}",
       "read": "Đọc từ chợ chính thức {age}.",
       "credit": "Từ đối tác <link>Glenn's Goods</link> của chúng tôi",
-      "stale": "Dữ liệu này được đọc {age}. Chưa có các bài đăng mới hơn.",
+      "stale": "Đây là nội dung từ {age}. Chưa có các bài đăng mới hơn.",
       "unnamed": "Vật phẩm không rõ",
       "noCode": "Không có Mã Trời Sao",
       "noCodeHint": "Nếu bài đăng không có Mã Trời Sao, khách sẽ không tìm được hành tinh của bạn. Khi đăng, hãy đánh dấu ô hiển thị mã.",

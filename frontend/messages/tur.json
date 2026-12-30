@@ -4070,7 +4070,7 @@
       "count": "{count, plural, other {# gönderi}}",
       "read": "Resmi pazardan okundu: {age}.",
       "credit": "Ortağımız <link>Glenn's Goods</link> sağlıyor",
-      "stale": "Verilerin okunduğu zaman: {age}. Daha yeni gönderiler eksik.",
+      "stale": "Son okuma: {age}. Daha yeni gönderiler eksik.",
       "unnamed": "Bilinmeyen eşya",
       "noCode": "Yıldız Kodu yok",
       "noCodeHint": "Yıldız Kodu olmayan bir gönderiden ziyaretçiler gezegenini bulamaz. Paylaşırken kodu gösteren kutuyu işaretle.",

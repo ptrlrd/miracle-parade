@@ -4153,7 +4153,7 @@
       "count": "{count, plural, one {# annonce} other {# annonces}}",
       "read": "Lu sur le marché officiel {age}.",
       "credit": "Fourni par notre partenaire <link>Glenn's Goods</link>",
-      "stale": "Données lues {age}. Les annonces plus récentes manquent.",
+      "stale": "Dernière lecture : {age}. Les annonces plus récentes manquent.",
       "unnamed": "Objet inconnu",
       "noCode": "Pas de code stellaire",
       "noCodeHint": "Sans code stellaire dans l'annonce, les visiteurs ne trouvent pas ta planète. Coche la case qui l'affiche au moment de publier.",

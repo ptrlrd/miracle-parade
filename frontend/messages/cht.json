@@ -4070,7 +4070,7 @@
       "count": "{count, plural, other {#則貼文}}",
       "read": "讀取自官方行情，{age}。",
       "credit": "來自我們的合作夥伴 <link>Glenn's Goods</link>",
-      "stale": "這是{age}的資料，缺少較新的貼文。",
+      "stale": "這是{age}的內容，缺少較新的貼文。",
       "unnamed": "未知物品",
       "noCode": "沒有星空碼",
       "noCodeHint": "貼文裡沒有星空碼，訪客就找不到你的星球。發布時請勾選顯示星空碼的選項。",
