@@ -19,7 +19,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-1 flex-col pb-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom))] lg:pb-0">
       <a
         href="#main-content"
-        className="sr-only z-50 rounded-ctl bg-action px-4 py-3 text-sm font-extrabold text-action-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-skip rounded-ctl bg-action px-4 py-3 text-sm font-extrabold text-action-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         {s.skipToContent}
       </a>

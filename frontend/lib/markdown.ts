@@ -69,6 +69,19 @@ function togglesFence(line: string): boolean {
   return /^\s*(```|~~~)/.test(line);
 }
 
+export function splitOpening(markdown: string): { opening: string; rest: string } {
+  const lines = markdown.split("\n");
+  let fenced = false;
+  for (let at = 0; at < lines.length; at += 1) {
+    if (togglesFence(lines[at])) fenced = !fenced;
+    const heading = fenced ? null : headingLine(lines[at]);
+    if (heading && heading.level <= 2) {
+      return { opening: lines.slice(0, at).join("\n").trim(), rest: lines.slice(at).join("\n") };
+    }
+  }
+  return { opening: markdown.trim(), rest: "" };
+}
+
 export function tableOfContents(markdown: string): TocEntry[] {
   const out: TocEntry[] = [];
   let fenced = false;

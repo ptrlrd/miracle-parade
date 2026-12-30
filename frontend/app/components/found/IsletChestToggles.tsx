@@ -101,7 +101,7 @@ export function IsletChestToggles({
   className?: string;
 }) {
   return (
-    <div className={cn("flex", variant === "pill" ? "flex-wrap gap-2" : "relative z-10", variant === "icon" && "max-md:flex-col", className)}>
+    <div className={cn("flex", variant === "pill" ? "flex-wrap gap-2" : "relative z-lift", variant === "icon" && "max-md:flex-col", className)}>
       {ISLET_CHESTS.map((chest) => (
         <ChestToggle key={chest} isletId={isletId} name={name} chest={chest} variant={variant} />
       ))}

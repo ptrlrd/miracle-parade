@@ -549,7 +549,7 @@ export function HousePlanner({
                     className={cn(
                       "absolute flex cursor-grab touch-none items-center justify-center rounded-[10px] border-2 bg-lantern-wash p-[3%] active:cursor-grabbing",
                       selected === index
-                        ? "z-10 border-action-press outline-[3px] outline-action"
+                        ? "z-lift border-action-press outline-[3px] outline-action"
                         : clashes.has(index)
                           ? "border-recipes-deep"
                           : "border-snow",
@@ -761,7 +761,7 @@ export function HousePlanner({
 
       <div
         role="status"
-        className="fixed right-[5.25rem] bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+1.75rem)] left-3 z-30 flex justify-start lg:hidden"
+        className="fixed right-[5.25rem] bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+1.75rem)] left-3 z-dock flex justify-start lg:hidden"
       >
         {added && (
           <div

@@ -151,7 +151,7 @@ export function PhotoRetake({
           style={{ width: PREVIEW.width, height: PREVIEW.height }}
           className="relative isolate shrink-0 overflow-hidden rounded-ctl border-2 border-line"
         >
-          <PhotoBackdrop id={recipeBackground(recipe)} className="absolute inset-0 -z-10 size-full" />
+          <PhotoBackdrop id={recipeBackground(recipe)} className="absolute inset-0 z-under size-full" />
           <CharacterStage
             ref={handle}
             look={look}

@@ -37,7 +37,7 @@ export function PlanetSync() {
     setNotes(closeNote);
   };
   return (
-    <div className="fixed inset-x-3 bottom-20 z-40 mx-auto flex max-w-sm items-center gap-2 rounded-ctl border-2 border-line bg-paper px-3 py-2 text-small font-bold text-ink shadow-pop lg:bottom-6">
+    <div className="fixed inset-x-3 bottom-20 z-notice mx-auto flex max-w-sm items-center gap-2 rounded-ctl border-2 border-line bg-paper px-3 py-2 text-small font-bold text-ink shadow-pop lg:bottom-6">
       <p role="status" className="min-w-0 flex-1">
         {t(TEXTS[note])}
       </p>

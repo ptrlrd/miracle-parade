@@ -47,7 +47,7 @@ export function JumpRow({
       aria-label={label}
       data-jump-bar={sticky ? "" : undefined}
       className={cn(
-        sticky && "sticky top-(--spacing-header) z-20 lg:top-16 border-b border-transparent bg-ground data-[pinned]:border-line",
+        sticky && "sticky top-(--spacing-header) z-bar lg:top-16 border-b border-transparent bg-ground data-[pinned]:border-line",
         sticky && edge === "bleed" && "-mx-(--spacing-gutter) px-(--spacing-gutter)",
         className,
       )}

@@ -102,7 +102,7 @@ function Task({
           (hintHref ? (
             <Link
               href={hintHref}
-              className="link relative z-10 -mt-1.5 -mb-3.5 ms-10 inline-flex min-h-11 items-center text-fine text-muted"
+              className="link relative z-lift -mt-1.5 -mb-3.5 ms-10 inline-flex min-h-11 items-center text-fine text-muted"
             >
               {hint}
             </Link>
@@ -228,7 +228,7 @@ export function DailyTracker({ events = [], serverNow = 0 }: { events?: readonly
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="min-w-0">
-        <div className="sticky top-[calc(var(--spacing-header)+0.5rem)] z-20 mb-2 flex min-h-14 items-center gap-3 rounded-ctl border-2 border-line-strong bg-paper py-1.5 pr-4 pl-1.5 shadow-[0_3px_0_var(--edge)] lg:hidden">
+        <div className="sticky top-[calc(var(--spacing-header)+0.5rem)] z-bar mb-2 flex min-h-14 items-center gap-3 rounded-ctl border-2 border-line-strong bg-paper py-1.5 pr-4 pl-1.5 shadow-[0_3px_0_var(--edge)] lg:hidden">
           <Ring done={finished} total={ids.length} className="size-10" />
           <p className="min-w-0 flex-1 leading-tight">
             <span className="block font-display font-extrabold tabular-nums">

@@ -99,14 +99,14 @@ export function TierInfoButton({ onMap = false }: { onMap?: boolean }) {
         aria-label={t("summary")}
         aria-haspopup="dialog"
         onClick={open}
-        className="absolute top-3 right-3 z-20 inline-flex size-11 cursor-pointer items-center justify-center rounded-ctl text-night-sea-ink transition-colors duration-150 hover:text-highlight focus-visible:outline-3 focus-visible:outline-offset-[-2px] focus-visible:outline-night-sea-ink"
+        className="absolute top-3 right-3 z-edge inline-flex size-11 cursor-pointer items-center justify-center rounded-ctl text-night-sea-ink transition-colors duration-150 hover:text-highlight focus-visible:outline-3 focus-visible:outline-offset-[-2px] focus-visible:outline-night-sea-ink"
       >
         <Info aria-hidden className="size-6 drop-shadow-[0_1px_2px_var(--night-sea)]" strokeWidth={2.4} />
       </button>
     );
   }
   return (
-    <div className="pointer-events-none sticky top-[calc(var(--spacing-header)+0.5rem)] z-10 h-0">
+    <div className="pointer-events-none sticky top-[calc(var(--spacing-header)+0.5rem)] z-edge h-0">
       <button
         type="button"
         aria-label={t("summary")}

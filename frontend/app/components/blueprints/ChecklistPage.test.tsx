@@ -182,11 +182,12 @@ describe("an open checklist", () => {
   it("gives a piece needed more than once a stepper that reaches none, and full-size buttons", () => {
     const row = (have: Record<string, number>) => rowOf(opened({ have }).html, CHAIR.ref);
     const none = row({});
-    expect(none).toMatch(/aria-label="One fewer Harvest Chair"[^>]*disabled=""/);
+    expect(none).toMatch(/aria-label="One fewer Harvest Chair"[^>]*aria-disabled="true"/);
+    expect(none).not.toMatch(/aria-label="One fewer Harvest Chair"[^>]* disabled=""/);
     expect(none).not.toContain("sm:size-10");
     expect(none).toContain("of 6");
-    expect(row({ [CHAIR.ref]: 1 })).not.toMatch(/aria-label="One fewer Harvest Chair"[^>]*disabled=""/);
-    expect(row({ [CHAIR.ref]: 6 })).toMatch(/aria-label="One more Harvest Chair"[^>]*disabled=""/);
+    expect(row({ [CHAIR.ref]: 1 })).not.toMatch(/aria-label="One fewer Harvest Chair"[^>]*aria-disabled="true"/);
+    expect(row({ [CHAIR.ref]: 6 })).toMatch(/aria-label="One more Harvest Chair"[^>]*aria-disabled="true"/);
     expect(rowOf(opened().html, ODD.ref)).not.toContain("One more");
   });
 

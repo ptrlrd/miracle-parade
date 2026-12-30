@@ -928,7 +928,7 @@ export function MarketBoard({
         )
       )}
 
-      <div className="sticky top-[calc(var(--spacing-header)-0.375rem)] z-20 grid gap-1.5 border-b border-line-strong bg-ground py-2 md:grid-cols-2 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:items-center">
+      <div className="sticky top-[calc(var(--spacing-header)-0.375rem)] z-bar grid gap-1.5 border-b border-line-strong bg-ground py-2 md:grid-cols-2 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:items-center">
         <Segmented
           legend={t("viewLegend")}
           name={`${uid}-view`}

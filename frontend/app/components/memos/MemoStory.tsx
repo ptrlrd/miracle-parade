@@ -649,7 +649,7 @@ export function MemoStory({
       <div className="min-w-0 lg:col-start-2 lg:row-start-3">{features}</div>
 
       {ready && !cardVisible && storyVisible && (
-        <div className="fixed inset-x-0 top-header z-20 border-b border-line bg-ground lg:hidden">
+        <div className="fixed inset-x-0 top-header z-bar border-b border-line bg-ground lg:hidden">
           <div className="mx-auto flex max-w-2xl items-center gap-2 px-3">
             {next ? (
               <JumpLink
@@ -733,7 +733,7 @@ export function MemoStory({
       <div
         role="status"
         aria-live="polite"
-        className="pointer-events-none fixed inset-x-0 bottom-[5.25rem] z-40 flex justify-center px-3 lg:bottom-3"
+        className="pointer-events-none fixed inset-x-0 bottom-[5.25rem] z-notice flex justify-center px-3 lg:bottom-3"
       >
         {undo && (
           <div className="pointer-events-auto flex items-center gap-1 rounded-ctl border border-line bg-sheet py-1 pr-1 pl-4 shadow-pop">

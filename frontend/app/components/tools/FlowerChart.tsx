@@ -9,7 +9,7 @@ import { hashOf } from "@/lib/hash";
 import { FlowerPicture } from "./FlowerPicture";
 import type { FlowerSpeciesView, FlowerView } from "./FlowerBreeder";
 
-const HEAD = "bg-panel p-3 text-start font-display text-fine font-extrabold sm:sticky sm:top-16 sm:z-[1]";
+const HEAD = "bg-panel p-3 text-start font-display text-fine font-extrabold sm:sticky sm:top-16 sm:z-edge";
 const CELL = "block px-3 pb-3 align-top sm:table-cell sm:p-4";
 const LABEL = "mb-2 block font-display text-fine font-extrabold sm:hidden";
 
