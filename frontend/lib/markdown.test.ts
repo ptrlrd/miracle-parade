@@ -1,7 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { faqPageData, isInternalHref, isSafeHref, splitIdMarker, guideImageSrc, headingId, plainText, splitFaq, splitQa, splitSections, tableOfContents } from "./markdown";
+import { faqPageData, isInternalHref, isSafeHref, splitIdMarker, guideImageSrc, headingId, plainText, splitFaq, splitOpening, splitQa, splitSections, tableOfContents } from "./markdown";
 
 describe("markdown helpers", () => {
+  it("splits a guide at its first major heading", () => {
+    expect(splitOpening("One.\n\nTwo.\n\n## First\n\nText.\n\n## Second")).toEqual({
+      opening: "One.\n\nTwo.",
+      rest: "## First\n\nText.\n\n## Second",
+    });
+    expect(splitOpening("## First\n\nText.")).toEqual({ opening: "", rest: "## First\n\nText." });
+    expect(splitOpening("Only text.\n\n### Small heading")).toEqual({
+      opening: "Only text.\n\n### Small heading",
+      rest: "",
+    });
+    expect(splitOpening("Intro.\n\n```\n## not a heading\n```\n\n## Real")).toEqual({
+      opening: "Intro.\n\n```\n## not a heading\n```",
+      rest: "## Real",
+    });
+  });
+
   it("shows only guide pictures hosted on our own CDN", () => {
     const own = "https://cdn.miracleparade.com/icons/guides/how-to-optimize-your-planet/plan-full.png";
     expect(guideImageSrc(own)).toBe(own);

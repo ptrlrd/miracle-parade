@@ -14,7 +14,7 @@ import type { Locale } from "@/i18n/locales";
 import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { localize } from "@/lib/localize";
-import { faqPageData, plainText, splitFaq, splitQa, tableOfContents } from "@/lib/markdown";
+import { faqPageData, plainText, splitFaq, splitOpening, splitQa, tableOfContents } from "@/lib/markdown";
 import type { FaqItem, FaqSection, QaSplit, TocEntry } from "@/lib/markdown";
 import {
   absoluteUrl,
@@ -109,10 +109,22 @@ function FaqBlock({ faq }: { faq: FaqSection }) {
   );
 }
 
-function QaBlock({ qa, filter }: { qa: QaSplit; filter: ReactNode }) {
+function Opened({ markdown, slot }: { markdown: string; slot?: ReactNode }) {
+  if (!slot) return markdown ? <Markdown className="prose-wide mt-6">{markdown}</Markdown> : null;
+  const { opening, rest } = splitOpening(markdown);
   return (
     <>
-      {qa.before && <Markdown className="prose-wide mt-6">{qa.before}</Markdown>}
+      {opening && <Markdown className="prose-wide mt-6">{opening}</Markdown>}
+      {slot}
+      {rest && <Markdown className="prose-wide mt-8">{rest}</Markdown>}
+    </>
+  );
+}
+
+function QaBlock({ qa, filter, afterOpening }: { qa: QaSplit; filter: ReactNode; afterOpening?: ReactNode }) {
+  return (
+    <>
+      <Opened markdown={qa.before} slot={afterOpening} />
       {filter}
       <div id="qa-list">
         {qa.sections.map((section) => (
@@ -137,6 +149,7 @@ export async function WrittenArticle({
   words,
   heading,
   lead,
+  afterOpening,
   appendix,
   tone = "starsea",
   trimBody,
@@ -148,6 +161,7 @@ export async function WrittenArticle({
   words: { noBody: string; footer: string; edit: string };
   heading?: string;
   lead?: ReactNode;
+  afterOpening?: ReactNode;
   appendix?: { toc: TocEntry[]; node: ReactNode } | null;
   tone?: LeafTone;
   trimBody?: (markdown: string) => string;
@@ -200,6 +214,7 @@ export async function WrittenArticle({
   const content = qa ? (
     <QaBlock
       qa={qa}
+      afterOpening={afterOpening}
       filter={
         <QaFilter
           target="qa-list"
@@ -216,12 +231,12 @@ export async function WrittenArticle({
     />
   ) : faq ? (
     <>
-      {before && <Markdown className="prose-wide mt-6">{before}</Markdown>}
+      <Opened markdown={before} slot={afterOpening} />
       <FaqBlock faq={faq} />
       {after && <Markdown className="prose-wide mt-8">{after}</Markdown>}
     </>
   ) : body ? (
-    <Markdown className="prose-wide mt-6">{body}</Markdown>
+    <Opened markdown={body} slot={afterOpening} />
   ) : (
     <p className="mt-6 text-muted">{words.noBody}</p>
   );
