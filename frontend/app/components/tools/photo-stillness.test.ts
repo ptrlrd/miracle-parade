@@ -14,6 +14,17 @@ describe("pictures of a character", () => {
     },
   );
 
+  it.each([["PassportPhotoBooth.tsx"], ["UpdateCardPhoto.tsx"], ["../passport/CharacterShot.tsx"], ["../character/SetPortrait.tsx"], ["../character/set-portraits.ts"]])(
+    "never draw the moving character from the account page: %s",
+    (file) => {
+      expect(read(file)).not.toMatch(/MyAvatar/);
+    },
+  );
+
+  it.each([["UpdateCardPhoto.tsx"], ["../passport/CharacterShot.tsx"]])("are taken with the pose frozen: %s", (file) => {
+    expect(read(file)).toMatch(/^\s+frozen$/m);
+  });
+
   it("keeps those for the studio alone", () => {
     expect(read("../studio/NeighborStudio.tsx")).toContain("{ keepIdle: true }");
     expect(read("../studio/StudioApp.tsx")).toContain("lively={person !== null}");

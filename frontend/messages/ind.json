@@ -5679,7 +5679,7 @@
     "pageTitle": "Pencapaian: setiap target, tingkat, dan hadiah poin",
     "lead": "Setiap pencapaian di Petit Planet menurut kelompok, dengan targetnya, berapa yang dibutuhkan untuk setiap tingkat dan poin yang dibayarkannya, serta setiap gelar dan cara mendapatkannya.",
     "sections": "Kelompok",
-    "tiers": "Tingkat",
+    "tiers": "Tingkat:",
     "tierLine": "Tingkat {tier}: {count} untuk {points} poin",
     "pointsTotal": "{points} poin",
     "unavailable": "Daftar pencapaian tidak tersedia sekarang. Coba lagi sebentar lagi.",

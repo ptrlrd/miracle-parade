@@ -114,7 +114,7 @@ async function AchievementsPage() {
                 count={group.rows.length}
                 className="mb-1 sm:mb-3"
               />
-                <AchievementList achievements={group.rows} labels={labels} />
+              <AchievementList achievements={group.rows} labels={labels} />
             </section>
           ))}
           {titleCount > 0 && (

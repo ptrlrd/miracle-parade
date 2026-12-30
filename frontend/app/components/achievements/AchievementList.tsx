@@ -26,9 +26,11 @@ export interface AchievementLabels {
 }
 
 const COLUMNS =
-  "md:grid-cols-[minmax(0,1fr)_17rem_7.5rem] xl:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,23rem)_8rem]";
+  "md:grid-cols-[minmax(0,1fr)_19.5rem_7.5rem] xl:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,23rem)_8rem]";
 
 const TAP_LINK = "link max-sm:-my-3 max-sm:inline-block max-sm:min-w-11 max-sm:py-3";
+
+const NAME_LINK = "link max-sm:-my-3 max-sm:inline-flex max-sm:min-w-11 max-sm:py-3";
 
 function Name({ children }: { children: string }) {
   return children.split(/(?<=\/)/).map((part, at) => (
@@ -52,7 +54,7 @@ export function StepKey({ labels, className }: { labels: AchievementLabels; clas
   const t = useTranslations("achievements");
   return (
     <p aria-hidden className={cn("flex flex-wrap items-center gap-x-1.5 text-fine text-muted", className)}>
-      <span className="font-bold">{t("tiers")}:</span>
+      <span className="font-bold">{t("tiers")}</span>
       <span>{labels.count}</span>
       <span>/</span>
       <Points>{labels.points}</Points>
@@ -132,8 +134,10 @@ export function AchievementList({
             >
               <p className={cn("min-w-0 text-lead leading-snug font-bold text-pretty break-words [&:lang(ko)]:break-keep", wide && "md:col-start-1 md:row-start-1")}>
                 {achievement.nameHref ? (
-                  <Link href={achievement.nameHref} className={TAP_LINK}>
-                    <Name>{achievement.name}</Name>
+                  <Link href={achievement.nameHref} className={NAME_LINK}>
+                    <span className="min-w-0">
+                      <Name>{achievement.name}</Name>
+                    </span>
                   </Link>
                 ) : (
                   <Name>{achievement.name}</Name>

@@ -5679,7 +5679,7 @@
     "pageTitle": "成就：每个目标、等级和点数奖励",
     "lead": "《星布谷地》中的每项成就，按分组排列，附目标、每个等级所需的数量和发放的点数，以及每个称号及其获取方式。",
     "sections": "分组",
-    "tiers": "等级",
+    "tiers": "等级：",
     "tierLine": "第 {tier} 级：{count} 个，获得 {points} 点",
     "pointsTotal": "{points} 点",
     "unavailable": "成就列表目前无法显示。请稍后再试。",

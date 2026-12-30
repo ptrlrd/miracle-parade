@@ -5679,7 +5679,7 @@
     "pageTitle": "Erfolge: jedes Ziel, jede Stufe und jede Punkte-Belohnung",
     "lead": "Jeder Erfolg in Petit Planet nach Gruppe, mit dem Ziel, wie viel du für jede Stufe brauchst und den Punkten, die er bringt, dazu jeder Titel und wie man ihn bekommt.",
     "sections": "Gruppen",
-    "tiers": "Stufen",
+    "tiers": "Stufen:",
     "tierLine": "Stufe {tier}: {count} für {points} Punkte",
     "pointsTotal": "{points} Punkte",
     "unavailable": "Die Erfolgsliste ist gerade nicht verfügbar. Versuch es gleich noch einmal.",
