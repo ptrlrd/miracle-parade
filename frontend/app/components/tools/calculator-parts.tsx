@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Check, Link2, Minus, Plus } from "lucide-react";
 import { buttonClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
@@ -56,6 +56,15 @@ export function useAddressState<T>(
   return { value, change, link };
 }
 
+export function wholeDigits(typed: string): string {
+  return /^\s*(\d*)/.exec(typed)?.[1] ?? "";
+}
+
+export function shownAmount(draft: string | null, value: number, min: number): string {
+  if (draft === null) return String(value);
+  return draft === "" || Number(draft) === value || Number(draft) < min ? draft : String(value);
+}
+
 export function QuantityStepper({
   value,
   min = 1,
@@ -73,13 +82,19 @@ export function QuantityStepper({
 }) {
   const button = touch ? TOUCH_BUTTON : ROUND_BUTTON;
   const [draft, setDraft] = useState<string | null>(null);
+  const less = useRef<HTMLButtonElement>(null);
+  const more = useRef<HTMLButtonElement>(null);
   return (
     <span className="inline-flex items-center gap-1.5">
       <button
+        ref={less}
         type="button"
         aria-label={labels.less}
         disabled={value <= min}
-        onClick={() => onChange(value - 1)}
+        onClick={() => {
+          if (value - 1 <= min) more.current?.focus();
+          onChange(value - 1);
+        }}
         className={button}
       >
         <Minus aria-hidden className="size-4" strokeWidth={3} />
@@ -91,10 +106,10 @@ export function QuantityStepper({
         autoComplete="off"
         enterKeyHint="done"
         aria-label={labels.amount}
-        value={draft ?? String(value)}
+        value={shownAmount(draft, value, min)}
         onFocus={(event) => event.target.select()}
         onChange={(event) => {
-          const typed = event.target.value.replace(/\D/g, "").slice(0, String(max).length);
+          const typed = wholeDigits(event.target.value).slice(0, String(max).length);
           setDraft(typed);
           const amount = Number(typed);
           if (typed && amount >= min) onChange(Math.min(max, amount));
@@ -107,9 +122,13 @@ export function QuantityStepper({
       />
       <button
         type="button"
+        ref={more}
         aria-label={labels.more}
         disabled={value >= max}
-        onClick={() => onChange(value + 1)}
+        onClick={() => {
+          if (value + 1 >= max) less.current?.focus();
+          onChange(value + 1);
+        }}
         className={button}
       >
         <Plus aria-hidden className="size-4" strokeWidth={3} />
