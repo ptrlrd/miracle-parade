@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Suspense, useCallback, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { UserRound } from "lucide-react";
 import { SignInLink } from "@/app/components/account/AccountButton";
@@ -18,7 +18,7 @@ import { nextReset } from "@/lib/daily-reset";
 import { timeLeft } from "@/lib/market-board";
 import { useCommunitySections } from "./community-sections";
 import { DiscordIcon, Icon, InstagramIcon, KofiIcon, TikTokIcon, XIcon, YouTubeIcon } from "./icons";
-import { wideLabel } from "./label-width";
+import { fittingColumns } from "./label-width";
 import LocaleSwitcher from "./LocaleSwitcher";
 import { activeEntry, PHONE_GROUPS, PHONE_TOP_ENTRY, type MenuNames } from "./menu-groups";
 import { MenuScroller } from "./MenuScroller";
@@ -36,11 +36,10 @@ const SOCIAL_APPS = {
   YouTube: { icon: YouTubeIcon, tile: "bg-social-youtube text-snow" },
 };
 const TILE = "flex size-10 items-center justify-center rounded-[28%]";
-const CELL = "min-w-min flex-none basis-1/4 group-data-wide/panel:basis-1/3 lg:basis-[14.28%]! short:basis-[14.28%]!";
 const APP_LINK =
-  "group/app flex h-full flex-col items-center gap-0.5 rounded-ctl px-px py-0.5 text-center transition-colors duration-150 hover:bg-hover";
+  "group/app flex h-full flex-col items-center gap-[5px] rounded-ctl px-px py-px text-center transition-colors duration-150 hover:bg-hover";
 const APP_LABEL = "text-micro leading-[1.15] font-bold tracking-tight text-balance [word-break:keep-all]";
-const PANEL = "group/panel rounded-panel bg-ground-deep px-1 pt-2 pb-1.5";
+const PANEL = "rounded-panel bg-ground-deep px-1 pt-2 pb-1.5";
 const PANEL_HEADING = "mb-1 px-2 text-fine leading-tight font-bold text-ink";
 const TOP_LINK =
   "flex min-h-12 items-center gap-2 rounded-panel bg-ground-deep px-2 py-1 text-small leading-tight font-bold text-ink transition-colors duration-150 hover:bg-hover";
@@ -82,32 +81,35 @@ function App({
   onOpen: () => void;
 }) {
   return (
-    <li className={CELL} style={wideLabel(label)}>
+    <li className="min-w-0">
       <Link href={href} onClick={onOpen} aria-current={active ? "page" : undefined} className={APP_LINK}>
-        <ArtMark name={art} className={cn("size-10", active && "outline-[3px] outline-offset-1 outline-focus")} />
-        <span className={APP_LABEL}>{label}</span>
+        <ArtMark name={art} className={cn("size-10", active && "outline-2 outline-focus")} />
+        <span data-app-label className={APP_LABEL}>{label}</span>
       </Link>
     </li>
   );
 }
 
-function AppGroup({
-  id,
-  label,
-  names = [],
-  children,
-}: {
-  id: string;
-  label: string;
-  names?: string[];
-  children: ReactNode;
-}) {
+function AppGroup({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  const observer = useRef<ResizeObserver | null>(null);
+  const [columns, setColumns] = useState(4);
+  const fit = useCallback((list: HTMLUListElement | null) => {
+    observer.current?.disconnect();
+    observer.current = null;
+    if (!list) return;
+    const measure = () => setColumns(fittingColumns(list));
+    observer.current = new ResizeObserver(measure);
+    observer.current.observe(list);
+    void document.fonts.ready.then(measure);
+  }, []);
   return (
-    <section data-wide={names.some(wideLabel) || undefined} aria-labelledby={`menu-${id}`} className={PANEL}>
+    <section aria-labelledby={`menu-${id}`} className={PANEL}>
       <h3 id={`menu-${id}`} className={PANEL_HEADING}>
         {label}
       </h3>
-      <ul className="flex flex-wrap gap-y-1">{children}</ul>
+      <ul ref={fit} className="grid gap-y-1" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+        {children}
+      </ul>
     </section>
   );
 }
@@ -117,7 +119,7 @@ function CommunityApps({ pathname, onOpen }: { pathname: string | null; onOpen: 
   const sections = useCommunitySections();
   if (sections.length === 0) return null;
   return (
-    <AppGroup id="community" label={t("groups.community")} names={sections.map((section) => section.name)}>
+    <AppGroup id="community" label={t("groups.community")}>
       {sections.map((section) => {
         const href = communitySectionHref(section.slug);
         return (
@@ -153,10 +155,10 @@ function OutsideApp({
   children: ReactNode;
 }) {
   return (
-    <li className={CELL}>
+    <li className="min-w-0">
       <a href={href} target="_blank" rel={rel} onClick={onOpen} className={APP_LINK}>
         <span className={cn(TILE, shade, tile)}>{children}</span>
-        <span className={APP_LABEL}>{label}</span>
+        <span data-app-label className={APP_LABEL}>{label}</span>
       </a>
     </li>
   );
@@ -235,12 +237,7 @@ function Menu({ pathname, names }: { pathname: string | null; names: MenuNames }
                     </li>
                   </ul>
                   {PHONE_GROUPS.map((entries) => (
-                    <AppGroup
-                      key={entries.key}
-                      id={entries.key}
-                      label={groupLabel(entries)}
-                      names={entries.entries.map(entryLabel)}
-                    >
+                    <AppGroup key={entries.key} id={entries.key} label={groupLabel(entries)}>
                       {entries.entries.map((entry) => (
                         <App
                           key={entry.id}
@@ -254,7 +251,7 @@ function Menu({ pathname, names }: { pathname: string | null; names: MenuNames }
                     </AppGroup>
                   ))}
                   <CommunityApps pathname={pathname} onOpen={close} />
-                  <AppGroup id="site" label={site("name")} names={PAGES.map((page) => shell(page.label))}>
+                  <AppGroup id="site" label={site("name")}>
                     {PAGES.map((page) => (
                       <App
                         key={page.key}

@@ -1,29 +1,37 @@
-const CHAR_WIDTHS: readonly [RegExp, number][] = [
-  [/\p{Script=Thai}/u, 0],
-  [/\p{Script=Cyrillic}/u, 7.8],
-  [/[\p{Script=Hiragana}\p{Script=Katakana}ー]/u, 10],
-  [/[\p{Script=Han}\p{Script=Hangul}]/u, 13],
-];
-const LATIN_WIDTH = 6.6;
-const COLUMN_WIDTH = 82;
-const ROOT_FONT_SIZE = 16;
+const PHONE_COLUMNS = 4;
+const WIDE_COLUMNS = 7;
+const WIDE_FROM = 560;
+const CELL_EDGES = 3;
+const THAI = /\p{Script=Thai}/u;
 
-function lineWidth(text: string): number {
-  return [...text].reduce(
-    (sum, char) => sum + (CHAR_WIDTHS.find(([script]) => script.test(char))?.[1] ?? LATIN_WIDTH),
-    0,
-  );
+export type Measure = (text: string) => number;
+
+function breakPoints(label: string): number[] {
+  if (THAI.test(label)) {
+    return [...new Intl.Segmenter("th", { granularity: "word" }).segment(label)].map((word) => word.index).slice(1);
+  }
+  return [...label.matchAll(/[\s\u200b-]/g)].map((found) => found.index + 1);
 }
 
-function twoLineWidth(label: string): number {
-  const breaks = [...label.matchAll(/[\s\u200b-]/g)].map((found) => found.index + 1);
+export function twoLineWidth(label: string, measure: Measure): number {
   return Math.min(
-    lineWidth(label),
-    ...breaks.map((at) => Math.max(lineWidth(label.slice(0, at).trimEnd()), lineWidth(label.slice(at)))),
+    measure(label),
+    ...breakPoints(label).map((at) => Math.max(measure(label.slice(0, at).trimEnd()), measure(label.slice(at)))),
   );
 }
 
-export function wideLabel(label: string): { minWidth: string } | undefined {
-  const width = twoLineWidth(label);
-  return width > COLUMN_WIDTH ? { minWidth: `${(width / ROOT_FONT_SIZE).toFixed(2)}rem` } : undefined;
+export function columnsFor(width: number, widest: number): number {
+  const most = width >= WIDE_FROM ? WIDE_COLUMNS : PHONE_COLUMNS;
+  return Math.max(1, Math.min(most, Math.floor(width / (widest + CELL_EDGES))));
+}
+
+export function fittingColumns(list: HTMLElement): number {
+  const labels = [...list.querySelectorAll<HTMLElement>("[data-app-label]")];
+  const context = document.createElement("canvas").getContext("2d");
+  if (labels.length === 0 || !context) return PHONE_COLUMNS;
+  const style = getComputedStyle(labels[0]);
+  const spacing = Number.parseFloat(style.letterSpacing) || 0;
+  context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const measure: Measure = (text) => context.measureText(text).width + spacing * [...text].length;
+  return columnsFor(list.clientWidth, Math.max(...labels.map((label) => twoLineWidth(label.textContent, measure))));
 }

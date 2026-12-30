@@ -119,13 +119,16 @@ function Browse({ pathname, names }: { pathname: string | null; names: MenuNames
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
   const root = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
   const shown = open && openedAt === pathname;
   const close = () => setOpen(false);
 
   useEffect(() => {
     if (!shown) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      if (root.current?.contains(document.activeElement)) opener.current?.focus();
+      setOpen(false);
     };
     const onPointer = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) setOpen(false);
@@ -141,6 +144,7 @@ function Browse({ pathname, names }: { pathname: string | null; names: MenuNames
   return (
     <div ref={root} className="hidden lg:block">
       <button
+        ref={opener}
         type="button"
         onClick={() => {
           setOpenedAt(pathname);
