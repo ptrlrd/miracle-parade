@@ -666,6 +666,7 @@ def push_unsubscribe(
 ) -> dict[str, Any]:
     check_csrf(request, principal)
     user_id = principal.user.id
+    write_limiter.check(f"push-remove:{user_id}", get_settings().write_rate_limit_per_minute)
     mine = select(PushSubscription).where(
         PushSubscription.endpoint == body.endpoint, PushSubscription.user_id == user_id
     )

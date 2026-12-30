@@ -254,6 +254,17 @@ def test_a_blank_host_setting_means_the_built_in_list(monkeypatch):
     assert Settings().push_host_list == ["push.test"]
 
 
+def test_turning_off_is_rate_limited_per_account(login, push_on, monkeypatch):
+    member = login("member")
+    assert member.post("/api/auth/push", json=device()).status_code == 200
+    monkeypatch.setattr(get_settings(), "write_rate_limit_per_minute", 2)
+    body = {"endpoint": f"{CHROME}-gone"}
+    answers = [member.post("/api/auth/push/remove", json=body).status_code for _ in range(3)]
+    assert answers == [200, 200, 429]
+    assert member.post("/api/auth/push", json=device(topic="market")).status_code == 200
+    assert login("editor").post("/api/auth/push/remove", json=body).status_code == 200
+
+
 def test_hidden_devices_do_not_count_toward_the_ten(login, db, push_on):
     member = login("member")
     owner = user_id_of(member, db)
