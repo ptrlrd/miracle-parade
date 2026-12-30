@@ -137,3 +137,19 @@ def test_many_first_passport_reads_by_one_account_leave_the_site_answering(serve
     )
     assert health == 200
     assert set(answers) == {200}
+
+
+def test_many_overlay_reads_with_one_token_leave_the_site_answering(served):
+    base, headers = served
+    (health, _), answers = hammer(
+        base, headers["overlay"], "/v1/overlay/cooklist", [None] * CALLERS
+    )
+    assert health == 200
+    assert set(answers) == {200}
+
+
+def test_many_calls_with_one_bot_key_leave_the_site_answering(served):
+    base, headers = served
+    (health, _), answers = hammer(base, headers["bot"], "/api/me", [None] * CALLERS)
+    assert health == 200
+    assert set(answers) == {200}
